@@ -74,3 +74,81 @@ dark forests; witch villages no longer carve hills; Creative Energy block back i
 
 `check_all --fast --changed --code`: 30 run, 0 failed, 4 skipped as slow. `test_worldgen_tools`, `test_wild_crops`, `test_mushroom_spawns` pass.
 **Not verified:** anything in game: the generated counts, trees growing around the caps, the carving, the JEI rows and the creative tab.
+
+# Underground groups (`structures/rates-and-groups #1`, L30 and L31, 2026-12-29)
+
+Option B of [underground_rates.md](underground_rates.md) is built as written there, except for the bunker. New chunks only.
+
+| Group | Grid | Members | Rank |
+|---|---|---|---|
+| `underground_dungeons` | 8 / 4, 80 blocks apart | 9: YUNG's skeleton and small dungeons, 5 of Philip's, frosted dungeon, underground bunker | 55 |
+| `underground_cabins` | 6 / 3, 64 blocks apart | 15: 6 of Terralith's, Subterrestrial's 8 cabins, Philip's buried ruins | 50 |
+
+## Underground bunker
+
+- **Which weight was right:** neither. The script's 20 was for a bunker that stays absent; section 3's 110 was for one that starts,
+  but it comes out at 1 per 24 x 24 chunks, more often than allowed. Built: **90**, 1 per 26 x 26.
+- **Why it never started:** at y -20 the biome is a cave biome and its list has surface biomes only. It joined the biome fit
+  `land/any/deep` (cave biomes and all land).
+- **High ground only:** new `surface_min` in `structure_groups.json`, read by Creative Worldgen (`StructureBiomeRules`). The ground
+  above the middle of the first piece must be at **y 100 or higher**, 37 blocks above the sea. In the widest saved world that is
+  12 % of the map and 23 % of the land; in three smaller ones 19 to 37 % of the map. A slot under lower ground goes to the group's next
+  pick. `/locate` reads the same height.
+- **Rate:** about 1 per 26 x 26 chunks under high ground, none elsewhere; over the whole map about 1 per 40 to 75.
+
+## Agent defaults
+
+- High ground is a hard limit, not a preference: no bunker at all under plains, hills below y 100 or the sea.
+- Only the first piece is tested. A bunker reaches up to 106 blocks, so its far rooms can lie under lower ground, or meet another
+  dungeon of its group.
+- The bunker takes slots from the ancient dungeon under high ground (about 9 % fewer there).
+
+## Files
+
+- `kubejs/generation_scripts/worldgen/`: `structure_groups.json`, `structure_tags.json`, `biome_fits.json`
+- `kubejs/data/creativeworldgen/kubejs/worldgen/structure_overrides.js`
+- `development/creativeWorldgen/src/main/java/com/SaintAlfonzo/creativeworldgen/`: `worldgen/StructureBiomeRules.java`,
+  `worldgen/LocatePrediction.java`, `mixin/ChunkGeneratorStructureBiomeRulesMixin.java`
+- `tools/`: `gen_structure_groups.py` (report note, readme key), `structure_tuning_sim.js`, `test_structure_groups.sh`, `test_worldgen_tools.sh`
+  (step 7b), `structure_groups_test/RhinoRun.java`, `worldgen_test/.../FitTest.java`, `worldgen_test/.../SurfaceMinTest.java` (new)
+- Generated: `kubejs/generation_scripts/worldgen/structure_group_estimates.md`, `feature_writeup/structures_by_biome.md`
+
+**Jar to install:** Creative Worldgen (built). Install it before the next start: `structure_overrides.js` calls a method the old jar lacks.
+
+## Tests
+
+| Test | Setup | Action | Expected | Side |
+|---|---|---|---|---|
+| Groups load | server, new world | read the log | `20 groups`, `293 ranked structure(s)`, no error; `surface_min: underground_bunkers:underground_bunker only starts under ground at y 100 or higher` | headless |
+| Rates (ST-214) | new world, any seed | `/cwglocate census 128` at chunk 0 0 and 250 250 | per square, about: ancient dungeon 850, deepslate cabin 790, both within 15 %; oak cabin 50, cave witch hut 90, which swing with the share of lush caves (oak 173 to 384 before); 0 false negatives | headless |
+| Bunker | the same worlds | read the bunker's row; ground height (`OCEAN_FLOOR`) above the first piece of each start | some starts, each under y 100 or higher; other slots `point`, `slot_taken` or `surface_check` | headless |
+| Bunker, `/locate` | the same | `/locate structure underground_bunkers:underground_bunker` | answers within 120 s, under a mountain or highland | headless, look |
+| ST-213 | the same | `/locate` the skeleton dungeon and the bone dungeon | both answer | headless |
+| Speed | jar and data before and after | pregenerate the same 500 chunks | no more than 10 % slower | headless |
+
+Squares of the 2026-12-15 census for comparison: ancient dungeon 1291 and 1275, deepslate cabin 1050 and 1001, oak cabin 277 and 173.
+
+## Lines to change in `structure_tuning.md`
+
+- **2.2 table:** add the two groups above. **Paragraph "Standalone" (159 to 162):** take out the underground dungeons, Terralith's and
+  Philip's underground sets and Subterrestrial's cabins; mineshafts, ancient city, strongholds and buried treasure stay.
+- **3.1:** add `surface_min` (`{"structure id": {"y": 100}}`), stricter than the biome rules' `surface_check`.
+- **3.22 rank table:** add 55 `underground_dungeons`, 50 `underground_cabins` (beside `sky`). Line 1524: underground dungeons do take part now.
+- **3.23 (1638, 1639), 7.3.3 (3036, 3037):** the grouping and rates are done. **3.35:** add the rates of option B and the bunker.
+- **7 Todo (2601 to 2611):** underground is done; Nether and End stay (`structure-rates-and-groups #2`). The lost soul city is a Nether structure now.
+- **6:** `test_worldgen_tools.sh` has step 7b. Warn there that the estimates report overcounts the small dungeon and ignores `surface_min`.
+- Brief facts out of date: Philip's "15.6x" (6.7x), the lost soul dungeon and city as underground members,
+  and it does not say that the bunker never started.
+
+## Changelog values
+
+- Underground dungeons and cabins about a third fewer: ancient dungeon 1 per 9 x 9 chunks [7 x 7], deepslate cabin 9 x 9 [8 x 8].
+- Lush caves: oak cabin 10 x 10 [4 x 4], witch hut 10 x 10 [6 x 6], sunken tower 13 x 13 [9 x 9], bee hive 17 x 17 [13 x 13].
+- Underground bunkers now generate, rarely, under high ground (never before).
+
+## Checks
+
+`gen_structure_groups.py` sync and `--check`, `structure_tuning_sim.js`, `test_structure_groups.sh` (node and Rhino identical, 28 Java checks),
+`test_worldgen_tools.sh` and `check_all --fast --changed --code` (50 run, 0 failed, 4 skipped as slow) pass.
+**Not verified:** anything in game: the counts above, the bunker's height test in a real world, and the cost of ranking the small grids
+(each lower-ranked structure now predicts the dungeon slots around it).

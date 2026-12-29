@@ -1102,6 +1102,8 @@ def write_estimates(pack, doc, baseline, baseline_label, path, title='Structure 
 		if not pool:
 			flags.append('no biome in this pack' if pack.pool_all.get(sid)
 						 else 'empty biome tag: never spawns unless a mod fills it at runtime')
+		if sid in doc.get('surface_min', {}):
+			flags.append(f'only under ground at y {doc["surface_min"][sid]["y"]}+, not counted here')
 		cells = [f'`{sid}`']
 		if v is not None:
 			cells += [str(v.get('weight', '-')), str(v.get('frequency', 1.0)) + ('' if v.get('enabled', True) else ' (off)')]
@@ -1239,6 +1241,9 @@ def groups_readme():
 						'the tag\'s structures may start in those biomes; every other structure loses them from its '
 						'own biome list (Creative Common StructureBiomeRules, which also covers structures no config '
 						'knows yet). water keeps the open sea for ships, wrecks and ocean ruins.'),
+		('surface_min', 'surface_min.<structure id>: {y}. The structure only starts where the ground above its first piece '
+						'is at y or higher (Creative Worldgen StructureBiomeRules); its slot goes to the next member. The '
+						'estimates report ignores it.'),
 	])
 
 

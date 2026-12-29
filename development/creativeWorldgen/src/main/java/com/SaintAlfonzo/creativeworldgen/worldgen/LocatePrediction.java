@@ -113,7 +113,7 @@ public final class LocatePrediction {
 	}
 
 	/**
-	 * Stage B: the structure's generation point, if that lies in its biomes (with the biome rules) and in
+	 * Stage B: the structure's generation point, if that lies under high enough ground (surface_min), in its biomes (with the biome rules) and in
 	 * {@code also}. Empty if not; a dummy point at the chunk when the prediction throws (the chunk load decides).
 	 * {@code count}: record a "no" for the current search (false for MetaSlots' per-anchor tries).
 	 */
@@ -129,6 +129,10 @@ public final class LocatePrediction {
 				return stub;
 			}
 			BlockPos p = stub.get().position();
+			if (!StructureBiomeRules.highEnough(s, p.getX(), p.getZ(), ctx.chunkGenerator(), ctx.randomState(), ctx.heightAccessor())) {
+				if (count) LocateStats.predictedNo(LocateStats.Stage.POINT);
+				return Optional.empty();
+			}
 			if (TiedBiomes.any(ctx.chunkGenerator().getBiomeSource(), ctx.randomState().sampler(), QuartPos.fromBlock(p.getX()),
 					QuartPos.fromBlock(p.getY()), QuartPos.fromBlock(p.getZ()), biomes)) return stub;
 			if (count) LocateStats.predictedNo(LocateStats.Stage.BIOME);

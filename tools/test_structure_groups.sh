@@ -30,6 +30,8 @@ python3 -c "import json,sys; a=json.load(open(sys.argv[1])); b=json.load(open(sy
   "$T/node/biome_frequency.json" "$T/rhino/biome_frequency.raw.json" && echo "biome frequency tables identical"
 python3 -c "import json,sys; a=json.load(open(sys.argv[1])); b=json.load(open(sys.argv[2])); sys.exit(0 if a == b and a else 1)" \
   "$T/node/rules.json" "$T/rhino/rules.raw.json" && echo "biome rules identical"
+python3 -c "import json,sys; a=json.load(open(sys.argv[1])); b=json.load(open(sys.argv[2])); sys.exit(0 if a == b and a else 1)" \
+  "$T/node/rules_surface_min.json" "$T/rhino/rules_surface_min.raw.json" && echo "surface minimums identical"
 python3 -c "import json,sys; a=json.load(open(sys.argv[1])); b=json.load(open(sys.argv[2])); sys.exit(0 if a == b and a['structures'] else 1)" \
   "$T/node/fits.json" "$T/rhino/fits.raw.json" && echo "biome fits identical"
 python3 -c "import json,sys; a=json.load(open(sys.argv[1])); b=json.load(open(sys.argv[2])); sys.exit(0 if a == b and a else 1)" \

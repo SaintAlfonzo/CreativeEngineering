@@ -63,6 +63,11 @@ import java.util.function.Predicate;
  * crypt at y 50 under a beach passes the biome check while its staircase comes up in the sea. For those, the
  * noise surface above the start's box (center and corners) must be outside the rule's biomes and not under a fluid
  * (WORLD_SURFACE_WG above OCEAN_FLOOR_WG), or the start is dropped (mixin/ChunkGeneratorStructureBiomeRulesMixin).
+ *
+ * SURFACE MIN: surface_min in structure_groups.json ({"structure id": {"y": 100}}, staged on its own) names structures
+ * that only start under high ground (the underground bunker): the noise ground above the middle of their first piece must
+ * be at least that high. The slot goes to the set's next pick, as for a wrong biome. /locate skips such slots too
+ * (LocatePrediction#fits reads the same column: a jigsaw's generation point is the middle of its first piece).
  */
 public final class StructureBiomeRules {
 
@@ -78,6 +83,10 @@ public final class StructureBiomeRules {
 	private static volatile Map<Structure, Set<Biome>> active = Map.of();
 	/** Structure -> the biomes the surface above its start may not be in (surface_check). */
 	private static volatile Map<Structure, Set<Biome>> surfaceActive = Map.of();
+
+	/** surface_min, staged by structure_overrides.js: structure id -> least ground height above the start. */
+	private static volatile Map<String, Integer> stagedMin = Map.of();
+	private static volatile Map<Structure, Integer> minActive = Map.of();
 
 	private StructureBiomeRules() {}
 
@@ -106,6 +115,18 @@ public final class StructureBiomeRules {
 		staged = rules;
 	}
 
+	/** {"structure id": least ground y}; "{}" clears. Bad input stages nothing and is logged. */
+	public static void stageSurfaceMin(String json) {
+		Map<String, Integer> out = new LinkedHashMap<>();
+		try {
+			for (Map.Entry<String, JsonElement> e : JsonParser.parseString(json).getAsJsonObject().entrySet()) out.put(e.getKey(), e.getValue().getAsInt());
+		} catch (RuntimeException e) {
+			LOG.error("[structure-biome-rules] bad surface_min from structure_overrides.js, staging nothing: {}", e.toString());
+			out.clear();
+		}
+		stagedMin = out;
+	}
+
 	// ── lifecycle ────────────────────────────────────────────────────────────
 
 	@SubscribeEvent(priority = EventPriority.HIGH)
@@ -118,15 +139,19 @@ public final class StructureBiomeRules {
 		active = Map.of();
 		surfaceActive = Map.of();
 		staged = Map.of();
+		minActive = Map.of();
+		stagedMin = Map.of();
 	}
 
 	static void activate(MinecraftServer server) {
+		minActive = Map.of();
 		if (!WorldgenConfig.structureBiomeRulesEnabled()) {
 			active = Map.of();
 			surfaceActive = Map.of();
 			LOG.info("[structure-biome-rules] off in CWGConfig [worldgen.systems]: every structure uses its own biome list");
 			return;
 		}
+		activateSurfaceMin(server.registryAccess().registryOrThrow(Registry.STRUCTURE_REGISTRY));
 		if (staged.isEmpty()) {
 			active = Map.of();
 			surfaceActive = Map.of();
@@ -163,6 +188,20 @@ public final class StructureBiomeRules {
 		}
 		surfaceActive = surface;
 		log.forEach(LOG::info);
+	}
+
+	private static void activateSurfaceMin(Registry<Structure> structures) {
+		Map<Structure, Integer> min = new IdentityHashMap<>();
+		for (Map.Entry<String, Integer> e : stagedMin.entrySet()) {
+			Structure s = structures.get(new ResourceLocation(e.getKey()));
+			if (s == null) {
+				LOG.warn("[structure-biome-rules] surface_min: {} is not registered; skipped", e.getKey());
+				continue;
+			}
+			min.put(s, e.getValue());
+			LOG.info("[structure-biome-rules] surface_min: {} only starts under ground at y {} or higher", e.getKey(), e.getValue());
+		}
+		minActive = min;
 	}
 
 	/** One biome entry: "#tag" (empty with a warning if the tag doesn't exist) or a biome id. */
@@ -215,7 +254,30 @@ public final class StructureBiomeRules {
 		active = (Map<Structure, Set<Biome>>) table;
 	}
 
+	/** Headless tests: install a surface_min table directly / read the staged one. */
+	static void setSurfaceMinForTest(Map<Structure, Integer> table) {
+		minActive = table;
+	}
+
+	static Map<String, Integer> stagedSurfaceMinForTest() {
+		return stagedMin;
+	}
+
 	// ── mixin entry point ────────────────────────────────────────────────────
+
+	/** surface_min: false when the noise ground (no water) in this column is lower than the structure asks for. */
+	public static boolean highEnough(Structure structure, int x, int z, ChunkGenerator generator, RandomState random, LevelHeightAccessor height) {
+		Integer min = minActive.get(structure);
+		return min == null || generator.getBaseHeight(x, z, Heightmap.Types.OCEAN_FLOOR_WG, height, random) >= min;
+	}
+
+	/** ChunkGenerator#tryGenerateStructure, the generated start: INVALID_START under ground lower than its surface_min. */
+	public static StructureStart surfaceMin(StructureStart start, Structure structure, ChunkGenerator generator, RandomState random,
+			LevelHeightAccessor height) {
+		if (!minActive.containsKey(structure) || !start.isValid()) return start;
+		BoundingBox b = start.getPieces().get(0).getBoundingBox();
+		return highEnough(structure, (b.minX() + b.maxX()) / 2, (b.minZ() + b.maxZ()) / 2, generator, random, height) ? start : StructureStart.INVALID_START;
+	}
 
 	/**
 	 * ChunkGenerator#tryGenerateStructure, the generated start: INVALID_START when the structure has a surface check

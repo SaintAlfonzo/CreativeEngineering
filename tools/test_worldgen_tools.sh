@@ -8,6 +8,7 @@
 #  5b. the witch village override: the mod's own file but for the terrain carving
 #   6. MetaTest: meta structures (codec on the real meta_structures.json and bad input, the anchor's frequency roll, reach and clearance)
 #   7. FitTest: biome fits (the node sim's staged fits parsed by StructureBiomeFits, bad input, fit unions, value-based membership)
+#  7b. SurfaceMinTest: structures that only start under high ground (surface_min in structure_groups.json)
 #   8. LocateTest: locate counters (misses before a hit, stages, batch capture) and Distant Horizons' fake seabed roll
 #   9. tools/check_worldgen_json.py: kubejs/data worldgen JSON has the keys 1.19.2's codecs require (ported 1.20 data)
 #  10. PoolTunerTest: canonical pool order, processor lists of pieces added in code rebound to the world's registry
@@ -71,6 +72,8 @@ java -cp "$T/stub:$T/test:$CP" com.SaintAlfonzo.creativeworldgen.worldgen.MetaTe
 echo "== 7. biome fits"
 node tools/structure_tuning_sim.js "$T/fits_report.md" "$T/fits" > /dev/null
 java -cp "$T/stub:$T/test:$CP" com.SaintAlfonzo.creativeworldgen.worldgen.FitTest "$T/fits/fits.json" 2>&1 | grep -E '^(ok|FAIL|ALL|[0-9]+ FAILED)|Exception|Error' || status=1
+echo "== 7b. surface minimum (the underground bunker)"
+java -cp "$T/stub:$T/test:$CP" com.SaintAlfonzo.creativeworldgen.worldgen.SurfaceMinTest "$T/fits/rules_surface_min.json" 2>&1 | grep -E '^(ok|FAIL|ALL|[0-9]+ FAILED)|Exception|Error' || status=1
 echo "== 8. locate"
 java -cp "$T/stub:$T/test:$CP" com.SaintAlfonzo.creativeworldgen.worldgen.LocateTest 2>&1 | grep -E '^(ok|FAIL|ALL|[0-9]+ FAILED)|Exception|Error' || status=1
 echo "== 9. worldgen JSON shape (1.19.2 codecs)"

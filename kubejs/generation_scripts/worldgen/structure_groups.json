@@ -6,7 +6,8 @@
     "standalone": "Keyed by the structure_set id in structure_config.json. placement: only the fields you change (spacing, separation, frequency, count, locate_offset...; the rest come from \"original\" in structure_config.json). structures: frequency / enabled / optional weight, same meaning as in a group.",
     "moving a structure": "Edit the group/* tags in structure_tags.json, then run python3 tools/gen_structure_groups.py: it adds the new member with a weight and frequency fitted to its mod default and leaves everything else alone. A tagged member with no entry here still works (the game fills in a rough default and flags it).",
     "estimates": "python3 tools/gen_structure_groups.py --check rewrites structure_group_estimates.md: expected structures per area for every structure, from its real biome areas.",
-    "biome_frequency": "Group-level, optional: {\"#biome tag\" | \"biome id\": factor 0..1, ..., \"default\": factor}. Every member's frequency x the factor of the biome at its generation point (first match, else default; default 1 when left out). Rolled by patcherMod in generation and /locate alike. The vehicles: harsh 1.0, elsewhere 0.5."
+    "biome_frequency": "Group-level, optional: {\"#biome tag\" | \"biome id\": factor 0..1, ..., \"default\": factor}. Every member's frequency x the factor of the biome at its generation point (first match, else default; default 1 when left out). Rolled by patcherMod in generation and /locate alike. The vehicles: harsh 1.0, elsewhere 0.5.",
+    "surface_min": "surface_min.<structure id>: {y}. The structure only starts where the ground above its first piece is at y or higher (Creative Worldgen StructureBiomeRules); its slot goes to the next member. The estimates report ignores it."
   },
   "groups": {
     "settlements": {
@@ -1713,31 +1714,175 @@
           "note": "Meta structure with an anchor: never picked by this weight; it takes \"share\" (meta_structures.json) of the slots its anchors win here, so no member's rate changes. Keep the weight at 1."
         }
       }
+    },
+    "underground_dungeons": {
+      "note": "Underground dungeons of every mod on one grid, about a third fewer than before; the rare ones keep their rate. Weights are set so that measured starts match (rates-and-groups #1, owner, 2026-12-29).",
+      "placement": {
+        "spacing": 8,
+        "separation": 4,
+        "salt": 551109497
+      },
+      "structures": {
+        "philipsruins:ancient_dungeon": {
+          "weight": 1000,
+          "frequency": 0.92,
+          "fit_keep": false,
+          "tuned": "owner pick B (L15), from the measured census"
+        },
+        "betterdungeons:small_dungeon": {
+          "weight": 1600,
+          "frequency": 1.0,
+          "fit_keep": false,
+          "tuned": "owner pick B (L15), from the measured census"
+        },
+        "philipsruins:bone_dungeon": {
+          "weight": 20,
+          "frequency": 1.0,
+          "fit_keep": false,
+          "tuned": "owner pick B (L15), from the measured census"
+        },
+        "betterdungeons:skeleton_dungeon": {
+          "weight": 17,
+          "frequency": 1.0,
+          "fit_keep": false,
+          "tuned": "owner pick B (L15), from the measured census"
+        },
+        "philipsruins:ancient_crypt": {
+          "weight": 13,
+          "frequency": 1.0,
+          "fit_keep": false,
+          "tuned": "owner pick B (L15), from the measured census"
+        },
+        "philipsruins:antiquus_crypta": {
+          "weight": 8,
+          "frequency": 1.0,
+          "fit_keep": false,
+          "tuned": "owner pick B (L15), from the measured census"
+        },
+        "philipsruins:sculk_dungeon": {
+          "weight": 40,
+          "frequency": 1.0,
+          "fit_keep": false,
+          "tuned": "owner pick B (L15), from the measured census"
+        },
+        "terralith:underground/frosted_dungeon": {
+          "weight": 3600,
+          "frequency": 1.0,
+          "fit_keep": false,
+          "tuned": "owner pick B (L15), from the measured census"
+        },
+        "underground_bunkers:underground_bunker": {
+          "weight": 90,
+          "frequency": 1.0,
+          "fit_keep": false,
+          "tuned": "1 per 26 x 26 chunks under high ground, never above its mod's 25 (L31, owner, 2026-12-29)",
+          "note": "Only starts under ground at y 100 or higher (surface_min below), about 1 per 26 x 26 chunks there; rare, mostly under mountains (owner, 2026-12-29)."
+        }
+      }
+    },
+    "underground_cabins": {
+      "note": "Underground cabins and other cave buildings of Terralith, Subterrestrial and Philip's Ruins on one grid, about a third fewer than before, far fewer in lush caves (rates-and-groups #1, owner, 2026-12-29).",
+      "placement": {
+        "spacing": 6,
+        "separation": 3,
+        "salt": 768482474
+      },
+      "structures": {
+        "subterrestrial:deepslate_cabin": {
+          "weight": 100,
+          "frequency": 0.62,
+          "fit_keep": false,
+          "tuned": "owner pick B (L15), from the measured census"
+        },
+        "terralith:underground/oak_cabin": {
+          "weight": 1000,
+          "frequency": 1.0,
+          "fit_keep": false,
+          "tuned": "owner pick B (L15), from the measured census"
+        },
+        "terralith:underground/witch_hut": {
+          "weight": 600,
+          "frequency": 1.0,
+          "fit_keep": false,
+          "tuned": "owner pick B (L15), from the measured census"
+        },
+        "terralith:underground/sunken_tower": {
+          "weight": 500,
+          "frequency": 1.0,
+          "fit_keep": false,
+          "tuned": "owner pick B (L15), from the measured census"
+        },
+        "terralith:underground/giant_bee_hive": {
+          "weight": 250,
+          "frequency": 1.0,
+          "fit_keep": false,
+          "tuned": "owner pick B (L15), from the measured census"
+        },
+        "terralith:underground/mining_outpost": {
+          "weight": 48,
+          "frequency": 1.0,
+          "fit_keep": false,
+          "tuned": "owner pick B (L15), from the measured census"
+        },
+        "terralith:underground/old_refinery": {
+          "weight": 22,
+          "frequency": 1.0,
+          "fit_keep": false,
+          "tuned": "owner pick B (L15), from the measured census",
+          "note": "The mining dredge with the iron ore pile: half as common (frequency 0.1166 before; structure-contents #1, owner, 2026-12-22). The weight keeps that rate (1 per 18 x 18 chunks where it fits)."
+        },
+        "subterrestrial:default_cabin": {
+          "weight": 140,
+          "frequency": 1.0,
+          "fit_keep": false,
+          "tuned": "owner pick B (L15), from the measured census"
+        },
+        "subterrestrial:jungle_cabin": {
+          "weight": 800,
+          "frequency": 1.0,
+          "fit_keep": false,
+          "tuned": "owner pick B (L15), from the measured census"
+        },
+        "subterrestrial:desert_cabin": {
+          "weight": 300,
+          "frequency": 1.0,
+          "fit_keep": false,
+          "tuned": "owner pick B (L15), from the measured census"
+        },
+        "subterrestrial:ice_cabin": {
+          "weight": 1000,
+          "frequency": 1.0,
+          "fit_keep": false,
+          "tuned": "owner pick B (L15), from the measured census"
+        },
+        "subterrestrial:taiga_cabin": {
+          "weight": 300,
+          "frequency": 1.0,
+          "fit_keep": false,
+          "tuned": "owner pick B (L15), from the measured census"
+        },
+        "subterrestrial:mesa_cabin": {
+          "weight": 1000,
+          "frequency": 1.0,
+          "fit_keep": false,
+          "tuned": "owner pick B (L15), from the measured census"
+        },
+        "subterrestrial:ocean_cabin": {
+          "weight": 60,
+          "frequency": 1.0,
+          "fit_keep": false,
+          "tuned": "owner pick B (L15), from the measured census"
+        },
+        "philipsruins:underground_structures": {
+          "weight": 5,
+          "frequency": 1.0,
+          "fit_keep": false,
+          "tuned": "owner pick B (L15), from the measured census"
+        }
+      }
     }
   },
   "standalone": {
-    "betterdungeons:skeleton_dungeons": {
-      "placement": {},
-      "structures": {
-        "betterdungeons:skeleton_dungeon": {
-          "frequency": 1.0,
-          "fit_base": {
-            "frequency": 1.0
-          }
-        }
-      }
-    },
-    "betterdungeons:small_dungeons": {
-      "placement": {},
-      "structures": {
-        "betterdungeons:small_dungeon": {
-          "frequency": 1.0,
-          "fit_base": {
-            "frequency": 1.0
-          }
-        }
-      }
-    },
     "betterdungeons:small_nether_dungeons": {
       "placement": {},
       "structures": {
@@ -2099,48 +2244,6 @@
         }
       }
     },
-    "philipsruins:ancient_crypt": {
-      "placement": {
-        "spacing": 56,
-        "separation": 35,
-        "frequency": 0.98
-      },
-      "structures": {
-        "philipsruins:ancient_crypt": {
-          "frequency": 1.0,
-          "fit_base": {
-            "frequency": 1.0
-          }
-        }
-      }
-    },
-    "philipsruins:ancient_dungeon": {
-      "placement": {
-        "spacing": 7,
-        "separation": 2,
-        "frequency": 0.98
-      },
-      "structures": {
-        "philipsruins:ancient_dungeon": {
-          "frequency": 1.0
-        }
-      }
-    },
-    "philipsruins:antiquus_crypta": {
-      "placement": {
-        "spacing": 63,
-        "separation": 28,
-        "frequency": 0.98
-      },
-      "structures": {
-        "philipsruins:antiquus_crypta": {
-          "frequency": 1.0,
-          "fit_base": {
-            "frequency": 1.0
-          }
-        }
-      }
-    },
     "philipsruins:end_ruins": {
       "placement": {
         "spacing": 24,
@@ -2171,67 +2274,6 @@
         }
       }
     },
-    "philipsruins:underground_structures": {
-      "placement": {
-        "spacing": 23,
-        "separation": 13
-      },
-      "structures": {
-        "philipsruins:bone_dungeon": {
-          "frequency": 0.29382,
-          "fit_keep": false
-        },
-        "philipsruins:underground_structures": {
-          "frequency": 0.9885,
-          "fit_keep": false
-        },
-        "philipsruins:sculk_dungeon": {
-          "frequency": 0.991,
-          "fit_keep": false
-        }
-      }
-    },
-    "terralith:underground": {
-      "placement": {
-        "spacing": 3,
-        "separation": 1
-      },
-      "structures": {
-        "terralith:underground/oak_cabin": {
-          "frequency": 1.0,
-          "fit_keep": false
-        },
-        "terralith:underground/giant_bee_hive": {
-          "frequency": 0.4261,
-          "fit_keep": false
-        },
-        "terralith:underground/mining_outpost": {
-          "frequency": 0.1097,
-          "fit_keep": false
-        },
-        "terralith:underground/old_refinery": {
-          "frequency": 0.0583,
-          "fit_keep": false,
-          "note": "The mining dredge with the iron ore pile: half as common (frequency 0.1166 before; structure-contents #1, owner, 2026-12-22)."
-        },
-        "terralith:underground/sunken_tower": {
-          "frequency": 0.4277,
-          "fit_keep": false
-        },
-        "terralith:underground/witch_hut": {
-          "frequency": 1.0,
-          "fit_keep": false
-        }
-      }
-    },
-    "terralith:underground_dungeon": {
-      "placement": {},
-      "structures": {
-        "terralith:underground/frosted_dungeon": {
-          "frequency": 1.0
-        }
-      }
-    },
     "unwrecked_ships:nether_ship": {
       "placement": {},
       "structures": {
@@ -2242,82 +2284,10 @@
         }
       }
     },
-    "underground_bunkers:minor_structures": {
-      "placement": {},
-      "structures": {
-        "underground_bunkers:underground_bunker": {
-          "frequency": 1.0
-        }
-      }
-    },
     "eugene:piglin_camp": {
       "placement": {},
       "structures": {
         "eugene:piglin_camp": {
-          "frequency": 1.0
-        }
-      }
-    },
-    "subterrestrial:deepslate_cabin": {
-      "placement": {},
-      "structures": {
-        "subterrestrial:deepslate_cabin": {
-          "frequency": 1.0
-        }
-      }
-    },
-    "subterrestrial:default_cabin": {
-      "placement": {},
-      "structures": {
-        "subterrestrial:default_cabin": {
-          "frequency": 1.0
-        }
-      }
-    },
-    "subterrestrial:desert_cabin": {
-      "placement": {},
-      "structures": {
-        "subterrestrial:desert_cabin": {
-          "frequency": 1.0
-        }
-      }
-    },
-    "subterrestrial:ice_cabin": {
-      "placement": {},
-      "structures": {
-        "subterrestrial:ice_cabin": {
-          "frequency": 1.0
-        }
-      }
-    },
-    "subterrestrial:jungle_cabin": {
-      "placement": {},
-      "structures": {
-        "subterrestrial:jungle_cabin": {
-          "frequency": 1.0
-        }
-      }
-    },
-    "subterrestrial:mesa_cabin": {
-      "placement": {},
-      "structures": {
-        "subterrestrial:mesa_cabin": {
-          "frequency": 1.0
-        }
-      }
-    },
-    "subterrestrial:ocean_cabin": {
-      "placement": {},
-      "structures": {
-        "subterrestrial:ocean_cabin": {
-          "frequency": 1.0
-        }
-      }
-    },
-    "subterrestrial:taiga_cabin": {
-      "placement": {},
-      "structures": {
-        "subterrestrial:taiga_cabin": {
           "frequency": 1.0
         }
       }
@@ -2343,6 +2313,12 @@
       "surface_check": "#surface_check"
     }
   },
+  "surface_min": {
+    "underground_bunkers:underground_bunker": {
+      "y": 100,
+      "note": "High ground only: 37 blocks above the sea, about the highest quarter of the land or more (owner, 2026-12-29)."
+    }
+  },
   "priority": {
     "_readme": "Placement priority (patcherMod PlacementPriority, CEConfig [worldgen.systems] placementPriority): a structure whose pieces would overlap (in 3D) a structure of a higher rank never starts; it is dropped before its terrain is shaped, and its slot falls through like a wrong biome. groups: rank per group (every member gets it). structures: rank per \"#tag\" or id, over its group's (big settlements over villages). Same rank: no check (a group's grid keeps its members apart). Companions (meta_structures.json) rank one below their group. Groups without a rank (and standalone sets) take no part. shape: groups whose jigsaw members (the villages, also as companions) grow around higher-ranked structures instead of being dropped: those are cut out of the space the jigsaw fits pieces into, so streets end or turn at their edge; only a start piece that overlaps one still drops the whole start.",
     "groups": {
@@ -2362,7 +2338,9 @@
       "ocean_dungeons": 40,
       "ocean_ruins": 35,
       "boats": 30,
-      "flotsam": 25
+      "flotsam": 25,
+      "underground_dungeons": 55,
+      "underground_cabins": 50
     },
     "structures": {
       "#priority/big_settlements": 100,

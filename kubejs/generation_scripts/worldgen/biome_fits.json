@@ -552,7 +552,7 @@
       ]
     },
     "land/any/deep": {
-      "note": "Cave biomes, for structures that start deep (y -50 to -30): the biome there is a cave biome (terralith:cave/deep_caves almost everywhere), never a land/any one, so on land/any alone they never started (structure_tuning.md 7.3.3). Inherits land/any. Their grouping and rates still wait on the cave-structure pass.",
+      "note": "Cave biomes, for structures that start deep (y -50 to -20): the biome there is a cave biome (terralith:cave/deep_caves almost everywhere), never a land/any one, so on land/any alone they never started (structure_tuning.md 7.3.3). Inherits land/any. Their rates are in group/underground_dungeons.",
       "biomes": [
         "minecraft:dripstone_caves",
         "minecraft:lush_caves",

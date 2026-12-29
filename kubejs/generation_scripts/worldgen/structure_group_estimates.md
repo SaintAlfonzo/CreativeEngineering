@@ -465,6 +465,52 @@ Capped (old combined density above the group grid): 8 biome(s), 100% of the grou
 | `minecraft:jungle_pyramid` | 1 | 1.0 | 32 | 135 | 0.06 | replaces `betterjungletemples:jungle_temple` in 10% of its slots |
 | `creativeworldgen:meta/jungle_temple_ruins` | 1 | 1.0 | - | 72 | new |  |
 
+### `underground_dungeons` -> `creativeworldgen:group/underground_dungeons`
+
+Underground dungeons of every mod on one grid, about a third fewer than before; the rare ones keep their rate. Weights are set so that measured starts match (rates-and-groups #1, owner, 2026-12-29).
+
+Grid: spacing 8, separation 4 (members never start closer than 5 chunks = 80 blocks apart). At most 1 structure per 8 x 8 chunks anywhere.
+
+Capped (old combined density above the group grid): 113 biome(s), 36% of the group's area. Largest: `terralith:yellowstone` 1 per 7 -> 8, `minecraft:forest` 1 per 7 -> 8, `minecraft:plains` 1 per 7 -> 8, `minecraft:dark_forest` 1 per 7 -> 8, `terralith:lush_desert` 1 per 7 -> 8, `terralith:brushland` 1 per 7 -> 8.
+
+| Structure | Weight | Frequency | Mod default 1 per | New 1 per | Ratio | Note |
+|---|---|---|---|---|---|---|
+| `philipsruins:ancient_dungeon` | 1000 | 0.92 | 10 | 10 | 1.05 |  |
+| `betterdungeons:small_dungeon` | 1600 | 1.0 | 10 | 10 | 0.91 |  |
+| `philipsruins:bone_dungeon` | 20 | 1.0 | 61 | 72 | 0.72 |  |
+| `betterdungeons:skeleton_dungeon` | 17 | 1.0 | 46 | 78 | 0.35 |  |
+| `philipsruins:ancient_crypt` | 13 | 1.0 | 80 | 116 | 0.47 |  |
+| `philipsruins:antiquus_crypta` | 8 | 1.0 | 90 | 148 | 0.37 |  |
+| `philipsruins:sculk_dungeon` | 40 | 1.0 | 104 | 43 | 5.78 |  |
+| `terralith:underground/frosted_dungeon` | 3600 | 1.0 | 9 | 9 | 0.96 |  |
+| `underground_bunkers:underground_bunker` | 90 | 1.0 | 25 | 34 | 0.55 | only under ground at y 100+, not counted here |
+
+### `underground_cabins` -> `creativeworldgen:group/underground_cabins`
+
+Underground cabins and other cave buildings of Terralith, Subterrestrial and Philip's Ruins on one grid, about a third fewer than before, far fewer in lush caves (rates-and-groups #1, owner, 2026-12-29).
+
+Grid: spacing 6, separation 3 (members never start closer than 4 chunks = 64 blocks apart). At most 1 structure per 6 x 6 chunks anywhere.
+
+Capped (old combined density above the group grid): 69 biome(s), 32% of the group's area. Largest: `minecraft:lush_caves` 1 per 5 -> 6, `minecraft:dripstone_caves` 1 per 6 -> 7, `minecraft:forest` 1 per 6 -> 7, `minecraft:plains` 1 per 6 -> 7, `terralith:highlands` 1 per 5 -> 6, `minecraft:dark_forest` 1 per 6 -> 7.
+
+| Structure | Weight | Frequency | Mod default 1 per | New 1 per | Ratio | Note |
+|---|---|---|---|---|---|---|
+| `subterrestrial:deepslate_cabin` | 100 | 0.62 | 8 | 10 | 0.62 |  |
+| `terralith:underground/oak_cabin` | 1000 | 1.0 | 16 | 11 | 2.07 |  |
+| `terralith:underground/witch_hut` | 600 | 1.0 | 23 | 11 | 4.17 |  |
+| `terralith:underground/sunken_tower` | 500 | 1.0 | 22 | 14 | 2.33 |  |
+| `terralith:underground/giant_bee_hive` | 250 | 1.0 | 35 | 20 | 2.91 |  |
+| `terralith:underground/mining_outpost` | 48 | 1.0 | 13 | 11 | 1.31 |  |
+| `terralith:underground/old_refinery` | 22 | 1.0 | 18 | 17 | 1.11 |  |
+| `subterrestrial:default_cabin` | 140 | 1.0 | 8 | 8 | 1.04 |  |
+| `subterrestrial:jungle_cabin` | 800 | 1.0 | 7 | 10 | 0.47 |  |
+| `subterrestrial:desert_cabin` | 300 | 1.0 | 7 | 7 | 0.98 |  |
+| `subterrestrial:ice_cabin` | 1000 | 1.0 | 6 | 6 | 0.91 |  |
+| `subterrestrial:taiga_cabin` | 300 | 1.0 | 7 | 7 | 1.02 |  |
+| `subterrestrial:mesa_cabin` | 1000 | 1.0 | 6 | 6 | 0.94 |  |
+| `subterrestrial:ocean_cabin` | 60 | 1.0 | 10 | 10 | 1.04 |  |
+| `philipsruins:underground_structures` | 5 | 1.0 | 104 | 6 | 300.00 |  |
+
 ## Standalone sets (changed ones only)
 
 | Structure | Weight | Frequency | Mod default 1 per | New 1 per | Ratio | Note |
@@ -487,20 +533,8 @@ Capped (old combined density above the group grid): 8 biome(s), 100% of the grou
 | `minecraft:ruined_portal_nether` | 1 | 1.0 (off) | 40 | - | 0.00 |  |
 | `minecraft:stronghold` | 1 | 1.0 | - | - | - | blocked in code |
 | `nullscape:dragon_skeleton` | 1 | 1.0 | 22 | 25 | 0.75 |  |
-| `philipsruins:ancient_crypt` | 1 | 1.0 | 80 | 57 | 2.00 |  |
-| `philipsruins:ancient_dungeon` | 1 | 1.0 | 10 | 7 | 2.00 |  |
-| `philipsruins:antiquus_crypta` | 1 | 1.0 | 90 | 64 | 2.00 |  |
 | `philipsruins:end_ruins` | 1 | 1.0 | 49 | 35 | 2.00 |  |
 | `philipsruins:end_gate_fortress` | 1 | 1.0 | 49 | 35 | 2.00 |  |
 | `philipsruins:lost_soul_city` | 1 | 1.0 | 80 | 38 | 4.50 |  |
-| `philipsruins:bone_dungeon` | 1 | 0.29382 | 61 | 43 | 2.00 |  |
-| `philipsruins:underground_structures` | 1 | 0.9885 | 104 | 40 | 6.73 |  |
-| `philipsruins:sculk_dungeon` | 1 | 0.991 | 104 | 40 | 6.74 |  |
-| `terralith:underground/oak_cabin` | 11 | 1.0 | 16 | 4 | 13.44 |  |
-| `terralith:underground/giant_bee_hive` | 2 | 0.4261 | 35 | 15 | 5.73 |  |
-| `terralith:underground/mining_outpost` | 13 | 0.1097 | 13 | 11 | 1.47 |  |
-| `terralith:underground/old_refinery` | 5 | 0.0583 | 18 | 20 | 0.78 |  |
-| `terralith:underground/sunken_tower` | 5 | 0.4277 | 22 | 9 | 5.75 |  |
-| `terralith:underground/witch_hut` | 4 | 1.0 | 23 | 6 | 13.44 |  |
 | `unwrecked_ships:nether_ship` | 1 | 1.0 (off) | 60 | - | 0.00 |  |
 

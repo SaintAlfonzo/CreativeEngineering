@@ -59,8 +59,8 @@ public class FitTest {
 		String real = Files.readString(Path.of(args[0]));
 		StructureBiomeFits.stage(real);
 		var st = StructureBiomeFits.stagedForTest();
-		// 193: the balloon, sky temple and sky island joined land/open_sky (1.4.0 ruling B9)
-		check(st.structures().size() == 193 && st.fits().size() == 35, "real fits staged: " + st.structures().size() + " structures, " + st.fits().size() + " fits");
+		// 194: the balloon, sky temple and sky island joined land/open_sky (1.4.0 ruling B9), the underground bunker land/any/deep (L31)
+		check(st.structures().size() == 194 && st.fits().size() == 35, "real fits staged: " + st.structures().size() + " structures, " + st.fits().size() + " fits");
 		check(st.structures().get("towns_and_towers:village_mushroom_fields").equals(List.of("land/mushroom", "land")),
 				"mushroom village -> land/mushroom + land (was biome_merges.json)");
 		check(st.structures().get("creativeworldgen:sky_island").equals(List.of("land/open_sky"))
@@ -70,6 +70,8 @@ public class FitTest {
 		check(st.structures().get("betterdungeons:skeleton_dungeon").equals(List.of("land/any/deep", "land/any", "land"))
 				&& st.fits().get("land/any/deep").contains("terralith:cave/deep_caves"),
 				"skeleton dungeon -> land/any/deep (cave biomes) + land/any + land (structure_tuning.md 7.3.3)");
+		check(st.structures().get("underground_bunkers:underground_bunker").equals(List.of("land/any/deep", "land/any", "land")),
+				"underground bunker -> land/any/deep (its own list has no cave biome, so it never started)");
 		check(st.structures().get("mysticrift_pillagers_towers_aris:oak_wood_pillager_tower").equals(List.of("land/oak", "land")),
 				"oak tower -> land/oak + land (was tower/oak)");
 		check(st.structures().get("mysticrift_pillagers_towers_aris:end_pillager_tower").equals(List.of("land/end")),

@@ -27,7 +27,7 @@ import java.util.function.Predicate;
  * rules narrow that predicate for every structure a rule keeps out of some biomes, and a replacement taking
  * another structure's slot (worldgen/MetaSlots) also needs that structure's biomes.
  *
- * The generated start (slot 15, as in ChunkGeneratorEarthFillMixin) goes through the rules' surface check:
+ * The generated start (slot 15, as in ChunkGeneratorEarthFillMixin) goes through surface_min and the rules' surface check:
  * INVALID_START makes the pick fail the way a wrong-biome start does.
  */
 @Mixin(value = ChunkGenerator.class, remap = false)
@@ -47,7 +47,8 @@ public class ChunkGeneratorStructureBiomeRulesMixin {
 	private StructureStart creativeengineering$surfaceCheck(StructureStart start, StructureSet.StructureSelectionEntry entry,
 			StructureManager structureManager, RegistryAccess registryAccess, RandomState randomState,
 			StructureTemplateManager templateManager, long seed, ChunkAccess chunk) {
-		StructureStart out = StructureBiomeRules.surfaceCheck(start, entry.structure().value(), (ChunkGenerator) (Object) this, randomState, chunk);
+		StructureStart out = StructureBiomeRules.surfaceMin(start, entry.structure().value(), (ChunkGenerator) (Object) this, randomState, chunk);
+		out = StructureBiomeRules.surfaceCheck(out, entry.structure().value(), (ChunkGenerator) (Object) this, randomState, chunk);
 		if (out != start && start.isValid() && !out.isValid()) LocateStats.reject(entry.structure().value(), chunk.getPos(), LocateStats.Reason.SURFACE_CHECK);
 		return out;
 	}

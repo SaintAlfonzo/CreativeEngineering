@@ -23,6 +23,9 @@
 // A rule's optional surface_check tag: those structures (dungeons with a staircase to the surface) also may not start
 // where the surface above them is one of the rule's biomes or under water (Creative Common checks the noise surface).
 //
+// SURFACE MIN (surface_min in structure_groups.json, {"structure id": {y, note}}): the structure only starts where the ground
+// above it is at y or higher (the underground bunker: high terrain). Same Java class; its slot goes to the group's next pick.
+//
 // BIOME FITS (biome_fits.json): a fit is a biome list and the structure tag of the same name (land/oak). A structure
 // in the tag spawns in its fit's biomes plus every parent fit's (land/oak: land/oak + land), never a sibling's, in
 // place of its mod's own list. Each fit is also added as the real biome tag and structure tag creativeworldgen:<fit>
@@ -414,6 +417,20 @@
 			}
 			out[name] = { biomes: r.biomes.slice(), allow: Object.keys(tagMembers[r.allow.substring(1)]).sort(), tag: r.allow, note: r.note,
 				surface: surface, surfaceTag: r.surface_check }
+		})
+		return out
+	}
+
+	// surface_min -> { structure id: least ground y }; problems go to errors
+	function planSurfaceMin(minDoc, allIds, absentIds, errors) {
+		var out = {}
+		Object.keys(minDoc).sort().forEach(function (id) {
+			var where = 'structure_groups.json surface_min.' + id
+			var m = minDoc[id]
+			if (absentIds[id]) return
+			if (allIds.indexOf(id) < 0) return errors.push(where + ': unknown structure')
+			if (!m || typeof m !== 'object' || !isInt(m.y) || m.y < -64 || m.y > 320) return errors.push(where + '.y must be a whole number from -64 to 320')
+			out[id] = m.y
 		})
 		return out
 	}
@@ -939,6 +956,7 @@
 		})
 		if (!support.ok && metaPlans.length) warnings.push('meta structures not built: ' + support.why + '; their group slots go to the other members')
 		var biomeRules = planBiomeRules(doc.biome_rules || {}, tagDefs, tagMembers, errors)
+		var surfaceMin = planSurfaceMin(doc.surface_min || {}, allIds, gate.absentIds, errors)
 		var fitsDoc = readJson(FITS_PATH)
 		if (!fitsDoc) warnings.push('could not read ' + FITS_PATH + ': no biome fits')
 		var biomeFits = planBiomeFits((fitsDoc && fitsDoc.fits) || {}, tagDefs, tagMembers, errors, warnings)
@@ -1149,8 +1167,9 @@
 			replacements: replacements,
 			priority: priority,
 			biomeRules: biomeRules,
+			surfaceMin: surfaceMin,
 			biomeFits: biomeFits,
-			report: buildReport(groupPlans, setPlans, biomeRules, biomeFits, tagDefs, tagMembers, allIds, warnings, freqCount, metaPlans, owner, priority, test),
+			report: buildReport(groupPlans, setPlans, biomeRules, surfaceMin, biomeFits, tagDefs, tagMembers, allIds, warnings, freqCount, metaPlans, owner, priority, test),
 			warnings: warnings,
 			summary: (settings.groups ? '' : 'GROUPS OFF, ') + (test && test.applied.length ? 'TEST OVERRIDES (' + test.applied.length + '), ' : '') + (density !== 1 ? 'DEBUG density x' + density + ', ' : '')
 				+ groupPlans.length + ' groups, ' + Object.keys(files).length + ' structure_sets written ('
@@ -1196,7 +1215,7 @@
 		return parts.join(', ')
 	}
 
-	function buildReport(groupPlans, setPlans, biomeRules, biomeFits, tagDefs, tagMembers, allIds, warnings, freqCount, metaPlans, owner, priority, test) {
+	function buildReport(groupPlans, setPlans, biomeRules, surfaceMin, biomeFits, tagDefs, tagMembers, allIds, warnings, freqCount, metaPlans, owner, priority, test) {
 		var lines = []
 		var out = function (s) { lines.push(s) }
 		reportHeader(lines)
@@ -1237,6 +1256,10 @@
 			out('Biomes: ' + r.biomes.map(code).join(', ') + '. Allowed (`' + r.tag + '`, ' + r.allow.length + '): ' + r.allow.map(code).join(', '))
 			if (r.surface.length) out('Surface check (`' + r.surfaceTag + '`): ' + r.surface.map(code).join(', ')
 				+ ' may not start where the surface above them is in these biomes or under water.')
+			out('')
+		})
+		Object.keys(surfaceMin).forEach(function (id) {
+			out('Surface minimum: ' + code(id) + ' only starts where the ground above it is at y ' + surfaceMin[id] + ' or higher.')
 			out('')
 		})
 
@@ -1447,6 +1470,7 @@
 			PlacementPriority.stage('{}')
 			MetaSlots.stageReplacements('{}')
 			StructureBiomeRules.stage('{}')
+			StructureBiomeRules.stageSurfaceMin('{}')
 			StructureBiomeFits.stage('{}')
 			writeReport(buildErrorReport(result.title || 'Errors', result.errors))
 			return
@@ -1464,6 +1488,7 @@
 			if (result.biomeRules[name].surface.length) rules[name].surface_check = result.biomeRules[name].surface
 		})
 		StructureBiomeRules.stage(toJson(rules))
+		StructureBiomeRules.stageSurfaceMin(toJson(result.surfaceMin))
 		StructureBiomeFits.stage(toJson(fitStage(result.biomeFits)))
 		result.warnings.forEach(function (w) { console.warn(TAG + w) })
 		console.info(TAG + result.summary)

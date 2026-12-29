@@ -1793,10 +1793,11 @@
       ]
     },
     "land/any/deep": {
-      "note": "Biome fit: deep underground structures (YUNG's skeleton dungeon, Philip's bone dungeon), whose start height (y -50 to -30) is in a cave biome: the cave biomes plus every land/any biome. Spawn in the land/any/deep biomes. Real tag: creativeworldgen:land/any/deep.",
+      "note": "Biome fit: deep underground structures (YUNG's skeleton dungeon, Philip's bone dungeon, the underground bunker), whose start height (y -50 to -20) is in a cave biome: the cave biomes plus every land/any biome. Spawn in the land/any/deep biomes. Real tag: creativeworldgen:land/any/deep.",
       "values": [
         "betterdungeons:skeleton_dungeon",
-        "philipsruins:bone_dungeon"
+        "philipsruins:bone_dungeon",
+        "underground_bunkers:underground_bunker"
       ]
     },
     "land/sky": {
@@ -2153,6 +2154,24 @@
       "note": "Biome fit: Nether wastes and basalt deltas. Philip's blackstone Nether ruin, moved from the Overworld 2026-11-02. Real tag: creativeworldgen:nether/wastes.",
       "values": [
         "philipsruins:start_nether_ruin"
+      ]
+    },
+    "group/underground_dungeons": {
+      "note": "Underground dungeons of every mod on one grid, about a third fewer than before; the rare ones keep their rate. Weights are set so that measured starts match (rates-and-groups #1, owner, 2026-12-29).",
+      "values": [
+        "betterdungeons:skeleton_dungeon",
+        "betterdungeons:small_dungeon",
+        "#dungeon/underground_modded",
+        "underground_bunkers:underground_bunker"
+      ]
+    },
+    "group/underground_cabins": {
+      "note": "Underground cabins and other cave buildings of Terralith, Subterrestrial and Philip's Ruins on one grid, about a third fewer than before, far fewer in lush caves (rates-and-groups #1, owner, 2026-12-29).",
+      "values": [
+        "#type/underground",
+        "!minecraft:buried_treasure",
+        "!farmers_structures:ratatouilles",
+        "!farmers_structures:squids"
       ]
     }
   }
