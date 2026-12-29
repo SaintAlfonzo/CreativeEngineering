@@ -180,6 +180,18 @@ with tempfile.TemporaryDirectory() as t:
 		notices = f.read()
 	ok('every shared pack has its license notice', all(p in notices for p in settings['may_share']))
 
+	rows = pp.read_list(os.path.join(amp.HERE, 'test_pack.csv'))
+	ok('test list has both sides and no file twice', {r['side'] for r in rows} == {'both', 'client'}
+	   and len({r['file'] for r in rows}) == len(rows))
+	refuses('a listed jar that is not there', 'neither', pp.listed_jar, 'no-such.jar')
+	listing = os.path.join(t, 'list.csv')
+	with open(listing, 'w') as f:
+		f.write('file,side,group\n../x.jar,both,x\n')
+	refuses('a path in the list', 'every row needs', pp.read_list, listing)
+	refuses('a test pack with the real key', 'real version history', pp.publish,
+			os.path.abspath(os.path.expanduser('~/ce_publish')), site, None, True, listing) if os.path.isfile(
+				pp.key_paths(os.path.expanduser('~/ce_publish'))[1]) else None
+
 	out = os.path.join(t, 'starter.zip')
 	build_starter_zip.build(home, out)
 	first = amp.file_hash(out)

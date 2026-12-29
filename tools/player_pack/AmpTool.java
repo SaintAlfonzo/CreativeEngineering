@@ -4,6 +4,7 @@ import java.nio.file.Path;
 import java.util.function.Supplier;
 
 import pl.skidam.automodpack_core.config.ClientConfigJsons.ClientConfigFieldsV3;
+import pl.skidam.automodpack_core.config.ServerConfigJsons.ServerConfigFieldsV3;
 import pl.skidam.automodpack_core.config.TomlConfigs;
 import pl.skidam.automodpack_core.signing.HeadSignature;
 import pl.skidam.automodpack_core.signing.SigningKeyStore;
@@ -40,6 +41,13 @@ public final class AmpTool {
 				System.out.printf("update-selected-modpack-on-launch=%s self-updater=%s sync-automodpack-version=%s sync-versions=%s "
 						+ "share-generated-modpack=%s%n", c.updateSelectedModpackOnLaunch, c.selfUpdater, c.syncAutoModpackVersion,
 						c.syncVersions, c.shareGeneratedModpack);
+			}
+			case "server-config" -> {
+				Supplier<ServerConfigFieldsV3> none = () -> { throw new IllegalStateException("missing " + args[1]); };
+				ServerConfigFieldsV3 c = TomlConfigs.readOrCreate(Path.of(args[1]), ServerConfigFieldsV3.class, none);
+				System.out.printf("modpack-host=%s generate=%s require=%s self-updater=%s mode=%s host=%s port=%d validate=%s%n",
+						c.modpackHost, c.generateModpackOnStart, c.requireAutoModpack, c.selfUpdater, c.connectionMode,
+						c.advertisedEndpointHost, c.advertisedEndpointPort, c.validateSecrets);
 			}
 			default -> throw new IllegalArgumentException(args[0]);
 		}

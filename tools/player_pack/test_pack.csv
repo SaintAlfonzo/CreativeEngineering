@@ -1,0 +1,22 @@
+file,side,group
+architectury-6.6.92-forge.jar,both,library
+cloth-config-8.3.134-forge.jar,both,library
+Bookshelf-Forge-1.19.2-16.3.20.jar,both,library
+CreativeCore_FORGE_v2.11.28_mc1.19.2.jar,both,library
+PuzzlesLib-v4.4.3-1.19.2-Forge.jar,both,library
+balm-forge-1.19.2-4.6.0.jar,both,library
+curios-forge-1.19.2-5.1.6.4.jar,both,library
+badpackets-forge-0.2.3.jar,both,library
+kotlinforforge-3.12.0-all.jar,both,library
+jei-1.19.2-forge-11.8.1.1034.jar,both,basic
+wthit-1.19.2-forge-5.36.1.jar,both,basic
+appleskin-forge-mc1.19-2.4.2.jar,both,basic
+Clumps-forge-1.19.2-9.0.0+14.jar,both,basic
+packetfixer-3.3.2-1.18-1.20.4-merged.jar,both,basic
+ferritecore-5.0.3-forge.jar,both,basic
+MouseTweaks-forge-mc1.19-2.23.jar,client,client only
+Controlling-forge-1.19.2-10.0+7.jar,client,client only
+rubidium-mc1.19.2-0.6.2c.jar,client,client only
+roomForTwo-0.2.0-ce-19.2-01.jar,both,hosted by the site
+ElytraBombing-Forge-1.19.2-1.0.0.jar,both,browser download
+nock_enough_arrows-1.19.2-1.2.0.jar,both,browser download

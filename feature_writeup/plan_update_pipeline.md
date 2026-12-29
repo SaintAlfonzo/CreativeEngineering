@@ -287,7 +287,7 @@ before mods load.
    (blocked CurseForge files through the browser).
 3. Player closes the game and starts it again, then joins.
 
-## Small test pack (planned 2026-12-29; not built)
+## Small test pack (server payload and publish option built 2026-12-29; not run)
 
 Owner: "build a plan to build a small pack instance that i can test the AMP pipeline on my server", with the resource
 packs and some basic mods, to see whether the transfer works. It comes before the 1.4.0 trial (R42) and replaces none
@@ -297,7 +297,7 @@ of it.
 names the download address -> signed pack on the GitHub Pages site -> files from Modrinth, CurseForge, the site and the
 browser -> restart -> join.
 
-**Pack (client side):** 21 mods, the 28 resource packs (12 MB), the `options.txt` that switches them on, the license
+**Pack (client side):** 21 mods ([test_pack.csv](../tools/player_pack/test_pack.csv)), the 16 switched-on resource packs, the `options.txt` that switches them on, the license
 notice. No configs, scripts or own content mods.
 
 | Group | Mods | Also on the server |
@@ -310,12 +310,17 @@ notice. No configs, scripts or own content mods.
 
 The two resource packs of D36 also open in the browser: 4 browser downloads.
 
-**Build (agent):**
+**Built:**
 
-1. `publish_pack.py publish --list tools/player_pack/test_pack.txt`: publishes only the listed mods and the resource
-   packs, with the same signing, checks and typed confirmation as a version. Offline test added.
-2. A server folder outside the instance: Forge 43.3.9, the "also on the server" mods, the AutoModpack jar,
-   `server.toml` from [automodpack_audit.md](automodpack_audit.md), a new world.
+- `publish_pack.py --home ~/ce_publish_test publish --list tools/player_pack/test_pack.csv` publishes the listed mods
+  and the resource packs, with the same signing, checks and typed confirmation as a version. It refuses the real key's
+  folder. A resource pack switched on in `options.txt` but missing from `resourcepacks/` is left out and named (now:
+  `Copycat Framed Block.zip`).
+- `build_test_server.py` writes `~/ce_publish_test/out/CreativeEngineering2-test-server.zip` (153 MB): Forge 43.3.9
+  installed by Forge's installer, 18 mods, AutoModpack rc.11, `server.toml` (read back by AutoModpack), 4 GB memory.
+  No world, key or `eula.txt`.
+- Checked 2026-12-29: publish test 36/36; dry run without push: 39 files, 7 (2 MB) from the site, 4 browser downloads.
+  Neither the server nor a join has been run.
 
 **Run (owner):** `init` and `publish` in your terminal; start the server; join from the imported instance with the
 invite; accept, finish the browser downloads, restart, join.
@@ -329,7 +334,7 @@ invite; accept, finish the browser downloads, restart, join.
 - a key or resolution changed by the player stays after that update.
 
 **Afterwards:** the test files are removed from the site before 1.4.0 is published, and the test instance is deleted.
-Where the server runs and which key signs: D37, D38.
+The server runs on another machine (R51), and a throwaway key signs (R52).
 
 ## Review for holes (2026-12-28; AutoModpack rc.11 source and docs, our code; nothing run)
 
@@ -440,6 +445,8 @@ whose proxy may drop login messages.
 | R48 | D35 "Draft after the trial" | The landing page is written from what the trial showed; it goes live only after the cleanup (R30) | 2026-12-29 | prompt 2026-12-29 |
 | R49 | D36 "Keep both" | `Golden crit.zip` and `create_style_pretty_fluid_pipes.zip` stay in the player pack: 11 browser downloads | 2026-12-29 | prompt 2026-12-29 |
 | R50 | D34 "use an engineers gui treated wood background, crop it so its only wood planks, and pute the game icon inthe middle, show me previews"; then "between b and c" | The card is Engineers GUIs wood planks at 4x with the 128 px game icon in the middle ([card.png](../tools/player_pack/card.png)) | 2026-12-29 | prompt and chat 2026-12-29 |
+| R51 | D37 "another machine, build me a deploy payload for the server from a fresh 1.19.2 forge instance" | The test server runs on another machine, from a zip built here on a new Forge install | 2026-12-29 | prompt 2026-12-29 |
+| R52 | D38 "Throwaway key (Recommended)" | The test is signed with a key in `~/ce_publish_test`; the real key and its version history stay unused | 2026-12-29 | prompt 2026-12-29 |
 
 ## Order
 
@@ -515,6 +522,7 @@ whose proxy may drop login messages.
 - 2026-12-29: site repository live with a placeholder page; publish script and starter zip built (steps 6, 7); D28 opened (two resource packs whose copies here match no CurseForge file).
 - 2026-12-29: the two resource packs of D28 compared with their CurseForge files: one file differs in each, both on purpose (R40).
 - 2026-12-29: D28 answered (R41); license notice added to the published pack.
+- 2026-12-29: test server payload and `--list` publishing built (R51, R52).
 - 2026-12-29: small test pack planned (section above); D37, D38 opened. Starter zip release `starter-test-1` published by
   the owner; its download matches the built zip.
 - 2026-12-29: owner asked for an import test up to AutoModpack before the 1.4.0 content is complete (starter zip only, no signed pack).

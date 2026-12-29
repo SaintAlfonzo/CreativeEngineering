@@ -18,6 +18,12 @@
   "resourcepacks/Create Tweaks Compats.zip": "MIT (owner, 2026-12-29); notice in resource_pack_notices.txt",
   "resourcepacks/Engineers_GUIs_1.18.2_v.01.0.zip": "MIT (owner, 2026-12-29); notice in resource_pack_notices.txt"
  },
+ "test_server": {
+  "minecraft": "1.19.2",
+  "forge": "43.3.9",
+  "installer_sha1": "1840076543c34038953af08d84a4dd9236692c7d",
+  "max_memory_mb": 4096
+ },
  "starter": {
   "zip_name": "CreativeEngineering2-starter.zip",
   "instance_name": "Creative Engineering 2",

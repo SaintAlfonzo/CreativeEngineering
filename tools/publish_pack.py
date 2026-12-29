@@ -6,6 +6,8 @@
   python3 tools/publish_pack.py init                      once: create the signing key, protected by your password
   python3 tools/publish_pack.py publish --version 1.4.0   build, sign, show the changes, ask, push
   python3 tools/publish_pack.py publish --working-tree --no-push    the same on the current files, never pushed
+  python3 tools/publish_pack.py --home ~/ce_publish_test publish --list tools/player_pack/test_pack.csv
+                                                          a small test pack, signed by a throwaway key
   python3 tools/publish_pack.py verify                    check the live site, 10 minutes after a publish
   python3 tools/publish_pack.py invite <server address>   the address players add (last step of server setup)
 
@@ -21,6 +23,7 @@ work/ (AutoModpack's version journal: back it up too), data/, cache/, out/.
 """
 import argparse
 import contextlib
+import csv
 import fcntl
 import getpass
 import gzip
@@ -279,6 +282,45 @@ def working_tree(folder):
 	return record, {t: (files[c][rel], file_hash(files[c][rel])) for t, (c, rel, _) in client_files(record).items()}
 
 
+def read_list(path):
+	"""Rows of a mod list such as test_pack.csv: file (a jar in mods/ or client_mods/), side (both, client), group."""
+	with open(path, encoding='utf8', newline='') as f:
+		rows = list(csv.DictReader(f))
+	bad = [r for r in rows if r.get('side') not in ('both', 'client') or os.path.basename(r.get('file') or '') != r.get('file')]
+	if bad or not rows:
+		raise Stop(f'{path}: every row needs a jar file name and side "both" or "client"; bad: {bad[:3]}')
+	return rows
+
+
+def listed_jar(name):
+	for folder in ('mods', 'client_mods'):
+		path = os.path.join(ROOT, folder, name)
+		if os.path.isfile(path):
+			return path
+	raise Stop(f'{name} is in the list but in neither mods/ nor client_mods/')
+
+
+def listed_pack(path):
+	"""A small test pack: the listed mods and the switched-on resource packs, no configs or scripts."""
+	import build_deploy as bd
+	mods = {row['file']: listed_jar(row['file']) for row in read_list(path)}
+	enabled, _ = bd.enabled_resource_packs()
+	found = {f'mods/{name}': (source, file_hash(source)) for name, source in mods.items()}
+	for entry in enabled:
+		if entry.startswith('file/') and not bd.players_own_pack(entry):
+			source = os.path.join(ROOT, 'resourcepacks', entry[len('file/'):])
+			if os.path.isdir(source):
+				raise Stop(f'{source}: a resource pack that is a folder; only zip files can go in the pack')
+			if not os.path.isfile(source):   # the game ignores a missing pack too
+				print(f'switched on in options.txt but not in resourcepacks/, left out: {entry[len("file/"):]}')
+				enabled = [p for p in enabled if p != entry]
+				continue
+			target = f'resourcepacks/{entry[len("file/"):]}'
+			if target not in amp.settings()['leave_out']:
+				found[target] = (source, file_hash(source))
+	return {'resourcePackOrder': enabled, 'stamps': bd.jar_stamps({'mods': mods})}, found
+
+
 def options_txt(record):
 	"""Partial options.txt that switches the pack's resource packs on; merged into the player's own file."""
 	import build_deploy as bd
@@ -500,15 +542,21 @@ def update_site(home, site, export, hosted):
 		raise Stop(f'the site would be {total / 1e6:.0f} MB; GitHub Pages allows 1 GB. Nothing was pushed.')
 
 
-def publish(home, site, version, push):
+def publish(home, site, version, push, listing=None):
 	remote = amp.settings()['site']['remote']
+	if listing and push and home == os.path.abspath(os.path.expanduser('~/ce_publish')):
+		raise Stop('a test pack must not start the real version history: use --home ~/ce_publish_test')
+	label = 'test' if listing else version or 'trial'
 	recorded_fingerprint(home)
 	if push:
 		check_site(site, remote)
 	with tempfile.TemporaryDirectory(prefix='ce-pack-') as folder:
 		print('collecting the files...')
-		record, found = staged_version(version, folder) if version else working_tree(folder)
-		want = stage(home, found, options_txt(record), version or 'trial')
+		if listing:
+			record, found = listed_pack(listing)
+		else:
+			record, found = staged_version(version, folder) if version else working_tree(folder)
+		want = stage(home, found, options_txt(record), label)
 	password = ask_password('Password for the signing key: ')
 	print('building and signing (looks every mod up on Modrinth and CurseForge)...')
 	export = sign(home, password)
@@ -521,14 +569,14 @@ def publish(home, site, version, push):
 		print(f'\nNot pushed. The signed export is in {export}')
 		return
 	check_history(site, export)
-	answer = f'publish {version}'
+	answer = f'publish {label}'
 	if input(f'\nEveryone with the invite gets this. Type "{answer}" to push it, anything else to stop: ').strip() != answer:
 		raise Stop('stopped; nothing was pushed')
 	update_site(home, site, export, hosted)
 	git(site, 'add', '-A', '--', *DOCUMENTS, 'objects', '.nojekyll')
-	git(site, 'commit', '--quiet', '-m', f'Pack {version}')
+	git(site, 'commit', '--quiet', '-m', f'Pack {label}')
 	git(site, 'push', '--quiet', 'origin', 'main')
-	print(f'pushed {version}. GitHub keeps old copies for 10 minutes: then run "publish_pack.py verify" and start the server.')
+	print(f'pushed {label}. GitHub keeps old copies for 10 minutes: then run "publish_pack.py verify" and start the server.')
 
 
 def fetch(url):
@@ -569,13 +617,14 @@ def main():
 	p = sub.add_parser('publish', help='build, sign, show, ask, push')
 	p.add_argument('--version', help='a version staged with build_deploy.py')
 	p.add_argument('--working-tree', action='store_true', help='the current files instead; needs --no-push')
+	p.add_argument('--list', help='a small test pack: the mods of this CSV list and the resource packs')
 	p.add_argument('--no-push', action='store_true', help='stop after the signed export')
 	sub.add_parser('verify', help='check the live site')
 	p = sub.add_parser('invite', help='the address players add')
 	p.add_argument('address')
 	args = ap.parse_args()
-	if args.command == 'publish' and bool(args.version) == args.working_tree:
-		ap.error('publish needs --version, or --working-tree with --no-push')
+	if args.command == 'publish' and sum(map(bool, (args.version, args.working_tree, args.list))) != 1:
+		ap.error('publish needs one of --version, --list, or --working-tree with --no-push')
 	if args.command == 'publish' and args.working_tree and not args.no_push:
 		ap.error('--working-tree is for trials only: add --no-push')
 
@@ -595,7 +644,7 @@ def main():
 			if args.command == 'init':
 				init(home)
 			elif args.command == 'publish':
-				publish(home, site, args.version, not args.no_push)
+				publish(home, site, args.version, not args.no_push, args.list)
 			elif args.command == 'verify':
 				verify(home, site)
 			else:
