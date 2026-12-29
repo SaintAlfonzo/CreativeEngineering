@@ -119,6 +119,9 @@ apart): something near that bot; SQ-GLD-03 reruns on a fresh bot.
 Right-click eats a slice even when not hungry (no hunger check, unlike vanilla cake). Golden slice: 4 hunger, 1.2
 saturation, Regeneration II 5 s, **Absorption II** 2 min (the item foods give Absorption I). Enchanted slice: 8 hunger,
 8.0 saturation, Regeneration II 20 s, Resistance I and Fire Resistance 5 min, Absorption IV 2 min. Seven slices.
+Cake slices (1.4.0, ruling B147 of the build plan): `goldenfood:golden_cake_slice` and `enchanted_golden_cake_slice`,
+with stand-in art. A knife on the Cutting Board cuts a whole cake into 7, 7 slices craft it back, and a knife on a placed
+cake gives one; a slice gives the bite's food and effects. Test GLD-19.
 Candles: since 2026-11-03 (plan_scratch_bugfix_1103 7.2) a candle does nothing on a golden or enchanted golden cake
 (`GoldenCakeBlock.use` passes; candle kept, cake unchanged). Upstream turned an uneaten golden cake into a **vanilla**
 candle cake (the golden cake lost). The golden cakes join the candle integration with every cake, TODO
@@ -246,6 +249,7 @@ Drafted rows, linted and dry-run only; none has run. Boot groups, setup and rigs
 [draft READMEs](todo/build_1_4_0/tests_draft/README.md) of steps 1 to 6. Each line names its draft batch, which holds the setup.
 
 - [ ] **GLD-18:** ([f_food.qb](todo/build_1_4_0/tests_draft/f_food.qb)) Golden and Gilded Cake slices: 4 and 8 hunger, the sweets' effects, also at full hunger; golden food eaten at full hunger. Action: a bot at 4 hunger eats a slice of each placed cake; at 20 hunger a second slice of each, a Golden Apple, a Golden Nutritional Bar and, as control, bread. Expected: food 8 and 12; Regeneration II 5 s, Speed II 15 s, Nourishment 30 s, then III 20 s, III 60 s, 60 s; two bites gone from each cake; apple and bar eaten at 20 hunger, bread not; no Absorption, Resistance or Fire Resistance.
+- [ ] **GLD-19:** ([n_step7bcd.qb](../tools/scratch_query/batches/r1228b/n_step7bcd.qb)) Golden cakes: seven slices on the Cutting Board and back; the slice gives the bite's food and effects.
 
 ## 9. Buff family plan (owner draft, scratchpad 2026-11-13, NOT built)
 

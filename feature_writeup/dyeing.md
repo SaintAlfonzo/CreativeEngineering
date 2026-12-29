@@ -124,7 +124,7 @@ Colored families that are not Moonlight color sets (the color sits in the middle
 | Create nixie tubes | 15 + orange | Create's own dye (D2), no soap | soap only (2.4) |
 | Create D&D blueprint blocks | 14 | short set | yes if the base exists |
 | Create Deco placards | 15 | holds an item, so likely a block entity (not read) | yes, needs carry-over |
-| Dave's Building gilded boilers | 14 | short set | yes |
+| Dave's Building gilded boilers | 16 (was 14: red and black are registered as `guilded`, mapped since 1.4.0) | full set | yes |
 | Dustrial Decor neon lights | 8 | short set | dye within the 8 only |
 | Lightman's Currency vending machines, large vending machines, freezers, card displays (13 woods) | 15 each | block entity with stock | no (stock loss risk), or with carry-over |
 
@@ -183,7 +183,7 @@ becomes, `BlockOwners` who may do it, `BlockSwap` changes it. One dye or one soa
 The client shows the new color when the server answers. Dye also works on the undyed block of a family.
 
 **Who may.** A claim or another owner's block (FTB Chunks, SecurityCraft, another player's trader) refuses dye and soap:
-nothing changes, nothing is used. Lightman's machines ask for the trader's `editSettings` right. Sharestones follow
+nothing changes, nothing is used. Lightman's machines ask for the trader's `editSettings` right. Sharestones are not dyed in the world (3.1); their breaking and naming follow
 Waystones (`restrictRenameToOwner = false` in this pack: anyone).
 
 ### 3.1 Off
@@ -192,6 +192,7 @@ Waystones (`restrictRenameToOwner = false` in this pack: anyone).
 |---|---|
 | Colored Water fluid block and cauldrons | no in-world dye (`#creativecompat:no_world_dye`) |
 | Botania flowers, mushrooms, petal blocks, floating flowers | neither dye nor soap (`no_world_dye`, `no_soap_wash`) |
+| Sharestones | neither dye nor soap on a placed one (B144, `SwapExtras.before`: Waystones keeps a sharestone's color in its own list); dye the item |
 | Canvas signs | dye colors the text only; soap makes a plain sign and keeps the text |
 | Banners and flags with a pattern | neither dye nor soap in the world; the crafting table recipes work on any banner |
 | Water on belts, water bucket on CC: Tweaked turtles | no longer washes the color off; soap does |
@@ -202,7 +203,7 @@ Waystones (`restrictRenameToOwner = false` in this pack: anyone).
 ### 3.2 Contents
 
 A block with a block entity takes part only when it is in `#creativecompat:world_dye_keeps_data`
-(`kubejs/data/creativecompat/kubejs/tags/blocktags.js`): shulker boxes, sacks, presents, sharestones, wells, silt and
+(`kubejs/data/creativecompat/kubejs/tags/blocktags.js`): shulker boxes, sacks, presents, sharestones (listed, but refused in the world, 3.1), wells, silt and
 botany pots, campfires (vanilla, soul, tinted), banners and flags, ProjectRed lamps, pet beds, Framed glass doors,
 toolboxes, valve handles, placards, canvas signs, Lightman's vending machines, freezers and card displays.
 
@@ -213,7 +214,7 @@ toolboxes, valve handles, placards, canvas signs, Lightman's vending machines, f
   (`BlockSwap.mayGo`). A dyed campfire burns without end; soap gives a plain campfire with a full burn time (in this pack
   every campfire burns without end).
 - All parts of a block change together; if the level refuses one part, all are put back.
-- Trader stock, trades, money, owner and number stay; a sharestone keeps name, owner and id and links to its new color.
+- Trader stock, trades, money, owner and number stay.
 
 **Other mods' own dyeing** is stopped where it gave free dye or ignored claims: Tinted Campfires' click listener
 (`TintedCampfiresNoOwnDyeMixin`), Create toolboxes, valve handles and seats (`CreateNoFreeDyeMixin`). Create sails still
@@ -340,7 +341,7 @@ Drafted rows, linted and dry-run only; none has run. Boot groups, setup and rigs
 - [ ] **DY-25:** ([l_dyeing_server.qb](todo/build_1_4_0/tests_draft/l_dyeing_server.qb)) Banners and flags: plain ones take dye and soap in every form; one with a pattern takes neither and keeps its pattern. Action: a standing, wall and ceiling banner and a flag, all red without pattern, get blue dye and soap; a red standing banner and a red flag with a white stripe get both. Expected: plain: blue, then white, 1 item each; patterned: nothing changes, nothing used, Patterns still there.
 - [ ] **DY-26:** ([l_dyeing_server.qb](todo/build_1_4_0/tests_draft/l_dyeing_server.qb)) Families and own-color blocks that were only read: lamps, chiseled bricks, blueprints, boilers, neon, cauldrons, large pet beds; Rails, Pneumatic, framed target, turtle and fridge give their first look back with soap. Action: 9 blocks get blue dye and soap, the boiler and the neon also a color they do not have; a large pet bed one click of each; 12 blocks with a color of their own are placed, dyed by their mod, soaped twice; a dyed turtle gets a water bucket. Expected: the 9 as listed (glazed terracotta, blueprints and neon take no soap, the flower neither, the cauldron no dye); the pet bed changes all 4 parts; adapt lines dyed=true back=true used=1 again=0 same_block=true; the fridge has_color=false; the turtle still red after the water.
 - [ ] **DY-27:** ([l_dyeing_server.qb](todo/build_1_4_0/tests_draft/l_dyeing_server.qb)) Soap on animals: an own wolf's, cat's and shiba's collar goes back to red, a sheep to white; a stranger's pet stays. Action: blue collars on a wolf, a cat and a shiba, tamed by bot 1; bot 2 uses soap on each, then bot 1 twice; bot 2 soaps a red sheep twice. Expected: stranger: blue, used=0; owner: red, used=1, the second time used=0; sheep: white, used=1, then used=0.
-- [ ] **DY-28:** ([l_dyeing_server.qb](todo/build_1_4_0/tests_draft/l_dyeing_server.qb)) A dyed sharestone links to its new color and keeps name, id and owner, also after a reload; a mossy waystone soaped from either half stays the same waystone. Action: two sharestones, a plain and a red one, get names; red dye on the plain one, blue on its upper half, area unloaded and loaded, soap; the list of each color is read after every step; two named mossy waystones get soap on the lower and on the upper half. Expected: dyStoneA is listed under red, then blue, then plain, and only there; both halves show the same type, name, id and owner before and after; the waystones are waystones:waystone on both halves with name and id as before.
-- [ ] **CQ-DY-29** ([l_client.qb](todo/build_1_4_0/tests_draft/l_client.qb)): Dyed and soaped blocks as a client draws them: color on all parts, contents still shown. Action: fourteen filled blocks in two rows, one shot as placed, one after lime dye, one after soap; a close shot of campfire, placard, banner and sharestone each time. Expected: every click ok=true. LOOK: in the dyed shots every block is lime on all its parts, in the soaped ones back to the plain look; beef on the fire, the sword on the placard, the goods in the machine and freezer windows, the water in the well and the stone above the sharestone are there in all of them.
+- [ ] **DY-28:** ([l_dyeing_server.qb](../tools/scratch_query/batches/r1228b/l_dyeing_server.qb)) Dye and soap leave a placed sharestone alone (B144); a mossy waystone soaped from either half stays the same waystone. Action: two sharestones, a plain and a red one, get names; red and blue dye on the plain one, soap on the red one, on both halves; two named mossy waystones get soap on the lower and on the upper half. Expected: the four clicks change nothing and use nothing, both stones stay in the list of their color; the waystones are waystones:waystone on both halves with name and id as before.
+- [ ] **CQ-DY-29** ([l_client.qb](todo/build_1_4_0/tests_draft/l_client.qb)): Dyed and soaped blocks as a client draws them: color on all parts, contents still shown. Action: fourteen filled blocks in two rows, one shot as placed, one after lime dye, one after soap; a close shot of campfire, placard, banner and sharestone each time. Expected: every click ok=true. LOOK: in the dyed shots every block but the sharestone is lime on all its parts and the sharestone unchanged, in the soaped shots they are plain again (the campfire was red and the pet bed red before); beef on the fire, the sword on the placard, the goods in the machine and freezer windows, the water in the well and the stone above the sharestone are there in all of them.
 - [ ] **CQ-DY-30** ([l_client.qb](todo/build_1_4_0/tests_draft/l_client.qb)): Dye and soap with the hand: the client shows the new color, one item is gone, the same dye again and a block that takes none do nothing. Action: lime dye, the same again (sneaking is not needed on wool), then soap on wool, a stocked sack and a toolbox; dye on a red vault and a vanilla bed is not used. Expected: after each click the block under the crosshair, as the client sees it, has the new id, and the hand holds one item less; no screen opens at a click that worked; the second click on lime wool leaves the count; vault and bed unchanged.
 - [ ] **CQ-DY-31** ([l_client.qb](todo/build_1_4_0/tests_draft/l_client.qb)): The screen of a sack, shulker box and toolbox stays open and right while somebody else dyes and soaps the block. Action: the client opens each block; a fake player dyes it blue, then soaps it; after each the first slot is read, then a stack is taken out with a shift-click. Expected: the same screen is still open, the slots show the same items; the taken stack is in the bag and not in the block after opening it again; the block behind the screen has its new color. LOOK: the sack and toolbox screens are drawn as before.

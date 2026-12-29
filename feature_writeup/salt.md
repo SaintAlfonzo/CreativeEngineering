@@ -228,12 +228,8 @@ worn and waxed stages and the placement hooks of 2026-11-17.
 
 Agent defaults: the tray takes no Rock Salt; waxing stays; a worn lick keeps its layers when broken; old licks come back full.
 
-Tests:
-
-- [ ] **HNH-104:** ([n_step7ef.qb](../tools/scratch_query/batches/r1228b/n_step7ef.qb)) recipe, refill by hand and dispenser, wax, drops, tray, plain Rock Salt Blocks.
-- [ ] **HNH-105:** four cows and a one-layer lick for 11000 ticks -> the tray is left, 1 Salt beside it, a Rock Salt Block next to them unchanged.
-- [ ] **SWP-33, SWP-34:** ([n_old_licks.qb](../tools/scratch_query/batches/r1228b/n_old_licks.qb)) the eight old blocks and seven old items load as Salt Licks.
-- [ ] **CQ-HNH-106:** ([n_client.qb](../tools/scratch_query/batches/r1228b/n_client.qb)) looks of the three heights and the tray.
+Tests: HNH-104, HNH-105 and CQ-HNH-106 in [hearth_and_harvest.md](hearth_and_harvest.md); the old blocks and items,
+SWP-33 and SWP-34, in [item_merges.md](item_merges.md).
 
 Retired with the old rules: SQ-SALT2-10, -11, -12 (lick part), -19 to -22, CQ-SALT2-02.
 

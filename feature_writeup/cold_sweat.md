@@ -381,7 +381,9 @@ the server) get no level effects, no temperature damage, no frost and no body cu
   Sprout's 15 s pull, Spicy and the waterskin's direct change stay. Tooltips: "When consumed: +15 body temp, up to 65
   (3:00)", "-15 body temp, down to 35 (3:00)", Soul Sprout "+/-10 body temp toward 67.5 (0:15)" in place of Cold Sweat's
   own line (`TempTooltips`, `SproutTooltip`; Cold Sweat writes its line at the LOWEST priority, so ours is registered
-  at LOWEST in client setup, after it). The `unit` setting's default is the 0 to 100 scale.
+  at LOWEST in client setup, after it). The `unit` setting's default is the 0 to 100 scale; since 1.4.0 the pack's
+  `config/creativeatmosphere-client.toml` sets `gaugeUnit = "PACK"`, so the gauge beside the hotbar shows 0 to 100 too
+  (ruling B146 of the build plan; it was Fahrenheit).
 - *Season and weather:* a 3-day gradient and a day and night fluctuation (share 0.25) in `[temperature.season]`
   (CS-138, CS-174, CS-196); rain or snow is `Precipitation`, one bool per column with fixed height snowlines, pits and cave
   values (CS-197, CS-214; [weather.md](weather.md), [creative_elements.md](creative_elements.md)); every thunderstorm that snows is a blizzard,

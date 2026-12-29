@@ -2,9 +2,12 @@
 // SQ-CC-10b / SQ-PSU-04 without the 60-120 s spawner wait: /zph <passes> runs that many passes of a FRESH vanilla
 // PhantomSpawner (nextTick 0, so each pass spawns at once) in the overworld with spawnEnemies on, and prints the
 // phantoms each pass made, the overworld players, their Phantom Bane state and time-since-rest stat.
+// /zph rest NAME TICKS sets that player's time-since-rest stat: Upgrade Aquatic lets no phantom keep a target that has
+// rested in the last 72000 ticks, and `time add` does not move the stat.
 // Common's PhantomSpawnerBaneSkipMixin and Better Beacons' mixin apply to these passes as to the real one.
 (() => {
 	const $ZPHArgs = Java.loadClass('com.mojang.brigadier.arguments.IntegerArgumentType')
+	const $ZPHStr = Java.loadClass('com.mojang.brigadier.arguments.StringArgumentType')
 	const $ZPHSpawner = Java.loadClass('net.minecraft.world.level.levelgen.PhantomSpawner')
 	const $ZPHStats = Java.loadClass('net.minecraft.stats.Stats')
 	const $ZPHReg = Java.loadClass('net.minecraftforge.registries.ForgeRegistries')
@@ -28,7 +31,15 @@
 	}
 	ServerEvents.commandRegistry(e => {
 		const { commands: C } = e
-		e.register(C.literal('zph').then(C.argument('n', $ZPHArgs.integer(1, 200))
+		e.register(C.literal('zph').then(C.literal('rest').then(C.argument('name', $ZPHStr.word()).then(C.argument('ticks', $ZPHArgs.integer(0))
+			.executes(ctx => {
+				try {
+					let p = ctx.source.server.getPlayerList().getPlayerByName($ZPHStr.getString(ctx, 'name')), st = $ZPHStats.CUSTOM.get($ZPHStats.TIME_SINCE_REST)
+					p.getStats().setValue(p, st, $ZPHArgs.getInteger(ctx, 'ticks'))
+					out('rest ' + p.getName().getString() + ' ' + p.getStats().getValue(st))
+				} catch (err) { out('error ' + err) }
+				return 1
+			})))).then(C.argument('n', $ZPHArgs.integer(1, 200))
 			.executes(ctx => { run(ctx.source.server, $ZPHArgs.getInteger(ctx, 'n')); return 1 })))
 	})
 })()

@@ -53,7 +53,7 @@ There is no variant field, no NBT and no data file. That is why More Mooblooms h
 | Attributes | `Cow.createAttributes()`: 10 HP, speed 0.2 | `BBEntityTypes.onEntityAttributes` |
 | Spawn rule | on ground, `MOTION_BLOCKING_NO_LEAVES`, `Animal::checkAnimalSpawnRules` (grass below, light) | `BBEntityTypes.registerEntitySpawns` |
 | Breeding | wheat (cow food). Offspring always `moobloom`. Cannot breed with a cow (vanilla `canMate` needs the same class) | `getBreedOffspring` |
-| Milking | bucket gives milk (inherited `Cow.mobInteract`) | vanilla |
+| Milking | since 1.4.0 a bucket or glass bottle gives the suspicious stew of its flower, from a limited store ([creative_delight_drinks.md](creative_delight_drinks.md) 11) | Creative Delight `farm/CowMilk` |
 | Model / texture | vanilla `CowModel` on its own layer `buzzier_bees:moobloom#main`; texture `buzzier_bees:textures/entity/cow/moobloom.png` | `MoobloomRenderer`, `BBModelLayers` |
 | Flowers on its back | 3 buttercup block models (2 on the back, 1 on the head), adults only, hidden when invisible | `MoobloomFlowerLayer` |
 | Spawn egg | `buzzier_bees:moobloom_spawn_egg`, colors `#DBA336` / `#DCDADC`; `i.moobloom_spawn_egg` | `BBItems` |

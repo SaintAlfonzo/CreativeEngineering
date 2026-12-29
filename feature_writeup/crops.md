@@ -691,7 +691,7 @@ in [crops_by_biome.md](crops_by_biome.md). Rates and tiers: [plan_food_farming.m
 | Blueberry | `cold grassy snowy` plus `skylands_winter` |  |
 | Sugar Cane | `beach !cold` or `swamp !cold` or `warm wet` | 1000 |
 | Sugar Cane (rivers) | `river !cold` | 83.3 |
-| Sugar Cane (jungle rivers) | `river !cold`, jungle within 32 blocks | +83.3 (167 with the river rule) |
+| Sugar Cane (jungle rivers) | `river !cold`, jungle river (below) | +83.3 (167 with the river rule) |
 | Tomato | `warm dry grassy` | 10 |
 | Cotton | `warm dry grassy` | 10 |
 | Sweet Potato | `warm dry grassy` | 10 |
@@ -699,7 +699,7 @@ in [crops_by_biome.md](crops_by_biome.md). Rates and tiers: [plan_food_farming.m
 | Mini Cantaloupe | `warm desert` or `warm badlands` | 14.1 |
 | Corn | `warm dry grassy` | 125 |
 | Rice | `warm wet !cliff` or `coastal !cold !cliff !mushroom` plus `skylands_summer` | 83.3 |
-| Rice (jungle rivers) | `river !cold`, jungle within 32 blocks | 167 |
+| Rice (jungle rivers) | `river !cold`, jungle river (below) | 167 |
 | Bell Pepper | `warm dry grassy` plus `skylands_summer` |  |
 | Giant Bell Peppers | `warm dry grassy` |  |
 | Coffee (Rustic Delight) | `warm dry grassy` |  |
@@ -740,8 +740,10 @@ in [crops_by_biome.md](crops_by_biome.md). Rates and tiers: [plan_food_farming.m
 - Morel, inky cap and the mushroom colonies are about 100 attempts per 1000 chunks of a biome, caves counted; rooted dirt
   patches in caves are 1 in 96 chunks; huge morel and huge inky cap 1 in 40.
 - **Jungle rivers.** Rivers are one biome everywhere, so sugar cane and rice use the placement modifier
-  `creativedelight:biome_nearby` (`crops/BiomeNearby`): a second sugar cane patch and the only river rice place where a
-  biome of `#minecraft:is_jungle` lies within 32 blocks. Cold rivers have neither. New chunks only.
+  `creativedelight:biome_nearby` (`crops/BiomeNearby`): a second sugar cane patch and the only river rice. Since 1.4.0
+  (ruling B138) they place where the chunk holds both a river and a jungle biome and the nearest land, by the river
+  weather's neighbor search (`seasons/NeighborBiomes`), is a jungle: where the weather is a jungle's (was any jungle
+  within 32 blocks). Cold rivers have neither. New chunks only.
 - **Gravel.** Wild cabbage, sea beet and turnip stand on gravel as well as sand and dirt; sugar cane stands on gravel with
   water beside it. Melons generate on mud.
 - **Mini pumpkin** patches lie beside pumpkins, 1 in 100 chunks.
@@ -945,6 +947,8 @@ grow more fruit on its other sides. Applies to every `AttachedStemBlock`: melon,
   fruits around). Stems from before the change load with all sides off: they keep pointing at their first fruit and
   their older extra fruits show unconnected; a mirrored or rotated structure keeps the sides as saved (only `facing`
   turns).
+- **Looks** (1.4.0, ruling B132): the cantaloupe stem and the mini pumpkin plant are recolored on the client from the
+  player's Fancy Crops copy, vanilla's look without one ([vintage_delight.md](vintage_delight.md) 4.0c).
 - **Mini fruits** (1.4.0): mini melon, mini pumpkin and mini cantaloupe give 4 servings on a cutting board, by hand or
   with a knife on the placed fruit, and 4 go back into one; their seeds swap 1:1 with the full fruit's in the crafting
   grid. Sliced blocks already placed keep working.
@@ -1108,10 +1112,13 @@ Findings (2026-10-30):
 - **Growth:** every growth check fires Forge's `CropGrowEvent.Pre`. Off: 25 % of checks refused (`offPenalty`).
   Fertile: 25 % of checks get a second random tick of the same block at the end of the level tick (`fertileBonus`), so
   the crop's own odds, light and soil still apply; the second tick never queues a third. Neutral and untyped: unchanged.
-  Bone meal is not limited (as before).
+  Bone meal is not limited by the season (below Y 48 see the next item).
 - **Deep crops** (1.4.0, `farming/crops #44`): in the Overworld a crop below Y 48 grows at half speed, also with crop
   seasons off (`[crop_seasons] deepPenalty`, `deepBelowY`). Nether, End, cave and mushroom crops, blocks without a crop
-  type, bone meal and growth that fires no crop event are not slowed. Test CR-126.
+  type and growth that fires no crop event are not slowed. Test CR-126.
+- **Bone meal down there** (ruling B137): it does nothing on those same crops below Y 48 (hand, Dispenser, Deployer;
+  `[crop_seasons] deepBoneMeal` false, `CropSeasons.onBonemealDeep`). Cave, mushroom, Nether and End crops and grass still
+  take it. Test CR-127.
 - **Calendar:** the column's biome after the pack's season types (rivers and beaches take the land's). Temperate, cold
   and untyped temperate biomes: the four seasons; frozen and permanent winter biomes and any spot too cold to rain count
   as winter; a permanent season as that season. Tropical, dry, arid and untyped tropical biomes: wet (Early, Mid, Late Wet)
@@ -1972,6 +1979,7 @@ Drafted rows, linted and dry-run only; none has run. Boot groups, setup and rigs
 - [ ] **CR-124:** ([f_world.qb](todo/build_1_4_0/tests_draft/f_world.qb)) Wild mini pumpkins, pineapples, and cliff cabbages, sea beets and turnips on gravel. Action: Chunky radius 320 in taiga, beach, granite cliffs and tropical jungle; the plants counted in the saved chunks, with the ground beside them. Expected: every count line ends in OK: each plant is there, some pineapples of the tropical jungle stand on sand and some cliff plants on gravel.
 - [ ] **CR-125:** ([f_client.qb](todo/build_1_4_0/tests_draft/f_client.qb)) Looks: the cantaloupe stem with 0 to 4 fruits. Action: a grown stem and four attached stems with one to four cantaloupes beside them. Expected: the four-fruit stem keeps all four sides; LOOK: one arm per fruit, new stem art without missing textures.
 - [ ] **CR-126:** ([h_engineering_server.qb](todo/build_1_4_0/tests_draft/h_engineering_server.qb)) Crops below Y 48 grow at half speed, also with crop seasons off; Nether Wart is not slowed. Action: 200 Wheat at Y 47 and 200 at Y 48 in the open sky, 12 random ticks each, `/cdevtest ages`; the same with Nether Wart, 10 ticks; Wheat once more with `[crop_seasons] enabled` off. Expected: mean age at Y 47 over Y 48: 0.35 to 0.65 for Wheat, twice; 0.75 to 1.25 for Nether Wart.
+- [ ] **CR-127:** ([n_step7bcd.qb](../tools/scratch_query/batches/r1228b/n_step7bcd.qb)) Bone meal does nothing on crops below Y 48: hand, Dispenser and Deployer; at Y 48 it works.
 
 ## 8. History
 

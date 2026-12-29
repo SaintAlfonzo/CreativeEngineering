@@ -47,7 +47,7 @@ public final class CropArtRecipes {
 		return out;
 	}
 
-	/** The pumpkin stem's shape in the melon stem's colors. Vanilla's stems are grey, so they take the game's stem tint. */
+	/** The pumpkin stem's shape in the melon stem's colors. Vanilla's stems are gray, so they take the game's stem tint. */
 	private static void cantaloupe(Map<String, byte[]> out, Function<String, byte[]> from, boolean fancy) throws IOException {
 		BufferedImage melon = image(from, BLOCK + "attached_melon_stem.png");
 		Map<Integer, Integer> palette = fancy ? Recolour.hueShift(Recolour.counts(melon), -22) : Recolour.counts(Recolour.tint(melon, STEM_TINT));

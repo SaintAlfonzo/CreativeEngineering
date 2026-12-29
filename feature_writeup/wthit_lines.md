@@ -285,9 +285,11 @@ and single player with cheats on); everyone else falls through to the blacklist 
 ### 2.14 Lines that need goggles (1.4.0, `wthit #18`)
 
 `compat/GoggleRules` / `GoggleLines` (Creative Compat, `mixin/WthitGoggleLinesMixin`). The wire (electrified) and kitchen
-station lines, and the energy, fluid and progress bars on engineering blocks, show only with goggles worn. Lists in
-`[wthit]` of `creativecompat-common.toml`: `goggleLines`, `goggleBars`, `goggleMods`. Left visible: block heat, mob
-temperature and thermometer, cooking pot leftover slots, the harvest line, SecurityCraft, Tempad and item lists.
+station lines, and the energy and progress bars on engineering blocks, show only with goggles worn. Lists in `[wthit]`
+of `creativecompat-common.toml`: `goggleLines`, `goggleBars` (`energy`, `progress`; fluid bars always show, ruling
+B127), `goggleMods`. Block heat and mob temperature show only with a thermometer worn or carried (ruling B126, Creative
+Atmosphere `WthitBlockHeat`, `WthitMobTemperature`); a wall Thermometer reads for anyone. Always visible: pot leftover
+slots, the harvest line, SecurityCraft, Tempad and item lists.
 
 ## 3. What the pack changes
 

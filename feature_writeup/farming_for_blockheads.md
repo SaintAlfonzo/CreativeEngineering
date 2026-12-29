@@ -26,7 +26,7 @@ asks by name; upstream bugs are fixed.
 | Upstream bugs | B1, B2 (section 3.4) | none blocking for the bin |
 | Fold-in (bin and rabbit trap) | section 4 | bin steps 0 to 7, 9 built 2026-11-25 (4.1); rabbit trap (8a) built 2026-11-25 (4.2) |
 | Decisions | D1 to D11 (section 5) | ruled 2026-11-23 and 2026-11-24 (5.1); D7c pinned |
-| Tests | SHB-01 to SHB-28 (section 8); queue SQ-SHB-01 to -06, CQ-SHB-01, -02 (bin), SQ-SHB-07 to -11, CQ-SHB-03 (rabbit trap) | drafted; queue rows written, not run |
+| Tests | SHB-01 to SHB-29, CQ-SHB-30 (section 8); queue SQ-SHB-01 to -06, CQ-SHB-01, -02 (bin), SQ-SHB-07 to -11, CQ-SHB-03 (rabbit trap) | drafted; queue rows written, not run |
 
 - Jar: the 26.3 jar is the only source of the bin. It is a donor for art (Miner's Delight route, [miners_delight.md](miners_delight.md)
   D2, D12), never a mod in `mods/`. The 1.19.2 Fabric jar cannot load on Forge. A Forge 1.19.2 11.3.x jar exists
@@ -536,6 +536,8 @@ The rabbit trap (TODO `mod-integration #10`, ruling D7) in Creative Delight's ma
 - [ ] **SHB-26 Tooltip:** hover the trap item -> three behavior lines; with Shift the catch list by name.
 - [ ] **SHB-27 Courier returns to its spawn point:** with a Courier Spawn Point 30 blocks away, sell under a roof -> the courier walks from it, takes the crate, walks back to it and drinks there; break the spawn point while it walks in -> it leaves to the configured distance instead.
 - [ ] **SHB-28 Passive spacing:** place a center trap with 4 traps 3 blocks from it (a plus) and one 12 blocks away, leave for a full day, return -> exactly one of the 5 close traps holds a catch (a different one over repeated runs) and the far trap can hold its own; set `rabbitTrapPassiveSpacing` to 2 -> each close trap can catch.
+- [ ] **SHB-29:** ([n_step7ef.qb](../tools/scratch_query/batches/r1228b/n_step7ef.qb)) Courier Spawn Point: planks, cartography table and chest make one; the front faces the placer.
+- [ ] **CQ-SHB-30:** ([n_client.qb](../tools/scratch_query/batches/r1228b/n_client.qb)) Looks: Courier Spawn Point from four sides and from above.
 
 ## 9. History
 

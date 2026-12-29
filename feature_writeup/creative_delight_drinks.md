@@ -287,3 +287,18 @@ bucket and the wooden cauldron carry it), and the Nut Milk jar soft fluid takes 
 
 Tests: SQ-RE-45 (tags, nut milk bottle, Item Drain), SQ-RE-46 (milk recipe inputs; the golden milk bucket is rejected), SQ-RE-47 (Slice &
 Dice mixin), CQ-RE-02 (machine and grid runs by hand); jar by pipe SQ-MJ-04.
+
+## 11. Milking cows, stews by the bucket (1.4.0, ruling B136 of the build plan)
+
+Code: Creative Delight `farm/CowMilk`, `farm/Stews`; `[cow_milk]` in Creative Delight's common config (`capacity` 1500
+mB, `perSecond` 4); `creativedelight/stews.js`.
+
+- A cow holds 1500 mB and refills 4 mB a second, unloaded time included. A bucket takes 1000 mB, a glass bottle 250 mB
+  (bottle only while Hearth and Harvest's bottle milking is on). Babies are not milked; a Deployer counts as a player.
+- A mooshroom gives mushroom stew, a moobloom the suspicious stew of its flower, from the same store, into a bucket or
+  a glass bottle: `creativedelight:mushroom_stew_bucket` / `_bottle`, `suspicious_stew_bucket` / `_bottle`. A bottle is
+  one bowl, a bucket four (bucket + 4 bowls; the suspicious one by hand only, so the effects are kept). Both pour into
+  Supplementaries jars.
+- The wooden bucket takes milk only; a bowl on a mooshroom stays vanilla's; goats give milk without limit.
+- No jar of any kind milks an animal.
+

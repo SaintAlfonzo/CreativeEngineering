@@ -279,7 +279,7 @@ Config keys are in `config/creativecompat-common.toml` unless named otherwise. B
 
 | Part | What it does | Keys (default) | Row |
 |---|---|---|---|
-| `fog/BiomeFog`, `FogRules`, `compat/DhDimensionView` | Nether fog starts at 6 chunks and is solid at 12, colored by biome (wastes dark red `5A0C08`, basalt deltas black, crimson `C9552F`, warped `0C4F54`, soul sand valley `4B3826`); distant terrain in the Nether 12 chunks without fog (32 before), [perf.md](perf.md) | `[fog] nether` (true), `netherStart` 96, `netherEnd` 192, `netherFarTerrain` 12, `netherFarTerrainFog` false | `creative-compat-publish #49` |
+| `fog/BiomeFog`, `FogRules`, `compat/DhDimensionView` | Nether fog starts at 6 chunks and is solid at 12, colored by biome (wastes dark red `5A0C08`, basalt deltas black, crimson `C9552F`, warped `0C4F54`, soul sand valley `4B3826`); distant terrain in the Nether 12 chunks (32 before 1.4.0), fogged like the ground (`netherFarTerrainFog`, on since ruling B123) | `[fog] nether` (true), `netherStart` 96, `netherEnd` 192, `netherFarTerrain` 12, `netherFarTerrainFog` true | `creative-compat-publish #49` |
 | `death/EndDeath`, `KeepScope` | A death in the End before the first dragon kill keeps inventory, worn items, Curios, cosmetics, wallet and XP, with the line "Ancient dragon magic preserved your form after death"; after the kill a corpse as before | `[end_death] keepInventory`, `message` | `misc-gameplay #5` |
 | `compat/WaystoneBreaking`, `mixin/WaystoneListHeightMixin` | Waystones and sharestones break only with a diamond or netherite pickaxe (creative mode free); the waystone list takes 85 % of the screen height | `[waystones] rightToolOnly` true, `listHeight` 0.85 | `structures/contents #10`, `structure-contents #2` |
 | `block/MossTint` | Vines and cut vines take the biome's grass color | `[moss] vineGrassColor` | `misc-gameplay #16` |
@@ -294,7 +294,7 @@ Config keys are in `config/creativecompat-common.toml` unless named otherwise. B
 | `mobs/SquidSize` | Squid and glow squid 0.6 blocks (0.8 before), also existing ones on load; same value on server and clients | `[mobs] squidScale` 0.75 | `mob-and-block-tweaks #1` |
 | `corpse/CorpseDecay` | 2 hits make an empty corpse a skeleton, 2 more break it, without drops; corpses with items, frozen ones, remains and unrolled loot cannot be hit | `[corpses] hitsPerStage` 2 | `creative-compat-publish #48` |
 | `mixin/Wardrobe*` | Wardrobe's three backpacks are "Decorative ... Backpack": wear and place only; filled ones still open to take items out | - | `ui/names #11` |
-| `compat/GoggleRules`, `GoggleLines` | Wire and kitchen station lines, energy, fluid and progress bars on engineering blocks only with goggles | `[wthit]` | `wthit #18` ([wthit_lines.md](wthit_lines.md)) |
+| `compat/GoggleRules`, `GoggleLines` | Wire and kitchen station lines, energy and progress bars on engineering blocks only with goggles (fluid bars always) | `[wthit]` | `wthit #18` ([wthit_lines.md](wthit_lines.md)) |
 | `mixin/OffhandMapMixin` | A map in the offhand keeps still and stays up | `[offhand_map] steady` | `misc-gameplay #15` |
 | `compat/jei/PackOrderTree` | Potion and enchanted book sorting for the JEI order ([jei_ordering.md](jei_ordering.md) 14) | - | `jei/jei-ordering #15` |
 | `pets/PetGuard`, `cats/` | Guard mode, pet beds for wandering ([pets.md](pets.md) 5a) | `[pets]` | `mod-integration #257` |
@@ -352,7 +352,7 @@ constructor. `tools/design_rules_audit.py sideways` (DR-C7) checks it.
   (`compat/NightstandStorage`) has no item handler since 2026-11-28 (`decor-and-framed-blocks #3`, ruling N5): player
   access only, hoppers and pipes cannot reach it.
 - Audit leftovers for the owner (not moved, `#13`): Distant Horizons Nether rules (no generation, 32-chunk LOD radius and
-  edge fog; `compat/DhDimensions`, hard-coded, no switch; with `[fog] nether` on, 12 chunks without fog, 1.3); the Curios hands and face slot tags (`tags/curiostags.js`:
+  edge fog; `compat/DhDimensions`, hard-coded, no switch; with `[fog] nether` on, 12 chunks, fogged since 1.4.0, 1.3); the Curios hands and face slot tags (`tags/curiostags.js`:
   the slots are Creative Common's IMC, so the tags may belong with the jars); `misctags.js` chalk out of the dye tags,
   white-only blackboard and the cleared CB Microblocks tags; the 36 `[mixins]` keys and other sections, all on by
   default (a publish-neutral default would flip player-visible behavior unless the pack config sets each). Distant

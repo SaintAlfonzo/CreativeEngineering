@@ -390,6 +390,10 @@ type `grilling` keep their names.
 
 A basin and a tray in each vanilla 1.19.2 wood: oak, spruce, birch, jungle, acacia, dark oak, mangrove, crimson,
 warped. Built 2026-11-04 (Creative Delight jar, not installed yet).
+Since 1.4.0 also in ancient, azalea, blossom, twisted, cherry, bamboo, driftwood, dreamwood and treated wood
+(`BBQBlocks.MODDED_WOODS`, each with its mod; [plan_wood_kitchen.md](plan_wood_kitchen.md) R5). Those basins take the
+wood's planks texture (R21), treated recipes take any `#forge:treated_wood`, and a modded log cuts into 2 basins or 4
+trays (a treated plank into 1 and 1).
 
 - **Ids.** Oak keeps 1.3.0's `barbequesdelight:basin` / `tray` (placed blocks in saves stay); the rest are
   `<wood>_basin` / `<wood>_tray`. Names "<Wood> Ingredients Basin", "<Wood> Tray"; oak's are "Oak Ingredients Basin"
@@ -397,12 +401,10 @@ warped. Built 2026-11-04 (Creative Delight jar, not installed yet).
 - **Code.** `BBQBlocks.Wood` enum; `BASINS` / `TRAYS` maps (blocks and items), `BASIN` / `TRAY` are the oak entries.
   One block entity type each, valid for every wood. Each copies its planks' properties (nether woods do not burn).
   Trays stack on any tray (was the same block only). JEI lists every basin as a skewering catalyst.
-- **Textures.** Basin: the vanilla stripped log (`stripped_<wood>_log`, `_stem` for the nether woods) on the
-  unchanged `custom/basin` model. Tray: `textures/block/<wood>_tray.png`, Farmer's Delight's `crate_bottom` with its
-  4 wood tones mapped to the planks' 7-color ramp (by brightness, positions 0, 2, 4, 6) and the frame the darkest plank
-  color darkened by the crate's frame/wood ratio. The oak tray uses `oak_tray.png` too (the shared `custom/tray` and
-  `custom/tray_support` models point at it), so no tray reads Farmer's Delight's crate any more. Generator:
-  one-off palette swap, not in `tools/` (rerun from this description if the crate or a plank changes).
+- **Textures.** Basin of the 9 vanilla woods: the vanilla stripped log (`stripped_<wood>_log`, `_stem` for the nether
+  woods) on the unchanged `custom/basin` model. Trays: since 1.4.0 a plain palette swap made by the texture wood kit
+  ([kitchen.md](kitchen.md) 2.11), which replaced the one-off swap of 2026-11-04. The oak tray uses `oak_tray.png` too
+  (the shared `custom/tray` and `custom/tray_support` models point at it), so no tray reads Farmer's Delight's crate.
 - **Recipes.** Stonecutter, that wood's logs -> 2 basins / 4 trays (`#minecraft:<wood>_logs`, `_stems` for the nether
   woods). The oak pair takes `#creativedelight:bbq_oak_logs`: `#minecraft:logs` minus the 8 other woods, so modded
   logs still make the oak pair (as FD's spruce cutting board, kitchen.md 2.11). Ids

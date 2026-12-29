@@ -1,6 +1,10 @@
 <!-- SPDX-License-Identifier: GPL-3.0-only -->
 # 1.4.0 build: your review lists (2026-12-28)
 
+**Answered 2026-12-28.** All of section 6 and the choices of section 5 are ruled in
+[the build plan](../../plan_1.4.0_build.md) (B123 to B150); the Answer column of section 6 and the notes of section 5 say
+what changed. The tables below show the build as it was before those answers.
+
 **What to do:** read the tables and mark what should change. Everything you do not mark stays as it is. Section 6 holds the
 questions that need an answer. Nothing here has been seen in the running game yet: the values were read from the pack's files.
 
@@ -177,6 +181,14 @@ Kimchi and Pickled Pickles are not made in the Keg in this pack.
 
 The build picked these where no ruling did. Exact numbers are in the step results files of this folder.
 
+Ruled 2026-12-28: every row stands except the following.
+- Food: cooked fish takes seven more flavors (B142); the missing pies, cake and cans wait for the food additions update
+  (B135).
+- Farming: a cow refills 4 mB a second, mooshrooms and moobloom give stews, goats have no limit (B136); bone meal does
+  nothing below Y 48 (B137); jungle river plants follow the river weather (B138).
+- Pets: no guarding while the owner is away (B139, B143).
+- Dyeing and blocks: a Sharestone is dyed only as an item (B144). Gear and world choices stand (B140).
+
 ### Food and cooking
 
 | What the game does now | The other option |
@@ -254,20 +266,20 @@ The build picked these where no ruling did. Exact numbers are in the step result
 
 ## 6. Open questions
 
-| # | Question | Facts needed to answer | Look at |
-|---|---|---|---|
-| 1 | Put Nether fog on distant terrain too? | Fog is solid at 12 chunks, render distance is 8. Today `netherFarTerrainFog = false`, as you ruled on 2026-12-02, so ground between 8 and 12 chunks stands out. Turning it on is recommended | no picture yet |
-| 2 | Should a placed storage pot backpack show the backpack's contents? | The pot skin is added and looks empty. Showing contents needs new code; the basket skin does not show them either | no picture yet |
-| 3 | Make Dragon Horse Armor from netherite horse armor? | Now made from diamond horse armor. Armor: diamond 11, netherite 13, dragon 15 | - |
-| 4 | Use the pink Dragon Brew tankard on coasters and in hand? | Today it shows the beer tankard | [candidate](../../renders/dragon_brew/coaster_candidate.png), [all candidates](../../renders/dragon_brew/dragon_brew_candidates.png) |
-| 5 | Which source and palette for trays and cutting boards in ancient, azalea, blossom, twisted and cherry? | These ten blocks are not built; the other kitchen blocks in those woods are | - |
-| 6 | Which source and palette for the Canned Caviar and Canned Shrimp labels? | The two cans are not built yet | - |
-| 7 | Should goggles also hide block heat, mob temperature, the thermometer, pot slots and the harvest line? | They show without goggles today | - |
-| 8 | Remove the soul fire of the Frosted Dungeon too? | Frostfire soul fire patches are gone; this structure still places 28 in Frostfire Caves | - |
-| 9 | Before release: may the window icon art be used? | The icon is built from Supplementaries, Create and Farmer's Delight art; the licenses are not checked | [icon](../../renders/game_icon_2026-12-28/icon_final.png) |
-| 10 | Before release: keep the stem fruit art taken from Fancy Crops? | Fancy Crops has no license file | [art sources](../../texture_sources/sources.csv) |
-| 11 | When do you review the loading tips of the other mods? | Only Creative Compat and Creative Delight tips are in | [tip list](../../investigations_1.4.0/loading_tips_review.md) |
-| 12 | Is the JEI order right? | Scroll the whole list once after a restart. Sections that hold mostly whole mods: engineering, building sets, decor, food | [section plan](../../plan_jei_order.md); pictures follow with the client tests |
+| # | Question | Facts needed to answer | Look at | Answer (2026-12-28) |
+|---|---|---|---|---|
+| 1 | Put Nether fog on distant terrain too? | Fog is solid at 12 chunks, render distance is 8. Today `netherFarTerrainFog = false`, as you ruled on 2026-12-02, so ground between 8 and 12 chunks stands out. Turning it on is recommended | no picture yet | Yes, fog on (B123) |
+| 2 | Should a placed storage pot backpack show the backpack's contents? | The pot skin is added and looks empty. Showing contents needs new code; the basket skin does not show them either | no picture yet | Yes (B124) |
+| 3 | Make Dragon Horse Armor from netherite horse armor? | Now made from diamond horse armor. Armor: diamond 11, netherite 13, dragon 15 | - | Yes, netherite horse armor (B125) |
+| 4 | Use the pink Dragon Brew tankard on coasters and in hand? | Today it shows the beer tankard | [candidate](../../renders/dragon_brew/coaster_candidate.png), [all candidates](../../renders/dragon_brew/dragon_brew_candidates.png) | Yes, pink tankard (B128) |
+| 5 | Which source and palette for trays and cutting boards in ancient, azalea, blossom, twisted and cherry? | These ten blocks are not built; the other kitchen blocks in those woods are | - | Built through the wood kit ([wood kitchen plan](../../plan_wood_kitchen.md)) |
+| 6 | Which source and palette for the Canned Caviar and Canned Shrimp labels? | The two cans are not built yet | - | Copy an existing fish can sprite (B129) |
+| 7 | Should goggles also hide block heat, mob temperature, the thermometer, pot slots and the harvest line? | They show without goggles today | - | Block heat and mob temperature need a thermometer; fluid bars always show (B126, B127) |
+| 8 | Remove the soul fire of the Frosted Dungeon too? | Frostfire soul fire patches are gone; this structure still places 28 in Frostfire Caves | - | Yes, no soul fire (B130) |
+| 9 | Before release: may the window icon art be used? | The icon is built from Supplementaries, Create and Farmer's Delight art; the licenses are not checked | [icon](../../renders/game_icon_2026-12-28/icon_final.png) | New window icon instead (B141) |
+| 10 | Before release: keep the stem fruit art taken from Fancy Crops? | Fancy Crops has no license file | [art sources](../../texture_sources/sources.csv) | Recolored on the client from the player's copy; no PNGs shipped (B132) |
+| 11 | When do you review the loading tips of the other mods? | Only Creative Compat and Creative Delight tips are in | [tip list](../../investigations_1.4.0/loading_tips_review.md) | Before 1.4.0 ships (B133) |
+| 12 | Is the JEI order right? | Scroll the whole list once after a restart. Sections that hold mostly whole mods: engineering, building sets, decor, food | [section plan](../../plan_jei_order.md); pictures follow with the client tests | Stays; reviewed during the 1.4.0 tests (B134) |
 
-Also waiting, no answer needed now: the 26 foods without an effect (section 2) get one in a later pass; the Harvestable tooltip
+Also waiting, no answer was needed: the 26 foods without an effect (section 2) get one in a later pass; the Harvestable tooltip
 review is marked for 1.4.0.

@@ -104,7 +104,8 @@ and kegs.
   and heat sources count). The needle is horizontal at comfortable's middle, rises to straight up at the top of the
   scale and drops to straight down at the bottom (90 degrees each way, as Create's gauges sweep), turning smoothly.
   Looking at it shows "Temperature: level (number)" in WTHIT and, with Create, Create's hover box by the crosshair with
-  the temperature and the comfort level, goggles or not. Numbers follow the hotbar gauge's unit and mode. A wall
+  the temperature and the comfort level, goggles or not (WTHIT's block heat and mob temperature lines, by contrast,
+  need a thermometer worn or carried since 1.4.0, ruling B126; [wthit_lines.md](wthit_lines.md) 2.14). Numbers follow the hotbar gauge's unit and mode. A wall
   Thermometer hung before this build reads nothing until it is hung again.
 - **Both icons.** Client option `bothIcons` in `creativeatmosphere-client.toml` (off): the body icon sits under the
   surroundings icon at all times, also when they match or both are comfortable. The stack also shows while F3 is open.

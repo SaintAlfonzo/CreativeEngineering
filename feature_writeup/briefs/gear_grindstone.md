@@ -1,13 +1,17 @@
 # gear / grindstone: Better Grindstone evaluation
 
-Written 2026-12-26 for TODO `gear-tuning #6`; investigation only, nothing built. Read from the decompiled
+Written 2026-12-26 for TODO `gear-tuning #6`; investigation only when written (built since, see below). Read from the decompiled
 `DecompiledMods/nocube's_better_grindstone_1.0.1_forge_1.19.2.jar` (NoCube's Better Grindstone 1.0.1, All Rights
 Reserved: behavior described here, no code copied), the Forge 43.3.9 grindstone code, and the grindstone hooks of the
 installed Pollen, Supplementaries, Moonlight and Etched jars. Nothing was run in game.
 
 **Plan (owner, 2026-12-26):** do not add the jar. Build our own sneak + right-click repair on the grindstone: free up to
 1/3 durability, with a material up to 2/3. Enchanted items are refused until ground clean in the grindstone screen.
-Rules in section 3; planned only, no code yet.
+Rules in section 3.
+
+**Status (2026-12-28):** built in 1.4.0 step 6 part 3a (Creative Equipment `gear/GrindstoneRepair`, renaming in
+`gear/GrindstoneRename`), [step6_3a_results.md](../todo/build_1_4_0/step6_3a_results.md); not tested in game. The code
+wins where section 3 differs.
 
 ## 1. What Better Grindstone does
 

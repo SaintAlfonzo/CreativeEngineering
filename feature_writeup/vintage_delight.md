@@ -612,16 +612,14 @@ Oats match the pack's wheat, which the enabled resource pack `Fancy Crops v1.2.z
 vanilla crop model with bushier textures, stage 7 is a two-block-tall six-plane model (`tall_wheat_crop`) picked at
 random per position from three textures (7, 7a, 7b), so a ripe field has three heights and shapes.
 
-- Overrides in `kubejs/assets/vintagedelight/` (pack level, not the port jar: the shapes are Fancy Crops' work, whose
-  license is not stated, so the derived files stay beside the pack that uses the resource pack):
-  `blockstates/oat_crop.json` (age 7 = a weighted-equal list of `oat_stage7`, `oat_stage7a`, `oat_stage7b`),
-  `models/block/tall_oat_crop.json` (Fancy Crops' tall model, unchanged), `models/block/oat_stage7{,a,b}.json`,
-  `textures/block/oat_stage0..6, 7, 7a, 7b.png`. Stages 0 to 6 keep the port's own models (vanilla `block/crop`).
-- Textures: Fancy Crops' `wheat_stageN` shapes recoloured with the port's `oat_stageN` colors, stage by stage (both
-  have ages 0 to 7). Mapping by luminance rank, pixel-weighted: the wheat texture's colors sorted by brightness take
-  the oat color at the same brightness quantile, alpha kept. The three ripe variants all take `oat_stage7`'s colours.
-  Redo with a short PIL script by this rule if either texture set changes (none is kept in tools/).
-- Unused now: the port's own `oat_stage7.png` (16x20) and `tall_crop` model stay in the jar, shadowed.
+- Since 1.4.0 (ruling B132 of the build plan) nothing drawn from Fancy Crops ships, and `tools/build_deploy.py` leaves
+  the pack's zip out. Creative Delight builds these looks on the client from the player's own copy of Fancy Crops
+  (`compat/art/CropArt`, `CropArtRecipes`; F3+T after adding one), else from vanilla's art and models: `oat_stage0` and
+  the ripe 7, 7a, 7b and `tall_oat_crop`, and the cantaloupe stem and mini pumpkin plant ([crops.md](crops.md) 2.10).
+- `kubejs/assets/vintagedelight/` keeps `blockstates/oat_crop.json` (age 7 = an equal list of `oat_stage7`, `7a`, `7b`),
+  the three `oat_stage7{,a,b}.json` models and `textures/block/oat_stage1..6.png` (vanilla's shape).
+- Recolor: the wheat texture's colors sorted by brightness take the oat color at the same brightness quantile, alpha kept
+  (`Recolour.quantileSwap`); the three ripe looks all take `oat_stage7`'s colors.
 - Test VTD-78.
 
 ## 5. Open questions
@@ -871,7 +869,8 @@ Port `-14` and the CD scripts are in the CD jar installed 2026-11-03 00:08 (Crea
   fertilizer or to make compost."; Salt Layer, Cheese Mold and every mason jar (empty and filled) have an information page.
 - [ ] **VTD-83 Kimchi:** (`merges/dishes #9`) JEI shows one kimchi (Vintage's); Pickling Jar: 4 cabbage leaves + salt +
   one of cucumber or zucchini, onion, any egg, sea pickle, beetroot, any whole raw fish (cod, salmon, tropical fish,
-  lionfish, perch, pike, blobfish, flying fish, catfish) -> 4 kimchi; the ghost pepper recipe stays. No Brewin' kimchi recipe.
+  lionfish, perch, pike, blobfish, flying fish, catfish) -> 4 kimchi and 1 of the pickled form of that item
+  (pickle, pickled onion, egg, sea pickle, beetroot or Surströmming; chili pepper -> pickled pepper; ruling B148). No Brewin' kimchi recipe.
 - [ ] **VTD-84 Nut mash:** (`merges/dishes #7`) Cooking Pot: 5 acorns, roasted acorns, peanuts or roasted peanuts (mixed is
   fine) + sugar -> 3 Nut Mash, each served into an empty mason jar; no nut mash bottle, nut butter or nut dough in JEI; a
   Nut Butter bottle in an old chest turns into Nut Mash.

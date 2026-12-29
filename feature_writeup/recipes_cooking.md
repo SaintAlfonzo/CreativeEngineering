@@ -89,6 +89,12 @@ loops of its own: gilding food with gold in machines, and growing meat from mob 
 - **Sourdough (PNC):** 8 dough + yeast culture bucket; mixer 500 mB yeast culture + 8 dough heated -> 8; Bottler 50 mB per
   dough; smoke to sourdough bread, knife to 3 bread.
 - **Pasta:** IE press with the wire mold, dough -> 2 pasta.
+- **Dough blocks** (1.4.0, `baking/baked-goods #27`, ruling B150; textures [dough_art.md](todo/build_1_4_0/dough_art.md)):
+  9 dough <-> block for every dough, now also potato, nut (Nut Dough is back: nut butter + egg -> 3) and nether wart
+  sourdough. Every dough block smokes into the Bread Block. Nether Wart Sourdough bakes (furnace, smoker, campfire, or
+  the oven 1, 3 or 6 on a baking sheet) into the new Nether Sourdough Loaf, which slices like the other loaves. Ginger and
+  cookie dough stay out of `#forge:dough`. JEI order: wheat, oat, potato, sweet potato, nut, veggie, cookie, ginger,
+  sourdough, nether sourdough. Test FO-92.
 
 ### 2.2 Fluids and sugar
 

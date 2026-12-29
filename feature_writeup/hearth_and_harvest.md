@@ -1183,6 +1183,9 @@ Drafted rows, linted and dry-run only; none has run. Boot groups, setup and rigs
 [draft READMEs](todo/build_1_4_0/tests_draft/README.md) of steps 1 to 6. Each line names its draft batch, which holds the setup.
 
 - [ ] **HNH-103:** ([f_food.qb](todo/build_1_4_0/tests_draft/f_food.qb)) Stomping Basin: three landings in iron press 4 recipes, without armor 3; a placed Grapevine Pot still works and gives its grapes back. Action: two basins with 20 sweet berries, three landings each by an armor stand in full iron and one without; a filled Grapevine Pot landed on five times, tapped once with a wine bottle and broken; a second broken unpressed. Expected: 2000 and 1500 mB of juice; the pot reaches stage 6, one bottle of juice leaves 9 grapes; broken they give 9 and 12 red grapes and one pot or basin item each; the pot has no recipe.
+- [ ] **HNH-104:** ([n_step7ef.qb](../tools/scratch_query/batches/r1228b/n_step7ef.qb)) Salt Lick: recipe, layers put back by hand and dispenser, wax, drops, the empty tray, plain Rock Salt Blocks.
+- [ ] **HNH-105:** ([n_step7ef.qb](../tools/scratch_query/batches/r1228b/n_step7ef.qb)) Salt Lick: cows lick the last layer off, the empty tray stays and 1 Salt drops; a Rock Salt Block beside them is left alone.
+- [ ] **CQ-HNH-106:** ([n_client.qb](../tools/scratch_query/batches/r1228b/n_client.qb)) Looks: Salt Lick with 3, 2 and 1 layers, the empty tray, beside a Rock Salt Block; item tooltip.
 
 ## 9. History
 

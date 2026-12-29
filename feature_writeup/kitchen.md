@@ -17,7 +17,7 @@ The FD-style stations' leftover slots (pot, kettle, oven; rows #1, #3, #4, #13, 
 | FD cutting board on a CfB counter or corner, drawn on the worktop, config offset | BUILT 2026-10-21 (Creative Common), placement and cutting PASSED on a scratch server; the drawing not seen | `#8` |
 | Display Delight plates and plated foods, Brewin' coaster on a CfB counter or corner, drawn on the worktop, own offset | BUILT 2026-10-24 (Creative Common 1.1.02 + KubeJS tags), deployed with 1.1.03 (2026-10-26); `/kttest` 30 of 34 on 2026-10-25 / 26 / 27 (KT-15d, KT-17 fail on Display Delight 1.7.0's leg; probe rewritten 2026-10-27); rewritten probe scratch PASSED 2026-11-01 (SQ-KT-25, 34 of 34) and r1102b (SQ-KT-02, KT-17 x4) (deep scan 2026-11-02) | `#20` |
 | CfB 2-tall fridge filled to a full block with a white box on top (the 2026-10-21 stretch reverted) | BUILT 2026-10-25 (resource override); top box rendered missing in a client, texture fixed 2026-10-26; since 2026-10-31 drawn by blockheadsAdditions code instead of the override (2.4), not seen in game | `#6`, `#19` |
-| CfB spice rack and tool rack in 20 woods (2.7) | BUILT 2026-10-31 (Creative Delight member blockheadsAdditions + KubeJS); scratch server PASSED 2026-11-01 (SQ-KT-22 to -24: 40 recipes, rack holds and drops items); not in game | `#22` |
+| CfB spice rack, tool rack and fruit basket in 18 woods since 1.4.0 (was 20 and more, 2.7) | BUILT 2026-10-31 (Creative Delight member blockheadsAdditions + KubeJS); scratch server PASSED 2026-11-01 (SQ-KT-22 to -24: 40 recipes, rack holds and drops items); not in game | `#22` |
 | CfB code moved out of Creative Common into the Creative Delight member blockheadsAdditions (section 9) | BUILT 2026-10-31; scratch server PASSED 2026-11-01 (SQ-KT-22 boot, SQ-KT-25 `/kttest` 34 of 34, `/kctest` 9 of 9); not in game | `#22` |
 | Display Delight blocks, toppers and the coaster break with drops when the block below goes | BUILT 2026-10-25 (Creative Common 1.1.03, deployed 2026-10-26); since Display Delight 1.7.0 only the toppers and the coaster rely on it (2026-10-27); rerun scratch PASSED 2026-11-01 (SQ-KT-25) and r1102b (SQ-KT-02) | `#20` |
 | CfB kitchen corner storage (27 slots, chest GUI, hoppers, cooking table) | BUILT 2026-10-21 (Creative Common), scratch server PASSED | `#15` |
@@ -202,27 +202,29 @@ water".
 
 ### 2.7 Wood spice racks and tool racks
 
-- 40 blocks: `cookingforblockheads:<wood>_spice_rack` and `<wood>_tool_rack` for oak, spruce, birch, jungle, acacia,
-  dark oak, mangrove, crimson, warped, twisted (Architects Palette), dreamwood, livingwood (Botania), smoked (Create:
-  Dreams & Desires), treated wood and vertical treated wood (Immersive Engineering), rubberwood (myrtrees), ancient,
-  azalea, bamboo (Quark), driftwood (Upgrade Aquatic). CfB's own Spice Rack and Tool Rack stay.
+- Racks `<wood>_spice_rack` and `<wood>_tool_rack` (`creativedelight` ids since the M8 move) in 18 woods
+  (`RackWoods.WOODS`): oak, spruce, birch, jungle, acacia, dark oak, mangrove, crimson, warped, twisted (Architects
+  Palette), dreamwood, treated wood (Immersive Engineering), ancient, azalea, bamboo, blossom (Quark), driftwood
+  (Upgrade Aquatic), cherry (Vinery). CfB's own Spice Rack and Tool Rack stay. Smoked went with the smoked wood
+  (1.4.0); Livingwood, Rubberwood and vertical treated wood racks and baskets were removed 2026-12-28 (their placed and
+  stored ones become oak or treated wood, `swaps/compartments.json`, [plan_wood_kitchen.md](plan_wood_kitchen.md)
+  R10, R19).
 - Each is CfB's block (`WoodSpiceRackBlock extends SpiceRackBlock`, `WoodToolRackBlock extends ToolRackBlock`): same
   shape, storage, kitchen connection, tooltip and renderer. They use CfB's spice rack and tool rack block entity
   types; `BARacks.allowOnBlockEntityTypes` (common setup) adds them to those types' valid blocks (`f_58915_`). In
   CfB's creative tab. Model: CfB's `spice_rack` / `tool_rack` model as parent with the texture swapped, cutout.
-- Art: the owner's, made in `textureswapper/rack/` (`swapped_spicerack/`, `toolrack_final/`), crops of each wood's
-  planks with the rack's hooks; `tools/gen_cfb_racks.py` copies it to `textures/block/rack/` and writes the
-  blockstates, models, loot tables (drop itself, keep a custom name, as CfB's) and lang. `treated_wood.png` in those
-  folders is the same picture as `_horizontal` (IE has no plain treated wood planks block), so it is not used.
+- Art: built on the client from each wood's planks (`compat/art/CompartmentArt`; Blossom and Ancient go through the
+  1.4.0 recolor first, 2.11); `tools/gen_cfb_racks.py` writes the blockstates, models, loot tables (drop itself, keep a
+  custom name, as CfB's) and lang.
 - Recipes (`cookingforblockheads/kitchen.js`, ids `creativedelight:shaped/<rack>`): CfB's shapes in the wood's slab
-  (spice rack 2 slabs in a row; tool rack 3 slabs over 2 iron nuggets, `#balm:iron_nuggets`); rubberwood has no slab,
-  so its racks take planks. CfB's own two recipes now take `#creativedelight:rack_slabs/other` (`#minecraft:wooden_slabs`
+  (spice rack 2 slabs in a row; tool rack 3 slabs over 2 iron nuggets, `#balm:iron_nuggets`); treated wood takes any
+  `#forge:treated_wood` slab. CfB's own two recipes now take `#creativedelight:rack_slabs/other` (`#minecraft:wooden_slabs`
   minus the rack woods' slabs) instead of any wooden slab, so no grid matches two recipes.
 - Axe-mineable (`global.tags.mineable`).
-- Fruit baskets (added 2026-10-31): `<wood>_fruit_basket` in the same 20 woods, `WoodFruitBasketBlock extends FruitBasketBlock`,
-  added to the fruit basket block entity type's valid blocks. CfB's model uses the plain planks texture, so the art is the
-  plain planks png from `textureswapper/rack/` copied to `textures/block/fruit_basket/<wood>.png` by `gen_cfb_racks.py`.
-  Recipe: slab, any wooden pressure plate, slab (rubberwood: planks); CfB's own basket takes `#creativedelight:rack_slabs/other`.
+- Fruit baskets (added 2026-10-31): `<wood>_fruit_basket` in the same woods, `WoodFruitBasketBlock extends FruitBasketBlock`,
+  added to the fruit basket block entity type's valid blocks. CfB's model uses the plain planks texture, so the basket
+  shows the wood's planks. Recipe: slab, any wooden pressure plate, slab; CfB's own basket takes
+  `#creativedelight:rack_slabs/other`.
 
 ### 2.8 Stone cutting boards (built 2026-11-02; r1102b SQ-FCB-07 partial: block entity, placing, reload PASS, drops and knife cut unproven (batch fault); CQ-FCB-02; TODO `cooking/kitchen #25`)
 
@@ -270,19 +272,24 @@ Scratch run r1114 (2026-11-14, [scratch_run_2026-11-14.md](testing/scratch_run_2
 
 Scratch run r1126q (2026-11-26, [scratch_run_2026-11-26.md](testing/scratch_run_2026-11-26.md) 7.2): SQ-CBW-02 PASS (boards empty after knife use, 4 breaks drop own board); SQ-CBW-03 PASS (pie in board inventory, air above); SQ-CFS-03 PASS for the skillet half (cooked and ejected, oven unlit at end), keg half not judged (client WTHIT).
 
-- `farmersdelight:{oak,birch,jungle,acacia,dark_oak,mangrove,crimson,warped}_cutting_board`: FD's `CuttingBoardBlock`
+- `farmersdelight:{oak,birch,jungle,acacia,dark_oak,mangrove,crimson,warped}_cutting_board`, and since 1.4.0
+  `{ancient,azalea,blossom,twisted,cherry,bamboo,driftwood,dreamwood,treated_wood}_cutting_board` (each only with its
+  wood's mod, with oak planks' properties): FD's `CuttingBoardBlock`
   registered by the repackedFarmers member (`FDBackportRegistry.WOOD_CUTTING_BOARDS`), properties copied from the
   wood's planks (map color; crimson and warped not flammable) with FD's strength 2.0 and wood sound. Common setup
   (`allowExtraBoards`, was `allowStoneBoards`) adds them and the stone boards to the cutting board block entity type.
 - FD's own `farmersdelight:cutting_board` is the spruce board (its art is spruce): renamed "Spruce Cutting Board" in
   the member's lang, id unchanged.
-- Art: `members/farmers/tools/wood_cutting_boards.py` swaps the board texture's 5 shades for the wood's plank palette
-  sorted by brightness (sampled at 0.2 / 0.42 / 0.6 / 0.8 / 1.0 of the ramp), so seams, rim and handle slot stay.
-  Models: FD's `cutting_board` as parent with the texture swapped, as 2.8.
+- Art (1.4.0, rulings R3, R12, R13 of [plan_wood_kitchen.md](plan_wood_kitchen.md)): a plain palette swap of FD's board
+  onto the wood's planks, made by the wood kit (`python3 -m texturetools.cli.wood_kit
+  texturetools/specs/wood_kit_kitchen.json`), which replaces the deleted `wood_cutting_boards.py`; it also makes the
+  trays, composters, spice and tool racks and baskets, and rebuilt the 8 older boards. Cherry's kitchen textures and the
+  Blossom (P3 pale 1) and Ancient (W1) recolors are built on the client (`compat/art/WoodArt`, `WoodRules`). Models:
+  FD's `cutting_board` as parent with the texture swapped, as 2.8.
 - Recipes (CD `farmersdelight/cutting_boards.js`, the stone script renamed): 2 sticks + 4 of the wood's planks. FD's
   `farmersdelight:cutting_board` recipe is removed and re-added as `shaped/cutting_board` on
-  `#creativedelight:cutting_board_planks` = `#minecraft:planks` minus the 8 woods' planks (modded, vertical and
-  polished planks stay, so no plank loses its board). Block tags: axe, counter toppers, hammer no-rotate.
+  `#creativedelight:cutting_board_planks` = `#minecraft:planks` minus the planks of the woods with their own board
+  (the other modded, vertical and polished planks stay, so no plank loses its board). Block tags: axe, counter toppers, hammer no-rotate.
 - Counter offset: `CounterToppers.isBoard` now matches FD's board class by name instead of the `cutting_board` id, so
   the stone and wood boards take the `cuttingBoardOffset*` shift on a counter (the stone boards took the plate offset
   before).
@@ -544,6 +551,8 @@ Drafted rows, linted and dry-run only; none has run. Boot groups, setup and rigs
 
 - [ ] **KT-38:** ([f_food.qb](todo/build_1_4_0/tests_draft/f_food.qb)) Cherry and blossom racks and baskets, the cherry composter and five new basins: made, placed, dropped; the basins skewer beef. Action: seven crafts; the seven blocks placed by a bot and broken; the stonecutter recipes of five logs and oak; on each basin 2 beef, a stick with cabbage in the off hand, 2 cod, then broken. Expected: every craft gives its block, every block drops itself once; each log makes 2 of its own basin and the oak tray but no oak basin; each basin makes a raw beef skewer and drops itself with the cod.
 - [ ] **KT-39:** ([f_client.qb](todo/build_1_4_0/tests_draft/f_client.qb)) Looks: cherry and blossom kitchen blocks, five new basins, Chalky and Cyan Cheese. Action: all of them set in rows on one platform, three shots; the client log searched for missing models and textures. Expected: no missing model or texture for the new ids; LOOK: right wood on each, cheeses tell apart.
+- [ ] **KT-40:** ([n_step7bcd.qb](../tools/scratch_query/batches/r1228b/n_step7bcd.qb)) Wood kitchen blocks: recipes of the boards, basins, trays, composters, the cherry ladder and bookshelf in every further wood.
+- [ ] **KT-41:** ([n_step7bcd.qb](../tools/scratch_query/batches/r1228b/n_step7bcd.qb)) Wood kitchen blocks in the world: each stands and drops itself (the bookshelf 3 books, itself with Silk Touch); a mob climbs the cherry ladder.
 
 ## 8. History
 

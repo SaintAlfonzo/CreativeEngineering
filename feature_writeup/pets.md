@@ -114,7 +114,7 @@ has the block entity, and every pet links to that one. They are no cat homes. Mo
 ## 5a. Modes and guard for other pets (`mod-integration #257`; B100, B114, B116, A17)
 
 Code: `pets/PetGuard`, `pets/GuardRules`; `[pets]` in `creativecompat-common.toml` (`guard` true, `guardRadius` 10,
-`guardLeash` 16, `guardPostRange` 32).
+`guardLeash` 16, `guardPostRange` 32, `guardOwnerRange` 32, `guardAloneRange` 3).
 
 - A pet that never slept in a pet bed only stays or follows ("Sleeping at a pet bed unlocks more modes"); no pet wanders
   without a bed, cats included. A new pet sits if taming made it sit, else follows. A pet that already wanders keeps it
@@ -126,6 +126,9 @@ Code: `pets/PetGuard`, `pets/GuardRules`; `[pets]` in `creativecompat-common.tom
   Creepers and Ghasts.
 - Where a plain click mounts (elephant, grizzly bear, saddled komodo dragon), sneak and click gives guard. Horses, their
   kin and chested elephants have no guard mode.
+- Owner away (1.4.0, rulings B139 and B143): a guard watches its post only while its owner is within 32 blocks of the
+  pet or its post (`guardOwnerRange`; offline or in another dimension counts as away). Farther away it leaves the area
+  alone and attacks only a hostile mob within 3 blocks of itself (`guardAloneRange`). Cozy cats on guard do the same.
 - Command Drum: wander only for pets that slept in a bed; any command ends a guard. The guard state is in Citadel's synced
   data, so client and server read a click alike.
 
@@ -182,3 +185,4 @@ Drafted rows, linted and dry-run only; none has run. Boot groups, setup and rigs
 - [ ] **PETS-23:** ([j_compat_server.qb](todo/build_1_4_0/tests_draft/j_compat_server.qb)) A guard ends: the next click, a Poisonous Potato; goose and gorilla go stand, guard, sit; the gorilla's own sitting ends nothing. Action: a wolf that slept clicked four times, guarding again after two more, then fed a Poisonous Potato; a goose and a gorilla that slept clicked three times; the gorilla left on guard for 60 s. Expected: wolf: guard, stay (guard over), follow, wander, guard; the potato: guard=false slept=false. Goose and gorilla: guard, then sitting without guard, then standing; the gorilla's guard is still on after 60 s.
 - [ ] **PETS-24:** ([j_compat_server.qb](todo/build_1_4_0/tests_draft/j_compat_server.qb)) Cozy cat: follows its owner without a bed, by foot and by teleport; on guard it marks a zombie and does not attack it. Action: an own cat without a bed, clicked from sitting to follow, the bot walks 14 blocks, then is moved 40; a second cat with a linked bed in Guard, a zombie at 5 blocks. Expected: the first cat within 6 blocks both times; the zombie keeps 20 health for 12 s; LOOK: glow=true in one of the six lines (whether Cozy itself makes it glow was not found in the code).
 - [ ] **CQ-PETS-25** ([j_client.qb](todo/build_1_4_0/tests_draft/j_client.qb)): Pets that also carry you: a click mounts a grizzly bear and an elephant, sneak and click sets them on guard; the lines of guard, marking and the missing bed. Action: an own grizzly bear and an own elephant that slept, without AI: click, dismount, sneak and click; a wolf without a bed clicked twice; a wolf on guard and a zombie at 6 blocks. Expected: text: riding after the click and no guard; the guard mark after the sneak click and not riding. LOOK: "Bear guards this place", "Sleeping at a pet bed unlocks more modes", "Guardwolf has marked a hostile" above the hotbar, the zombie outlined.
+- [ ] **PETS-26:** ([n_step7bcd.qb](../tools/scratch_query/batches/r1228b/n_step7bcd.qb)) Guard wolf while its owner is 60 blocks away: only a zombie right beside it; with the owner back, one at 8 blocks.

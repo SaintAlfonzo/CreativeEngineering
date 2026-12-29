@@ -80,7 +80,9 @@
 
 ## Salt <!-- icon: salt:raw_rock_salt_block -->
 
-- **Fixed:** Salt patches placed as a feature keep their Raw Rock Salt Blocks [became salt licks]; a Rock Salt Block placed by hand still becomes a lick.
+- **New:** Salt Lick, a crafted block (4 Rock Salt Blocks over 2 spruce slabs) with 3 layers on a wooden tray; Rock Salt puts a layer back, by hand or dispenser.
+  - Animals lick it away; the last layer drops 1 Salt and leaves the tray, which breaks into 2 spruce slabs.
+- **Changed:** Rock Salt Blocks are never salt licks [placed ones turned into licks]; old licks become full Salt Licks.
 
 ## Dyeing <!-- icon: minecraft:red_dye -->
 
@@ -121,6 +123,8 @@
 - **New:** Snowy fences, walls and gates hold 1 to 8 snow layers around the base, snowy slabs 1 to 4 on top. A shovel mines the snow; other tools break the block at 1 to 4 layers and the snow at 5 to 8.
 - **New:** Clothing has insulation kinds; the Sewing Table adds and removes insulation in an anvil-like menu, with a JEI tab.
 - **New:** Temperature icons sit between the health and food bars. The wall Thermometer is a half-dial gauge in Create's gauge art: the needle rises when hot and falls when cold, and looking at it shows the reading.
+- **New:** A gauge beside the hotbar, shown while a Thermometer is worn or carried, reads from 0 to 100.
+- **New:** WTHIT's block heat and mob temperature lines need a Thermometer worn or carried; a wall Thermometer reads for anyone.
 - **Changed:** The Chilled and Warmed effect icons are the Chilly and Warm icons.
 - **New:** Pillagers, illagers and witches in cold biomes wear cold-weather gear. Witch hats: Novice [Apprentice] 10 % less magic damage and armor 1 [2]; Gold, Amethyst and Diamond 25 % less, armor 2, 2 and 3, toughness 1 on Amethyst and 2 on Diamond.
 - **New:** Icicles are weapons: 3.5 attack damage, 2 attack speed, with durability; Sharp Icicle is merged into them.
@@ -129,7 +133,7 @@
 - **New:** Rain and snow follow one rule: the biome's season and the time of day decide, with a 3-day blend at season borders. Snow lines are fixed (temperate 320, cold 192, frozen everywhere) [near y80]; falling snow reaches down pits to y16; every thunderstorm that snows is a blizzard.
 - **New:** Heat levels no longer slow you; Burning lets you sprint. Sticky fluids (honey, slime, chocolate, milk) slow you on the ground and drip their own color.
 - **New:** Leather is chilly-weather clothing; aprons and simple hats are comfortable equipment. Sun hats suit hot places; Warmed and Chilled replace Warmth and Frigidness.
-- **New:** Snowballs, ice balls, icicles and stray arrows cool what they hit; ice caves have a thick packed ice lining and crystals; rare ice forms only in ice caves [also in freezing water].
+- **New:** Snowballs, ice balls, icicles and stray arrows cool what they hit; ice caves have a thick packed ice lining and crystals.
 - **New:** Temperature effect icons use the new seven-level art.
 - **New:** From Minecraft 26.4: Frostbitten, the Frost effect, ice balls, icicles, snow and ice brick sets, ice crystals; crystals and crevasses in ice caves.
 - **New:** Closed rooms up to 12000 blocks of air hold their own temperature: heat and cold blocks, a Hearth, Boiler or Icebox warm or cool the room up to 2.5 levels; a roof halves the night's chill and the noon heat. Hearths, Boilers and Iceboxes run by themselves; a redstone signal turns them off.
@@ -200,9 +204,14 @@
 
 ## Wild Crops and Mushrooms <!-- icon: minecraft:sugar_cane -->
 
-- **Changed:** Wild Sugar Cane grows by every river, beach, swamp and warm, wet biome, never a frozen river, snowy beach or ice marsh [rivers and beaches only, 1 chunk in 6].
+- **Changed:** Wild Sugar Cane grows by every beach, swamp, jungle and river, never a frozen river, snowy beach or ice marsh [rivers and beaches, 1 chunk in 6]. Rivers: 1 chunk in 12, beside a jungle 1 in 6.
 - **Changed:** Wild brown, red, Inky Cap and Morel mushroom colonies also grow on stone cave floors, more often on the moss of lush caves; non-lush caves get rooted dirt patches.
-- **Changed:** Lush caves grow many more Wild Cave Carrots on moss.
+- **Changed:** Lush caves grow more Wild Cave Carrots on moss.
+- **Changed:** Wild Rice also grows on warm and temperate coasts and in rivers beside a jungle.
+- **Changed:** Wild crop rates are reset: tea, mint, lychee, hawberry and rubber trees are much rarer; corn, oats, pumpkin, lemon, apple and cherry trees more common.
+- **Changed:** Wild mushrooms and colonies are a quarter as common, huge Morel and Inky Cap 1 in 40 chunks.
+- **Changed:** Snowy biomes grow only wild berries, trees and mint; icy biomes none.
+- **Changed:** Wild cabbage, sea beet, turnip and sugar cane also stand on gravel; cabbage also grows on temperate grassland.
 
 ## Food Fixes <!-- icon: minecraft:cooked_beef -->
 
@@ -257,7 +266,6 @@
 - **Changed:** Mobs sunk in snow stay down while they want to move and no longer hop on the spot; calves stand on top.
 - **Fixed:** All 24 pieces of TNT shrapnel fly when TNT bursts on the ground [about a quarter hit the ground and vanished].
 - **Fixed:** Snow drifts keep the shore block beside open water.
-- **Fixed:** A player who bleeds out gets the death message of the mob that downed them [no killer named].
 
 ## Gear, Mobs and World <!-- icon: mca:rose_gold_ingot -->
 
@@ -272,7 +280,7 @@
 - **Changed:** Philip's Ruins sand bricks, sandstone tiles, soul sand bricks, dark bricks and sculk bone blocks generate as Quark sandstone bricks, Create scorchia bricks and bone blocks; placed ones stay, and the old recipes and loot are gone.
 - **Changed:** Silver, nickel and red electrum ingots and the skull on chiseled bone bricks get new art made while the game loads from the installed Updated Engineering and Philip's Ruins files; without them the old art stays.
 - **New:** 15 rose gold decor blocks (sheet metal, slab, vertical slab, stairs, bars, mesh fence, hull, catwalk, catwalk stairs, ladder, support, cage lamps) with Create Deco and Minecraft Comes Alive; art is made while the game loads from the installed Create Deco file.
-- **Changed:** Floating islands carry the tree of the biome below them and generate a third as often.
+- **Changed:** Floating islands carry the tree of the biome below them, float at y 150 to 230, never over mountain peaks, and are far rarer: about 1 per 100 x 100 chunks, the large sky island 1 per 400.
 - **Changed:** Philip's Ruins have spawn boxes instead of spawners. Flesh Heaps grow sharp and round teeth.
 - **Changed:** Takes a Pillage archers, skirmishers and legioners spawn in pillager structures [never came back once killed]: each makes 5 to 14 % of the spawns, 25 % at caravans (archers) and 33 % at siege weapons (skirmishers); pillagers make 20 to 45 % [33 to 75 %].
 - **Changed:** The pause menu has a wrench button for Create's mod config list. The config buttons of Cold Sweat, Create, Create Tweaked Controllers, Quark and Vintage Improvements are gone from the menus.
@@ -349,7 +357,6 @@
 ## Food and Farming Fixes <!-- icon: minecraft:cooked_beef -->
 
 - **Fixed:** A stack of waffles gives one waffle per click [took the whole stack].
-- **Fixed:** Cheese molds show the Placeable tooltip line.
 - **Fixed:** Tempting and Pungent auras draw mobs to players holding the effect [missed some].
 - **Fixed:** Campfires no longer burn their own cooked output.
 - **Fixed:** Canned sushi (rice rolls) is removed; sushi cannot be canned.
@@ -423,6 +430,135 @@
 - **Fixed:** With Distant Horizons on, the game no longer crashes beside an open portal, and the terrain behind the portal is no longer drawn around the frame.
 - **Fixed:** A server with Power Grid turns away a game without it [the game crashed after joining].
 - **Fixed:** A server no longer stops now and then at "Failed to load datapacks" while it starts.
+
+## Cooking and Food <!-- icon: farmersdelight:cooking_pot -->
+
+- **Changed:** A food holds 1 flavor or salt [2 and salt]; Grilled food holds 3, salt included [4 and salt].
+- **Changed:** Cooked fish takes garlic, onion, pepper powder, chili powder, cumin, honey mustard, buffalo sauce and salt, not sugar or cheese.
+- **New:** The Grill cooks any meat; food left on it twice as long becomes Burnt Food (was Burnt Skewer), which composts a little.
+- **Changed:** Soups, stews, skewers and golden foods have new hunger values; raw skewers and meat cultures can be eaten.
+- **Changed:** Raw meat gives Hunger 30 % of the time, raw chicken also Poison 10 % of the time; raw fish gives no Hunger.
+- **Changed:** Dishes served with raw seafood give an effect each; crab and lobster do not.
+- **Changed:** Golden foods give effects by family (fruit, vegetable, carrot, meat, sweets), gilded ones stronger. Comfort and Nourishment change on about 100 foods.
+- **New:** Golden and Gilded Cakes cut into 7 slices, and 7 slices craft back into the cake.
+- **Changed:** Vanilla's Glistering Melon Slice is the Golden Melon Slice, the only one; Blazing Apple gives 6 hunger and 3 minutes of Fire Resistance [5 and 30 s].
+- **Changed:** Ghost peppers give Rage Aura for 10 seconds; mango foods and smoothies no longer give it.
+- **Changed:** Iron tools' break sound plays when a full can is opened; canned salads take vinegar.
+- **Changed:** Cows hold 1500 mB of milk and refill 4 mB a second, also while unloaded [unlimited]; goats have no limit. Animals are milked into a bucket or a bottle only.
+- **New:** Mooshrooms give Mushroom Stew and mooblooms their flower's Suspicious Stew by bottle or bucket (4 bowls); both pour into jars.
+- **Changed:** The Oven also cooks smoker foods, one at a time; flavored breads and Banana Bread are baked in it.
+- **Changed:** The Cooking for Blockheads oven is the Steel Oven, Handcrafted's the Rustic Oven; each oven's tooltip says what it does.
+- **Changed:** Up to 4 mason jars of any kinds share a block [one kind]; a broken or picked-up Pickling Jar keeps its contents.
+- **Changed:** Lunchboxes eat in loop order by default, with a button for the other orders; the tooltip names the next food, on servers too.
+- **New:** Cherry and Blueberry Pie are whole items with 4 slices, and every fruit pie can be made by Create assembly. Pie slices without a pie are hidden from JEI.
+- **Changed:** Soups, salads and other dishes take any root or other vegetable; many pot dishes also craft or cook in other ways.
+- **New:** Recipes for Beef, Cave, Bat and Insect Stew, Egg Fried Rice, Shrimp, Caviar, Egg and Fugu Rolls, Kettle juices and milk drinks, and jellos from gelatin.
+- **New:** Cans for Red Mushroom and Warped Cheese, cherry and blueberry pie filling and Hops Salad, and Canned Caviar and Canned Shrimp.
+- **Changed:** Kimchi also gives 1 pickled form of what goes into it.
+- **Changed:** Sandwiches and burgers take any cheese and any patty but tofu, and dough recipes any dough; steak is no longer treated as a patty.
+- **Changed:** Loaded Hamburger is the Loaded Burger.
+- **Changed:** Fish Oil no longer gives Oiled, and Guardian Fillet no longer brews Dioxide.
+- **New:** A heated full Blubber cauldron shows the oil boiling.
+- **Changed:** The Courier Spawn Point has its own model and takes planks, a cartography table and a chest [a chest in 8 trapdoors].
+- **Removed:** Chunkwich, Kebab Wrap, Kebab Sandwich and Bibimbap; stacks vanish.
+- **Removed:** Vintage Delight's cheese wheel, slice, mold and curds, the Guardian Burger and Sandwich, several cookies and drinks, Miner's Takoyaki, Glow Ink Pasta and Moss and Bear Dust are hidden and uncraftable.
+- **Changed:** Guardian Patty and Guardian Soup are Guardian Fillet and Guardian Stew; several other foods have new names.
+
+## Dough and Bread <!-- icon: minecraft:bread -->
+
+- **New:** Potato Dough Block, Nut Dough, Nut Dough Block, Nether Sourdough Dough Block and a Nether Sourdough Loaf that Nether Wart Sourdough bakes into.
+- **Changed:** Dough and dough blocks have new art; Dough Blocks make cake bases and pie crust in Create, and crustless bread blocks cut into slabs with a knife.
+
+## Kegs and Brewing <!-- icon: minecraft:brewing_stand -->
+
+- **Changed:** Kegs take days [0.2 to 0.4]: 4 for drinks from plain liquids, 2 for drinks from drinks, 1 for cheese and the rest.
+- **Changed:** Kegs work while unloaded and pause when an ingredient or the right temperature is missing [lost progress]; JEI and WTHIT show days.
+- **New:** Dragon Brew, made in a keg in two steps from dragon's breath; Dragon Tonic becomes Dragon Brew.
+- **Changed:** Red Mushroom Cheese and Warped Cheese are Chalky Cheese and Cyan Cheese; Cyan takes sugar.
+- **New:** Potions of Fleet-Footed (Swiftness II and a roadrunner feather) and Climbing (Leaping and dried banana).
+- **Changed:** Haste is one Potion of Haste, from golden coffee beans; a copper carrot brews Night Vision.
+
+## Wood and Kitchen Blocks <!-- icon: farmersdelight:cutting_board -->
+
+- **New:** Cutting boards, trays and basins in ancient, azalea, blossom, twisted, cherry, bamboo, driftwood, dreamwood and treated wood; composters in the last five.
+- **New:** Spice and tool racks, fruit baskets and Handcrafted boards and cupboards in more woods; cherry doors, ladder, bookshelf and cherry processing.
+- **Changed:** Blossom wood is lighter and ancient wood is white. Basins look like their planks.
+- **Removed:** Smoked, rubber, spirit and rose wood and the Biomes O' Plenty traders, tracks and doors; placed and stored ones become oak.
+- **Removed:** Livingwood, Rubberwood and vertical treated racks and baskets; they become oak or treated wood.
+- **New:** Washing wooden items in a Create fan makes their driftwood form.
+- **Changed:** Melon, pumpkin and cantaloupe stems, oats and mini pumpkins look like your Fancy Crops resource pack, or vanilla without it; the pack no longer ships Fancy Crops.
+
+## Farming and Animals <!-- icon: minecraft:wheat -->
+
+- **New:** Mini Pumpkins; all mini melons and pumpkins grow on farmland and cut into 4 slices, and 4 slices craft the fruit back.
+- **Changed:** Crops below Y 48 in the Overworld grow at half speed, and bone meal does not work on them.
+- **Changed:** Amberveil, saffron, chorusflame and void pepper grow on tilled end stone.
+- **Changed:** Structure farms grow a crop that fits their biome.
+- **Changed:** A hummingbird feeder also takes honey and drink sweeteners.
+- **Changed:** Cows are three times as common on sky islands.
+- **Changed:** Floralench bushes slow walkers as wild crops do.
+
+## Shields, Weapons and Gear <!-- icon: creativeequipment:dragon_shield -->
+
+- **Changed:** Shields block by damage kind: diamond stops 65 % of fire [50], gold 50 % of fire [30] and no cold; echo and felsic stop all fire.
+- **Changed:** Fireballs count half as fire and half as physical; machines and spikes count as physical. Lava passes every shield.
+- **New:** Echo tools and the Echo Sword give Weakness, Darkness, Blindness and Slowness on hit.
+- **New:** Felsic and dragon pickaxes, axes and shovels give Haste I and II while held and not crouching.
+- **Changed:** Dragon bows, crossbows and tridents hit about twice as hard as plain ones; Dragon Horse Armor gives 15 armor [18] and is made from netherite horse armor.
+- **Changed:** Purpur knives copy flint and end stone knives stone; the Dragon Tooth Knife is the best knife and ignores armor. The Dragon Egg Shell Knife becomes a Netherite Knife.
+- **New:** Sneak and right-click a grindstone with a metal sword or axe to repair it, up to a third free and two thirds with its ingot.
+- **New:** The grindstone screen renames items for free. Grinding also removes rune colors.
+- **Changed:** Armor trims go only on full standard armor [also leather, chainmail and steel armor]; copper, echo and felsic trims draw right.
+- **New:** Storage pot backpack skin; a placed one shows the backpack's contents.
+- **Changed:** Worn armor effects last 40 seconds [2]. Armor bars above 20 points fill the bottom row first.
+- **Fixed:** Bottled Air filled beside fire no longer uses up another water bottle.
+- **Changed:** Create assembly and several crafting upgrades keep enchantments, name, trim and rune color.
+- **Changed:** Steady stops every slowdown but Slowness.
+
+## Pets and Death <!-- icon: minecraft:bone -->
+
+- **New:** A pet that slept in a Pet Bed can guard it: it attacks hostile mobs or marks them, with "PETNAME has marked a hostile".
+- **Changed:** Pets need a Pet Bed before they can wander. While you are over 32 blocks away, a guard only attacks what comes right beside it.
+- **New:** Dying in the End before the first dragon kill keeps your items and experience.
+- **Changed:** Phantoms spawn after 5 sleepless nights in a row, and scared ones flee Phantom Bane and vanish.
+- **Changed:** Squid are three quarters of their size; hitting an empty corpse turns it into a skeleton, then breaks it.
+
+## World and Structures <!-- icon: minecraft:filled_map -->
+
+- **Changed:** Pillager siege camps and siege engines are half as common and stay farther from villages.
+- **Changed:** Shipwrecks and jungle temples are rarer, AE2 meteorites much rarer; villages and other landmarks win over hostile structures beside them.
+- **Changed:** Driftwood is half as common (a quarter in oceans), driftwood flotillas more common and old refineries rarer; a refinery's ore pile holds coal to diamond by depth [iron].
+- **Removed:** Advanced Peripherals structures and Rare Ice; placed Rare Ice becomes ice.
+- **Changed:** Frostfire Caves and the Frosted Dungeon have no soul fire.
+- **Changed:** Nether fog starts at 6 chunks and is solid at 12, one color per biome, on distant terrain too.
+- **Changed:** Waystones need a diamond pickaxe to break, and the waystone list is taller.
+- **Changed:** Spiders walk through every web and razor wire, which still hurts them; a Hanging Cobweb slows like a cobweb.
+
+## Jars, Dyes and Blocks <!-- icon: minecraft:glass_bottle -->
+
+- **New:** All dusts and gunpowder go in jars, 36 per jar; redstone, glowstone and gunpowder glow.
+- **New:** Dye and soap work on placed blocks that hold things, which keep their contents. Not vaults, containers, beds, skull candles or Sharestones.
+- **New:** More blocks take dye, and soap washes moss, rust and dirt off many more.
+- **Changed:** Dyeing Create seats, sails, toolboxes and valve handles costs a dye [free].
+- **New:** Looking out from inside a leaf pile shows leaves around you.
+- **Changed:** A coke oven also soaks sawdust into Creosote Soaked Sawdust in its container slot.
+- **Changed:** Water bucket recipes take the wooden water bucket too.
+- **Changed:** Steel, cast iron, constantan, electrum and netherite plates craft into blocks and back; Create's water wheel takes wheel segments.
+- **Changed:** Backpacks, saddles and leather horse armor take hardened leather; cart wheels have recipes and blueprints.
+- **Changed:** A campfire on a fuel block (coal, charcoal, hay, thatch, coke and more) stays lit in rain and sends signal smoke.
+- **New:** Stomping Basins press more in heavy armor; grapevine pots become Stomping Basins.
+
+## Interface and Servers <!-- icon: minecraft:compass -->
+
+- **New:** Loading tips name your own key binds, and a tip appears in chat every 20 minutes (`/playersettings tips off`). Many tips and tooltips are corrected.
+- **New:** JEI lists all entries in a set order, has `@create`, `@ie`, `@pc`, `@mca`, `@storage`, `@redstone` and `@engineering` searches, and shows "Smelts N items" on fuels.
+- **Changed:** WTHIT's wire and kitchen station lines and energy and progress bars on engineering blocks need goggles.
+- **Changed:** Starter items are the Animal Dictionary and Diet Log; mods' own first-join books are off.
+- **Changed:** The Diet Log's ladder stacks rewards in a block and sums lost hearts and stats; the Food Dictionary sorts foods not eaten yet; the Liquid Diet Log is a book.
+- **Changed:** The effect page in JEI and the villager inventory screen are tidier, inventory effects sit closer together, and a map in the off hand stays still.
+- **New:** The window and taskbar icon is the pack's.
+- **New:** Players can use `/home`, `/sethome`, `/delhome`, `/back`, `/tpa` and `/spawn`; FTB claims show on Xaero's World Map.
+- **Changed:** FTB Chunks has no force loading or its own minimap.
 
 ## Bleed Out and Revive <!-- icon: minecraft:totem_of_undying -->
 
