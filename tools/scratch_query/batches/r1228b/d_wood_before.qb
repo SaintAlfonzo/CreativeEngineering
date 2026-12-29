@@ -1,0 +1,196 @@
+# SPDX-License-Identifier: GPL-3.0-only
+# 1.4.0 build, step 9 draft (2026-12-27): the BEFORE boot of the wood world (step 3c, B92). World group A (superflat, ground at
+# y -61), old jars (jar_archive/pre_3c/) and the scripts and configs of commit 0cdd02ed5, put into the throwaway server by
+# wood_prep.sh; the live tree is only read. Table at x 290000 z 30002 to 30038, every cut block at z 30100 to 30112, every
+# cut item in chests at z 30122, six train lanes at x 290200 to 290486. The rows build on each other: run all, in order, in
+# a new world. Everything placed is written down in wood_world.py. Result: perf/runs/wood140/ (before_world, before.json).
+# SWP-29 of f_old_before.qb needs Rare Ice, which left the pack: the copy line puts its jar beside the old ones.
+# No row has run; the curves, the wide and narrow trains and the trader fixture are untried rigs.
+
+@@section 1
+@@title 1.4.0 step 3c, before boot: a world full of smoked, river, rubber, spirit and Biomes O' Plenty wood parts, saved for d_wood_after
+@@family server/jarsets/pack
+@@feature perf
+@@phase server
+@@date 2026-12-27
+@@reviewed 2026-12-27
+@@prep NOSWAP=1
+@@prep difficulty=normal spawn-monsters=false spawn-animals=false spawn-npcs=true
+@@prep run bash "$INST/feature_writeup/todo/build_1_4_0/tests_draft/wood_prep.sh" before
+@@prep copy disabledmods/rare-ice-0.5.1.jar mods/
+@@jars creativecommon creativedelight creativeengineering creativedevtools
+@@sources feature_writeup/todo/build_1_4_0/step3c_results.md feature_writeup/todo/build_1_4_0/step3c_cuts.csv
+@@code development/creativeCommon/src/main/resources/creativecommon development/creativeCommon/src/main/resources/data/creativecommon/swaps development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/swap development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/compat/BlockCuts.java development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/mixin/TrackMaterialCutMixin.java development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/mixin/BlockEntityRetypeMixin.java
+
+## PF-125 | Wood world, before: every row of the step 3c table placed and filled
+@group A
+@commands `wood_world.py feed table`: 72 blocks placed without neighbor updates, contents merged in; the old jars checked by the boot log
+@pass fixture: every block placed, every content accepted, the 7 traders registered with their stock and money; the log shows the old cut (613 Every Compat blocks, 28 other ids)
+@fails 698 or 409 in the log: the current jars are in srv/mods (wood_prep.sh before did not run); an unknown block: the scripts and jars are of two states
+@from wood-recipes #2, performance-and-server #53
+bootexpect \[block cuts\] 613 Every Compat blocks listed as cut
+bootexpect \[block cuts\] 28 block and item ids of cut woods of other mods listed
+> gamerule doMobSpawning false
+> gamerule doDaylightCycle false
+> gamerule randomTickSpeed 0
+> weather clear 1000000
+> forceload add 290000 29984 290127 30127
+> forceload add 290192 30000 290495 30047
+sleep 5
+shell python3 -I "$INST/feature_writeup/todo/build_1_4_0/tests_draft/wood_world.py" feed table
+sleep 8
+count verb=place .*placed=true == 72
+count Successfully loaded custom trader at 2900 == 7
+> cdevtest inv 290008 -60 30002
+expect verb=inv via=\S+ slots=54 filled=4
+> cdevtest be 290002 -60 30030
+expect verb=be be=lightmanscurrency:item_trader nbt=.*TraderID:\d+L
+reject (\[cdevtest\] .*(done=0|error=|placed=false)|Unknown (item|block|block type|entity|or incomplete command)|Incorrect argument for command|That position is not loaded|The target block is not a block entity|Nothing changed\.|No player was found|no such bot|no such item)
+
+## PF-126 | Wood world, before: every cut block once, every cut item in a chest
+@group A
+@commands `wood_world.py feed sweep` (410 blocks in their default state, 2 apart) and `feed items` (19 chests; the last holds two filled drawers as items)
+@pass fixture: every id of step3c_cuts.csv and the three smoked racks exists on the old jars and is placed
+@fails an id the old jars do not have: the list or the jar set is wrong
+@from wood-recipes #2, performance-and-server #53
+> forceload add 290000 29984 290127 30127
+> forceload add 290192 30000 290495 30047
+sleep 3
+shell python3 -I "$INST/feature_writeup/todo/build_1_4_0/tests_draft/wood_world.py" feed sweep
+sleep 5
+count verb=place .*placed=true == 410
+shell python3 -I "$INST/feature_writeup/todo/build_1_4_0/tests_draft/wood_world.py" feed items
+sleep 5
+count Changed the block at 2900\d\d, -60, 30122 == 19
+reject (\[cdevtest\] .*(done=0|error=|placed=false)|Unknown (item|block|block type|entity|or incomplete command)|Incorrect argument for command|That position is not loaded|The target block is not a block entity|Nothing changed\.|No player was found|no such bot|no such item)
+
+## PF-127 | Wood world, before: a train on a curved track in smoked and in fir, standard, wide and narrow
+@group A
+@commands six lanes: two straight legs, a bot joins them with a curve, two stations, a one-bogey train assembled and sent round by a computer; the first train carries a filled smoked chest and smoked planks
+@pass fixture: six curves with the right track material, six trains assembled, each seen at both ends of its lane
+@fails a missing curve: the bot's two clicks (rig untried; draw the curve by hand in a client on this server instead); `assemble false` in out.txt says why; the train of one gauge only: its bogey block
+@from wood-recipes #2, performance-and-server #53
+@odds the wide and narrow lanes were never tried: when only those fail here, note it and go on, the standard lanes still count
+> forceload add 290000 29984 290127 30127
+> forceload add 290192 30000 290495 30047
+sleep 3
+shell python3 -I "$INST/feature_writeup/todo/build_1_4_0/tests_draft/wood_world.py" feed lanes
+sleep 3
+> pbot spawn wdtrk 290219.5 -60 30015.5 minecraft:overworld creative
+waitlog \[starter-kit\] .* kit given to wdtrk 30
+> clear wdtrk
+> tp wdtrk 290219.5 -60 30015.5
+> pbot hold wdtrk railways:track_create_dd_smoked 64
+> pbot use wdtrk 290214 -60 30010
+sleep 1
+> pbot use wdtrk 290224 -60 30020
+sleep 1
+> data get block 290216 -60 30010 Connections[0].Material
+> tp wdtrk 290262.5 -60 30018.5
+> pbot hold wdtrk railways:track_create_dd_smoked_wide 64
+> pbot use wdtrk 290256 -60 30010
+sleep 1
+> pbot use wdtrk 290272 -60 30026
+sleep 1
+> data get block 290257 -60 30010 Connections[0].Material
+> tp wdtrk 290315.5 -60 30015.5
+> pbot hold wdtrk railways:track_create_dd_smoked_narrow 64
+> pbot use wdtrk 290310 -60 30010
+sleep 1
+> pbot use wdtrk 290320 -60 30020
+sleep 1
+> data get block 290315 -60 30010 Connections[0].Material
+> tp wdtrk 290363.5 -60 30015.5
+> pbot hold wdtrk railways:track_biomesoplenty_fir 64
+> pbot use wdtrk 290358 -60 30010
+sleep 1
+> pbot use wdtrk 290368 -60 30020
+sleep 1
+> data get block 290360 -60 30010 Connections[0].Material
+> tp wdtrk 290406.5 -60 30018.5
+> pbot hold wdtrk railways:track_biomesoplenty_fir_wide 64
+> pbot use wdtrk 290400 -60 30010
+sleep 1
+> pbot use wdtrk 290416 -60 30026
+sleep 1
+> data get block 290401 -60 30010 Connections[0].Material
+> tp wdtrk 290459.5 -60 30015.5
+> pbot hold wdtrk railways:track_biomesoplenty_fir_narrow 64
+> pbot use wdtrk 290454 -60 30010
+sleep 1
+> pbot use wdtrk 290464 -60 30020
+sleep 1
+> data get block 290459 -60 30010 Connections[0].Material
+expect 290216, -60, 30010 has the following block data: "create_dd:smoked"
+expect 290257, -60, 30010 has the following block data: "create_dd:smoked_wide"
+expect 290315, -60, 30010 has the following block data: "create_dd:smoked_narrow"
+expect 290360, -60, 30010 has the following block data: "biomesoplenty:fir"
+expect 290401, -60, 30010 has the following block data: "biomesoplenty:fir_wide"
+expect 290459, -60, 30010 has the following block data: "biomesoplenty:fir_narrow"
+> pbot remove wdtrk
+shell python3 -I "$INST/feature_writeup/todo/build_1_4_0/tests_draft/wood_world.py" computers @
+shell python3 -I "$INST/feature_writeup/todo/build_1_4_0/tests_draft/wood_world.py" feed computers
+sleep 10
+shell python3 -I "$INST/feature_writeup/todo/build_1_4_0/tests_draft/wood_world.py" feed go
+sleep 4
+shell W=$(sed -n s/^level-name=//p server.properties); n=0; for i in 930 931 932 933 934 935; do f="$W/computercraft/computer/$i/out.txt"; echo "== $i"; cat "$f"; grep -q "^assemble true" "$f" && grep -q "^schedule true" "$f" && n=$((n+1)); done; echo "$n trains"; [ "$n" -eq 6 ]
+shell python3 -I "$INST/feature_writeup/todo/build_1_4_0/tests_draft/wood_world.py" trains 90
+sleep 2
+expect TRAIN SN WEST
+expect TRAIN SN EAST
+expect TRAIN SW WEST
+expect TRAIN SW EAST
+expect TRAIN SG WEST
+expect TRAIN SG EAST
+expect TRAIN FN WEST
+expect TRAIN FN EAST
+expect TRAIN FW WEST
+expect TRAIN FW EAST
+expect TRAIN FG WEST
+expect TRAIN FG EAST
+reject (\[cdevtest\] .*(done=0|error=|placed=false)|Unknown (item|block|block type|entity|or incomplete command)|Incorrect argument for command|That position is not loaded|The target block is not a block entity|Nothing changed\.|No player was found|no such bot|no such item)
+
+## PF-128 | Wood world, before: a picked-up drawer, a bot's inventory, then saved, checked and copied
+@group A
+@commands a survival bot breaks a filled smoked drawer and keeps it; another holds six kinds of cut items and one in its ender chest; both leave; `save-all flush`; `wood_world.py snapshot` and `known`; the world copied with saving off
+@pass the saved world holds exactly what wood_world.py placed (`known ok=N bad=0`); perf/runs/wood140/before_world and before.json exist
+@fails a BAD line: that fixture was refused or changed by its mod; correct it in wood_world.py before the after boot, or it proves nothing
+@from wood-recipes #2, performance-and-server #53
+> forceload add 290000 29984 290127 30127
+> forceload add 290192 30000 290495 30047
+sleep 3
+> pbot spawn wdpick 290110.5 -60 30090.5 minecraft:overworld survival
+> pbot spawn wdbot 290100.5 -60 30090.5 minecraft:overworld survival
+waitlog \[starter-kit\] .* kit given to wdpick 30
+waitlog \[starter-kit\] .* kit given to wdbot 30
+> clear wdpick
+> clear wdbot
+> pbot inv wdbot set 0 create_dd:smoked_planks 17
+> pbot inv wdbot set 1 everycomp:q/create_dd/smoked_chest 3
+> pbot inv wdbot set 2 railways:track_biomesoplenty_fir_wide 32
+> pbot inv wdbot set 3 lightmanscurrency:shelf_biomesoplenty_fir 2
+> pbot inv wdbot set 4 dramaticdoors:tall_bop_fir_door 4
+> pbot inv wdbot set 5 supplementaries:upgrade_aquatic/hanging_sign_river 5
+> item replace entity wdbot enderchest.0 with create_dd:smoked_log 9
+> cdevtest place 290112 -60 30091 everycomp:sd/create_dd/smoked_full_drawers_2 flags=18
+> data merge block 290112 -60 30091 {Drawers:[{Item:{id:"minecraft:cobblestone",Count:1b},Count:432},{Item:{id:"minecraft:wheat",Count:1b},Count:21}]}
+> pbot break wdpick 290112 -60 30091
+expect verb=pbot\.break bot=wdpick broken=true
+> tp wdpick 290112.5 -60 30091.5
+sleep 4
+> pbot inv wdpick get
+expect verb=pbot\.inv bot=wdpick slot=\d+ item="?everycomp:sd/create_dd/smoked_full_drawers_2\*1.*tile
+> pbot inv wdbot get
+> pbot remove wdpick
+> pbot remove wdbot
+sleep 2
+> save-off
+> save-all flush
+waitlog Saved the game 180
+shell mkdir -p "$INST/perf/runs/wood140" && python3 -I "$INST/feature_writeup/todo/build_1_4_0/tests_draft/wood_world.py" snapshot @ "$INST/perf/runs/wood140/before.json"
+shell python3 -I "$INST/feature_writeup/todo/build_1_4_0/tests_draft/wood_world.py" known "$INST/perf/runs/wood140/before.json" --console
+sleep 2
+expect \[qshell\] known ok=\d+ bad=0
+shell W=$(sed -n s/^level-name=//p server.properties); rm -rf "$INST/perf/runs/wood140/before_world" && cp -a "$W" "$INST/perf/runs/wood140/before_world" && rm -f "$INST/perf/runs/wood140/before_world/session.lock" && du -sm "$INST/perf/runs/wood140/before_world" | cut -f1
+> save-on
+reject (\[cdevtest\] .*(done=0|error=|placed=false)|Unknown (item|block|block type|entity|or incomplete command)|Incorrect argument for command|That position is not loaded|The target block is not a block entity|Nothing changed\.|No player was found|no such bot|no such item)

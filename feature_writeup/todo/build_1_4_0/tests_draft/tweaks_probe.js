@@ -65,7 +65,7 @@
 	// every item once: item + tag -> count
 	function count(all, st) {
 		if (st == null || st.isEmpty()) return
-		var k = idOf(st) + (st.hasTag() ? String(st.getTag()) : '')
+		var k = idOf(st) + (st.nbt == null ? '' : String(st.nbt))
 		all[k] = (all[k] || 0) + st.getCount()
 		if (!isPack(st)) return
 		var box = handler(st, null)
@@ -131,7 +131,7 @@
 		function step(name, more) {
 			out('pack ' + kind + ' ' + name + ' equal=' + (differ(before, everything(p, pos), kind + '_' + name) == 0) + ' menu=' + menuOf(p) + (more ? ' ' + more : ''))
 		}
-		p.closeContainer()
+		p.closeMenu()
 		p.getInventory().clearContent()
 		p.setShiftKeyDown(false)
 		hand(p, filled(kind))
@@ -147,7 +147,7 @@
 		p.containerMenu.clicked(0, 0, $TClick.QUICK_MOVE, p)
 		p.containerMenu.clicked(1, 0, $TClick.PICKUP, p)
 		step('take', 'taken=' + (had - inside(box)))
-		p.closeContainer()
+		p.closeMenu()
 		step('close')
 		for (var i = 1; i <= 3; i++) {
 			useOn(p, floor, $TDir.UP)
@@ -161,7 +161,7 @@
 				p.containerMenu.clicked(8, 5, $TClick.SWAP, p)
 				p.containerMenu.clicked(n + 32, 0, $TClick.QUICK_MOVE, p)
 				step('push_block', 'put_in=' + (inside(block) - held))
-				p.closeContainer()
+				p.closeMenu()
 			}
 			if (i == 3) break
 			p.setShiftKeyDown(true)
@@ -173,7 +173,7 @@
 		step('break', 'air=' + p.level.getBlockState(pos).isAir())
 	}
 	function walkEmpty(p, kind, pos) {
-		p.closeContainer()
+		p.closeMenu()
 		p.getInventory().clearContent()
 		p.setShiftKeyDown(false)
 		hand(p, make('{id:"wardrobe:' + kind + '",Count:1b}'))
@@ -203,7 +203,7 @@
 			hand(p, make(snbt))
 			var had = p.getMainHandItem().getCount(), id = idOf(p.getMainHandItem())
 			p.server.runCommandSilent('setblock ' + spot + ' minecraft:air')
-			p.server.runCommandSilent('setblock ' + spot + ' alexsmobs:hummingbird_feeder[contents=' + from + ']')
+			p.server.runCommandSilent('setblock ' + spot + ' alexsmobs:hummingbird_feeder[waterlogged=false,contents=' + from + ']')
 			useOn(p, pos, $TDir.UP)
 			var left = 0, bottles = 0, ground = 0
 			for (var k = 0; k < 41; k++) {
@@ -227,13 +227,10 @@
 		one('water_on_sweet', 2, water)
 		one('second_water', 1, water)
 		one('healing_potion', 2, '{id:"minecraft:potion",Count:1b,tag:{Potion:"minecraft:healing"}}')
-		one('stick', 1, '{id:"minecraft:stick",Count:3b}')
-		var $Reg = Java.loadClass('net.minecraft.core.Registry'), $Rl = Java.loadClass('net.minecraft.resources.ResourceLocation')
-		var drink = Java.loadClass('net.minecraft.tags.TagKey').create($Reg.ITEM_REGISTRY, new $Rl('creativedelight:sweeteners/drink'))
-		// everything the tag holds
-		$TForge.ITEMS.getValues().forEach(item => {
-			var st = new $TStack(item)
-			if (!st.is(drink)) return
+		one('feather', 1, '{id:"minecraft:feather",Count:3b}') // no stick: Supplementaries places those
+		// everything the tag holds (ItemStack.is is ambiguous for Rhino)
+		Ingredient.of('#creativedelight:sweeteners/drink').getItemIds().forEach(id => {
+			var st = new $TStack($TForge.ITEMS.getValue(new (Java.loadClass('net.minecraft.resources.ResourceLocation'))(id)))
 			out('sweetener ' + idOf(st) + ' leaves=' + (st.hasCraftingRemainingItem() ? idOf(st.getCraftingRemainingItem()) : 'nothing'))
 		})
 	}
@@ -262,7 +259,7 @@
 	function tries(server, a) {
 		var $Key = Java.loadClass('net.minecraft.resources.ResourceKey'), $Reg = Java.loadClass('net.minecraft.core.Registry'), $Rl = Java.loadClass('net.minecraft.resources.ResourceLocation')
 		var $Opt = Java.loadClass('java.util.Optional'), $PCtx = Java.loadClass('net.minecraft.world.level.levelgen.placement.PlacementContext')
-		var level = server.getLevel($Key.create($Reg.DIMENSION_REGISTRY, new $Rl(a[1])))
+		var level = zctLevel(server, a[1])
 		if (level == null) throw 'no dimension ' + a[1]
 		var placed = server.registryAccess().registryOrThrow($Reg.PLACED_FEATURE_REGISTRY).get(new $Rl(a[6]))
 		if (placed == null) throw 'no placed feature ' + a[6]
@@ -327,7 +324,7 @@
 			case 'poke': {
 				var target2 = tagged(server, a[1]), shooter = server.getPlayerList().getPlayers().get(0)
 				var arrow = new (Java.loadClass('net.minecraft.world.entity.projectile.Arrow'))(target2.level, shooter)
-				for (var k = 0; k < parseInt(a[2]); k++) { target2.hurt($TSource.GENERIC, 5); target2.hurt($TSource.arrow(arrow, shooter), 5) }
+				for (var k = 0; k < parseInt(a[2]); k++) { target2.attack($TSource.GENERIC, 5); target2.attack($TSource.arrow(arrow, shooter), 5) }
 				out('poke ' + a[3] + ' ' + (target2.isRemoved() ? 'gone' : target2.isSkeleton() ? 'skeleton' : 'player'))
 				return
 			}
@@ -367,3 +364,14 @@
 				})))
 	})
 })()
+
+/** getLevel(ResourceKey) is ambiguous for Rhino: the level with this dimension id, or null. */
+function zctLevel(server, id) {
+	var found = null
+	server.allLevels.forEach(function (l) {
+		var dim
+		try { dim = String(l.dimension().location()) } catch (x) { dim = String(l.dimension) }
+		if (dim == String(id)) found = l
+	})
+	return found
+}

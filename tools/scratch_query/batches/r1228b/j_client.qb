@@ -1,0 +1,360 @@
+# SPDX-License-Identifier: GPL-3.0-only
+# 1.4.0 build, step 9 draft (2026-12-28): client rows of build step 6 part 3b (Creative Compat), shared launch (full pack, void
+# capture world, no dragon killed). Own platforms at y 119, x 100624 to 100783 in steps of 48, z 0 to 15; End x and z 400 to
+# 415. The other half is j_compat_server.qb. No row has run.
+
+@@section 1
+@@title 1.4.0 step 6 part 3b: the End death line and held stacks, pet clicks, waystone list, vines, claims on Xaero's map
+@@family client/screens/gameplay
+@@feature creative_compat
+@@phase client
+@@date 2026-12-28
+@@reviewed 2026-12-28
+@@jars creativecompat creativecommon creativedevtools
+@@sources feature_writeup/todo/build_1_4_0/step6_3b_results.md
+@@code development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat
+
+## CQ-CMP-88 | End death on a real client: a stack on the cursor and one in the grid are kept, the line "Ancient dragon magic preserved your form after death" shows once
+@group client
+@client true
+@commands in the End, survival, armor, a belt, 5 levels, the inventory open with 7 diamonds on the cursor and 3 logs in the grid; `/kill`, respawn, the hotbar line at about 1, 2, 3 and 6 s; then the inventory
+@pass text: 7 diamonds, 3 logs, the helmet, the belt and 5 levels are back, no corpse and no item left in the End. LOOK: the line above the hotbar in one of the first three shots, not in the last
+@fails no line: a jar older than step 6 part 3c, or EndDeath.tellLater and tellNow (the player is remembered by UUID, as the respawn changes the id an entity hashes by). Things missing: the server rows SQ-CMP-81 and -82 tell more
+@from step6_3b_results.md tests End death keeps, End death, held stack
+@code development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/death
+do [{"screen": "close"}, {"wait": 3}]
+do {"macro": "clean_shot"}
+> gamerule doMobSpawning false
+> gamerule keepInventory false
+> gamerule doImmediateRespawn false
+> gamemode creative @s
+> effect clear @s
+> clear @s
+> curios clear @s
+> execute in minecraft:the_end run forceload add 400 400 415 415
+do {"wait": 100}
+> execute in minecraft:the_end run fill 400 70 400 415 70 415 minecraft:end_stone
+> kill @e[type=corpse:corpse]
+> kill @e[type=minecraft:item]
+> execute in minecraft:the_end run tp @s 408.5 71 408.5 0 0
+do {"wait": "chunks"}
+> experience set @s 5 levels
+> item replace entity @s armor.head with minecraft:iron_helmet
+> curios replace belt 0 @s with botania:travel_belt
+> item replace entity @s hotbar.0 with minecraft:diamond 7
+> item replace entity @s hotbar.1 with minecraft:oak_log 3
+> gamemode survival @s
+do {"macro": "clean_shot_end"}
+do [{"press": "e"}, {"wait": 10}, {"slot_item": 36, "expect": "minecraft:diamond x7"}, {"slot_item": 37, "expect": "minecraft:oak_log x3"}]
+do [{"click_slot": 37}, {"wait": 3}, {"click_slot": 1}, {"wait": 3}, {"click_slot": 36}, {"wait": 3}, {"slot_item": 1, "expect": "minecraft:oak_log x3"}, {"slot_item": 36, "expect": "empty"}]
+shot held_before
+> kill @s
+do {"wait": "screen:DeathScreen"}
+do {"respawn": true}
+shot line_1
+do {"wait": 20}
+shot line_2
+do {"wait": 20}
+shot line_3
+do {"wait": 60}
+shot line_gone
+> data get entity @s Inventory
+expect has the following entity data: \[(?=.*id: "minecraft:diamond", Count: 7b)(?=.*id: "minecraft:oak_log", Count: 3b)(?=.*id: "minecraft:iron_helmet")
+> data get entity @s XpLevel
+expect has the following entity data: 5(\s|$)
+do {"cmd": "execute unless entity @e[type=corpse:corpse]"}
+do {"cmd": "execute unless entity @e[type=minecraft:item]"}
+> gamemode survival @s
+do [{"press": "g"}, {"wait": "screen:CuriosScreen"}, {"wait": 10}, {"slot_item": 58, "expect": "travel_belt"}, {"screen": "close"}]
+look held_before: diamonds on the cursor, logs in the grid. line_1 to line_3: the line shows in at least one; line_gone: no line
+> gamemode creative @s
+> clear @s
+> curios clear @s
+> experience set @s 0 levels
+> execute in minecraft:the_end run forceload remove 400 400 415 415
+reject (Unknown (item|block|block type|entity|or incomplete command)|Incorrect argument for command|That position is not loaded|No player was found)
+
+## CQ-PETS-25 | Pets that also carry you: a click mounts a grizzly bear and an elephant, sneak and click sets them on guard; the lines of guard, marking and the missing bed
+@group client
+@client true
+@family client/input/mobs
+@feature pets
+@commands an own grizzly bear and an own elephant that slept, without AI: click, dismount, sneak and click; a wolf without a bed clicked twice; a wolf on guard and a zombie at 6 blocks
+@pass text: riding after the click and no guard; the guard mark after the sneak click and not riding. LOOK: "Bear guards this place", "Sleeping at a pet bed unlocks more modes", "Guardwolf has marked a hostile" above the hotbar, the zombie outlined
+@fails PetGuard.modeClick (sneaking), the client reads the click unlike the server (Citadel data not sent); no line: HotbarMessages
+@from step6_3b_results.md test Mounts; PETS-19 to PETS-22 are the server half
+@code development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/pets
+do [{"screen": "close"}, {"wait": 3}]
+do {"macro": "clean_shot"}
+> gamerule doMobSpawning false
+> season set MID_SPRING
+> time set noon
+> weather clear
+> gamemode creative @s
+> effect clear @s
+> clear @s
+> forceload add 100624 0 100639 15
+do {"wait": 20}
+> kill @e[type=!player,x=100624,y=100,z=0,dx=16,dy=40,dz=16]
+> fill 100624 120 0 100639 127 15 minecraft:air
+> fill 100624 119 0 100639 119 15 minecraft:grass_block
+> tp @s 100632.5 120 1.5 0 0
+do {"wait": "chunks"}
+> data get entity @s UUID
+capture U \[I; ?(-?\d+), ?(-?\d+), ?(-?\d+), ?(-?\d+)\]
+> summon alexsmobs:grizzly_bear 100632.5 120 5.0 {Tags:["cp25bear"],Owner:[I;{U1},{U2},{U3},{U4}],BearCommand:0,NoAI:1b,PersistenceRequired:1b,CustomName:'{"text":"Bear"}',CitadelData:{HasPetBed:1b,PetBedX:100636,PetBedY:120,PetBedZ:8,PetBedDimension:"minecraft:overworld"}}
+do {"look": {"from": "100632.5 121.6 2.0", "at": "100632.5 121.0 4.5"}}
+do {"wait": 20}
+do {"target": true, "expect": "entity alexsmobs:grizzly_bear"}
+do [{"walk": 3, "keys": "use"}, {"wait": 10}]
+do {"cmd": "execute if entity @s[nbt={RootVehicle:{Entity:{id:\"alexsmobs:grizzly_bear\"}}}]"}
+do {"cmd": "execute unless entity @e[tag=cp25bear,nbt={CitadelData:{\"creativecompat:guard\":{}}}]"}
+do [{"walk": 6, "keys": "sneak"}, {"wait": 10}]
+> tp @s 100632.5 120 1.5 0 0
+do {"look": {"from": "100632.5 121.6 2.0", "at": "100632.5 121.0 4.5"}}
+do {"wait": 10}
+do {"macro": "clean_shot_end"}
+do [{"walk": 6, "keys": "sneak use"}, {"wait": 8}]
+shot bear_guards
+do {"macro": "clean_shot"}
+do {"cmd": "execute unless entity @s[nbt={RootVehicle:{}}]"}
+do {"cmd": "execute if entity @e[tag=cp25bear,nbt={CitadelData:{\"creativecompat:guard\":{}}}]"}
+> kill @e[tag=cp25bear]
+> tp @s 100632.5 120 1.5 0 0
+do {"wait": 25}
+> summon alexsmobs:elephant 100632.5 120 5.0 {Tags:["cp25elephant"],Owner:[I;{U1},{U2},{U3},{U4}],Tamed:1b,NoAI:1b,PersistenceRequired:1b,CustomName:'{"text":"Elephant"}',CitadelData:{HasPetBed:1b,PetBedX:100636,PetBedY:120,PetBedZ:8,PetBedDimension:"minecraft:overworld"}}
+do {"look": {"from": "100632.5 121.6 2.0", "at": "100632.5 121.0 4.5"}}
+do {"wait": 20}
+do {"target": true, "expect": "entity alexsmobs:elephant"}
+do [{"walk": 3, "keys": "use"}, {"wait": 10}]
+do {"cmd": "execute if entity @s[nbt={RootVehicle:{Entity:{id:\"alexsmobs:elephant\"}}}]"}
+do {"cmd": "execute unless entity @e[tag=cp25elephant,nbt={CitadelData:{\"creativecompat:guard\":{}}}]"}
+do [{"walk": 6, "keys": "sneak"}, {"wait": 10}]
+> tp @s 100632.5 120 1.5 0 0
+do {"look": {"from": "100632.5 121.6 2.0", "at": "100632.5 121.0 4.5"}}
+do {"wait": 10}
+do {"macro": "clean_shot_end"}
+do [{"walk": 6, "keys": "sneak use"}, {"wait": 8}]
+shot elephant_guards
+do {"macro": "clean_shot"}
+do {"cmd": "execute unless entity @s[nbt={RootVehicle:{}}]"}
+do {"cmd": "execute if entity @e[tag=cp25elephant,nbt={CitadelData:{\"creativecompat:guard\":{}}}]"}
+> kill @e[tag=cp25elephant]
+> tp @s 100632.5 120 1.5 0 0
+do {"wait": 25}
+> summon minecraft:wolf 100632.5 120 4.5 {Tags:["cp25w"],Owner:[I;{U1},{U2},{U3},{U4}],DICommand:2,NoAI:1b,PersistenceRequired:1b,CustomName:'{"text":"Bedless"}'}
+do {"look": {"from": "100632.5 121.6 2.0", "at": "100632.5 120.4 4.5"}}
+do {"wait": 20}
+do {"target": true, "expect": "entity minecraft:wolf"}
+do {"macro": "clean_shot_end"}
+do [{"walk": 3, "keys": "use"}, {"wait": 8}]
+shot needs_bed
+do {"macro": "clean_shot"}
+> data get entity @e[tag=cp25w,limit=1] DICommand
+expect Bedless has the following entity data: 1(\s|$)
+> kill @e[tag=cp25w]
+do {"wait": 25}
+> summon minecraft:wolf 100632.5 120 4.5 {Tags:["cp25g"],Owner:[I;{U1},{U2},{U3},{U4}],DICommand:0,PersistenceRequired:1b,CustomName:'{"text":"Guardwolf"}',CitadelData:{HasPetBed:1b,PetBedX:100634,PetBedY:120,PetBedZ:8,PetBedDimension:"minecraft:overworld"}}
+do {"look": {"from": "100632.5 121.6 2.0", "at": "100632.5 120.4 4.5"}}
+do {"wait": 5}
+do [{"walk": 3, "keys": "use"}, {"wait": 5}]
+> summon minecraft:zombie 100634.5 120 11.5 {NoAI:1b,PersistenceRequired:1b,Attributes:[{Name:"minecraft:generic.max_health",Base:1000d}],Health:1000f,ArmorItems:[{},{},{},{id:"minecraft:iron_helmet",Count:1b}]}
+do {"macro": "clean_shot_end"}
+do {"look": {"from": "100632.5 121.6 2.0", "at": "100634.5 121.0 11.5"}}
+do {"wait": 25}
+shot marked_1
+do {"wait": 15}
+shot marked_2
+look bear_guards, elephant_guards: "NAME guards this place"; needs_bed: the bed line; marked_1 or marked_2: "Guardwolf has marked a hostile" and a glowing zombie
+> clear @s
+> gamemode creative @s
+> kill @e[type=!player,x=100624,y=100,z=0,dx=16,dy=40,dz=16]
+> forceload remove 100624 0 100639 15
+do [{"screen": "close"}, {"macro": "clean_shot_end"}]
+reject (Unknown (item|block|block type|entity|or incomplete command)|Incorrect argument for command|That position is not loaded|No player was found)
+
+## CQ-CMP-89 | The waystone list fills 85 % of the screen's height: 14 of 15 waystones on the first page, the buttons still on the screen
+@group client
+@client true
+@commands 16 waystones used once each, the last one again: the list, its second page, the search box
+@pass text: 14 waystone buttons on page 1 at a GUI height of 540 (1.3.0 showed 9), 1 on page 2; LOOK: nothing overlaps, the page buttons are inside the screen
+@fails WaystoneListHeightMixin (constant not found: 9 buttons); fewer than 14: another GUI scale, the number is (height x 0.85 - 89) / 25; an empty list: the waystones were not activated (rig: `/setblock` waystones, one use each)
+@from step6_3b_results.md test Waystone list; structure-contents #2
+@code development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/mixin/WaystoneListHeightMixin.java
+do [{"screen": "close"}, {"wait": 3}]
+do {"macro": "clean_shot"}
+> gamerule doMobSpawning false
+> season set MID_SPRING
+> time set noon
+> weather clear
+> gamemode creative @s
+> effect clear @s
+> clear @s
+> forceload add 100672 0 100687 15
+do {"wait": 20}
+> kill @e[type=!player,x=100672,y=100,z=0,dx=16,dy=40,dz=16]
+> fill 100672 120 0 100687 127 15 minecraft:air
+> fill 100672 119 0 100687 119 15 minecraft:grass_block
+> tp @s 100680.5 120 1.5 0 0
+do {"wait": "chunks"}
+> setblock 100673 120 4 waystones:waystone[facing=north,half=lower]
+> setblock 100673 121 4 waystones:waystone[facing=north,half=upper]
+> setblock 100675 120 4 waystones:waystone[facing=north,half=lower]
+> setblock 100675 121 4 waystones:waystone[facing=north,half=upper]
+> setblock 100677 120 4 waystones:waystone[facing=north,half=lower]
+> setblock 100677 121 4 waystones:waystone[facing=north,half=upper]
+> setblock 100679 120 4 waystones:waystone[facing=north,half=lower]
+> setblock 100679 121 4 waystones:waystone[facing=north,half=upper]
+> setblock 100681 120 4 waystones:waystone[facing=north,half=lower]
+> setblock 100681 121 4 waystones:waystone[facing=north,half=upper]
+> setblock 100683 120 4 waystones:waystone[facing=north,half=lower]
+> setblock 100683 121 4 waystones:waystone[facing=north,half=upper]
+> setblock 100685 120 4 waystones:waystone[facing=north,half=lower]
+> setblock 100685 121 4 waystones:waystone[facing=north,half=upper]
+> setblock 100687 120 4 waystones:waystone[facing=north,half=lower]
+> setblock 100687 121 4 waystones:waystone[facing=north,half=upper]
+> setblock 100673 120 10 waystones:waystone[facing=north,half=lower]
+> setblock 100673 121 10 waystones:waystone[facing=north,half=upper]
+> setblock 100675 120 10 waystones:waystone[facing=north,half=lower]
+> setblock 100675 121 10 waystones:waystone[facing=north,half=upper]
+> setblock 100677 120 10 waystones:waystone[facing=north,half=lower]
+> setblock 100677 121 10 waystones:waystone[facing=north,half=upper]
+> setblock 100679 120 10 waystones:waystone[facing=north,half=lower]
+> setblock 100679 121 10 waystones:waystone[facing=north,half=upper]
+> setblock 100681 120 10 waystones:waystone[facing=north,half=lower]
+> setblock 100681 121 10 waystones:waystone[facing=north,half=upper]
+> setblock 100683 120 10 waystones:waystone[facing=north,half=lower]
+> setblock 100683 121 10 waystones:waystone[facing=north,half=upper]
+> setblock 100685 120 10 waystones:waystone[facing=north,half=lower]
+> setblock 100685 121 10 waystones:waystone[facing=north,half=upper]
+> setblock 100687 120 10 waystones:waystone[facing=north,half=lower]
+> setblock 100687 121 10 waystones:waystone[facing=north,half=upper]
+do [{"look": {"from": "100673.5 121.6 2.0", "at": "100673.5 120.8 4.5"}}, {"wait": 4}, {"use": "block"}, {"wait": 6}, {"screen": "close"}, {"wait": 3}]
+do [{"look": {"from": "100675.5 121.6 2.0", "at": "100675.5 120.8 4.5"}}, {"wait": 4}, {"use": "block"}, {"wait": 6}, {"screen": "close"}, {"wait": 3}]
+do [{"look": {"from": "100677.5 121.6 2.0", "at": "100677.5 120.8 4.5"}}, {"wait": 4}, {"use": "block"}, {"wait": 6}, {"screen": "close"}, {"wait": 3}]
+do [{"look": {"from": "100679.5 121.6 2.0", "at": "100679.5 120.8 4.5"}}, {"wait": 4}, {"use": "block"}, {"wait": 6}, {"screen": "close"}, {"wait": 3}]
+do [{"look": {"from": "100681.5 121.6 2.0", "at": "100681.5 120.8 4.5"}}, {"wait": 4}, {"use": "block"}, {"wait": 6}, {"screen": "close"}, {"wait": 3}]
+do [{"look": {"from": "100683.5 121.6 2.0", "at": "100683.5 120.8 4.5"}}, {"wait": 4}, {"use": "block"}, {"wait": 6}, {"screen": "close"}, {"wait": 3}]
+do [{"look": {"from": "100685.5 121.6 2.0", "at": "100685.5 120.8 4.5"}}, {"wait": 4}, {"use": "block"}, {"wait": 6}, {"screen": "close"}, {"wait": 3}]
+do [{"look": {"from": "100687.5 121.6 2.0", "at": "100687.5 120.8 4.5"}}, {"wait": 4}, {"use": "block"}, {"wait": 6}, {"screen": "close"}, {"wait": 3}]
+do [{"look": {"from": "100673.5 121.6 8.0", "at": "100673.5 120.8 10.5"}}, {"wait": 4}, {"use": "block"}, {"wait": 6}, {"screen": "close"}, {"wait": 3}]
+do [{"look": {"from": "100675.5 121.6 8.0", "at": "100675.5 120.8 10.5"}}, {"wait": 4}, {"use": "block"}, {"wait": 6}, {"screen": "close"}, {"wait": 3}]
+do [{"look": {"from": "100677.5 121.6 8.0", "at": "100677.5 120.8 10.5"}}, {"wait": 4}, {"use": "block"}, {"wait": 6}, {"screen": "close"}, {"wait": 3}]
+do [{"look": {"from": "100679.5 121.6 8.0", "at": "100679.5 120.8 10.5"}}, {"wait": 4}, {"use": "block"}, {"wait": 6}, {"screen": "close"}, {"wait": 3}]
+do [{"look": {"from": "100681.5 121.6 8.0", "at": "100681.5 120.8 10.5"}}, {"wait": 4}, {"use": "block"}, {"wait": 6}, {"screen": "close"}, {"wait": 3}]
+do [{"look": {"from": "100683.5 121.6 8.0", "at": "100683.5 120.8 10.5"}}, {"wait": 4}, {"use": "block"}, {"wait": 6}, {"screen": "close"}, {"wait": 3}]
+do [{"look": {"from": "100685.5 121.6 8.0", "at": "100685.5 120.8 10.5"}}, {"wait": 4}, {"use": "block"}, {"wait": 6}, {"screen": "close"}, {"wait": 3}]
+do [{"look": {"from": "100687.5 121.6 8.0", "at": "100687.5 120.8 10.5"}}, {"wait": 4}, {"use": "block"}, {"wait": 6}, {"screen": "close"}, {"wait": 3}]
+do {"target": true, "expect": "block waystones:waystone"}
+do [{"use": "block"}, {"wait": 15}, {"screen_info": true}, {"widgets": true}]
+count READ widgets \d+ WaystoneButton == 14
+shot page_1
+do [{"click_widget": "Next"}, {"wait": 5}]
+shot page_2
+do {"screen": "close"}
+look page_1: 14 names, search box above, Previous and Next below and on the screen; page_2: one name
+> fill 100672 120 0 100687 127 15 minecraft:air
+> clear @s
+> gamemode creative @s
+> kill @e[type=!player,x=100672,y=100,z=0,dx=16,dy=40,dz=16]
+> forceload remove 100672 0 100687 15
+do [{"screen": "close"}, {"macro": "clean_shot_end"}]
+reject (Unknown (item|block|block type|entity|or incomplete command)|Incorrect argument for command|That position is not loaded|No player was found)
+
+## CQ-CMP-90 | Vines on a wall have the color of the grass, not of the leaves; cave vines and the vine item are as before
+@group client
+@client true
+@family client/world/gameplay
+@commands a wall of stone with vines beside a grass block wall and an oak leaves wall, cave vines under a stone roof, the vine item held (plains)
+@pass LOOK: the vines have the green of the grass tops, not the darker green of the leaves; the held vine keeps the leaf color; cave vines without a tint
+@fails MossTint (tint index of the vine model, `[moss] vineGrassColor`); swamp and jungle: README_step6.md, by hand (this world has one biome)
+@from step6_3b_results.md test Vines; misc-gameplay #16
+@code development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/block/MossTint.java
+do [{"screen": "close"}, {"wait": 3}]
+do {"macro": "clean_shot"}
+> gamerule doMobSpawning false
+> season set MID_SPRING
+> time set noon
+> weather clear
+> gamemode creative @s
+> effect clear @s
+> clear @s
+> forceload add 100720 0 100735 15
+do {"wait": 20}
+> kill @e[type=!player,x=100720,y=100,z=0,dx=16,dy=40,dz=16]
+> fill 100720 120 0 100735 127 15 minecraft:air
+> fill 100720 119 0 100735 119 15 minecraft:grass_block
+> tp @s 100728.5 120 1.5 0 0
+do {"wait": "chunks"}
+> fill 100722 120 10 100732 124 10 minecraft:stone
+> fill 100722 120 9 100724 124 9 minecraft:grass_block
+> fill 100726 120 9 100728 124 9 minecraft:vine[south=true]
+> fill 100730 120 9 100732 124 9 minecraft:oak_leaves[persistent=true]
+> fill 100722 126 6 100724 126 6 minecraft:stone
+> fill 100722 125 6 100724 125 6 minecraft:cave_vines[berries=true]
+> fill 100725 119 4 100729 119 8 minecraft:grass_block
+> item replace entity @s hotbar.0 with minecraft:vine
+do [{"slot": 0}, {"look": {"from": "100727.5 122.6 2.5", "at": "100727.5 121.6 9.5"}}, {"wait": 30}]
+shot vines_wall
+do [{"look": {"from": "100727.5 124.6 6.5", "at": "100727.5 119.8 8.8"}}, {"wait": 10}]
+shot vines_over_grass
+look vines_over_grass: the vines and the grass tops below them are one green; vines_wall: the leaves on the right are darker or bluer than the vines
+> clear @s
+> gamemode creative @s
+> kill @e[type=!player,x=100720,y=100,z=0,dx=16,dy=40,dz=16]
+> forceload remove 100720 0 100735 15
+do [{"screen": "close"}, {"macro": "clean_shot_end"}]
+reject (Unknown (item|block|block type|entity|or incomplete command)|Incorrect argument for command|That position is not loaded|No player was found)
+
+## CQ-CMP-91 | Claimed chunks on Xaero's World Map: team color with an edge and tooltip, changes at once; the right-click menu offers Claim and Unclaim
+@group client
+@client true
+@family client/screens/gameplay
+@commands 9 chunks claimed with FTB Chunks' command, the world map open, the mouse on the chunk; the middle one unclaimed while the map is open; right-click on the free and on a claimed chunk; the map of the Nether from the Overworld is by hand
+@pass text: the claim and unclaim succeed; LOOK: 9 chunks in the team color with one outer edge, the team name in the tooltip; after the unclaim a hole with an edge; the menus with "Claim Chunks (1)" and "Unclaim Chunks (1)"
+@fails nothing drawn: XaeroHighlighterRegistryMixin, FtbChunksClaimsMixin, `[claims] onXaerosMap` (the map must be reopened after a change); no redraw: FtbClaims.received; no menu line: XaeroClaimOptionsMixin
+@from step6_3b_results.md test Claims on the map; B32
+@code development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/claims development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/mixin/XaeroClaimOptionsMixin.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/mixin/XaeroHighlighterRegistryMixin.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/mixin/FtbChunksClaimsMixin.java
+do [{"screen": "close"}, {"wait": 3}]
+do {"macro": "clean_shot"}
+> gamerule doMobSpawning false
+> season set MID_SPRING
+> time set noon
+> weather clear
+> gamemode creative @s
+> effect clear @s
+> clear @s
+> forceload add 100768 0 100783 15
+do {"wait": 20}
+> kill @e[type=!player,x=100768,y=100,z=0,dx=16,dy=40,dz=16]
+> fill 100768 120 0 100783 127 15 minecraft:air
+> fill 100768 119 0 100783 119 15 minecraft:grass_block
+> tp @s 100776.5 120 1.5 0 0
+do {"wait": "chunks"}
+> fill 100736 119 -32 100815 119 47 minecraft:grass_block
+do {"wait": 40}
+> ftbchunks unclaim_all
+> ftbchunks claim 16
+do {"press": "gui.xaero_open_map"}
+do [{"wait": 60}, {"screen_info": true}]
+do [{"hover": {"anchor": "center"}}, {"wait": 10}]
+shot claimed
+do [{"click": {"x": 480, "y": 270}, "button": 1}, {"wait": 10}, {"widgets": true}]
+shot menu_claimed
+do [{"press": "escape"}, {"wait": 10}, {"assert_screen": "none"}]
+do {"press": "gui.xaero_open_map"}
+do {"wait": 30}
+do {"cmd": "ftbchunks unclaim"}
+do {"wait": 20}
+shot hole
+do [{"click": {"x": 480, "y": 270}, "button": 1}, {"wait": 10}]
+shot menu_free
+do {"screen": "close"}
+look claimed: about 3 x 3 chunks tinted, an edge around all, the team name; menu_claimed: Unclaim Chunks (1); hole: the middle chunk free at once; menu_free: Claim Chunks (1)
+> ftbchunks unclaim_all
+> clear @s
+> gamemode creative @s
+> kill @e[type=!player,x=100768,y=100,z=0,dx=16,dy=40,dz=16]
+> forceload remove 100768 0 100783 15
+do [{"screen": "close"}, {"macro": "clean_shot_end"}]
+reject (Unknown (item|block|block type|entity|or incomplete command)|Incorrect argument for command|That position is not loaded|No player was found)

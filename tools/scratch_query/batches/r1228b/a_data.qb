@@ -1,0 +1,328 @@
+# SPDX-License-Identifier: GPL-3.0-only
+# 1.4.0 build, step 9 draft (2026-12-27): recipe, tag and trade reads for build steps 1, 2a, 2b and 2c. One group A boot, no
+# player, nothing placed. The recipe rows compare /dumpfood with tests_draft/expected_recipes.csv, which lists every new,
+# changed and removed recipe of the four steps (recorded script calls before and after). Rows with an old id are
+# corrected copies of that row.
+
+@@section 1
+@@title 1.4.0 steps 1 to 2c: recipes, tags, trades as loaded
+@@family server/data/food
+@@feature creative_delight
+@@phase server
+@@date 2026-12-27
+@@reviewed 2026-12-27
+@@prep difficulty=normal spawn-monsters=false spawn-animals=true spawn-npcs=true
+@@jars creativecommon creativedelight creativeengineering creativedevtools
+@@sources feature_writeup/recipes_cooking.md
+@@code development/creativeDelight/src/main/resources kubejs/data/creativedelight/kubejs
+
+## RC-193 | Scripts load clean and every removed recipe is gone
+@group A
+@commands KubeJS server log read; `/dumpfood`; `recipe_check.py removed`
+@pass no script error; none of the 105 removed recipe ids is loaded; nothing makes Hostile Cooked Endermite, Crawling Cookie, End's dried endermite meat, Miner's Takoyaki, Glow Ink Pasta or Moss, and nothing takes the last three
+@fails the script named at the end of the line; an id that is still there: a mod renamed it or its remove filter no longer matches
+@from breads-and-dough #1, dish-merges #1, hostile-delight #1, meals #70, mod-integration #255
+bootexpect Done \(
+bootreject \[swaps\] unresolved .*(loaded_hamburger|mite|gelatin|deluxe_burger|uncanny)
+shell f=logs/kubejs/server.log; test -s $f && grep -nE "ERROR|\bERR\b" $f | head -30; ! grep -E "ERROR|\bERR\b" $f | grep -qE "(sandwiches|meal_slots|meal_tags|patties|pizza|kettle|enzymes|jams|driftwood|wood_types|furniture|bark|misc_mods|create_utilities|metal_base_materials|starter_kit|loot|trades|grass_tags)\.js"
+shell rm -f kubejs/exported/food/recipes.json
+> dumpfood
+waitlog Dumped \d+ foods, .* recipes to kubejs 120
+shell python3 -I "$INST/feature_writeup/todo/build_1_4_0/tests_draft/recipe_check.py" removed
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found|no such bot|no such item)
+
+## RC-194 | Sandwiches, burgers and wraps: loaf and slices grids, one assembly each
+@group A
+@commands `/dumpfood`; `recipe_check.py sandwich`
+@pass every sandwich and burger has `_manual_only` on `#creativedelight:sandwich_loaf` and `_slices_manual_only` on bread slices, every wrap a tortilla grid; burgers take `#creativedelight:patty`; counts as listed
+@fails kubejs/data/creativedelight/kubejs/creativedelight/sandwiches.js; F.sandwich and F.wrapAssemble in cd_food.js; the patty swap of patties.js back on every steak recipe
+@from breads-and-dough #4, #5, dish-merges #1, dishes/meals #14
+shell rm -f kubejs/exported/food/recipes.json
+> dumpfood
+waitlog Dumped \d+ foods, .* recipes to kubejs 120
+shell python3 -I "$INST/feature_writeup/todo/build_1_4_0/tests_draft/recipe_check.py" sandwich
+> cdevtest tag item creativedelight:patty
+expect verb=tag kind=item tag=creativedelight:patty n=\d+ ids=(?=\S*farmersdelight:beef_patty)(?=\S*alexsdelight:\S*bison_patty)(?=\S*veggiesdelight:cooked_vegetarian_patty)
+> cdevtest tag item creativedelight:sandwich_loaf
+expect verb=tag kind=item tag=creativedelight:sandwich_loaf n=[1-9]\d* ids=\S*minecraft:bread\b
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found|no such bot|no such item)
+
+## RC-195 | Doughs: bread from furnace, smoker and campfire, bread blocks by smoking, pie crust and cake base
+@group A
+@commands `/dumpfood`; `recipe_check.py dough`
+@pass oat, cucumber, potato and sweet potato dough and sourdough cook to a loaf at all three stations; five dough blocks smoke into a bread block; 3 pie crusts from compacting; bread slab, crustless block and tortilla as listed
+@fails kubejs/data/creativedelight/kubejs/architects_palette/recipes.js, vintagedelight/recipes.js, veggiesdelight/recipes.js, pneumaticcraft/recipes.js, creativedelight/baking.js
+@from baking/baked-goods #1, breads-and-dough #2, #3, VD-50, VTD-51
+shell rm -f kubejs/exported/food/recipes.json
+> dumpfood
+waitlog Dumped \d+ foods, .* recipes to kubejs 120
+shell python3 -I "$INST/feature_writeup/todo/build_1_4_0/tests_draft/recipe_check.py" dough
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found|no such bot|no such item)
+
+## RC-196 | Meals: opened slots, tags in the pots, honeycomb, gelatin, Oven lasagna and waffle, rolls
+@group A
+@commands `/dumpfood`; `recipe_check.py meal food`; `rdetail` of the old lasagna ids
+@pass every changed meal takes the listed tags and no longer the single item before; Lasagna Pan and Crimson Lasagna come from the Oven only
+@fails kubejs/data/creativedelight/kubejs/creativedelight/meal_slots.js (31 pots), the recipes.js of the mod in the last column of expected_recipes.csv; a missing tag: meal_tags.js
+@from dishes/meals #15, #21, #24, #29, meals #68, #70, dishes/ingredients #22, sweeteners-and-syrups #2, sweets #13, pizza-pasta-and-pancakes #2, ocean-foods #5, food-tuning #1
+shell rm -f kubejs/exported/food/recipes.json
+> dumpfood
+waitlog Dumped \d+ foods, .* recipes to kubejs 120
+shell python3 -I "$INST/feature_writeup/todo/build_1_4_0/tests_draft/recipe_check.py" meal food
+> cdevtest makes veggiesdelight:lasagna_pan
+> cdevtest makes brewinandchewin:horror_lasagna
+expect verb=makes id=creativedelight:baking/lasagna_pan result=veggiesdelight:lasagna_pan\*\d+ serializer=creativedelight:baking
+expect verb=makes id=creativedelight:baking/horror_lasagna result=brewinandchewin:horror_lasagna\*\d+ serializer=creativedelight:baking
+reject verb=makes id=\S+ result=(veggiesdelight:lasagna_pan|brewinandchewin:horror_lasagna)\S* serializer=farmersdelight:cooking
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found|no such bot|no such item)
+
+## RC-197 | Kettle: 14 new brews
+@group A
+@commands `/dumpfood`; `recipe_check.py kettle`
+@pass the 14 brews exist (juices of apple, blueberry, cherry, glow berry; Creamy Corn Drink, Cloud Latte, Hot Chocolate, Chocolate Milk, Mango Milkshake and the others of the table)
+@fails kubejs/data/creativedelight/kubejs/farmersrespite/kettle.js
+@from drinks #25, food/drinks #7
+shell rm -f kubejs/exported/food/recipes.json
+> dumpfood
+waitlog Dumped \d+ foods, .* recipes to kubejs 120
+shell python3 -I "$INST/feature_writeup/todo/build_1_4_0/tests_draft/recipe_check.py" kettle
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found|no such bot|no such item)
+
+## RC-198 | Assemblies: outputs, and first steps that tell foods on one base apart
+@group A
+@commands `/dumpfood`; `recipe_check.py assembly`; `rdetail` of the 23 reordered assemblies
+@pass all 76 new or changed assemblies load with their output; the first Deployer step of each reordered one holds the item named here, so no two on paper, dough, stick, bowl or stone slab start alike
+@fails creative_delight cd_food.js muffinBake, kubejs/data/creativedelight/kubejs/creativedelight/pizza.js, barbequesdelight/skewers.js, kubejs/data/creativeengineering/kubejs/engineering/redstone.js
+@from cooking-recipes #2, SQ-FF-23, SQ-FF-29, SQ-BBQ-09
+shell rm -f kubejs/exported/food/recipes.json
+> dumpfood
+waitlog Dumped \d+ foods, .* recipes to kubejs 120
+shell python3 -I "$INST/feature_writeup/todo/build_1_4_0/tests_draft/recipe_check.py" assembly
+> cdevtest rdetail creativedelight:createsequencedassembly/blueberry_muffin_sequenced_assembly
+expect verb=rdetail id=creativedelight:createsequencedassembly/blueberry_muffin_sequenced_assembly part=step0 serializer=create:deploying value=\S*blueberr
+> cdevtest rdetail creativedelight:createsequencedassembly/cranberry_muffin_sequenced_assembly
+expect verb=rdetail id=creativedelight:createsequencedassembly/cranberry_muffin_sequenced_assembly part=step0 serializer=create:deploying value=\S*cranberr
+> cdevtest rdetail creativedelight:createsequencedassembly/sweet_potato_cupcake_sequenced_assembly
+expect verb=rdetail id=creativedelight:createsequencedassembly/sweet_potato_cupcake_sequenced_assembly part=step0 serializer=create:deploying value=\S*baked_sweet_potato
+> cdevtest rdetail creativedelight:createsequencedassembly/orange_cranberry_muffin_sequenced_assembly
+expect verb=rdetail id=creativedelight:createsequencedassembly/orange_cranberry_muffin_sequenced_assembly part=step0 serializer=create:deploying value=\S*orange
+> cdevtest rdetail creativedelight:createsequencedassembly/lemon_poppy_muffin_sequenced_assembly
+expect verb=rdetail id=creativedelight:createsequencedassembly/lemon_poppy_muffin_sequenced_assembly part=step0 serializer=create:deploying value=\S*lemon
+> cdevtest rdetail creativedelight:createsequencedassembly/carrot_muffin_sequenced_assembly
+expect verb=rdetail id=creativedelight:createsequencedassembly/carrot_muffin_sequenced_assembly part=step0 serializer=create:deploying value=\S*minecraft:carrot
+> cdevtest rdetail creativedelight:createsequencedassembly/pumpkin_muffin_sequenced_assembly
+expect verb=rdetail id=creativedelight:createsequencedassembly/pumpkin_muffin_sequenced_assembly part=step0 serializer=create:deploying value=\S*pumpkin_slice
+> cdevtest rdetail creativedelight:createsequencedassembly/zucchini_muffin_sequenced_assembly
+expect verb=rdetail id=creativedelight:createsequencedassembly/zucchini_muffin_sequenced_assembly part=step0 serializer=create:deploying value=\S*zucchini
+> cdevtest rdetail creativedelight:createsequencedassembly/cheese_pizza_sequenced_assembly
+expect verb=rdetail id=creativedelight:createsequencedassembly/cheese_pizza_sequenced_assembly part=step0 serializer=create:deploying value=\S*cheese
+> cdevtest rdetail creativedelight:createsequencedassembly/meat_pizza_sequenced_assembly
+expect verb=rdetail id=creativedelight:createsequencedassembly/meat_pizza_sequenced_assembly part=step0 serializer=create:deploying value=\S*alexsdelight:cooked_bison\S*/\+\d\d\b
+> cdevtest rdetail creativedelight:createsequencedassembly/tropical_pizza_sequenced_assembly
+expect verb=rdetail id=creativedelight:createsequencedassembly/tropical_pizza_sequenced_assembly part=step0 serializer=create:deploying value=\S*pineapple_slice
+> cdevtest rdetail creativedelight:createsequencedassembly/pizza_sequenced_assembly
+expect verb=rdetail id=creativedelight:createsequencedassembly/pizza_sequenced_assembly part=step0 serializer=create:deploying value=\S*mushroom
+> cdevtest rdetail creativedelight:createsequencedassembly/vegan_pizza_sequenced_assembly
+expect verb=rdetail id=creativedelight:createsequencedassembly/vegan_pizza_sequenced_assembly part=step0 serializer=create:deploying value=\S*bell_pepper
+> cdevtest rdetail creativedelight:createsequencedassembly/raw_vegetable_skewer_sequenced_assembly
+expect verb=rdetail id=creativedelight:createsequencedassembly/raw_vegetable_skewer_sequenced_assembly part=step0 serializer=create:deploying value=\S*(minecraft:apple|fruitsdelight:|cantaloupe_slice)
+> cdevtest rdetail creativedelight:createsequencedassembly/raw_barbecue_stick_sequenced_assembly
+expect verb=rdetail id=creativedelight:createsequencedassembly/raw_barbecue_stick_sequenced_assembly part=step0 serializer=create:deploying value=\S*tomato
+> cdevtest rdetail creativedelight:createsequencedassembly/turnip_mutton_skewer_sequenced_assembly
+expect verb=rdetail id=creativedelight:createsequencedassembly/turnip_mutton_skewer_sequenced_assembly part=step0 serializer=create:deploying value=\S*mutton
+> cdevtest rdetail creativedelight:createsequencedassembly/crispy_skewer_sequenced_assembly
+expect verb=rdetail id=creativedelight:createsequencedassembly/crispy_skewer_sequenced_assembly part=step0 serializer=create:deploying value=\S*minecraft:popped_chorus_fruit
+> cdevtest rdetail creativedelight:createsequencedassembly/raw_crispy_skewer_sequenced_assembly
+expect verb=rdetail id=creativedelight:createsequencedassembly/raw_crispy_skewer_sequenced_assembly part=step0 serializer=create:deploying value=\S*endersdelight:mite_crust
+> cdevtest rdetail creativedelight:createsequencedassembly/raw_caveskewer_sequenced_assembly
+expect verb=rdetail id=creativedelight:createsequencedassembly/raw_caveskewer_sequenced_assembly part=step0 serializer=create:deploying value=\S*miners_delight:spider_leg
+> cdevtest rdetail creativedelight:createsequencedassembly/roasted_mutton_rack_block_sequenced_assembly
+expect verb=rdetail id=creativedelight:createsequencedassembly/roasted_mutton_rack_block_sequenced_assembly part=step0 serializer=create:deploying value=\S*largemeals:cooked_mutton_rack
+> cdevtest rdetail creativeengineering:createsequencedassembly/repeater_sequenced_assembly
+expect verb=rdetail id=creativeengineering:createsequencedassembly/repeater_sequenced_assembly part=step0 serializer=create:deploying value=\S*"?minecraft:redstone"?( |$)
+> cdevtest rdetail creativeengineering:createsequencedassembly/comparator_sequenced_assembly
+expect verb=rdetail id=creativeengineering:createsequencedassembly/comparator_sequenced_assembly part=step0 serializer=create:deploying value=\S*minecraft:quartz
+> cdevtest rdetail creativeengineering:createsequencedassembly/randomizer_sequenced_assembly
+expect verb=rdetail id=creativeengineering:createsequencedassembly/randomizer_sequenced_assembly part=step0 serializer=create:deploying value=\S*minecraft:prismarine_crystals
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found|no such bot|no such item)
+
+## VD-55 | Vegetable, fruit and salad tags: members and the ones left out
+@group A
+@commands `/cdevtest tag item` on the tags of meal_tags.js
+@pass roots: potato, carrot, beetroot, turnip, sweet potato, no cave carrot; heatless roots: baked potato, raw carrot, no raw potato; raw fish without eggs; insect meat with maggot and mite crust; any onion with the pickled one
+@fails kubejs/data/creativedelight/kubejs/creativedelight/meal_tags.js, tags.js; an entry of an absent mod is dropped on purpose
+@from dishes/meals #15, #21, #29, dishes/ocean #6, mod-integration #254
+> cdevtest tag item creativedelight:root_vegetables
+expect tag=creativedelight:root_vegetables n=\d+ ids=(?=\S*minecraft:potato\b)(?=\S*minecraft:carrot\b)(?=\S*minecraft:beetroot\b)(?=\S*veggiesdelight:turnip\b)(?=\S*veggiesdelight:sweet_potato\b)
+reject tag=creativedelight:root_vegetables n=\d+ ids=\S*(cave_carrot|baked_)
+> cdevtest tag item creativedelight:heatless_root_vegetables
+expect tag=creativedelight:heatless_root_vegetables n=\d+ ids=(?=\S*minecraft:baked_potato\b)(?=\S*minecraft:carrot\b)(?=\S*veggiesdelight:turnip\b)
+reject tag=creativedelight:heatless_root_vegetables n=\d+ ids=\S*(minecraft:potato\b|veggiesdelight:sweet_potato\b)
+> cdevtest tag item creativedelight:tree_fruit
+expect tag=creativedelight:tree_fruit n=\d+ ids=(?=\S*minecraft:apple\b)(?=\S*fruitsdelight:pear\b)(?=\S*neapolitan:banana)
+> cdevtest tag item creativedelight:vine_fruit
+expect tag=creativedelight:vine_fruit n=\d+ ids=(?=\S*fruitsdelight:kiwi\b)(?=\S*grape)
+> cdevtest tag item creativedelight:greens
+expect tag=creativedelight:greens n=\d+ ids=(?=\S*cabbage)(?=\S*veggiesdelight:broccoli\b)
+> cdevtest tag item creativedelight:foraged
+expect tag=creativedelight:foraged n=\d+ ids=(?=\S*minecraft:vine\b)(?=\S*minecraft:glow_lichen\b)
+> cdevtest tag item creativedelight:raw_fish_no_roe
+expect tag=creativedelight:raw_fish_no_roe n=\d+ ids=(?=\S*minecraft:cod\b)(?=\S*minecraft:salmon\b)
+reject tag=creativedelight:raw_fish_no_roe n=\d+ ids=\S*(salmon_eggs|ancient_fish_eggs)
+> cdevtest tag item miners_delight:raw_insect_meat
+expect tag=miners_delight:raw_insect_meat n=\d+ ids=(?=\S*alexsmobs:maggot\b)(?=\S*endersdelight:mite_crust\b)
+> cdevtest tag item creativedelight:onion_any
+expect tag=creativedelight:onion_any n=\d+ ids=(?=\S*farmersdelight:onion\b)(?=\S*pickled_onion\b)
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found|no such bot|no such item)
+
+## VTD-88 | Enzymes and vinegar recipes: crusher, millstone, mortar, two richer vinegar starters
+@group A
+@commands `/dumpfood`; `recipe_check.py enzyme`; the mycelium roll and the mushroom vinegar read from the dump
+@pass 1 enzyme from a mushroom, 2 from a mushroom block; mycelium crushes into dirt with a 10 % enzyme; 6 vinegar from apple mash or apple jam with enzymes, 1 from the mushroom versions
+@fails kubejs/data/creativedelight/kubejs/vintagedelight/enzymes.js, jams.js; Create's scrap_*_mushroom_block back
+@from dishes/pickles-and-ferments #5, ingredients #47, SQ-FF-28
+shell rm -f kubejs/exported/food/recipes.json
+> dumpfood
+waitlog Dumped \d+ foods, .* recipes to kubejs 120
+shell python3 -I "$INST/feature_writeup/todo/build_1_4_0/tests_draft/recipe_check.py" enzyme
+shell python3 -I -c "import json; R={r['id']:r for r in json.load(open('kubejs/exported/food/recipes.json'))['recipes']}; m=R['creativedelight:createcrushing/enzymes_from_mycelium']['out']; print(m); v=[(i,r['out']) for i,r in R.items() if 'vinegar_from_apple' in i]; print(*v,sep='\n'); assert any(o['id']=='creativedelight:enzymes' and abs(o.get('p',1)-0.1)<0.001 for o in m); assert sorted(o[0].get('n',1) for i,o in v)==[1,1,6,6]"
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found|no such bot|no such item)
+
+## VTD-89 | Magic Peanut: rare Wandering Trader offer, 48 emeralds, 3 uses
+@group A
+@commands `/dumptrades`; the wandering trader pools read
+@pass one offer with `vintagedelight:magic_peanut`, 48 emeralds, at most 3 trades, in the rare pool (`pool_2`)
+@fails kubejs/data/creativedelight/kubejs/vintagedelight/trades.js; MoreJS trade events not run
+@from ports/vintageport #6
+@family server/data/loot
+shell rm -f kubejs/exported/villager_trades.json
+> dumptrades
+sleep 20
+shell python3 -I -c "import json; w=json.load(open('kubejs/exported/villager_trades.json'))['wandering_trader']; h=[(p,o) for p,l in w.items() if isinstance(l,list) for t in l for o in t.get('offers',[]) if o['result']['item']=='vintagedelight:magic_peanut']; print(h); assert h and all(p=='pool_2' and o['costA']=={'item':'minecraft:emerald','count':48} and o['maxUses']==3 for p,o in h)"
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found|no such bot|no such item)
+
+## RW-35 | Driftwood: 76 washing recipes, one per form, no item in two forms, the set craftable
+@group A
+@commands `/dumpfood`; `recipe_check.py driftwood`; `/dumptags item`; the `washes_to_driftwood` tags compared
+@pass every form washes into its driftwood item; the tags hold about 1188 items, none twice, no driftwood item, no storage drawer, beehive or coin trader
+@fails kubejs/data/creativeengineering/kubejs/wood/driftwood.js
+@from structures/contents #2, recipes/wood #5
+@feature recipes_wood
+@family server/data/tech
+shell rm -f kubejs/exported/food/recipes.json
+> dumpfood
+waitlog Dumped \d+ foods, .* recipes to kubejs 120
+shell python3 -I "$INST/feature_writeup/todo/build_1_4_0/tests_draft/recipe_check.py" driftwood
+shell rm -f kubejs/exported/tags/item_tags.json
+> dumptags item
+waitlog (dumptags|tags).*(done|written|wrote) 300
+shell python3 -I -c "import json,collections; t=json.load(open('kubejs/exported/tags/item_tags.json')); t=t.get('tags',t); w={k:v for k,v in t.items() if 'washes_to_driftwood/' in k}; c=collections.Counter(i for v in w.values() for i in v); bad=[i for i,n in c.items() if n>1 or 'driftwood' in i or 'beehive' in i or i.startswith(('storagedrawers:','lightmanscurrency:')) and 'trim' not in i]; print(len(w),'forms',len(c),'items, bad',bad[:20]); assert len(w)==76 and not bad and 1100<=len(c)<=1300"
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found|no such bot|no such item)
+
+## RW-36 | Cherry, ancient, azalea, blossom and twisted: saw, bark, board and cupboard recipes
+@group A
+@commands `/dumpfood`; `recipe_check.py wood`; the IE sawmill recipes of cherry listed
+@pass the 34 listed recipes exist with their counts; IE sawmill makes cherry planks and the shapes by blade
+@fails kubejs/data/creativeengineering/kubejs/wood/wood_types.js, bark.js, furniture.js
+@from recipes/wood #5, wood-recipes #3
+@feature recipes_wood
+@family server/data/tech
+shell rm -f kubejs/exported/food/recipes.json
+> dumpfood
+waitlog Dumped \d+ foods, .* recipes to kubejs 120
+shell python3 -I "$INST/feature_writeup/todo/build_1_4_0/tests_draft/recipe_check.py" wood
+> cdevtest makes vinery:cherry_planks
+expect verb=makes id=\S+ result=vinery:cherry_planks\*6 serializer=immersiveengineering:sawmill
+> cdevtest makes vinery:cherry_stairs
+expect verb=makes id=\S+ result=vinery:cherry_stairs\*\d+ serializer=immersiveengineering:sawmill
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found|no such bot|no such item)
+
+## RM-23 | Plate blocks: 9 plates to a block and back; the water wheel takes 8 water wheel segments
+@group A
+@commands `/dumpfood`; `recipe_check.py plates`
+@pass steel, cast iron, constantan, electrum and netherite plates pack 9 to 1 and back; Create's water wheel takes 8 IE segments and no planks
+@fails metal/metal_base_materials.js; engineering/create_utilities.js
+@from engineering-recipes #3, #5, recipes/materials #7
+@feature recipes_metal
+@family server/data/tech
+shell rm -f kubejs/exported/food/recipes.json
+> dumpfood
+waitlog Dumped \d+ foods, .* recipes to kubejs 120
+shell python3 -I "$INST/feature_writeup/todo/build_1_4_0/tests_draft/recipe_check.py" plates
+shell python3 -I -c "import json; r=[r for r in json.load(open('kubejs/exported/food/recipes.json'))['recipes'] if r['id']=='create:crafting/kinetics/water_wheel'][0]; n=sum('waterwheel_segment' in i for i in r['in']); print(n,r['in']); assert n==8"
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found|no such bot|no such item)
+
+## RE-49 | Wooden water bucket and interchangeable grass and leaves in recipes
+@group A
+@commands `/dumpfood`; `recipe_check.py bucket leaf`; the tags `forge:buckets/water`, `grass_like`, `tall_grass_like`; the nest recipes
+@pass 29 recipes take `#forge:buckets/water`, which holds the iron and the wooden water bucket; Sprouting Dirt takes any leaves, Redstone Root any of the four grasses, the duck and goose nests grass or fern
+@fails kubejs/server_scripts/other/misc_mods.js; creativecommon grass_tags.js; packs/incubation nest recipes
+@from recipes/engineering #9, recipes/materials #7
+@feature recipes_engineering
+@family server/data/tech
+shell rm -f kubejs/exported/food/recipes.json
+> dumpfood
+waitlog Dumped \d+ foods, .* recipes to kubejs 120
+shell python3 -I "$INST/feature_writeup/todo/build_1_4_0/tests_draft/recipe_check.py" bucket leaf
+> cdevtest tag item forge:buckets/water
+expect tag=forge:buckets/water n=\d+ ids=(?=\S*minecraft:water_bucket)(?=\S*creativedelight:wooden_water_bucket)
+> cdevtest tag item creativecommon:grass_like
+expect tag=creativecommon:grass_like n=2 ids=(?=\S*minecraft:grass\b)(?=\S*minecraft:fern\b)
+> cdevtest tag item creativecommon:tall_grass_like
+expect tag=creativecommon:tall_grass_like n=2 ids=(?=\S*minecraft:tall_grass\b)(?=\S*minecraft:large_fern\b)
+> cdevtest makes creativedelight:duck_nest
+expect verb=makes item=creativedelight:duck_nest n=[1-9]
+> cdevtest uses minecraft:large_fern
+expect verb=uses id=creativedelight:duck_nest
+expect verb=uses id=creativedelight:goose_nest
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found|no such bot|no such item)
+
+## SQ-PSU-02 | curios eyes and mouth tags; 38 trimmable armors: no leather, chainmail, steel or compressed iron
+@group A
+@commands `/cdevtest tag item curios:eyes`, `curios:mouth`, `creativecommon:trimmable_armor`
+@pass mouth holds the cob pipe, eyes the 3 Botania masks; trimmable_armor holds 38 items: iron, gold, diamond, netherite, copper, rose gold, echo, felsic and dragon sets, turtle helmet, upgraded dragon chestplate
+@fails equipmenttags.js (the trim list), corn_delight/tags.js
+@from batches/r1201d/rows/PSU.qb, gear/tuning #14, #16
+@feature tooltips
+@family server/data/interface
+# corrected 2026-12-27 (n was 50 with IE steel); SQ-ATC-02 needs the same number: "getAllTrimmable 38 entries"
+# corrected 2026-12-28: the pack has an eyes and a mouth slot in place of the face slot
+> cdevtest tag item curios:mouth
+expect verb=tag kind=item tag=curios:mouth n=\d+ ids=\S*creativedelight:cob_pipe
+> cdevtest tag item curios:eyes
+expect verb=tag kind=item tag=curios:eyes n=\d+ ids=(?=.*botania:cosmetic_ancient_mask)(?=.*botania:cosmetic_eerie_mask)(?=.*botania:cosmetic_tiny_potato_mask)
+> cdevtest tag item creativecommon:trimmable_armor
+expect tag=creativecommon:trimmable_armor n=38 ids=(?=.*minecraft:iron_chestplate)(?=.*minecraft:turtle_helmet)(?=.*everythingcopper:copper_boots)(?=.*dragonloot:upgraded_dragon_chestplate)
+reject tag=creativecommon:trimmable_armor .*(minecraft:(leather|chainmail)_|immersiveengineering:|pneumaticcraft:|immersive_armors:)
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found|no such bot|no such item)
+
+## SH-47 | Shield values: physical block by tier
+@group A
+@commands the boot's config/creativeequipment-common.toml read
+@pass physical: copper 40, gold 50, iron 60, diamond 70, netherite 80, echo 90, felsic 95, dragon 100
+@fails the instance toml was not copied into the server, or Creative Equipment rewrote it (config version)
+@from gear/shields #4
+@feature shields
+@family server/data/gear
+@jars creativeequipment
+shell grep -oE "^\s*\[shields\.[a-z]+\.reduction\]|^\s*physical = [0-9]+" config/creativeequipment-common.toml | grep -A1 reduction | tr -d ' \t\n' | tee /dev/stderr | python3 -I -c "import sys,re; v=dict(re.findall(r'shields\.(\w+)\.reduction\]physical=(\d+)',sys.stdin.read())); print(v); assert v==dict(copper='40',gold='50',iron='60',diamond='70',netherite='80',echo='90',felsic='95',dragon='100')"
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found|no such bot|no such item)
+
+## IP-71 | Golden egg and Floral Enchantment bushes: physics and passthrough tags
+@group A
+@commands `/cdevtest tagsof` on the golden egg, the enzymes and two bushes
+@pass the golden egg is in the sinks tag; enzymes are a light powder; the bushes are in the wild crop passthrough tag (0.75) and in no other passthrough tag
+@fails creativeatmosphere item_physics_tags.js, passthrough_tags.js; the generated light_powder.json
+@from item-physics #30, potions/enchanting #8
+@feature item_physics
+@family server/data/gameplay
+@jars creativeatmosphere
+> cdevtest tagsof vintagedelight:golden_egg
+expect verb=tagsof id=vintagedelight:golden_egg .*item_tags=\S*creativeatmosphere:physics/sinks
+> cdevtest tag item creativeatmosphere:physics/family/light_powder
+expect tag=creativeatmosphere:physics/family/light_powder n=\d+ ids=\S*creativedelight:enzymes\b
+> cdevtest tag block creativeatmosphere:passthrough/wild_crop
+expect tag=creativeatmosphere:passthrough/wild_crop n=\d+ ids=(?=\S*floralench:poppy_bush\b)(?=\S*floralench:lilac_bush\b)
+> cdevtest tag block creativeatmosphere:passthrough/grass
+reject tag=creativeatmosphere:passthrough/(grass|bush|tall_plant) .*floralench:
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found|no such bot|no such item)

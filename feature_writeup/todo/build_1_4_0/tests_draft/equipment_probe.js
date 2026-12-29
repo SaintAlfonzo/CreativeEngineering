@@ -30,6 +30,7 @@
 	const $EAABB = Java.loadClass('net.minecraft.world.phys.AABB')
 	const $EItem = Java.loadClass('net.minecraft.world.entity.item.ItemEntity')
 	const $EOrb = Java.loadClass('net.minecraft.world.entity.ExperienceOrb')
+	const $EStack = Java.loadClass('net.minecraft.world.item.ItemStack')
 	const $EParser = Java.loadClass('net.minecraft.nbt.TagParser')
 	const queue = []
 	function out(s) { console.info('[zeq] ' + s) }
@@ -40,9 +41,8 @@
 		return hit
 	}
 	function stack(text, count) {
-		var k = text.indexOf('{'), st = Item.of(k < 0 ? text : text.slice(0, k)).copy()
+		var k = text.indexOf('{'), st = k < 0 ? Item.of(text).copy() : $EStack.of($EParser.parseTag('{id:"' + text.slice(0, k) + '",Count:1b,tag:' + text.slice(k) + '}'))
 		if (st.isEmpty()) throw 'no item ' + text
-		if (k >= 0) st.setTag($EParser.parseTag(text.slice(k)))
 		st.setCount(count)
 		return st
 	}

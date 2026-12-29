@@ -26,7 +26,8 @@ def ages(low, high):
 
 def spiders(x0):
 	first = {}
-	for m in re.finditer(r'\[zpth\] w (pt31\w+) t=(\d+) .*? pos=(-?[\d.]+) ', LOG):
+	log = LOG[LOG.rindex('[zpth] watch start pt31sopen'):]  # a rerun on the same server: its own watches only
+	for m in re.finditer(r'\[zpth\] w (pt31\w+) t=(\d+) .*? pos=(-?[\d.]+) ', log):
 		tag, t, x = m[1], int(m[2]), float(m[3])
 		for name, at in (('in', x0 + 3), ('out', x0 + 8)):
 			if x > at:

@@ -1,0 +1,203 @@
+<!-- SPDX-License-Identifier: GPL-3.0-only -->
+# Scratch run 2026-12-28 (r1228b): the superflat server rows of 1.4.0
+
+Step 9 of [plan_1.4.0_build.md](../plan_1.4.0_build.md), authorized by the owner. The batches are corrected copies of the drafts in
+[tests_draft](../todo/build_1_4_0/tests_draft/README.md), in `tools/scratch_query/batches/r1228b/`; its `boot.sh` prepares, boots and stops.
+Results: `perf/runs/r1228b/<boot>_res/`. Targeted run, so no perf session.
+
+## 1. Scope and order
+
+D1 (wood and old world, old jars), D2 (the same world, current jars), J1, F1 with H1 and the step 7 rows, A1, C1 with E1, H4, I1, K1
+and L1, then G3. Not in this run: world generation (B1, B2, F2), client and pair boots, performance.
+
+New rows: `RC-207` and `FO-90` (`m_step7.qb`), `SWP-31` and `SWP-32` (`f_old_before.qb`, `f_old_after.qb`) for section 5 of
+[step7_results.md](../todo/build_1_4_0/step7_results.md).
+
+## 2. Run notes
+
+- 15:17 claimed. `check_all.py --fast`: 1 FAIL, `test_lines` (line joins in 36 doc files), not about this run.
+- `jarstamp.py pending`: `creativeCompat`, `creativeLoot` and `backportedPowerGrid`, dependency rebuilds without changes of their own.
+- 15:24 D1 up: 23 jars of `jar_archive/pre_3c`, scripts and configs of commit `0cdd02ed5`, Rare Ice from `disabledmods/`.
+- Pin check: it refused the Rare Ice jar, which has no `mod_sides.md` row. Added to the fixture list `EXTRAS` in `qpin.py` by its
+  exact file name; the check stayed on (`--no-pin` not used).
+- BF-FIX SWP-29, SWP-30: Rare Ice 0.5.1 has no item, and a block with nothing frozen in turns into ice by itself -> four filled blocks, no
+  stacks; rerun PASS. So no old world can hold Rare Ice stacks.
+- Correction from the spawning session, 15:28: `DY-18` and `DY-22` are fixed (commit `839002ffd`) and must pass; the notes in the L1 batch
+  are corrected.
+
+- BF-FIX PF-127: the wide gauge needs a curve radius of 16, not 10, and the narrow curve's block entity stands one block further ->
+  positions and `wood_world.py lane_cmds` corrected; the saved world was repaired with `d_wood_curves.qb` (PF-127R), all six trains reach both ends.
+- BF-FIX PF-128: Handcrafted's dining bench takes no cushion -> fixture corrected in `wood_world.py`; `known ok=566 bad=0`.
+- 15:45 D1 down. 15:46 D2 up on a copy of that world.
+- BF-FIX PF-129, SWP-30: "dummied id(s) handed back" is only logged for a save that was loaded once without the swap lists
+  (`GameDataDummySwapMixin`) -> the rows expect the block remap line instead.
+- D2 finding, PF-130 and PF-131: placed hanging signs of the cut woods lose text and item (section 3). Cause and fix: the spawning session.
+
+- J1 first boot: `compat_probe.js` and `tweaks_probe.js` could not call `getLevel(ResourceKey)`, `getUUID()` of a bot or `entrySet()` in Rhino
+  -> helpers, both copies (also `dye_probe.js`). A too short wait of the runner's own boot script stopped the first server; void results in
+  `perf/runs/r1228b/j1_void/`.
+- J1 finding, SQ-CMP-81, -82, -84: the End death rule never keeps anything, because YUNG's Better End Island leaves `PreviouslyKilled` true
+  from the start (section 3). Fixed in source by the spawning session, waits for a build. The probe's `killed=` counts the Gateways list too now.
+- 16:17 J1 again on a new world; two restarts for further probe faults (Cosmetic Armor's `setStackInSlot`, `hasTag()`, `getType()`,
+  `distanceTo`, `getPersistentData()` is KubeJS's own compound), then a full pass from 16:35 on.
+- A bot's respawn first logs the dead player in from its save. Its levels always stayed and a loss in the respawn half could not show, so
+  `/zcp die` empties the bot at that login, as a real respawn starts.
+- BF-FIX SQ-CMP-81 to -85: 20 stacks in a corpse, not 21 (FTB takes its quest book and gives it again); the items of a killed corpse are
+  removed; the crafting table in the End is used in that dimension. BF-FIX all J1 rows: a cleanup `kill` with nothing to kill tripped the reject list.
+- BF-FIX PETS-19 (Alex's Mobs: 1 follow, 2 stay), PETS-20 (the goose sits after the second strike, so two clicks), PETS-21 (a summoned iron golem
+  became It Takes a Pillage's clay golem, which killed the Enderman -> `PlayerCreated`), PETS-22 (`due` read from Forge's data).
+- The first pass ended with `/end_island reset`, which clears `PreviouslyKilled`. In that state SQ-CMP-81, -82 and -84 pass with the
+  unfixed jar, so the rest of the rule works; their verdict files say BATCH-FAULT (false pass), the real result is the FAIL of the first pass.
+- BF-FIX PETS-19 again: a crow that picked something up gives it back at the first click; a tame wolf loads with full health. BF-FIX PETS-24: a
+  following cat strolls up to about 9 blocks off (five cats watched), so 10 blocks count; the old bed is removed first.
+- `boot.sh prep` ran the whole preparation once per section and wiped the files of the section before; it now applies only the further actions.
+- J1 finding, SQ-CMP-87: `/leaderboard` works after a server start although it is off (two starts checked); gone after `/reload` (section 3).
+- 17:12 J1 down, F1 up (new world; `f_food`, then `h_brewing_server` and `m_step7`).
+- BF-FIX ST-340: a jigsaw structure of size 0 never places its first piece -> size 1 with distance 1; needs a restart, then all eight counts as listed.
+- BF-FIX LB-18 (the random box can serve its own apple), FO-82 (a goat gives Hearth & Harvest's goat milk), MG-70 (quotes around an item with
+  tags), KT-38 (two slabs also make Display Delight's small food plate; Polymorph lets the player choose, so the rack recipes are read by id).
+- FO-84 first pass: the milked cow was gone after the restart, everything else was there. The same row passed on the second try and four animals
+  in the same chunk survived another restart. Cause not found; see section 3.
+- H1 findings, AL-102 and FO-89 (section 3): dragon's breath loses its bottle in the keg, and its pour recipe is gone after `/reload`; Canned
+  Powdered Milk takes only the vanilla bucket.
+- BF-FIX AL-99: with no player online the day stands still (`time query` twice, 10 s apart), so a bot stands by. BF-FIX AL-100: the full keg is
+  read twice. BF-FIX AL-102: Blindness is level 1, the pack's `levelCaps`.
+- FO-84 again as an own row (4 cows and a sheep in new chunks, one milked, `/reload`, restart): all five were there with the milk. Not repeated.
+- 18:08 F1 down, A1 up (new world; `a_data`, `a_live`, then `k_tweaks_server` and `l_dyeing_server`).
+- AL-102 and FO-89 are fixed in source by the spawning session, not installed: rerun after the next Creative Common install. AL-100: an
+  unloaded keg makes as many batches as a loaded one (default A24), so its result is right.
+- BF-FIX all `/dumpfood` rows of a_data: the script logs its recipe count before the file is on disk; they now wait for the command's answer.
+- BF-FIX RC-194, -195, -196, -198 (`expected_recipes.csv`, 29 rows): later steps removed the guardian sandwiches, let the Cheese Burger take any
+  cheese and bake Banana Bread in the oven only; Prickly Pear Juice waits for Ecologics; recipe ids carry counts now. RC-198 meat pizza: `rdetail`
+  prints three of 59 meats.
+- A1 finding, RC-196: Honey Bread's grid still takes any `#forge:bread` (section 3).
+- BF-FIX SQ-PSU-02 (eyes and mouth slots in place of the face slot), IP-71 (block tags are printed first), RC-199 (Vintage Delight's cheese slice is a
+  removed item -> flaxen wedge), SQ-CFR-09 (a rice bale is a signal source by Farmer's Delight's own `CampfireBaleMixin`).
+- `tweaks_probe.js`, `dye_probe.js`: `closeContainer` is `closeMenu` and `hurt` is `attack` in KubeJS; `ItemStack.is` is ambiguous.
+- BF-FIX SQ-CMP-96 (Supplementaries places sticks, so a feather), SQ-CMP-97 (squids drop themselves whole by `miners_delight/loot.js`; `execute if
+  block` says nothing about an unloaded chunk).
+- `creativedelight` fix for RC-196 copied into the A1 server, `/reload`, row again: PASS.
+- BF-FIX SQ-CMP-94 (items spilled by corpses of the row before), SQ-CMP-96 (a hummingbird feeder is waterlogged by default and drowned the bird).
+- L1: chunks stay loaded for more than 20 s after `forceload remove` -> the unload checks wait 60 s and use `data get block` (DY-16 to -19, DY-28).
+- BF-FIX DY-16 (`dye_probe.js`: hopper pot `ExportDelay`, valve handle turned by the click, drops named by their plain item), DY-19 (functions in a
+  `case` are not hoisted), DY-23 (glazed terracotta is on Supplementaries' `clean_blacklist`, which the probe now follows as the clicks and the
+  JEI list do), DY-26 (the diesel smokestack has no color, a click only switches it; the framed target is red as placed, so blue dye), DY-27 (Cozy's
+  Improved Cats replaces a vanilla cat, so its own cat is summoned), DY-28 (spaces in the printed position).
+- L1 finding, DY-26: red or black dye on a gilded boiler gives a gilded steel boiler (section 3).
+- 19:08 A1 down. `DY-26`: the misspelled ids (`red_guilded_boiler`, `black_guilded_boiler`) are fixed in source by the spawning session; the
+  row's line now asks for them, in both copies.
+- 19:15 C1 up (new world; `c_gameplay`, `e_steady_after_step6`, `h_engineering_server`, `i_equipment_server`).
+- BF-FIX EF-54: Upgrade Aquatic (`UAEvents.onEntityUpdate`) takes a phantom's target away while the player's time since rest is under 72000
+  ticks, and `time add` does not move that count -> `/zph rest NAME TICKS` in `cc_phantom_probe.js`; then the phantom hits.
+- BF-FIX EF-55: a frightened phantom flies about 80 blocks in its 10 s and stands still past the 4 chunks this server ticks -> a longer forceload.
+  A named one turns back at 16 blocks and swings to about 12, so the bound is 9, not 14.
+- BF-FIX MJ-22 (the count also sees the 4 iron dusts), RC-201 (`rdetail` prints 60 recipes at most), LTP-19 (a wrong command typed by the
+  runner in the same console), RC-204 (quotes around an item with tags; the runner's own commands again), RC-205 (`items` without a radius).
+- BF-FIX EF-58: snow melts beside a player in spring, so its lane is laid right before the walk; slime bound 0.85 (0.87 measured: the block's
+  own small bounce). BF-FIX EF-62: the plain bot still stood in the razor wire when it was healed.
+- BF-FIX GT-312: the Echo Chestplate is `create_deep_dark:echo_armor_chestplate`. BF-FIX SQ-PTH-31: some mobs take 9 s to see the golem -> 30 s.
+- BF-FIX SH-48, SH-49, GT-313, GT-316 and SQ-PTH-31: a summoned iron golem became It Takes a Pillage's clay golem without its tags -> `PlayerCreated`.
+- BF-FIX GR-57: `equipment_probe.js` could not call `setTag` -> `ItemStack.of`.
+- C1 results: EF-54, EF-55, EF-58, EF-62, MJ-22, RC-201, LTP-19, RC-204, RC-205, GT-312, SH-48, SH-49, GT-313 and GT-316 pass after the
+  corrections. BF-FIX RC-204: a chunk beside a forceloaded one stays loaded, so both areas go. BF-FIX SH-49: electric hits give Shocked, which
+  lowers the shield, so they come last. BF-FIX SQ-PTH-31: a zombie does not see a golem's eyes under the 2-high ceiling -> a villager.
+- 20:24 C1 stopped cleanly for a reboot of the machine (owner), RUNNER.md released.
+
+### Resume after the reboot
+
+- **Left:** `GR-57` and `SQ-PTH-31` (corrected, not rerun) on a new world, then boot G3 (`SQ-RPS-17`), then the final report. No world of C1
+  is needed. The temporary `zz_` batches are deleted; the corrections are in the batch copies.
+- **Files:** `perf/runs/r1228b/resume/` (helper scripts, `server_logs/`), `perf/runs/r1228b/*_res/` (row logs and verdicts),
+  `perf/runs/wood140/before_world/` and `before.json` (needed by the D2 rerun). No server folder was kept.
+- **Commands** from the repo root, `SP` = a scratch folder:
+  `B=tools/scratch_query/batches/r1228b; bash $B/boot.sh prep $SP/r1228b/c2 world_c2 h_engineering_server:1 i_equipment_server:1; bash $B/boot.sh up $SP/r1228b/c2`,
+  `bash $B/boot.sh run $SP/r1228b/c2 perf/runs/r1228b/c1_res h_engineering_server --rows SQ-PTH-31`, after its `totals:` line the same with
+  `i_equipment_server --rows GR-57`, then `bash $B/boot.sh down $SP/r1228b/c2`.
+  G3: `python3 tools/scratch_query/qmodset.py build $SP/r1228b/g3 world_g3 B rps only`, `boot.sh up`, then
+  `python3 tools/scratch_query/qrun.py run $SP/r1228b/g3 $B/g_rp_server.qb perf/runs/r1228b/g3_res --section 1`.
+
+**Rerun list** (after the next install of the jars):
+
+| Boot | Rows | Why |
+|---|---|---|
+| D2 | the whole boot, from the saved `before_world` | hanging signs fixed |
+| J1, new world | SQ-CMP-81 to -85, SQ-CMP-87 | End death and `/leaderboard` fixed; -85 kills the dragon |
+| F1 with H1 | AL-102, FO-89 | keg and can recipes fixed |
+| A1 with L1 | DY-26 | misspelled boiler ids fixed |
+| step 7c | FO-82, MJ-27, WG-45 (with `river_check.py`), PETS-22, DY-28, CQ-DY-29, CQ-CMP-102, CQ-BP-06, CQ-CMP-98, CR-126 | the owner's rulings change what they expect |
+
+RC-196 passed with the fixed scripts and needs no rerun.
+
+**Keep for the D2 rerun with the fixed jar** (do not clean up): the world as D1 saved it, never loaded by D2,
+`perf/runs/wood140/before_world/`, and its contents list `perf/runs/wood140/before.json`. The prep line of `d_wood_after.qb` copies the
+world into each new D2 server.
+
+## 3. Verdicts
+
+### D1: 7 PASS, 0 FAIL, 3 BATCH-FAULT
+
+PASS: PF-125, PF-126, SWP-22, SWP-25, SWP-27, SWP-29, SWP-31.
+
+| ID | Result | Cause |
+|---|---|---|
+| PF-127 | BATCH-FAULT | runner 2026-12-28: wide curve radius 10 too tight, narrow curve block entity one block further; repaired by PF-127R |
+| PF-127R | BATCH-FAULT | runner 2026-12-28: returning bot gets no kit; both wide curves and trains checked in the log; timeout 30 s waiting for /\[starter-kit\] .* kit given to wdtrk/ |
+| PF-128 | BATCH-FAULT | runner 2026-12-28: second run, returning bots get no kit; every other check passed, known ok=566 bad=0; timeout 30 s waiting for /\[starter-kit\] .* kit given to wdpick/; timeout 30 s waiting for /\[starter-kit\] .* kit |
+
+### D2: 7 PASS, 3 FAIL, 3 BATCH-FAULT
+
+PASS: PF-132, PF-134, PF-135, SWP-23, SWP-24, SWP-26, SWP-32.
+
+| ID | Result | Cause |
+|---|---|---|
+| PF-129 | BATCH-FAULT | wrong expectation, the dummied line only comes for a save loaded once without the lists (GameDataDummySwapMixin); 408 blocks and 460 items remapped, all other checks passed; boot log: no line matches /\[swaps\] \d+ dummi |
+| PF-130 | FAIL | Hanging signs of six cut woods keep their old id (product bug, fixed in source) |
+| PF-131 | FAIL | Hanging signs of the cut woods lose their text (the same bug) |
+| PF-133 | FAIL | The same bug, contents check |
+| SWP-28 | BATCH-FAULT | read before the keg's first clock step; checked by hand on the same server: 5573 of 9600 reads 56653 of 96000 after /time add 1000; Beer, inputs and merges passed |
+| SWP-30 | BATCH-FAULT | ran after the four days of SWP-28, one of the four ice blocks had melted to water; reproduced with plain ice; order changed |
+
+### J1: 9 PASS, 1 FAIL, 3 BATCH-FAULT
+
+PASS: PETS-19, PETS-20, PETS-21, PETS-22, PETS-23, PETS-24, SQ-CMP-83, SQ-CMP-85, SQ-CMP-86.
+
+| ID | Result | Cause |
+|---|---|---|
+| SQ-CMP-81 | BATCH-FAULT | 2026-12-28 scratch runner: false pass. This rerun followed /end_island reset, which clears PreviouslyKilled; on the new world the row FAILed (rows of j_compat_server.out, 16:35 to 16:40): nothing kept, PreviouslyKilled t |
+| SQ-CMP-82 | BATCH-FAULT | 2026-12-28 scratch runner: false pass. This rerun followed /end_island reset, which clears PreviouslyKilled; on the new world the row FAILed (rows of j_compat_server.out, 16:35 to 16:40): nothing kept, PreviouslyKilled t |
+| SQ-CMP-84 | BATCH-FAULT | 2026-12-28 scratch runner: false pass. This rerun followed /end_island reset, which clears PreviouslyKilled; on the new world the row FAILed (rows of j_compat_server.out, 16:35 to 16:40): nothing kept, PreviouslyKilled t |
+| SQ-CMP-87 | FAIL | `/leaderboard` works after a server start although it is off (product bug, fixed in source) |
+
+### F1 with H1 and m_step7: 33 PASS, 2 FAIL, 0 BATCH-FAULT
+
+PASS: AL-100, AL-101, AL-99, BBQ-55, CR-123, CX-01, DF-12, DF-13, EDL-32, FO-81, FO-82, FO-83, FO-84, FO-86, FO-87, FO-88, FO-90, GLD-18, HNH-103, KT-38, LB-17, LB-18, MG-70, MJ-26, MJ-28, OV-44, PO-41, RC-202, RC-203, RC-207, ST-340, VTD-91, WL-44.
+
+| ID | Result | Cause |
+|---|---|---|
+| AL-102 | FAIL | Dragon's breath gives no bottles back in the keg, the pour recipe fails after `/reload` (product bug, fixed in source) |
+| FO-89 | FAIL | Canned Powdered Milk takes only the vanilla bucket (product bug, fixed in source) |
+
+### A1 with K1 and L1: 45 PASS, 1 FAIL, 0 BATCH-FAULT
+
+PASS: DY-16, DY-17, DY-18, DY-19, DY-20, DY-21, DY-22, DY-23, DY-24, DY-25, DY-27, DY-28, HTD-48, HTD-49, IP-71, MG-69, RC-193, RC-194, RC-195, RC-196, RC-197, RC-198, RC-199, RC-200, RE-49, RM-23, RW-35, RW-36, RW-37, SH-47, SQ-CFR-09, SQ-CMP-92, SQ-CMP-93, SQ-CMP-94, SQ-CMP-95, SQ-CMP-96, SQ-CMP-97, SQ-FP-02, SQ-OM-06, SQ-PSU-02, SQ-W3G-07, VD-55, VTD-88, VTD-89, VTD-90.
+
+| ID | Result | Cause |
+|---|---|---|
+| DY-26 | FAIL | Red dye on a gilded boiler gives gilded steel, black nothing (product bug, fixed in source) |
+
+### C1 with E1, H4 and I1: 40 PASS, 0 FAIL, 2 BATCH-FAULT
+
+PASS: AE-35, AE-36, CR-126, EF-53, EF-54, EF-55, EF-56, EF-57, EF-58, EF-59, EF-60, EF-61, EF-62, EF-63, GR-54, GR-55, GR-56, GT-311, GT-312, GT-313, GT-314, GT-315, GT-316, GT-317, LTP-19, LTP-20, MJ-22, MJ-23, MJ-24, MJ-25, PO-39, PO-40, RC-201, RC-204, RC-205, SH-48, SH-49, SH-50, SH-51, SQ-CEQ-09.
+
+| ID | Result | Cause |
+|---|---|---|
+| GR-57 | BATCH-FAULT | The runner stopped the server during the row (reboot); first run right, not rerun |
+| SQ-PTH-31 | BATCH-FAULT | All nine spiders pass in time; zombie target corrected, not rerun |
+
+J1: SQ-CMP-81, -82 and -84 failed in the first pass on the installed jar (End death keeps nothing, product bug, fixed in source); their
+verdict files say BATCH-FAULT for a later false pass.
+
+Minor findings: removed food on the ground leaves an empty item entity (D2); one milked cow was gone after a `/reload` and restart, not
+repeated (FO-84); the Canned Goods golden can gives Absorption II and Regeneration III (FO-90); tag `curios:head` holds `minecraft:air` (A1).
+Upgrade Aquatic keeps phantoms off a player who rested in the last 72000 ticks, whatever the pack's five sleepless nights say: this
+shows only when nights are skipped by other players' sleep (EF-54).

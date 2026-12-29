@@ -1,0 +1,659 @@
+# SPDX-License-Identifier: GPL-3.0-only
+# 1.4.0 build, step 9 draft: Steady. Its Creative Atmosphere part is built (step 6 part 2, 2026-12-28), so the file may run now.
+# World group A (superflat, ground y -61): EF-57 in the area of the c_gameplay.qb rows, the others at x 290800 to 290831,
+# z 31008 to 31247. steady_check.py compares the numbers. No row has run.
+
+
+@@section 1
+@@title 1.4.0 steps 3a and 6: Steady stops block slowdowns
+@@family server/player/gameplay
+@@feature armor_effects
+@@phase server
+@@date 2026-12-27
+@@reviewed 2026-12-28
+@@prep difficulty=normal spawn-monsters=true spawn-animals=true spawn-npcs=true
+@@jars creativecommon creativeatmosphere creativecompat creativedelight creativeequipment creativeengineering creativebrewing creativedevtools
+@@sources feature_writeup/todo/build_1_4_0/step3a_results.md feature_writeup/todo/build_1_4_0/step3b_results.md feature_writeup/todo/build_1_4_0/step6_2_results.md
+@@code development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/effect development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/CommonConfig.java
+
+## EF-57 | Steady: cobwebs, soul sand and honey do not slow its holder; without it they do
+@group A
+@commands two pigs fall through 14 layers of cobweb, one with Steady; two bots walk 14 blocks of soul sand, one with Steady
+@pass the Steady pig stands on the ground after 4 s with 10 health, the other still hangs in the webs; the Steady bot walks at normal speed (about 0.2 blocks a tick), the other clearly slower
+@fails SteadyMoveMixin (makeStuckInBlock), SteadyBlockSpeedMixin (speed factor). Webs and soul sand also pass through Creative Atmosphere (BlockRunner, pass-through tiers): SteadyRules.runSpeed, PassThrough
+@from food-tuning #68
+@family server/entities/effects
+@feature effects
+@odds the walking half compares bot speeds and was never tried; judge the two `speed_bpt` values against each other
+@code development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/effect/SteadyRules.java development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/effect/SteadyMath.java development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/mixin/SteadyMoveMixin.java development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/mixin/SteadyBlockSpeedMixin.java
+pace 0.3
+> forceload add 285520 30000 285551 30031
+sleep 3
+> fill 285524 -60 30004 285526 -47 30006 minecraft:cobweb
+> fill 285524 -45 30004 285526 -45 30006 minecraft:stone
+> summon minecraft:pig 285525.5 -44 30005.5 {Tags:["ef57a"],PersistenceRequired:1b}
+> fill 285532 -60 30004 285534 -47 30006 minecraft:cobweb
+> fill 285532 -45 30004 285534 -45 30006 minecraft:stone
+> summon minecraft:pig 285533.5 -44 30005.5 {Tags:["ef57b"],PersistenceRequired:1b}
+> effect give @e[tag=ef57a] fruitsdelight:astringent 120 0
+sleep 1
+> fill 285524 -45 30004 285526 -45 30006 minecraft:air
+> fill 285532 -45 30004 285534 -45 30006 minecraft:air
+sleep 4
+> execute if entity @e[tag=ef57a,x=285520,y=-61,z=30000,dx=12,dy=2,dz=12] run say EF57 STEADY-DOWN
+> execute if entity @e[tag=ef57b,x=285528,y=-57,z=30000,dx=12,dy=16,dz=12] run say EF57 PLAIN-HANGS
+> data get entity @e[tag=ef57a,limit=1] Health
+expect \] EF57 STEADY-DOWN$
+expect \] EF57 PLAIN-HANGS$
+expect has the following entity data: 10\.0f$
+> kill @e[tag=ef57a]
+> kill @e[tag=ef57b]
+> fill 285520 -60 30000 285551 -44 30031 minecraft:air
+> fill 285524 -61 30016 285544 -61 30022 minecraft:soul_sand
+> pbot spawn ef57s 285526.5 -60 30017.5 minecraft:overworld survival
+waitlog \[starter-kit\] .* kit given to ef57s 30
+> clear ef57s
+> effect clear ef57s
+> pbot spawn ef57p 285526.5 -60 30021.5 minecraft:overworld survival
+waitlog \[starter-kit\] .* kit given to ef57p 30
+> clear ef57p
+> effect clear ef57p
+> effect give ef57s fruitsdelight:astringent 120 0
+> pbot moveto ef57s 285541 30017 walk 400
+waitlog verb=pbot\.moveto bot=ef57s end=reached 30
+> pbot moveto ef57p 285541 30021 walk 400
+waitlog verb=pbot\.moveto bot=ef57p end=reached 30
+expect verb=pbot\.moveto bot=ef57s end=reached .*speed_bpt=0\.(1[7-9]|2)
+expect verb=pbot\.moveto bot=ef57p end=reached .*speed_bpt=0\.(0|1[0-5])
+look the two `speed_bpt` values: the Steady bot is about twice as fast on soul sand
+> pbot remove ef57s
+> pbot remove ef57p
+> fill 285520 -61 30000 285551 -61 30031 minecraft:grass_block
+reject (\[cdevtest\] .*(done=0|error=|placed=false)|Unknown (item|block|block type|entity|or incomplete command)|Incorrect argument for command|That position is not loaded|No player was found|no such bot|no such item)
+
+## EF-58 | Steady walks every slowing block at the speed of grass; without it each of them slows
+@group A
+@commands two bots, one with Steady, walk 24 lanes of 16 blocks side by side; `steady_check.py lanes` compares the speeds
+@pass Steady: at least 0.88 of its grass speed in every lane on dry ground (0.85 in powder snow and powdered sugar); the plain bot is slower than it in each; water slows both alike, honey fluid and rice slow only the plain one
+@fails SteadyMoveMixin (stepOn brakes: slime, flesh, entrails; stuck: webs, powder snow, sugar), SteadyBlockSpeedMixin (honey, soul sand, every speed modifier), PassThrough, Sticky (honey fluid). Mild blocks with the plain bot over its bound: the bound in steady_check.py is an estimate
+@from step6_2_results.md section 2 and its test line 1
+@family server/entities/effects
+@feature effects
+@odds never tried: soap, bamboo spikes and the sticky basket are printed only (sliding, collision boxes); judge a `stuck` of the plain bot as slow
+@code development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/surface/PassThrough.java development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/effect/SteadyRules.java
+pace 0.2
+> forceload add 290800 31008 290831 31167
+sleep 3
+> fill 290804 -61 31008 290825 -61 31011 minecraft:grass_block
+> fill 290804 -61 31014 290825 -61 31017 minecraft:soul_sand
+> fill 290804 -61 31020 290825 -61 31023 minecraft:honey_block
+> fill 290804 -61 31026 290825 -61 31029 minecraft:slime_block
+> fill 290804 -61 31032 290825 -61 31035 minecraft:mud
+> fill 290804 -61 31038 290825 -61 31041 minecraft:sand
+> fill 290804 -61 31044 290825 -61 31047 biomesoplenty:flesh
+> fill 290804 -61 31050 290825 -61 31053 architects_palette:entrails
+> fill 290804 -61 31056 290825 -61 31059 supplementaries:soap_block
+> fill 290804 -60 31062 290825 -60 31065 minecraft:cobweb
+> fill 290804 -61 31068 290825 -61 31071 minecraft:farmland[moisture=7]
+> fill 290804 -60 31068 290825 -60 31071 corn_delight:corn_crop[age=7,upper=false]
+> fill 290804 -59 31068 290825 -59 31071 corn_delight:corn_crop[age=7,upper=true]
+> fill 290804 -60 31074 290825 -60 31077 minecraft:sweet_berry_bush[age=3]
+> fill 290804 -60 31080 290825 -60 31083 hearthandharvest:raspberry_bush
+> fill 290804 -60 31086 290825 -60 31089 minecraft:snow[layers=7]
+> fill 290804 -60 31092 290825 -60 31095 immersive_weathering:oak_leaf_pile[layers=8]
+> fill 290804 -60 31098 290825 -60 31101 minecraft:powder_snow
+> fill 290804 -60 31104 290825 -60 31107 creativedelight:powdered_sugar_block
+> fill 290804 -60 31110 290825 -60 31113 securitycraft:reinforced_cobweb
+> fill 290804 -60 31116 290825 -60 31119 createaddition:barbed_wire
+> fill 290804 -60 31122 290825 -60 31125 supplementaries:bamboo_spikes
+> fill 290804 -60 31128 290825 -60 31131 miners_delight:sticky_basket
+> fill 290804 -61 31134 290825 -61 31137 create:honey
+> fill 290804 -61 31140 290825 -61 31143 minecraft:water
+> fill 290804 -61 31140 290825 -61 31143 farmersdelight:rice
+> fill 290804 -61 31146 290825 -61 31149 minecraft:water
+> pbot spawn ef58s 290802.5 -60 31008.5 minecraft:overworld survival
+waitlog \[starter-kit\] .* kit given to ef58s 30
+> clear ef58s
+> effect clear ef58s
+> pbot pickup ef58s off
+> pbot spawn ef58p 290802.5 -60 31011.5 minecraft:overworld survival
+waitlog \[starter-kit\] .* kit given to ef58p 30
+> clear ef58p
+> effect clear ef58p
+> pbot pickup ef58p off
+> effect give ef58s fruitsdelight:astringent 1200 0
+> tp ef58s 290806.5 -60 31008.5
+> tp ef58p 290806.5 -60 31011.5
+sleep 1.5
+> pbot moveto ef58s 290822.5 31008.5 walk 500
+> pbot moveto ef58p 290822.5 31011.5 walk 500
+waitlog verb=pbot\.moveto bot=ef58s end=.* z=(31007|31008|31009)\.\d* 40
+waitlog verb=pbot\.moveto bot=ef58p end=.* z=(31010|31011|31012)\.\d* 40
+> tp ef58s 290806.5 -60 31014.5
+> tp ef58p 290806.5 -60 31017.5
+sleep 1.5
+> pbot moveto ef58s 290822.5 31014.5 walk 500
+> pbot moveto ef58p 290822.5 31017.5 walk 500
+waitlog verb=pbot\.moveto bot=ef58s end=.* z=(31013|31014|31015)\.\d* 40
+waitlog verb=pbot\.moveto bot=ef58p end=.* z=(31016|31017|31018)\.\d* 40
+> tp ef58s 290806.5 -60 31020.5
+> tp ef58p 290806.5 -60 31023.5
+sleep 1.5
+> pbot moveto ef58s 290822.5 31020.5 walk 500
+> pbot moveto ef58p 290822.5 31023.5 walk 500
+waitlog verb=pbot\.moveto bot=ef58s end=.* z=(31019|31020|31021)\.\d* 40
+waitlog verb=pbot\.moveto bot=ef58p end=.* z=(31022|31023|31024)\.\d* 40
+> tp ef58s 290806.5 -60 31026.5
+> tp ef58p 290806.5 -60 31029.5
+sleep 1.5
+> pbot moveto ef58s 290822.5 31026.5 walk 500
+> pbot moveto ef58p 290822.5 31029.5 walk 500
+waitlog verb=pbot\.moveto bot=ef58s end=.* z=(31025|31026|31027)\.\d* 40
+waitlog verb=pbot\.moveto bot=ef58p end=.* z=(31028|31029|31030)\.\d* 40
+> tp ef58s 290806.5 -60 31032.5
+> tp ef58p 290806.5 -60 31035.5
+sleep 1.5
+> pbot moveto ef58s 290822.5 31032.5 walk 500
+> pbot moveto ef58p 290822.5 31035.5 walk 500
+waitlog verb=pbot\.moveto bot=ef58s end=.* z=(31031|31032|31033)\.\d* 40
+waitlog verb=pbot\.moveto bot=ef58p end=.* z=(31034|31035|31036)\.\d* 40
+> tp ef58s 290806.5 -60 31038.5
+> tp ef58p 290806.5 -60 31041.5
+sleep 1.5
+> pbot moveto ef58s 290822.5 31038.5 walk 500
+> pbot moveto ef58p 290822.5 31041.5 walk 500
+waitlog verb=pbot\.moveto bot=ef58s end=.* z=(31037|31038|31039)\.\d* 40
+waitlog verb=pbot\.moveto bot=ef58p end=.* z=(31040|31041|31042)\.\d* 40
+> tp ef58s 290806.5 -60 31044.5
+> tp ef58p 290806.5 -60 31047.5
+sleep 1.5
+> pbot moveto ef58s 290822.5 31044.5 walk 500
+> pbot moveto ef58p 290822.5 31047.5 walk 500
+waitlog verb=pbot\.moveto bot=ef58s end=.* z=(31043|31044|31045)\.\d* 40
+waitlog verb=pbot\.moveto bot=ef58p end=.* z=(31046|31047|31048)\.\d* 40
+> tp ef58s 290806.5 -60 31050.5
+> tp ef58p 290806.5 -60 31053.5
+sleep 1.5
+> pbot moveto ef58s 290822.5 31050.5 walk 500
+> pbot moveto ef58p 290822.5 31053.5 walk 500
+waitlog verb=pbot\.moveto bot=ef58s end=.* z=(31049|31050|31051)\.\d* 40
+waitlog verb=pbot\.moveto bot=ef58p end=.* z=(31052|31053|31054)\.\d* 40
+> effect give ef58s fruitsdelight:astringent 1200 0
+> tp ef58s 290806.5 -60 31056.5
+> tp ef58p 290806.5 -60 31059.5
+sleep 1.5
+> pbot moveto ef58s 290822.5 31056.5 walk 500
+> pbot moveto ef58p 290822.5 31059.5 walk 500
+waitlog verb=pbot\.moveto bot=ef58s end=.* z=(31055|31056|31057)\.\d* 40
+waitlog verb=pbot\.moveto bot=ef58p end=.* z=(31058|31059|31060)\.\d* 40
+> tp ef58s 290806.5 -60 31062.5
+> tp ef58p 290806.5 -60 31065.5
+sleep 1.5
+> pbot moveto ef58s 290822.5 31062.5 walk 500
+> pbot moveto ef58p 290822.5 31065.5 walk 500
+waitlog verb=pbot\.moveto bot=ef58s end=.* z=(31061|31062|31063)\.\d* 40
+waitlog verb=pbot\.moveto bot=ef58p end=.* z=(31064|31065|31066)\.\d* 40
+> tp ef58s 290806.5 -60 31068.5
+> tp ef58p 290806.5 -60 31071.5
+sleep 1.5
+> pbot moveto ef58s 290822.5 31068.5 walk 500
+> pbot moveto ef58p 290822.5 31071.5 walk 500
+waitlog verb=pbot\.moveto bot=ef58s end=.* z=(31067|31068|31069)\.\d* 40
+waitlog verb=pbot\.moveto bot=ef58p end=.* z=(31070|31071|31072)\.\d* 40
+> tp ef58s 290806.5 -60 31074.5
+> tp ef58p 290806.5 -60 31077.5
+sleep 1.5
+> pbot moveto ef58s 290822.5 31074.5 walk 500
+> pbot moveto ef58p 290822.5 31077.5 walk 500
+waitlog verb=pbot\.moveto bot=ef58s end=.* z=(31073|31074|31075)\.\d* 40
+waitlog verb=pbot\.moveto bot=ef58p end=.* z=(31076|31077|31078)\.\d* 40
+> tp ef58s 290806.5 -60 31080.5
+> tp ef58p 290806.5 -60 31083.5
+sleep 1.5
+> pbot moveto ef58s 290822.5 31080.5 walk 500
+> pbot moveto ef58p 290822.5 31083.5 walk 500
+waitlog verb=pbot\.moveto bot=ef58s end=.* z=(31079|31080|31081)\.\d* 40
+waitlog verb=pbot\.moveto bot=ef58p end=.* z=(31082|31083|31084)\.\d* 40
+# snow melts beside a player in a warm season: lay it again right before its lane
+> fill 290804 -60 31086 290825 -60 31089 minecraft:snow[layers=7]
+> tp ef58s 290806.5 -59 31086.5
+> tp ef58p 290806.5 -59 31089.5
+sleep 1.5
+> pbot moveto ef58s 290822.5 31086.5 walk 500
+> pbot moveto ef58p 290822.5 31089.5 walk 500
+waitlog verb=pbot\.moveto bot=ef58s end=.* z=(31085|31086|31087)\.\d* 40
+waitlog verb=pbot\.moveto bot=ef58p end=.* z=(31088|31089|31090)\.\d* 40
+> tp ef58s 290806.5 -60 31092.5
+> tp ef58p 290806.5 -60 31095.5
+sleep 1.5
+> pbot moveto ef58s 290822.5 31092.5 walk 500
+> pbot moveto ef58p 290822.5 31095.5 walk 500
+waitlog verb=pbot\.moveto bot=ef58s end=.* z=(31091|31092|31093)\.\d* 40
+waitlog verb=pbot\.moveto bot=ef58p end=.* z=(31094|31095|31096)\.\d* 40
+> tp ef58s 290806.5 -60 31098.5
+> tp ef58p 290806.5 -60 31101.5
+sleep 1.5
+> pbot moveto ef58s 290822.5 31098.5 walk 500
+> pbot moveto ef58p 290822.5 31101.5 walk 500
+waitlog verb=pbot\.moveto bot=ef58s end=.* z=(31097|31098|31099)\.\d* 40
+waitlog verb=pbot\.moveto bot=ef58p end=.* z=(31100|31101|31102)\.\d* 40
+> effect give ef58s fruitsdelight:astringent 1200 0
+> tp ef58s 290806.5 -60 31104.5
+> tp ef58p 290806.5 -60 31107.5
+sleep 1.5
+> pbot moveto ef58s 290822.5 31104.5 walk 500
+> pbot moveto ef58p 290822.5 31107.5 walk 500
+waitlog verb=pbot\.moveto bot=ef58s end=.* z=(31103|31104|31105)\.\d* 40
+waitlog verb=pbot\.moveto bot=ef58p end=.* z=(31106|31107|31108)\.\d* 40
+> tp ef58s 290806.5 -60 31110.5
+> tp ef58p 290806.5 -60 31113.5
+sleep 1.5
+> pbot moveto ef58s 290822.5 31110.5 walk 500
+> pbot moveto ef58p 290822.5 31113.5 walk 500
+waitlog verb=pbot\.moveto bot=ef58s end=.* z=(31109|31110|31111)\.\d* 40
+waitlog verb=pbot\.moveto bot=ef58p end=.* z=(31112|31113|31114)\.\d* 40
+> tp ef58s 290806.5 -60 31116.5
+> tp ef58p 290806.5 -60 31119.5
+sleep 1.5
+> pbot moveto ef58s 290822.5 31116.5 walk 500
+> pbot moveto ef58p 290822.5 31119.5 walk 500
+waitlog verb=pbot\.moveto bot=ef58s end=.* z=(31115|31116|31117)\.\d* 40
+waitlog verb=pbot\.moveto bot=ef58p end=.* z=(31118|31119|31120)\.\d* 40
+> tp ef58s 290806.5 -60 31122.5
+> tp ef58p 290806.5 -60 31125.5
+sleep 1.5
+> pbot moveto ef58s 290822.5 31122.5 walk 500
+> pbot moveto ef58p 290822.5 31125.5 walk 500
+waitlog verb=pbot\.moveto bot=ef58s end=.* z=(31121|31122|31123)\.\d* 40
+waitlog verb=pbot\.moveto bot=ef58p end=.* z=(31124|31125|31126)\.\d* 40
+> tp ef58s 290806.5 -60 31128.5
+> tp ef58p 290806.5 -60 31131.5
+sleep 1.5
+> pbot moveto ef58s 290822.5 31128.5 walk 500
+> pbot moveto ef58p 290822.5 31131.5 walk 500
+waitlog verb=pbot\.moveto bot=ef58s end=.* z=(31127|31128|31129)\.\d* 40
+waitlog verb=pbot\.moveto bot=ef58p end=.* z=(31130|31131|31132)\.\d* 40
+> tp ef58s 290806.5 -61 31134.5
+> tp ef58p 290806.5 -61 31137.5
+sleep 1.5
+> pbot moveto ef58s 290822.5 31134.5 walk 500
+> pbot moveto ef58p 290822.5 31137.5 walk 500
+waitlog verb=pbot\.moveto bot=ef58s end=.* z=(31133|31134|31135)\.\d* 40
+waitlog verb=pbot\.moveto bot=ef58p end=.* z=(31136|31137|31138)\.\d* 40
+> tp ef58s 290806.5 -61 31140.5
+> tp ef58p 290806.5 -61 31143.5
+sleep 1.5
+> pbot moveto ef58s 290822.5 31140.5 walk 500
+> pbot moveto ef58p 290822.5 31143.5 walk 500
+waitlog verb=pbot\.moveto bot=ef58s end=.* z=(31139|31140|31141)\.\d* 40
+waitlog verb=pbot\.moveto bot=ef58p end=.* z=(31142|31143|31144)\.\d* 40
+> tp ef58s 290806.5 -61 31146.5
+> tp ef58p 290806.5 -61 31149.5
+sleep 1.5
+> pbot moveto ef58s 290822.5 31146.5 walk 500
+> pbot moveto ef58p 290822.5 31149.5 walk 500
+waitlog verb=pbot\.moveto bot=ef58s end=.* z=(31145|31146|31147)\.\d* 40
+waitlog verb=pbot\.moveto bot=ef58p end=.* z=(31148|31149|31150)\.\d* 40
+shell python3 -I "$INST/feature_writeup/todo/build_1_4_0/tests_draft/steady_check.py" lanes ef58s ef58p 31008 6
+look the printed-only lanes: soap, bamboo spikes, sticky basket: the Steady bot is not the slower one
+> pbot remove ef58s
+> pbot remove ef58p
+> fill 290800 -60 31008 290831 -58 31152 minecraft:air
+> fill 290800 -61 31008 290831 -61 31152 minecraft:grass_block
+reject (\[cdevtest\] .*(done=0|error=|placed=false)|Unknown (item|block|block type|entity|or incomplete command)|Incorrect argument for command|That position is not loaded|No player was found|no such bot|no such item)
+
+## EF-59 | Steady starts and ends without a step; gains, Slowness and holds still count; sprint while freezing
+@group A
+@commands a bot standing still: the speed attribute on grass, in a web, with Steady, cleared again, with a foreign loss, gain and hold, with Slowness; then a sprint while freezing, with and without Steady
+@pass speeds in order 0.1, 0.05, 0.1, 0.05, 0.1 (loss of 40 % ignored), 0.12 (gain of 20 % kept), 0 (hold kept), 0.085 (Slowness I kept), 0.05 at the end; freezing: sprints at 0.26 or more with Steady, 0.22 or less without
+@fails SteadyRules.runSpeed or counts; TempEffects.noSprint. 0.05 read as another number: the web's pass-through value in the config changed
+@from step6_2_results.md test lines 2 and 3
+@family server/entities/effects
+@feature effects
+@code development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/effect/SteadyRules.java development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/mixin/SteadyBlockSpeedMixin.java development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/temperature/TempEffects.java
+pace 0.3
+> forceload add 290800 31168 290831 31183
+sleep 2
+> pbot spawn ef59 290804.5 -60 31172.5 minecraft:overworld survival
+waitlog \[starter-kit\] .* kit given to ef59 30
+> clear ef59
+> effect clear ef59
+> pbot pickup ef59 off
+sleep 2
+> attribute ef59 minecraft:generic.movement_speed get
+> fill 290804 -60 31172 290804 -59 31172 minecraft:cobweb
+sleep 1.5
+> attribute ef59 minecraft:generic.movement_speed get
+> effect give ef59 fruitsdelight:astringent 600 0
+sleep 0.5
+> attribute ef59 minecraft:generic.movement_speed get
+> effect clear ef59 fruitsdelight:astringent
+sleep 0.5
+> attribute ef59 minecraft:generic.movement_speed get
+> effect give ef59 fruitsdelight:astringent 600 0
+> attribute ef59 minecraft:generic.movement_speed modifier add 6d0f7c1e-0059-4a59-9a59-000000000059 ef59 -0.4 multiply
+sleep 0.5
+> attribute ef59 minecraft:generic.movement_speed get
+> attribute ef59 minecraft:generic.movement_speed modifier remove 6d0f7c1e-0059-4a59-9a59-000000000059
+> attribute ef59 minecraft:generic.movement_speed modifier add 6d0f7c1e-0059-4a59-9a59-000000000059 ef59 0.2 multiply
+sleep 0.5
+> attribute ef59 minecraft:generic.movement_speed get
+> attribute ef59 minecraft:generic.movement_speed modifier remove 6d0f7c1e-0059-4a59-9a59-000000000059
+> attribute ef59 minecraft:generic.movement_speed modifier add 6d0f7c1e-0059-4a59-9a59-000000000059 ef59 -1 multiply
+sleep 0.5
+> attribute ef59 minecraft:generic.movement_speed get
+> attribute ef59 minecraft:generic.movement_speed modifier remove 6d0f7c1e-0059-4a59-9a59-000000000059
+> effect give ef59 minecraft:slowness 600 0
+sleep 0.5
+> attribute ef59 minecraft:generic.movement_speed get
+> effect clear ef59
+sleep 0.5
+> attribute ef59 minecraft:generic.movement_speed get
+shell python3 -I "$INST/feature_writeup/todo/build_1_4_0/tests_draft/steady_check.py" values ef59 0.1 0.05 0.1 0.05 0.1 0.12 0 0.085 0.05
+> fill 290804 -60 31172 290804 -59 31172 minecraft:air
+> tp ef59 290804.5 -60 31172.5
+> effect give ef59 fruitsdelight:astringent 600 0
+> effect give ef59 creativeatmosphere:freezing 60 0
+sleep 0.5
+> pbot moveto ef59 290826.5 31172.5 sprint 400
+waitlog verb=pbot\.moveto bot=ef59 end=reached .* x=29082[67]\. 30
+> effect clear ef59 fruitsdelight:astringent
+> effect give ef59 creativeatmosphere:freezing 60 0
+sleep 0.5
+> pbot moveto ef59 290804.5 31172.5 sprint 400
+waitlog verb=pbot\.moveto bot=ef59 end=reached .* x=29080[45]\. 30
+expect verb=pbot\.moveto bot=ef59 end=reached .*speed_bpt=0\.(2[6-9]|3)\d* .* x=29082
+expect verb=pbot\.moveto bot=ef59 end=reached .*speed_bpt=0\.(0|1|2[0-2])\d* .* x=29080
+> pbot remove ef59
+reject (\[cdevtest\] .*(done=0|error=|placed=false)|Unknown (item|block|block type|entity|or incomplete command)|Incorrect argument for command|That position is not loaded|No player was found|no such bot|no such item)
+
+## EF-60 | Steady jumps full height from honey, snow, powder snow, with Sticky and freezing, and climbs a thick web at ladder speed
+@group A
+@commands two bots jump side by side on each surface, `/zpth watch` every tick; `steady_check.py jump` compares the highest points
+@pass Steady rises at least 1.15 blocks everywhere (grass jump: 1.25); without it honey, 6 snow layers, powder snow and Sticky give at most 0.85 of that; in a web of 5 x 5 x 8 Steady climbs at least 2.5 blocks in 30 ticks, the plain bot at most 0.7 of it
+@fails SteadyMoveMixin.steadyJump (honey), PassThrough jump power (snow), SnowPileMotion.powderJump, SteadyBlockSpeedMixin around the jump event (Sticky, cold), PassThrough climb (web). A rise near 0 for both is a rig fault: the held jump did not reach the bot
+@from step6_2_results.md test line 4
+@family server/entities/effects
+@feature effects
+@odds the bounds for the plain bot are estimates; judge the pair, not the number
+@code development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/surface/PassThrough.java development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/surface/SnowPileMotion.java development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/temperature/MobTemperature.java
+pace 0.2
+> forceload add 290800 31184 290831 31215
+sleep 2
+> pbot spawn ef60s 290802.5 -60 31186.5 minecraft:overworld survival
+waitlog \[starter-kit\] .* kit given to ef60s 30
+> clear ef60s
+> effect clear ef60s
+> pbot pickup ef60s off
+> pbot spawn ef60p 290802.5 -60 31192.5 minecraft:overworld survival
+waitlog \[starter-kit\] .* kit given to ef60p 30
+> clear ef60p
+> effect clear ef60p
+> pbot pickup ef60p off
+> tag ef60s add ef60s
+> tag ef60p add ef60p
+> effect clear ef60s
+> tp ef60s 290804.5 -60 31186.5
+> effect clear ef60p
+> tp ef60p 290804.5 -60 31192.5
+> effect give ef60s fruitsdelight:astringent 300 0
+sleep 1
+> zpth watch ef60s 30 1
+> zpth watch ef60p 30 1
+> zpth input ef60s jump
+> zpth input ef60p jump
+waitlog \[zpth\] watch done ef60s 20
+waitlog \[zpth\] watch done ef60p 20
+> zpth input ef60s none
+> zpth input ef60p none
+shell python3 -I "$INST/feature_writeup/todo/build_1_4_0/tests_draft/steady_check.py" jump ef60s ef60p 1.15 -
+> fill 290807 -61 31185 290809 -61 31187 minecraft:honey_block
+> fill 290807 -61 31191 290809 -61 31193 minecraft:honey_block
+> effect clear ef60s
+> tp ef60s 290808.5 -60 31186.5
+> effect clear ef60p
+> tp ef60p 290808.5 -60 31192.5
+> effect give ef60s fruitsdelight:astringent 300 0
+sleep 1
+> zpth watch ef60s 30 1
+> zpth watch ef60p 30 1
+> zpth input ef60s jump
+> zpth input ef60p jump
+waitlog \[zpth\] watch done ef60s 20
+waitlog \[zpth\] watch done ef60p 20
+> zpth input ef60s none
+> zpth input ef60p none
+shell python3 -I "$INST/feature_writeup/todo/build_1_4_0/tests_draft/steady_check.py" jump ef60s ef60p 1.15 0.85
+> fill 290811 -60 31185 290813 -60 31187 minecraft:snow[layers=6]
+> fill 290811 -60 31191 290813 -60 31193 minecraft:snow[layers=6]
+> effect clear ef60s
+> tp ef60s 290812.5 -59 31186.5
+> effect clear ef60p
+> tp ef60p 290812.5 -59 31192.5
+> effect give ef60s fruitsdelight:astringent 300 0
+sleep 1
+> zpth watch ef60s 30 1
+> zpth watch ef60p 30 1
+> zpth input ef60s jump
+> zpth input ef60p jump
+waitlog \[zpth\] watch done ef60s 20
+waitlog \[zpth\] watch done ef60p 20
+> zpth input ef60s none
+> zpth input ef60p none
+shell python3 -I "$INST/feature_writeup/todo/build_1_4_0/tests_draft/steady_check.py" jump ef60s ef60p 1.15 0.85
+> fill 290815 -60 31185 290817 -60 31187 minecraft:powder_snow
+> fill 290815 -60 31191 290817 -60 31193 minecraft:powder_snow
+> effect clear ef60s
+> tp ef60s 290816.5 -60 31186.5
+> effect clear ef60p
+> tp ef60p 290816.5 -60 31192.5
+> effect give ef60s fruitsdelight:astringent 300 0
+sleep 1
+> zpth watch ef60s 30 1
+> zpth watch ef60p 30 1
+> zpth input ef60s jump
+> zpth input ef60p jump
+waitlog \[zpth\] watch done ef60s 20
+waitlog \[zpth\] watch done ef60p 20
+> zpth input ef60s none
+> zpth input ef60p none
+shell python3 -I "$INST/feature_writeup/todo/build_1_4_0/tests_draft/steady_check.py" jump ef60s ef60p 1.15 0.85
+> effect clear ef60s
+> tp ef60s 290820.5 -60 31186.5
+> effect clear ef60p
+> tp ef60p 290820.5 -60 31192.5
+> effect give ef60s fruitsdelight:astringent 300 0
+> effect give ef60s creativeatmosphere:sticky 60 0
+> effect give ef60p creativeatmosphere:sticky 60 0
+sleep 1
+> zpth watch ef60s 30 1
+> zpth watch ef60p 30 1
+> zpth input ef60s jump
+> zpth input ef60p jump
+waitlog \[zpth\] watch done ef60s 20
+waitlog \[zpth\] watch done ef60p 20
+> zpth input ef60s none
+> zpth input ef60p none
+shell python3 -I "$INST/feature_writeup/todo/build_1_4_0/tests_draft/steady_check.py" jump ef60s ef60p 1.15 0.85
+> effect clear ef60s
+> tp ef60s 290820.5 -60 31186.5
+> effect clear ef60p
+> tp ef60p 290820.5 -60 31192.5
+> effect give ef60s fruitsdelight:astringent 300 0
+> effect give ef60s creativeatmosphere:freezing 60 0
+> effect give ef60p creativeatmosphere:freezing 60 0
+sleep 1
+> zpth watch ef60s 30 1
+> zpth watch ef60p 30 1
+> zpth input ef60s jump
+> zpth input ef60p jump
+waitlog \[zpth\] watch done ef60s 20
+waitlog \[zpth\] watch done ef60p 20
+> zpth input ef60s none
+> zpth input ef60p none
+shell python3 -I "$INST/feature_writeup/todo/build_1_4_0/tests_draft/steady_check.py" jump ef60s ef60p 1.15 -
+> fill 290824 -60 31200 290828 -53 31204 minecraft:cobweb
+> fill 290824 -60 31208 290828 -53 31212 minecraft:cobweb
+> effect clear ef60s
+> tp ef60s 290826.5 -60 31202.5
+> effect clear ef60p
+> tp ef60p 290826.5 -60 31210.5
+> effect give ef60s fruitsdelight:astringent 300 0
+sleep 1
+> zpth watch ef60s 30 1
+> zpth watch ef60p 30 1
+> zpth input ef60s jump
+> zpth input ef60p jump
+waitlog \[zpth\] watch done ef60s 20
+waitlog \[zpth\] watch done ef60p 20
+> zpth input ef60s none
+> zpth input ef60p none
+shell python3 -I "$INST/feature_writeup/todo/build_1_4_0/tests_draft/steady_check.py" jump ef60s ef60p 2.5 0.7
+look the freezing pair: the plain bot jumps lower only if cold weakens a player's jump at this level
+> pbot remove ef60s
+> pbot remove ef60p
+> fill 290800 -60 31184 290831 -53 31215 minecraft:air
+> fill 290800 -61 31184 290831 -61 31215 minecraft:grass_block
+reject (\[cdevtest\] .*(done=0|error=|placed=false)|Unknown (item|block|block type|entity|or incomplete command)|Incorrect argument for command|That position is not loaded|No player was found|no such bot|no such item)
+
+## EF-61 | Steady keeps the fall cushion of leaf and snow piles, is not locked in snow, and Slow Falling still slows
+@group A
+@commands husks fall 14 blocks onto stone, a full leaf pile and a 3 block snow pile, each with and without Steady; one pushed sideways deep in the snow pile; one Steady husk with Slow Falling
+@pass each pair ends with the same health; stone hurts (under 15 of 20), leaves and snow hurt less; the push moves only the Steady husk; Slow Falling: still in the air after 2 s
+@fails PassThrough fall factor, SnowPileMotion.fallDistance or fellIn. A pair at 20 on stone: the fall did not count (rig)
+@from step6_2_results.md section 2 (fall cushioning kept, sideways lock, Slow Falling) and test line 5
+@family server/entities/effects
+@feature effects
+@code development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/surface/SnowPileMotion.java development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/surface/PassThrough.java
+pace 0.2
+> forceload add 290800 31216 290831 31247
+sleep 2
+> pbot spawn ef61 290830.5 -60 31246.5 minecraft:overworld survival
+waitlog \[starter-kit\] .* kit given to ef61 30
+> clear ef61
+> effect clear ef61
+> pbot pickup ef61 off
+> fill 290802 -61 31218 290804 -61 31220 minecraft:stone
+> fill 290809 -60 31218 290811 -60 31220 immersive_weathering:oak_leaf_pile[layers=8]
+> fill 290816 -60 31218 290818 -58 31220 minecraft:snow[layers=8]
+> summon minecraft:husk 290803.5 -46 31219.5 {Tags:["ef61stones","ef61d","ef61s"],NoGravity:1b,PersistenceRequired:1b,Silent:1b,Attributes:[{Name:"minecraft:generic.movement_speed",Base:0.0d}]}
+> summon minecraft:husk 290810.5 -45 31219.5 {Tags:["ef61leafs","ef61d","ef61s"],NoGravity:1b,PersistenceRequired:1b,Silent:1b,Attributes:[{Name:"minecraft:generic.movement_speed",Base:0.0d}]}
+> summon minecraft:husk 290817.5 -43 31219.5 {Tags:["ef61snows","ef61d","ef61s"],NoGravity:1b,PersistenceRequired:1b,Silent:1b,Attributes:[{Name:"minecraft:generic.movement_speed",Base:0.0d}]}
+> fill 290802 -61 31226 290804 -61 31228 minecraft:stone
+> fill 290809 -60 31226 290811 -60 31228 immersive_weathering:oak_leaf_pile[layers=8]
+> fill 290816 -60 31226 290818 -58 31228 minecraft:snow[layers=8]
+> summon minecraft:husk 290803.5 -46 31227.5 {Tags:["ef61stonep","ef61d","ef61p"],NoGravity:1b,PersistenceRequired:1b,Silent:1b,Attributes:[{Name:"minecraft:generic.movement_speed",Base:0.0d}]}
+> summon minecraft:husk 290810.5 -45 31227.5 {Tags:["ef61leafp","ef61d","ef61p"],NoGravity:1b,PersistenceRequired:1b,Silent:1b,Attributes:[{Name:"minecraft:generic.movement_speed",Base:0.0d}]}
+> summon minecraft:husk 290817.5 -43 31227.5 {Tags:["ef61snowp","ef61d","ef61p"],NoGravity:1b,PersistenceRequired:1b,Silent:1b,Attributes:[{Name:"minecraft:generic.movement_speed",Base:0.0d}]}
+> summon minecraft:husk 290824.5 -46 31219.5 {Tags:["ef61slow","ef61d","ef61s"],NoGravity:1b,PersistenceRequired:1b,Silent:1b,Attributes:[{Name:"minecraft:generic.movement_speed",Base:0.0d}]}
+> effect give @e[tag=ef61s] fruitsdelight:astringent 300 0
+> effect give @e[tag=ef61slow] minecraft:slow_falling 300 0
+sleep 0.5
+> execute as @e[tag=ef61d] run data merge entity @s {NoGravity:0b}
+sleep 2
+> execute if entity @e[tag=ef61slow,x=290820,y=-58,z=31216,dx=10,dy=20,dz=8] run say EF61 STILL-FALLING
+expect \] EF61 STILL-FALLING$
+sleep 2
+> zpth mod ef61stones
+> zpth mod ef61stonep
+> zpth mod ef61leafs
+> zpth mod ef61leafp
+> zpth mod ef61snows
+> zpth mod ef61snowp
+shell python3 -I "$INST/feature_writeup/todo/build_1_4_0/tests_draft/steady_check.py" falls
+> kill @e[tag=ef61d]
+> fill 290816 -60 31218 290818 -58 31220 minecraft:snow[layers=8]
+> summon minecraft:husk 290817.0 -59.9 31219.5 {Tags:["ef61pushs","ef61d","ef61push"],PersistenceRequired:1b,Silent:1b,Attributes:[{Name:"minecraft:generic.movement_speed",Base:0.0d}]}
+> fill 290816 -60 31226 290818 -58 31228 minecraft:snow[layers=8]
+> summon minecraft:husk 290817.0 -59.9 31227.5 {Tags:["ef61pushp","ef61d","ef61push"],PersistenceRequired:1b,Silent:1b,Attributes:[{Name:"minecraft:generic.movement_speed",Base:0.0d}]}
+> effect give @e[tag=ef61pushs] fruitsdelight:astringent 300 0
+> zpth motion ef61push 0.5 0 0
+sleep 0.3
+> zpth mod ef61pushs
+> zpth mod ef61pushp
+expect \[zpth\] mod ef61pushs .* pos=29081(7\.[2-9]|8\.)
+expect \[zpth\] mod ef61pushp .* pos=29081(6\.9|7\.0)
+> kill @e[tag=ef61d]
+> pbot remove ef61
+> fill 290800 -60 31216 290831 -57 31231 minecraft:air
+> fill 290800 -61 31216 290831 -61 31231 minecraft:grass_block
+reject (\[cdevtest\] .*(done=0|error=|placed=false)|Unknown (item|block|block type|entity|or incomplete command)|Incorrect argument for command|That position is not loaded|No player was found|no such bot|no such item)
+
+## EF-62 | Steady in razor wire and in a 6 layer leaf pile: the wire hurts but does not slow, a walk is not pricked, a sprint is (fixed in step 6 part 3b)
+@group A
+@commands bots with and without Steady walk 14 blocks of razor wire; a vulnerable bot walks 10 times through 22 blocks of 6 layer oak leaves, without and then with Steady, and then sprints through them 10 times with Steady
+@pass in razor wire the Steady bot walks at 0.19 blocks a tick or more and loses health, the other one is far slower; a walker in 6 layers keeps full health with Steady as without it; the sprinter with Steady loses some
+@fails a jar older than step 6 part 3b. About 0.11 blocks a tick: RazorWireBlockEntity.onEntityCollision of Immersive Engineering still divides the motion by 5 (SteadyMoveMixin covers only stepOn and the stuck call); no STEADY-UNHURT line: LeafThorns.onPlayerTick still divides the speed by the pile's slowdown, which a Steady holder does not have, so a walk counts as a sprint. No STEADY-SPRINT-PRICKED: the fix took the prick from sprinters too, or the bot does not sprint (speed_bpt under 0.25). A dead bot in the wire: heal it more
+@from step6_2_results.md section 2; SQ-PS15B-17 (r1203/w1_gameplay.qb)
+@family server/entities/effects
+@feature effects
+@odds 0.25 30
+@code development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/surface/LeafThorns.java development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/mixin/SteadyMoveMixin.java
+pace 0.3
+> forceload add 290800 31232 290831 31247
+> gamerule naturalRegeneration false
+sleep 2
+> fill 290806 -60 31233 290824 -60 31235 immersiveengineering:razor_wire[facing=east]
+> fill 290806 -60 31237 290824 -60 31239 immersiveengineering:razor_wire[facing=east]
+> pbot spawn ef62s 290807.5 -60 31234.5 minecraft:overworld survival
+waitlog \[starter-kit\] .* kit given to ef62s 30
+> clear ef62s
+> effect clear ef62s
+> pbot pickup ef62s off
+> pbot spawn ef62p 290807.5 -60 31238.5 minecraft:overworld survival
+waitlog \[starter-kit\] .* kit given to ef62p 30
+> clear ef62p
+> effect clear ef62p
+> pbot pickup ef62p off
+> effect give ef62s fruitsdelight:astringent 1200 0
+> pbot vulnerable ef62s on
+> tp ef62s 290807.5 -60 31234.5
+> tp ef62p 290807.5 -60 31238.5
+sleep 1
+> pbot moveto ef62s 290822.5 31234.5 walk 600
+> pbot moveto ef62p 290822.5 31238.5 walk 600
+waitlog verb=pbot\.moveto bot=ef62s end=\S+ .* x=2908 45
+waitlog verb=pbot\.moveto bot=ef62p end=\S+ .* x=2908 45
+expect verb=pbot\.moveto bot=ef62s end=reached .*speed_bpt=0\.(19|2)
+> execute if entity @a[name=ef62s] unless entity @a[name=ef62s,nbt={Health:20f}] run say EF62 RAZOR-HURTS
+> pbot remove ef62s
+> fill 290804 -60 31243 290826 -60 31243 immersive_weathering:oak_leaf_pile[layers=6]
+# out of the razor wire first
+> tp ef62p 290805.5 -60 31243.5
+sleep 1
+> pbot vulnerable ef62p on
+> effect give ef62p minecraft:instant_health 1 4
+sleep 1
+repeat 5
+> pbot moveto ef62p 290825.5 31243.5 walk 400
+waitlog verb=pbot\.moveto bot=ef62p end=\S+ .* x=29082 30
+> pbot moveto ef62p 290805.5 31243.5 walk 400
+waitlog verb=pbot\.moveto bot=ef62p end=\S+ .* x=29080 30
+end
+> execute if entity @a[name=ef62p,nbt={Health:20f}] run say EF62 PLAIN-UNHURT
+> effect give ef62p fruitsdelight:astringent 600 0
+> tp ef62p 290805.5 -60 31243.5
+sleep 1
+repeat 5
+> pbot moveto ef62p 290825.5 31243.5 walk 400
+waitlog verb=pbot\.moveto bot=ef62p end=\S+ .* x=29082 30
+> pbot moveto ef62p 290805.5 31243.5 walk 400
+waitlog verb=pbot\.moveto bot=ef62p end=\S+ .* x=29080 30
+end
+> execute if entity @a[name=ef62p,nbt={Health:20f}] run say EF62 STEADY-UNHURT
+repeat 5
+> pbot moveto ef62p 290825.5 31243.5 sprint 400
+waitlog verb=pbot\.moveto bot=ef62p end=\S+ .* x=29082 30
+> pbot moveto ef62p 290805.5 31243.5 sprint 400
+waitlog verb=pbot\.moveto bot=ef62p end=\S+ .* x=29080 30
+end
+> execute unless entity @a[name=ef62p,nbt={Health:20f}] run say EF62 STEADY-SPRINT-PRICKED
+> zpth player ef62p
+expect \] EF62 PLAIN-UNHURT$
+expect \] EF62 STEADY-UNHURT$
+expect \] EF62 RAZOR-HURTS$
+expect \] EF62 STEADY-SPRINT-PRICKED$
+> gamerule naturalRegeneration true
+> pbot remove ef62p
+> fill 290800 -60 31232 290831 -60 31247 minecraft:air
+reject (\[cdevtest\] .*(done=0|error=|placed=false)|Unknown (item|block|block type|entity|or incomplete command)|Incorrect argument for command|That position is not loaded|No player was found|no such bot|no such item)

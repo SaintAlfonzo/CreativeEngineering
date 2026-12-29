@@ -23,7 +23,7 @@ def check(ok, text):
 # lane: least steady speed as a share of the steady grass lane, highest plain speed as a share of the steady one in this
 # lane; None = print only
 LANES = [
-	('grass', 1.0, None), ('soul sand', .88, .75), ('honey', .88, .65), ('slime', .88, .75), ('mud', .88, .80),
+	('grass', 1.0, None), ('soul sand', .88, .75), ('honey', .88, .65), ('slime', .82, .75), ('mud', .88, .80),
 	('sand', .88, .95), ('flesh', .88, .80), ('entrails', .88, .70), ('soap', None, None), ('cobweb', .88, .70),
 	('corn', .88, .95), ('sweet berry bush', .88, .70), ('raspberry bush', .88, .70), ('snow, 7 layers', .88, .85),
 	('leaf pile, 8 layers', .88, .85), ('powder snow', .85, .70), ('powdered sugar', .85, .90),

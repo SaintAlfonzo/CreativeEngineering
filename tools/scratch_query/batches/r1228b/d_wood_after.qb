@@ -1,0 +1,296 @@
+# SPDX-License-Identifier: GPL-3.0-only
+# 1.4.0 build, step 9 draft (2026-12-27): the AFTER boot of the wood world (step 3c, B92): the current mods and scripts on the
+# world d_wood_before.qb saved. wood_prep.sh copies that world into the level folder before each boot 1, so a rerun starts
+# from the same old world. Run the rows in order: PF-130 is what turns the old save into a new one, PF-133 restarts.
+# A lost item, text, money, track gauge or a changed kept-wood block is a BAD line of wood_world.py and a FAIL.
+# No row has run.
+
+@@section 1
+@@title 1.4.0 step 3c, after boot: the wood world of d_wood_before on the cut jars, compared, played, saved, loaded and compared again
+@@family server/jarsets/pack
+@@feature perf
+@@phase server
+@@date 2026-12-27
+@@reviewed 2026-12-27
+@@prep difficulty=normal spawn-monsters=false spawn-animals=false spawn-npcs=true
+@@prep run bash "$INST/feature_writeup/todo/build_1_4_0/tests_draft/wood_prep.sh" after
+@@jars creativecommon creativedelight creativeengineering creativedevtools
+@@sources feature_writeup/todo/build_1_4_0/step3c_results.md feature_writeup/todo/build_1_4_0/step3c_cuts.csv
+@@code development/creativeCommon/src/main/resources/creativecommon development/creativeCommon/src/main/resources/data/creativecommon/swaps development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/swap development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/compat/BlockCuts.java development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/mixin/TrackMaterialCutMixin.java development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/mixin/BlockEntityRetypeMixin.java
+
+## PF-129 | Wood cut: boot log on an old world
+@group A
+@commands boot log of the current jars on the saved before world
+@pass 698 Every Compat blocks and 409 other ids cut, one wood merged into oak, the four Create: Dreams & Desires woods, Lightman's Currency and Dramatic Doors Biomes O' Plenty parts and river left out; no survivor missing, no track material lost, no dictionary id missing
+@fails counts: creativecommon/block_cuts.csv and mod_block_cuts.csv; a missing "left out" line: that mixin did not apply (mod version range in CommonMixinPlugin); `survivor is not registered`: a target in swaps/block_cuts.json or mod_block_cuts.json
+@from wood-recipes #2, performance-and-server #53
+bootexpect \[block cuts\] 698 Every Compat blocks listed as cut
+bootexpect \[block cuts\] 409 block and item ids of cut woods of other mods listed
+bootexpect 1 woods merged into oak
+bootexpect \[block cuts\] Create: Dreams & Desires Rose wood left out
+bootexpect \[block cuts\] Create: Dreams & Desires Smoked wood left out
+bootexpect \[block cuts\] Create: Dreams & Desires Rubber wood left out
+bootexpect \[block cuts\] Create: Dreams & Desires Spirit wood left out
+bootexpect \[block cuts\] Lightman's Currency Biomes O' Plenty woods left out
+bootexpect \[block cuts\] Dramatic Doors Biomes O' Plenty doors left out
+bootexpect \[block cuts\] Upgrade Aquatic river left out of Moonlight's wood types
+# corrected 2026-12-28 (r1228b): "dummied id(s) ... handed back" is only for a save that was loaded once without the swap lists (GameDataDummySwapMixin)
+bootexpect \[swaps\] minecraft:block: \d+ id\(s\) remapped to their survivors
+bootreject survivor is not registered
+bootreject Failed to locate serialized track material
+bootreject (?i)(couldn't load tag|failed to load|error parsing|parsing error).*(smoked|biomesoplenty_|bop_\w+_door|everycomp:)
+bootreject (?i)skipping block ?entity with id
+kjsreject \[item_dict\] Missing
+kjsreject (?i)error.*(smoked|treated_wood|driftwood)
+> give @p create_dd:smoked_planks
+waitlog Unknown item 'create_dd:smoked_planks' 20
+> give @p railways:track_biomesoplenty_fir_wide
+waitlog Unknown item 'railways:track_biomesoplenty_fir_wide' 20
+
+## PF-130 | Wood cut: the old world loads as oak, nothing lost
+@group A
+@commands all chunks of the fixture loaded, the two bots join and leave, every chunk, the trader data and the track graph touched (`feed marks`), `save-all flush`; `wood_world.py snapshot`, then `compare` with the before save
+@pass `compare ... bad=0`: every cut block and item is its oak one with the same state; contents, cushions, sheets, drawer counts, upgrade, lock, sign text, trader stock, price and money kept; curves keep their gauge; kept woods unchanged; one retype line per old block entity type
+@fails each BAD line names position, key, value and expectation; `block entity ... is gone`: BlockEntityRetype has no line for that type; a track gauge: TrackMaterialCutMixin; money or stock: the TraderBlock id in the trader data; an old id left over on disk: a chunk that was not written again (the `feed marks` step)
+@from wood-recipes #2, performance-and-server #53
+> gamerule doMobSpawning false
+> gamerule doDaylightCycle false
+> gamerule randomTickSpeed 0
+> weather clear 1000000
+> forceload add 290000 29984 290127 30127
+> forceload add 290192 30000 290495 30047
+sleep 15
+> pbot spawn wdpick 290050.5 -60 29990.5 minecraft:overworld survival
+> pbot spawn wdbot 290060.5 -60 29990.5 minecraft:overworld survival
+sleep 3
+> pbot inv wdbot get
+expect verb=pbot\.inv bot=wdbot slot=0 item=minecraft:oak_planks\*17\b
+expect verb=pbot\.inv bot=wdbot slot=1 item=quark:oak_chest\*3\b
+expect verb=pbot\.inv bot=wdbot slot=2 item=railways:track_oak_wide\*32\b
+expect verb=pbot\.inv bot=wdbot slot=3 item=lightmanscurrency:shelf_oak\*2\b
+expect verb=pbot\.inv bot=wdbot slot=4 item=dramaticdoors:tall_oak_door\*4\b
+expect verb=pbot\.inv bot=wdbot slot=5 item=supplementaries:hanging_sign_oak\*5\b
+> pbot remove wdpick
+> pbot remove wdbot
+shell python3 -I "$INST/feature_writeup/todo/build_1_4_0/tests_draft/wood_world.py" feed marks
+sleep 5
+bootexpect \[swaps\] saved block entity everycomp:q_chest on \S+ loads as quark:variant_chest\b
+bootexpect \[swaps\] saved block entity everycomp:q_trapped_chest on \S+ loads as quark:variant_trapped_chest\b
+bootexpect \[swaps\] saved block entity everycomp:hc_cupboard_1 on \S+ loads as handcrafted:storage\b
+bootexpect \[swaps\] saved block entity everycomp:hc_counter_1 on \S+ loads as handcrafted:counter\b
+bootexpect \[swaps\] saved block entity everycomp:hc_shelf_1 on \S+ loads as handcrafted:shelf\b
+bootexpect \[swaps\] saved block entity everycomp:hc_bench on \S+ loads as handcrafted:wooden_bench\b
+bootexpect \[swaps\] saved block entity everycomp:hc_desk on \S+ loads as handcrafted:desk\b
+bootexpect \[swaps\] saved block entity everycomp:hc_nightstand on \S+ loads as handcrafted:nightstand\b
+bootexpect \[swaps\] saved block entity everycomp:hc_side_table on \S+ loads as handcrafted:side_table\b
+bootexpect \[swaps\] saved block entity everycomp:hc_table on \S+ loads as handcrafted:table\b
+bootexpect \[swaps\] saved block entity everycomp:hc_chair on \S+ loads as handcrafted:chair\b
+bootexpect \[swaps\] saved block entity everycomp:hc_couch on \S+ loads as handcrafted:couch\b
+bootexpect \[swaps\] saved block entity everycomp:hc_dining_bench on \S+ loads as handcrafted:dining_bench\b
+bootexpect \[swaps\] saved block entity everycomp:hc_fancy_bed on \S+ loads as handcrafted:fancy_bed\b
+bootexpect \[swaps\] saved block entity everycomp:sd_full_drawers_1 on \S+ loads as storagedrawers:standard_drawers_1\b
+bootexpect \[swaps\] saved block entity everycomp:sd_full_drawers_2 on \S+ loads as storagedrawers:standard_drawers_2\b
+bootexpect \[swaps\] saved block entity everycomp:sd_full_drawers_4 on \S+ loads as storagedrawers:standard_drawers_4\b
+bootexpect \[swaps\] saved block entity everycomp:sd_half_drawers_1 on \S+ loads as storagedrawers:standard_drawers_1\b
+bootexpect \[swaps\] saved block entity everycomp:sd_half_drawers_2 on \S+ loads as storagedrawers:standard_drawers_2\b
+bootexpect \[swaps\] saved block entity everycomp:sd_half_drawers_4 on \S+ loads as storagedrawers:standard_drawers_4\b
+> save-all flush
+waitlog Saved the game 180
+shell python3 -I "$INST/feature_writeup/todo/build_1_4_0/tests_draft/wood_world.py" snapshot @ "$INST/perf/runs/wood140/after1.json"
+shell python3 -I "$INST/feature_writeup/todo/build_1_4_0/tests_draft/wood_world.py" compare "$INST/perf/runs/wood140/before.json" "$INST/perf/runs/wood140/after1.json" --console
+sleep 3
+expect \[qshell\] compare ok=\d+ bad=0
+reject \[qshell\] BAD
+reject (Skipping BlockEntity|Failed to load data for block entity|Failed to locate serialized track material|could not properly load it's custom trader)
+reject (\[cdevtest\] .*(done=0|error=|placed=false)|Unknown (item|block|block type|entity|or incomplete command)|Incorrect argument for command|That position is not loaded|The target block is not a block entity|Nothing changed\.|No player was found|no such bot|no such item)
+
+## PF-131 | Wood cut: the swapped containers, doors and traders work in play
+@group A
+@commands `/cdevtest inv`, `state` and `be` on one block of each table row; a bot opens the double chest, the cupboard and a trapped chest; the smoked drawer takes one more item; the open door closes
+@pass the double chest is one of 54 slots; each opens a menu; the drawer counts one more cobblestone; doors keep half, hinge and open; the trader still knows its trader id
+@fails a menu that does not open: the block entity type does not fit the block (BlockEntityRetype target); 27 slots: the chest halves lost `type`
+@from wood-recipes #2, performance-and-server #53
+> forceload add 290000 29984 290127 30127
+> forceload add 290192 30000 290495 30047
+sleep 5
+> cdevtest state 290008 -60 30002
+expect verb=state pos=290008,-60,30002 state="?quark:oak_chest\[.*type=left.* be=quark:variant_chest
+> cdevtest inv 290008 -60 30002
+expect verb=inv via=\S+ slots=54 filled=4
+expect verb=inv slot=\d+ item=minecraft:emerald\*5\b
+expect verb=inv slot=\d+ item=minecraft:clay_ball\*11\b
+> cdevtest state 290012 -60 30002
+expect verb=state pos=290012,-60,30002 state="?quark:oak_trapped_chest\[.* be=quark:variant_trapped_chest
+> cdevtest state 290008 -60 30006
+expect verb=state pos=290008,-60,30006 state="?handcrafted:oak_drawer_1\[.* be=handcrafted:storage
+> cdevtest inv 290008 -60 30006
+expect verb=inv slot=0 item=minecraft:iron_ingot\*12\b
+> cdevtest be 290002 -60 30018
+expect verb=be be=storagedrawers:standard_drawers_1 nbt=.*(Count:701.*iron_storage_upgrade|iron_storage_upgrade.*Count:701)
+> cdevtest state 290014 -60 30022
+expect verb=state pos=290014,-60,30022 state="?everycomp:hc/quark/azalea_cupboard_1\[.* be=everycomp:hc_cupboard_1
+> cdevtest be 290002 -60 30030
+expect verb=be be=lightmanscurrency:item_trader nbt=.*TraderID:\d+L
+> lcadmin traderdata search Wood trader
+look the search lists the seven Wood traders 0 to 6
+> cdevtest be 290002 -60 30034
+expect verb=be be=supplementaries:hanging_sign nbt=.*Wood smoked
+> cdevtest be 290011 -60 30034
+expect verb=be be=supplementaries:sign_post nbt=.*(To river.*minecraft:oak|minecraft:oak.*To river)
+> cdevtest state 290011 -59 30038
+expect verb=state pos=290011,-59,30038 state="?dramaticdoors:tall_oak_door\[.*hinge=right.*open=true
+> cdevtest state 290017 -60 30038
+expect verb=state pos=290017,-60,30038 state="?minecraft:oak_door\[.*half=lower.*open=true.* be=none
+> cdevtest use 290017 -60 30038 face=west
+> cdevtest state 290017 -59 30038
+expect verb=state pos=290017,-59,30038 state="?minecraft:oak_door\[.*half=upper.*open=false
+> cdevtest use 290017 -60 30038 face=west
+> pbot spawn wd131 290009.5 -60 30000.5 minecraft:overworld creative
+sleep 3
+> pbot use wd131 290008 -60 30002
+> pbot close wd131
+> tp wd131 290003.5 -60 30008.5
+> pbot use wd131 290002 -60 30006
+> pbot close wd131
+> tp wd131 290012.5 -60 30004.5
+> pbot use wd131 290012 -60 30002
+> pbot close wd131
+count verb=pbot\.close bot=wd131 closed=(?!none)\S+ == 3
+> pbot remove wd131
+reject (\[cdevtest\] .*(done=0|error=|placed=false)|Unknown (item|block|block type|entity|or incomplete command)|Incorrect argument for command|That position is not loaded|The target block is not a block entity|Nothing changed\.|No player was found|no such bot|no such item)
+
+## PF-132 | Wood cut: the six trains still run on oak track of the same gauge
+@group A
+@commands after the load, `wood_world.py trains 90` looks at both ends of every lane; the curve material and the first train's cargo read with `data get`
+@pass every lane that ran in PF-127 is seen at WEST and at EAST; curves read `railways:oak`, `_wide`, `_narrow`; the train carries a Quark oak chest and oak planks
+@fails a train that stays: its graph lost the curve (material not mapped) or the gauge changed; the cargo: the contraption's block names go through the same id aliases
+@from wood-recipes #2, performance-and-server #53
+> forceload add 290000 29984 290127 30127
+> forceload add 290192 30000 290495 30047
+sleep 10
+> data get block 290216 -60 30010 Connections[0].Material
+> data get block 290257 -60 30010 Connections[0].Material
+> data get block 290315 -60 30010 Connections[0].Material
+> data get block 290360 -60 30010 Connections[0].Material
+> data get block 290401 -60 30010 Connections[0].Material
+> data get block 290459 -60 30010 Connections[0].Material
+expect 290216, -60, 30010 has the following block data: "railways:oak"
+expect 290257, -60, 30010 has the following block data: "railways:oak_wide"
+expect 290315, -60, 30010 has the following block data: "railways:oak_narrow"
+expect 290360, -60, 30010 has the following block data: "railways:oak"
+expect 290401, -60, 30010 has the following block data: "railways:oak_wide"
+expect 290459, -60, 30010 has the following block data: "railways:oak_narrow"
+shell python3 -I "$INST/feature_writeup/todo/build_1_4_0/tests_draft/wood_world.py" trains 90
+sleep 2
+expect TRAIN SN WEST
+expect TRAIN SN EAST
+expect TRAIN SW WEST
+expect TRAIN SW EAST
+expect TRAIN SG WEST
+expect TRAIN SG EAST
+expect TRAIN FN WEST
+expect TRAIN FN EAST
+expect TRAIN FW WEST
+expect TRAIN FW EAST
+expect TRAIN FG WEST
+expect TRAIN FG EAST
+> data get entity @e[type=create:carriage_contraption,x=290190,y=-64,z=29999,dx=45,dy=20,dz=48,limit=1] Contraption.Blocks.Palette
+expect has the following entity data: .*"quark:oak_chest"
+expect has the following entity data: .*"minecraft:oak_planks"
+reject has the following entity data: .*"(create_dd:smoked_planks|everycomp:q/create_dd/smoked_chest)"
+> data get entity @e[type=create:carriage_contraption,x=290190,y=-64,z=29999,dx=45,dy=20,dz=48,limit=1] Contraption.Blocks.BlockList
+expect has the following entity data: .*"minecraft:quartz"
+reject (\[cdevtest\] .*(done=0|error=|placed=false)|Unknown (item|block|block type|entity|or incomplete command)|Incorrect argument for command|That position is not loaded|The target block is not a block entity|Nothing changed\.|No player was found|no such bot|no such item)
+
+## PF-133 | Wood cut: saved, loaded again and compared again
+@group A
+@commands a restart on the same world; the chunks loaded and touched again (`feed marks2`), `save-all flush`; compared with the before save and with the first after save
+@pass both comparisons `bad=0`; the second load retypes nothing: no `saved block entity` line; the trains still run
+@fails a `saved block entity` line for a table block on the second boot: the first save kept the old type; anything lost only now: the first load kept it in memory but wrote it wrongly
+@from wood-recipes #2, performance-and-server #53
+restart 900
+> forceload add 290000 29984 290127 30127
+> forceload add 290192 30000 290495 30047
+sleep 15
+shell python3 -I "$INST/feature_writeup/todo/build_1_4_0/tests_draft/wood_world.py" feed marks2
+sleep 5
+> save-all flush
+waitlog Saved the game 180
+shell python3 -I "$INST/feature_writeup/todo/build_1_4_0/tests_draft/wood_world.py" snapshot @ "$INST/perf/runs/wood140/after2.json"
+shell python3 -I "$INST/feature_writeup/todo/build_1_4_0/tests_draft/wood_world.py" compare "$INST/perf/runs/wood140/before.json" "$INST/perf/runs/wood140/after2.json" --console
+sleep 3
+count \[qshell\] compare ok=\d+ bad=0 == 1
+shell python3 -I "$INST/feature_writeup/todo/build_1_4_0/tests_draft/wood_world.py" compare "$INST/perf/runs/wood140/after1.json" "$INST/perf/runs/wood140/after2.json" --console
+sleep 3
+count \[qshell\] compare ok=\d+ bad=0 == 2
+bootreject \[swaps\] saved block entity (?!everycomp:q_chest on)
+look a `saved block entity everycomp:q_chest` line on this boot can only come from the first train's cargo (its saved contraption keeps the old id)
+shell python3 -I "$INST/feature_writeup/todo/build_1_4_0/tests_draft/wood_world.py" trains 60
+sleep 2
+expect TRAIN SN EAST
+expect TRAIN FN EAST
+reject (\[qshell\] BAD|Skipping BlockEntity|Failed to locate serialized track material)
+reject (\[cdevtest\] .*(done=0|error=|placed=false)|Unknown (item|block|block type|entity|or incomplete command)|Incorrect argument for command|That position is not loaded|The target block is not a block entity|Nothing changed\.|No player was found|no such bot|no such item)
+
+## PF-134 | Wood cut: a filled smoked drawer picked up before the cut keeps its contents when placed
+@group A
+@commands the bot that broke the drawer in PF-128 puts it down again
+@pass a Storage Drawers oak drawer with 432 cobblestone and 21 wheat
+@fails the item keeps its contents under the tag `tile`; the block's setPlacedBy reads it (Storage Drawers), so an empty drawer means the tag was lost in the item swap
+@from wood-recipes #2, performance-and-server #53
+> forceload add 290000 29984 290127 29999
+sleep 3
+> pbot spawn wdpick 290050.5 -60 29990.5 minecraft:overworld survival
+sleep 3
+> pbot inv wdpick get
+capture WDS verb=pbot\.inv bot=wdpick slot=(\d+) item="?storagedrawers:oak_full_drawers_2\*1
+> pbot inv wdpick select {WDS}
+> pbot use wdpick 290050 -61 29992
+sleep 1
+> cdevtest be 290050 -60 29992
+expect verb=be be=storagedrawers:standard_drawers_2 nbt=.*minecraft:cobblestone.*minecraft:wheat
+expect verb=be be=storagedrawers:standard_drawers_2 nbt=.*Count:432\b
+expect verb=be be=storagedrawers:standard_drawers_2 nbt=.*Count:21\b
+> pbot remove wdpick
+reject (\[cdevtest\] .*(done=0|error=|placed=false)|Unknown (item|block|block type|entity|or incomplete command)|Incorrect argument for command|That position is not loaded|The target block is not a block entity|Nothing changed\.|No player was found|no such bot|no such item)
+
+## PF-135 | Wood cut: rubber, treated wood, driftwood washing, river bark and the Banker without the cut woods
+@group A
+@commands `/cdevtest makes` and `rdetail`; a river log stripped with an axe; four Bankers at each of levels 2, 3 and 4, their offers listed
+@pass rubber has its recipes; treated wood from `minecraft:planks` with 125 mB creosote in a Spout and a Bottling Machine; driftwood planks still come from washing; the stripped river log drops nothing; no Banker offer has an empty item
+@fails a recipe: kubejs/data/creativeengineering/kubejs/wood/treated_wood.js, driftwood.js; an empty Banker result: a cut id in Lightman's Currency's trade list (LightmansBopCutMixin)
+@from wood-recipes #2, performance-and-server #53
+> forceload add 290000 29984 290127 29999
+sleep 3
+> cdevtest makes create_dd:rubber
+expect verb=makes id=\S+ result=create_dd:rubber\*\d+ serializer=minecraft:(smoking|smelting)
+# corrected (r1228b): sap is mixed into raw rubber, which is smoked into rubber; rdetail prints no fluids line for the Bottling Machine
+> cdevtest makes create_dd:raw_rubber
+expect verb=makes id=\S+ result=create_dd:raw_rubber\*\d+ serializer=create:mixing
+> cdevtest rdetail treated_wood_planks
+expect verb=rdetail id=\S*treated_wood_planks serializer=create:filling result=immersiveengineering:treated_wood_horizontal\*1
+expect verb=rdetail id=\S*treated_wood_planks serializer=immersiveengineering:bottling_machine result=immersiveengineering:treated_wood_horizontal\*1
+count verb=rdetail id=\S*treated_wood_planks part=fluids value=.*creosote\S*@125mB >= 1
+> cdevtest makes upgrade_aquatic:driftwood_planks
+expect verb=makes id=\S+ result=upgrade_aquatic:driftwood_planks\*\d+ serializer=create:splashing
+> setblock 290020 -60 29990 upgrade_aquatic:river_log
+> cdevtest use 290020 -60 29990 held=minecraft:iron_axe face=north
+expect verb=use main="?minecraft:iron_axe.*state="?upgrade_aquatic:stripped_river_log
+> cdevtest items 290020 -60 29990 3
+look the `verb=items` line after the axe names no bark (it gave river bark before 1.4.0)
+reject verb=items items=\S*bark
+> gamerule doMobSpawning false
+> fill 290024 -60 29986 290050 -60 29986 minecraft:air
+repeat 4
+> summon mca:male_villager 290026.5 -60 29986.5 {NoAI:1b,Tags:["wd135l2"],VillagerData:{profession:"lightmanscurrency:banker",level:2,type:"minecraft:plains"}}
+> summon mca:male_villager 290032.5 -60 29986.5 {NoAI:1b,Tags:["wd135l3"],VillagerData:{profession:"lightmanscurrency:banker",level:3,type:"minecraft:plains"}}
+> summon mca:male_villager 290038.5 -60 29986.5 {NoAI:1b,Tags:["wd135l4"],VillagerData:{profession:"lightmanscurrency:banker",level:4,type:"minecraft:plains"}}
+end
+> cdevtest trades @e[tag=wd135l2]
+> cdevtest trades @e[tag=wd135l3]
+> cdevtest trades @e[tag=wd135l4]
+count verb=trades offer=\d+ a=\S+ b=\S+ result=\S+ >= 12
+reject verb=trades offer=\d+ .*result=(empty|minecraft:air|-)
+> kill @e[type=mca:male_villager,x=290020,y=-64,z=29984,dx=30,dy=10,dz=10]
+> setblock 290020 -60 29990 minecraft:air
+reject (\[cdevtest\] .*(done=0|error=|placed=false)|Unknown (item|block|block type|entity|or incomplete command)|Incorrect argument for command|That position is not loaded|The target block is not a block entity|Nothing changed\.|No player was found|no such bot|no such item)

@@ -1,0 +1,110 @@
+# SPDX-License-Identifier: GPL-3.0-only
+# 1.4.0 build, step 9 (2026-12-28): the server lines of step7_results.md section 5. World group A (superflat), run on F1's server.
+# The old-world line is SWP-31 / SWP-32 in f_old_before.qb and f_old_after.qb. Area x 287520 to 287551, z 31000 to 31031.
+
+@@section 1
+@@title 1.4.0 step 7: food families, golden can, new cans, pie recipes, three drinks
+@@family server/player/food
+@@feature creative_delight food_families
+@@phase server
+@@date 2026-12-28
+@@reviewed 2026-12-28
+@@prep difficulty=normal spawn-monsters=false spawn-animals=true spawn-npcs=false
+@@jars creativedelight creativecommon creativedevtools
+@@sources feature_writeup/todo/build_1_4_0/step7_results.md
+@@code development/creativeDelight/src/main/resources/kubejs_startup kubejs/data/creativedelight/kubejs
+
+## RC-207 | Food families: Ice Sickle, Apple Pie, no meal/plate or sandwich/burger; the new cans and the two pies have their recipes
+@group A
+@commands `tag` and `tagsof` of the families; `rdetail` of four cans; two pies crafted from a can and a crust in a 3x3 grid
+@pass Ice Sickle in frozen/popsicle and not in brain_freeze; Apple Pie, Cherry Pie and Blueberry Pie in pie/sweet/whole; the two dropped families are empty or missing; 4 wedges and an Empty Can in the Cooking Pot give their cheese can; 4 Cherry Pie slices and an Empty Can the filling (shapeless, as Blueberry's); filling and Pie Crust give the pie and the emptied can
+@fails tools/food_families.py output (item tags), can_types.js, cherry_pie_item.js, pie_items.js
+@from step7_results.md section 5: Families, New cans, Pies
+@code kubejs/data/creativedelight/kubejs/creativedelight/canning.js development/creativeDelight/src/main/resources/kubejs_startup
+pace 0.4
+> gamerule doMobSpawning false
+> forceload add 287520 31000 287551 31031
+sleep 3
+> pbot spawn rc207 287536.5 -60 31016.5 minecraft:overworld survival
+waitlog \[starter-kit\] .* kit given to rc207 30
+> clear rc207
+> pbot pickup rc207 off
+> cdevtest tag item creativedelight:food_family/frozen/popsicle
+expect verb=tag .*food_family/frozen/popsicle n=\d+ ids=\S*immersive_weathering:ice_sickle\b
+> cdevtest tag item creativedelight:brain_freeze
+expect verb=tag .*brain_freeze n=[1-9]\d* ids=(?!\S*ice_sickle)
+> cdevtest tag item creativedelight:food_family/pie/sweet/whole
+expect verb=tag .*pie/sweet/whole n=\d+ ids=(?=\S*farmersdelight:apple_pie\b)(?=\S*create_central_kitchen:cherry_pie\b)(?=\S*delightful:blueberry_pie\b)
+> cdevtest tagsof farmersdelight:apple_pie
+expect verb=tagsof .*item_tags=\S*creativedelight:food_family/pie/sweet/whole
+> cdevtest tag item creativedelight:food_family/meal/plate
+> cdevtest tag item creativedelight:food_family/sandwich/burger
+reject verb=tag .*food_family/(meal/plate|sandwich/burger) n=[1-9]
+> cdevtest rdetail canned_red_mushroom_cheese
+> cdevtest rdetail canned_warped_cheese
+expect verb=rdetail id=creativedelight:farmersdelightcooking/canned_red_mushroom_cheese serializer=farmersdelight:cooking result=creativedelight:canned_red_mushroom_cheese\*1 ingredients=\S*creativedelight:red_mushroom_cheese_wedge
+expect verb=rdetail id=creativedelight:farmersdelightcooking/canned_warped_cheese serializer=farmersdelight:cooking result=creativedelight:canned_warped_cheese\*1 ingredients=\S*creativedelight:warped_cheese_wedge
+> cdevtest rdetail shapeless/canned_cherry_pie_filling
+> cdevtest rdetail shapeless/canned_hops_salad
+expect verb=rdetail id=creativedelight:shapeless/canned_cherry_pie_filling serializer=\S+ result=creativedelight:canned_cherry_pie_filling\*1 ingredients=\S*cherry_pie_slice
+expect verb=rdetail id=creativedelight:shapeless/canned_hops_salad serializer=\S+ result=creativedelight:canned_hops_salad\*1 ingredients=\S*hops_salad
+> zc3 craft rc207 creativedelight:canned_cherry_pie_filling|farmersdelight:pie_crust|-|-|-|-|-|-|-
+> zc3 craft rc207 creativedelight:canned_blueberry_pie_filling|farmersdelight:pie_crust|-|-|-|-|-|-|-
+expect \[c3\] craft: recipe \S+ -> 1 create_central_kitchen:cherry_pie\b
+expect \[c3\] craft: recipe \S+ -> 1 delightful:blueberry_pie\b
+> pbot remove rc207
+reject (\[cdevtest\] .*(error=(?!no such tag|unknown tag|tag)|placed=false)|\[(c3|zp9|zhh2|zpwg9c)\] (error|no player|unknown)|Unknown (item|block|block type|entity|or incomplete command)|Incorrect argument for command|That position is not loaded|No player was found|no such bot|no such item)
+
+## FO-90 | Golden cans at a third of the golden food's times; Mango Tea, Mango Milkshake and Sea Pickle Tea drunk
+@group A
+@commands `food` of the golden can and the three drinks; a bot eats a Canned Golden Apple and a Canned Goods golden apple can and drinks the three
+@pass the pack's can: Regeneration II 33 ticks, Speed II 200, Nourishment 200, a third of the pack's Golden Apple (100, 600, 600); the drinks without Rage Aura, Mango with Strength III, Sea Pickle Tea with Water Breathing 90 s
+@fails minecraft/can_types.js (generated), creativedelight/drinks.js, fruitsdelight/fruits_foods.js
+@from step7_results.md section 5: Golden can, Drinks. Its "Absorption 800 ticks" is vanilla's golden apple by a third; the pack's Golden Apple has no Absorption (foods.json of r1228dump2), the row prints what the Canned Goods can does
+@code development/creativeDelight/src/main/resources/kubejs_startup
+pace 0.4
+> gamerule doMobSpawning false
+> forceload add 287520 31000 287551 31031
+sleep 3
+> pbot spawn fo90 287536.5 -60 31016.5 minecraft:overworld survival
+waitlog \[starter-kit\] .* kit given to fo90 30
+> clear fo90
+> effect clear fo90
+> pbot pickup fo90 off
+> cdevtest food minecraft:golden_apple
+> cdevtest food creativedelight:canned_golden_apple
+expect verb=food item=minecraft:golden_apple\*1 food=true .*effects=(?=\S*minecraft:regeneration:1:100:1)(?=\S*minecraft:speed:1:600:1)(?=\S*farmersdelight:nourishment:0:600:1)
+expect verb=food item=creativedelight:canned_golden_apple\*1 food=true .*effects=(?=\S*minecraft:regeneration:1:33:1)(?=\S*minecraft:speed:1:200:1)(?=\S*farmersdelight:nourishment:0:200:1)
+> cdevtest food hostiledelight:seacucumbertea
+expect verb=food item=hostiledelight:seacucumbertea\*1 food=true .*effects=\S*minecraft:water_breathing:0:1800:1
+> pbot hold fo90 creativedelight:canned_golden_apple 1
+> pbot eat fo90 main
+waitlog verb=pbot\.useitem bot=fo90 end=finish item=creativedelight:canned_golden_apple 20
+> cdevtest player fo90
+expect verb=player name=fo90 .*effects=\S*minecraft:speed:1:(1\d\d|200)\b
+> effect clear fo90
+> pbot hold fo90 canned_goods:canned_golden_apples 1
+> pbot eat fo90 main
+waitlog verb=pbot\.useitem bot=fo90 end=finish item=canned_goods:canned_golden_apples 20
+> cdevtest player fo90
+look the last player line: effects of the Canned Goods golden apple can (800 ticks Absorption expected by step7_results.md)
+> effect clear fo90
+> pbot hold fo90 fruitsdelight:mango_tea 1
+> pbot eat fo90 main
+waitlog verb=pbot\.useitem bot=fo90 end=finish item=fruitsdelight:mango_tea 20
+> cdevtest player fo90
+expect verb=player name=fo90 .*effects=\S*minecraft:strength:2:(1\d\d|200)\b
+> effect clear fo90
+> pbot hold fo90 fruitsdelight:mango_milkshake 1
+> pbot eat fo90 main
+waitlog verb=pbot\.useitem bot=fo90 end=finish item=fruitsdelight:mango_milkshake 20
+> cdevtest player fo90
+reject verb=player name=fo90 .*rage_aura
+> effect clear fo90
+> pbot hold fo90 hostiledelight:seacucumbertea 1
+> pbot eat fo90 main
+waitlog verb=pbot\.useitem bot=fo90 end=finish item=hostiledelight:seacucumbertea 20
+> cdevtest player fo90
+expect verb=player name=fo90 .*effects=\S*minecraft:water_breathing:0:1[78]\d\d\b
+> pbot remove fo90
+reject (\[cdevtest\] .*(done=0|error=|placed=false)|\[(c3|zp9|zhh2|zpwg9c)\] (error|no player|unknown)|Unknown (item|block|block type|entity|or incomplete command)|Incorrect argument for command|That position is not loaded|No player was found|no such bot|no such item)

@@ -52,6 +52,8 @@
 		shulker: { put: 'minecraft:shulker_box', c: 'minecraft:{c}_shulker_box', fill: 'slots' },
 		sack: { put: 'supplementaries:sack', c: 'suppsquared:sack_{c}', fill: 'slots' },
 		present: { put: 'supplementaries:present', c: 'supplementaries:present_{c}', fill: NOTE },
+		// a present with a name on it does not open
+		present_plain: { put: 'supplementaries:present', c: 'supplementaries:present_{c}', fill: '{Items:[{Slot:0b,id:"minecraft:diamond",Count:7b}]}' },
 		present_packed: { put: 'supplementaries:present', c: 'supplementaries:present_{c}', fill: NOTE, cycle: 'packed' },
 		trapped: { put: 'supplementaries:trapped_present', c: 'supplementaries:trapped_present_{c}', fill: PRESENT },
 		trapped_packed: { put: 'supplementaries:trapped_present', c: 'supplementaries:trapped_present_{c}', fill: PRESENT, cycle: 'packed' },
@@ -71,7 +73,9 @@
 		cards: { put: 'lightmanscurrency:card_display_oak', c: 'lightmanscurrency:card_display_oak_{c}', fill: 'shop' }
 	}
 	// these run on their own between two looks; a full well (tankCapacity of the pack) takes no more water
-	const VOLATILE = ['CookingTimes', 'GrowthTime', 'growthTime', 'exportDelay', 'comparatorLevel', 'TraderBlock', 'UniqueId', 'CampfireLitTime', 'FillTick', 'NearbyWells']
+	const VOLATILE = ['CookingTimes', 'GrowthTime', 'growthTime', 'exportDelay', 'comparatorLevel', 'TraderBlock', 'UniqueId', 'CampfireLitTime', 'FillTick', 'NearbyWells',
+		// a hopper pot's timer; a click that dyes nothing turns the valve handle
+		'ExportDelay', 'TotalUseTicks', 'TargetAngle', 'Backwards', 'InUse', 'Speed', 'NeedsSpeedUpdate']
 	const DYES = { a: 'lime', b: 'blue' }
 	var kept = {}, drops = {}
 
@@ -235,7 +239,7 @@
 		for (var i = 0; i < steps.length; i++) {
 			var c = steps.charAt(i), again = c == before
 			var used = click(p, c == 's' ? 'supplementaries:soap' : 'minecraft:' + DYES[c] + '_dye', pos, again)
-			p.closeContainer()
+			p.closeMenu()
 			var now = compare(p.level, pos, kind + '_' + (i + 1))
 			var want = c == 's' ? plain : k.c.replace('{c}', DYES[c])
 			var ok = now.ok && now.id == want && used == (again ? 0 : 1)
@@ -249,6 +253,8 @@
 	function bare(name) {
 		return name.replace(/UniqueId:\[I;[^\]]*\],?/g, '').replace(/\b(create|createdeco|tintedcampfires|minecraft|supplementaries|suppsquared):/g, '')
 			.replace(/^(?:([a-z]+):)?(brown|lime|blue)_/, '$1:').replace(/^([a-z_:]+?)_(lime|blue)(?=\{|$)/, '$1').replace(/^(undefined)?:/, '')
+			// undyed members under another name
+			.replace(/^copper_valve_handle/, 'valve_handle').replace(/^createframed:stained_framed_glass_door/, 'framed_glass_door')
 	}
 	function breaks(p, pos, label) {
 		var level = p.level, all = {}
@@ -260,7 +266,7 @@
 		var left = places.filter(at => blockId(level, at) == id).length
 		function add(st) {
 			if (st.isEmpty() || idOf(st) == 'minecraft:netherite_pickaxe') return
-			var name = bare(idOf(st) + (st.hasTag() ? String(st.getTag()) : ''))
+			var name = bare(idOf(st) + (st.nbt == null ? '' : String(st.nbt)))
 			all[name] = (all[name] || 0) + st.getCount()
 		}
 		onGround(level, pos).forEach(e => { add(e.getItem()); e.discard() })
@@ -286,6 +292,8 @@
 			// rows of their own: sharestones need a record, campfires are DY-18
 			if (id.indexOf('waystones:') == 0 || id == 'minecraft:campfire' || id == 'minecraft:soul_campfire') return
 			var to = $Fam.dyed(block, $DColor.BLUE), clean = $Fam.washed(block)
+			// Supplementaries' clean_blacklist: WorldDye.wash and the JEI list skip these, washed() alone does not
+			if (/glazed_terracotta/.test(id)) clean = null
 			if (to == null && clean == null) return
 			if (lay(level, pos, block) != id) { skipped++; return }
 			if (to != null) {
@@ -311,7 +319,7 @@
 		function one(from, item, want, state) {
 			if (lay(level, pos, blockOf(from)) != from) { out('bad pair ' + from + ' not placed'); bad++; return }
 			var be = level.getBlockEntity(pos)
-			if (from.indexOf('securitycraft:') == 0 && be != null) be.setOwner(String(p.getUUID()), p.getGameProfile().getName())
+			if (from.indexOf('securitycraft:') == 0 && be != null) be.setOwner(String(p.getGameProfile().getId()), p.getGameProfile().getName())
 			hand(p, some(item, item == 'supplementaries:soap' ? 5 : 1))
 			p.setShiftKeyDown(true)
 			useOn(p, pos, $DDir.UP)
@@ -353,12 +361,13 @@
 			return s
 		}
 		var first = whole2()
-		click(p, 'minecraft:red_dye', pos, false)
-		p.closeContainer()
+		// the framed target's rings are red as placed
+		click(p, id == 'framedblocks:framed_target' ? 'minecraft:blue_dye' : 'minecraft:red_dye', pos, false)
+		p.closeMenu()
 		var dyed = whole2(), used = click(p, 'supplementaries:soap', pos, false)
-		p.closeContainer()
+		p.closeMenu()
 		var back = whole2(), again = click(p, 'supplementaries:soap', pos, true)
-		p.closeContainer()
+		p.closeMenu()
 		out('adapt ' + id + ' dyed=' + (dyed != first) + ' back=' + (back == first) + ' used=' + used + ' again=' + again + ' same_block=' + (blockId(level, pos) == id))
 		if (back != first) out('note ' + id + ' first=' + first.slice(0, 260) + ' back=' + back.slice(0, 260))
 	}
@@ -383,7 +392,7 @@
 				p.getInventory().clearContent()
 				hand(p, some(k.put, 1))
 				useOn(p, at.below(), $DDir.UP)
-				p.closeContainer()
+				p.closeMenu()
 				if (blockId(level, at) != k.put) throw a[1] + ' was not placed: ' + blockId(level, at)
 				fill(level, at, k)
 				kept[key(at)] = look(level, at)
@@ -407,7 +416,7 @@
 				var cp = player(server, a[1]), cat = pos(3), was = blockId(level, cat)
 				onGround(level, cat).forEach(e => e.discard())
 				var spent = click(cp, a[2], cat, false), is = blockId(level, cat), fell = 0
-				cp.closeContainer()
+				cp.closeMenu()
 				onGround(level, cat).forEach(e => { fell += e.getItem().getCount() })
 				out('click ' + a[7] + ' ok=' + (a[6] == '=' ? is == was && spent == 0 : is == a[6] && spent == 1) + ' block=' + is + ' used=' + spent + ' ground=' + fell)
 				return
@@ -426,17 +435,17 @@
 			}
 			case 'take': {
 				var tp = player(server, a[1]), box = pos(3)
-				function everywhere() {
+				var everywhere = function () { // a function inside a case is not hoisted by Rhino
 					var all = {}
 					scanInto(look(level, box).items, all)
 					for (var i = 0; i < tp.getInventory().getContainerSize(); i++) addStack(tp.getInventory().getItem(i), all)
 					onGround(level, box).forEach(e => addStack(e.getItem(), all))
 					return all
 				}
-				function scanInto(from, all) { Object.keys(from).forEach(n => { all[n] = (all[n] || 0) + from[n] }) }
-				function addStack(st, all) {
+				var scanInto = function (from, all) { Object.keys(from).forEach(n => { all[n] = (all[n] || 0) + from[n] }) }
+				var addStack = function (st, all) {
 					if (st.isEmpty()) return
-					var n = idOf(st) + (st.hasTag() ? String(st.getTag()) : '')
+					var n = idOf(st) + (st.nbt == null ? '' : String(st.nbt))
 					all[n] = (all[n] || 0) + st.getCount()
 				}
 				var before = everywhere(), had = total(look(level, box).items)
@@ -465,7 +474,7 @@
 				lp.getInventory().clearContent()
 				hand(lp, some(a[2], 1))
 				useOn(lp, lat.below(), $DDir.UP)
-				lp.closeContainer()
+				lp.closeMenu()
 				out('place ' + a[2] + ' block=' + blockId(level, lat))
 				return
 			}
@@ -509,7 +518,7 @@
 			}
 			case 'owner': {
 				var on = player(server, a[4])
-				level.getBlockEntity(pos(1)).setOwner(String(on.getUUID()), on.getGameProfile().getName())
+				level.getBlockEntity(pos(1)).setOwner(String(on.getGameProfile().getId()), on.getGameProfile().getName())
 				out('owner ' + a[4])
 				return
 			}

@@ -1,0 +1,162 @@
+# SPDX-License-Identifier: GPL-3.0-only
+# 1.4.0 build, step 9 draft (2026-12-27): wild crop biomes and rates of build step 2c. World group B: a NEW world, the prep adds one
+# scratch dimension zztest:BIOME per biome (overworld terrain, that biome everywhere), so no biome has to be found. Every row
+# pregenerates about 1680 chunks in each of its dimensions and compares them with tests_draft/expected_crops.csv.
+
+@@section 1
+@@title 1.4.0 step 2c: wild crops per biome (wild-crops #23, #24, #25)
+@@family server/worldgen/features
+@@feature crops
+@@phase worldgen
+@@date 2026-12-27
+@@reviewed 2026-12-27
+@@prep difficulty=peaceful spawn-monsters=false spawn-animals=false spawn-npcs=false level-seed=8675309
+@@prep B: run mkdir -p kubejs/data/zztest/dimension && for b in minecraft:forest minecraft:birch_forest minecraft:taiga minecraft:beach minecraft:jungle minecraft:swamp minecraft:savanna minecraft:desert minecraft:snowy_plains minecraft:snowy_taiga minecraft:frozen_river terralith:snowy_badlands minecraft:grove minecraft:dark_forest minecraft:mushroom_fields; do printf '{"type":"minecraft:overworld","generator":{"type":"minecraft:noise","settings":"minecraft:overworld","biome_source":{"type":"minecraft:fixed","biome":"%s"}}}' "$b" > "kubejs/data/zztest/dimension/${b#*:}.json"; done
+@@jars creativeworldgen creativedelight creativecommon creativedevtools
+@@sources feature_writeup/crops.md
+@@code kubejs/data/creativedelight/kubejs/_worldgen/wild_crops.json development/creativeWorldgen/src/main
+
+## CR-120 | Wild crops of forest, birch forest, taiga and beach: the listed crops at the listed rates, none else
+@group B, fresh world with zztest dimensions
+@commands Chunky radius 320 in four fixed-biome dimensions; `crop_check.py`
+@pass no BAD line: crops with 10 or more expected tries are there, none stands where its rate is 0, none is far over its rate
+@fails wild_crops.json (`where`, `add`, rate) and its generated features; a dimension missing: the prep line (batch fault)
+@from wild-crops #23, #24, farming/wild-crops #1
+> chunky cancel
+> gamerule doMobSpawning false
+> chunky world zztest:forest
+> chunky shape square
+> chunky center 1700 1500
+> chunky radius 320
+> chunky start
+waitlog Task finished for zztest:forest 3600
+> chunky world zztest:birch_forest
+> chunky shape square
+> chunky center 1700 1500
+> chunky radius 320
+> chunky start
+waitlog Task finished for zztest:birch_forest 3600
+> chunky world zztest:taiga
+> chunky shape square
+> chunky center 1700 1500
+> chunky radius 320
+> chunky start
+waitlog Task finished for zztest:taiga 3600
+> chunky world zztest:beach
+> chunky shape square
+> chunky center 1700 1500
+> chunky radius 320
+> chunky start
+waitlog Task finished for zztest:beach 3600
+> save-all flush
+waitlog Saved the game 300
+shell python3 "$INST/feature_writeup/todo/build_1_4_0/tests_draft/crop_check.py" forest birch_forest taiga beach --box 1380 1180 2020 1820
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found|no such bot|no such item)
+
+## CR-121 | Wild crops of jungle, swamp, savanna and desert: the listed crops at the listed rates, none else
+@group B, fresh world with zztest dimensions
+@commands the same in four dimensions
+@pass no BAD line
+@fails wild_crops.json (`where`, `add`, rate) and its generated features; a dimension missing: the prep line (batch fault)
+@from wild-crops #23, #24, farming/wild-crops #1
+> chunky cancel
+> gamerule doMobSpawning false
+> chunky world zztest:jungle
+> chunky shape square
+> chunky center 1700 1500
+> chunky radius 320
+> chunky start
+waitlog Task finished for zztest:jungle 3600
+> chunky world zztest:swamp
+> chunky shape square
+> chunky center 1700 1500
+> chunky radius 320
+> chunky start
+waitlog Task finished for zztest:swamp 3600
+> chunky world zztest:savanna
+> chunky shape square
+> chunky center 1700 1500
+> chunky radius 320
+> chunky start
+waitlog Task finished for zztest:savanna 3600
+> chunky world zztest:desert
+> chunky shape square
+> chunky center 1700 1500
+> chunky radius 320
+> chunky start
+waitlog Task finished for zztest:desert 3600
+> save-all flush
+waitlog Saved the game 300
+shell python3 "$INST/feature_writeup/todo/build_1_4_0/tests_draft/crop_check.py" jungle swamp savanna desert --box 1380 1180 2020 1820
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found|no such bot|no such item)
+
+## CR-122 | Snowy biomes grow only berries, trees and mint; no cactus in Snowy Badlands
+@group B, fresh world with zztest dimensions
+@commands the same in five cold dimensions; cactus counted in snowy_badlands
+@pass no BAD line; no cactus block
+@fails wild_crops.json (`where`, `add`, rate) and its generated features; a dimension missing: the prep line (batch fault); cactus: forge biome modifier snowy_badlands_cactus
+@from wild-crops #24, #25, farming/wild-crops #2
+> chunky cancel
+> gamerule doMobSpawning false
+> chunky world zztest:snowy_plains
+> chunky shape square
+> chunky center 1700 1500
+> chunky radius 320
+> chunky start
+waitlog Task finished for zztest:snowy_plains 3600
+> chunky world zztest:snowy_taiga
+> chunky shape square
+> chunky center 1700 1500
+> chunky radius 320
+> chunky start
+waitlog Task finished for zztest:snowy_taiga 3600
+> chunky world zztest:frozen_river
+> chunky shape square
+> chunky center 1700 1500
+> chunky radius 320
+> chunky start
+waitlog Task finished for zztest:frozen_river 3600
+> chunky world zztest:snowy_badlands
+> chunky shape square
+> chunky center 1700 1500
+> chunky radius 320
+> chunky start
+waitlog Task finished for zztest:snowy_badlands 3600
+> chunky world zztest:grove
+> chunky shape square
+> chunky center 1700 1500
+> chunky radius 320
+> chunky start
+waitlog Task finished for zztest:grove 3600
+> save-all flush
+waitlog Saved the game 300
+shell python3 "$INST/feature_writeup/todo/build_1_4_0/tests_draft/crop_check.py" snowy_plains snowy_taiga frozen_river snowy_badlands grove --box 1380 1180 2020 1820
+shell python3 -I "$INST/tools/scratch_query/region_blocks.py" blocks "$(sed -n 's/^level-name=//p' server.properties)/dimensions/zztest/snowy_badlands" 'minecraft:cactus$' --box 1380 1180 2020 1820 --fail-above -100
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found|no such bot|no such item)
+
+## SQ-FGD-12m | Mushrooms: huge morel and inky cap 1 in 40 chunks each, colonies a quarter as common, dark forest and mushroom fields
+@group B, fresh world with zztest dimensions
+@commands the same in dark_forest and mushroom_fields
+@pass no BAD line; colonies of all kinds in at most 130 of 1000 chunks
+@fails mushroom_spawns.json and the placed features creativeworldgen:wild/mushrooms
+@from batches/r1201d/rows/FGD.qb, wild-crops #23, farming/wild-crops #1
+@feature fungi_delight
+# corrected 2026-12-27: the old row wanted huge forms in 30 to 45 of 400 chunks (1 in 11)
+> chunky cancel
+> gamerule doMobSpawning false
+> chunky world zztest:dark_forest
+> chunky shape square
+> chunky center 1700 1500
+> chunky radius 320
+> chunky start
+waitlog Task finished for zztest:dark_forest 3600
+> chunky world zztest:mushroom_fields
+> chunky shape square
+> chunky center 1700 1500
+> chunky radius 320
+> chunky start
+waitlog Task finished for zztest:mushroom_fields 3600
+> save-all flush
+waitlog Saved the game 300
+shell python3 "$INST/feature_writeup/todo/build_1_4_0/tests_draft/crop_check.py" dark_forest mushroom_fields --box 1380 1180 2020 1820
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found|no such bot|no such item)

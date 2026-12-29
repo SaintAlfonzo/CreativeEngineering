@@ -127,8 +127,9 @@ def fixture():
 	line()
 	# 4 cushions and bed sheets
 	for kind, item in (("chair", "handcrafted:white_cushion"), ("couch", "handcrafted:red_cushion"),
-					   ("bench", "handcrafted:white_cushion"), ("dining_bench", "handcrafted:red_cushion")):
+					   ("bench", "handcrafted:white_cushion")):
 		add("handcrafted seat", hc + kind + "[facing=south]", {"Item": stack(item)})
+	add("handcrafted seat", hc + "dining_bench[facing=south]")   # Handcrafted's dining bench takes no cushion (r1228b)
 	add("bed", hc + "fancy_bed[facing=south,part=foot]", {"Item": stack("handcrafted:white_sheet")}, step=0)
 	add("bed", hc + "fancy_bed[facing=south,part=head]", {"Item": stack("handcrafted:red_cushion")}, dz=1)
 	line()
@@ -242,13 +243,15 @@ LANES = [(w + g, m + s, bogey) for w, m in (("S", "railways:track_create_dd_smok
 
 
 def lane_cmds():
-	"""x leg X..X+14 at z Z, z leg Z+10..Z+26 at X+24 (the curve between them is a bot's: d_wood_before.qb), two stations,
+	"""x leg X..X+14 at z Z, z leg Z+10..Z+26 at X+24, on wide gauge 6 blocks shorter each, as its curve needs a radius of 16
+	(r1228b) (the curve between them is a bot's: d_wood_before.qb), two stations,
 	a one-bogey train at the west one, its computer. The first lane's train carries a smoked chest and smoked planks."""
 	out = []
 	for n, (name, track, bogey) in enumerate(LANES):
 		x, z, y = LANE_X + 48 * n, Z0 + 10, FLOOR
-		out += ["fill %d %d %d %d %d %d %s[shape=xo]" % (x, y, z, x + 14, y, z, track),
-				"fill %d %d %d %d %d %d %s[shape=zo]" % (x + 24, y, z + 10, x + 24, y, z + 26, track),
+		cut = 6 if track.endswith("_wide") else 0
+		out += ["fill %d %d %d %d %d %d %s[shape=xo]" % (x, y, z, x + 14 - cut, y, z, track),
+				"fill %d %d %d %d %d %d %s[shape=zo]" % (x + 24, y, z + 10 + cut, x + 24, y, z + 26, track),
 				"setblock %d %d %d create:track_station{TargetTrack:{X:0,Y:0,Z:4},TargetDirection:1b}" % (x + 2, y, z - 4),
 				"setblock %d %d %d create:track_station{TargetTrack:{X:4,Y:0,Z:0},TargetDirection:0b}" % (x + 20, y, z + 24),
 				"setblock %d %d %d %s[axis=x]" % (x + 3, y + 1, z, bogey),

@@ -32,6 +32,10 @@
 	const $CRules = Java.loadClass('net.minecraft.world.level.GameRules')
 	const $CCitadel = Java.loadClass('com.github.alexthe666.citadel.server.entity.CitadelEntityData')
 	const snaps = {}
+	// Bots only: pbot's respawn logs the dead player in from its save, then calls restoreFrom. A real respawn starts with an
+	// empty player, so that login is emptied here; otherwise a loss in the respawn half could not show and levels always stay.
+	const dying = {}
+	function dies(server, name) { dying[name] = true; run(server, 'kill ' + name) }
 	var waiting = null
 	function out(s) { console.info('[zcp] ' + s) }
 	function player(server, name) {
@@ -40,8 +44,8 @@
 		return p
 	}
 	function idOf(st) { return String($CForge.ITEMS.getKey(st.getItem())) }
-	function idOfEntity(e) { return String($CForge.ENTITY_TYPES.getKey(e.getType())) }
-	function key(st) { return idOf(st) + (st.hasTag() ? String(st.getTag()) : '') }
+	function idOfEntity(e) { return String(e.getType()) } // KubeJS: the id, not the EntityType
+	function key(st) { return idOf(st) + (st.nbt == null ? '' : String(st.nbt)) }
 	function run(server, command) { server.runCommandSilent(command) }
 	function around(e, r) { return new $CAABB(e.getX() - r, e.getY() - r, e.getZ() - r, e.getX() + r, e.getY() + r, e.getZ() + r) }
 	function tagged(server, tag) {
@@ -51,9 +55,13 @@
 		})
 		return hit
 	}
+	// getPersistentData() is KubeJS's own compound in Rhino, so Forge's is read from the saved entity
+	const $CTag = Java.loadClass('net.minecraft.nbt.CompoundTag')
+	function forgeData(e) { return e.saveWithoutId(new $CTag()).getCompound('ForgeData') }
+	function far(e, x, y, z) { return Math.sqrt((e.getX() - x) * (e.getX() - x) + (e.getY() - y) * (e.getY() - y) + (e.getZ() - z) * (e.getZ() - z)) }
 	function corpses(p) {
 		var list = []
-		p.level.getAllEntities().forEach(e => { if (e != null && idOfEntity(e) == 'corpse:corpse' && e.distanceTo(p) < 24) list.push(e) })
+		p.level.getAllEntities().forEach(e => { if (e != null && idOfEntity(e) == 'corpse:corpse' && far(e, p.getX(), p.getY(), p.getZ()) < 24) list.push(e) })
 		return list
 	}
 
@@ -69,14 +77,14 @@
 			for (var m = 1; m <= 9 && m < p.containerMenu.slots.size(); m++) add('grid', p.containerMenu.getSlot(m).getItem())
 		}
 		var handler = Java.loadClass('top.theillusivec4.curios.api.CuriosApi').getCuriosHelper().getCuriosHandler(p).resolve().get()
-		handler.getCurios().entrySet().forEach(entry => {
-			var stacks = entry.getValue().getStacks()
-			for (var c = 0; c < stacks.getSlots(); c++) add('curio_' + entry.getKey() + c, stacks.getStackInSlot(c))
-			var looks = entry.getValue().getCosmeticStacks()
-			for (var d = 0; d < looks.getSlots(); d++) add('look_' + entry.getKey() + d, looks.getStackInSlot(d))
+		handler.getCurios().forEach((slot, stacksHandler) => {
+			var stacks = stacksHandler.getStacks()
+			for (var c = 0; c < stacks.getSlots(); c++) add('curio_' + slot + c, stacks.getStackInSlot(c))
+			var looks = stacksHandler.getCosmeticStacks()
+			for (var d = 0; d < looks.getSlots(); d++) add('look_' + slot + d, looks.getStackInSlot(d))
 		})
-		var cos = Java.loadClass('lain.mods.cos.api.CosArmorAPI').getCAStacks(p.getUUID())
-		for (var k = 0; k < cos.getSlots(); k++) add('cosmetic' + k, cos.getStackInSlot(k))
+		var cos = Java.loadClass('lain.mods.cos.api.CosArmorAPI').getCAStacks(p.getGameProfile().getId())
+		for (var k = 0; k < cos.getContainerSize(); k++) add('cosmetic' + k, cos.getItem(k))
 		return got
 	}
 	function pack(p) {
@@ -119,8 +127,8 @@
 		var p = player(server, name)
 		run(server, 'clear ' + name)
 		run(server, 'curios clear ' + name)
-		var cos = Java.loadClass('lain.mods.cos.api.CosArmorAPI').getCAStacks(p.getUUID())
-		;['minecraft:golden_boots', 'minecraft:golden_leggings', 'minecraft:golden_chestplate', 'minecraft:golden_helmet'].forEach((id, k) => cos.setStackInSlot(k, Item.of(id)))
+		var cos = Java.loadClass('lain.mods.cos.api.CosArmorAPI').getCAStacks(p.getGameProfile().getId())
+		;['minecraft:golden_boots', 'minecraft:golden_leggings', 'minecraft:golden_chestplate', 'minecraft:golden_helmet'].forEach((id, k) => cos.setItem(k, Item.of(id)))
 		;['armor.feet with minecraft:diamond_boots{Damage:7}', 'armor.legs with minecraft:diamond_leggings{Enchantments:[{id:"minecraft:protection",lvl:4s}]}',
 			'armor.chest with minecraft:diamond_chestplate{Enchantments:[{id:"minecraft:vanishing_curse",lvl:1s}]}',
 			'armor.head with minecraft:diamond_helmet{Enchantments:[{id:"minecraft:binding_curse",lvl:1s}]}', 'weapon.offhand with minecraft:shield{Damage:11}',
@@ -156,18 +164,18 @@
 		var target = e.getTarget()
 		out('pet ' + label + ' ' + idOfEntity(e) + ' command=' + command + ' sits=' + sits + ' guard=' + (guard != null) + ' slept=' + data.contains('PetBedX')
 			+ ' post=' + (guard == null ? 'none' : guard.getX() + ',' + guard.getY() + ',' + guard.getZ())
-			+ ' away=' + (guard == null ? '-1' : Math.sqrt(e.distanceToSqr(guard.getX() + 0.5, guard.getY(), guard.getZ() + 0.5)).toFixed(1))
+			+ ' away=' + (guard == null ? '-1' : far(e, guard.getX() + 0.5, guard.getY(), guard.getZ() + 0.5).toFixed(1))
 			+ ' target=' + (target == null ? 'none' : idOfEntity(target)) + ' health=' + e.getHealth().toFixed(1)
-			+ ' due=' + (e.getPersistentData().getLong('creativecompat:guard_line') - e.level.getGameTime()) + ' pos=' + e.getX().toFixed(1) + ',' + e.getY().toFixed(1) + ',' + e.getZ().toFixed(1))
+			+ ' due=' + (forgeData(e).getLong('creativecompat:guard_line') - e.level.getLevelData().getGameTime()) + ' pos=' + e.getX().toFixed(1) + ',' + e.getY().toFixed(1) + ',' + e.getZ().toFixed(1))
 	}
 
 	function handle(server, text) {
-		var a = text.split(/\s+/), end = server.getLevel($CLevel.END)
+		var a = text.split(/\s+/), end = zcpLevel(server, "minecraft:the_end")
 		switch (a[0]) {
 			case 'world': {
 				var fight = end.dragonFight()
 				var conf = Java.loadClass('com.SaintAlfonzo.creativecompat.CompatConfig').END_DEATH.keepInventory.get()
-				out('world fight=' + (fight != null) + ' killed=' + (fight != null && fight.hasPreviouslyKilledDragon()) + ' dragons=' + end.getDragons().size()
+				out('world fight=' + (fight != null) + ' killed=' + (fight != null && fight.saveData().getList('Gateways', 3).size() < 20) + ' dragons=' + end.getDragons().size()
 					+ ' switch=' + conf + ' gamerule=' + server.getGameRules().getBoolean($CRules.RULE_KEEPINVENTORY))
 				return
 			}
@@ -202,15 +210,18 @@
 			case 'count': {
 				var pc = player(server, a[1]), dead = corpses(pc), inside = 0
 				dead.forEach(c => c.getDeath().getAllItems().forEach(st => { if (!st.isEmpty()) inside++ }))
-				out('count ' + a[1] + ' ' + a[2] + ' stacks=' + census(pc).length + ' ground=' + ground(pc).length + ' corpses=' + dead.length + ' in_corpses=' + inside
-					+ ' xp=' + pc.experienceLevel + ' mark=' + pc.getPersistentData().getBoolean('creativecompat:end_kept'))
+				// a player who comes back with nothing is given FTB's quest book: not a kept stack
+				var has = census(pc), given = has.filter(x => x[1] == 'ftbquests:book').length
+				if (given != has.length) given = 0
+				out('count ' + a[1] + ' ' + a[2] + ' stacks=' + (has.length - given) + ' ground=' + ground(pc).length + ' corpses=' + dead.length + ' in_corpses=' + inside
+					+ ' xp=' + pc.experienceLevel + ' mark=' + forgeData(pc).getBoolean('creativecompat:end_kept'))
 				return
 			}
-			case 'die': a.slice(1).forEach(n2 => run(server, 'kill ' + n2)); out('die ' + a.slice(1).join(' ')); return
+			case 'die': a.slice(1).forEach(n2 => dies(server, n2)); out('die ' + a.slice(1).join(' ')); return
 			case 'diedragon':
-				run(server, 'kill ' + a[1])
+				dies(server, a[1])
 				run(server, 'execute in minecraft:the_end run kill @e[type=minecraft:ender_dragon]')
-				out('diedragon ' + a[1] + ' killed=' + end.dragonFight().hasPreviouslyKilledDragon())
+				out('diedragon ' + a[1] + ' killed=' + (end.dragonFight().saveData().getList('Gateways', 3).size() < 20))
 				return
 			case 'quit':
 				run(server, 'kill ' + a[1])
@@ -230,7 +241,7 @@
 			case 'mob': {
 				var m = tagged(server, a[1])
 				if (m == null) { out('mob ' + a[2] + ' gone'); return }
-				out('mob ' + a[2] + ' ' + idOfEntity(m) + ' health=' + m.getHealth().toFixed(1) + ' glow=' + m.isCurrentlyGlowing() + ' target=' + (m.getTarget() == null ? 'none' : idOfEntity(m.getTarget())))
+				out('mob ' + a[2] + ' ' + idOfEntity(m) + ' health=' + m.getHealth().toFixed(1) + ' glow=' + (m.hasEffect(Java.loadClass('net.minecraft.world.effect.MobEffects').GLOWING) || m.isGlowing()) + ' target=' + (m.getTarget() == null ? 'none' : idOfEntity(m.getTarget())))
 				return
 			}
 			case 'tame': {
@@ -262,9 +273,22 @@
 		throw 'unknown ' + a[0]
 	}
 
+	PlayerEvents.loggedIn(event => {
+		var name = String(event.player.getGameProfile().getName())
+		if (!dying[name]) return
+		dying[name] = false
+		event.player.getInventory().clearContent()
+		event.player.setExperienceLevels(0)
+		event.player.setExperiencePoints(0)
+		Java.loadClass('top.theillusivec4.curios.api.CuriosApi').getCuriosHelper().getCuriosHandler(event.player).resolve().get().getCurios().forEach((slot, h) => {
+			for (var c = 0; c < h.getStacks().getSlots(); c++) h.getStacks().setStackInSlot(c, Item.of('minecraft:air'))
+			for (var d = 0; d < h.getCosmeticStacks().getSlots(); d++) h.getCosmeticStacks().setStackInSlot(d, Item.of('minecraft:air'))
+		})
+		out('login emptied ' + name)
+	})
 	ServerEvents.tick(event => {
 		if (waiting == null || waiting.left-- % 20 != 0) return
-		var n = event.server.getLevel($CLevel.END).getDragons().size()
+		var n = zcpLevel(event.server, "minecraft:the_end").getDragons().size()
 		if (n > 0 || waiting.left <= 0) { out(n > 0 ? 'dragon alive' : 'dragon late'); waiting = null }
 	})
 	ServerEvents.commandRegistry(e => {
@@ -277,3 +301,14 @@
 				})))
 	})
 })()
+
+/** getLevel(ResourceKey) is ambiguous for Rhino: the level with this dimension id, or null. */
+function zcpLevel(server, id) {
+	var found = null
+	server.allLevels.forEach(function (l) {
+		var dim
+		try { dim = String(l.dimension().location()) } catch (x) { dim = String(l.dimension) }
+		if (dim == String(id)) found = l
+	})
+	return found
+}

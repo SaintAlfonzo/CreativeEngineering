@@ -1,0 +1,1052 @@
+# SPDX-License-Identifier: GPL-3.0-only
+# 1.4.0 build, step 9 draft (2026-12-28): server rows of build step 6 part 3d: dye and soap on placed blocks (Creative Compat).
+# World group A (superflat, ground y -61), any server with this prep. Overworld x 294000 to 294399, z 31008 to 31023; DY-16 to
+# DY-18 send their bot to x 295000 to let the area unload. dye_probe.js adds /zdy. The client half is l_client.qb. No row has run.
+# DY-18 and DY-22: the bugs named in their @fails lines are fixed (commit 839002ffd), so both must pass; a failure is a product bug.
+
+@@section 1
+@@title 1.4.0 step 6 part 3d: dye and soap on placed blocks: contents, machines, open screens, rights, every color family
+@@family server/blocks/gameplay
+@@feature dyeing
+@@phase server
+@@date 2026-12-28
+@@reviewed 2026-12-28
+@@prep difficulty=normal spawn-monsters=false spawn-animals=true spawn-npcs=true
+@@prep copy feature_writeup/todo/build_1_4_0/tests_draft/dye_probe.js kubejs/server_scripts/zz_dye_probe.js
+@@jars creativecompat creativecommon creativedevtools
+@@sources feature_writeup/dyeing.md feature_writeup/todo/build_1_4_0/step6_3d_results.md
+@@code development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/dyeing
+
+## DY-16 | Filled blocks keep everything through dye, a saved and reloaded area, soap and breaking: shulker box, sack, presents, toolbox, pots, placard, well, valve handle, glass door
+@group A
+@commands a bot places 14 kinds twice each and fills them (up to 5 stacks with a named worn sword and a potion, a present with names and note, a full well). The first of each: lime dye twice, blue dye twice, the area unloaded and loaded, compared, soap twice, lime dye, broken. The second is broken as it is
+@pass 7 of 7 clicks per kind say ok=true: right color, all parts, same items and data, nothing on the ground, 1 item used, 0 for the repeated click; the read after the reload is ok=true; the drops of the dyed one equal those of the never dyed one, item by item
+@fails a diff line names what differs. diff on a step: BlockSwap.swap (a kept block entity is not kept: BlockStateSwapMixin). Only the read after the reload: the block entity was not marked changed. Only the drops: the old block spilled into the new one or the loot table of the dyed block. used=0 on a first click: BlockOwners.mayEdit or the tag creativecompat:world_dye_keeps_data. Control and dyed one equal but n=0: same says false
+@from step6_3d_results.md test DY-07, section 3; dyeing.md DY-07 DY-05 (contents)
+@code development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/dyeing/WorldDye.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/dyeing/BlockSwap.java
+pace 0.4
+> forceload add 294000 31008 294063 31023
+sleep 3
+> pbot spawn dyca 294030.5 -60 31016.5 minecraft:overworld survival
+waitlog \[starter-kit\] .* kit given to dyca 30
+sleep 1
+> clear dyca
+> effect clear dyca
+> pbot pickup dyca off
+> zdy put shulker dyca 294002 -60 31020
+> zdy put shulker dyca 294002 -60 31012
+> zdy walk aabb shulker dyca 294002 -60 31012
+> zdy put sack dyca 294006 -60 31020
+> zdy put sack dyca 294006 -60 31012
+> zdy walk aabb sack dyca 294006 -60 31012
+> zdy put present dyca 294010 -60 31020
+> zdy put present dyca 294010 -60 31012
+> zdy walk aabb present dyca 294010 -60 31012
+> zdy put present_packed dyca 294014 -60 31020
+> zdy put present_packed dyca 294014 -60 31012
+> zdy walk aabb present_packed dyca 294014 -60 31012
+> zdy put trapped dyca 294018 -60 31020
+> zdy put trapped dyca 294018 -60 31012
+> zdy walk aabb trapped dyca 294018 -60 31012
+> zdy put trapped_packed dyca 294022 -60 31020
+> zdy put trapped_packed dyca 294022 -60 31012
+> zdy walk aabb trapped_packed dyca 294022 -60 31012
+> zdy put toolbox dyca 294026 -60 31020
+> zdy put toolbox dyca 294026 -60 31012
+> zdy walk aabb toolbox dyca 294026 -60 31012
+> zdy put silt_pot dyca 294030 -60 31020
+> zdy put silt_pot dyca 294030 -60 31012
+> zdy walk aabb silt_pot dyca 294030 -60 31012
+> zdy put botany_pot dyca 294034 -60 31020
+> zdy put botany_pot dyca 294034 -60 31012
+> zdy walk aabb botany_pot dyca 294034 -60 31012
+> zdy put hopper_pot dyca 294038 -60 31020
+> zdy put hopper_pot dyca 294038 -60 31012
+> zdy walk aabb hopper_pot dyca 294038 -60 31012
+> zdy put placard dyca 294042 -60 31020
+> zdy put placard dyca 294042 -60 31012
+> zdy walk aabb placard dyca 294042 -60 31012
+> zdy put well dyca 294046 -60 31020
+> zdy put well dyca 294046 -60 31012
+> zdy walk aabb well dyca 294046 -60 31012
+> zdy put valve dyca 294050 -60 31020
+> zdy put valve dyca 294050 -60 31012
+> zdy walk aabb valve dyca 294050 -60 31012
+> zdy put door dyca 294054 -60 31020
+> zdy put door dyca 294054 -60 31012
+> zdy walk aabb door dyca 294054 -60 31012
+# save and load the area again
+> tp dyca 295000 -60 31600
+> forceload remove 294000 31008 294063 31023
+sleep 60
+> data get block 294030 -61 31012
+expect That position is not loaded
+> forceload add 294000 31008 294063 31023
+sleep 4
+> tp dyca 294030 -60 31010
+sleep 1
+> zdy read shulker 294002 -60 31012 shulker
+> zdy walk ssa shulker dyca 294002 -60 31012
+> zdy brk shulker dyca 294002 -60 31012 shulker_dyed
+> zdy brk shulker dyca 294002 -60 31020 shulker_plain
+> zdy same shulker_dyed shulker_plain
+> zdy read sack 294006 -60 31012 sack
+> zdy walk ssa sack dyca 294006 -60 31012
+> zdy brk sack dyca 294006 -60 31012 sack_dyed
+> zdy brk sack dyca 294006 -60 31020 sack_plain
+> zdy same sack_dyed sack_plain
+> zdy read present 294010 -60 31012 present
+> zdy walk ssa present dyca 294010 -60 31012
+> zdy brk present dyca 294010 -60 31012 present_dyed
+> zdy brk present dyca 294010 -60 31020 present_plain
+> zdy same present_dyed present_plain
+> zdy read present_packed 294014 -60 31012 present_packed
+> zdy walk ssa present_packed dyca 294014 -60 31012
+> zdy brk present_packed dyca 294014 -60 31012 present_packed_dyed
+> zdy brk present_packed dyca 294014 -60 31020 present_packed_plain
+> zdy same present_packed_dyed present_packed_plain
+> zdy read trapped 294018 -60 31012 trapped
+> zdy walk ssa trapped dyca 294018 -60 31012
+> zdy brk trapped dyca 294018 -60 31012 trapped_dyed
+> zdy brk trapped dyca 294018 -60 31020 trapped_plain
+> zdy same trapped_dyed trapped_plain
+> zdy read trapped_packed 294022 -60 31012 trapped_packed
+> zdy walk ssa trapped_packed dyca 294022 -60 31012
+> zdy brk trapped_packed dyca 294022 -60 31012 trapped_packed_dyed
+> zdy brk trapped_packed dyca 294022 -60 31020 trapped_packed_plain
+> zdy same trapped_packed_dyed trapped_packed_plain
+> zdy read toolbox 294026 -60 31012 toolbox
+> zdy walk ssa toolbox dyca 294026 -60 31012
+> zdy brk toolbox dyca 294026 -60 31012 toolbox_dyed
+> zdy brk toolbox dyca 294026 -60 31020 toolbox_plain
+> zdy same toolbox_dyed toolbox_plain
+> zdy read silt_pot 294030 -60 31012 silt_pot
+> zdy walk ssa silt_pot dyca 294030 -60 31012
+> zdy brk silt_pot dyca 294030 -60 31012 silt_pot_dyed
+> zdy brk silt_pot dyca 294030 -60 31020 silt_pot_plain
+> zdy same silt_pot_dyed silt_pot_plain
+> zdy read botany_pot 294034 -60 31012 botany_pot
+> zdy walk ssa botany_pot dyca 294034 -60 31012
+> zdy brk botany_pot dyca 294034 -60 31012 botany_pot_dyed
+> zdy brk botany_pot dyca 294034 -60 31020 botany_pot_plain
+> zdy same botany_pot_dyed botany_pot_plain
+> zdy read hopper_pot 294038 -60 31012 hopper_pot
+> zdy walk ssa hopper_pot dyca 294038 -60 31012
+> zdy brk hopper_pot dyca 294038 -60 31012 hopper_pot_dyed
+> zdy brk hopper_pot dyca 294038 -60 31020 hopper_pot_plain
+> zdy same hopper_pot_dyed hopper_pot_plain
+> zdy read placard 294042 -60 31012 placard
+> zdy walk ssa placard dyca 294042 -60 31012
+> zdy brk placard dyca 294042 -60 31012 placard_dyed
+> zdy brk placard dyca 294042 -60 31020 placard_plain
+> zdy same placard_dyed placard_plain
+> zdy read well 294046 -60 31012 well
+> zdy walk ssa well dyca 294046 -60 31012
+> zdy brk well dyca 294046 -60 31012 well_dyed
+> zdy brk well dyca 294046 -60 31020 well_plain
+> zdy same well_dyed well_plain
+> zdy read valve 294050 -60 31012 valve
+> zdy walk ssa valve dyca 294050 -60 31012
+> zdy brk valve dyca 294050 -60 31012 valve_dyed
+> zdy brk valve dyca 294050 -60 31020 valve_plain
+> zdy same valve_dyed valve_plain
+> zdy read door 294054 -60 31012 door
+> zdy walk ssa door dyca 294054 -60 31012
+> zdy brk door dyca 294054 -60 31012 door_dyed
+> zdy brk door dyca 294054 -60 31020 door_plain
+> zdy same door_dyed door_plain
+count \[zdy\] step shulker \d (dye|soap)(_again)? ok=true == 7
+expect \[zdy\] read shulker ok=true
+expect \[zdy\] drops shulker_dyed n=\d+ left=0
+expect \[zdy\] same shulker_dyed shulker_plain equal=true
+count \[zdy\] step sack \d (dye|soap)(_again)? ok=true == 7
+expect \[zdy\] read sack ok=true
+expect \[zdy\] drops sack_dyed n=\d+ left=0
+expect \[zdy\] same sack_dyed sack_plain equal=true
+count \[zdy\] step present \d (dye|soap)(_again)? ok=true == 7
+expect \[zdy\] read present ok=true
+expect \[zdy\] drops present_dyed n=\d+ left=0
+expect \[zdy\] same present_dyed present_plain equal=true
+count \[zdy\] step present_packed \d (dye|soap)(_again)? ok=true == 7
+expect \[zdy\] read present_packed ok=true
+expect \[zdy\] drops present_packed_dyed n=\d+ left=0
+expect \[zdy\] same present_packed_dyed present_packed_plain equal=true
+count \[zdy\] step trapped \d (dye|soap)(_again)? ok=true == 7
+expect \[zdy\] read trapped ok=true
+expect \[zdy\] drops trapped_dyed n=\d+ left=0
+expect \[zdy\] same trapped_dyed trapped_plain equal=true
+count \[zdy\] step trapped_packed \d (dye|soap)(_again)? ok=true == 7
+expect \[zdy\] read trapped_packed ok=true
+expect \[zdy\] drops trapped_packed_dyed n=\d+ left=0
+expect \[zdy\] same trapped_packed_dyed trapped_packed_plain equal=true
+count \[zdy\] step toolbox \d (dye|soap)(_again)? ok=true == 7
+expect \[zdy\] read toolbox ok=true
+expect \[zdy\] drops toolbox_dyed n=\d+ left=0
+expect \[zdy\] same toolbox_dyed toolbox_plain equal=true
+count \[zdy\] step silt_pot \d (dye|soap)(_again)? ok=true == 7
+expect \[zdy\] read silt_pot ok=true
+expect \[zdy\] drops silt_pot_dyed n=\d+ left=0
+expect \[zdy\] same silt_pot_dyed silt_pot_plain equal=true
+count \[zdy\] step botany_pot \d (dye|soap)(_again)? ok=true == 7
+expect \[zdy\] read botany_pot ok=true
+expect \[zdy\] drops botany_pot_dyed n=\d+ left=0
+expect \[zdy\] same botany_pot_dyed botany_pot_plain equal=true
+count \[zdy\] step hopper_pot \d (dye|soap)(_again)? ok=true == 7
+expect \[zdy\] read hopper_pot ok=true
+expect \[zdy\] drops hopper_pot_dyed n=\d+ left=0
+expect \[zdy\] same hopper_pot_dyed hopper_pot_plain equal=true
+count \[zdy\] step placard \d (dye|soap)(_again)? ok=true == 7
+expect \[zdy\] read placard ok=true
+expect \[zdy\] drops placard_dyed n=\d+ left=0
+expect \[zdy\] same placard_dyed placard_plain equal=true
+count \[zdy\] step well \d (dye|soap)(_again)? ok=true == 7
+expect \[zdy\] read well ok=true
+expect \[zdy\] drops well_dyed n=\d+ left=0
+expect \[zdy\] same well_dyed well_plain equal=true
+count \[zdy\] step valve \d (dye|soap)(_again)? ok=true == 7
+expect \[zdy\] read valve ok=true
+expect \[zdy\] drops valve_dyed n=\d+ left=0
+expect \[zdy\] same valve_dyed valve_plain equal=true
+count \[zdy\] step door \d (dye|soap)(_again)? ok=true == 7
+expect \[zdy\] read door ok=true
+expect \[zdy\] drops door_dyed n=\d+ left=0
+expect \[zdy\] same door_dyed door_plain equal=true
+> pbot remove dyca
+> kill @e[type=minecraft:item,x=294031,y=-60,z=31015,distance=..60]
+> fill 294000 -60 31008 294031 -57 31023 minecraft:air
+> fill 294032 -60 31008 294063 -57 31023 minecraft:air
+> kill @e[type=minecraft:item,x=294031,y=-60,z=31015,distance=..60]
+> forceload remove 294000 31008 294063 31023
+reject (\[zdy\] (error|note no trader)|\[cdevtest\] .*(done=0|error=|placed=false)|Unknown (item|block|block type|entity)|Unknown or incomplete command|Incorrect argument for command|No player was found|no such bot|no such item)
+
+## DY-17 | Lightman's machines with stock, money, a trade and a name keep all of it through dye, reload, soap and breaking; every part changes
+@group A
+@commands the owner places each machine twice; 640 diamonds, a named worn sword, coins worth 12345, one trade with a price, a shop name; the first one gets the walk of DY-16, the second is only broken
+@pass as DY-16; parts=2, 4, 2 and 1 at every step; the drops hold at least 641 items and are equal to the never dyed machine
+@fails diff line: SwapExtras or BlockSwap; parts too low: BlockParts. The control has fewer than 641 items too: Lightman's Currency kept the stock for the owner instead of dropping it, then the count is a batch fault, not the product's
+@from step6_3d_results.md tests DY-07 and Trader; dyeing.md DY-07
+@code development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/dyeing/WorldDye.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/dyeing/BlockSwap.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/dyeing/BlockParts.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/dyeing/SwapExtras.java
+pace 0.4
+> forceload add 294064 31008 294095 31023
+sleep 3
+> pbot spawn dycb 294080.5 -60 31016.5 minecraft:overworld survival
+waitlog \[starter-kit\] .* kit given to dycb 30
+sleep 1
+> clear dycb
+> effect clear dycb
+> pbot pickup dycb off
+> zdy put vending dycb 294067 -60 31020
+> zdy put vending dycb 294067 -60 31012
+> zdy walk aabb vending dycb 294067 -60 31012
+> zdy put vending_large dycb 294074 -60 31020
+> zdy put vending_large dycb 294074 -60 31012
+> zdy walk aabb vending_large dycb 294074 -60 31012
+> zdy put freezer dycb 294081 -60 31020
+> zdy put freezer dycb 294081 -60 31012
+> zdy walk aabb freezer dycb 294081 -60 31012
+> zdy put cards dycb 294088 -60 31020
+> zdy put cards dycb 294088 -60 31012
+> zdy walk aabb cards dycb 294088 -60 31012
+# save and load the area again
+> tp dycb 295000 -60 31600
+> forceload remove 294064 31008 294095 31023
+sleep 60
+> data get block 294080 -61 31012
+expect That position is not loaded
+> forceload add 294064 31008 294095 31023
+sleep 4
+> tp dycb 294080 -60 31010
+sleep 1
+> zdy read vending 294067 -60 31012 vending
+> zdy walk ssa vending dycb 294067 -60 31012
+> zdy brk vending dycb 294067 -60 31012 vending_dyed
+> zdy brk vending dycb 294067 -60 31020 vending_plain
+> zdy same vending_dyed vending_plain
+> zdy read vending_large 294074 -60 31012 vending_large
+> zdy walk ssa vending_large dycb 294074 -60 31012
+> zdy brk vending_large dycb 294074 -60 31012 vending_large_dyed
+> zdy brk vending_large dycb 294074 -60 31020 vending_large_plain
+> zdy same vending_large_dyed vending_large_plain
+> zdy read freezer 294081 -60 31012 freezer
+> zdy walk ssa freezer dycb 294081 -60 31012
+> zdy brk freezer dycb 294081 -60 31012 freezer_dyed
+> zdy brk freezer dycb 294081 -60 31020 freezer_plain
+> zdy same freezer_dyed freezer_plain
+> zdy read cards 294088 -60 31012 cards
+> zdy walk ssa cards dycb 294088 -60 31012
+> zdy brk cards dycb 294088 -60 31012 cards_dyed
+> zdy brk cards dycb 294088 -60 31020 cards_plain
+> zdy same cards_dyed cards_plain
+count \[zdy\] step vending \d (dye|soap)(_again)? ok=true block=\S+ parts=2 == 7
+expect \[zdy\] read vending ok=true block=\S+ parts=2\b
+expect \[zdy\] drops vending_dyed n=(64[1-9]|6[5-9]\d|[7-9]\d\d|\d{4,}) left=0
+expect \[zdy\] same vending_dyed vending_plain equal=true
+count \[zdy\] step vending_large \d (dye|soap)(_again)? ok=true block=\S+ parts=4 == 7
+expect \[zdy\] read vending_large ok=true block=\S+ parts=4\b
+expect \[zdy\] drops vending_large_dyed n=(64[1-9]|6[5-9]\d|[7-9]\d\d|\d{4,}) left=0
+expect \[zdy\] same vending_large_dyed vending_large_plain equal=true
+count \[zdy\] step freezer \d (dye|soap)(_again)? ok=true block=\S+ parts=2 == 7
+expect \[zdy\] read freezer ok=true block=\S+ parts=2\b
+expect \[zdy\] drops freezer_dyed n=(64[1-9]|6[5-9]\d|[7-9]\d\d|\d{4,}) left=0
+expect \[zdy\] same freezer_dyed freezer_plain equal=true
+count \[zdy\] step cards \d (dye|soap)(_again)? ok=true block=\S+ parts=1 == 7
+expect \[zdy\] read cards ok=true block=\S+ parts=1\b
+expect \[zdy\] drops cards_dyed n=(64[1-9]|6[5-9]\d|[7-9]\d\d|\d{4,}) left=0
+expect \[zdy\] same cards_dyed cards_plain equal=true
+> pbot remove dycb
+> kill @e[type=minecraft:item,x=294079,y=-60,z=31015,distance=..60]
+> fill 294064 -60 31008 294095 -57 31023 minecraft:air
+> kill @e[type=minecraft:item,x=294079,y=-60,z=31015,distance=..60]
+> forceload remove 294064 31008 294095 31023
+reject (\[zdy\] (error|note no trader)|\[cdevtest\] .*(done=0|error=|placed=false)|Unknown (item|block|block type|entity)|Unknown or incomplete command|Incorrect argument for command|No player was found|no such bot|no such item)
+
+## DY-18 | Campfires with food: vanilla and soul ones take a dye, tinted ones another color, soap gives the plain campfire; the food stays; the same dye again is not used up
+@group A
+@commands a lit campfire and a lit soul campfire with beef and a potato get the walk of DY-16 (soul: soap gives a normal campfire); a red tinted one gets red dye, blue dye, soap
+@pass 7 of 7 steps ok=true for both, the read after the reload too, drops equal; tinted: red dye used 0, blue dye gives the blue one, soap the plain one, beef inside each time
+@fails fixed in 839002ffd, so a failure is a product bug; the two bugs it had: (1) steps 1 to 4 stay minecraft:campfire, log line "does not keep CampfireLitTime": BlockSwap.takes wants every tag back, Unlit Campfire writes CampfireLitTime into vanilla campfires only, and WorldDye.dye then answers FAIL. (2) click same_red used=1 or 2: WorldDye.java:45 asks for CampfireBlock, which the tinted ones are not, so Tinted Campfires takes the dye. After (1) the remaining steps say nothing; the tinted clicks stand alone
+@from step6_3d_results.md section 3 row Campfires; dyeing.md DY-07
+@code development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/dyeing/WorldDye.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/dyeing/BlockSwap.java
+pace 0.4
+> forceload add 294096 31008 294111 31023
+sleep 3
+> pbot spawn dycc 294104.5 -60 31016.5 minecraft:overworld survival
+waitlog \[starter-kit\] .* kit given to dycc 30
+sleep 1
+> clear dycc
+> effect clear dycc
+> pbot pickup dycc off
+> zdy put campfire dycc 294098 -60 31020
+> zdy put campfire dycc 294098 -60 31012
+> zdy put soul_campfire dycc 294102 -60 31012
+> setblock 294106 -60 31012 tintedcampfires:red_campfire[lit=true]{CookingTimes:[I;10,0,0,0],CookingTotalTimes:[I;900000,600,600,600],Items:[{Slot:0b,id:"minecraft:beef",Count:1b}]}
+> zdy click dycc minecraft:red_dye 294106 -60 31012 = same_red
+> data get block 294106 -60 31012 Items
+> zdy click dycc minecraft:blue_dye 294106 -60 31012 tintedcampfires:blue_campfire blue
+> data get block 294106 -60 31012 Items
+> zdy click dycc supplementaries:soap 294106 -60 31012 minecraft:campfire soap
+> data get block 294106 -60 31012 Items
+> zdy walk aabb campfire dycc 294098 -60 31012
+> zdy walk aabb soul_campfire dycc 294102 -60 31012
+# save and load the area again
+> tp dycc 295000 -60 31600
+> forceload remove 294096 31008 294111 31023
+sleep 60
+> data get block 294104 -61 31012
+expect That position is not loaded
+> forceload add 294096 31008 294111 31023
+sleep 4
+> tp dycc 294104 -60 31010
+sleep 1
+> zdy read campfire 294098 -60 31012 campfire
+> zdy read soul_campfire 294102 -60 31012 soul_campfire
+> zdy walk ssa campfire dycc 294098 -60 31012
+> zdy walk ssa soul_campfire dycc 294102 -60 31012
+> zdy brk campfire dycc 294098 -60 31012 fire_dyed
+> zdy brk campfire dycc 294098 -60 31020 fire_plain
+> zdy same fire_dyed fire_plain
+expect \[zdy\] click same_red ok=true
+expect \[zdy\] click blue ok=true
+expect \[zdy\] click soap ok=true
+count has the following block data: .*minecraft:beef == 3
+count \[zdy\] step campfire \d (dye|soap)(_again)? ok=true == 7
+expect \[zdy\] read campfire ok=true
+count \[zdy\] step soul_campfire \d (dye|soap)(_again)? ok=true == 7
+expect \[zdy\] read soul_campfire ok=true
+expect \[zdy\] same fire_dyed fire_plain equal=true
+> pbot remove dycc
+> kill @e[type=minecraft:item,x=294103,y=-60,z=31015,distance=..60]
+> fill 294096 -60 31008 294111 -57 31023 minecraft:air
+> kill @e[type=minecraft:item,x=294103,y=-60,z=31015,distance=..60]
+> forceload remove 294096 31008 294111 31023
+reject (\[zdy\] (error|note no trader)|\[cdevtest\] .*(done=0|error=|placed=false)|Unknown (item|block|block type|entity)|Unknown or incomplete command|Incorrect argument for command|No player was found|no such bot|no such item)
+
+## DY-19 | A second player dyes and soaps a block while the first has its screen open: the screen stays valid, taking items out neither loses nor doubles any
+@group A
+@commands bot 1 opens a filled sack, shulker box, toolbox, present; bot 2 dyes it lime; a second later bot 1 shift-clicks a stack out; bot 2 soaps it; bot 1 takes another. Then bot 2 has the trade screen of bot 1's vending machine open while bot 1 dyes it
+@pass every menu line says valid=true and not InventoryMenu; every take line equal=true (block, bag and ground counted together), the first with taken above 0
+@fails InventoryMenu: the screen closed with the swap, so the block entity was replaced and not kept (BlockStateSwapMixin). equal=false with valid=true: the open menu still writes into the old block entity, the worst case (doubled items)
+@from step6_3d_results.md test Open screen
+@code development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/dyeing/BlockSwap.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/dyeing/WorldDye.java
+pace 0.4
+> forceload add 294112 31008 294143 31023
+sleep 3
+> pbot spawn dycd 294128.5 -60 31010.5 minecraft:overworld survival
+waitlog \[starter-kit\] .* kit given to dycd 30
+sleep 1
+> clear dycd
+> effect clear dycd
+> pbot pickup dycd off
+> pbot spawn dyce 294132.5 -60 31010.5 minecraft:overworld survival
+waitlog \[starter-kit\] .* kit given to dyce 30
+sleep 1
+> clear dyce
+> effect clear dyce
+> pbot pickup dyce off
+> zdy put sack dycd 294122 -60 31012
+> zdy open dycd 294122 -60 31012 sack_open
+> zdy click dyce minecraft:lime_dye 294122 -60 31012 suppsquared:sack_lime sack_dye
+sleep 1
+> zdy menu dycd sack_dyed
+> zdy take dycd 0 294122 -60 31012 sack_1
+> zdy click dyce supplementaries:soap 294122 -60 31012 supplementaries:sack sack_soap
+sleep 1
+> zdy menu dycd sack_soaped
+> zdy take dycd 1 294122 -60 31012 sack_2
+> zdy put shulker dycd 294125 -60 31012
+> zdy open dycd 294125 -60 31012 shulker_open
+> zdy click dyce minecraft:lime_dye 294125 -60 31012 minecraft:lime_shulker_box shulker_dye
+sleep 1
+> zdy menu dycd shulker_dyed
+> zdy take dycd 0 294125 -60 31012 shulker_1
+> zdy click dyce supplementaries:soap 294125 -60 31012 minecraft:shulker_box shulker_soap
+sleep 1
+> zdy menu dycd shulker_soaped
+> zdy take dycd 1 294125 -60 31012 shulker_2
+> zdy put toolbox dycd 294128 -60 31012
+> zdy open dycd 294128 -60 31012 toolbox_open
+> zdy click dyce minecraft:lime_dye 294128 -60 31012 create:lime_toolbox toolbox_dye
+sleep 1
+> zdy menu dycd toolbox_dyed
+> zdy take dycd 0 294128 -60 31012 toolbox_1
+> zdy click dyce supplementaries:soap 294128 -60 31012 create:brown_toolbox toolbox_soap
+sleep 1
+> zdy menu dycd toolbox_soaped
+> zdy take dycd 1 294128 -60 31012 toolbox_2
+> zdy put present_plain dycd 294131 -60 31012
+> zdy open dycd 294131 -60 31012 present_open
+> zdy click dyce minecraft:lime_dye 294131 -60 31012 supplementaries:present_lime present_dye
+sleep 1
+> zdy menu dycd present_dyed
+> zdy take dycd 0 294131 -60 31012 present_1
+> zdy click dyce supplementaries:soap 294131 -60 31012 supplementaries:present present_soap
+sleep 1
+> zdy menu dycd present_soaped
+> zdy take dycd 1 294131 -60 31012 present_2
+> zdy put vending dycd 294134 -60 31012
+> zdy open dyce 294134 -60 31012 vending_open
+> zdy click dycd minecraft:lime_dye 294134 -60 31012 lightmanscurrency:vending_machine_lime vending_dye
+sleep 1
+> zdy menu dyce vending_dyed
+count \[zdy\] menu sack_(open|dyed|soaped) (?!InventoryMenu)\S+ valid=true == 3
+expect \[zdy\] click sack_dye ok=true .*ground=0
+expect \[zdy\] click sack_soap ok=true .*ground=0
+expect \[zdy\] take sack_1 equal=true taken=[1-9]
+expect \[zdy\] take sack_2 equal=true
+count \[zdy\] menu shulker_(open|dyed|soaped) (?!InventoryMenu)\S+ valid=true == 3
+expect \[zdy\] click shulker_dye ok=true .*ground=0
+expect \[zdy\] click shulker_soap ok=true .*ground=0
+expect \[zdy\] take shulker_1 equal=true taken=[1-9]
+expect \[zdy\] take shulker_2 equal=true
+count \[zdy\] menu toolbox_(open|dyed|soaped) (?!InventoryMenu)\S+ valid=true == 3
+expect \[zdy\] click toolbox_dye ok=true .*ground=0
+expect \[zdy\] click toolbox_soap ok=true .*ground=0
+expect \[zdy\] take toolbox_1 equal=true taken=[1-9]
+expect \[zdy\] take toolbox_2 equal=true
+count \[zdy\] menu present_(open|dyed|soaped) (?!InventoryMenu)\S+ valid=true == 3
+expect \[zdy\] click present_dye ok=true .*ground=0
+expect \[zdy\] click present_soap ok=true .*ground=0
+expect \[zdy\] take present_1 equal=true taken=[1-9]
+expect \[zdy\] take present_2 equal=true
+count \[zdy\] menu vending_(open|dyed|soaped) (?!InventoryMenu)\S+ valid=true == 2
+expect \[zdy\] click vending_dye ok=true .*ground=0
+> pbot remove dycd
+> pbot remove dyce
+> kill @e[type=minecraft:item,x=294127,y=-60,z=31015,distance=..60]
+> fill 294112 -60 31008 294143 -57 31023 minecraft:air
+> kill @e[type=minecraft:item,x=294127,y=-60,z=31015,distance=..60]
+> forceload remove 294112 31008 294143 31023
+reject (\[zdy\] (error|note no trader)|\[cdevtest\] .*(done=0|error=|placed=false)|Unknown (item|block|block type|entity)|Unknown or incomplete command|Incorrect argument for command|No player was found|no such bot|no such item|That position is not loaded)
+
+## DY-20 | Blocks left out stay as they are: vaults, shipping containers, beds, sleeping bags, skull candles take neither dye nor soap; soapy air washes a filled sack and leaves an owned machine and a sharestone
+@group A
+@commands a filled red item vault, a filled red shipping container, a red bed, a red sleeping bag and a skull candle get blue dye and soap; three fan lanes with a wet sponge and a soap block blow on a filled red sack, a blue vending machine and a red sharestone
+@pass 10 clicks with the block unchanged and nothing used, both stores still hold every item, nothing on the ground; after 20 s the sack is plain with its 23 diamonds, the machine blue and the sharestone red
+@fails a click that changed something: the block is missing from the left-out list (creativecompat:world_dye_keeps_data lists what may change) or its own mod dyes it. diff lines for a store: it spilled, which is why it was left out. Machine or stone washed: BlockOwners.owned as SoapyAir asks it
+@from step6_3d_results.md section 4 and section 5 row Soapy air
+@code development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/dyeing/ColorFamilies.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/dyeing/BlockOwners.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/compat/SoapyAir.java
+pace 0.4
+> forceload add 294144 31008 294175 31023
+sleep 3
+> pbot spawn dycf 294160.5 -60 31016.5 minecraft:overworld survival
+waitlog \[starter-kit\] .* kit given to dycf 30
+sleep 1
+> clear dycf
+> effect clear dycf
+> pbot pickup dycf off
+> setblock 294147 -60 31011 create_vibrant_vaults:red_item_vault
+> setblock 294151 -60 31011 create_vibrant_vaults:red_shipping_container
+> zdy place dycf minecraft:red_bed 294155 -60 31011
+> zdy place dycf comforts:sleeping_bag_red 294159 -60 31011
+> setblock 294163 -60 31011 supplementaries:skull_candle
+sleep 2
+> zdy stock 294147 -60 31011 vault
+> zdy stock 294151 -60 31011 container
+> zdy click dycf minecraft:blue_dye 294147 -60 31011 = vault_dye
+> zdy click dycf supplementaries:soap 294147 -60 31011 = vault_soap
+> zdy click dycf minecraft:blue_dye 294151 -60 31011 = container_dye
+> zdy click dycf supplementaries:soap 294151 -60 31011 = container_soap
+> zdy click dycf minecraft:blue_dye 294155 -60 31011 = bed_dye
+> zdy click dycf supplementaries:soap 294155 -60 31011 = bed_soap
+> zdy click dycf minecraft:blue_dye 294159 -60 31011 = bag_dye
+> zdy click dycf supplementaries:soap 294159 -60 31011 = bag_soap
+> zdy click dycf minecraft:blue_dye 294163 -60 31011 = skull_dye
+> zdy click dycf supplementaries:soap 294163 -60 31011 = skull_soap
+> zdy read vault 294147 -60 31011 vault
+> zdy read vault 294151 -60 31011 container
+expect \[zdy\] place minecraft:red_bed block=minecraft:red_bed
+expect \[zdy\] place comforts:sleeping_bag_red block=comforts:sleeping_bag_red
+count \[zdy\] stock (vault|container) items=[1-9]\d+ == 2
+count \[zdy\] click (vault|container|bed|bag|skull)_(dye|soap) ok=true .*ground=0 == 10
+count \[zdy\] read (vault|container) ok=true == 2
+# soapy air, the lanes of SQ-DYE-30
+> setblock 294150 -60 31018 suppsquared:sack_red{Items:[{Slot:0b,id:"minecraft:diamond",Count:23b}]}
+> zdy put vending dycf 294158 -60 31018
+> zdy click dycf minecraft:blue_dye 294158 -60 31018 lightmanscurrency:vending_machine_blue lane
+> zdy place dycf waystones:red_sharestone 294166 -60 31018
+> setblock 294148 -60 31018 minecraft:wet_sponge
+> setblock 294148 -59 31018 supplementaries:soap_block
+> setblock 294146 -60 31018 create:creative_motor[facing=east]
+> setblock 294147 -60 31018 create:encased_fan[facing=east]
+> setblock 294156 -60 31018 minecraft:wet_sponge
+> setblock 294156 -59 31018 supplementaries:soap_block
+> setblock 294154 -60 31018 create:creative_motor[facing=east]
+> setblock 294155 -60 31018 create:encased_fan[facing=east]
+> setblock 294164 -60 31018 minecraft:wet_sponge
+> setblock 294164 -59 31018 supplementaries:soap_block
+> setblock 294162 -60 31018 create:creative_motor[facing=east]
+> setblock 294163 -60 31018 create:encased_fan[facing=east]
+sleep 60
+> data get block 294150 -60 31018 Items
+> execute if block 294150 -60 31018 supplementaries:sack run say DY20 sack right
+> execute if block 294158 -60 31018 lightmanscurrency:vending_machine_blue run say DY20 machine right
+> execute if block 294166 -60 31018 waystones:red_sharestone run say DY20 stone right
+expect \[zdy\] click lane ok=true
+expect has the following block data: .*minecraft:diamond.*23b|has the following block data: .*23b.*minecraft:diamond
+expect \] DY20 sack right$
+expect \] DY20 machine right$
+expect \] DY20 stone right$
+> pbot remove dycf
+> kill @e[type=minecraft:item,x=294159,y=-60,z=31015,distance=..60]
+> fill 294144 -60 31008 294175 -57 31023 minecraft:air
+> kill @e[type=minecraft:item,x=294159,y=-60,z=31015,distance=..60]
+> forceload remove 294144 31008 294175 31023
+reject (\[zdy\] (error|note no trader)|\[cdevtest\] .*(done=0|error=|placed=false)|Unknown (item|block|block type|entity)|Unknown or incomplete command|Incorrect argument for command|No player was found|no such bot|no such item|That position is not loaded)
+
+## DY-21 | Dye and soap where a player may not build: another team's claim, a reinforced block, another's shop: nothing changes and nothing is used up; the owner can
+@group A
+@commands bot 1 claims a chunk with red wool, a filled red sack, a toolbox and mossy cobblestone; bot 2 clicks each with dye and soap, shears on overgrown bricks and glow ink on wool too; then bot 1. Outside the claim: reinforced mossy cobblestone and a stocked vending machine of bot 1, both halves
+@pass stranger: every click leaves block, contents and item as they were; owner: every click works for 1 item, the reinforced block becomes reinforced cobblestone and still names its owner. Reinforced red wool takes neither from anybody
+@fails a stranger line with ok=false: BlockOwners.mayEdit (Claims, Traders or Reflected). An owner line with ok=false: the claim or the owner was not set by the probe (look at claim done= and owner lines) before calling it a bug
+@from step6_3d_results.md test Claims and Trader, section 8
+@code development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/dyeing/BlockOwners.java
+pace 0.4
+> forceload add 294176 31008 294207 31023
+sleep 3
+> pbot spawn dyra 294190.5 -60 31016.5 minecraft:overworld survival
+waitlog \[starter-kit\] .* kit given to dyra 30
+sleep 1
+> clear dyra
+> effect clear dyra
+> pbot pickup dyra off
+> pbot spawn dyrb 294187.5 -60 31016.5 minecraft:overworld survival
+waitlog \[starter-kit\] .* kit given to dyrb 30
+sleep 1
+> clear dyrb
+> effect clear dyrb
+> pbot pickup dyrb off
+> zdy claim dyra 294200 31015
+> setblock 294194 -60 31012 minecraft:red_wool
+> setblock 294200 -60 31012 minecraft:mossy_cobblestone
+> setblock 294202 -60 31012 architects_palette:overgrown_algal_bricks
+> zdy put sack dyra 294196 -60 31012
+> zdy put toolbox dyra 294198 -60 31012
+> zdy put vending dyra 294184 -60 31012
+> setblock 294178 -60 31012 securitycraft:reinforced_mossy_cobblestone
+> zdy owner 294178 -60 31012 dyra
+> setblock 294180 -60 31012 securitycraft:reinforced_red_wool
+> zdy owner 294180 -60 31012 dyra
+> zdy click dyrb minecraft:blue_dye 294194 -60 31012 = no_wool_dye
+> zdy click dyrb supplementaries:soap 294194 -60 31012 = no_wool_soap
+> zdy click dyrb minecraft:glow_ink_sac 294194 -60 31012 = no_wool_ink
+> zdy click dyrb minecraft:blue_dye 294196 -60 31012 = no_sack_dye
+> zdy click dyrb minecraft:blue_dye 294198 -60 31012 = no_toolbox_dye
+> zdy click dyrb supplementaries:soap 294200 -60 31012 = no_moss_soap
+> zdy click dyrb minecraft:shears 294202 -60 31012 = no_shears
+> zdy click dyrb supplementaries:soap 294178 -60 31012 = no_reinforced
+> zdy click dyrb minecraft:blue_dye 294180 -60 31012 = no_rwool_dye
+> zdy click dyrb supplementaries:soap 294180 -60 31012 = no_rwool_soap
+> zdy click dyrb minecraft:blue_dye 294184 -60 31012 = no_shop_low
+> zdy click dyrb minecraft:blue_dye 294184 -59 31012 = no_shop_high
+> zdy read sack 294196 -60 31012 sack_kept
+> zdy read vending 294184 -60 31012 shop_kept
+> zdy click dyra minecraft:blue_dye 294194 -60 31012 minecraft:blue_wool yes_wool_dye
+> zdy click dyra supplementaries:soap 294194 -60 31012 minecraft:white_wool yes_wool_soap
+> zdy click dyra minecraft:blue_dye 294196 -60 31012 suppsquared:sack_blue yes_sack_dye
+> zdy click dyra minecraft:blue_dye 294198 -60 31012 create:blue_toolbox yes_toolbox_dye
+> zdy click dyra supplementaries:soap 294200 -60 31012 minecraft:cobblestone yes_moss_soap
+> zdy click dyra supplementaries:soap 294178 -60 31012 securitycraft:reinforced_cobblestone yes_reinforced
+> zdy click dyra minecraft:blue_dye 294184 -59 31012 lightmanscurrency:vending_machine_blue yes_shop_high
+> zdy click dyra minecraft:blue_dye 294180 -60 31012 = yes_rwool_dye
+> zdy click dyra supplementaries:soap 294180 -60 31012 = yes_rwool_soap
+> zdy click dyrb supplementaries:soap 294184 -60 31012 = no_shop_soap
+> zdy read sack 294196 -60 31012 sack_own
+> zdy read vending 294184 -60 31012 shop_own
+> data get block 294178 -60 31012
+expect \[zdy\] claim dyra done=true
+count \[zdy\] click no_\S+ ok=true == 13
+count \[zdy\] click yes_\S+ ok=true == 9
+count \[zdy\] read (sack|shop)_(kept|own) ok=true == 4
+expect 294178, -60, 31012 has the following block data: .*dyra
+> pbot remove dyra
+> pbot remove dyrb
+> kill @e[type=minecraft:item,x=294191,y=-60,z=31015,distance=..60]
+> fill 294176 -60 31008 294207 -57 31023 minecraft:air
+> kill @e[type=minecraft:item,x=294191,y=-60,z=31015,distance=..60]
+> forceload remove 294176 31008 294207 31023
+reject (\[zdy\] (error|note no trader)|\[cdevtest\] .*(done=0|error=|placed=false)|Unknown (item|block|block type|entity)|Unknown or incomplete command|Incorrect argument for command|No player was found|no such bot|no such item|That position is not loaded)
+
+## DY-22 | A claim that lets others use blocks but not change them: dye and soap still do nothing there
+@group A
+@commands the owner sets "block interact" to public and leaves "block edit" at allies; a stranger clicks red wool, a filled sack, a toolbox, a valve handle and a red tinted campfire with blue dye, then wool and sack with soap
+@pass 7 clicks with the block unchanged and nothing used, the sack still full
+@fails fixed in 839002ffd, so a failure is a product bug; it failed on open_toolbox, open_valve and open_fire: WorldDye.dye answers PASS when the player may not edit, and then Create's own free dye (ToolboxBlock.use, ValveHandleBlock) and Tinted Campfires (which also drops the food and takes the dye) answer the same click. wool or sack changed: BlockOwners.Claims
+@from step6_3d_results.md test Claims, section 8
+@code development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/dyeing/WorldDye.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/dyeing/BlockOwners.java
+pace 0.4
+> forceload add 294208 31008 294223 31023
+sleep 3
+> pbot spawn dyrc 294213.5 -60 31017.5 minecraft:overworld survival
+waitlog \[starter-kit\] .* kit given to dyrc 30
+sleep 1
+> clear dyrc
+> effect clear dyrc
+> pbot pickup dyrc off
+> pbot spawn dyrd 294216.5 -60 31017.5 minecraft:overworld survival
+waitlog \[starter-kit\] .* kit given to dyrd 30
+sleep 1
+> clear dyrd
+> effect clear dyrd
+> pbot pickup dyrd off
+> zdy claim dyrc 294215 31015 open
+> zdy put sack dyrc 294212 -60 31012
+> zdy put toolbox dyrc 294214 -60 31012
+> zdy put valve dyrc 294216 -60 31012
+> setblock 294210 -60 31012 minecraft:red_wool
+> setblock 294218 -60 31012 tintedcampfires:red_campfire[lit=true]{Items:[{Slot:0b,id:"minecraft:beef",Count:1b}]}
+> zdy click dyrd minecraft:blue_dye 294210 -60 31012 = open_wool
+> zdy click dyrd supplementaries:soap 294210 -60 31012 = open_wool_soap
+> zdy click dyrd minecraft:blue_dye 294212 -60 31012 = open_sack
+> zdy click dyrd supplementaries:soap 294212 -60 31012 = open_sack_soap
+> zdy click dyrd minecraft:blue_dye 294214 -60 31012 = open_toolbox
+> zdy click dyrd minecraft:blue_dye 294216 -60 31012 = open_valve
+> zdy click dyrd minecraft:blue_dye 294218 -60 31012 = open_fire
+> zdy read sack 294212 -60 31012 open_sack
+expect \[zdy\] claim dyrc done=true open=true
+expect \[zdy\] click open_wool ok=true
+expect \[zdy\] click open_wool_soap ok=true
+expect \[zdy\] click open_sack ok=true
+expect \[zdy\] click open_sack_soap ok=true
+expect \[zdy\] click open_toolbox ok=true
+expect \[zdy\] click open_valve ok=true
+expect \[zdy\] click open_fire ok=true
+expect \[zdy\] read open_sack ok=true
+> pbot remove dyrc
+> pbot remove dyrd
+> kill @e[type=minecraft:item,x=294215,y=-60,z=31015,distance=..60]
+> fill 294208 -60 31008 294223 -57 31023 minecraft:air
+> kill @e[type=minecraft:item,x=294215,y=-60,z=31015,distance=..60]
+> forceload remove 294208 31008 294223 31023
+reject (\[zdy\] (error|note no trader)|\[cdevtest\] .*(done=0|error=|placed=false)|Unknown (item|block|block type|entity)|Unknown or incomplete command|Incorrect argument for command|No player was found|no such bot|no such item|That position is not loaded)
+
+## DY-23 | Every block of the pack that has a color family: blue dye gives its blue member, soap its undyed one, glass never turns white
+@group A
+@commands the probe sets every block of the registry that ColorFamilies knows, clicks it with dye, sets it again, clicks it with soap; in 8 parts
+@pass bad=0, white_glass=0 and ground=0 in all 8 parts; no bad line
+@fails a bad line names the block, what it should become and what it is. used=0 with an unchanged block: it has a block entity and is not in creativecompat:world_dye_keeps_data (then JEI promises what does not work) or cannot take the data over. LOOK: beds, bags and other blocks of section 4 of the results are no color family here; one in a bad line needs the tag creativecompat:no_world_dye, not a swap
+@from step6_3d_results.md section 3, all rows marked read; dyeing.md DY-01 DY-02 DY-10
+@code development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/dyeing/ColorFamilies.java
+pace 0.4
+> forceload add 294224 31008 294239 31023
+sleep 3
+> pbot spawn dyfa 294228.5 -60 31016.5 minecraft:overworld survival
+waitlog \[starter-kit\] .* kit given to dyfa 30
+sleep 1
+> clear dyfa
+> effect clear dyfa
+> pbot pickup dyfa off
+> zdy all 0 8 dyfa 294232 -60 31015
+waitlog \[zdy\] (all part=0|error) 120
+> zdy all 1 8 dyfa 294232 -60 31015
+waitlog \[zdy\] (all part=1|error) 120
+> zdy all 2 8 dyfa 294232 -60 31015
+waitlog \[zdy\] (all part=2|error) 120
+> zdy all 3 8 dyfa 294232 -60 31015
+waitlog \[zdy\] (all part=3|error) 120
+> zdy all 4 8 dyfa 294232 -60 31015
+waitlog \[zdy\] (all part=4|error) 120
+> zdy all 5 8 dyfa 294232 -60 31015
+waitlog \[zdy\] (all part=5|error) 120
+> zdy all 6 8 dyfa 294232 -60 31015
+waitlog \[zdy\] (all part=6|error) 120
+> zdy all 7 8 dyfa 294232 -60 31015
+waitlog \[zdy\] (all part=7|error) 120
+count \[zdy\] all part=\d dyed=[1-9]\d* soaped=[1-9]\d* bad=0 white_glass=0 not_placed=\d+ ground=0 == 8
+reject \[zdy\] (bad|white)
+look the 8 all lines: write down the sums of dyed, soaped and not_placed in the run doc; a later run must not dye or soap fewer
+> pbot remove dyfa
+> kill @e[type=minecraft:item,x=294231,y=-60,z=31015,distance=..60]
+> fill 294224 -60 31008 294239 -57 31023 minecraft:air
+> kill @e[type=minecraft:item,x=294231,y=-60,z=31015,distance=..60]
+> forceload remove 294224 31008 294239 31023
+reject (\[zdy\] (error|note no trader)|\[cdevtest\] .*(done=0|error=|placed=false)|Unknown (item|block|block type|entity)|Unknown or incomplete command|Incorrect argument for command|No player was found|no such bot|no such item|That position is not loaded)
+
+## DY-24 | Moss, rust, sand, flowers and dirt: soap cleans each of the listed pairs; shears and hoe where the list names them; glow ink and the two soap steps of glow wool; a shovel on sandy bricks
+@group A
+@commands every row of unclean_blocks.csv except the mossy waystone (DY-28), as an owned block where it is a reinforced one; then wool and carpet with glow ink, dye, soap, soap; sandy stone bricks with a shovel
+@pass pairs good=335 bad=0 with_tool=40 (295 with soap, 40 with a tool), 1 soap or 1 durability each, nothing on the ground; glow ink costs 1 each time; glow wool loses the color first, then the glow
+@fails a bad pair line names both blocks. 335 changes with the list: count rows without waystones plus rows with a tool
+@from step6_3d_results.md tests Tools and Look; dyeing.md DY-06 DY-09 DY-11 DY-13 DY-14 (glow ink only)
+@code development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/dyeing/UncleanBlocks.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/dyeing/DyeClicks.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/dyeing/ColorFamilies.java
+pace 0.4
+> forceload add 294240 31008 294255 31023
+sleep 3
+> pbot spawn dyfb 294244.5 -60 31016.5 minecraft:overworld survival
+waitlog \[starter-kit\] .* kit given to dyfb 30
+sleep 1
+> clear dyfb
+> effect clear dyfb
+> pbot pickup dyfb off
+> zdy pairs dyfb 294248 -60 31015
+waitlog \[zdy\] (pairs|error) 120
+> setblock 294244 -60 31012 minecraft:red_wool
+> setblock 294246 -60 31012 minecraft:red_carpet
+> setblock 294250 -60 31012 immersive_weathering:sandy_stone_bricks[sandiness=1]
+> zdy click dyfb minecraft:glow_ink_sac 294244 -60 31012 glow_ink_plus:glow_red_wool wool_ink
+> zdy click dyfb minecraft:blue_dye 294244 -60 31012 glow_ink_plus:glow_blue_wool wool_dye
+> zdy click dyfb supplementaries:soap 294244 -60 31012 glow_ink_plus:glow_white_wool wool_soap1
+> zdy click dyfb supplementaries:soap 294244 -60 31012 minecraft:white_wool wool_soap2
+> zdy click dyfb supplementaries:soap 294244 -60 31012 = wool_soap3
+> zdy click dyfb minecraft:glow_ink_sac 294246 -60 31012 glow_ink_plus:glow_red_carpet carpet_ink
+> zdy click dyfb minecraft:blue_dye 294246 -60 31012 glow_ink_plus:glow_blue_carpet carpet_dye
+> zdy click dyfb supplementaries:soap 294246 -60 31012 glow_ink_plus:glow_white_carpet carpet_soap1
+> zdy click dyfb supplementaries:soap 294246 -60 31012 minecraft:white_carpet carpet_soap2
+> zdy click dyfb supplementaries:soap 294246 -60 31012 = carpet_soap3
+> zdy click dyfb minecraft:iron_shovel 294250 -60 31012 = shovel1
+> execute if block 294250 -60 31012 immersive_weathering:sandy_stone_bricks[sandiness=0] run say DY24 one step down
+> zdy click dyfb minecraft:iron_shovel 294250 -60 31012 = shovel2
+expect \[zdy\] pairs good=335 bad=0 with_tool=40\b
+reject \[zdy\] bad pair
+count \[zdy\] click (wool|carpet)_\S+ ok=true .*ground=0 == 10
+expect \] DY24 one step down$
+expect \[zdy\] click shovel2 ok=\S+ block=minecraft:stone_bricks
+> pbot remove dyfb
+> kill @e[type=minecraft:item,x=294247,y=-60,z=31015,distance=..60]
+> fill 294240 -60 31008 294255 -57 31023 minecraft:air
+> kill @e[type=minecraft:item,x=294247,y=-60,z=31015,distance=..60]
+> forceload remove 294240 31008 294255 31023
+reject (\[zdy\] (error|note no trader)|\[cdevtest\] .*(done=0|error=|placed=false)|Unknown (item|block|block type|entity)|Unknown or incomplete command|Incorrect argument for command|No player was found|no such bot|no such item|That position is not loaded)
+
+## DY-25 | Banners and flags: plain ones take dye and soap in every form; one with a pattern takes neither and keeps its pattern
+@group A
+@commands a standing, wall and ceiling banner and a flag, all red without pattern, get blue dye and soap; a red standing banner and a red flag with a white stripe get both
+@pass plain: blue, then white, 1 item each; patterned: nothing changes, nothing used, Patterns still there
+@fails BlockSwap.ownColor and patterned; a banner that keeps its old color after the swap: the color is a field of its block entity
+@from step6_3d_results.md section 3 row Banners; dyeing.md DY-08
+@code development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/dyeing/BlockSwap.java
+pace 0.4
+> forceload add 294256 31008 294271 31023
+sleep 3
+> pbot spawn dyfc 294264.5 -60 31016.5 minecraft:overworld survival
+waitlog \[starter-kit\] .* kit given to dyfc 30
+sleep 1
+> clear dyfc
+> effect clear dyfc
+> pbot pickup dyfc off
+> setblock 294262 -60 31013 minecraft:stone
+> setblock 294265 -58 31012 minecraft:stone
+> setblock 294259 -60 31012 minecraft:red_banner
+> zdy click dyfc minecraft:blue_dye 294259 -60 31012 minecraft:blue_banner standing_dye
+> zdy click dyfc supplementaries:soap 294259 -60 31012 minecraft:white_banner standing_soap
+> setblock 294262 -60 31012 minecraft:red_wall_banner[facing=north]
+> zdy click dyfc minecraft:blue_dye 294262 -60 31012 minecraft:blue_wall_banner wall_dye
+> zdy click dyfc supplementaries:soap 294262 -60 31012 minecraft:white_wall_banner wall_soap
+> setblock 294265 -59 31012 supplementaries:ceiling_banner_red
+> zdy click dyfc minecraft:blue_dye 294265 -59 31012 supplementaries:ceiling_banner_blue ceiling_dye
+> zdy click dyfc supplementaries:soap 294265 -59 31012 supplementaries:ceiling_banner_white ceiling_soap
+> setblock 294268 -60 31012 supplementaries:flag_red
+> zdy click dyfc minecraft:blue_dye 294268 -60 31012 supplementaries:flag_blue flag_dye
+> zdy click dyfc supplementaries:soap 294268 -60 31012 supplementaries:flag_white flag_soap
+> setblock 294259 -60 31019 minecraft:red_banner{Patterns:[{Color:0,Pattern:"bs"}]}
+> zdy click dyfc minecraft:blue_dye 294259 -60 31019 = standing_pat_dye
+> zdy click dyfc supplementaries:soap 294259 -60 31019 = standing_pat_soap
+> data get block 294259 -60 31019 Patterns
+> setblock 294268 -60 31019 supplementaries:flag_red{Patterns:[{Color:0,Pattern:"bs"}]}
+> zdy click dyfc minecraft:blue_dye 294268 -60 31019 = flag_pat_dye
+> zdy click dyfc supplementaries:soap 294268 -60 31019 = flag_pat_soap
+> data get block 294268 -60 31019 Patterns
+count \[zdy\] click (standing|wall|ceiling|flag)_(pat_)?(dye|soap) ok=true .*ground=0 == 12
+count has the following block data: .*Pattern: "bs" == 2
+> pbot remove dyfc
+> kill @e[type=minecraft:item,x=294263,y=-60,z=31015,distance=..60]
+> fill 294256 -60 31008 294271 -57 31023 minecraft:air
+> kill @e[type=minecraft:item,x=294263,y=-60,z=31015,distance=..60]
+> forceload remove 294256 31008 294271 31023
+reject (\[zdy\] (error|note no trader)|\[cdevtest\] .*(done=0|error=|placed=false)|Unknown (item|block|block type|entity)|Unknown or incomplete command|Incorrect argument for command|No player was found|no such bot|no such item|That position is not loaded)
+
+## DY-26 | Families and own-color blocks that were only read: lamps, chiseled bricks, blueprints, boilers, neon, cauldrons, large pet beds; Rails, Pneumatic, framed target, turtle and fridge give their first look back with soap
+@group A
+@commands 9 blocks get blue dye and soap, a white gilded boiler also red and black dye, each washed off, the neon a color it does not have; a large pet bed one click of each; 11 blocks with a color of their own are placed, dyed by their mod, soaped twice; a dyed turtle gets a water bucket
+@pass the 9 as listed (glazed terracotta, blueprints and neon take no soap, the flower neither, the cauldron no dye); the pet bed changes all 4 parts; adapt lines dyed=true back=true used=1 again=0 same_block=true; the fridge has_color=false; the turtle still red after the water
+@fails blueprint: the plain block is the blue one, so soap there would mean blue; look at ColorFamilies when it changes. adapt dyed=false: the probe's hand did not reach that mod's own dye, a batch fault. back=false: the note line shows both states. again=1: soap is used on a clean block
+@from step6_3d_results.md test Adapters, section 3 rows marked read; dyeing.md DY-12
+@code development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/dyeing/ColorFamilies.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/dyeing/SoapAdapters.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/dyeing/DyeClicks.java
+pace 0.4
+> forceload add 294288 31008 294335 31023
+sleep 3
+> pbot spawn dyfd 294310.5 -60 31016.5 minecraft:overworld survival
+waitlog \[starter-kit\] .* kit given to dyfd 30
+sleep 1
+> clear dyfd
+> effect clear dyfd
+> pbot pickup dyfd off
+> setblock 294290 -60 31011 minecraft:red_glazed_terracotta
+> zdy click dyfd minecraft:blue_dye 294290 -60 31011 minecraft:blue_glazed_terracotta glazed_dye
+> zdy click dyfd supplementaries:soap 294290 -60 31011 = glazed_soap
+> setblock 294293 -60 31011 projectred_illumination:red_illumar_lamp
+> zdy click dyfd minecraft:blue_dye 294293 -60 31011 projectred_illumination:blue_illumar_lamp lamp_dye
+> zdy click dyfd supplementaries:soap 294293 -60 31011 projectred_illumination:white_illumar_lamp lamp_soap
+> setblock 294296 -60 31011 clayworks:chiseled_terracotta_bricks
+> zdy click dyfd minecraft:blue_dye 294296 -60 31011 clayworks:chiseled_blue_terracotta_bricks chiseled_dye
+> zdy click dyfd supplementaries:soap 294296 -60 31011 clayworks:chiseled_terracotta_bricks chiseled_soap
+> setblock 294299 -60 31011 create_dd:red_blueprint_block
+> zdy click dyfd minecraft:blue_dye 294299 -60 31011 create_dd:blueprint_block blueprint_dye
+> zdy click dyfd supplementaries:soap 294299 -60 31011 = blueprint_soap
+> setblock 294302 -60 31011 davebuildingmod:lime_gilded_boiler
+> zdy click dyfd minecraft:blue_dye 294302 -60 31011 davebuildingmod:blue_gilded_boiler boiler_dye
+> zdy click dyfd supplementaries:soap 294302 -60 31011 davebuildingmod:white_gilded_boiler boiler_soap
+> setblock 294305 -60 31011 dustrial_decor:red_neon_light
+> zdy click dyfd minecraft:blue_dye 294305 -60 31011 dustrial_decor:blue_neon_light neon_dye
+> zdy click dyfd supplementaries:soap 294305 -60 31011 = neon_soap
+> setblock 294308 -60 31011 botania:red_mystical_flower
+> zdy click dyfd minecraft:blue_dye 294308 -60 31011 = flower_dye
+> zdy click dyfd supplementaries:soap 294308 -60 31011 = flower_soap
+> setblock 294311 -60 31011 colored_water:red_water_cauldron
+> zdy click dyfd minecraft:blue_dye 294311 -60 31011 = cauldron_dye
+> zdy click dyfd supplementaries:soap 294311 -60 31011 minecraft:water_cauldron cauldron_soap
+> setblock 294314 -60 31011 domesticationinnovation:pet_bed_red
+> zdy click dyfd minecraft:blue_dye 294314 -60 31011 domesticationinnovation:pet_bed_blue petbed_dye
+> zdy click dyfd supplementaries:soap 294314 -60 31011 domesticationinnovation:pet_bed_white petbed_soap
+> setblock 294320 -60 31011 davebuildingmod:white_gilded_boiler
+> setblock 294323 -60 31011 dustrial_decor:blue_neon_light
+# Dave's Building spells the red and black one "guilded"
+> zdy click dyfd minecraft:red_dye 294320 -60 31011 davebuildingmod:red_guilded_boiler boiler_red
+> zdy click dyfd supplementaries:soap 294320 -60 31011 davebuildingmod:white_gilded_boiler boiler_red_soap
+> zdy click dyfd minecraft:black_dye 294320 -60 31011 davebuildingmod:black_guilded_boiler boiler_black
+> zdy click dyfd supplementaries:soap 294320 -60 31011 davebuildingmod:white_gilded_boiler boiler_black_soap
+> zdy click dyfd minecraft:lime_dye 294323 -60 31011 = neon_no_lime
+> zdy place dyfd creativecompat:large_pet_bed_red 294328 -60 31011
+> zdy click dyfd minecraft:blue_dye 294328 -60 31011 creativecompat:large_pet_bed_blue large_dye
+> zdy count large 294328 -60 31011 creativecompat:large_pet_bed_blue
+> zdy click dyfd supplementaries:soap 294328 -60 31011 creativecompat:large_pet_bed_white large_soap
+> zdy count large 294328 -60 31011 creativecompat:large_pet_bed_white
+> zdy adapt railways:smokestack_long dyfd 294290 -60 31020
+# the diesel stack has no color in Steam 'n' Rails: a dye click only switches it on and off
+> zdy adapt railways:buffer dyfd 294298 -60 31020
+> zdy adapt railways:small_buffer dyfd 294302 -60 31020
+> zdy adapt railways:big_buffer dyfd 294306 -60 31020
+> zdy adapt railways:headstock dyfd 294310 -60 31020
+> zdy adapt railways:copycat_headstock dyfd 294314 -60 31020
+> zdy adapt pneumaticcraft:pneumatic_door dyfd 294318 -60 31020
+> zdy adapt pneumaticcraft:aphorism_tile dyfd 294322 -60 31020
+> zdy adapt framedblocks:framed_target dyfd 294326 -60 31020
+> zdy adapt computercraft:turtle_normal dyfd 294330 -60 31020
+> zdy adapt cookingforblockheads:fridge dyfd 294334 -60 31020
+> execute if block 294334 -60 31020 cookingforblockheads:fridge[has_color=false] run say DY26 fridge plain
+> zdy click dyfd minecraft:red_dye 294330 -60 31020 = turtle_dye
+> data get block 294330 -60 31020 Color
+> zdy click dyfd minecraft:water_bucket 294330 -60 31020 = turtle_water
+> data get block 294330 -60 31020 Color
+count \[zdy\] click (?!turtle)\S+ ok=true .*ground=0 == 25
+count \[zdy\] count large parts=4 all=true == 2
+expect \[zdy\] adapt railways:smokestack_long dyed=true back=true used=1 again=0 same_block=true
+expect \[zdy\] adapt railways:buffer dyed=true back=true used=1 again=0 same_block=true
+expect \[zdy\] adapt railways:small_buffer dyed=true back=true used=1 again=0 same_block=true
+expect \[zdy\] adapt railways:big_buffer dyed=true back=true used=1 again=0 same_block=true
+expect \[zdy\] adapt railways:headstock dyed=true back=true used=1 again=0 same_block=true
+expect \[zdy\] adapt railways:copycat_headstock dyed=true back=true used=1 again=0 same_block=true
+expect \[zdy\] adapt pneumaticcraft:pneumatic_door dyed=true back=true used=1 again=0 same_block=true
+expect \[zdy\] adapt pneumaticcraft:aphorism_tile dyed=true back=true used=1 again=0 same_block=true
+expect \[zdy\] adapt framedblocks:framed_target dyed=true back=true used=1 again=0 same_block=true
+expect \[zdy\] adapt computercraft:turtle_normal dyed=true back=true used=1 again=0 same_block=true
+expect \[zdy\] adapt cookingforblockheads:fridge dyed=true back=\S+ used=1 again=0 same_block=true
+expect \] DY26 fridge plain$
+count has the following block data: \d+ == 2
+> pbot remove dyfd
+> kill @e[type=minecraft:item,x=294311,y=-60,z=31015,distance=..60]
+> fill 294288 -60 31008 294319 -57 31023 minecraft:air
+> fill 294320 -60 31008 294335 -57 31023 minecraft:air
+> kill @e[type=minecraft:item,x=294311,y=-60,z=31015,distance=..60]
+> forceload remove 294288 31008 294335 31023
+reject (\[zdy\] (error|note no trader)|\[cdevtest\] .*(done=0|error=|placed=false)|Unknown (item|block|block type|entity)|Unknown or incomplete command|Incorrect argument for command|No player was found|no such bot|no such item|That position is not loaded)
+
+## DY-27 | Soap on animals: an own wolf's, cat's and shiba's collar goes back to red, a sheep to white; a stranger's pet stays
+@group A
+@commands blue collars on a wolf, a cat and a shiba, tamed by bot 1; bot 2 uses soap on each, then bot 1 twice; bot 2 soaps a red sheep twice
+@pass stranger: blue, used=0; owner: red, used=1, the second time used=0; sheep: white, used=1, then used=0
+@fails DyeClicks.onMob and redCollar. used above 1: Supplementaries answers the same click too
+@from step6_3d_results.md test Pets
+@code development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/dyeing/DyeClicks.java
+pace 0.4
+> forceload add 294336 31008 294351 31023
+sleep 3
+> pbot spawn dypa 294340.5 -60 31010.5 minecraft:overworld survival
+waitlog \[starter-kit\] .* kit given to dypa 30
+sleep 1
+> clear dypa
+> effect clear dypa
+> pbot pickup dypa off
+> pbot spawn dypb 294342.5 -60 31010.5 minecraft:overworld survival
+waitlog \[starter-kit\] .* kit given to dypb 30
+sleep 1
+> clear dypb
+> effect clear dypb
+> pbot pickup dypb off
+> summon minecraft:wolf 294340.5 -60 31015.5 {Tags:["dy27_wolf"],NoAI:1b,PersistenceRequired:1b,CollarColor:11b}
+> summon cozys-improved-cats:improved_cat 294343.5 -60 31015.5 {Tags:["dy27_cat"],NoAI:1b,PersistenceRequired:1b,CollarColor:11b}
+> summon quark:shiba 294346.5 -60 31015.5 {Tags:["dy27_shiba"],NoAI:1b,PersistenceRequired:1b,CollarColor:11b}
+> summon minecraft:sheep 294349.5 -60 31015.5 {Tags:["dy27_sheep"],NoAI:1b,PersistenceRequired:1b,Color:14b}
+sleep 1
+> zdy tame dypa dy27_wolf
+> zdy collar dypa dy27_wolf wolf_start
+> zdy soapmob dypb dy27_wolf wolf_stranger
+> zdy soapmob dypa dy27_wolf wolf_own
+> zdy soapmob dypa dy27_wolf wolf_again
+> zdy tame dypa dy27_cat
+> zdy collar dypa dy27_cat cat_start
+> zdy soapmob dypb dy27_cat cat_stranger
+> zdy soapmob dypa dy27_cat cat_own
+> zdy soapmob dypa dy27_cat cat_again
+> zdy tame dypa dy27_shiba
+> zdy collar dypa dy27_shiba shiba_start
+> zdy soapmob dypb dy27_shiba shiba_stranger
+> zdy soapmob dypa dy27_shiba shiba_own
+> zdy soapmob dypa dy27_shiba shiba_again
+> zdy soapmob dypb dy27_sheep sheep_1
+> zdy soapmob dypb dy27_sheep sheep_2
+expect \[zdy\] collar wolf_start color=blue$
+expect \[zdy\] collar wolf_stranger color=blue used=0$
+expect \[zdy\] collar wolf_own color=red used=1$
+expect \[zdy\] collar wolf_again color=red used=0$
+expect \[zdy\] collar cat_start color=blue$
+expect \[zdy\] collar cat_stranger color=blue used=0$
+expect \[zdy\] collar cat_own color=red used=1$
+expect \[zdy\] collar cat_again color=red used=0$
+expect \[zdy\] collar shiba_start color=blue$
+expect \[zdy\] collar shiba_stranger color=blue used=0$
+expect \[zdy\] collar shiba_own color=red used=1$
+expect \[zdy\] collar shiba_again color=red used=0$
+expect \[zdy\] collar sheep_1 color=white used=1$
+expect \[zdy\] collar sheep_2 color=white used=0$
+> kill @e[tag=dy27_wolf]
+> kill @e[tag=dy27_cat]
+> kill @e[tag=dy27_shiba]
+> kill @e[tag=dy27_sheep]
+> pbot remove dypa
+> pbot remove dypb
+> kill @e[type=minecraft:item,x=294343,y=-60,z=31015,distance=..60]
+> fill 294336 -60 31008 294351 -57 31023 minecraft:air
+> kill @e[type=minecraft:item,x=294343,y=-60,z=31015,distance=..60]
+> forceload remove 294336 31008 294351 31023
+reject (\[zdy\] (error|note no trader)|\[cdevtest\] .*(done=0|error=|placed=false)|Unknown (item|block|block type|entity)|Unknown or incomplete command|Incorrect argument for command|No player was found|no such bot|no such item|That position is not loaded)
+
+## DY-28 | A dyed sharestone links to its new color and keeps name, id and owner, also after a reload; a mossy waystone soaped from either half stays the same waystone
+@group A
+@commands two sharestones, a plain and a red one, get names; red dye on the plain one, blue on its upper half, area unloaded and loaded, soap; the list of each color is read after every step; two named mossy waystones get soap on the lower and on the upper half
+@pass dyStoneA is listed under red, then blue, then plain, and only there; both halves show the same type, name, id and owner before and after; the waystones are waystones:waystone on both halves with name and id as before
+@fails type wrong or listed twice: SwapExtras.after. valid=false: the record was dropped with the old block. Only one half changed: BlockParts
+@from step6_3d_results.md test Sharestone; dyeing.md 2
+@code development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/dyeing/SwapExtras.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/dyeing/BlockParts.java
+pace 0.4
+> forceload add 294352 31008 294383 31023
+sleep 3
+> pbot spawn dysa 294366.5 -60 31016.5 minecraft:overworld survival
+waitlog \[starter-kit\] .* kit given to dysa 30
+sleep 1
+> clear dysa
+> effect clear dysa
+> pbot pickup dysa off
+> zdy place dysa waystones:sharestone 294356 -60 31012
+> zdy place dysa waystones:red_sharestone 294360 -60 31012
+> zdy place dysa waystones:mossy_waystone 294364 -60 31012
+> zdy place dysa waystones:mossy_waystone 294368 -60 31012
+> zdy name 294356 -60 31012 dyStoneA
+> zdy name 294360 -60 31012 dyStoneB
+> zdy name 294364 -60 31012 dyMossLow
+> zdy name 294368 -60 31012 dyMossHigh
+> zdy stone 294356 -60 31012 start
+capture A \[zdy\] stone start half=0 .* id=(\S+) owner=(\S+) at=
+> zdy stone 294364 -60 31012 mlow
+capture L \[zdy\] stone mlow half=0 .* id=(\S+) owner=
+> zdy stone 294368 -60 31012 mhigh
+capture H \[zdy\] stone mhigh half=0 .* id=(\S+) owner=
+> zdy links red red0
+> zdy click dysa minecraft:red_dye 294356 -60 31012 waystones:red_sharestone to_red
+> zdy links red red1
+> zdy links plain plain1
+> zdy click dysa minecraft:blue_dye 294356 -59 31012 waystones:blue_sharestone to_blue
+> zdy links red red2
+> zdy links blue blue2
+# save and load the area again
+> tp dysa 295000 -60 31600
+> forceload remove 294352 31008 294383 31023
+sleep 60
+> data get block 294366 -61 31012
+expect That position is not loaded
+> forceload add 294352 31008 294383 31023
+sleep 4
+> tp dysa 294366 -60 31010
+sleep 1
+> zdy stone 294356 -60 31012 {A1}_{A2}
+> zdy links blue blue3
+> zdy click dysa supplementaries:soap 294356 -60 31012 waystones:sharestone to_plain
+> zdy links plain plain4
+> zdy links blue blue4
+> zdy stone 294356 -60 31012 {A1}_{A2}
+> zdy click dysa supplementaries:soap 294364 -60 31012 waystones:waystone moss_low
+> zdy stone 294364 -60 31012 low_{L1}
+> zdy click dysa supplementaries:soap 294368 -59 31012 waystones:waystone moss_high
+> zdy stone 294368 -60 31012 high_{H1}
+count \[zdy\] click (to_red|to_blue|to_plain|moss_low|moss_high) ok=true .*ground=0 == 5
+expect \[zdy\] links red0 n=\d+ (?!.*dyStoneA)
+expect \[zdy\] links red0 n=\d+ .*\bdyStoneB\b
+expect \[zdy\] links red1 n=\d+ .*\bdyStoneA\b
+expect \[zdy\] links red1 n=\d+ .*\bdyStoneB\b
+expect \[zdy\] links plain1 n=\d+ (?!.*dyStoneA)
+expect \[zdy\] links plain1 n=\d+ (?!.*dyStoneB)
+expect \[zdy\] links red2 n=\d+ (?!.*dyStoneA)
+expect \[zdy\] links red2 n=\d+ .*\bdyStoneB\b
+expect \[zdy\] links blue2 n=\d+ .*\bdyStoneA\b
+expect \[zdy\] links blue2 n=\d+ (?!.*dyStoneB)
+expect \[zdy\] links blue3 n=\d+ .*\bdyStoneA\b
+expect \[zdy\] links blue3 n=\d+ (?!.*dyStoneB)
+expect \[zdy\] links plain4 n=\d+ .*\bdyStoneA\b
+expect \[zdy\] links plain4 n=\d+ (?!.*dyStoneB)
+expect \[zdy\] links blue4 n=\d+ (?!.*dyStoneA)
+expect \[zdy\] links blue4 n=\d+ (?!.*dyStoneB)
+count \[zdy\] stone ([0-9a-f-]+)_(\S+) half=\d block=waystones:blue_sharestone valid=true type=waystones:blue_sharestone name=dyStoneA id=\1 owner=\2 at=294356, -60, 31012 == 2
+count \[zdy\] stone ([0-9a-f-]+)_(\S+) half=\d block=waystones:sharestone valid=true type=waystones:sharestone name=dyStoneA id=\1 owner=\2 at=294356, -60, 31012 == 2
+count \[zdy\] stone low_(\S+) half=\d block=waystones:waystone valid=true type=waystones:waystone name=dyMossLow id=\1 owner= == 2
+count \[zdy\] stone high_(\S+) half=\d block=waystones:waystone valid=true type=waystones:waystone name=dyMossHigh id=\1 owner= == 2
+> zdy brk sack dysa 294356 -60 31012 s1
+> zdy brk sack dysa 294360 -60 31012 s2
+> zdy brk sack dysa 294364 -60 31012 s3
+> zdy brk sack dysa 294368 -60 31012 s4
+> zdy links plain plain5
+expect \[zdy\] links plain5 n=\d+ (?!.*dyStoneA)
+> pbot remove dysa
+> kill @e[type=minecraft:item,x=294367,y=-60,z=31015,distance=..60]
+> fill 294352 -60 31008 294383 -57 31023 minecraft:air
+> kill @e[type=minecraft:item,x=294367,y=-60,z=31015,distance=..60]
+> forceload remove 294352 31008 294383 31023
+reject (\[zdy\] (error|note no trader)|\[cdevtest\] .*(done=0|error=|placed=false)|Unknown (item|block|block type|entity)|Unknown or incomplete command|Incorrect argument for command|No player was found|no such bot|no such item)

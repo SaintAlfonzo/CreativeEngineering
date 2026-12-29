@@ -1,0 +1,303 @@
+# SPDX-License-Identifier: GPL-3.0-only
+# 1.4.0 build, step 9 draft (2026-12-28): client rows of build step 6 part 3a (Creative Equipment), shared launch (full pack, void
+# capture world). Own platforms at y 119, x 100384 to 100591 in steps of 48, z 0 to 15. The other half is i_equipment_server.qb.
+# No row has run.
+
+@@section 1
+@@title 1.4.0 step 6 part 3a: grindstone name box, click repair, dragon gear tooltips, armor bar, storage pot skin
+@@family client/screens/gear
+@@feature gear_tuning
+@@phase client
+@@date 2026-12-28
+@@reviewed 2026-12-28
+@@jars creativeequipment creativecommon creativedevtools
+@@sources feature_writeup/todo/build_1_4_0/step6_3a_results.md
+@@code development/creativeEquipment/src/main
+
+## CQ-GR-58 | Grindstone name box: place, typing a name with "e", sword renamed with its enchantment; without a name as before
+@group client
+@client true
+@commands the screen empty, with one Sharpness sword, with the name "Eel Edge" typed and the key E pressed, the result taken; a second sword without a name; two plain swords
+@pass text: E does not close the screen while the box has the focus and does without it; the renamed sword keeps Sharpness and gives 0 experience, the other loses it and gives some; LOOK: the box
+@fails GrindstoneNameBox (onKey, sameItem resets the text), the name packet; no EditBox: the event listener
+@from step6_3a_results.md tests 15, 16, 18
+@code development/creativeEquipment/src/main/java/com/SaintAlfonzo/creativeequipment/gear/client/GrindstoneNameBox.java development/creativeEquipment/src/main/java/com/SaintAlfonzo/creativeequipment/gear/GrindstoneRename.java
+do [{"screen": "close"}, {"wait": 3}]
+do {"macro": "clean_shot"}
+> season set MID_SPRING
+> time set noon
+> gamemode creative @s
+> effect clear @s
+> clear @s
+> forceload add 100384 0 100399 15
+do {"wait": 20}
+> fill 100384 120 0 100399 127 15 minecraft:air
+> fill 100384 119 0 100399 119 15 minecraft:grass_block
+> tp @s 100392.5 120 1.5 0 0
+do {"wait": "chunks"}
+> gamemode survival @s
+> setblock 100392 120 5 minecraft:grindstone[face=floor,facing=north]
+do {"look": {"from": "100392.5 121.6 3.2", "at": "100392.5 120.6 5.5"}}
+do {"wait": 10}
+do {"target": true, "expect": "block minecraft:grindstone"}
+> experience set @s 0 levels
+> experience set @s 0 points
+> item replace entity @s hotbar.0 with minecraft:iron_sword{Damage:200,Enchantments:[{id:"minecraft:sharpness",lvl:3s}]}
+> item replace entity @s hotbar.1 with minecraft:iron_sword{Damage:200,Enchantments:[{id:"minecraft:sharpness",lvl:3s}]}
+do [{"use": "block"}, {"wait": 10}, {"assert_screen": "GrindstoneScreen"}]
+shot name_box_empty
+do [{"click_slot": 30, "shift": true}, {"wait": 5}, {"slot_item": 0, "expect": "minecraft:iron_sword x1"}, {"widgets": true}]
+shot name_box_one_item
+do [{"type_into": {"class": "EditBox", "n": 0}, "text": "Eel Edge", "clear": true}, {"wait": 5}, {"press": "e"}, {"wait": 5}, {"assert_screen": "GrindstoneScreen"}, {"widgets": true}, {"slot_item": 2, "expect": "Eel Edge"}, {"slot_item": 2, "expect": "sharpness"}]
+expect READ widgets \d+ EditBox "Item name" \d+ \d+ 80 12 value "Eel Edge"
+shot name_box_typed
+do [{"click_slot": 2, "shift": true}, {"wait": 5}, {"slot_item": 0, "expect": "empty"}, {"press": "escape"}, {"wait": 30}, {"assert_screen": "none"}]
+> experience query @s points
+> data get entity @s Inventory
+expect Eel Edge
+expect has 0 experience points
+do [{"use": "block"}, {"wait": 10}, {"assert_screen": "GrindstoneScreen"}]
+do [{"click_slot": 31, "shift": true}, {"wait": 5}, {"slot_item": 2, "reject": "sharpness"}, {"click_slot": 2, "shift": true}, {"wait": 5}, {"press": "e"}, {"wait": 40}, {"assert_screen": "none"}]
+> experience query @s points
+expect has [1-9]\d* experience points
+> clear @s
+> item replace entity @s hotbar.0 with minecraft:iron_sword{Damage:200}
+> item replace entity @s hotbar.1 with minecraft:iron_sword{Damage:200}
+do [{"use": "block"}, {"wait": 10}, {"assert_screen": "GrindstoneScreen"}]
+do [{"click_slot": 30, "shift": true}, {"wait": 3}, {"click_slot": 31, "shift": true}, {"wait": 5}, {"slot_item": 1, "expect": "minecraft:iron_sword"}]
+shot name_box_two_items
+do [{"screen": "close"}, {"wait": 5}]
+look name_box_empty and name_box_two_items: no box; name_box_one_item: the box with "Iron Sword" below the result slot, over no slot, arrow or label, in the style of the pack's GUI; name_box_typed: "Eel Edge" in the box, the sword in the result slot
+> gamemode creative @s
+> effect clear @s
+> clear @s
+> fill 100384 119 0 100399 127 15 minecraft:air
+> forceload remove 100384 0 100399 15
+do {"macro": "clean_shot_end"}
+reject (Unknown (item|block|block type|entity|or incomplete command)|Incorrect argument for command|That position is not loaded|No player was found)
+
+## CQ-GR-59 | Grindstone clicks as a player: refusal message, one ingot, wooden sword with planks only by the gamerule and no plank placed; JEI page
+@group client
+@client true
+@commands sneak and use with a worn Sharpness sword, an iron sword with ingots, and with the gamerule on a wooden sword with planks; the JEI information page of the grindstone
+@pass text: Sharpness sword and ingots unchanged; iron sword 249 -> 142 used; wooden sword 58 -> 35 with one plank used and none placed; LOOK: the message, the page
+@fails GrindstoneRepair (client half: clientRepairsAll, a click predicted another way places the plank); jei_grindstone.js
+@from step6_3a_results.md tests 11 to 13; tooltips #26
+@code development/creativeEquipment/src/main/java/com/SaintAlfonzo/creativeequipment/gear/GrindstoneRepair.java kubejs/assets/creativeequipment/kubejs/jei_grindstone.js
+do [{"screen": "close"}, {"wait": 3}]
+do {"macro": "clean_shot"}
+> season set MID_SPRING
+> time set noon
+> gamemode creative @s
+> effect clear @s
+> clear @s
+> forceload add 100432 0 100447 15
+do {"wait": 20}
+> fill 100432 120 0 100447 127 15 minecraft:air
+> fill 100432 119 0 100447 119 15 minecraft:grass_block
+> tp @s 100440.5 120 1.5 0 0
+do {"wait": "chunks"}
+> gamemode survival @s
+> setblock 100440 120 5 minecraft:grindstone[face=floor,facing=north]
+do {"look": {"from": "100440.5 121.6 3.2", "at": "100440.5 120.6 5.5"}}
+do {"wait": 10}
+do {"target": true, "expect": "block minecraft:grindstone"}
+> gamerule grindstoneRepairsAll false
+do {"slot": 0}
+do {"wait": 3}
+> item replace entity @s weapon.mainhand with minecraft:iron_sword{Damage:249,Enchantments:[{id:"minecraft:sharpness",lvl:3s}]}
+> item replace entity @s weapon.offhand with minecraft:iron_ingot 4
+do {"wait": 3}
+do [{"walk": 4, "keys": "sneak use"}, {"wait": 2}]
+shot enchanted_refused
+do {"held": true}
+expect READ held main minecraft:iron_sword x1 off minecraft:iron_ingot x4
+> data get entity @s SelectedItem.tag.Damage
+expect following entity data: 249\b
+> item replace entity @s weapon.mainhand with minecraft:iron_sword{Damage:249}
+do [{"walk": 4, "keys": "sneak use"}, {"wait": 10}]
+> data get entity @s SelectedItem.tag.Damage
+expect following entity data: 142\b
+> gamerule grindstoneRepairsAll true
+> item replace entity @s weapon.mainhand with minecraft:wooden_sword{Damage:58}
+> item replace entity @s weapon.offhand with minecraft:oak_planks 4
+do [{"walk": 4, "keys": "sneak use"}, {"wait": 10}]
+> data get entity @s SelectedItem.tag.Damage
+expect following entity data: 35\b
+do {"held": true}
+expect READ held main minecraft:wooden_sword x1 off minecraft:oak_planks x3
+> execute if block 100440 121 5 minecraft:air if block 100440 120 4 minecraft:air run say GR59 NO-PLANK
+expect \] GR59 NO-PLANK
+> gamerule grindstoneRepairsAll false
+do [{"screen": "jei_recipes:minecraft:grindstone"}, {"wait": 5}, {"jei_tab": "jei:information"}, {"wait": 5}]
+shot jei_grindstone
+do [{"screen": "close"}, {"wait": 3}]
+look enchanted_refused: "Grind off enchantments first" above the hotbar, no screen open
+look jei_grindstone: the five sentences (click repair, ingots, enchantments, deployer, renaming), none cut off
+> gamemode creative @s
+> effect clear @s
+> clear @s
+> fill 100432 119 0 100447 127 15 minecraft:air
+> forceload remove 100432 0 100447 15
+do {"macro": "clean_shot_end"}
+reject (Unknown (item|block|block type|entity|or incomplete command)|Incorrect argument for command|That position is not loaded|No player was found)
+
+## CQ-GT-318 | JEI tooltips: dragon trident 18, epic names, horse armor +15, tooth knife 6.5, echo sword and felsic pickaxe effects
+@group client
+@client true
+@family client/tooltips/gear
+@commands JEI hover of seven items
+@pass text: 18 and 6.5 Attack Damage, the four echo effects once each; LOOK: colors, +15, layout
+@fails DragonSpecials.tridentMeleeBonus, tune_tools.js rarity, EchoSwordTooltipMixin (effects listed twice)
+@from step6_3a_results.md test 8; sections 3 and 4
+@code development/creativeEquipment/src/main/java/com/SaintAlfonzo/creativeequipment/gear/DragonSpecials.java development/creativeEquipment/src/main/resources/kubejs_startup/creativeequipment/func/tune_tools.js
+do [{"screen": "close"}, {"wait": 3}]
+do {"macro": "clean_shot"}
+> season set MID_SPRING
+> time set noon
+> gamemode creative @s
+> effect clear @s
+> clear @s
+> forceload add 100480 0 100495 15
+do {"wait": 20}
+> fill 100480 120 0 100495 127 15 minecraft:air
+> fill 100480 119 0 100495 119 15 minecraft:grass_block
+> tp @s 100488.5 120 1.5 0 0
+do {"wait": "chunks"}
+> gamemode survival @s
+do {"wait": "jei"}
+do [{"screen": "inventory"}, {"wait": 10}]
+do [{"jei_search": "dragon trident", "expect": "n [1-9]"}, {"wait": 10}, {"hover": {"jei": "dragonloot:dragon_trident"}}, {"wait": 5}, {"tooltip_text": "jei", "expect": "18 Attack Damage"}]
+shot tip_trident
+do [{"jei_search": "dragon bow", "expect": "n [1-9]"}, {"wait": 10}, {"hover": {"jei": "dragonloot:dragon_bow"}}, {"wait": 5}, {"tooltip_text": "jei", "expect": "Dragon Bow"}]
+shot tip_bow
+do [{"jei_search": "dragon crossbow", "expect": "n [1-9]"}, {"wait": 10}, {"hover": {"jei": "dragonloot:dragon_crossbow"}}, {"wait": 5}, {"tooltip_text": "jei", "expect": "Dragon Crossbow"}]
+shot tip_crossbow
+do [{"jei_search": "dragon horse armor", "expect": "n [1-9]"}, {"wait": 10}, {"hover": {"jei": "dragonloot:dragon_horse_armor"}}, {"wait": 5}, {"tooltip_text": "jei", "expect": "15"}]
+shot tip_horse_armor
+do [{"jei_search": "dragon tooth knife", "expect": "n [1-9]"}, {"wait": 10}, {"hover": {"jei": "ends_delight:dragon_tooth_knife"}}, {"wait": 5}, {"tooltip_text": "jei", "expect": "6\\.5 Attack Damage"}]
+shot tip_tooth_knife
+do [{"jei_search": "felsic pickaxe", "expect": "n [1-9]"}, {"wait": 10}, {"hover": {"jei": "felsic_gear:felsic_pickaxe"}}, {"wait": 5}, {"tooltip_text": "jei", "expect": "Haste"}]
+shot tip_felsic_pickaxe
+do [{"jei_search": "echo sword", "expect": "n [1-9]"}, {"wait": 10}, {"hover": {"jei": "create_deep_dark:echo_sword"}}, {"wait": 5}, {"tooltip_text": "jei", "expect": "Weakness"}, {"tooltip_text": "jei", "expect": "Darkness"}, {"tooltip_text": "jei", "expect": "Blindness"}, {"tooltip_text": "jei", "expect": "Slowness"}]
+shot tip_echo_sword
+count READ tooltip_text create_deep_dark:echo_sword \d+: .*Weakness == 4
+do {"jei_search": ""}
+do [{"screen": "close"}, {"wait": 3}]
+look tip_trident, tip_bow, tip_crossbow, tip_horse_armor, tip_tooth_knife: the name in the epic color; the horse armor line reads +15; tip_tooth_knife says that its damage is magic or ignores armor, if a line exists
+look tip_echo_sword: one "On hit" block with Weakness II (5 sec.), Darkness (5 sec.), Blindness (5 sec.), Slowness II (3 sec.), no second list of Create: Deep Dark; tip_felsic_pickaxe: Haste while held, with the crouching line
+> gamemode creative @s
+> effect clear @s
+> clear @s
+> fill 100480 119 0 100495 127 15 minecraft:air
+> forceload remove 100480 0 100495 15
+do {"macro": "clean_shot_end"}
+reject (Unknown (item|block|block type|entity|or incomplete command)|Incorrect argument for command|That position is not loaded|No player was found)
+
+## CQ-GT-319 | Armor bar: 20, 25 and 41 points: the lower rows are full, the rest stands above
+@group client
+@client true
+@family client/world/gear
+@commands diamond armor (20), 5 points more, dragon armor plus 1 (41), then creative mode
+@pass text: 20 and 41 points; LOOK: rows as the look line says
+@fails ArmorBarRendererFirstRowMixin, ArmorOverflowRenderer; at 25 no half icon although the points are there: Detail Armor Bar may draw worn pieces only (then read the 41 shot as 40)
+@from step6_3a_results.md test 20; interface #27
+@code development/creativeEquipment/src/main/java/com/SaintAlfonzo/creativeequipment/compat/ArmorOverflowRenderer.java development/creativeEquipment/src/main/java/com/SaintAlfonzo/creativeequipment/mixin/ArmorBarRendererFirstRowMixin.java
+do [{"screen": "close"}, {"wait": 3}]
+do {"macro": "clean_shot"}
+> season set MID_SPRING
+> time set noon
+> gamemode creative @s
+> effect clear @s
+> clear @s
+> forceload add 100528 0 100543 15
+do {"wait": 20}
+> fill 100528 120 0 100543 127 15 minecraft:air
+> fill 100528 119 0 100543 119 15 minecraft:grass_block
+> tp @s 100536.5 120 1.5 0 0
+do {"wait": "chunks"}
+> gamemode survival @s
+> item replace entity @s armor.head with minecraft:diamond_helmet
+> item replace entity @s armor.chest with minecraft:diamond_chestplate
+> item replace entity @s armor.legs with minecraft:diamond_leggings
+> item replace entity @s armor.feet with minecraft:diamond_boots
+do {"wait": 10}
+> attribute @s minecraft:generic.armor get
+expect generic\.armor get -> 20
+shot armor_20
+> attribute @s minecraft:generic.armor base set 5
+do {"wait": 10}
+shot armor_25
+> item replace entity @s armor.head with dragonloot:dragon_helmet
+> item replace entity @s armor.chest with dragonloot:dragon_chestplate
+> item replace entity @s armor.legs with dragonloot:dragon_leggings
+> item replace entity @s armor.feet with dragonloot:dragon_boots
+> attribute @s minecraft:generic.armor base set 1
+do {"wait": 10}
+> attribute @s minecraft:generic.armor get
+expect generic\.armor get -> 41
+shot armor_41
+> gamemode creative @s
+do {"wait": 5}
+shot armor_creative
+> attribute @s minecraft:generic.armor base set 0
+look armor_20: one row of 10 icons; armor_25: the lower row full, 2.5 icons above it (three icons, the last half); armor_41: two full rows and half an icon on a third; no small marks beside the bar, no row over the hearts or the air bar; armor_creative: no armor bar
+> gamemode creative @s
+> effect clear @s
+> clear @s
+> fill 100528 119 0 100543 127 15 minecraft:air
+> forceload remove 100528 0 100543 15
+do {"macro": "clean_shot_end"}
+reject (Unknown (item|block|block type|entity|or incomplete command)|Incorrect argument for command|That position is not loaded|No player was found)
+
+## CQ-BP-06 | Backpack with the storage pot skin: held, placed beside a real pot, opened
+@group client
+@client true
+@family client/world/gear
+@feature backpack_skins
+@commands a backpack with the skin tag in the hand, placed, compared with a Storage Pot, opened
+@pass text: the placed block keeps the skin; LOOK: an empty pot in the hand and on the ground, the screen opens. Contents do not show: known
+@fails BackpackSkinBakedModelMixin, BackpackSkinItemRendererMixin; an empty shot: the pot is drawn by a renderer only
+@from step6_3a_results.md test 21; items/storage-and-item-loss #11
+@code kubejs/data/creativeequipment/kubejs/other/backpack_skins.js development/creativeEquipment/src/main/java/com/SaintAlfonzo/creativeequipment/mixin
+do [{"screen": "close"}, {"wait": 3}]
+do {"macro": "clean_shot"}
+> season set MID_SPRING
+> time set noon
+> gamemode creative @s
+> effect clear @s
+> clear @s
+> forceload add 100576 0 100591 15
+do {"wait": 20}
+> fill 100576 120 0 100591 127 15 minecraft:air
+> fill 100576 119 0 100591 119 15 minecraft:grass_block
+> tp @s 100584.5 120 1.5 0 0
+do {"wait": "chunks"}
+> gamemode creative @s
+> setblock 100579 120 6 vinery:storage_pot
+> item replace entity @s hotbar.0 with sophisticatedbackpacks:backpack{CESkin:"vinery:storage_pot"}
+do {"slot": 0}
+do {"look": {"from": "100583.5 121.6 3.0", "at": "100583.5 119.9 6.5"}}
+do {"wait": 20}
+shot pot_held
+do [{"use": "block"}, {"wait": 20}]
+> data get block 100583 120 6
+expect (?P<SETUP_placed>following block data: .*sophisticatedbackpacks:backpack)
+expect following block data: .*CESkin: "vinery:storage_pot"
+> clear @s
+do {"look": {"from": "100581.5 122.0 2.5", "at": "100581.5 120.4 6.5"}}
+do {"wait": 20}
+shot pot_placed_beside_a_pot hide=hand,crosshair
+do {"look": {"from": "100583.5 121.6 3.5", "at": "100583.5 120.4 6.5"}}
+do {"wait": 10}
+do [{"use": "block"}, {"wait": 10}]
+shot pot_open
+do [{"screen": "close"}, {"wait": 3}]
+look pot_held: a storage pot in the hand and the hotbar, not a backpack and not nothing; pot_placed_beside_a_pot: right the backpack, left a real storage pot: the same empty pot; pot_open: the backpack screen opens
+> gamemode creative @s
+> effect clear @s
+> clear @s
+> fill 100576 119 0 100591 127 15 minecraft:air
+> forceload remove 100576 0 100591 15
+do {"macro": "clean_shot_end"}
+reject (Unknown (item|block|block type|entity|or incomplete command)|Incorrect argument for command|That position is not loaded|No player was found)

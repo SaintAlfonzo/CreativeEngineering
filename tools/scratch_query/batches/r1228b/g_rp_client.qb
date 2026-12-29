@@ -1,0 +1,509 @@
+# SPDX-License-Identifier: GPL-3.0-only
+# 1.4.0 build, step 9 draft (2026-12-28): Raspberry Pie client rows for build step 5, shared launch (full pack, void capture
+# world) with the test ladder g_rp_ladder.json in place of the pack's: launch lines and order in README_step5.md. Own platforms
+# at y 119, x 99840 to 100015 in steps of 40, z 0 to 15. Hovers count from the screen center or the container, for any window
+# size. The words the screens draw cannot be read back, so those stay LOOK.
+# No row has run.
+
+@@section 1
+@@title 1.4.0 step 5: Raspberry Pie screens on a test ladder
+@@family client/screens/food
+@@feature raspberry_pie food_dictionary
+@@phase client
+@@date 2026-12-28
+@@reviewed 2026-12-28
+@@jars solraspberrypie creativecommon creativedevtools
+@@sources feature_writeup/todo/build_1_4_0/step5_results.md
+@@code development/solRaspberryPie/src/main
+
+## CQ-RPI-129 | Diet Ladder page: 3, 4, 5 and 8 rewards on one point; the ones on the first and last point stay on the paper
+@group client
+@client true
+@commands gate open; the Diet Ladder page at diversity 0.5 and at 1.5 (the point at 1 is then the left end and hides its reached unlock); five icons hovered
+@pass the test ladder loaded without a warning; LOOK: as the look line says
+@fails LadderCells, DietLogPages.ProgressPage. A wrong rung count: the launch lacks `--file` (batch fault)
+@from step 5 test lines 1 and 2 (raspberry-pie-publish #40, RPI-40)
+@code development/solRaspberryPie/src/main/java/com/SaintAlfonzo/solraspberrypie/client/LadderCells.java development/solRaspberryPie/src/main/java/com/SaintAlfonzo/solraspberrypie/client/DietLogPages.java
+do [{"screen": "close"}, {"wait": 3}]
+do {"macro": "clean_shot"}
+> gamerule doDaylightCycle false
+> gamerule randomTickSpeed 0
+> gamerule fallDamage false
+> weather clear
+> time set noon
+> gamemode creative @s
+> forceload add 99840 0 99855 15
+do {"wait": 20}
+> fill 99840 120 0 99855 127 15 minecraft:air
+> fill 99840 119 0 99855 119 15 minecraft:smooth_stone
+> tp @s 99848.5 120 4.5 0 20
+do {"wait": "chunks"}
+> gamerule sendCommandFeedback true
+> solrp reset @s
+> solrp carrot reset @s
+> effect clear @s
+> clear @s
+> gamemode survival @s
+do [{"fly": false}, {"slot": 0}, {"wait": 10}]
+> effect give @s minecraft:hunger 60 255
+> item replace entity @s weapon.mainhand with minecraft:apple 2
+do [{"wait": 15}, {"eat": true}]
+> effect give @s minecraft:hunger 60 255
+> item replace entity @s weapon.mainhand with minecraft:bread 2
+do [{"wait": 15}, {"eat": true}]
+> effect give @s minecraft:hunger 60 255
+> item replace entity @s weapon.mainhand with minecraft:carrot 2
+do [{"wait": 15}, {"eat": true}]
+> effect give @s minecraft:hunger 60 255
+> item replace entity @s weapon.mainhand with minecraft:cookie 2
+do [{"wait": 15}, {"eat": true}]
+> effect give @s minecraft:hunger 60 255
+> item replace entity @s weapon.mainhand with minecraft:melon_slice 2
+do [{"wait": 15}, {"eat": true}]
+> effect clear @s
+> clear @s
+shell grep -E 'Diet ladder|naming effects or attributes' logs/latest.log | tail -5; grep -q 'Diet ladder: 37 rungs, 3 slots, 5 pool effects' logs/latest.log && ! grep -qE 'Diet ladder \(|naming effects or attributes that are not registered' logs/latest.log
+> solrp diversity set @s 0.5
+sleep 1
+> item replace entity @s weapon.mainhand with solapplepie:food_book
+do [{"wait": 5}, {"use": "item"}, {"wait": "screen:FoodBookScreen"}, {"wait": 10}, {"scroll": -1}, {"wait": 10}]
+shot ladder_start
+do {"screen": "close"}
+> solrp diversity set @s 1.5
+sleep 1
+> item replace entity @s weapon.mainhand with solapplepie:food_book
+do [{"wait": 5}, {"use": "item"}, {"wait": "screen:FoodBookScreen"}, {"wait": 10}, {"scroll": -1}, {"wait": 10}]
+shot ladder_ends
+do [{"hover": {"anchor": "center", "x": -97, "y": -44}}, {"wait": 5}]
+shot four_first
+do [{"hover": {"anchor": "center", "x": -83, "y": -57}}, {"wait": 5}]
+shot four_last
+do [{"hover": {"anchor": "center", "x": -52, "y": -70}}, {"wait": 5}]
+shot three_top
+do [{"hover": {"anchor": "center", "x": -10, "y": -70}}, {"wait": 5}]
+shot five_last
+do [{"hover": {"anchor": "center", "x": 89, "y": -70}}, {"wait": 5}]
+shot eight_more
+do [{"hover": "off"}, {"screen": "close"}, {"wait": 3}]
+> effect clear @s
+> clear @s
+> solrp reset @s
+> solrp carrot reset @s
+> gamemode creative @s
+> gamerule sendCommandFeedback false
+> gamerule fallDamage true
+> gamerule randomTickSpeed 3
+> fill 99840 119 0 99855 127 15 minecraft:air
+> forceload remove 99840 0 99855 15
+do {"macro": "clean_shot_end"}
+reject Unknown (item|block)( type)? '|Unknown block type
+look ladder_start: the points 1 to 5 hold 5, 3, 5, 1 and 8 rewards: 3 in one column; 5 two wide and three high with the bottom rows full; 8 as six cells, the last reads "+3"
+look ladder_ends: point 1 is the left end of the bar with 4 icons two by two (slot, heart, armor, toughness; the reached Night Vision unlock is left out), point 5 the right end; no block leaves the paper, touches the "Highest" line or covers its neighbor
+look hovers: four_first "1:" and the first effect slot; four_last "1:" armor toughness; three_top "2:" Water Breathing; five_last "3:" the last reward of that point; eight_more three lines (reach distance, attack range, toughness). A hover beside its icon: the window or book scale differs, see the plain shots
+
+## CQ-RPI-130 | Drop and change panels: one hearts line, one line per stat, the source of each effect, three columns, "+N"
+@group client
+@client true
+@commands diversity 30, slots filled with Night Vision, Jump Boost and Water Breathing; Drop of slot 1 read and canceled; Change of slot 1 read and canceled; Drop confirmed
+@pass both cancels leave diversity 30 and all three effects; the drop leaves 29.99, takes Night Vision only; LOOK: the lists as the look lines say
+@fails SlotActions.losses / planDrop, EffectScreen.drawLosses. The wrong effect in a slot: the picker order is the ladder file's pool order
+@from step 5 test lines 5 and 6 (raspberry-pie-publish #42, #44, #45)
+@code development/solRaspberryPie/src/main/java/com/SaintAlfonzo/solraspberrypie/client/EffectScreen.java development/solRaspberryPie/src/main/java/com/SaintAlfonzo/solraspberrypie/logic/SlotActions.java
+do [{"screen": "close"}, {"wait": 3}]
+do {"macro": "clean_shot"}
+> gamerule doDaylightCycle false
+> gamerule randomTickSpeed 0
+> gamerule fallDamage false
+> weather clear
+> time set noon
+> gamemode creative @s
+> forceload add 99880 0 99895 15
+do {"wait": 20}
+> fill 99880 120 0 99895 127 15 minecraft:air
+> fill 99880 119 0 99895 119 15 minecraft:smooth_stone
+> tp @s 99888.5 120 4.5 0 20
+do {"wait": "chunks"}
+> gamerule sendCommandFeedback true
+> solrp reset @s
+> solrp carrot reset @s
+> effect clear @s
+> clear @s
+> gamemode survival @s
+do [{"fly": false}, {"slot": 0}, {"wait": 10}]
+> effect give @s minecraft:hunger 60 255
+> item replace entity @s weapon.mainhand with minecraft:apple 2
+do [{"wait": 15}, {"eat": true}]
+> effect give @s minecraft:hunger 60 255
+> item replace entity @s weapon.mainhand with minecraft:bread 2
+do [{"wait": 15}, {"eat": true}]
+> effect give @s minecraft:hunger 60 255
+> item replace entity @s weapon.mainhand with minecraft:carrot 2
+do [{"wait": 15}, {"eat": true}]
+> effect give @s minecraft:hunger 60 255
+> item replace entity @s weapon.mainhand with minecraft:cookie 2
+do [{"wait": 15}, {"eat": true}]
+> effect give @s minecraft:hunger 60 255
+> item replace entity @s weapon.mainhand with minecraft:melon_slice 2
+do [{"wait": 15}, {"eat": true}]
+> effect clear @s
+> clear @s
+> solrp diversity set @s 30
+sleep 1
+do [{"press": "key.solraspberrypie.open"}, {"wait": "screen:EffectScreen"}, {"wait": 5}]
+do [{"click_widget": "Choose"}, {"wait": 5}, {"click_widget": {"class": "Button", "n": 0}}, {"wait": 15}]
+do [{"click_widget": "Choose"}, {"wait": 5}, {"click_widget": {"class": "Button", "n": 0}}, {"wait": 15}]
+do [{"click_widget": "Choose"}, {"wait": 5}, {"click_widget": {"class": "Button", "n": 0}}, {"wait": 15}]
+do {"effects": true, "expect": "minecraft:night_vision"}
+do {"effects": true, "expect": "minecraft:jump_boost"}
+do {"effects": true, "expect": "minecraft:water_breathing"}
+do [{"click_widget": {"class": "TipButton", "n": 1}}, {"wait": 15}, {"widgets": true, "expect": "\"Confirm\""}]
+shot drop_panel
+do [{"hover": {"anchor": "center", "x": -20, "y": 25}}, {"wait": 5}]
+shot drop_cut_line
+do [{"hover": {"anchor": "center", "x": 60, "y": 55}}, {"wait": 5}]
+shot drop_this_slot
+do [{"hover": "off"}, {"click_widget": "Cancel"}, {"wait": 10}]
+> solrp diversity get @s
+do [{"click_widget": {"class": "TipButton", "n": 0}}, {"wait": 10}, {"click_widget": {"class": "Button", "n": 0}}, {"wait": 15}, {"widgets": true, "expect": "\"Confirm\""}]
+shot change_panel
+do [{"hover": {"anchor": "center", "x": 50, "y": 77}}, {"wait": 5}]
+shot change_rest
+do [{"hover": "off"}, {"click_widget": "Cancel"}, {"wait": 10}]
+> solrp diversity get @s
+do {"effects": true, "expect": "minecraft:night_vision"}
+do [{"click_widget": {"class": "TipButton", "n": 1}}, {"wait": 15}, {"click_widget": "Confirm"}, {"wait": 20}]
+> solrp diversity get @s
+do {"effects": true, "reject": "minecraft:night_vision"}
+do {"effects": true, "expect": "minecraft:jump_boost"}
+do {"effects": true, "expect": "minecraft:water_breathing"}
+shot after_drop
+count food diversity 30(\.0+)?, highest == 2
+count food diversity 29\.99, highest == 1
+do [{"hover": "off"}, {"screen": "close"}, {"wait": 3}]
+> effect clear @s
+> clear @s
+> solrp reset @s
+> solrp carrot reset @s
+> gamemode creative @s
+> gamerule sendCommandFeedback false
+> gamerule fallDamage true
+> gamerule randomTickSpeed 3
+> fill 99880 119 0 99895 127 15 minecraft:air
+> forceload remove 99880 0 99895 15
+do {"macro": "clean_shot_end"}
+reject Unknown (item|block)( type)? '|Unknown block type
+look drop_panel: 16 red lines in 3 columns of 6, 6 and 4: "2 Hearts", ten stats once each (Armor +2), "Effect Slot 3", Haste, Strength and Resistance "(permanent buff)", Night Vision "(this slot)"; nothing under the buttons; a long line ends in "..."; drop_cut_line and drop_this_slot show the whole text on hover
+look change_panel: the yellow "switches off" line, then "5 Hearts" once, ten stats summed (Armor +3, toughness +3), slots, Speed "(permanent buff)", and a last cell "+7"; change_rest lists the 7: Effect Slot 3, Haste, Strength, Resistance, then Night Vision "(this slot)", Jump Boost "(slot 2)", Water Breathing "(slot 3)"
+look after_drop: slot 1 Jump Boost, slot 2 Water Breathing, slot 3 grayed
+
+## CQ-RPI-131 | Food Dictionary: the sort button on the foods not eaten yet goes through seven orders; eaten foods keep their own
+@group client
+@client true
+@commands 5 foods eaten; one click on the eaten page; seven clicks on the first page of foods not eaten, the config file read after each
+@pass the eaten click changes `eatenSort` only; the seven clicks give NAME, EASIEST, HARDEST, HIGHEST_FOOD, HIGHEST_SATURATION, HIGHEST_DIVERSITY, MOD_NAME in `uneatenSort` and leave `eatenSort`; LOOK: icon, tooltip and order
+@fails CarrotBookScreenMixin page ranges, FoodDictionarySort.cycleUneaten. Every check one page off: another page order in the dictionary (batch fault)
+@from step 5 test line 7 (raspberry-pie-publish #48)
+@code development/solRaspberryPie/src/main/java/com/SaintAlfonzo/solraspberrypie/mixin/client/CarrotBookScreenMixin.java development/solRaspberryPie/src/main/java/com/SaintAlfonzo/solraspberrypie/client/FoodDictionarySort.java
+do [{"screen": "close"}, {"wait": 3}]
+do {"macro": "clean_shot"}
+> gamerule doDaylightCycle false
+> gamerule randomTickSpeed 0
+> gamerule fallDamage false
+> weather clear
+> time set noon
+> gamemode creative @s
+> forceload add 99920 0 99935 15
+do {"wait": 20}
+> fill 99920 120 0 99935 127 15 minecraft:air
+> fill 99920 119 0 99935 119 15 minecraft:smooth_stone
+> tp @s 99928.5 120 4.5 0 20
+do {"wait": "chunks"}
+> gamerule sendCommandFeedback true
+> solrp reset @s
+> solrp carrot reset @s
+> effect clear @s
+> clear @s
+> gamemode survival @s
+do [{"fly": false}, {"slot": 0}, {"wait": 10}]
+> effect give @s minecraft:hunger 60 255
+> item replace entity @s weapon.mainhand with minecraft:apple 2
+do [{"wait": 15}, {"eat": true}]
+> effect give @s minecraft:hunger 60 255
+> item replace entity @s weapon.mainhand with minecraft:bread 2
+do [{"wait": 15}, {"eat": true}]
+> effect give @s minecraft:hunger 60 255
+> item replace entity @s weapon.mainhand with minecraft:carrot 2
+do [{"wait": 15}, {"eat": true}]
+> effect give @s minecraft:hunger 60 255
+> item replace entity @s weapon.mainhand with minecraft:cookie 2
+do [{"wait": 15}, {"eat": true}]
+> effect give @s minecraft:hunger 60 255
+> item replace entity @s weapon.mainhand with minecraft:melon_slice 2
+do [{"wait": 15}, {"eat": true}]
+> effect clear @s
+> clear @s
+shell python3 $INST/tools/scratch_query/qrun.py toml config/solraspberrypie-client.toml foodDictionary eatenSort '"NEWEST_UNLOCK"'
+shell python3 $INST/tools/scratch_query/qrun.py toml config/solraspberrypie-client.toml foodDictionary uneatenSort '"MOD_NAME"'
+sleep 2
+> item replace entity @s weapon.mainhand with solcarrot:food_book
+do [{"wait": 5}, {"use": "item"}, {"wait": "screen:FoodBookScreen"}, {"wait": 10}, {"widgets": true}]
+do [{"scroll": -1}, {"wait": 3}, {"scroll": -1}, {"wait": 10}]
+shot eaten_newest
+do [{"click_widget": {"class": "Button", "n": 0}}, {"wait": 10}]
+shell f=config/solraspberrypie-client.toml; grep -E 'eatenSort = ' $f; grep -q 'uneatenSort = "MOD_NAME"' $f && grep -qE '(^|[[:space:]])eatenSort = "LATEST_EATEN"' $f
+shot eaten_latest
+do [{"scroll": -1}, {"wait": 10}]
+shot uneaten_mod_name
+do [{"click_widget": {"class": "Button", "n": 0}}, {"wait": 10}]
+shell f=config/solraspberrypie-client.toml; grep -E 'eatenSort = ' $f; grep -q 'uneatenSort = "NAME"' $f && grep -qE '(^|[[:space:]])eatenSort = "LATEST_EATEN"' $f
+shot uneaten_name
+do [{"click_widget": {"class": "Button", "n": 0}}, {"wait": 10}]
+shell f=config/solraspberrypie-client.toml; grep -E 'eatenSort = ' $f; grep -q 'uneatenSort = "EASIEST"' $f && grep -qE '(^|[[:space:]])eatenSort = "LATEST_EATEN"' $f
+shot uneaten_easiest
+do [{"click_widget": {"class": "Button", "n": 0}}, {"wait": 10}]
+shell f=config/solraspberrypie-client.toml; grep -E 'eatenSort = ' $f; grep -q 'uneatenSort = "HARDEST"' $f && grep -qE '(^|[[:space:]])eatenSort = "LATEST_EATEN"' $f
+shot uneaten_hardest
+do [{"click_widget": {"class": "Button", "n": 0}}, {"wait": 10}]
+shell f=config/solraspberrypie-client.toml; grep -E 'eatenSort = ' $f; grep -q 'uneatenSort = "HIGHEST_FOOD"' $f && grep -qE '(^|[[:space:]])eatenSort = "LATEST_EATEN"' $f
+shot uneaten_highest_food
+do [{"click_widget": {"class": "Button", "n": 0}}, {"wait": 10}]
+shell f=config/solraspberrypie-client.toml; grep -E 'eatenSort = ' $f; grep -q 'uneatenSort = "HIGHEST_SATURATION"' $f && grep -qE '(^|[[:space:]])eatenSort = "LATEST_EATEN"' $f
+shot uneaten_highest_saturation
+do [{"click_widget": {"class": "Button", "n": 0}}, {"wait": 10}]
+shell f=config/solraspberrypie-client.toml; grep -E 'eatenSort = ' $f; grep -q 'uneatenSort = "HIGHEST_DIVERSITY"' $f && grep -qE '(^|[[:space:]])eatenSort = "LATEST_EATEN"' $f
+shot uneaten_highest_diversity
+do [{"click_widget": {"class": "Button", "n": 0}}, {"wait": 10}]
+shell f=config/solraspberrypie-client.toml; grep -E 'eatenSort = ' $f; grep -q 'uneatenSort = "MOD_NAME"' $f && grep -qE '(^|[[:space:]])eatenSort = "LATEST_EATEN"' $f
+shot uneaten_back
+do {"screen": "close"}
+shell python3 $INST/tools/scratch_query/qrun.py toml config/solraspberrypie-client.toml foodDictionary eatenSort '"NEWEST_UNLOCK"'
+do [{"hover": "off"}, {"screen": "close"}, {"wait": 3}]
+> effect clear @s
+> clear @s
+> solrp reset @s
+> solrp carrot reset @s
+> gamemode creative @s
+> gamerule sendCommandFeedback false
+> gamerule fallDamage true
+> gamerule randomTickSpeed 3
+> fill 99920 119 0 99935 127 15 minecraft:air
+> forceload remove 99920 0 99935 15
+do {"macro": "clean_shot_end"}
+reject Unknown (item|block)( type)? '|Unknown block type
+look eaten_*: the 5 eaten foods, golden carrot then clock on the button; the mouse is on the button after a click, so its tooltip names the order and says "Click to change"
+look uneaten_*: always the first page of foods not eaten; the button shows bookshelf, name tag, bread, enchanted golden apple, steak, rabbit stew, suspicious stew; the foods change with each order and uneaten_back equals uneaten_mod_name
+
+## CQ-RPI-132 | Liquid Diet Log: overview, tasted and untried pages, 8 columns with the wide book and 6 without
+@group client
+@client true
+@commands hot cocoa, apple cider and a water bottle drunk; the book paged by arrow and wheel with `[dietLog] extraWidth` 48 and 0. Run it a second time on the launch with GUI scale 4
+@pass the server lists the three drinks, the potion last; the arrows stand further apart at 48 than at 0; the Done button is inside the window; LOOK: as the look lines say
+@fails LiquidDietLogScreen, DrinkPages. No arrow at the named place: the window is not 960, 640 or 480 wide in GUI units (batch fault)
+@from step 5 test lines 8 and 9 (raspberry-pie-publish #50)
+@code development/solRaspberryPie/src/main/java/com/SaintAlfonzo/solraspberrypie/client/LiquidDietLogScreen.java development/solRaspberryPie/src/main/java/com/SaintAlfonzo/solraspberrypie/client/DrinkPages.java
+do [{"screen": "close"}, {"wait": 3}]
+do {"macro": "clean_shot"}
+> gamerule doDaylightCycle false
+> gamerule randomTickSpeed 0
+> gamerule fallDamage false
+> weather clear
+> time set noon
+> gamemode creative @s
+> forceload add 99960 0 99975 15
+do {"wait": 20}
+> fill 99960 120 0 99975 127 15 minecraft:air
+> fill 99960 119 0 99975 119 15 minecraft:smooth_stone
+> tp @s 99968.5 120 4.5 0 20
+do {"wait": "chunks"}
+> gamerule sendCommandFeedback true
+> solrp reset @s
+> solrp carrot reset @s
+> effect clear @s
+> clear @s
+> gamemode survival @s
+do [{"fly": false}, {"slot": 0}, {"wait": 10}]
+> effect give @s minecraft:hunger 60 255
+> item replace entity @s weapon.mainhand with minecraft:apple 2
+do [{"wait": 15}, {"eat": true}]
+> effect give @s minecraft:hunger 60 255
+> item replace entity @s weapon.mainhand with minecraft:bread 2
+do [{"wait": 15}, {"eat": true}]
+> effect give @s minecraft:hunger 60 255
+> item replace entity @s weapon.mainhand with minecraft:carrot 2
+do [{"wait": 15}, {"eat": true}]
+> effect give @s minecraft:hunger 60 255
+> item replace entity @s weapon.mainhand with minecraft:cookie 2
+do [{"wait": 15}, {"eat": true}]
+> effect give @s minecraft:hunger 60 255
+> item replace entity @s weapon.mainhand with minecraft:melon_slice 2
+do [{"wait": 15}, {"eat": true}]
+> effect clear @s
+> clear @s
+shell python3 $INST/tools/scratch_query/qrun.py toml config/solraspberrypie-client.toml dietLog extraWidth 48
+sleep 2
+> item replace entity @s weapon.mainhand with solraspberrypie:liquid_diet_log
+do [{"wait": 5}, {"use": "item"}, {"wait": "screen:LiquidDietLogScreen"}, {"wait": 10}]
+shot nothing_drunk
+do {"screen": "close"}
+> effect give @s minecraft:hunger 60 255
+> item replace entity @s weapon.mainhand with farmersdelight:hot_cocoa 1
+do [{"wait": 15}, {"eat": true}, {"wait": 5}]
+> effect give @s minecraft:hunger 60 255
+> item replace entity @s weapon.mainhand with farmersdelight:apple_cider 1
+do [{"wait": 15}, {"eat": true}, {"wait": 5}]
+> effect give @s minecraft:hunger 60 255
+> item replace entity @s weapon.mainhand with minecraft:potion{Potion:"minecraft:water"} 1
+do [{"wait": 15}, {"eat": true}, {"wait": 5}]
+> effect clear @s
+> clear @s
+> data get entity @s ForgeCaps."solraspberrypie:diet".drinks
+expect has the following entity data: (?=.*farmersdelight:hot_cocoa)(?=.*farmersdelight:apple_cider)(?=.*(since: 0, id: "minecraft:potion"|id: "minecraft:potion", since: 0))
+> item replace entity @s weapon.mainhand with solraspberrypie:liquid_diet_log
+do [{"wait": 5}, {"use": "item"}, {"wait": "screen:LiquidDietLogScreen"}, {"wait": 10}]
+do {"widgets": true, "expect": "FlipButton \"\" (529|369|289) "}
+do {"widgets": true, "expect": "\"Done\" \\d+ (368|278|233) 56 20"}
+shot wide_overview
+do [{"click_widget": {"class": "FlipButton", "n": 1}}, {"wait": 10}]
+do [{"hover": {"anchor": "center", "x": -63, "y": -51}}, {"wait": 5}]
+shot wide_tasted
+do {"hover": "off"}
+do [{"scroll": -1}, {"wait": 10}]
+shot wide_untried
+do [{"scroll": 1}, {"wait": 5}, {"scroll": 1}, {"wait": 10}]
+shot wide_overview_again
+do {"screen": "close"}
+shell python3 $INST/tools/scratch_query/qrun.py toml config/solraspberrypie-client.toml dietLog extraWidth 0
+sleep 2
+> item replace entity @s weapon.mainhand with solraspberrypie:liquid_diet_log
+do [{"wait": 5}, {"use": "item"}, {"wait": "screen:LiquidDietLogScreen"}, {"wait": 10}]
+do {"widgets": true, "expect": "FlipButton \"\" (505|345|265) "}
+shot narrow_overview
+do [{"click_widget": {"class": "FlipButton", "n": 1}}, {"wait": 10}]
+do [{"hover": {"anchor": "center", "x": -45, "y": -51}}, {"wait": 5}]
+shot narrow_tasted
+do {"hover": "off"}
+do [{"scroll": -1}, {"wait": 10}]
+shot narrow_untried
+do {"screen": "close"}
+shell python3 $INST/tools/scratch_query/qrun.py toml config/solraspberrypie-client.toml dietLog extraWidth 48
+do [{"hover": "off"}, {"screen": "close"}, {"wait": 3}]
+> effect clear @s
+> clear @s
+> solrp reset @s
+> solrp carrot reset @s
+> gamemode creative @s
+> gamerule sendCommandFeedback false
+> gamerule fallDamage true
+> gamerule randomTickSpeed 3
+> fill 99960 119 0 99975 127 15 minecraft:air
+> forceload remove 99960 0 99975 15
+do {"macro": "clean_shot_end"}
+reject Unknown (item|block)( type)? '|Unknown block type
+look nothing_drunk: "No drinks yet." and "Drinks tasted: 0 of N"; wide_overview: "Drinks tasted: 3 of N", "Last: Any Potion" with its icon, a count per drink type in one or two columns, no text over another or off the paper; wide_overview_again is the same page
+look wide_tasted: "Already Tasted: 3", potion, cider, cocoa in that order, hover "Any Potion"; wide_untried: "Not Yet Tried: N-3" (N of the overview), 8 columns by 6 rows; no arrow back on the overview
+look narrow_*: Apple Pie's book width, 6 columns; on both launches nothing crosses the paper or the window edge
+
+## CQ-RPI-133 | Creative inventory: the diet widget on the inventory tab only; other tabs list every effect
+@group client
+@client true
+@commands diversity 5 (permanent Speed, Night Vision in slot 1) in creative mode; the inventory tab: hover, Shift+T twice, click; the same on the Combat tab; the widget put to the right by config. Needs the launch with the creative menu on
+@pass on the inventory tab the click opens the Diet Bonuses screen and Shift+T switches `[widget] locked`; on the Combat tab neither happens; LOOK: as the look lines say
+@fails InventoryWidget.host, EffectFilter.inventory, ClientSetup. No CreativeModeInventoryScreen: the launch lacks the creative menu switch (batch fault)
+@from step 5 test lines 10 and 11 (raspberry-pie-publish #51)
+@code development/solRaspberryPie/src/main/java/com/SaintAlfonzo/solraspberrypie/client/InventoryWidget.java development/solRaspberryPie/src/main/java/com/SaintAlfonzo/solraspberrypie/client/EffectFilter.java development/solRaspberryPie/src/main/java/com/SaintAlfonzo/solraspberrypie/client/ClientSetup.java
+do [{"screen": "close"}, {"wait": 3}]
+do {"macro": "clean_shot"}
+> gamerule doDaylightCycle false
+> gamerule randomTickSpeed 0
+> gamerule fallDamage false
+> weather clear
+> time set noon
+> gamemode creative @s
+> forceload add 100000 0 100015 15
+do {"wait": 20}
+> fill 100000 120 0 100015 127 15 minecraft:air
+> fill 100000 119 0 100015 119 15 minecraft:smooth_stone
+> tp @s 100008.5 120 4.5 0 20
+do {"wait": "chunks"}
+> gamerule sendCommandFeedback true
+> solrp reset @s
+> solrp carrot reset @s
+> effect clear @s
+> clear @s
+> gamemode survival @s
+do [{"fly": false}, {"slot": 0}, {"wait": 10}]
+> effect give @s minecraft:hunger 60 255
+> item replace entity @s weapon.mainhand with minecraft:apple 2
+do [{"wait": 15}, {"eat": true}]
+> effect give @s minecraft:hunger 60 255
+> item replace entity @s weapon.mainhand with minecraft:bread 2
+do [{"wait": 15}, {"eat": true}]
+> effect give @s minecraft:hunger 60 255
+> item replace entity @s weapon.mainhand with minecraft:carrot 2
+do [{"wait": 15}, {"eat": true}]
+> effect give @s minecraft:hunger 60 255
+> item replace entity @s weapon.mainhand with minecraft:cookie 2
+do [{"wait": 15}, {"eat": true}]
+> effect give @s minecraft:hunger 60 255
+> item replace entity @s weapon.mainhand with minecraft:melon_slice 2
+do [{"wait": 15}, {"eat": true}]
+> effect clear @s
+> clear @s
+shell python3 $INST/tools/scratch_query/qrun.py toml config/solraspberrypie-client.toml widget locked true
+shell python3 $INST/tools/scratch_query/qrun.py toml config/solraspberrypie-client.toml widget x -24
+shell python3 $INST/tools/scratch_query/qrun.py toml config/solraspberrypie-client.toml widget y -28
+> solrp diversity set @s 5
+sleep 1
+do [{"press": "key.solraspberrypie.open"}, {"wait": "screen:EffectScreen"}, {"wait": 5}]
+do [{"click_widget": "Choose"}, {"wait": 5}, {"click_widget": {"class": "Button", "n": 0}}, {"wait": 15}]
+do {"screen": "close"}
+> gamemode creative @s
+do {"wait": 20}
+do {"effects": true, "expect": "minecraft:speed"}
+do {"effects": true, "expect": "minecraft:night_vision"}
+# the inventory tab. The clicks are the widget's first icon at a GUI size of 480x270, 640x360 and 960x540
+do [{"screen": "inventory"}, {"wait": 20}, {"assert_screen": "CreativeModeInventoryScreen"}]
+shot inventory_tab
+do [{"hover": {"anchor": "gui", "x": -12, "y": -16}}, {"wait": 5}]
+shot widget_speed
+do [{"hover": {"anchor": "gui", "x": -12, "y": 4}}, {"wait": 5}]
+shot widget_night_vision
+do [{"press": "t", "shift": true}, {"wait": 10}]
+shell f=config/solraspberrypie-client.toml; grep -E "locked = " $f; grep -q "locked = false" $f
+shot unlocked
+do [{"press": "t", "shift": true}, {"wait": 10}]
+shell f=config/solraspberrypie-client.toml; grep -E "locked = " $f; grep -q "locked = true" $f
+do [{"click": {"x": 130, "y": 51}}, {"wait": 5}, {"click": {"x": 210, "y": 96}}, {"wait": 5}, {"click": {"x": 370, "y": 186}}, {"wait": 5}]
+do {"assert_screen": "EffectScreen"}
+do [{"screen": "close"}, {"wait": 5}]
+do [{"screen": "creative:combat"}, {"wait": 20}, {"assert_screen": "CreativeModeInventoryScreen"}]
+do {"hover": "off"}
+shot combat_tab
+do [{"hover": {"effect": 0}}, {"wait": 5}]
+shot combat_effect
+do [{"press": "t", "shift": true}, {"wait": 10}]
+shell f=config/solraspberrypie-client.toml; grep -E "locked = " $f; grep -q "locked = true" $f
+do [{"click": {"x": 130, "y": 51}}, {"wait": 5}, {"click": {"x": 210, "y": 96}}, {"wait": 5}, {"click": {"x": 370, "y": 186}}, {"wait": 5}]
+do {"assert_screen": "CreativeModeInventoryScreen"}
+do [{"screen": "close"}, {"wait": 5}]
+shell python3 $INST/tools/scratch_query/qrun.py toml config/solraspberrypie-client.toml widget x 176
+sleep 2
+do [{"hover": "off"}, {"screen": "inventory"}, {"wait": 20}]
+shot inventory_right
+do {"screen": "close"}
+shell python3 $INST/tools/scratch_query/qrun.py toml config/solraspberrypie-client.toml widget x -24
+do [{"hover": "off"}, {"screen": "close"}, {"wait": 3}]
+> effect clear @s
+> clear @s
+> solrp reset @s
+> solrp carrot reset @s
+> gamemode creative @s
+> gamerule sendCommandFeedback false
+> gamerule fallDamage true
+> gamerule randomTickSpeed 3
+> fill 100000 119 0 100015 127 15 minecraft:air
+> forceload remove 100000 0 100015 15
+do {"macro": "clean_shot_end"}
+reject Unknown (item|block)( type)? '|Unknown block type
+look inventory_tab: beside the creative screen's top left corner a bar with Speed (gold) above Night Vision, no creative tab covered, neither effect in the vanilla list; widget_speed says it is permanent from 4, widget_night_vision names slot 1; unlocked: yellowish border
+look combat_tab, combat_effect: no bar; Speed and Night Vision both in the vanilla list. inventory_right: the bar touches the right side of the wider screen and covers no item slot

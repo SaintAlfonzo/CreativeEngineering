@@ -799,7 +799,7 @@ reject (\[zdy\] (error|note no trader)|\[cdevtest\] .*(done=0|error=|placed=fals
 
 ## DY-26 | Families and own-color blocks that were only read: lamps, chiseled bricks, blueprints, boilers, neon, cauldrons, large pet beds; Rails, Pneumatic, framed target, turtle and fridge give their first look back with soap
 @group A
-@commands 9 blocks get blue dye and soap, the boiler and the neon also a color they do not have; a large pet bed one click of each; 12 blocks with a color of their own are placed, dyed by their mod, soaped twice; a dyed turtle gets a water bucket
+@commands 9 blocks get blue dye and soap, a white gilded boiler also red and black dye, each washed off, the neon a color it does not have; a large pet bed one click of each; 12 blocks with a color of their own are placed, dyed by their mod, soaped twice; a dyed turtle gets a water bucket
 @pass the 9 as listed (glazed terracotta, blueprints and neon take no soap, the flower neither, the cauldron no dye); the pet bed changes all 4 parts; adapt lines dyed=true back=true used=1 again=0 same_block=true; the fridge has_color=false; the turtle still red after the water
 @fails blueprint: the plain block is the blue one, so soap there would mean blue; look at ColorFamilies when it changes. adapt dyed=false: the probe's hand did not reach that mod's own dye, a batch fault. back=false: the note line shows both states. again=1: soap is used on a clean block
 @from step6_3d_results.md test Adapters, section 3 rows marked read; dyeing.md DY-12
@@ -842,7 +842,15 @@ sleep 1
 > zdy click dyfd supplementaries:soap 294314 -60 31011 domesticationinnovation:pet_bed_white petbed_soap
 > setblock 294320 -60 31011 davebuildingmod:white_gilded_boiler
 > setblock 294323 -60 31011 dustrial_decor:blue_neon_light
-> zdy click dyfd minecraft:red_dye 294320 -60 31011 = boiler_no_red
+# Dave's Building spells the red and black one "guilded"
+# Dave's Building spells the red and black one "guilded"
+> zdy click dyfd minecraft:red_dye 294320 -60 31011 davebuildingmod:red_guilded_boiler boiler_red
+> zdy click dyfd supplementaries:soap 294320 -60 31011 davebuildingmod:white_gilded_boiler boiler_red_soap
+> zdy click dyfd minecraft:black_dye 294320 -60 31011 davebuildingmod:black_guilded_boiler boiler_black
+> zdy click dyfd supplementaries:soap 294320 -60 31011 davebuildingmod:white_gilded_boiler boiler_black_soap
+> zdy click dyfd supplementaries:soap 294320 -60 31011 davebuildingmod:white_gilded_boiler boiler_red_soap
+> zdy click dyfd minecraft:black_dye 294320 -60 31011 davebuildingmod:black_guilded_boiler boiler_black
+> zdy click dyfd supplementaries:soap 294320 -60 31011 davebuildingmod:white_gilded_boiler boiler_black_soap
 > zdy click dyfd minecraft:lime_dye 294323 -60 31011 = neon_no_lime
 > zdy place dyfd creativecompat:large_pet_bed_red 294328 -60 31011
 > zdy click dyfd minecraft:blue_dye 294328 -60 31011 creativecompat:large_pet_bed_blue large_dye
@@ -866,7 +874,7 @@ sleep 1
 > data get block 294330 -60 31020 Color
 > zdy click dyfd minecraft:water_bucket 294330 -60 31020 = turtle_water
 > data get block 294330 -60 31020 Color
-count \[zdy\] click (?!turtle)\S+ ok=true .*ground=0 == 22
+count \[zdy\] click (?!turtle)\S+ ok=true .*ground=0 == 25
 count \[zdy\] count large parts=4 all=true == 2
 expect \[zdy\] adapt railways:smokestack_long dyed=true back=true used=1 again=0 same_block=true
 expect \[zdy\] adapt railways:smokestack_diesel dyed=true back=true used=1 again=0 same_block=true

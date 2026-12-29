@@ -1,0 +1,488 @@
+# SPDX-License-Identifier: GPL-3.0-only
+# 1.4.0 build, step 9 draft (2026-12-28): live server rows for build step 6. World group A (superflat, ground at y -61), one
+# boot. One section per step part, as in f_food.qb. Section 1 (step 6 part 1) uses x 290000 to 290191, z 31008 to 31039.
+# Kegs ferment on the wine clock (overworld day time): every row stops the day clock and moves it with `/time add` in whole days, so
+# noon stays noon. A jump moves the season too, so it is set back each time: a keg's speed (75% to 125%) follows the heat.
+# `data merge` or `data modify` on a keg forgets its heat until the next reading (80 ticks): sleep 6 before the clock moves.
+# No row has run.
+
+@@section 1
+@@title 1.4.0 step 6 part 1: kegs in days, Dragon Brew, two potions, budding blocks, merged and removed items
+@@family server/blocks/food
+@@feature creative_brewing potions hostile_delight wthit_lines
+@@phase server
+@@date 2026-12-28
+@@reviewed 2026-12-28
+@@prep difficulty=normal spawn-monsters=false spawn-animals=true spawn-npcs=false
+@@jars creativebrewing creativecommon creativedelight creativecompat creativedevtools
+@@sources feature_writeup/todo/build_1_4_0/step6_1_results.md
+@@code development/creativeBrewing development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/effect kubejs/data/creativebrewing/kubejs
+
+## AL-99 | Keg on the day clock: loaded and unloaded equal, a pause keeps its progress, one batch of Beer after 40 days away
+@group A
+@commands two Beer kegs 160 blocks apart; clock off, on for 10 s, off; the far chunk unloaded over `/time add 48000`; one ingredient taken out and put back; unloaded again over `/time add 960000`
+@pass no progress while the clock stands, some while it runs; after 2 days both kegs are within 2% of each other at 36000 to 60000 of 96000; a missing ingredient costs nothing and the brew goes on; after 40 days each holds 1000 mB Beer, one of each input used, progress 0
+@fails KegBrew.advance, KegClock, KegBlockEntity.fermentingTick (FermentClock in the save). step not 3 at the start: the heat of the place (rig). No "not loaded" answer: something keeps the far chunk (rig)
+@from creative-brewing #5; test lines 1 to 3 and 5 of step6_1_results.md; B38, B49
+@code development/creativeBrewing/members/brewin/src/main/java/umpaz/brewinandchewin/common development/creativeBrewing/members/vinery/src/main/java/net/satisfy/vinery/core/wine/VintageClock.java
+pace 0.4
+> gamerule doMobSpawning false
+> gamerule doDaylightCycle false
+> weather clear 1000000
+> season set MID_SPRING
+> time set noon
+> forceload add 290000 31008 290015 31023
+> forceload add 290160 31008 290175 31023
+sleep 3
+> setblock 290004 -60 31012 brewinandchewin:keg{FluidTank:{FluidName:"minecraft:water",Amount:1000},Inventory:{Size:9,Items:[{Slot:0,id:"hearthandharvest:hops",Count:2b},{Slot:1,id:"hearthandharvest:hops",Count:2b},{Slot:2,id:"minecraft:dandelion",Count:2b},{Slot:3,id:"minecraft:brown_mushroom",Count:2b}]}}
+> setblock 290164 -60 31012 brewinandchewin:keg{FluidTank:{FluidName:"minecraft:water",Amount:1000},Inventory:{Size:9,Items:[{Slot:0,id:"hearthandharvest:hops",Count:2b},{Slot:1,id:"hearthandharvest:hops",Count:2b},{Slot:2,id:"minecraft:dandelion",Count:2b},{Slot:3,id:"minecraft:brown_mushroom",Count:2b}]}}
+sleep 10
+> cdevtest keg 290004 -60 31012
+> cdevtest keg 290164 -60 31012
+expect (?P<SETUP_near_keg_normal>verb=keg pos=290004,-60,31012 step=3 .*time=0 total=96000 recipe=\S*beer_from_water want=3 valid=true)
+expect (?P<SETUP_far_keg_normal>verb=keg pos=290164,-60,31012 step=3 .*time=0 total=96000 recipe=\S*beer_from_water want=3 valid=true)
+# the clock runs for a moment (an eighth of the ticks by day), then stands again; the day only moves with a player online
+> pbot spawn clk99 290080.5 -60 31026.5 minecraft:overworld survival
+sleep 4
+> gamerule doDaylightCycle true
+sleep 10
+> gamerule doDaylightCycle false
+> pbot remove clk99
+sleep 1
+> cdevtest keg 290004 -60 31012
+expect verb=keg pos=290004,-60,31012 .*time=([1-9]|[1-9]\d|1\d\d) total=96000
+> forceload remove 290160 31008 290175 31023
+sleep 15
+> data get block 290164 -60 31012 FermentTime
+expect That position is not loaded
+> time add 48000
+sleep 2
+> season set MID_SPRING
+> forceload add 290160 31008 290175 31023
+sleep 3
+> cdevtest keg 290004 -60 31012
+capture NEAR verb=keg pos=290004,-60,31012 .*time=(\d+) total=96000
+> cdevtest keg 290164 -60 31012
+capture FAR verb=keg pos=290164,-60,31012 .*time=(\d+) total=96000
+shell echo "near {NEAR} far {FAR}"; d=$(( {NEAR} - {FAR} )); [ {NEAR} -ge 36000 -a {NEAR} -le 60200 -a ${d#-} -le $(( {NEAR} / 50 )) ]
+# pause: one kind of hops out for a day
+> data remove block 290004 -60 31012 Inventory.Items[0]
+sleep 6
+> time add 24000
+sleep 2
+> cdevtest keg 290004 -60 31012
+capture PAUSED verb=keg pos=290004,-60,31012 .*time=(\d+) recipe=none
+shell echo "before the pause {NEAR}, after {PAUSED}"; [ {PAUSED} -eq {NEAR} ]
+> data modify block 290004 -60 31012 Inventory.Items append value {Slot:0,id:"hearthandharvest:hops",Count:2b}
+> season set MID_SPRING
+sleep 6
+> time add 24000
+sleep 2
+> cdevtest keg 290004 -60 31012
+capture WENT verb=keg pos=290004,-60,31012 .*time=(\d+) total=96000
+shell echo "paused at {NEAR}, one day later {WENT}"; [ {WENT} -ge $(( {NEAR} + 17900 )) -a {WENT} -le $(( {NEAR} + 30200 )) ]
+# 40 days: one batch each
+> forceload remove 290160 31008 290175 31023
+sleep 15
+> time add 960000
+sleep 2
+> season set MID_SPRING
+> forceload add 290160 31008 290175 31023
+sleep 3
+> cdevtest keg 290004 -60 31012
+> cdevtest keg 290164 -60 31012
+count verb=keg pos=290(004|164),-60,31012 .*time=0 recipe=none == 2
+> data get block 290004 -60 31012 FluidTank
+> data get block 290164 -60 31012 FluidTank
+count 290(004|164), -60, 31012 has the following block data: \{(?=.*FluidName: "brewinandchewin:beer")(?=.*Amount: 1000\b) == 2
+> data get block 290004 -60 31012 Inventory
+> data get block 290164 -60 31012 Inventory
+count 290(004|164), -60, 31012 has the following block data: (?=(.*Count: 1b){4})(?!.*Count: 2b)(?=.*Size: 9) == 2
+> forceload remove 290160 31008 290175 31023
+> forceload remove 290000 31008 290015 31023
+> gamerule doDaylightCycle true
+reject (\[cdevtest\] .*(done=0|error=|placed=false)|Unknown (item|block|block type|entity|or incomplete command)|Incorrect argument for command|No player was found|no such bot|no such item)
+
+## AL-100 | Keg with a food result: the same number of Jerky loaded and unloaded over 40 days; a full output slot pauses
+@group A
+@commands three Jerky kegs beside lit campfires with 4 of each input: near, far and unloaded over `/time add 960000`, and one whose output slot is full
+@pass near and far hold the same Jerky, 3 for each set of inputs used, on both; the full one still has its 12 beef and no progress
+@fails KegBrew.advance, KegBlockEntity.canFerment (output slot). valid=false: the campfire went out or its heat is not step 4 (rig)
+@from creative-brewing #5; section 3 of step6_1_results.md
+@code development/creativeBrewing/members/brewin/src/main/java/umpaz/brewinandchewin/common
+pace 0.4
+> gamerule doMobSpawning false
+> gamerule doDaylightCycle false
+> weather clear 1000000
+> season set MID_SPRING
+> time set noon
+> forceload add 290016 31008 290031 31023
+> forceload add 290176 31008 290191 31023
+sleep 3
+> setblock 290021 -60 31012 minecraft:campfire[lit=true]
+> setblock 290029 -60 31012 minecraft:campfire[lit=true]
+> setblock 290181 -60 31012 minecraft:campfire[lit=true]
+> setblock 290020 -60 31012 brewinandchewin:keg{Inventory:{Size:9,Items:[{Slot:0,id:"minecraft:beef",Count:4b},{Slot:1,id:"minecraft:beef",Count:4b},{Slot:2,id:"minecraft:beef",Count:4b}]}}
+> setblock 290028 -60 31012 brewinandchewin:keg{Inventory:{Size:9,Items:[{Slot:0,id:"minecraft:beef",Count:4b},{Slot:1,id:"minecraft:beef",Count:4b},{Slot:2,id:"minecraft:beef",Count:4b},{Slot:5,id:"brewinandchewin:jerky",Count:64b}]}}
+> setblock 290180 -60 31012 brewinandchewin:keg{Inventory:{Size:9,Items:[{Slot:0,id:"minecraft:beef",Count:4b},{Slot:1,id:"minecraft:beef",Count:4b},{Slot:2,id:"minecraft:beef",Count:4b}]}}
+sleep 6
+> cdevtest keg 290020 -60 31012
+> cdevtest keg 290028 -60 31012
+> cdevtest keg 290180 -60 31012
+count verb=keg pos=290(020|028|180),-60,31012 step=4 .*total=24000 recipe=\S*jerky want=4 valid=true == 4
+> forceload remove 290176 31008 290191 31023
+sleep 15
+> data get block 290180 -60 31012 FermentTime
+expect That position is not loaded
+> time add 960000
+sleep 2
+> season set MID_SPRING
+> forceload add 290176 31008 290191 31023
+sleep 3
+> data get block 290020 -60 31012 Inventory.Items[{Slot:5}].Count
+capture JNEAR 290020, -60, 31012 has the following block data: (\d+)b
+> data get block 290180 -60 31012 Inventory.Items[{Slot:5}].Count
+capture JFAR 290180, -60, 31012 has the following block data: (\d+)b
+> data get block 290020 -60 31012 Inventory
+> data get block 290180 -60 31012 Inventory
+shell echo "jerky near {JNEAR} far {JFAR}"; [ {JNEAR} -eq {JFAR} -a {JNEAR} -ge 3 -a $(( {JNEAR} % 3 )) -eq 0 ]
+> cdevtest keg 290028 -60 31012
+expect verb=keg pos=290028,-60,31012 .*time=0 total=24000 recipe=\S*jerky
+> data get block 290028 -60 31012 Inventory
+expect 290028, -60, 31012 has the following block data: (?=(.*Count: 4b){3})(?=.*Count: 64b)
+> fill 290016 -60 31008 290031 -60 31023 minecraft:air
+> fill 290176 -60 31008 290191 -60 31023 minecraft:air
+> forceload remove 290016 31008 290031 31023
+> forceload remove 290176 31008 290191 31023
+> gamerule doDaylightCycle true
+look the shell line: near and far hold the same Jerky; 12 = four batches, all the inputs allow. An unloaded keg makes as many batches as a loaded one (default A24)
+reject (\[cdevtest\] .*(done=0|error=|placed=false)|Unknown (item|block|block type|entity|or incomplete command)|Incorrect argument for command|No player was found|no such bot|no such item)
+
+## AL-101 | Keg times of 1, 2 and 4 days read from eight recipes; Cyan Cheese ferments on sugar, not on honey
+@group A
+@commands seven kegs filled for a recipe each and read; two kegs between four lit campfires with milk, warped fungus and nether wart, one with sugar, one with a honey bottle; `/time add 48000`
+@pass times 24000 (Root Beer, Kombucha, Cocoa Fudge, Cyan Cheese), 48000 (Strongroot Ale, Pale Jane) and 96000 (Moonshine, Withering Dross) as in the table; the sugar keg ends with 1000 mB Cyan Cheese, the honey keg has no recipe and keeps its milk
+@fails fermenting_time in the port's recipes, `days` in bncFermenting (neoCraftHelper.js), brewinandchewin/cheeses.js. valid=false on the sugar keg: its heat is not step 5 (rig)
+@from section 2 and test line 13 of step6_1_results.md; B49, B121
+@code kubejs/data/creativebrewing/kubejs/brewinandchewin kubejs/data/creativedelight/kubejs development/creativeBrewing/members/brewin/src/main/resources/data
+pace 0.4
+> gamerule doMobSpawning false
+> gamerule doDaylightCycle false
+> weather clear 1000000
+> season set MID_SPRING
+> time set noon
+> forceload add 290032 31008 290063 31039
+sleep 3
+> setblock 290034 -60 31010 brewinandchewin:keg{FluidTank:{FluidName:"minecraft:water",Amount:1000},Inventory:{Size:9,Items:[{Slot:0,id:"minecraft:hanging_roots",Count:1b},{Slot:1,id:"minecraft:hanging_roots",Count:1b},{Slot:2,id:"minecraft:sugar",Count:1b}]}}
+> setblock 290038 -60 31010 brewinandchewin:keg{FluidTank:{FluidName:"create_central_kitchen:green_tea",Amount:1000},Inventory:{Size:9,Items:[{Slot:0,id:"minecraft:carrot",Count:1b},{Slot:1,id:"minecraft:sweet_berries",Count:1b},{Slot:2,id:"farmersrespite:black_tea_leaves",Count:1b}]}}
+> setblock 290042 -60 31010 brewinandchewin:keg{FluidTank:{FluidName:"minecraft:milk",Amount:500},Inventory:{Size:9,Items:[{Slot:0,id:"minecraft:sugar",Count:1b},{Slot:1,id:"minecraft:cocoa_beans",Count:1b},{Slot:2,id:"minecraft:cocoa_beans",Count:1b}]}}
+> setblock 290046 -60 31010 brewinandchewin:keg{FluidTank:{FluidName:"brewinandchewin:beer",Amount:1000},Inventory:{Size:9,Items:[{Slot:0,id:"minecraft:beetroot",Count:1b},{Slot:1,id:"minecraft:potato",Count:1b},{Slot:2,id:"minecraft:brown_mushroom",Count:1b},{Slot:3,id:"brewinandchewin:jerky",Count:1b}]}}
+> setblock 290050 -60 31010 brewinandchewin:keg{FluidTank:{FluidName:"brewinandchewin:rice_wine",Amount:1000},Inventory:{Size:9,Items:[{Slot:0,id:"minecraft:honey_bottle",Count:1b},{Slot:1,id:"immersive_weathering:oak_bark",Count:1b},{Slot:2,id:"minecraft:lily_of_the_valley",Count:1b},{Slot:3,id:"minecraft:sugar",Count:1b}]}}
+> setblock 290054 -60 31010 brewinandchewin:keg{FluidTank:{FluidName:"minecraft:water",Amount:1000},Inventory:{Size:9,Items:[{Slot:0,id:"creativedelight:cornmeal",Count:1b},{Slot:1,id:"creativedelight:cornmeal",Count:1b},{Slot:2,id:"minecraft:sugar",Count:1b}]}}
+> setblock 290058 -60 31010 brewinandchewin:keg{FluidTank:{FluidName:"brewinandchewin:salty_folly",Amount:1000},Inventory:{Size:9,Items:[{Slot:0,id:"minecraft:wither_rose",Count:1b},{Slot:1,id:"minecraft:ink_sac",Count:1b},{Slot:2,id:"minecraft:nether_wart",Count:1b},{Slot:3,id:"minecraft:bone",Count:1b}]}}
+> cdevtest keg 290034 -60 31010
+> cdevtest keg 290038 -60 31010
+> cdevtest keg 290042 -60 31010
+> cdevtest keg 290046 -60 31010
+> cdevtest keg 290050 -60 31010
+> cdevtest keg 290054 -60 31010
+> cdevtest keg 290058 -60 31010
+expect verb=keg pos=290034,-60,31010 .*total=24000 recipe=\S*root_beer\b
+expect verb=keg pos=290038,-60,31010 .*total=24000 recipe=\S*kombucha\b
+expect verb=keg pos=290042,-60,31010 .*total=24000 recipe=\S*cocoa_fudge_from_milk\b
+expect verb=keg pos=290046,-60,31010 .*total=48000 recipe=\S*strongroot_ale_from_beer\b
+expect verb=keg pos=290050,-60,31010 .*total=48000 recipe=\S*pale_jane_from_rice_wine\b
+expect verb=keg pos=290054,-60,31010 .*total=96000 recipe=\S*moonshine\b
+expect verb=keg pos=290058,-60,31010 .*total=96000 recipe=\S*withering_dross_from_salty_folly\b
+# Cyan Cheese: four lit campfires around each keg make it hot (step 5)
+> setblock 290036 -60 31029 minecraft:campfire[lit=true]
+> setblock 290036 -60 31031 minecraft:campfire[lit=true]
+> setblock 290035 -60 31030 minecraft:campfire[lit=true]
+> setblock 290037 -60 31030 minecraft:campfire[lit=true]
+> setblock 290052 -60 31029 minecraft:campfire[lit=true]
+> setblock 290052 -60 31031 minecraft:campfire[lit=true]
+> setblock 290051 -60 31030 minecraft:campfire[lit=true]
+> setblock 290053 -60 31030 minecraft:campfire[lit=true]
+> setblock 290036 -60 31030 brewinandchewin:keg{FluidTank:{FluidName:"minecraft:milk",Amount:1000},Inventory:{Size:9,Items:[{Slot:0,id:"minecraft:warped_fungus",Count:1b},{Slot:1,id:"minecraft:nether_wart",Count:1b},{Slot:2,id:"minecraft:sugar",Count:1b}]}}
+> setblock 290052 -60 31030 brewinandchewin:keg{FluidTank:{FluidName:"minecraft:milk",Amount:1000},Inventory:{Size:9,Items:[{Slot:0,id:"minecraft:warped_fungus",Count:1b},{Slot:1,id:"minecraft:nether_wart",Count:1b},{Slot:2,id:"minecraft:honey_bottle",Count:1b}]}}
+sleep 6
+> cdevtest keg 290036 -60 31030
+> cdevtest keg 290052 -60 31030
+expect (?P<SETUP_hot_keg>verb=keg pos=290036,-60,31030 step=5 .*total=24000 recipe=\S*warped_cheese_from_milk want=5 valid=true)
+expect verb=keg pos=290052,-60,31030 step=5 .*recipe=none
+> time add 48000
+sleep 2
+> cdevtest tank 290036 -60 31030
+expect verb=tank .*creativedelight:warped_cheese\*1000\b
+> cdevtest tank 290052 -60 31030
+expect verb=tank .*minecraft:milk\*1000\b
+> fill 290032 -60 31008 290063 -60 31039 minecraft:air
+> forceload remove 290032 31008 290063 31039
+> gamerule doDaylightCycle true
+reject (\[cdevtest\] .*(done=0|error=|placed=false)|Unknown (item|block|block type|entity|or incomplete command)|Incorrect argument for command|That position is not loaded|No player was found|no such bot|no such item)
+
+## AL-102 | Dragon Brew in two steps from four bottles of dragon's breath; the drink, its effects and its tankard back
+@group A
+@commands a keg with 4 dragon's breath in the fluid slot, chorus fruit, amethyst shard and Ender Cream; `/time add 144000`; a tankard on the tonic; popped chorus fruit, 2 hops and 4 tankards in; `/time add 72000`; a bot drinks one; a bottle filled from a keg of dragon's breath
+@pass 1000 mB Dragon Tonic and 4 empty bottles; the tankard stays empty; then 4 Dragon Brews and an empty tank; stacks to 32, no hunger; Tipsy III 2 min, Intoxication 90 s, Strength IV and Regeneration III 30 s, Blindness 3 s (level 1: the pack's cap, effects levelCaps); a tankard comes back; the bottle becomes dragon's breath for 250 mB
+@fails brewinandchewin/alcohol.js (needs Hostile Delight and Create: Central Kitchen), BnCFoods.DRAGON_BREW, keg_pouring/dragon_brew.json
+@from mod-integration #107; test lines 7 and 8 of step6_1_results.md
+@absent brewinandchewin:dragon_brew brewinandchewin:dragon_tonic (new in step 6 part 1, not in the registry dump yet)
+@code kubejs/data/creativebrewing/kubejs/brewinandchewin/alcohol.js development/creativeBrewing/members/brewin/src/main/java/umpaz/brewinandchewin/common/registry
+pace 0.4
+> gamerule doMobSpawning false
+> gamerule doDaylightCycle false
+> weather clear 1000000
+> season set MID_SPRING
+> time set noon
+> forceload add 290064 31008 290095 31039
+sleep 3
+> pbot spawn al102 290080.5 -60 31026.5 minecraft:overworld survival
+waitlog \[starter-kit\] .* kit given to al102 30
+> clear al102
+> effect clear al102
+> pbot pickup al102 off
+> setblock 290068 -60 31012 brewinandchewin:keg{Inventory:{Size:9,Items:[{Slot:0,id:"minecraft:chorus_fruit",Count:1b},{Slot:1,id:"minecraft:amethyst_shard",Count:1b},{Slot:2,id:"hostiledelight:magicalbutter",Count:1b},{Slot:6,id:"minecraft:dragon_breath",Count:4b}]}}
+sleep 6
+> cdevtest tank 290068 -60 31012
+expect verb=tank .*create_central_kitchen:dragon_breath\*1000\b
+> data get block 290068 -60 31012 Inventory.Items[{Slot:7}]
+expect 290068, -60, 31012 has the following block data: (?=.*minecraft:glass_bottle)(?=.*Count: 4b)
+> cdevtest keg 290068 -60 31012
+expect verb=keg pos=290068,-60,31012 step=3 .*total=96000 recipe=\S*dragon_tonic_from_dragon_breath want=3 valid=true
+> time add 144000
+sleep 2
+> cdevtest tank 290068 -60 31012
+expect verb=tank .*brewinandchewin:dragon_tonic\*1000\b
+# the tonic pours into nothing
+> cdevtest use 290068 -60 31012 as=al102 held=brewinandchewin:tankard
+expect verb=use main=brewinandchewin:tankard\*1
+> cdevtest use 290068 -60 31012 as=al102 held=minecraft:glass_bottle
+expect verb=use main=minecraft:glass_bottle\*1
+> cdevtest tank 290068 -60 31012
+count verb=tank .*brewinandchewin:dragon_tonic\*1000\b == 2
+> data modify block 290068 -60 31012 Inventory.Items set value [{Slot:0,id:"minecraft:popped_chorus_fruit",Count:1b},{Slot:1,id:"hearthandharvest:hops",Count:1b},{Slot:2,id:"hearthandharvest:hops",Count:1b},{Slot:4,id:"brewinandchewin:tankard",Count:4b}]
+> season set MID_SPRING
+sleep 6
+> cdevtest keg 290068 -60 31012
+expect verb=keg pos=290068,-60,31012 step=3 .*total=48000 recipe=\S*dragon_brew_from_dragon_tonic want=3 valid=true
+> time add 72000
+sleep 2
+> data get block 290068 -60 31012 Inventory.Items[{Slot:5}]
+expect 290068, -60, 31012 has the following block data: (?=.*brewinandchewin:dragon_brew)(?=.*Count: 4b)
+> cdevtest tank 290068 -60 31012
+expect verb=tank .*fluids=0:empty
+> cdevtest item brewinandchewin:dragon_brew
+expect verb=item item=brewinandchewin:dragon_brew .*max_stack=32\b
+> cdevtest food brewinandchewin:dragon_brew
+expect verb=food item=brewinandchewin:dragon_brew\*1 food=true nutrition=0 .*effects=(?=\S*brewinandchewin:tipsy:2:2400:1)(?=\S*brewinandchewin:intoxication:0:1800:1)(?=\S*minecraft:blindness:0:60:1)(?=\S*minecraft:strength:3:600:1)(?=\S*minecraft:regeneration:2:600:1)
+> pbot hold al102 brewinandchewin:dragon_brew 1
+> pbot eat al102 main
+waitlog verb=pbot\.useitem bot=al102 end=finish item=brewinandchewin:dragon_brew 20
+> cdevtest player al102
+expect verb=player name=al102 effects=(?=\S*brewinandchewin:tipsy:2:(2[0-3]\d\d|2400)\b)(?=\S*brewinandchewin:intoxication:0:1[5-8]\d\d\b)(?=\S*minecraft:strength:3:[3-6]\d\d\b)(?=\S*minecraft:regeneration:2:[3-6]\d\d\b)
+> pbot inv al102 get
+expect verb=pbot\.inv bot=al102 slot=\d+ item=brewinandchewin:tankard\*1\b
+> setblock 290084 -60 31012 brewinandchewin:keg{FluidTank:{FluidName:"create_central_kitchen:dragon_breath",Amount:1000}}
+sleep 1
+> cdevtest use 290084 -60 31012 as=al102 held=minecraft:glass_bottle
+expect verb=use main=minecraft:dragon_breath\*1
+> cdevtest tank 290084 -60 31012
+expect verb=tank .*create_central_kitchen:dragon_breath\*750\b
+> pbot remove al102
+> fill 290064 -60 31008 290095 -60 31039 minecraft:air
+> forceload remove 290064 31008 290095 31039
+> gamerule doDaylightCycle true
+reject (\[cdevtest\] .*(done=0|error=|placed=false)|Unknown (item|block|block type|entity|or incomplete command)|Incorrect argument for command|That position is not loaded|No player was found|no such bot|no such item)
+
+## PO-41 | Potions of Fleet-Footed and Climbing: the brewing steps, 3 and 8 minutes, no strong form
+@group A
+@commands `potion` with each ingredient; six brewing stands; a bot drinks all four
+@pass Swiftness II + roadrunner feather, Leaping + dried banana, redstone on both, gunpowder on Climbing; glowstone does nothing; 3600 and 9600 ticks, Climbing with Jump Boost I for the same time
+@fails creativebrewing/potions.js, CommonPotions.java. A stand that did not finish in 25 s of 20 TPS is a rig fault
+@from potions/potions #7; test line 11 of step6_1_results.md
+@absent creativecommon:fleet_footed creativecommon:long_fleet_footed creativecommon:climbing creativecommon:long_climbing creativecommon:strong_fleet_footed creativecommon:strong_climbing (new in step 6 part 1, not in the registry dump yet; the strong ones must not exist)
+@code development/creativeBrewing/src/main/resources/kubejs_startup/creativebrewing/potions.js development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/effect/CommonPotions.java
+pace 0.4
+> gamerule doMobSpawning false
+> weather clear 1000000
+> forceload add 290096 31008 290127 31039
+sleep 3
+> cdevtest potion minecraft:swiftness alexsmobs:roadrunner_feather
+> cdevtest potion creativecommon:fleet_footed minecraft:glowstone_dust
+> cdevtest potion creativecommon:climbing minecraft:glowstone_dust
+count verb=potion potion=\S+ ingredient=(alexsmobs:roadrunner_feather|minecraft:glowstone_dust) output="?nothing == 3
+> cdevtest potion creativecommon:strong_fleet_footed
+> cdevtest potion creativecommon:strong_climbing
+count verb=potion potion=creativecommon:strong_\S+ registered=false == 2
+> setblock 290100 -60 31012 minecraft:brewing_stand{Fuel:20b,Items:[{Slot:0b,id:"minecraft:potion",Count:1b,tag:{Potion:"minecraft:strong_swiftness"}},{Slot:3b,id:"alexsmobs:roadrunner_feather",Count:1b}]}
+> setblock 290104 -60 31012 minecraft:brewing_stand{Fuel:20b,Items:[{Slot:0b,id:"minecraft:potion",Count:1b,tag:{Potion:"creativecommon:fleet_footed"}},{Slot:3b,id:"minecraft:redstone",Count:1b}]}
+> setblock 290108 -60 31012 minecraft:brewing_stand{Fuel:20b,Items:[{Slot:0b,id:"minecraft:potion",Count:1b,tag:{Potion:"minecraft:leaping"}},{Slot:3b,id:"neapolitan:dried_banana",Count:1b}]}
+> setblock 290112 -60 31012 minecraft:brewing_stand{Fuel:20b,Items:[{Slot:0b,id:"minecraft:potion",Count:1b,tag:{Potion:"creativecommon:climbing"}},{Slot:3b,id:"minecraft:redstone",Count:1b}]}
+> setblock 290116 -60 31012 minecraft:brewing_stand{Fuel:20b,Items:[{Slot:0b,id:"minecraft:potion",Count:1b,tag:{Potion:"creativecommon:climbing"}},{Slot:3b,id:"minecraft:gunpowder",Count:1b}]}
+sleep 25
+> data get block 290100 -60 31012 Items[0]
+> data get block 290104 -60 31012 Items[0]
+> data get block 290108 -60 31012 Items[0]
+> data get block 290112 -60 31012 Items[0]
+> data get block 290116 -60 31012 Items[0]
+expect 290100, -60, 31012 has the following block data: .*Potion: "creativecommon:fleet_footed"
+expect 290104, -60, 31012 has the following block data: .*Potion: "creativecommon:long_fleet_footed"
+expect 290108, -60, 31012 has the following block data: .*Potion: "creativecommon:climbing"
+expect 290112, -60, 31012 has the following block data: .*Potion: "creativecommon:long_climbing"
+expect 290116, -60, 31012 has the following block data: (?=.*minecraft:splash_potion)(?=.*Potion: "creativecommon:climbing")
+> pbot spawn po41 290112.5 -60 31026.5 minecraft:overworld survival
+waitlog \[starter-kit\] .* kit given to po41 30
+> clear po41
+> effect clear po41
+> item replace entity po41 weapon.mainhand with minecraft:potion{Potion:"creativecommon:fleet_footed"}
+> pbot eat po41 main
+waitlog verb=pbot\.useitem bot=po41 end=finish item=minecraft:potion 20
+> cdevtest player po41
+expect verb=player name=po41 effects=\S*alexsmobs:fleet_footed:0:(3[45]\d\d|3600)\b
+> effect clear po41
+> item replace entity po41 weapon.mainhand with minecraft:potion{Potion:"creativecommon:long_climbing"}
+> pbot eat po41 main
+waitlog verb=pbot\.useitem bot=po41 end=finish item=minecraft:potion 20
+> cdevtest player po41
+expect verb=player name=po41 effects=(?=\S*vinery:climbing_effect:0:(9[45]\d\d|9600)\b)(?=\S*minecraft:jump_boost:0:(9[45]\d\d|9600)\b)
+> effect clear po41
+> item replace entity po41 weapon.mainhand with minecraft:potion{Potion:"creativecommon:long_fleet_footed"}
+> pbot eat po41 main
+waitlog verb=pbot\.useitem bot=po41 end=finish item=minecraft:potion 20
+> cdevtest player po41
+expect verb=player name=po41 effects=\S*alexsmobs:fleet_footed:0:(9[45]\d\d|9600)\b
+> effect clear po41
+> item replace entity po41 weapon.mainhand with minecraft:potion{Potion:"creativecommon:climbing"}
+> pbot eat po41 main
+waitlog verb=pbot\.useitem bot=po41 end=finish item=minecraft:potion 20
+> cdevtest player po41
+expect verb=player name=po41 effects=(?=\S*vinery:climbing_effect:0:(3[45]\d\d|3600)\b)(?=\S*minecraft:jump_boost:0:(3[45]\d\d|3600)\b)
+> pbot remove po41
+> fill 290096 -60 31008 290127 -60 31039 minecraft:air
+> forceload remove 290096 31008 290127 31039
+reject (\[cdevtest\] .*(done=0|error=|placed=false)|Unknown (item|block|block type|entity|or incomplete command)|Incorrect argument for command|That position is not loaded|No player was found|no such bot|no such item)
+
+## WL-44 | The 28 budding blocks of Geode and vanilla's never drop, with or without Silk Touch; the "Doesn't drop" tag holds them
+@group A
+@commands the 29 blocks placed; `loot` of each with a Silk Touch pickaxe; three broken by a bot, with Silk Touch, without, and by hand; stone as the control
+@pass tag of 29; 29 times no drop; the breaks drop nothing; the control gives stone, not cobblestone
+@fails kubejs/data/geode/loot_tables/blocks, tools/gen_silk_touch_blocks.py (`never`), wthittags.js
+@from worldgen B21; test line 17 of step6_1_results.md
+@code kubejs/data/geode/loot_tables/blocks tools/gen_silk_touch_blocks.py kubejs/data/creativecommon/kubejs/tags/wthittags.js
+pace 0.2
+> gamerule doMobSpawning false
+> forceload add 290128 31008 290159 31039
+sleep 3
+> cdevtest tag block creativecommon:wthit/doesnt_drop
+expect verb=tag kind=block tag=creativecommon:wthit/doesnt_drop n=29 ids=(?=\S*minecraft:budding_amethyst)(?=\S*geode:budding_wrappist)
+> cdevtest tag block creativecommon:wthit/needs_silk_touch
+reject verb=tag kind=block tag=creativecommon:wthit/needs_silk_touch .*geode:budding_
+> setblock 290130 -60 31010 geode:budding_basalt_ancient_debris
+> setblock 290132 -60 31010 geode:budding_basalt_glowstone
+> setblock 290134 -60 31010 geode:budding_basalt_gold_nugget
+> setblock 290136 -60 31010 geode:budding_basalt_quartz
+> setblock 290138 -60 31010 geode:budding_blackstone_ancient_debris
+> setblock 290140 -60 31010 geode:budding_blackstone_glowstone
+> setblock 290142 -60 31010 geode:budding_blackstone_gold_nugget
+> setblock 290144 -60 31010 geode:budding_blackstone_quartz
+> setblock 290146 -60 31010 geode:budding_celestite
+> setblock 290148 -60 31010 geode:budding_deepslate_diamond
+> setblock 290150 -60 31010 geode:budding_deepslate_emerald
+> setblock 290152 -60 31010 geode:budding_deepslate_lapis
+> setblock 290154 -60 31010 geode:budding_deepslate_redstone
+> setblock 290156 -60 31010 geode:budding_diamond
+> setblock 290130 -60 31012 geode:budding_echo
+> setblock 290132 -60 31012 geode:budding_emerald
+> setblock 290134 -60 31012 geode:budding_lapis
+> setblock 290136 -60 31012 geode:budding_nether_ancient_debris
+> setblock 290138 -60 31012 geode:budding_nether_glowstone
+> setblock 290140 -60 31012 geode:budding_nether_gold_nugget
+> setblock 290142 -60 31012 geode:budding_nether_quartz
+> setblock 290144 -60 31012 geode:budding_prismarine
+> setblock 290146 -60 31012 geode:budding_redstone
+> setblock 290148 -60 31012 geode:budding_sculk_diamond
+> setblock 290150 -60 31012 geode:budding_sculk_emerald
+> setblock 290152 -60 31012 geode:budding_sculk_lapis
+> setblock 290154 -60 31012 geode:budding_sculk_redstone
+> setblock 290156 -60 31012 geode:budding_wrappist
+> setblock 290130 -60 31014 minecraft:budding_amethyst
+> setblock 290130 -60 31020 minecraft:stone
+> cdevtest loot 290130 -60 31010 tool=minecraft:netherite_pickaxe{Enchantments:[{id:'minecraft:silk_touch',lvl:1s}]}
+> cdevtest loot 290132 -60 31010 tool=minecraft:netherite_pickaxe{Enchantments:[{id:'minecraft:silk_touch',lvl:1s}]}
+> cdevtest loot 290134 -60 31010 tool=minecraft:netherite_pickaxe{Enchantments:[{id:'minecraft:silk_touch',lvl:1s}]}
+> cdevtest loot 290136 -60 31010 tool=minecraft:netherite_pickaxe{Enchantments:[{id:'minecraft:silk_touch',lvl:1s}]}
+> cdevtest loot 290138 -60 31010 tool=minecraft:netherite_pickaxe{Enchantments:[{id:'minecraft:silk_touch',lvl:1s}]}
+> cdevtest loot 290140 -60 31010 tool=minecraft:netherite_pickaxe{Enchantments:[{id:'minecraft:silk_touch',lvl:1s}]}
+> cdevtest loot 290142 -60 31010 tool=minecraft:netherite_pickaxe{Enchantments:[{id:'minecraft:silk_touch',lvl:1s}]}
+> cdevtest loot 290144 -60 31010 tool=minecraft:netherite_pickaxe{Enchantments:[{id:'minecraft:silk_touch',lvl:1s}]}
+> cdevtest loot 290146 -60 31010 tool=minecraft:netherite_pickaxe{Enchantments:[{id:'minecraft:silk_touch',lvl:1s}]}
+> cdevtest loot 290148 -60 31010 tool=minecraft:netherite_pickaxe{Enchantments:[{id:'minecraft:silk_touch',lvl:1s}]}
+> cdevtest loot 290150 -60 31010 tool=minecraft:netherite_pickaxe{Enchantments:[{id:'minecraft:silk_touch',lvl:1s}]}
+> cdevtest loot 290152 -60 31010 tool=minecraft:netherite_pickaxe{Enchantments:[{id:'minecraft:silk_touch',lvl:1s}]}
+> cdevtest loot 290154 -60 31010 tool=minecraft:netherite_pickaxe{Enchantments:[{id:'minecraft:silk_touch',lvl:1s}]}
+> cdevtest loot 290156 -60 31010 tool=minecraft:netherite_pickaxe{Enchantments:[{id:'minecraft:silk_touch',lvl:1s}]}
+> cdevtest loot 290130 -60 31012 tool=minecraft:netherite_pickaxe{Enchantments:[{id:'minecraft:silk_touch',lvl:1s}]}
+> cdevtest loot 290132 -60 31012 tool=minecraft:netherite_pickaxe{Enchantments:[{id:'minecraft:silk_touch',lvl:1s}]}
+> cdevtest loot 290134 -60 31012 tool=minecraft:netherite_pickaxe{Enchantments:[{id:'minecraft:silk_touch',lvl:1s}]}
+> cdevtest loot 290136 -60 31012 tool=minecraft:netherite_pickaxe{Enchantments:[{id:'minecraft:silk_touch',lvl:1s}]}
+> cdevtest loot 290138 -60 31012 tool=minecraft:netherite_pickaxe{Enchantments:[{id:'minecraft:silk_touch',lvl:1s}]}
+> cdevtest loot 290140 -60 31012 tool=minecraft:netherite_pickaxe{Enchantments:[{id:'minecraft:silk_touch',lvl:1s}]}
+> cdevtest loot 290142 -60 31012 tool=minecraft:netherite_pickaxe{Enchantments:[{id:'minecraft:silk_touch',lvl:1s}]}
+> cdevtest loot 290144 -60 31012 tool=minecraft:netherite_pickaxe{Enchantments:[{id:'minecraft:silk_touch',lvl:1s}]}
+> cdevtest loot 290146 -60 31012 tool=minecraft:netherite_pickaxe{Enchantments:[{id:'minecraft:silk_touch',lvl:1s}]}
+> cdevtest loot 290148 -60 31012 tool=minecraft:netherite_pickaxe{Enchantments:[{id:'minecraft:silk_touch',lvl:1s}]}
+> cdevtest loot 290150 -60 31012 tool=minecraft:netherite_pickaxe{Enchantments:[{id:'minecraft:silk_touch',lvl:1s}]}
+> cdevtest loot 290152 -60 31012 tool=minecraft:netherite_pickaxe{Enchantments:[{id:'minecraft:silk_touch',lvl:1s}]}
+> cdevtest loot 290154 -60 31012 tool=minecraft:netherite_pickaxe{Enchantments:[{id:'minecraft:silk_touch',lvl:1s}]}
+> cdevtest loot 290156 -60 31012 tool=minecraft:netherite_pickaxe{Enchantments:[{id:'minecraft:silk_touch',lvl:1s}]}
+> cdevtest loot 290130 -60 31014 tool=minecraft:netherite_pickaxe{Enchantments:[{id:'minecraft:silk_touch',lvl:1s}]}
+count verb=loot state="?(geode|minecraft):budding_\w+.* drops=(-|none|empty)?(\s|$) == 29
+> cdevtest loot 290130 -60 31020 tool=minecraft:netherite_pickaxe{Enchantments:[{id:'minecraft:silk_touch',lvl:1s}]}
+expect verb=loot state="?minecraft:stone\b.* drops=minecraft:stone:1\b
+> pbot spawn wl44 290144.5 -60 31026.5 minecraft:overworld survival
+waitlog \[starter-kit\] .* kit given to wl44 30
+> clear wl44
+> pbot pickup wl44 off
+> cdevtest break 290130 -60 31010 as=wl44 held=minecraft:netherite_pickaxe{Enchantments:[{id:'minecraft:silk_touch',lvl:1s}]}
+> cdevtest break 290156 -60 31010 as=wl44 held=minecraft:netherite_pickaxe
+> cdevtest break 290156 -60 31012 as=wl44
+count verb=break drops=(-|none|empty)?\s == 3
+> pbot remove wl44
+> fill 290128 -60 31008 290159 -60 31039 minecraft:air
+> forceload remove 290128 31008 290159 31039
+reject (\[cdevtest\] .*(done=0|error=|placed=false)|Unknown (item|block|block type|entity|or incomplete command)|Incorrect argument for command|That position is not loaded|No player was found|no such bot|no such item)
+
+## FO-89 | Dragon Tonic becomes Dragon Brew, Bear Dust is no longer dropped, Canned Powdered Milk takes any milk bucket
+@group A
+@commands `makes`, `uses` and `rdetail`; `/ccswap items` on a chest; 1000 rolls of the grizzly bear's drops
+@pass 3 Dragon Tonics in a chest become 3 Dragon Brews; nothing makes the tonic or the old pot recipe; Ender Substance takes dragon's breath; no Bear Dust in 1000 rolls, fur still there, the item still exists; the can takes the wooden milk bucket
+@fails merges_hostiledelight_dragon_brew.json, hostiledelight/recipes.js, server_scripts/other/alexsmobs_loot.js, can_types.json
+@odds 0.01 1000
+@from mod-integration #107, #146; test lines 9, 19 and 20 of step6_1_results.md; B40
+@absent brewinandchewin:dragon_brew hostiledelight:esubsrecp (new in step 6 part 1, not in the registry dump yet; a recipe id)
+@code development/creativeDelight/src/main/resources/data/creativedelight/swaps kubejs/data/creativedelight/kubejs/hostiledelight/recipes.js kubejs/server_scripts/other/alexsmobs_loot.js
+pace 0.4
+> forceload add 290144 31024 290159 31039
+sleep 3
+> setblock 290146 -60 31030 minecraft:chest{Items:[{Slot:0b,id:"hostiledelight:dragontonic",Count:3b},{Slot:1b,id:"alexsmobs:bear_dust",Count:2b}]}
+> ccswap items
+sleep 3
+> cdevtest inv 290146 -60 31030
+expect verb=inv slot=0 item=brewinandchewin:dragon_brew\*3\b
+expect verb=inv slot=1 item=alexsmobs:bear_dust\*2\b
+> cdevtest makes hostiledelight:dragontonic
+reject verb=makes id=\S+ result=hostiledelight:dragontonic
+> cdevtest makes brewinandchewin:dragon_brew
+expect verb=makes id=\S+ result=brewinandchewin:dragon_brew
+reject verb=makes id=\S+ .*serializer=farmersdelight:cooking
+> cdevtest rdetail hostiledelight:esubsrecp
+expect verb=rdetail id=hostiledelight:esubsrecp .*result=hostiledelight:endersubstance\S* .*ingredients=\S*minecraft:dragon_breath
+> cdevtest lootroll alexsmobs:entities/grizzly_bear 1000
+expect verb=lootroll table=alexsmobs:entities/grizzly_bear rolls=1000 .*items=\S*alexsmobs:bear_fur
+reject verb=lootroll table=alexsmobs:entities/grizzly_bear .*bear_dust
+> cdevtest rdetail canned_powdered_milk
+expect verb=rdetail id=\S*canned_powdered_milk .*ingredients=(?=\S*creativedelight:wooden_milk_bucket)(?=\S*minecraft:milk_bucket)
+> setblock 290146 -60 31030 minecraft:air
+> forceload remove 290144 31024 290159 31039
+reject (\[cdevtest\] .*(done=0|error=|placed=false)|Unknown (item|block|block type|entity|or incomplete command)|Incorrect argument for command|That position is not loaded|No player was found|no such bot|no such item)

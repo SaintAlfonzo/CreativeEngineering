@@ -1,0 +1,365 @@
+# SPDX-License-Identifier: GPL-3.0-only
+# 1.4.0 build, step 9 draft (2026-12-28): server rows of build step 6 part 2: coke oven, gear upgrades, pipe tea, spiders, deep
+# crops. World group A (superflat, ground y -61), area x 290400 to 290559, z 31008 to 31071. gameplay_check.py compares the
+# numbers. CR-126 switches crop seasons off for a moment: do not run it beside other crop rows. No row has run.
+
+@@section 1
+@@title 1.4.0 step 6 part 2: coke oven sawdust, gear upgrades, pipe tea, spider paths, deep crops
+@@family server/blocks/tech
+@@feature creative_engineering
+@@phase server
+@@date 2026-12-28
+@@reviewed 2026-12-28
+@@prep difficulty=normal spawn-monsters=true spawn-animals=true spawn-npcs=true
+@@jars creativeengineering creativecommon creativeatmosphere creativeequipment creativedevtools
+@@sources feature_writeup/todo/build_1_4_0/step6_2_results.md
+@@code development/creativeEngineering/src/main development/creativeAtmosphere/src/main development/creativeCommon/src/main
+
+## RC-204 | Coke oven: sawdust soaks 50 mB of creosote each; partial fills last over a reload; nothing is lost; buckets as before
+@group A
+@commands six coke ovens filled by `/cdevtest multiblock`; slots and tanks read; the partial one unloaded and loaded again, then 20 mB more
+@pass 10 Sawdust and 500 mB become 10 Creosote Soaked Sawdust and an empty tank; two Sawdust wait beside 30 mB; one keeps 30 mB in the item over the reload and is done with 20 more; a full output slot or water changes nothing; a bucket fills as before
+@fails SoakRules.step, SawdustSoak.tick, CokeOvenSawdustMixin (not applied: every oven unchanged). 500 mB gone without output: a fill is lost
+@from step6_2_results.md test lines Sawdust, Sawdust partial, Sawdust full output; B99, B104
+@code development/creativeEngineering/src/main/java/com/SaintAlfonzo/creativeengineering/coke development/creativeEngineering/src/main/java/com/SaintAlfonzo/creativeengineering/mixin/CokeOvenSawdustMixin.java
+pace 0.4
+> forceload add 290400 31008 290431 31023
+> forceload add 290432 31008 290447 31023
+sleep 3
+> cdevtest multiblock coke_oven 290402 -60 31010 slot2=immersiveengineering:dust_wood*10 tank0=immersiveengineering:creosote@500
+> cdevtest multiblock coke_oven 290407 -60 31010 slot2=immersiveengineering:dust_wood*2 tank0=immersiveengineering:creosote@30
+> cdevtest multiblock coke_oven 290412 -60 31010 slot2=immersiveengineering:dust_wood*1 slot3=minecraft:stone*1 tank0=immersiveengineering:creosote@100
+> cdevtest multiblock coke_oven 290417 -60 31010 slot2=immersiveengineering:dust_wood*3 tank0=minecraft:water@500
+> cdevtest multiblock coke_oven 290422 -60 31010 slot2=minecraft:bucket*1 tank0=immersiveengineering:creosote@1200
+> cdevtest multiblock coke_oven 290434 -60 31010 slot2=immersiveengineering:dust_wood*1 tank0=immersiveengineering:creosote@30
+sleep 4
+count verb=multiblock name=\S+ formed=true == 6
+> cdevtest mbfill 290403 -59 31011
+> cdevtest mbfill 290408 -59 31011
+> cdevtest mbfill 290413 -59 31011
+> cdevtest mbfill 290418 -59 31011
+> cdevtest mbfill 290423 -59 31011
+> cdevtest mbfill 290435 -59 31011
+expect master=290403,-59,31011 .*items=3:creativeengineering:creosote_soaked_sawdust\*10 tanks=empty(\s|$)
+expect master=290408,-59,31011 .*items=2:immersiveengineering:dust_wood\*2 tanks=immersiveengineering:creosote@30(\s|$)
+expect master=290413,-59,31011 .*items=2:immersiveengineering:dust_wood\*1,3:minecraft:stone\*1 tanks=immersiveengineering:creosote@100(\s|$)
+expect master=290418,-59,31011 .*items=2:immersiveengineering:dust_wood\*3 tanks=minecraft:water@500(\s|$)
+expect master=290423,-59,31011 .*items=3:immersiveengineering:creosote_bucket\*1 tanks=immersiveengineering:creosote@200(\s|$)
+expect master=290435,-59,31011 .*items="?2:immersiveengineering:dust_wood\*1\S*Amount:30\S* tanks=empty(\s|$)
+> save-all flush
+waitlog Saved the game 120
+# a chunk beside a forceloaded one stays loaded: both go
+> forceload remove 290400 31008 290431 31023
+> forceload remove 290432 31008 290447 31023
+sleep 60
+> data get block 290435 -59 31011
+expect (?P<SETUP_unloaded>That position is not loaded)
+> forceload add 290400 31008 290431 31023
+> forceload add 290432 31008 290447 31023
+sleep 4
+> say RC204 LOADED AGAIN
+> cdevtest mbfill 290435 -59 31011
+shell sed -n "/RC204 LOADED AGAIN/,\$p" logs/latest.log | grep -qE "items=.?2:immersiveengineering:dust_wood\S*Amount:30"
+> cdevtest mbfill 290435 -59 31011 tank0=immersiveengineering:creosote@20
+sleep 2
+> cdevtest mbfill 290435 -59 31011
+expect master=290435,-59,31011 .*items=3:creativeengineering:creosote_soaked_sawdust\*1 tanks=empty(\s|$)
+> fill 290400 -60 31008 290431 -58 31023 minecraft:air
+> fill 290432 -60 31008 290447 -58 31023 minecraft:air
+> kill @e[type=item,x=290400,y=-62,z=31008,dx=48,dy=10,dz=16]
+reject (\[cdevtest\] .*(done=0|error=|placed=false)|Unknown (item|block|block type|entity|or incomplete command)|Incorrect argument for command|No player was found|no such bot|no such item)
+
+## RC-205 | Coke oven with hoppers: 8 Sawdust and a bucket in, 8 soaked and a full bucket out, 1400 mB used
+@group A
+@commands a hopper on top holds 8 Sawdust and 1 bucket, the oven 1400 mB, a hopper below takes the results; 20 s
+@pass the lower hopper holds 8 Creosote Soaked Sawdust and 1 creosote bucket, the upper hopper and the oven are empty, the tank too; no more and no less
+@fails CokeOvenSawdustMixin (what the container slot accepts), IEInventoryHandler; fewer soaked with sawdust left in the oven: the slot stopped; more: duplication
+@from step6_2_results.md test line Sawdust hopper
+@code development/creativeEngineering/src/main/java/com/SaintAlfonzo/creativeengineering/mixin/CokeOvenSawdustMixin.java
+pace 0.3
+> forceload add 290448 31008 290463 31023
+sleep 2
+> setblock 290451 -61 31011 minecraft:hopper
+> cdevtest multiblock coke_oven 290450 -60 31010 tank0=immersiveengineering:creosote@1400
+> setblock 290451 -57 31011 minecraft:hopper[facing=down]{Items:[{Slot:0b,id:"immersiveengineering:dust_wood",Count:8b},{Slot:1b,id:"minecraft:bucket",Count:1b}]}
+sleep 20
+> cdevtest mbfill 290451 -59 31011
+> data get block 290451 -61 31011 Items
+> data get block 290451 -57 31011 Items
+expect master=290451,-59,31011 .*items=- tanks=empty(\s|$)
+expect 290451, -61, 31011 has the following block data: .*creativeengineering:creosote_soaked_sawdust
+expect 290451, -61, 31011 has the following block data: .*creosote_bucket
+expect 290451, -57, 31011 has the following block data: \[\]
+shell grep "290451, -61, 31011 has the following block data" logs/latest.log | tail -1 | grep -qE "(Count: 8b[^}]*creativeengineering:creosote_soaked_sawdust|creativeengineering:creosote_soaked_sawdust[^}]*Count: 8b)"
+> fill 290448 -60 31008 290463 -57 31023 minecraft:air
+> setblock 290451 -61 31011 minecraft:grass_block
+> kill @e[type=item,x=290448,y=-62,z=31008,dx=16,dy=10,dz=16]
+reject (\[cdevtest\] .*(done=0|error=|placed=false)|Unknown (item|block|block type|entity|or incomplete command)|Incorrect argument for command|That position is not loaded|No player was found|no such bot|no such item)
+
+## GT-311 | Crafted upgrades keep enchantments, name and trim and come out whole: Compressed Iron and Pneumatic armor, three rods
+@group A
+@family server/player/gear
+@feature gear_tuning
+@commands `/zc3 craft` with a worn, enchanted, named and trimmed piece in the middle: four Compressed Iron pieces from leather, Pneumatic Boots from Compressed Iron, the iron, gold and diamond rod
+@pass eight crafts, each result with Unbreaking III, the name and the trim, and no damage
+@fails GearNbt.keep; pneumatic.js, fishing_rods.js (needs the creativeequipment jar of step 6 part 3); PressurizableArmorMixin (Pneumatic only). `no recipe`: the grid of this row is wrong
+@from gear/tuning #4
+@odds the trim on leather is set by hand, no player can trim leather
+@code development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/util/GearNbt.java development/creativeEngineering/src/main/java/com/SaintAlfonzo/creativeengineering/mixin/PressurizableArmorMixin.java
+pace 0.3
+> forceload add 290464 31008 290479 31023
+sleep 2
+> pbot spawn gt311 290466.5 -60 31020.5 minecraft:overworld survival
+waitlog \[starter-kit\] .* kit given to gt311 30
+> clear gt311
+> effect clear gt311
+> pbot pickup gt311 off
+> zc3 craft gt311 immersiveengineering:ingot_steel|immersiveengineering:ingot_steel|immersiveengineering:ingot_steel|immersiveengineering:ingot_steel|minecraft:leather_helmet{Damage:20,Enchantments:[{id:"minecraft:unbreaking",lvl:3s}],display:{Name:'{"text":"Probe311"}'},trim:{material:"probe_gold",pattern:"probe_coast"}}|immersiveengineering:ingot_steel|-|-|-
+> zc3 craft gt311 immersiveengineering:ingot_steel|minecraft:leather_chestplate{Damage:20,Enchantments:[{id:"minecraft:unbreaking",lvl:3s}],display:{Name:'{"text":"Probe311"}'},trim:{material:"probe_gold",pattern:"probe_coast"}}|immersiveengineering:ingot_steel|immersiveengineering:ingot_steel|immersiveengineering:ingot_steel|immersiveengineering:ingot_steel|immersiveengineering:ingot_steel|immersiveengineering:ingot_steel|immersiveengineering:ingot_steel
+> zc3 craft gt311 immersiveengineering:ingot_steel|immersiveengineering:ingot_steel|immersiveengineering:ingot_steel|immersiveengineering:ingot_steel|minecraft:leather_leggings{Damage:20,Enchantments:[{id:"minecraft:unbreaking",lvl:3s}],display:{Name:'{"text":"Probe311"}'},trim:{material:"probe_gold",pattern:"probe_coast"}}|immersiveengineering:ingot_steel|immersiveengineering:ingot_steel|-|immersiveengineering:ingot_steel
+> zc3 craft gt311 immersiveengineering:ingot_steel|minecraft:leather_boots{Damage:20,Enchantments:[{id:"minecraft:unbreaking",lvl:3s}],display:{Name:'{"text":"Probe311"}'},trim:{material:"probe_gold",pattern:"probe_coast"}}|immersiveengineering:ingot_steel|immersiveengineering:ingot_steel|-|immersiveengineering:ingot_steel|-|-|-
+> zc3 craft gt311 pneumaticcraft:air_canister|pneumaticcraft:printed_circuit_board|pneumaticcraft:air_canister|pneumaticcraft:air_canister|pneumaticcraft:compressed_iron_boots{Damage:20,Enchantments:[{id:"minecraft:unbreaking",lvl:3s}],display:{Name:'{"text":"Probe311"}'},trim:{material:"probe_gold",pattern:"probe_coast"}}|pneumaticcraft:air_canister|-|-|-
+> zc3 craft gt311 -|-|minecraft:iron_ingot|-|minecraft:iron_ingot|-|minecraft:fishing_rod{Damage:20,Enchantments:[{id:"minecraft:unbreaking",lvl:3s}],display:{Name:'{"text":"Probe311"}'},trim:{material:"probe_gold",pattern:"probe_coast"}}|-|-
+> zc3 craft gt311 -|-|minecraft:gold_ingot|-|minecraft:gold_ingot|-|iron_fishing_rods:iron_fishing_rod{Damage:20,Enchantments:[{id:"minecraft:unbreaking",lvl:3s}],display:{Name:'{"text":"Probe311"}'},trim:{material:"probe_gold",pattern:"probe_coast"}}|-|-
+> zc3 craft gt311 -|-|minecraft:diamond|-|minecraft:diamond|-|iron_fishing_rods:gold_fishing_rod{Damage:20,Enchantments:[{id:"minecraft:unbreaking",lvl:3s}],display:{Name:'{"text":"Probe311"}'},trim:{material:"probe_gold",pattern:"probe_coast"}}|-|-
+expect \[c3\] craft: recipe \S+ -> 1 pneumaticcraft:compressed_iron_helmet nbt (?=.*minecraft:unbreaking)(?=.*Probe311)(?=.*probe_coast)
+expect \[c3\] craft: recipe \S+ -> 1 pneumaticcraft:compressed_iron_chestplate nbt (?=.*minecraft:unbreaking)(?=.*Probe311)(?=.*probe_coast)
+expect \[c3\] craft: recipe \S+ -> 1 pneumaticcraft:compressed_iron_leggings nbt (?=.*minecraft:unbreaking)(?=.*Probe311)(?=.*probe_coast)
+expect \[c3\] craft: recipe \S+ -> 1 pneumaticcraft:compressed_iron_boots nbt (?=.*minecraft:unbreaking)(?=.*Probe311)(?=.*probe_coast)
+expect \[c3\] craft: recipe \S+ -> 1 pneumaticcraft:pneumatic_boots nbt (?=.*minecraft:unbreaking)(?=.*Probe311)(?=.*probe_coast)
+expect \[c3\] craft: recipe \S+ -> 1 iron_fishing_rods:iron_fishing_rod nbt (?=.*minecraft:unbreaking)(?=.*Probe311)(?=.*probe_coast)
+expect \[c3\] craft: recipe \S+ -> 1 iron_fishing_rods:gold_fishing_rod nbt (?=.*minecraft:unbreaking)(?=.*Probe311)(?=.*probe_coast)
+expect \[c3\] craft: recipe \S+ -> 1 iron_fishing_rods:diamond_fishing_rod nbt (?=.*minecraft:unbreaking)(?=.*Probe311)(?=.*probe_coast)
+reject \[c3\] craft: recipe .* nbt .*Damage:[1-9]
+reject \[c3\] (craft: no recipe|error)
+> pbot remove gt311
+reject (\[cdevtest\] .*(done=0|error=|placed=false)|Unknown (item|block|block type|entity|or incomplete command)|Incorrect argument for command|That position is not loaded|No player was found|no such bot|no such item)
+
+## GT-312 | Assembly upgrades keep the trim too: a Netherite Chestplate under a Spout of lava, then the whole Echo assembly
+@group A
+@family server/player/gear
+@feature gear_tuning
+@commands a Depot with an enchanted, named and trimmed Netherite Chestplate under a Spout with lava, the item read; `/zsa` walks the whole Echo Chestplate assembly
+@pass the Depot holds the incomplete Echo Chestplate with enchantment, name, trim and its assembly progress; the walk ends in an Echo Chestplate with enchantment and name
+@fails GearNbt.keep in Creative Engineering's assembly mixin. Still a Netherite Chestplate: the Spout did not run (rig, never tried)
+@from gear/tuning #4
+@code development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/util/GearNbt.java
+pace 0.4
+> forceload add 290480 31008 290495 31023
+sleep 2
+> setblock 290484 -60 31012 create:depot
+> setblock 290484 -58 31012 create:spout{Tanks:[{TankContent:{FluidName:"minecraft:lava",Amount:1000}}]}
+> data merge block 290484 -60 31012 {HeldItem:{Item:{id:"minecraft:netherite_chestplate",Count:1b,tag:{Enchantments:[{id:"minecraft:unbreaking",lvl:3s}],display:{Name:'{"text":"Probe312"}'},trim:{material:"probe_gold",pattern:"probe_coast"}}},Angle:0,InDirection:1,InSegment:0,Offset:0.5f,Position:0.5f,PrevOffset:0.5f,PrevPos:0.5f,SideOffset:0.0f,PrevSideOffset:0.0f}}
+sleep 6
+> data get block 290484 -60 31012 HeldItem.Item
+> data get block 290484 -58 31012 Tanks
+expect (?P<SETUP_spout_ran>290484, -60, 31012 has the following block data: .*incomplete_echo_chestplate)
+expect 290484, -60, 31012 has the following block data: (?=.*incomplete_echo_chestplate)(?=.*minecraft:unbreaking)(?=.*Probe312)(?=.*probe_coast)(?=.*SequencedAssembly)
+> zsa creativeequipment:createsequencedassembly/echo_chestplate_sequenced_assembly
+waitlog \[zsa\] done 20
+expect \[zsa\] result \S*echo_armor_chestplate enchantments=true name=true
+reject \[zsa\] error
+> fill 290480 -60 31008 290495 -58 31023 minecraft:air
+reject (\[cdevtest\] .*(done=0|error=|placed=false)|Unknown (item|block|block type|entity|or incomplete command)|Incorrect argument for command|That position is not loaded|No player was found|no such bot|no such item)
+
+## EF-63 | Builder's Tea spilling from an open pipe gives Haste for 20 s, not 1 s
+@group A
+@family server/entities/effects
+@feature effects
+@commands a Fluid Tank of tea, a Mechanical Pump on a creative motor and one open pipe; a bot stands in the outflow; its effect read
+@pass Haste with 300 to 400 ticks left (20 s, given again while the tea flows); it was 21
+@fails CreateTeaPipeIconMixin; config creativecommon-common.toml [effects] pipeTeaHasteSeconds. No effect at all with the tank still full: the pump runs the wrong way or stands still (rig, never tried)
+@from potions/effects #15
+@code development/creativeEngineering/src/main/java/com/SaintAlfonzo/creativeengineering/mixin/CreateTeaPipeIconMixin.java
+pace 0.4
+> forceload add 290496 31008 290511 31023
+sleep 2
+> setblock 290500 -60 31012 create:fluid_tank
+> data merge block 290500 -60 31012 {TankContent:{FluidName:"create:tea",Amount:8000}}
+> setblock 290501 -60 31012 create:mechanical_pump[facing=east]
+> setblock 290502 -60 31012 create:fluid_pipe[east=true,west=true,north=false,south=false,up=false,down=false]
+> setblock 290501 -59 31012 create:cogwheel[axis=x]
+> setblock 290500 -59 31012 create:creative_motor[facing=east]{ScrollValue:64}
+> pbot spawn ef63 290503.5 -60 31012.5 minecraft:overworld survival
+waitlog \[starter-kit\] .* kit given to ef63 30
+> clear ef63
+> effect clear ef63
+> pbot pickup ef63 off
+> tp ef63 290503.5 -60 31012.5
+sleep 12
+> data get block 290500 -60 31012 TankContent.Amount
+> data get entity ef63 ActiveEffects[0].Id
+> data get entity ef63 ActiveEffects[0].Duration
+expect (?P<SETUP_tea_flows>290500, -60, 31012 has the following block data: [0-7]?\d?\d?\d$)
+expect ef63 has the following entity data: 3$
+expect ef63 has the following entity data: (3\d\d|400)$
+> pbot remove ef63
+> fill 290496 -60 31008 290511 -58 31023 minecraft:air
+reject (\[cdevtest\] .*(done=0|error=|placed=false)|Unknown (item|block|block type|entity|or incomplete command)|Incorrect argument for command|That position is not loaded|No player was found|no such bot|no such item)
+
+## SQ-PTH-31 | Spiders, cave spiders and Plantain Spiders path through webs, barbed and razor wire unslowed; zombies do not plan through razor wire
+@group A
+@family server/entities/mobs
+@feature blockrunner
+@commands 11 dark stone corridors, each closed by 4 blocks of one web or wire or open, an iron golem as target behind it (a villager for the zombies: under this ceiling they do not see a golem's eyes); 30 s (some take 9 s to see the golem); `gameplay_check.py spiders`
+@pass all nine spiders get through; through webs, barbed and razor wire in at most 1.5 times the open corridor plus 10 ticks; the zombie passes the open corridor, not the razor wire
+@fails WebPaths, SnowPathMixin; the tag passthrough_exempt/cobweb (Plantain Spider). Nobody passes the open corridor: no target (rig). Only razor wire slow: IeRazorWireMixin (a jar older than step 6 part 3b), see EF-62
+@from mobs/tweaks #26, B19
+@odds leaps make single times noisy: a time just over the bound is a rerun; Hanging Cobweb is not in the pack (HeapAllowlist), so it has no corridor
+@code development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/surface/WebPaths.java kubejs/data/creativeatmosphere/kubejs/tags/passthrough_tags.js
+pace 0.2
+> gamerule doMobSpawning false
+> forceload add 290512 31008 290543 31071
+sleep 2
+> fill 290513 -61 31008 290529 -56 31053 minecraft:stone
+> pbot spawn pt31 290521.5 -55 31029.5 minecraft:overworld creative
+waitlog \[starter-kit\] .* kit given to pt31 30
+> clear pt31
+> effect clear pt31
+> pbot pickup pt31 off
+> fill 290514 -60 31009 290528 -59 31011 minecraft:air
+> fill 290525 -58 31009 290528 -58 31011 minecraft:air
+> fill 290514 -60 31013 290528 -59 31015 minecraft:air
+> fill 290525 -58 31013 290528 -58 31015 minecraft:air
+> fill 290518 -60 31013 290521 -59 31015 minecraft:cobweb
+> fill 290514 -60 31017 290528 -59 31019 minecraft:air
+> fill 290525 -58 31017 290528 -58 31019 minecraft:air
+> fill 290518 -60 31017 290521 -59 31019 securitycraft:reinforced_cobweb
+> fill 290514 -60 31021 290528 -59 31023 minecraft:air
+> fill 290525 -58 31021 290528 -58 31023 minecraft:air
+> fill 290518 -60 31021 290521 -59 31023 createaddition:barbed_wire
+> fill 290514 -60 31025 290528 -59 31027 minecraft:air
+> fill 290525 -58 31025 290528 -58 31027 minecraft:air
+> fill 290518 -60 31025 290521 -59 31027 immersiveengineering:razor_wire[facing=east]
+> fill 290514 -60 31029 290528 -59 31031 minecraft:air
+> fill 290525 -58 31029 290528 -58 31031 minecraft:air
+> fill 290518 -60 31029 290521 -59 31031 minecraft:cobweb
+> fill 290514 -60 31033 290528 -59 31035 minecraft:air
+> fill 290525 -58 31033 290528 -58 31035 minecraft:air
+> fill 290518 -60 31033 290521 -59 31035 immersiveengineering:razor_wire[facing=east]
+> fill 290514 -60 31037 290528 -59 31039 minecraft:air
+> fill 290525 -58 31037 290528 -58 31039 minecraft:air
+> fill 290518 -60 31037 290521 -59 31039 minecraft:cobweb
+> fill 290514 -60 31041 290528 -59 31043 minecraft:air
+> fill 290525 -58 31041 290528 -58 31043 minecraft:air
+> fill 290518 -60 31041 290521 -59 31043 immersiveengineering:razor_wire[facing=east]
+> fill 290514 -60 31045 290528 -59 31047 minecraft:air
+> fill 290525 -58 31045 290528 -58 31047 minecraft:air
+> fill 290514 -60 31049 290528 -59 31051 minecraft:air
+> fill 290525 -58 31049 290528 -58 31051 minecraft:air
+> fill 290518 -60 31049 290521 -59 31051 immersiveengineering:razor_wire[facing=east]
+> summon minecraft:iron_golem 290526.5 -60 31010.5 {PlayerCreated:1b,Tags:["pt31t"],NoAI:1b,PersistenceRequired:1b}
+> summon minecraft:spider 290515.5 -60 31010.5 {Tags:["pt31sopen","pt31m"],NoAI:1b,PersistenceRequired:1b,Silent:1b}
+> summon minecraft:iron_golem 290526.5 -60 31014.5 {PlayerCreated:1b,Tags:["pt31t"],NoAI:1b,PersistenceRequired:1b}
+> summon minecraft:spider 290515.5 -60 31014.5 {Tags:["pt31sweb","pt31m"],NoAI:1b,PersistenceRequired:1b,Silent:1b}
+> summon minecraft:iron_golem 290526.5 -60 31018.5 {PlayerCreated:1b,Tags:["pt31t"],NoAI:1b,PersistenceRequired:1b}
+> summon minecraft:spider 290515.5 -60 31018.5 {Tags:["pt31srein","pt31m"],NoAI:1b,PersistenceRequired:1b,Silent:1b}
+> summon minecraft:iron_golem 290526.5 -60 31022.5 {PlayerCreated:1b,Tags:["pt31t"],NoAI:1b,PersistenceRequired:1b}
+> summon minecraft:spider 290515.5 -60 31022.5 {Tags:["pt31sbarb","pt31m"],NoAI:1b,PersistenceRequired:1b,Silent:1b}
+> summon minecraft:iron_golem 290526.5 -60 31026.5 {PlayerCreated:1b,Tags:["pt31t"],NoAI:1b,PersistenceRequired:1b}
+> summon minecraft:spider 290515.5 -60 31026.5 {Tags:["pt31srazor","pt31m"],NoAI:1b,PersistenceRequired:1b,Silent:1b}
+> summon minecraft:iron_golem 290526.5 -60 31030.5 {PlayerCreated:1b,Tags:["pt31t"],NoAI:1b,PersistenceRequired:1b}
+> summon minecraft:cave_spider 290515.5 -60 31030.5 {Tags:["pt31cweb","pt31m"],NoAI:1b,PersistenceRequired:1b,Silent:1b}
+> summon minecraft:iron_golem 290526.5 -60 31034.5 {PlayerCreated:1b,Tags:["pt31t"],NoAI:1b,PersistenceRequired:1b}
+> summon minecraft:cave_spider 290515.5 -60 31034.5 {Tags:["pt31crazor","pt31m"],NoAI:1b,PersistenceRequired:1b,Silent:1b}
+> summon minecraft:iron_golem 290526.5 -60 31038.5 {PlayerCreated:1b,Tags:["pt31t"],NoAI:1b,PersistenceRequired:1b}
+> summon neapolitan:plantain_spider 290515.5 -60 31038.5 {Tags:["pt31pweb","pt31m"],NoAI:1b,PersistenceRequired:1b,Silent:1b}
+> summon minecraft:iron_golem 290526.5 -60 31042.5 {PlayerCreated:1b,Tags:["pt31t"],NoAI:1b,PersistenceRequired:1b}
+> summon neapolitan:plantain_spider 290515.5 -60 31042.5 {Tags:["pt31prazor","pt31m"],NoAI:1b,PersistenceRequired:1b,Silent:1b}
+> summon minecraft:villager 290526.5 -60 31046.5 {Tags:["pt31t"],NoAI:1b,PersistenceRequired:1b}
+> summon minecraft:zombie 290515.5 -60 31046.5 {Tags:["pt31zopen","pt31m"],NoAI:1b,PersistenceRequired:1b,Silent:1b}
+> summon minecraft:villager 290526.5 -60 31050.5 {Tags:["pt31t"],NoAI:1b,PersistenceRequired:1b}
+> summon minecraft:zombie 290515.5 -60 31050.5 {Tags:["pt31zrazor","pt31m"],NoAI:1b,PersistenceRequired:1b,Silent:1b}
+sleep 1
+> zpth watch pt31sopen 600 2
+> zpth watch pt31sweb 600 2
+> zpth watch pt31srein 600 2
+> zpth watch pt31sbarb 600 2
+> zpth watch pt31srazor 600 2
+> zpth watch pt31cweb 600 2
+> zpth watch pt31crazor 600 2
+> zpth watch pt31pweb 600 2
+> zpth watch pt31prazor 600 2
+> zpth watch pt31zopen 600 2
+> zpth watch pt31zrazor 600 2
+> execute as @e[tag=pt31m] run data merge entity @s {NoAI:0b}
+waitlog \[zpth\] watch done pt31zrazor 60
+shell python3 -I "$INST/feature_writeup/todo/build_1_4_0/tests_draft/gameplay_check.py" spiders 290514
+> kill @e[tag=pt31m]
+> kill @e[tag=pt31t]
+> pbot remove pt31
+> fill 290513 -60 31008 290529 -56 31053 minecraft:air
+> fill 290513 -61 31008 290529 -61 31053 minecraft:grass_block
+> kill @e[type=item,x=290512,y=-62,z=31008,dx=32,dy=10,dz=64]
+reject (\[cdevtest\] .*(done=0|error=|placed=false)|Unknown (item|block|block type|entity|or incomplete command)|Incorrect argument for command|That position is not loaded|No player was found|no such bot|no such item)
+
+## CR-126 | Crops below Y 48 grow at half speed, also with crop seasons off; Nether Wart is not slowed
+@group A
+@family server/blocks/farming
+@feature crops
+@commands 200 Wheat at Y 47 and 200 at Y 48 in the open sky, 12 random ticks each, `/cdevtest ages`; the same with Nether Wart, 10 ticks; Wheat once more with `[crop_seasons] enabled` off
+@pass mean age at Y 47 over Y 48: 0.35 to 0.65 for Wheat, twice; 0.75 to 1.25 for Nether Wart
+@fails CropSeasons.onCropGrowDeep, config [crop_seasons] deepPenalty and deepBelowY; ratio 1 only with crop seasons off: the hook hangs on that switch. Both 0: no growth at all (light, season or a dimension rule for Nether Wart, rig)
+@from farming/crops #44
+@odds with 200 plants and a mean near 2 the ratio is off by more than 0.15 about once in 100 runs
+@code development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/seasons/CropSeasons.java
+pace 0.3
+> forceload add 290544 31008 290575 31039
+> gamerule doDaylightCycle false
+> season set MID_SPRING
+> time set noon
+> weather clear 1000000
+sleep 3
+> fill 290545 47 31010 290554 47 31029 minecraft:air
+> fill 290545 46 31010 290554 46 31029 minecraft:farmland[moisture=7]
+> fill 290545 47 31010 290554 47 31029 minecraft:wheat[age=0]
+> fill 290560 48 31010 290569 48 31029 minecraft:air
+> fill 290560 47 31010 290569 47 31029 minecraft:farmland[moisture=7]
+> fill 290560 48 31010 290569 48 31029 minecraft:wheat[age=0]
+sleep 1
+> cdevtest randomtick 290545 47 31010 290554 47 31029 12
+sleep 1
+> cdevtest randomtick 290560 48 31010 290569 48 31029 12
+sleep 1
+> cdevtest ages 290545 47 31010 290554 47 31029 minecraft:wheat
+> cdevtest ages 290560 48 31010 290569 48 31029 minecraft:wheat
+sleep 1
+shell python3 -I "$INST/feature_writeup/todo/build_1_4_0/tests_draft/gameplay_check.py" ages 0.35 0.65
+> fill 290545 47 31010 290554 47 31029 minecraft:air
+> fill 290545 46 31010 290554 46 31029 minecraft:soul_sand
+> fill 290545 47 31010 290554 47 31029 minecraft:nether_wart[age=0]
+> fill 290560 48 31010 290569 48 31029 minecraft:air
+> fill 290560 47 31010 290569 47 31029 minecraft:soul_sand
+> fill 290560 48 31010 290569 48 31029 minecraft:nether_wart[age=0]
+sleep 1
+> cdevtest randomtick 290545 47 31010 290554 47 31029 10
+sleep 1
+> cdevtest randomtick 290560 48 31010 290569 48 31029 10
+sleep 1
+> cdevtest ages 290545 47 31010 290554 47 31029 minecraft:nether_wart
+> cdevtest ages 290560 48 31010 290569 48 31029 minecraft:nether_wart
+sleep 1
+shell python3 -I "$INST/feature_writeup/todo/build_1_4_0/tests_draft/gameplay_check.py" ages 0.75 1.25
+shell python3 $INST/tools/scratch_query/qrun.py toml config/creativeatmosphere-common.toml crop_seasons enabled false
+sleep 4
+> fill 290545 47 31010 290554 47 31029 minecraft:air
+> fill 290545 46 31010 290554 46 31029 minecraft:farmland[moisture=7]
+> fill 290545 47 31010 290554 47 31029 minecraft:wheat[age=0]
+> fill 290560 48 31010 290569 48 31029 minecraft:air
+> fill 290560 47 31010 290569 47 31029 minecraft:farmland[moisture=7]
+> fill 290560 48 31010 290569 48 31029 minecraft:wheat[age=0]
+sleep 1
+> cdevtest randomtick 290545 47 31010 290554 47 31029 12
+sleep 1
+> cdevtest randomtick 290560 48 31010 290569 48 31029 12
+sleep 1
+> cdevtest ages 290545 47 31010 290554 47 31029 minecraft:wheat
+> cdevtest ages 290560 48 31010 290569 48 31029 minecraft:wheat
+sleep 1
+shell python3 -I "$INST/feature_writeup/todo/build_1_4_0/tests_draft/gameplay_check.py" ages 0.35 0.65
+shell python3 $INST/tools/scratch_query/qrun.py toml config/creativeatmosphere-common.toml crop_seasons enabled true
+sleep 2
+count verb=ages .*\bn=200\b == 6
+> fill 290545 46 31010 290569 48 31029 minecraft:air
+> kill @e[type=item,x=290544,y=-62,z=31008,dx=32,dy=112,dz=32]
+reject (\[cdevtest\] .*(done=0|error=|placed=false)|Unknown (item|block|block type|entity|or incomplete command)|Incorrect argument for command|That position is not loaded|No player was found|no such bot|no such item)

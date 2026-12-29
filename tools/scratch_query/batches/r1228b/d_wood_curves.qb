@@ -1,0 +1,47 @@
+# SPDX-License-Identifier: GPL-3.0-only
+# r1228b: wide curves drawn into the running D1 world with a radius of 16 (10 is too tight for the wide gauge). wood_world.py lane_cmds and
+# PF-127 of d_wood_before.qb build them that way from the start since then; this file only repairs the world of 2026-12-28.
+
+@@section 1
+@@title r1228b D1 repair: wide curves
+@@family server/jarsets/pack
+@@feature perf
+@@phase server
+@@date 2026-12-28
+
+## PF-127R | Wide lanes: legs shortened, curves of radius 16 drawn
+@group A
+@commands as in PF-127
+@pass both wide curves exist and both wide trains reach the east end
+@fails radius still too small
+> forceload add 290192 30000 290495 30047
+sleep 3
+> pbot spawn wdtrk 290267.5 -60 30018.5 minecraft:overworld creative
+waitlog \[starter-kit\] .* kit given to wdtrk 30
+> clear wdtrk
+> fill 290257 -60 30010 290262 -60 30010 minecraft:air
+> fill 290272 -60 30020 290272 -60 30025 minecraft:air
+> tp wdtrk 290262.5 -60 30018.5
+> pbot hold wdtrk railways:track_create_dd_smoked_wide 64
+> pbot use wdtrk 290256 -60 30010
+sleep 1
+> pbot use wdtrk 290272 -60 30026
+sleep 1
+> fill 290401 -60 30010 290406 -60 30010 minecraft:air
+> fill 290416 -60 30020 290416 -60 30025 minecraft:air
+> tp wdtrk 290406.5 -60 30018.5
+> pbot hold wdtrk railways:track_biomesoplenty_fir_wide 64
+> pbot use wdtrk 290400 -60 30010
+sleep 1
+> pbot use wdtrk 290416 -60 30026
+sleep 1
+count use SUCCESS == 4
+> pbot remove wdtrk
+shell python3 -I "$INST/feature_writeup/todo/build_1_4_0/tests_draft/wood_world.py" trains 60
+expect TRAIN SW EAST
+expect TRAIN FW EAST
+> execute positioned 290256 -60 30010 run data get block 290256 -60 30010
+> data get block 290257 -60 30010
+> data get block 290258 -60 30010
+> data get block 290259 -60 30010
+> data get block 290260 -60 30010

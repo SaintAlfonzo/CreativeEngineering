@@ -1,0 +1,192 @@
+# SPDX-License-Identifier: GPL-3.0-only
+# 1.4.0 build, step 9 draft (2026-12-28): four rows for boot D1, the before boot of the wood world. Run it on the running server
+# of d_wood_before.qb BEFORE that file's rows: its last row PF-128 copies the world. It has no prep of its own (README_step4.md,
+# "Old world"). Area x 291000 to 291031, z 30000 to 30031, which wood_world.py does not read.
+# No row has run.
+
+@@section 1
+@@title 1.4.0 steps 4b and 4d, before boot: old foods, pots, jars and Vintage cheese added to the wood world
+@@family server/jarsets/pack
+@@feature item_merges
+@@phase server
+@@date 2026-12-28
+@@reviewed 2026-12-28
+@@jars creativecommon creativedelight creativebrewing creativedevtools
+@@sources feature_writeup/todo/build_1_4_0/step4b_results.md feature_writeup/todo/build_1_4_0/step4d_results.md feature_writeup/item_merges.md
+@@code development/creativeDelight/src/main/resources/data/creativedelight/swaps development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/swap
+
+## SWP-22 | Food world, before: merged and removed foods in a chest, on the ground and on a bot, filled Grapevine Pots, a full Pickling Jar, placed jars
+@group A
+@commands the old ids placed on the before boot of the wood world, read once
+@pass fixture: 13 filled chest slots, the pots with 12 red grapes, the jar with 3 diamonds, the bot with its four stacks; every old id was accepted
+@fails an unknown item: the jars of pre_3c are not in srv/mods (wood_prep.sh before did not run)
+@from test lines 16, 22 and 26 of step4b_results.md
+@absent delightful:chunkwich barbequesdelight:kebab_wrap barbequesdelight:kebab_sandwich barbequesdelight:bibimbap kubejs:incomplete_kebab_wrap kubejs:incomplete_kebab_sandwich (old ids, written on purpose)
+@code development/creativeDelight/src/main/resources/data/creativedelight/swaps
+pace 0.4
+> gamerule doMobSpawning false
+> forceload add 291000 30000 291031 30031
+sleep 3
+> setblock 291004 -60 30004 minecraft:chest{Items:[{Slot:0b,id:"hostiledelight:guardianpatty",Count:3b},{Slot:1b,id:"hostiledelight:guardiansoup",Count:2b},{Slot:2b,id:"ends_delight:dragon_egg_shell_knife",Count:1b,tag:{Damage:40,Enchantments:[{id:"minecraft:sharpness",lvl:3s}],display:{Name:'{"text":"Shelly"}'}}},{Slot:3b,id:"goldenfood:golden_melon_slice",Count:5b},{Slot:4b,id:"creativedelight:canned_golden_melon_slice",Count:4b},{Slot:5b,id:"vinery:grapevine_pot",Count:6b},{Slot:9b,id:"delightful:chunkwich",Count:2b},{Slot:10b,id:"barbequesdelight:kebab_wrap",Count:3b},{Slot:11b,id:"barbequesdelight:kebab_sandwich",Count:4b},{Slot:12b,id:"barbequesdelight:bibimbap",Count:5b},{Slot:13b,id:"kubejs:incomplete_kebab_wrap",Count:1b},{Slot:14b,id:"kubejs:incomplete_kebab_sandwich",Count:1b},{Slot:20b,id:"minecraft:diamond",Count:7b}]}
+> cdevtest inv 291004 -60 30004
+expect verb=inv .*slots=27 filled=13\b
+> summon minecraft:item 291004.5 -60 30010.5 {Item:{id:"goldenfood:golden_melon_slice",Count:7b},PickupDelay:32767,Age:-32768}
+> summon minecraft:item 291008.5 -60 30010.5 {Item:{id:"barbequesdelight:kebab_wrap",Count:7b},PickupDelay:32767,Age:-32768}
+> setblock 291004 -60 30016 vinery:grapevine_pot[stage=3,storage=12,type=red]
+> setblock 291008 -60 30016 vinery:grapevine_pot[stage=6,storage=12,type=red]
+> setblock 291012 -60 30016 vinery:grapevine_pot
+> setblock 291016 -60 30016 vintagedelight:fermenting_jar{inventory:{Size:10,Items:[{Slot:0,id:"minecraft:diamond",Count:3b},{Slot:7,id:"minecraft:emerald",Count:2b}]}}
+> setblock 291020 -60 30016 vintagedelight:strawberry_jam_jar[jars=2]
+> setblock 291024 -60 30016 vintagedelight:fd_apple_jam_jar[jars=3]
+> cdevtest state 291004 -60 30016
+expect verb=state pos=291004,-60,30016 state="?vinery:grapevine_pot\[(?=[^\]]*storage.12\b)(?=[^\]]*type=red\b)
+> cdevtest inv 291016 -60 30016
+expect verb=inv slot=0 item=minecraft:diamond\*3\b
+> pbot spawn foldbot 291020.5 -60 30024.5 minecraft:overworld survival
+waitlog \[starter-kit\] .* kit given to foldbot 30
+> clear foldbot
+> pbot pickup foldbot off
+> pbot inv foldbot set 0 vinery:grapevine_pot 2
+> pbot inv foldbot set 1 hostiledelight:guardianpatty 4
+> pbot inv foldbot set 2 barbequesdelight:bibimbap 5
+> pbot inv foldbot set 3 minecraft:diamond 6
+> item replace entity foldbot enderchest.0 with goldenfood:golden_melon_slice 9
+> pbot inv foldbot get
+expect verb=pbot\.inv bot=foldbot slot=2 item=barbequesdelight:bibimbap\*5\b
+> pbot remove foldbot
+> forceload remove 291000 30000 291031 30031
+reject (\[cdevtest\] .*(done=0|error=|placed=false)|\[(c3|zp9|zhh2|zpwg9c)\] (error|no player|unknown)|Unknown (item|block|block type|entity|or incomplete command)|Incorrect argument for command|That position is not loaded|No player was found|no such bot|no such item)
+
+## SWP-25 | Food world, before: Vintage's cheese wheel placed and bitten, a Cheese Mold with three curds, a chest with wheel, slices, mold and curds
+@group A
+@commands two blocks and a chest placed on the before boot of the wood world, read once
+@pass fixture: the wheel at bites 1, the mold at level 3, 4 filled chest slots
+@fails an unknown item or block: wrong jars in srv/mods
+@from test line 3 of step4d_results.md; B119
+@code development/creativeDelight/members/vintage/src/main/java/net/ribs/vintagedelight/block
+pace 0.4
+> forceload add 291000 30000 291031 30031
+sleep 3
+> setblock 291024 -60 30004 vintagedelight:cheese_wheel[bites=1]
+> setblock 291028 -60 30004 vintagedelight:cheese_mold[level=3]
+> setblock 291016 -60 30004 minecraft:chest{Items:[{Slot:0b,id:"vintagedelight:cheese_slice",Count:5b},{Slot:1b,id:"vintagedelight:cheese_wheel",Count:2b},{Slot:2b,id:"vintagedelight:cheese_mold",Count:3b},{Slot:3b,id:"vintagedelight:cheese_curds",Count:4b}]}
+> cdevtest state 291024 -60 30004
+expect verb=state pos=291024,-60,30004 state="?vintagedelight:cheese_wheel\[[^\]]*bites.1\b
+> cdevtest state 291028 -60 30004
+expect verb=state pos=291028,-60,30004 state="?vintagedelight:cheese_mold\[[^\]]*level=3\b
+> cdevtest inv 291016 -60 30004
+expect verb=inv .*slots=27 filled=4\b
+> forceload remove 291000 30000 291031 30031
+reject (\[cdevtest\] .*(done=0|error=|placed=false)|\[(c3|zp9|zhh2|zpwg9c)\] (error|no player|unknown)|Unknown (item|block|block type|entity|or incomplete command)|Incorrect argument for command|That position is not loaded|No player was found|no such bot|no such item)
+
+@@section 2
+@@title 1.4.0 step 6 part 1, before boot: a Beer keg at half time and three Dragon Tonics added to the wood world
+@@family server/jarsets/pack
+@@feature item_merges creative_brewing
+@@phase server
+@@date 2026-12-28
+@@reviewed 2026-12-28
+@@jars creativebrewing creativecommon creativedelight creativedevtools
+@@sources feature_writeup/todo/build_1_4_0/step6_1_results.md
+@@code development/creativeBrewing/members/brewin/src/main/java/umpaz/brewinandchewin/common development/creativeDelight/src/main/resources/data/creativedelight/swaps
+
+## SWP-27 | Food world, before: a Beer keg at half of its 9600 ticks, a chest with Dragon Tonic and Bear Dust
+@group A
+@commands a keg and a chest placed on the before boot of the wood world, read once
+@pass fixture: the old jars say total=9600 and about half of it done, two of each input; 2 filled chest slots
+@fails total=96000: the new jars run here (wood_prep.sh before did not). recipe=none: the old Beer recipe is not 2 hops, dandelion, brown mushroom
+@from test lines 4 and 9 of step6_1_results.md; B38, mod-integration #107
+@code development/creativeBrewing/members/brewin/src/main/java/umpaz/brewinandchewin/common/block/entity
+pace 0.4
+> forceload add 291000 30000 291031 30031
+sleep 3
+> weather clear 1000000
+> setblock 291008 -60 30022 brewinandchewin:keg{FermentTime:4800,FermentTimeTotal:9600,FluidTank:{FluidName:"minecraft:water",Amount:1000},Inventory:{Size:9,Items:[{Slot:0,id:"hearthandharvest:hops",Count:2b},{Slot:1,id:"hearthandharvest:hops",Count:2b},{Slot:2,id:"minecraft:dandelion",Count:2b},{Slot:3,id:"minecraft:brown_mushroom",Count:2b}]}}
+> setblock 291012 -60 30022 minecraft:chest{Items:[{Slot:0b,id:"hostiledelight:dragontonic",Count:3b},{Slot:1b,id:"alexsmobs:bear_dust",Count:4b}]}
+sleep 6
+> cdevtest keg 291008 -60 30022
+expect verb=keg pos=291008,-60,30022 .*time=(4[89]\d\d|5[0-4]\d\d) total=9600 recipe=\S*beer_from_water .*valid=true
+> cdevtest inv 291012 -60 30022
+expect verb=inv .*slots=27 filled=2\b
+> forceload remove 291000 30000 291031 30031
+reject (\[cdevtest\] .*(done=0|error=|placed=false)|\[(c3|zp9|zhh2|zpwg9c)\] (error|no player|unknown)|Unknown (item|block|block type|entity|or incomplete command)|Incorrect argument for command|That position is not loaded|No player was found|no such bot|no such item)
+
+@@section 3
+@@title 1.4.0 step 6 part 3b, before boot: placed Rare Ice, one block with items inside, and stacks added to the wood world
+@@family server/jarsets/pack
+@@feature item_merges
+@@phase server
+@@date 2026-12-28
+@@reviewed 2026-12-28
+@@jars creativecompat creativecommon creativedevtools
+@@sources feature_writeup/todo/build_1_4_0/step6_3b_results.md
+@@code development/creativeCompat/src/main/resources/data/creativecompat/swaps/rare_ice.json development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/swap
+
+## SWP-29 | Rare Ice world, before: four placed blocks, each with items frozen in
+@group A
+@commands Rare Ice 0.5.1 in the throwaway server (prep line of d_wood_before.qb), the blocks and stacks placed and read once
+@pass fixture: four rare-ice:rare_ice blocks, the frozen items in the block's data, 2 plain ice in a chest
+@fails Unknown block rare-ice:rare_ice: the jar was not copied into srv/mods (`disabledmods/rare-ice-0.5.1.jar` is not in git)
+@from step6_3b_results.md section 3 and test Rare Ice gone; B27, B45, B81
+@absent rare-ice:rare_ice (old id, written on purpose)
+# corrected 2026-12-28 (r1228b): Rare Ice 0.5.1 has no item, and a block with nothing frozen in turns into ice by itself:
+# four filled blocks, no stacks
+pace 0.4
+> forceload add 291000 30000 291031 30031
+sleep 3
+> fill 291004 -60 30028 291010 -59 30028 minecraft:air
+sleep 1
+> setblock 291004 -60 30028 rare-ice:rare_ice{RevertDelay:0,Items:[{id:"minecraft:diamond",Count:3b},{id:"minecraft:iron_sword",Count:1b}],ItemLocations:[{x:0.5d,y:0.5d,z:0.5d,yaw:0d,pitch:0d},{x:0.5d,y:0.5d,z:0.5d,yaw:0d,pitch:0d}]}
+> setblock 291006 -60 30028 rare-ice:rare_ice{RevertDelay:0,Items:[{id:"minecraft:diamond",Count:1b}],ItemLocations:[{x:0.5d,y:0.5d,z:0.5d,yaw:0d,pitch:0d}]}
+> setblock 291006 -59 30028 rare-ice:rare_ice{RevertDelay:0,Items:[{id:"minecraft:diamond",Count:1b}],ItemLocations:[{x:0.5d,y:0.5d,z:0.5d,yaw:0d,pitch:0d}]}
+> setblock 291008 -60 30028 rare-ice:rare_ice{RevertDelay:0,Items:[{id:"minecraft:diamond",Count:1b}],ItemLocations:[{x:0.5d,y:0.5d,z:0.5d,yaw:0d,pitch:0d}]}
+> setblock 291010 -60 30028 minecraft:chest{Items:[{Slot:1b,id:"minecraft:ice",Count:2b}]}
+> data get block 291004 -60 30028 Items
+expect has the following block data: \[.*minecraft:diamond.*minecraft:iron_sword
+> cdevtest state 291004 -60 30028
+> cdevtest state 291006 -60 30028
+> cdevtest state 291006 -59 30028
+> cdevtest state 291008 -60 30028
+count verb=state pos=29100[468],-(60|59),30028 state="?rare-ice:rare_ice == 4
+> cdevtest inv 291010 -60 30028
+expect verb=inv slot=1 item=minecraft:ice\*2\b
+> forceload remove 291000 30000 291031 30031
+reject (\[cdevtest\] .*(done=0|error=|placed=false)|Unknown (item|block|block type|entity|or incomplete command)|Incorrect argument for command|That position is not loaded|No player was found|no such bot|no such item)
+
+@@section 4
+@@title 1.4.0 step 7, before boot: Canned Stuffed Bell Peppers added to the wood world
+@@family server/jarsets/pack
+@@feature item_merges
+@@phase server
+@@date 2026-12-28
+@@reviewed 2026-12-28
+@@jars creativecommon creativedelight creativedevtools
+@@sources feature_writeup/todo/build_1_4_0/step7_results.md
+@@code development/creativeDelight/src/main/resources/data/creativedelight/swaps/cans.json
+
+## SWP-31 | Canned food world, before: Canned Stuffed Bell Peppers in a chest, on the ground and on a bot
+@group A
+@commands a chest, a dropped stack and a bot's stack placed on the before boot of the wood world, read once
+@pass fixture: 5 cans in the chest beside 3 diamonds, 6 on the ground, 2 on the bot
+@fails an unknown item: the jars of pre_3c are not in srv/mods
+@from step7_results.md section 5, Swap; canning #23
+@absent creativedelight:canned_stuffed_bell_peppers (old id, written on purpose)
+pace 0.4
+> forceload add 291000 30000 291031 30031
+sleep 3
+> setblock 291018 -60 30022 minecraft:chest{Items:[{Slot:0b,id:"creativedelight:canned_stuffed_bell_peppers",Count:5b},{Slot:1b,id:"minecraft:diamond",Count:3b}]}
+> summon minecraft:item 291012.5 -60 30010.5 {Item:{id:"creativedelight:canned_stuffed_bell_peppers",Count:6b},PickupDelay:32767,Age:-32768}
+> cdevtest inv 291018 -60 30022
+expect verb=inv slot=0 item=creativedelight:canned_stuffed_bell_peppers\*5\b
+> cdevtest items 291012 -60 30010 1 keep
+expect verb=items items=creativedelight:canned_stuffed_bell_peppers:6(\s|$)
+> pbot spawn canbot 291024.5 -60 30026.5 minecraft:overworld survival
+waitlog \[starter-kit\] .* kit given to canbot 30
+> clear canbot
+> pbot pickup canbot off
+> pbot inv canbot set 0 creativedelight:canned_stuffed_bell_peppers 2
+> pbot inv canbot get
+expect verb=pbot\.inv bot=canbot slot=0 item=creativedelight:canned_stuffed_bell_peppers\*2\b
+> pbot remove canbot
+> forceload remove 291000 30000 291031 30031
+reject (\[cdevtest\] .*(done=0|error=|placed=false)|Unknown (item|block|block type|entity|or incomplete command)|Incorrect argument for command|That position is not loaded|No player was found|no such bot|no such item)

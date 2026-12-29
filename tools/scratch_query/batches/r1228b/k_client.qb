@@ -1,0 +1,499 @@
+# SPDX-License-Identifier: GPL-3.0-only
+# 1.4.0 build, step 9 draft (2026-12-28): client rows of build step 6 part 3c (Creative Compat), full pack, void capture world. Every
+# launch takes `--file $PWD/$T/tweaks_probe.js=kubejs/server_scripts/zz_tweaks_probe.js` (it adds /zct; T = this folder, from the repo root).
+# Section 1 is a launch of its own WITH Distant Horizons: `serve --dh --xmx 6G --option renderDistance=8 --file ...`. Section 2 runs on
+# the shared launch. Section 3 is a launch of its own: `serve --option guiScale=4 --config
+# 'config/creativecompat-common.toml:names:slimes="SLIMES"' --file ...`, and CQ-CMP-101 runs there a second time.
+# Own platforms at y 119, x 100816 to 101071 in steps of 48, z 0 to 15. The server half is k_tweaks_server.qb. No row has run.
+
+@@section 1
+@@title 1.4.0 step 6 part 3c: Nether fog with Distant Horizons (own launch)
+@@family client/world/worldgen
+@@feature creative_compat
+@@phase client
+@@date 2026-12-28
+@@reviewed 2026-12-28
+@@jars creativecompat creativecommon creativedevtools
+@@sources feature_writeup/todo/build_1_4_0/step6_3c_results.md
+@@code development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/fog development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/compat/DhDimensionView.java
+
+## CQ-CMP-98 | Nether fog with Distant Horizons: five biomes, each in its color, from 6 chunks on, solid at 12; the distant terrain with and without fog
+@group client
+@client true
+@commands render distance 8, Distant Horizons on; a spectator in each of the five vanilla Nether biomes at the spot with the longest free view, one shot each; the wastes again after a trip to the Overworld with netherFarTerrainFog on
+@pass LOOK: as the look lines say; the vista lines name the five biomes
+@fails BiomeFog.terrain, NetherFogMixin (its place after the hook of Distant Horizons), BiomeFogColorMixin, DhDimensionView.apply. No distant terrain at all: Distant Horizons is not in the launch (--dh) or had no time to build it. A vista line with free under 60: a closed spot, no FAIL
+@from step6_3c_results.md tests Nether fog and Distant terrain, section 7; creative-compat-publish #49 (B61)
+@code development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/fog/BiomeFog.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/mixin/NetherFogMixin.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/mixin/BiomeFogColorMixin.java
+do [{"screen": "close"}, {"wait": 3}]
+do {"macro": "clean_shot"}
+> zct farfog off
+> gamemode spectator @s
+> gamerule doMobSpawning false
+> effect clear @s
+> execute in minecraft:the_nether positioned 0 70 0 run locate biome minecraft:nether_wastes
+waitlog The nearest minecraft:nether_wastes 300
+capture A The nearest minecraft:nether_wastes is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
+> execute in minecraft:the_nether run tp @s {A1} 70 {A3} 0 0
+do {"wait": "chunks"}
+do {"wait": 200}
+> zct vista *
+waitlog \[zct\] (vista|error) 60
+capture V \[zct\] vista biome=minecraft:nether_wastes free=\d+ at=([-\d.]+),([-\d.]+),([-\d.]+) yaw=(\d+)
+do {"wait": "chunks"}
+do {"wait": 500}
+shot nether_wastes hide=hud
+expect \[zct\] vista biome=minecraft:nether_wastes free=
+> execute in minecraft:the_nether positioned 0 70 0 run locate biome minecraft:basalt_deltas
+waitlog The nearest minecraft:basalt_deltas 300
+capture B The nearest minecraft:basalt_deltas is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
+> execute in minecraft:the_nether run tp @s {B1} 70 {B3} 0 0
+do {"wait": "chunks"}
+do {"wait": 200}
+> zct vista *
+waitlog \[zct\] (vista|error) 60
+do {"wait": "chunks"}
+do {"wait": 500}
+shot basalt_deltas hide=hud
+expect \[zct\] vista biome=minecraft:basalt_deltas free=
+> execute in minecraft:the_nether positioned 0 70 0 run locate biome minecraft:crimson_forest
+waitlog The nearest minecraft:crimson_forest 300
+capture C The nearest minecraft:crimson_forest is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
+> execute in minecraft:the_nether run tp @s {C1} 70 {C3} 0 0
+do {"wait": "chunks"}
+do {"wait": 200}
+> zct vista *
+waitlog \[zct\] (vista|error) 60
+do {"wait": "chunks"}
+do {"wait": 500}
+shot crimson_forest hide=hud
+expect \[zct\] vista biome=minecraft:crimson_forest free=
+> execute in minecraft:the_nether positioned 0 70 0 run locate biome minecraft:warped_forest
+waitlog The nearest minecraft:warped_forest 300
+capture D The nearest minecraft:warped_forest is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
+> execute in minecraft:the_nether run tp @s {D1} 70 {D3} 0 0
+do {"wait": "chunks"}
+do {"wait": 200}
+> zct vista *
+waitlog \[zct\] (vista|error) 60
+do {"wait": "chunks"}
+do {"wait": 500}
+shot warped_forest hide=hud
+expect \[zct\] vista biome=minecraft:warped_forest free=
+> execute in minecraft:the_nether positioned 0 70 0 run locate biome minecraft:soul_sand_valley
+waitlog The nearest minecraft:soul_sand_valley 300
+capture E The nearest minecraft:soul_sand_valley is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
+> execute in minecraft:the_nether run tp @s {E1} 70 {E3} 0 0
+do {"wait": "chunks"}
+do {"wait": 200}
+> zct vista *
+waitlog \[zct\] (vista|error) 60
+do {"wait": "chunks"}
+do {"wait": 500}
+shot soul_sand_valley hide=hud
+expect \[zct\] vista biome=minecraft:soul_sand_valley free=
+> zct farfog on
+> execute in minecraft:overworld run tp @s 0 121 0 0 0
+do {"wait": "chunks"}
+do {"wait": 60}
+> execute in minecraft:the_nether run tp @s {V1} {V2} {V3} {V4} 2
+do {"wait": "chunks"}
+do {"wait": 500}
+shot wastes_far_fogged hide=hud
+> zct farfog off
+> execute in minecraft:overworld run tp @s 0 121 0 0 0
+do {"wait": "chunks"}
+> gamemode creative @s
+do {"macro": "clean_shot_end"}
+look nether_wastes dark red, basalt_deltas black, crimson_forest orange-red, warped_forest teal, soul_sand_valley brown; near ground clear, fog growing with distance
+look nether_wastes against wastes_far_fogged (same place): the first shows distant terrain without fog past the 8 chunks, the second the same terrain fading into the fog color. For the question in section 7 of the results: which one ships
+reject (\[zct\] error|Unknown (item|block|block type|entity|or incomplete command)|Incorrect argument for command|That position is not loaded|No player was found)
+
+@@section 2
+@@title 1.4.0 step 6 part 3c: JEI, villager screen, goggles, offhand map, squid, Wardrobe backpacks
+@@family client/screens/gameplay
+@@feature creative_compat
+@@phase client
+@@date 2026-12-28
+@@reviewed 2026-12-28
+@@jars creativecompat creativecommon creativedevtools
+@@sources feature_writeup/todo/build_1_4_0/step6_3c_results.md
+@@code development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/
+
+## CQ-CMP-99 | JEI: seven search shortcuts find the whole family, @minecraft as before; "Smelts 8 items" on fuel; names of slimes and Wardrobe backpacks
+@group client
+@client true
+@family client/jei/interface
+@commands JEI searches with a word behind each shortcut that only a member of the family has; tooltips of charcoal, a stick, a lava bucket and stone; the spawn eggs, the bucket and the backpacks by their new names
+@pass text: every search finds its item, @ie nothing of Supplementaries, @minecraft no wrench; Smelts 8, 0.5 and 100 items, none on stone; the names found; no "Slots" line on the backpack. LOOK: the fuel line dark gray
+@fails ModShortcuts, JeiPrefixParserMixin, JeiListElementInfoMixin, [jei] modShortcuts; FuelTooltip; names.js. A search with n 0: check first that the pack does not hide the item
+@from step6_3c_results.md tests Search shortcuts, Fuel line, Slime names, Backpacks; jei-coverage #30, tooltips #23, names #16 and #11
+@code development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/compat/jei/ModShortcuts.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/compat/FuelTooltip.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/client/SlimeNames.java kubejs/assets/creativecompat/kubejs/names.js
+do [{"screen": "close"}, {"wait": 3}]
+do {"macro": "clean_shot"}
+> season set MID_SPRING
+> time set noon
+> weather clear
+> gamemode creative @s
+> effect clear @s
+> clear @s
+> forceload add 101056 0 101071 15
+do {"wait": 20}
+> fill 101056 119 0 101071 129 15 minecraft:air
+> fill 101056 119 0 101071 119 15 minecraft:smooth_stone
+> tp @s 101064.5 120 1.5 0 0
+do {"wait": "chunks"}
+> gamemode survival @s
+do {"wait": "jei"}
+do [{"screen": "inventory"}, {"wait": 10}]
+do {"jei_search": "@create modular accumulator", "expect": "createaddition:modular_accumulator"}
+do {"jei_search": "@ie derrick", "expect": "immersivepetroleum:derrick"}
+do {"jei_search": "@pc pneumatic wrench", "expect": "pneumaticcraft:pneumatic_wrench"}
+do {"jei_search": "@mca staff of life", "expect": "mca:staff_of_life"}
+do {"jei_search": "@storage copper hopper", "expect": "everythingcopper:copper_hopper"}
+do {"jei_search": "@redstone comparator", "expect": "minecraft:comparator"}
+do {"jei_search": "@engineering certus quartz crystal", "expect": "ae2:certus_quartz_crystal"}
+do {"jei_search": "@minecraft comparator", "expect": "minecraft:comparator"}
+do {"jei_search": "@ie sack", "reject": "supplementaries:"}
+do {"jei_search": "@minecraft wrench", "reject": "(create|pneumaticcraft|ae2):"}
+do {"jei_search": "@create"}
+do {"jei_search": "@engineering"}
+do [{"jei_search": "charcoal", "expect": "minecraft:charcoal"}, {"wait": 10}, {"hover": {"jei": "minecraft:charcoal"}}, {"wait": 5}, {"tooltip_text": "jei", "expect": "Smelts 8 items"}]
+shot fuel hover=jei:minecraft:charcoal
+do {"tooltip_text": "minecraft:stick", "expect": "Smelts 0\\.5 items"}
+do {"tooltip_text": "minecraft:lava_bucket", "expect": "Smelts 100 items"}
+do {"tooltip_text": "minecraft:stone", "reject": "Smelts"}
+do {"jei_search": "slime cube spawn egg", "expect": "minecraft:slime_spawn_egg"}
+do {"jei_search": "magma cube spawn egg", "expect": "minecraft:magma_cube_spawn_egg"}
+do {"jei_search": "decorative backpack", "expect": "wardrobe:backpack"}
+do {"jei_search": "decorative large backpack", "expect": "wardrobe:large_backpack"}
+do {"jei_search": "decorative travel backpack", "expect": "wardrobe:travel_backpack"}
+do {"tooltip_text": "quark:slime_in_a_bucket", "expect": "Bucket of Slime Cube"}
+do {"tooltip_text": "wardrobe:backpack", "expect": "Placeable", "reject": "Slots"}
+do {"tooltip_text": "wardrobe:large_backpack", "expect": "Placeable", "reject": "Slots"}
+do {"tooltip_text": "wardrobe:travel_backpack", "expect": "Placeable", "reject": "Slots"}
+do {"jei_search": ""}
+look fuel: "Smelts 8 items" in dark gray under the name; the two READ lines of the bare @create and @engineering: the second has the larger n
+do [{"screen": "close"}, {"wait": 3}]
+> gamemode creative @s
+> effect clear @s
+> clear @s
+> kill @e[type=!player,x=101056,y=100,z=0,dx=16,dy=40,dz=16]
+> fill 101056 119 0 101071 129 15 minecraft:air
+> forceload remove 101056 0 101071 15
+do {"macro": "clean_shot_end"}
+reject (\[zct\] error|Unknown (item|block|block type|entity|or incomplete command)|Incorrect argument for command|That position is not loaded|No player was found)
+
+## CQ-CMP-100 | JEI effect pages: more text on a page, Dioxide and Collapsing with one slot that cycles, nothing overlaps
+@group client
+@client true
+@family client/jei/interface
+@commands the JEI pages of Dioxide and Collapsing, Dioxide again after 3 s, and of the two effects with the longest texts (Toxin 577 characters, Burning 416)
+@pass LOOK: as the look line says
+@fails JeedEffectPageMixin, JeedEffectCategoryMixin, JeedPageTextMixin; [jei] effectTextHeight 135, collapsedEffects. No page opens: JEI does not list the effect
+@from step6_3c_results.md test Effect page; ui/interface #28, ui/effects #10 (B17)
+@code development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/compat/jei/EffectPages.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/mixin/JeedEffectCategoryMixin.java
+do [{"screen": "close"}, {"wait": 3}]
+do {"macro": "clean_shot"}
+do {"wait": "jei"}
+do [{"screen": "jei_recipes:effect:hostiledelight:dioxide"}, {"wait": 10}, {"screen_info": true}]
+shot dioxide
+do {"wait": 60}
+shot dioxide_later
+do [{"screen": "jei_recipes:effect:hostiledelight:collapsing"}, {"wait": 10}]
+shot collapsing
+do [{"screen": "jei_recipes:effect:creativecommon:toxin"}, {"wait": 10}]
+shot toxin
+do [{"screen": "jei_recipes:effect:creativeatmosphere:burning"}, {"wait": 10}]
+shot burning
+do [{"screen": "close"}, {"wait": 3}]
+do {"macro": "clean_shot_end"}
+look dioxide, dioxide_later, collapsing: one centered slot in its frame, another item in the later shot; toxin, burning: about half as many lines again as on a page 90 pixels high, no text under the slots or outside the page, the page arrows free
+reject (\[zct\] error|Unknown (item|block|block type|entity|or incomplete command)|Incorrect argument for command|That position is not loaded|No player was found)
+
+## CQ-CMP-101 | Villager inventory: gold box, even labels, marks for cold and heat; also at the largest GUI scale (second run in the launch of section 3)
+@group client
+@client true
+@commands the inventory of a villager through its own button, in mild weather, in a Mid Winter night, and between lava and on fire
+@pass LOOK: as the look lines say
+@fails VillagerInventoryScreen (box, FROST, DROPLET, flames), VillagerInventoryMenu data 0. The level word unchanged in all three: the villager had no new reading (rig); judge the marks against the word on the screen, not against the weather
+@from step6_3c_results.md test Villager screen; mob-and-block-tweaks #21 (B18)
+@code development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/client/VillagerInventoryScreen.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/villagers/VillagerInventoryMenu.java
+do [{"screen": "close"}, {"wait": 3}]
+do {"macro": "clean_shot"}
+> season set MID_SPRING
+> time set noon
+> weather clear
+> gamemode creative @s
+> effect clear @s
+> clear @s
+> forceload add 100816 0 100831 15
+do {"wait": 20}
+> fill 100816 119 0 100831 129 15 minecraft:air
+> fill 100816 119 0 100831 119 15 minecraft:smooth_stone
+> tp @s 100824.5 120 1.5 0 0
+do {"wait": "chunks"}
+> gamerule doDaylightCycle false
+> gamerule doWeatherCycle false
+> tag @s remove ce_temp_on
+> summon mca:male_villager 100824.5 120 5.5 {NoAI:1b,PersistenceRequired:1b,Tags:["k101"],Rotation:[180f,0f]}
+> data merge entity @e[tag=k101,limit=1] {ArmorItems:[{},{},{id:"minecraft:iron_chestplate",Count:1b},{}]}
+do {"wait": 200}
+do [{"look": {"from": "100824.5 121.6 2.8", "at": "100824.5 121.0 5.5"}}, {"wait": 4}, {"use": "entity"}, {"wait": "screen:InteractScreen"}, {"wait": 10}, {"click_widget": "Inventory"}, {"wait": "screen:VillagerInventoryScreen"}, {"wait": 10}]
+shot mild
+do [{"screen": "close"}, {"wait": 3}]
+> season set MID_WINTER
+> time set midnight
+do {"wait": 200}
+do [{"look": {"from": "100824.5 121.6 2.8", "at": "100824.5 121.0 5.5"}}, {"wait": 4}, {"use": "entity"}, {"wait": "screen:InteractScreen"}, {"wait": 10}, {"click_widget": "Inventory"}, {"wait": "screen:VillagerInventoryScreen"}, {"wait": 10}]
+shot cold
+do [{"screen": "close"}, {"wait": 3}]
+> season set MID_SPRING
+> time set noon
+> fill 100822 119 4 100826 121 7 minecraft:glass
+> fill 100823 120 4 100825 121 6 minecraft:air
+> setblock 100823 120 6 minecraft:lava
+> setblock 100825 120 6 minecraft:lava
+> setblock 100824 120 6 minecraft:glass
+> setblock 100823 120 5 minecraft:glass
+> setblock 100825 120 5 minecraft:glass
+> effect give @e[tag=k101] minecraft:fire_resistance 1000 0 true
+> data merge entity @e[tag=k101,limit=1] {Fire:32000s}
+do {"wait": 200}
+do [{"look": {"from": "100824.5 121.6 2.8", "at": "100824.5 121.0 5.5"}}, {"wait": 4}, {"use": "entity"}, {"wait": "screen:InteractScreen"}, {"wait": 10}, {"click_widget": "Inventory"}, {"wait": "screen:VillagerInventoryScreen"}, {"wait": 10}]
+shot hot
+do [{"screen": "close"}, {"wait": 3}]
+look mild: a thin gold line around a centered box with the whole villager in it; Title, Armor, Clothes and the level with equal gaps; no label on a slot, nothing past the screen edge
+look cold and hot against the level word on the same screen: frost on the villager when freezing (shivering cannot be seen in a still), drops when warm or hot, flames when burning, none of them in mild
+do [{"screen": "close"}, {"wait": 3}]
+> gamemode creative @s
+> effect clear @s
+> clear @s
+> kill @e[type=!player,x=100816,y=100,z=0,dx=16,dy=40,dz=16]
+> fill 100816 119 0 100831 129 15 minecraft:air
+> forceload remove 100816 0 100831 15
+do {"macro": "clean_shot_end"}
+reject (\[zct\] error|Unknown (item|block|block type|entity|or incomplete command)|Incorrect argument for command|That position is not loaded|No player was found)
+
+## CQ-CMP-102 | WTHIT: bars of engineering blocks and the kitchen station lines only with goggles; a furnace always shows its progress
+@group client
+@client true
+@commands a Create Fluid Tank with water, an LV capacitor, an ME Kitchen Station and a burning furnace, each looked at without and with Engineer's Goggles
+@pass LOOK: bare shots of the first three show name and mod only, goggles shots also the bar or the line; both furnace shots have the progress
+@fails GoggleLines.hidden, WthitGoggleLinesMixin, [wthit] goggleLines, goggleBars, goggleMods. No bar with goggles either: compare with [wthit] goggleBars = [] before calling it a FAIL
+@from step6_3c_results.md test Goggles; wthit #18
+@code development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/compat/GoggleLines.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/compat/GoggleRules.java
+do [{"screen": "close"}, {"wait": 3}]
+do {"macro": "clean_shot"}
+> season set MID_SPRING
+> time set noon
+> weather clear
+> gamemode creative @s
+> effect clear @s
+> clear @s
+> forceload add 100864 0 100879 15
+do {"wait": 20}
+> fill 100864 119 0 100879 129 15 minecraft:air
+> fill 100864 119 0 100879 119 15 minecraft:smooth_stone
+> tp @s 100872.5 120 1.5 0 0
+do {"wait": "chunks"}
+> setblock 100866 120 5 create:fluid_tank{TankContent:{FluidName:"minecraft:water",Amount:4000}}
+> setblock 100870 120 5 immersiveengineering:capacitor_lv
+> setblock 100874 120 5 appliedcooking:kitchen_station
+> setblock 100878 120 5 minecraft:furnace[facing=north,lit=true]{BurnTime:20000s,CookTime:60s,CookTimeTotal:200s,Items:[{Slot:0b,id:"minecraft:beef",Count:64b},{Slot:1b,id:"minecraft:coal",Count:64b}]}
+> gamemode survival @s
+do [{"look": {"from": "100866.5 121.62 2.5", "at": "100866.5 120.5 5.5"}}, {"wait": 25}, {"target": true, "expect": "block create:fluid_tank"}]
+shot tank_bare
+do [{"look": {"from": "100870.5 121.62 2.5", "at": "100870.5 120.5 5.5"}}, {"wait": 25}, {"target": true, "expect": "block immersiveengineering:capacitor_lv"}]
+shot capacitor_bare
+do [{"look": {"from": "100874.5 121.62 2.5", "at": "100874.5 120.5 5.5"}}, {"wait": 25}, {"target": true, "expect": "block appliedcooking:kitchen_station"}]
+shot station_bare
+do [{"look": {"from": "100878.5 121.62 2.5", "at": "100878.5 120.5 5.5"}}, {"wait": 25}, {"target": true, "expect": "block minecraft:furnace"}]
+shot furnace_bare
+> item replace entity @s armor.head with create:goggles
+do [{"look": {"from": "100866.5 121.62 2.5", "at": "100866.5 120.5 5.5"}}, {"wait": 25}, {"target": true, "expect": "block create:fluid_tank"}]
+shot tank_goggles
+do [{"look": {"from": "100870.5 121.62 2.5", "at": "100870.5 120.5 5.5"}}, {"wait": 25}, {"target": true, "expect": "block immersiveengineering:capacitor_lv"}]
+shot capacitor_goggles
+do [{"look": {"from": "100874.5 121.62 2.5", "at": "100874.5 120.5 5.5"}}, {"wait": 25}, {"target": true, "expect": "block appliedcooking:kitchen_station"}]
+shot station_goggles
+do [{"look": {"from": "100878.5 121.62 2.5", "at": "100878.5 120.5 5.5"}}, {"wait": 25}, {"target": true, "expect": "block minecraft:furnace"}]
+shot furnace_goggles
+look tank, capacitor, station: bare = name and mod, no bar and no device line; goggles = fluid bar, energy bar, station line; furnace_bare and furnace_goggles alike, with progress; item lists may show in all
+do [{"screen": "close"}, {"wait": 3}]
+> gamemode creative @s
+> effect clear @s
+> clear @s
+> kill @e[type=!player,x=100864,y=100,z=0,dx=16,dy=40,dz=16]
+> fill 100864 119 0 100879 129 15 minecraft:air
+> forceload remove 100864 0 100879 15
+do {"macro": "clean_shot_end"}
+reject (\[zct\] error|Unknown (item|block|block type|entity|or incomplete command)|Incorrect argument for command|That position is not loaded|No player was found)
+
+## CQ-CMP-103 | A map in the offhand stands still on the screen at its usual place, on foot and in a boat
+@group client
+@client true
+@commands a map made by using an empty one, moved to the offhand, a sword in the main hand; one shot standing, one sitting in a boat
+@pass LOOK: the map upright and whole in both shots, the sword as always. Walking, jumping, being hurt and rowing are looked at in play, not here
+@fails OffhandMapMixin (map missing or turned: the fresh pose), [offhand_map] steady
+@from step6_3c_results.md test Offhand map; misc-gameplay #15
+@code development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/mixin/OffhandMapMixin.java
+do [{"screen": "close"}, {"wait": 3}]
+do {"macro": "clean_shot"}
+> season set MID_SPRING
+> time set noon
+> weather clear
+> gamemode creative @s
+> effect clear @s
+> clear @s
+> forceload add 100912 0 100927 15
+do {"wait": 20}
+> fill 100912 119 0 100927 129 15 minecraft:air
+> fill 100912 119 0 100927 119 15 minecraft:smooth_stone
+> tp @s 100920.5 120 1.5 0 0
+do {"wait": "chunks"}
+> gamemode survival @s
+> item replace entity @s hotbar.0 with minecraft:map
+do {"slot": 0}
+do [{"look": {"yaw": 0, "pitch": -60}}, {"wait": 5}, {"use": true}, {"wait": 20}, {"held": true, "expect": "main minecraft:filled_map"}]
+> item replace entity @s weapon.offhand from entity @s weapon.mainhand
+> item replace entity @s weapon.mainhand with minecraft:iron_sword
+do [{"look": {"yaw": 0, "pitch": 10}}, {"wait": 30}, {"held": true, "expect": "off minecraft:filled_map"}]
+shot standing
+> summon minecraft:boat 100920.5 120 5.5
+do [{"look": {"from": "100920.5 121.62 2.8", "at": "100920.5 120.3 5.5"}}, {"wait": 5}, {"use": "entity"}, {"wait": 30}]
+> data get entity @s RootVehicle
+expect has the following entity data: .*minecraft:boat
+shot in_boat
+look standing and in_boat: the small map in the left corner, straight, not cut off; no error
+> kill @e[type=minecraft:boat]
+do [{"screen": "close"}, {"wait": 3}]
+> gamemode creative @s
+> effect clear @s
+> clear @s
+> kill @e[type=!player,x=100912,y=100,z=0,dx=16,dy=40,dz=16]
+> fill 100912 119 0 100927 129 15 minecraft:air
+> forceload remove 100912 0 100927 15
+do {"macro": "clean_shot_end"}
+reject (\[zct\] error|Unknown (item|block|block type|entity|or incomplete command)|Incorrect argument for command|That position is not loaded|No player was found)
+
+## CQ-CMP-104 | Squid and Glow Squid are smaller than a block, the model on its feet and as large as its hitbox
+@group client
+@client true
+@commands both squids and a full block side by side
+@pass LOOK: as the look line says
+@fails SquidRendererMixin (scaled from the feet), SquidSize; the hitbox itself is in SQ-CMP-97
+@from step6_3c_results.md test Squid; mob-and-block-tweaks #1
+@code development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/mobs/SquidSize.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/mixin/SquidRendererMixin.java
+do [{"screen": "close"}, {"wait": 3}]
+do {"macro": "clean_shot"}
+> season set MID_SPRING
+> time set noon
+> weather clear
+> gamemode creative @s
+> effect clear @s
+> clear @s
+> forceload add 100960 0 100975 15
+do {"wait": 20}
+> fill 100960 119 0 100975 129 15 minecraft:air
+> fill 100960 119 0 100975 119 15 minecraft:smooth_stone
+> tp @s 100968.5 120 1.5 0 0
+do {"wait": "chunks"}
+> setblock 100968 120 6 minecraft:white_concrete
+> summon minecraft:squid 100966.5 120 6.5 {NoAI:1b,PersistenceRequired:1b,Tags:["k104_squid"]}
+> summon minecraft:glow_squid 100970.5 120 6.5 {NoAI:1b,PersistenceRequired:1b,Tags:["k104_glow_squid"]}
+> zct size k104_squid squid
+> zct size k104_glow_squid glow_squid
+do [{"look": {"from": "100968.5 121.0 2.5", "at": "100968.5 120.5 6.5"}}, {"wait": 20}]
+shot squids hide=hud
+count \[zct\] size (glow_)?squid width=0\.60 height=0\.60 == 2
+look squids: both bodies clearly narrower than the white block, about 0.6 of it, standing at floor height, not sunk or floating
+do [{"screen": "close"}, {"wait": 3}]
+> gamemode creative @s
+> effect clear @s
+> clear @s
+> kill @e[type=!player,x=100960,y=100,z=0,dx=16,dy=40,dz=16]
+> fill 100960 119 0 100975 129 15 minecraft:air
+> forceload remove 100960 0 100975 15
+do {"macro": "clean_shot_end"}
+reject (\[zct\] error|Unknown (item|block|block type|entity|or incomplete command)|Incorrect argument for command|That position is not loaded|No player was found)
+
+## CQ-CMP-105 | Wardrobe backpacks on a client: an empty one opens no screen, a filled one opens and only gives out; no ghost items
+@group client
+@client true
+@commands use an empty and a filled Decorative Travel Backpack; in the screen put gold on a free slot and shift-click it, take the first stack out; close and look again
+@pass text: no screen for the empty one; the free slot stays empty and the gold with the player; the taken stack is gone from the backpack after a reopen
+@fails WardrobeBackpackItemMixin, WardrobeBackpackSlotMixin; a stack shown twice: the client moved what the server refused
+@from step6_3c_results.md test Backpacks; ui/names #11
+@code development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/mixin/WardrobeBackpackItemMixin.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/mixin/WardrobeBackpackSlotMixin.java
+do [{"screen": "close"}, {"wait": 3}]
+do {"macro": "clean_shot"}
+> season set MID_SPRING
+> time set noon
+> weather clear
+> gamemode creative @s
+> effect clear @s
+> clear @s
+> forceload add 101008 0 101023 15
+do {"wait": 20}
+> fill 101008 119 0 101023 129 15 minecraft:air
+> fill 101008 119 0 101023 119 15 minecraft:smooth_stone
+> tp @s 101016.5 120 1.5 0 0
+do {"wait": "chunks"}
+> gamemode survival @s
+do {"slot": 0}
+do [{"look": {"yaw": 0, "pitch": -60}}, {"wait": 5}]
+> item replace entity @s hotbar.0 with wardrobe:travel_backpack
+do [{"wait": 5}, {"use": true}, {"wait": 15}, {"assert_screen": "none"}]
+> zct give * travel_backpack
+> item replace entity @s hotbar.5 with minecraft:gold_ingot 7
+do [{"wait": 5}, {"use": true}, {"wait": "screen:TravelBackpackGUIScreen"}, {"wait": 10}, {"slot_item": 0, "expect": "minecraft:cobblestone x64"}, {"slot_item": 8, "expect": "8 empty"}, {"slot_item": 59, "expect": "minecraft:gold_ingot x7"}]
+shot filled
+do [{"click_slot": 59}, {"wait": 5}, {"click_slot": 8}, {"wait": 5}, {"slot_item": 8, "expect": "8 empty"}, {"click_slot": 59}, {"wait": 5}, {"slot_item": 59, "expect": "minecraft:gold_ingot x7"}, {"click_slot": 59, "shift": true}, {"wait": 5}, {"slot_item": 8, "expect": "8 empty"}, {"slot_item": 17, "expect": "17 empty"}, {"slot_item": 26, "expect": "26 empty"}]
+do [{"click_slot": 0, "shift": true}, {"wait": 10}, {"slot_item": 0, "expect": "(^| )0 empty"}, {"screen": "close"}, {"wait": 5}, {"use": true}, {"wait": "screen:TravelBackpackGUIScreen"}, {"wait": 10}, {"slot_item": 0, "expect": "(^| )0 empty"}, {"slot_item": 2, "expect": "minecraft:ender_pearl x16"}, {"screen": "close"}, {"wait": 5}]
+> execute if data entity @s Inventory[{id:"minecraft:cobblestone",Count:64b}] run say CMP105 COBBLE
+> execute if data entity @s Inventory[{id:"minecraft:gold_ingot",Count:7b}] run say CMP105 GOLD
+expect \] CMP105 COBBLE
+expect \] CMP105 GOLD
+look filled: the backpack screen as in 1.3.0, its stacks in place
+do [{"screen": "close"}, {"wait": 3}]
+> gamemode creative @s
+> effect clear @s
+> clear @s
+> kill @e[type=!player,x=101008,y=100,z=0,dx=16,dy=40,dz=16]
+> fill 101008 119 0 101023 129 15 minecraft:air
+> forceload remove 101008 0 101023 15
+do {"macro": "clean_shot_end"}
+reject (\[zct\] error|Unknown (item|block|block type|entity|or incomplete command)|Incorrect argument for command|That position is not loaded|No player was found)
+
+@@section 3
+@@title 1.4.0 step 6 part 3c: slime names the other way around, largest GUI scale (own launch, with CQ-CMP-101 again)
+@@family client/jei/interface
+@@feature creative_compat
+@@phase client
+@@date 2026-12-28
+@@reviewed 2026-12-28
+@@jars creativecompat creativecommon creativedevtools
+@@sources feature_writeup/todo/build_1_4_0/step6_3c_results.md
+@@code development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/client/SlimeNames.java
+
+## CQ-CMP-106 | [names] slimes = "SLIMES": Slime and Magma Slime
+@group client
+@client true
+@commands JEI searches for the spawn eggs, the bucket's name
+@pass text: Magma Slime Spawn Egg and Slime Spawn Egg exist, no Slime Cube and no Magma Cube
+@fails SlimeNames.pair (reads the file, as the first language load comes before the config), names.js. The names of CQ-CMP-99: the launch had no --config
+@from step6_3c_results.md test Slime names; names #16
+@code development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/client/SlimeNames.java kubejs/assets/creativecompat/kubejs/names.js
+do [{"screen": "close"}, {"wait": 3}]
+do {"macro": "clean_shot"}
+shell grep -E "^\s*slimes = \"SLIMES\"" config/creativecompat-common.toml
+do {"wait": "jei"}
+do {"jei_search": "magma slime spawn egg", "expect": "minecraft:magma_cube_spawn_egg"}
+do {"jei_search": "slime spawn egg", "expect": "minecraft:slime_spawn_egg"}
+do {"jei_search": "slime cube", "reject": "minecraft:slime_spawn_egg"}
+do {"jei_search": "magma cube", "reject": "minecraft:magma_cube_spawn_egg"}
+do {"tooltip_text": "quark:slime_in_a_bucket", "expect": "Bucket of Slime *$"}
+do {"jei_search": ""}
+do {"macro": "clean_shot_end"}
+reject (\[zct\] error|Unknown (item|block|block type|entity|or incomplete command)|Incorrect argument for command|That position is not loaded|No player was found)
