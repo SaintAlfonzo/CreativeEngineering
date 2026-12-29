@@ -318,7 +318,6 @@ Mods are matched by **mod id**, so updating a mod to a new version needs no edit
 | both | Chunky | `chunky` | `Chunky-1.3.38.jar` | Chunk pre-generation |
 | both | Create Liquid Fuel | `createliquidfuel` | `createliquidfuel-2.1.1-1.19.2.jar` | Server-side fuel recipes |
 | both | DeathKnell | `deathknell` | `DeathKnell-Forge-1.19.2-6.0.3.jar` | Death messages |
-| both | Lightmans Discord Integration | `lightmansdiscord` | `lightmansdiscord-1.19.2-0.2.0.3-server.jar` | Discord bot (needs a token) |
 | both | Loading Protection | `loadingprotection` | `loadingprotection-1.0.2-forge-1.19.2.jar` | Join invulnerability |
 | both | Simple Backups | `simplebackups` | `SimpleBackups-1.19.1-2.1.12.jar` | World backups |
 | both | Tax Free Levels | `taxfreelevels` | `TaxFreeLevels-1.4.23-forge-1.20.1.jar` | Server-side enchanting cost |

@@ -550,6 +550,7 @@
 
 ## Interface and Servers <!-- icon: minecraft:compass -->
 
+- **Removed:** The pack has no Discord integration (Lightman's Discord Integration is gone).
 - **New:** Loading tips name your own key binds, and a tip appears in chat every 20 minutes (`/playersettings tips off`). Many tips and tooltips are corrected.
 - **New:** JEI lists all entries in a set order, has `@create`, `@ie`, `@pc`, `@mca`, `@storage`, `@redstone` and `@engineering` searches, and shows "Smelts N items" on fuels.
 - **Changed:** WTHIT's wire and kitchen station lines and energy and progress bars on engineering blocks need goggles.

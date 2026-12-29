@@ -120,8 +120,7 @@ To turn off chat reporting and the rest:
      library, WTHIT's pet owner names and Carry On cat skins. Not checked: the error reporter inside Not Enough Animations.
 3. **Server side.** Vanilla 1.19.2 logs each login with the player's IP address; server logs and `usercache.json`
    stay on the server and are never sent anywhere (PV-3). `server/perf/report.sh` masks addresses in the reports
-   it builds; keep sharing those only privately. Lightman's Discord (server jar) relays chat to Discord when it is
-   configured; tell players if you turn it on.
+   it builds; keep sharing those only privately. The pack ships no Discord integration (removed 2026-12-28).
 4. **Settings kept on a server (TODO `releases #6`).** With the player's yes, a server keeps their `options.txt` (without
    the last server's address) and their own client configs, in the world folder
    ([deploy.md](deploy.md#player-settings-kept-on-the-server)). The server's admin can read them; they go nowhere else.
