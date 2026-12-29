@@ -318,7 +318,7 @@ The two resource packs of D36 also open in the browser: 4 browser downloads.
   `Copycat Framed Block.zip`).
 - `build_test_server.py` writes `~/ce_publish_test/out/flashdrive/` (R53): `ce2-test-server.tar.gz` (153 MB: Forge
   43.3.9 from Forge's installer, 18 mods, AutoModpack rc.11, `server.toml`, 4 GB memory; no world, key or `eula.txt`),
-  `setup.sh`, `setup.ps1`, `README.txt`. Setup needs Java 17 and no internet. `setup.sh` tried here (install, jar
+  `setup.sh`, `setup.ps1`, `README.txt`. Setup needs Java 17 or 21 (the server is Debian with Java 21) and no internet. `setup.sh` tried here (install, jar
   check, non-empty folder and damaged archive refused); `setup.ps1` not run.
 - Checked 2026-12-29: publish test 36/36; dry run without push: 39 files, 7 (2 MB) from the site, 4 browser downloads.
   Neither the server nor a join has been run.

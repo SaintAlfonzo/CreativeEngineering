@@ -40,7 +40,7 @@ validate = false
 
 README = '''Creative Engineering 2: small test server (Minecraft %(minecraft)s, Forge %(forge)s)
 
-For testing the pack transfer. The new machine needs Java 17 and no internet for the setup.
+For testing the pack transfer. The new machine needs Java 17 or 21 and no internet for the setup.
 
 Copy this whole folder from the flash drive, then, naming a new empty folder for the server:
 
@@ -53,14 +53,14 @@ The players' files come from %(site)s; this server only names that address.
 '''
 
 SETUP_SH = r'''#!/bin/sh
-# Installs the test server into a new folder: checks Java 17 and the archive, unpacks, verifies every jar.
+# Installs the test server into a new folder: checks Java (17 or 21) and the archive, unpacks, verifies every jar.
 #   sh setup.sh /path/to/new/server
 set -u
 here=$(cd "$(dirname "$0")" && pwd)
 dir=${1:-}
 [ -n "$dir" ] || { echo "usage: sh setup.sh /path/to/new/server"; exit 2; }
-command -v java >/dev/null 2>&1 || { echo "Java is not installed: install Java 17 first."; exit 1; }
-java -version 2>&1 | grep -q 'version "17' || { echo "Java 17 is needed; this machine has:"; java -version; exit 1; }
+command -v java >/dev/null 2>&1 || { echo "Java is not installed: install Java 17 or 21 first."; exit 1; }
+java -version 2>&1 | grep -qE 'version "(17|21)[."]' || { echo "Java 17 or 21 is needed; this machine has:"; java -version; exit 1; }
 [ -e "$dir" ] && [ -n "$(ls -A "$dir" 2>/dev/null)" ] && { echo "$dir is not empty; name a new folder."; exit 1; }
 echo "@sha256@  $here/@archive@" | sha256sum -c --quiet - || { echo "The archive is damaged: copy it again."; exit 1; }
 mkdir -p "$dir" && tar -xzf "$here/@archive@" -C "$dir" || exit 1
@@ -76,12 +76,12 @@ case "$answer" in
 esac
 '''
 
-SETUP_PS1 = r'''# Installs the test server into a new folder: checks Java 17 and the archive, unpacks, verifies every jar.
+SETUP_PS1 = r'''# Installs the test server into a new folder: checks Java (17 or 21) and the archive, unpacks, verifies every jar.
 #   powershell -ExecutionPolicy Bypass -File setup.ps1 C:\ce2-server
 param([Parameter(Mandatory = $true)][string]$Dir)
 $archive = Join-Path $PSScriptRoot '@archive@'
-if (-not (Get-Command java -ErrorAction SilentlyContinue)) { 'Java is not installed: install Java 17 first.'; exit 1 }
-if (-not ((& java -version 2>&1 | Out-String) -match 'version "17')) { 'Java 17 is needed.'; exit 1 }
+if (-not (Get-Command java -ErrorAction SilentlyContinue)) { 'Java is not installed: install Java 17 or 21 first.'; exit 1 }
+if (-not ((& java -version 2>&1 | Out-String) -match 'version "(17|21)[."]')) { 'Java 17 or 21 is needed.'; exit 1 }
 if ((Test-Path -LiteralPath $Dir) -and (Get-ChildItem -LiteralPath $Dir -Force)) { "$Dir is not empty; name a new folder."; exit 1 }
 if ((Get-FileHash -LiteralPath $archive -Algorithm SHA256).Hash.ToLower() -ne '@sha256@') { 'The archive is damaged: copy it again.'; exit 1 }
 New-Item -ItemType Directory -Force -Path $Dir | Out-Null
