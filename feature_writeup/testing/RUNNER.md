@@ -1,12 +1,12 @@
 # Scratch runner claim
 
 One session runs scratch servers or clients at a time (skill `scratch-test`, part B1). Claim this file before
-Updated: 2026-12-28 20:24
+Updated: 2026-12-29 08:35
 State: idle
 Runner: -
 ETA: -
 Phase: done
-Run: r1228b finished 2026-12-28 20:24: stopped for a reboot: C1 done but for GR-57 and SQ-PTH-31, G3 not started; scratch_run_2026-12-28.md
+Run: r1228b finished 2026-12-29 08:25: 1.4.0 build, step 9 whole (servers, pair, clients, world generation, performance g140, last dump b140_dump4); no open failure; scratch_run_2026-12-28.md
 Previous: r1228dump2 finished 2026-12-28 14:59: dump after the can types
 Previous: r1228dump finished 2026-12-28 14:16: full client dump with steps 1 to 6 and Creative Frames, 0 failed recipes
 Previous: r1228h finished 2026-12-28 13:47: 1/1 steps done; qrun.py drive status r1228h

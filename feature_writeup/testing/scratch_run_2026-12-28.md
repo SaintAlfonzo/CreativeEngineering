@@ -316,3 +316,41 @@ Fresh worlds, seed 8675309, one server after another: `f2` (stopped, no verdict)
 - WG-44, first numbers for driftwood, chunks that hold any per 1000: one-biome worlds ocean 4.6, beach 0, swamp 5.5, river 1.1 (3 of 2706,
   two servers). The natural world of `b1` (40912 chunks): oceans 4 to 11 with the flotillas, beach 3.3, river 0 of 1111.
 - `crop_check.py` prints LOW for a crop with none found where 10 or more tries were made.
+
+## 6. Performance (2026-12-29 05:24 to 07:49, last and alone)
+
+`perf_suite.py run general g140`, compared with `g1` (2026-10-28): 17 of 17 scenarios ok on the first attempt. Milliseconds per server tick:
+
+| Scenario | g1 mean / p95 | g140 mean / p95 | Longest tick, g1 -> g140 | Entities |
+|---|---|---|---|---|
+| G02 idle, no player | 5.6 / 6.2 | 6.1 / 6.5 | 8 -> 8 | 288 -> 396 |
+| S00 one player, flat site | 10.3 / 11.2 | 11.1 / 12.1 | 13 -> 19 | 1 |
+| G08 500 dropped items | 14.5 / 15.4 | 14.1 / 14.9 | 22 -> 26 | 501 |
+| G09 200 farm animals | 16.2 / 17.3 (`g1s`) | 18.1 / 19.0 | - | 201 -> 243 |
+| G10 100 hostile mobs | 12.9 / 15.6 | 14.6 / 17.3 | 102 -> 114 | 101 |
+| G11a 1024 hoppers | 13.8 / 22.2 | 15.0 / 25.6 | 97 -> 110 | 1 |
+| G11b 256 furnaces | 10.7 / 11.5 | 11.6 / 12.3 | 16 -> 26 | 1 |
+| G03a one player at spawn, day | 18.5 / 24.9 | 21.6 / 26.1 | 131 -> 147 | 401 -> 458 |
+| G03b one player at spawn, night | 16.3 / 21.1 | 20.9 / 25.0 | 126 -> 135 | 357 -> 436 |
+| G04 four players, 600 blocks apart | 50.1 / 61.2 | 50.6 / 57.9 | 1837 -> 425 | 1098 -> 822 |
+| G06 save with four players | 49.9 / 62.3 | 49.8 / 57.1 | 123 -> 73 | 1046 -> 778 |
+| G05a travel, 30 blocks/s | 29.0 / 51.8 | 30.3 / 52.5 | 220 -> 582 | 362 -> 437 |
+| G05b travel, 14 blocks/s | 29.7 / 40.9 | 29.2 / 37.6 | 115 -> 77 | 472 -> 476 |
+| G07 `/reload` | 18.5 / 24.5 | 21.4 / 25.8 | 330 -> 445 | 425 -> 502 |
+| G12 two players, 45 minutes | 32.0 / 40.1 | 33.8 / 49.6 | 1704 -> 178 | 835 -> 625 |
+
+- G12 does not drift (34.8 ms in the first five minutes, 32.9 in the last), and the heap after collection stays at 3.3 GB. In the normal
+  world it is 2.9 to 3.5 GB, against 5.1 to 5.6 GB in `g1`.
+- Boot of a new world 180 s, restarts 75 and 76 s.
+- The 3 to 4.5 ms more at spawn: the recorder times every event listener since 2026-11-29, after `g1` was taken. In G03b its wrapper
+  (`PerfListeners`) stands for 17 % of the samples and the hooks for 1.1 ms; without a recording it reads one flag per call. The rest goes with
+  more creatures around the player (243 ticked per tick; 26 MCA villagers cost most, 2.7 ms of the 21). No fault found.
+- `g1`'s own G09 pen was empty (`spawn-animals=false`), so G09 compares with its rerun `g1s`.
+- Report: `perf/suite/g140/summary.md` (untracked, as all of `perf/`).
+
+## 7. Last dump and checks (2026-12-29)
+
+- `b140_dump4`: 27 of 28 dumps (the cave climate dump needs a normal world), 0 failed recipes.
+- Block states: 758181 in 14765 blocks, against 763791 in 15115 blocks on 2026-12-23 (`state_ranges_sum.py`).
+- `check_all --full`: 129 of 130, one FAIL: Canned Caviar and Canned Shrimp had no item physics material. The audit placed them (container);
+  the two bottled stews stay containers by an override. The food type, family and diversity tables have both cans now.

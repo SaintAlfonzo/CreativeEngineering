@@ -1,11 +1,9 @@
 <!-- SPDX-License-Identifier: GPL-3.0-only -->
 # 1.4.0 build: where to resume
 
-**Update 2026-12-29 02:10: steps 1 to 7f are built, installed and committed; every server row, pair and client row of step 9 is done.** Left, in
-this order: world generation (`f_world`, `b_crops`, `b_world`, started by `worldgen.sh`, results `perf/runs/r1228b/{f2,b2,b1}_res`),
-the performance suite last and alone, then step 10. State and findings: [scratch_run_2026-12-28.md](../../testing/scratch_run_2026-12-28.md)
-sections 3 and 4. Session role while a game runs: `test`, not `impl` (its Stop hook runs heavy checks beside the game). The text below is the
-older state, kept for its paths and constraints.
+**Update 2026-12-29: the build is finished, nothing is left to resume.** Every step is built, installed, tested and committed. Results:
+[scratch_run_2026-12-28.md](../../testing/scratch_run_2026-12-28.md); what waits for the owner: [user_checks.md](../../testing/user_checks.md),
+section "Client block r1228b". The text below is the older state, kept for its paths and constraints.
 
 State at the pause of 2026-12-28 20:30 (the owner reboots). Written for a **new agent that takes over** the run of
 [plan_1.4.0_build.md](../../plan_1.4.0_build.md) and knows nothing of the earlier session.
