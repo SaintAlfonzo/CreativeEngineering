@@ -238,6 +238,8 @@ recipe takes zinc; everything comes from the Framed Block (4 planks and 4 sticks
   frames to plates, trapdoors, doors, ladder, shafts to headstocks, the slope family, then all double blocks, then Framing
   Saw, Reinforcement, Key and Blueprint ([approved grid](renders/creative_frames/jei_order.png)).
 - The 35 old items are hidden without a "removed item" tooltip.
+- The mod's own items have their own creative tab, Creative Frames. FramedBlocks sorts its tab and throws on an item that
+  is none of its blocks (the iron fence gate, the layer): JEI then drops the whole tab and opening it crashes the game.
 
 ## 13. Tests
 

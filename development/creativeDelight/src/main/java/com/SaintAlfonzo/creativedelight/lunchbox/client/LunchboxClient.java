@@ -34,8 +34,6 @@ public final class LunchboxClient {
 	public static final ResourceLocation SKIN = new ResourceLocation(CreativeDelight.MOD_ID, "lunchbox_skin");
 	public static final ResourceLocation DYED = new ResourceLocation(CreativeDelight.MOD_ID, "lunchbox_dyed");
 
-	private static final int ORDER_WIDTH = 120;
-
 	private LunchboxClient() {}
 
 	private static List<Item> boxes() {
@@ -57,8 +55,12 @@ public final class LunchboxClient {
 	private static void onScreenInit(ScreenEvent.Init.Post event) {
 		if (!(event.getScreen() instanceof FoodContainerScreen screen)) return;
 		FoodContainer menu = screen.getMenu();
-		int x = screen.getGuiLeft() + screen.getXSize() - ORDER_WIDTH;
-		event.addListener(new Button(x, Math.max(0, screen.getGuiTop() - 22), ORDER_WIDTH, 20,
+		int width = 0;
+		for (LunchboxOrder order : LunchboxOrder.values()) {
+			width = Math.max(width, Minecraft.getInstance().font.width(Component.translatable(order.key())) + 12);
+		}
+		int x = screen.getGuiLeft() + screen.getXSize() - width;
+		event.addListener(new Button(x, Math.max(0, screen.getGuiTop() - 22), width, 20,
 				Component.translatable(LunchboxOrder.of(menu.containerItem).key()), button -> {
 					Minecraft mc = Minecraft.getInstance();
 					if (mc.player == null || mc.gameMode == null) return;

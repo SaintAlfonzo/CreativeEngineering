@@ -24,5 +24,6 @@
   "block.creativeframes.weathered_iron_door": "Framed Weathered Iron Door",
   "block.creativeframes.weathered_iron_trapdoor": "Framed Weathered Iron Trapdoor",
   "item.creativeframes.horizontal_layer": "Framed Horizontal Layer",
+  "itemGroup.creativeframes": "Creative Frames",
   "message.creativeframes.stack_refused": "No second piece fits here: the block inside this one would be lost"
 }

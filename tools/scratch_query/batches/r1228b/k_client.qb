@@ -147,7 +147,7 @@ do {"wait": "chunks"}
 do {"wait": "jei"}
 do [{"screen": "inventory"}, {"wait": 10}]
 do {"jei_search": "@create modular accumulator", "expect": "createaddition:modular_accumulator"}
-do {"jei_search": "@ie derrick", "expect": "immersivepetroleum:derrick"}
+do {"jei_search": "@ie generator", "expect": "immersivepetroleum:gas_generator"}
 do {"jei_search": "@pc pneumatic wrench", "expect": "pneumaticcraft:pneumatic_wrench"}
 do {"jei_search": "@mca staff of life", "expect": "mca:staff_of_life"}
 do {"jei_search": "@storage copper hopper", "expect": "everythingcopper:copper_hopper"}
@@ -239,13 +239,13 @@ do {"wait": "chunks"}
 > summon mca:male_villager 100824.5 120 5.5 {NoAI:1b,PersistenceRequired:1b,Tags:["k101"],Rotation:[180f,0f]}
 > data merge entity @e[tag=k101,limit=1] {ArmorItems:[{},{},{id:"minecraft:iron_chestplate",Count:1b},{}]}
 do {"wait": 200}
-do [{"look": {"from": "100824.5 121.6 2.8", "at": "100824.5 121.0 5.5"}}, {"wait": 4}, {"use": "entity"}, {"wait": "screen:InteractScreen"}, {"wait": 10}, {"click_widget": "Inventory"}, {"wait": "screen:VillagerInventoryScreen"}, {"wait": 10}]
+do [{"look": {"from": "100824.5 121.65 2.8", "at": "100824.5 121.0 5.5"}}, {"wait": 20}, {"use": "entity"}, {"wait": "screen:InteractScreen"}, {"wait": 10}, {"click_widget": "Inventory"}, {"wait": "screen:VillagerInventoryScreen"}, {"wait": 10}]
 shot mild
 do [{"screen": "close"}, {"wait": 3}]
 > season set MID_WINTER
 > time set midnight
 do {"wait": 200}
-do [{"look": {"from": "100824.5 121.6 2.8", "at": "100824.5 121.0 5.5"}}, {"wait": 4}, {"use": "entity"}, {"wait": "screen:InteractScreen"}, {"wait": 10}, {"click_widget": "Inventory"}, {"wait": "screen:VillagerInventoryScreen"}, {"wait": 10}]
+do [{"look": {"from": "100824.5 121.65 2.8", "at": "100824.5 121.0 5.5"}}, {"wait": 20}, {"use": "entity"}, {"wait": "screen:InteractScreen"}, {"wait": 10}, {"click_widget": "Inventory"}, {"wait": "screen:VillagerInventoryScreen"}, {"wait": 10}]
 shot cold
 do [{"screen": "close"}, {"wait": 3}]
 > season set MID_SPRING
@@ -260,7 +260,7 @@ do [{"screen": "close"}, {"wait": 3}]
 > effect give @e[tag=k101] minecraft:fire_resistance 1000 0 true
 > data merge entity @e[tag=k101,limit=1] {Fire:32000s}
 do {"wait": 200}
-do [{"look": {"from": "100824.5 121.6 2.8", "at": "100824.5 121.0 5.5"}}, {"wait": 4}, {"use": "entity"}, {"wait": "screen:InteractScreen"}, {"wait": 10}, {"click_widget": "Inventory"}, {"wait": "screen:VillagerInventoryScreen"}, {"wait": 10}]
+do [{"look": {"from": "100824.5 121.65 2.8", "at": "100824.5 121.0 5.5"}}, {"wait": 20}, {"use": "entity"}, {"wait": "screen:InteractScreen"}, {"wait": 10}, {"click_widget": "Inventory"}, {"wait": "screen:VillagerInventoryScreen"}, {"wait": 10}]
 shot hot
 do [{"screen": "close"}, {"wait": 3}]
 look mild: a thin gold line around a centered box with the whole villager in it; Title, Armor, Clothes and the level with equal gaps; no label on a slot, nothing past the screen edge
@@ -297,7 +297,10 @@ do {"wait": 20}
 > fill 100864 119 0 100879 119 15 minecraft:smooth_stone
 > tp @s 100872.5 120 1.5 0 0
 do {"wait": "chunks"}
-> setblock 100866 120 5 create:fluid_tank{TankContent:{FluidName:"minecraft:water",Amount:4000}}
+> setblock 100866 120 5 create:fluid_tank
+do {"wait": 20}
+# the tank forms its multiblock first and drops contents given at placement
+> data merge block 100866 120 5 {TankContent:{FluidName:"minecraft:water",Amount:4000}}
 > setblock 100870 120 5 immersiveengineering:capacitor_lv
 > setblock 100874 120 5 appliedcooking:kitchen_station
 > setblock 100878 120 5 minecraft:furnace[facing=north,lit=true]{BurnTime:20000s,CookTime:60s,CookTimeTotal:200s,Items:[{Slot:0b,id:"minecraft:beef",Count:64b},{Slot:1b,id:"minecraft:coal",Count:64b}]}

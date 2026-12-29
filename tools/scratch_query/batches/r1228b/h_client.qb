@@ -40,7 +40,7 @@ do {"wait": "chunks"}
 do {"wait": 100}
 > cdevtest keg 100052 120 5
 expect verb=keg pos=100052,120,5 step=[234] .*time=72000 total=96000 recipe=\S*beer_from_water .*valid=true
-do {"look": {"from": "100052.5 121.6 2.5", "at": "100052.5 120.5 5.5"}}
+do {"look": {"from": "100052.5 121.65 2.5", "at": "100052.5 120.5 5.5"}}
 do {"wait": 20}
 do {"target": true, "expect": "block brewinandchewin:keg"}
 shot keg_wthit_75
@@ -53,16 +53,16 @@ do [{"screen": "close"}, {"wait": 20}]
 > cdevtest keg 100052 120 5
 expect verb=keg pos=100052,120,5 .*time=8[1-7]\d\d\d total=96000
 shot keg_wthit_later
-do {"look": {"from": "100060.5 121.6 2.5", "at": "100060.5 120.5 5.5"}}
+do {"look": {"from": "100060.5 121.65 2.5", "at": "100060.5 120.5 5.5"}}
 do {"wait": 20}
 shot keg_wrong_heat
 > time add 12000
-do [{"screen": "jei_recipes:brewinandchewin:beer"}, {"wait": 5}, {"jei_tab": "brewinandchewin:fermenting"}, {"wait": 5}, {"hover": {"anchor": "center", "x": 10, "y": -95}}, {"wait": 5}]
-shot jei_beer
-do [{"screen": "jei_recipes:brewinandchewin:strongroot_ale"}, {"wait": 5}, {"jei_tab": "brewinandchewin:fermenting"}, {"wait": 5}, {"hover": {"anchor": "center", "x": 10, "y": -95}}, {"wait": 5}]
-shot jei_strongroot
-do [{"screen": "jei_recipes:brewinandchewin:unripe_flaxen_cheese_wheel"}, {"wait": 5}, {"jei_tab": "brewinandchewin:fermenting"}, {"wait": 5}, {"hover": {"anchor": "center", "x": 10, "y": -95}}, {"wait": 5}]
-shot jei_flaxen
+do [{"screen": "jei_recipes:brewinandchewin:beer"}, {"wait": 5}, {"jei_tab": "brewinandchewin:fermenting"}, {"wait": 5}]
+shot jei_beer hover=497,174
+do [{"screen": "jei_recipes:brewinandchewin:strongroot_ale"}, {"wait": 5}, {"jei_tab": "brewinandchewin:fermenting"}, {"wait": 5}]
+shot jei_strongroot hover=497,174
+do [{"screen": "jei_recipes:brewinandchewin:unripe_flaxen_cheese_wheel"}, {"wait": 5}, {"jei_tab": "brewinandchewin:fermenting"}, {"wait": 5}]
+shot jei_flaxen hover=497,174
 do [{"screen": "close"}, {"wait": 3}]
 > fill 100048 119 0 100063 127 15 minecraft:air
 > forceload remove 100048 0 100063 15
@@ -102,12 +102,12 @@ do {"jei_search": ""}
 > setblock 100106 120 5 brewinandchewin:coaster[size=1]{Items:[{Slot:0b,id:"brewinandchewin:beer",Count:1b}]}
 do {"slot": 0}
 > item replace entity @s weapon.mainhand with creativedelight:red_mushroom_cheese_wedge 1
-do {"look": {"from": "100103.5 121.6 3.5", "at": "100103.5 120.05 5.5"}}
+do {"look": {"from": "100103.5 121.65 3.5", "at": "100103.5 120.05 5.5"}}
 do {"wait": 20}
 do {"target": true, "expect": "block brewinandchewin:coaster"}
 do [{"use": "block"}, {"wait": 10}, {"held": true, "expect": "main empty"}]
 > item replace entity @s weapon.mainhand with creativedelight:warped_cheese_wedge 1
-do {"look": {"from": "100104.5 121.6 3.5", "at": "100104.5 120.05 5.5"}}
+do {"look": {"from": "100104.5 121.65 3.5", "at": "100104.5 120.05 5.5"}}
 do [{"wait": 20}, {"use": "block"}, {"wait": 10}, {"held": true, "expect": "main empty"}]
 > data get block 100103 120 5 Items
 > data get block 100104 120 5 Items
@@ -122,13 +122,13 @@ shot coasters_and_hand hide=crosshair
 > setblock 100102 120 9 brewinandchewin:keg[facing=north]{FluidTank:{FluidName:"creativedelight:warped_cheese",Amount:1000}}
 > setblock 100106 120 9 brewinandchewin:keg[facing=north]{FluidTank:{FluidName:"brewinandchewin:dragon_tonic",Amount:1000}}
 > setblock 100109 120 9 brewinandchewin:keg[facing=north]{FluidTank:{FluidName:"brewinandchewin:dragon_brew",Amount:1000}}
-do [{"look": {"from": "100099.5 121.6 6.5", "at": "100099.5 120.5 9.5"}}, {"wait": 20}, {"use": "block"}, {"wait": 10}, {"hover": {"anchor": "gui", "x": 132, "y": 33}}, {"wait": 5}]
+do [{"look": {"from": "100099.5 121.65 6.5", "at": "100099.5 120.5 9.5"}}, {"wait": 20}, {"use": "block"}, {"wait": 10}, {"hover": {"anchor": "gui", "x": 132, "y": 33}}, {"wait": 5}]
 shot fluid_chalky
-do [{"screen": "close"}, {"look": {"from": "100102.5 121.6 6.5", "at": "100102.5 120.5 9.5"}}, {"wait": 20}, {"use": "block"}, {"wait": 10}, {"hover": {"anchor": "gui", "x": 132, "y": 33}}, {"wait": 5}]
+do [{"screen": "close"}, {"look": {"from": "100102.5 121.65 6.5", "at": "100102.5 120.5 9.5"}}, {"wait": 20}, {"use": "block"}, {"wait": 10}, {"hover": {"anchor": "gui", "x": 132, "y": 33}}, {"wait": 5}]
 shot fluid_cyan
-do [{"screen": "close"}, {"look": {"from": "100106.5 121.6 6.5", "at": "100106.5 120.5 9.5"}}, {"wait": 20}, {"use": "block"}, {"wait": 10}, {"hover": {"anchor": "gui", "x": 132, "y": 33}}, {"wait": 5}]
+do [{"screen": "close"}, {"look": {"from": "100106.5 121.65 6.5", "at": "100106.5 120.5 9.5"}}, {"wait": 20}, {"use": "block"}, {"wait": 10}, {"hover": {"anchor": "gui", "x": 132, "y": 33}}, {"wait": 5}]
 shot fluid_dragon_tonic
-do [{"screen": "close"}, {"look": {"from": "100109.5 121.6 6.5", "at": "100109.5 120.5 9.5"}}, {"wait": 20}, {"use": "block"}, {"wait": 10}, {"hover": {"anchor": "gui", "x": 132, "y": 33}}, {"wait": 5}]
+do [{"screen": "close"}, {"look": {"from": "100109.5 121.65 6.5", "at": "100109.5 120.5 9.5"}}, {"wait": 20}, {"use": "block"}, {"wait": 10}, {"hover": {"anchor": "gui", "x": 132, "y": 33}}, {"wait": 5}]
 shot fluid_dragon_brew
 do [{"screen": "close"}, {"wait": 3}]
 shell ! grep -E "(Unable to load model|Missing textures? in model|Failed to load texture|missing model for variant).*(dragon_brew|dragon_tonic|cheese)" logs/latest.log
@@ -190,18 +190,18 @@ do {"wait": "chunks"}
 > gamemode survival @s
 > clear @s
 do {"slot": 0}
-do {"look": {"from": "100148.5 121.6 2.5", "at": "100148.5 120.5 5.5"}}
+do {"look": {"from": "100148.5 121.65 2.5", "at": "100148.5 120.5 5.5"}}
 do {"wait": 20}
 do {"target": true, "expect": "block geode:budding_diamond"}
 shot diamond_hand
 > item replace entity @s weapon.mainhand with minecraft:netherite_pickaxe{Enchantments:[{id:"minecraft:silk_touch",lvl:1s}]}
 do {"wait": 20}
 shot diamond_silk
-do {"look": {"from": "100152.5 121.6 2.5", "at": "100152.5 120.5 5.5"}}
+do {"look": {"from": "100152.5 121.65 2.5", "at": "100152.5 120.5 5.5"}}
 do {"wait": 20}
 shot amethyst_silk
 > clear @s
-do {"look": {"from": "100156.5 121.6 2.5", "at": "100156.5 120.5 5.5"}}
+do {"look": {"from": "100156.5 121.65 2.5", "at": "100156.5 120.5 5.5"}}
 do {"wait": 20}
 shot glass_hand
 > gamemode creative @s
@@ -419,12 +419,12 @@ look from the higher x to the lower (the camera looks south, so east is on the l
 do {"macro": "clean_shot_end"}
 reject (Unknown (item|block|block type|entity|or incomplete command)|Incorrect argument for command|That position is not loaded|No player was found)
 
-## CQ-EF-64 | Steady: effect page, ladder line, WTHIT without a slowdown, not sunk into mud
+## CQ-EF-64 | Steady: effect page, ladder line, WTHIT without a slowdown, not sunk into moss
 @group client
 @client true
 @family client/screens/effects
 @feature effects raspberry_pie wthit_lines
-@commands the JEED page of Steady; the ladder text in the language file; WTHIT on corn and a third person view on mud, each without and with Steady
+@commands the JEED page of Steady; the ladder text in the language file; WTHIT on corn and a third person view on moss (mud and soul sand have a dip of their own, which stays), each without and with Steady
 @pass text: the ladder line as built; LOOK: as the look lines say
 @fails effect_names.js (page); rp_ladder.csv (ladder); WthitRunSpeed; SinkingRender
 @from step6_2_results.md test line Steady texts
@@ -449,29 +449,29 @@ shell python3 -I -c "import json; t=json.load(open('$INST/kubejs/assets/solraspb
 > fill 100291 119 5 100291 119 6 minecraft:farmland[moisture=7]
 > setblock 100291 120 5 corn_delight:corn_crop[age=7,upper=false]
 > setblock 100291 121 5 corn_delight:corn_crop[age=7,upper=true]
-> fill 100297 119 4 100301 119 10 minecraft:mud
-do {"look": {"from": "100291.5 121.6 2.5", "at": "100291.5 120.6 5.5"}}
+> fill 100297 119 4 100301 119 10 minecraft:moss_block
+do {"look": {"from": "100291.5 121.65 2.5", "at": "100291.5 120.6 5.5"}}
 do {"wait": 20}
 do {"target": true, "expect": "block corn_delight:corn_crop"}
 shot corn_plain
 > tp @s 100299.5 120 7.5 0 20
 do [{"fly": false}, {"wait": 30}]
 do [{"press": "v", "shift": true}, {"wait": 10}]
-shot mud_plain hide=hand,crosshair
+shot moss_plain hide=hand,crosshair
 do [{"press": "v", "shift": true}, {"wait": 5}, {"press": "v", "shift": true}, {"wait": 5}]
 > effect give @s fruitsdelight:astringent 600 0 true
-do {"look": {"from": "100291.5 121.6 2.5", "at": "100291.5 120.6 5.5"}}
+do {"look": {"from": "100291.5 121.65 2.5", "at": "100291.5 120.6 5.5"}}
 do {"wait": 20}
 do {"target": true, "expect": "block corn_delight:corn_crop"}
 shot corn_steady
 > tp @s 100299.5 120 7.5 0 20
 do [{"fly": false}, {"wait": 30}]
 do [{"press": "v", "shift": true}, {"wait": 10}]
-shot mud_steady hide=hand,crosshair
+shot moss_steady hide=hand,crosshair
 do [{"press": "v", "shift": true}, {"wait": 5}, {"press": "v", "shift": true}, {"wait": 5}]
 look jeed_steady: "You do not slip", no ground, plant, web, snow, sticky fluid or cold slows, only Slowness does
 look corn_plain names a walk speed below 1.00x, corn_steady none below 1.00x
-look mud_plain: the feet sunk in the mud; mud_steady: standing on top
+look moss_plain: the feet sunk in the moss; moss_steady: standing on top
 > gamemode creative @s
 > effect clear @s
 > fill 100288 119 0 100303 127 15 minecraft:air
@@ -506,8 +506,8 @@ do {"tooltip_text": "immersiveengineering:dust_wood", "reject": "Creosote:"}
 > cdevtest multiblock coke_oven 100342 120 6 slot2=immersiveengineering:dust_wood*1 tank0=immersiveengineering:creosote@30
 do {"wait": 40}
 > cdevtest mbfill 100343 121 7
-expect verb=mbfill .*items=2:immersiveengineering:dust_wood\*1\S*Amount:30\S* tanks=empty
-do {"look": {"from": "100343.5 121.6 3.5", "at": "100343.5 121.5 6.5"}}
+expect verb=mbfill .*items="?2:immersiveengineering:dust_wood\*1\S*Amount:30\S* tanks=empty
+do {"look": {"from": "100343.5 121.65 3.5", "at": "100343.5 121.5 6.5"}}
 do {"wait": 20}
 do {"target": true, "expect": "block immersiveengineering:coke_oven"}
 do [{"use": "block"}, {"wait": 10}]

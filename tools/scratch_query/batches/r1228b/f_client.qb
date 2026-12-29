@@ -36,7 +36,8 @@ do {"wait": 20}
 > tp @s 99608.5 120 1.5 0 0
 do {"wait": "chunks"}
 > clear @s
-> gamemode survival @s
+> gamemode creative @s
+do {"fly": true}
 do {"wait": 20}
 > setblock 99603 120 6 delightful:mini_melon_plant[age=0]
 > setblock 99606 120 6 delightful:mini_melon_plant[age=1]
@@ -51,16 +52,16 @@ do {"wait": 20}
 > setblock 99609 120 12 delightful:cantaloupe_plant[age=2]
 > setblock 99612 120 12 delightful:cantaloupe_plant[age=3]
 do {"wait": 10}
-do {"look": {"from": "99608.0 125.5 1.5", "at": "99608.0 120.2 9.5"}}
+do {"look": {"from": "99608.0 127.5 4.0", "at": "99608.0 119.6 9.4"}}
 do {"wait": 10}
 shot plants_all hide=hand,crosshair
-do {"look": {"from": "99608.0 122.2 1.5", "at": "99608.0 120.3 6.5"}}
+do {"look": {"from": "99608.0 123.6 2.5", "at": "99608.0 119.9 6.6"}}
 do {"wait": 10}
 shot mini_melon_stages hide=hand,crosshair
-do {"look": {"from": "99608.0 122.2 4.5", "at": "99608.0 120.3 9.5"}}
+do {"look": {"from": "99608.0 123.6 5.5", "at": "99608.0 119.9 9.6"}}
 do {"wait": 10}
 shot mini_pumpkin_stages hide=hand,crosshair
-do {"look": {"from": "99608.0 122.2 7.5", "at": "99608.0 120.3 12.5"}}
+do {"look": {"from": "99608.0 123.6 8.5", "at": "99608.0 119.9 12.6"}}
 do {"wait": 10}
 shot mini_cantaloupe_stages hide=hand,crosshair
 > fill 99600 119 0 99615 119 15 minecraft:grass_block
@@ -70,7 +71,7 @@ shot mini_cantaloupe_stages hide=hand,crosshair
 > setblock 99608 120 8 delightful:mini_melon
 > setblock 99611 120 8 delightful:cantaloupe
 > setblock 99613 120 8 fruitsdelight:hamimelon
-do {"look": {"from": "99608.5 122.5 3.0", "at": "99608.5 120.3 8.5"}}
+do {"look": {"from": "99608.5 123.0 4.0", "at": "99608.5 120.4 8.5"}}
 do {"wait": 10}
 shot fruit_blocks hide=hand,crosshair
 do [{"screen": "close"}, {"wait": 3}]
@@ -104,7 +105,8 @@ do {"wait": 20}
 > tp @s 99648.5 120 1.5 0 0
 do {"wait": "chunks"}
 > clear @s
-> gamemode survival @s
+> gamemode creative @s
+do {"fly": true}
 do {"wait": 20}
 > setblock 99642 119 7 minecraft:farmland[moisture=7]
 > setblock 99645 119 7 minecraft:farmland[moisture=7]
@@ -130,13 +132,13 @@ do {"wait": 10}
 > execute if block 99654 120 7 fruitsdelight:attached_hamimelon_stem[north=true,east=true,south=true,west=true] run say CR125 four fruits
 do {"wait": 5}
 expect CR125 four fruits
-do {"look": {"from": "99648.5 126.5 1.0", "at": "99648.5 120.2 7.5"}}
+do {"look": {"from": "99648.5 127.5 1.5", "at": "99648.5 120.0 8.0"}}
 do {"wait": 10}
 shot stems_all hide=hand,crosshair
 do {"look": {"from": "99642.5 122.5 3.5", "at": "99642.5 120.4 7.5"}}
 do {"wait": 10}
 shot stem_no_fruit hide=hand,crosshair
-do {"look": {"from": "99654.5 124.5 4.5", "at": "99654.5 120.4 7.5"}}
+do {"look": {"from": "99654.5 125.5 4.8", "at": "99654.5 120.4 7.6"}}
 do {"wait": 10}
 shot stem_four_fruits hide=hand,crosshair
 do [{"screen": "close"}, {"wait": 3}]
@@ -254,7 +256,7 @@ do {"screen": "jei_uses:minecraft:beef"}
 do {"wait": 10}
 do {"jei_tab": "barbequesdelight:grilling", "expect": "barbequesdelight:grilling"}
 do {"wait": 10}
-shot grill_beef
+shot grill_beef hover=513,187
 do {"screen": "jei_category:barbequesdelight:grilling"}
 do {"wait": 10}
 do {"jei_tab": true, "expect": "barbequesdelight:grilling page 1/"}
@@ -356,7 +358,7 @@ do {"wait": 20}
 > setblock 99766 120 3 barbequesdelight:blossom_basin[facing=north]{Items:{Items:[{Slot:0,id:"minecraft:beef",Count:2b},{Slot:1,id:"farmersdelight:cabbage",Count:2b}]}}
 > setblock 99768 120 3 barbequesdelight:twisted_basin[facing=north]{Items:{Items:[{Slot:0,id:"minecraft:beef",Count:2b},{Slot:1,id:"farmersdelight:cabbage",Count:2b}]}}
 > setblock 99770 120 3 barbequesdelight:cherry_basin[facing=north]{Items:{Items:[{Slot:0,id:"minecraft:beef",Count:2b},{Slot:1,id:"farmersdelight:cabbage",Count:2b}]}}
-do {"look": {"from": "99767.5 123.6 -1.5", "at": "99767.5 120.8 6.0"}}
+do {"look": {"from": "99767.5 123.65 -1.5", "at": "99767.5 120.8 6.0"}}
 do {"wait": 20}
 shot kitchen_all hide=hand,crosshair
 do {"look": {"from": "99766.5 122.0 0.5", "at": "99766.5 120.2 3.5"}}
@@ -372,7 +374,7 @@ shot basins hide=hand,crosshair
 > setblock 99766 120 6 creativedelight:unripe_warped_cheese_wheel[age=1]
 > setblock 99768 120 6 creativedelight:warped_cheese_wheel[servings=3]
 > setblock 99770 120 6 creativedelight:warped_cheese_wheel[servings=1]
-do {"look": {"from": "99767.5 122.6 1.5", "at": "99767.5 120.2 5.0"}}
+do {"look": {"from": "99767.5 122.65 1.5", "at": "99767.5 120.2 5.0"}}
 do {"wait": 20}
 shot cheeses hide=hand,crosshair
 shell ! grep -E "(Unable to load model|Missing textures? in model|Failed to load texture|missing model for variant).*(creativedelight:\S*(cherry_|blossom_|cheese)|barbequesdelight:\S*_basin|vintagedelight:\S*mixed_mason_jars)" logs/latest.log
@@ -415,7 +417,7 @@ do {"wait": 20}
 > setblock 99807 120 5 vintagedelight:mixed_mason_jars[jars=3]{Jars:[{id:"vintagedelight:cherry_jam_jar",Count:1b},{id:"fruitsdelight:apple_jelly",Count:1b},{id:"vintagedelight:empty_mason_jar",Count:1b}]}
 > setblock 99809 120 5 vintagedelight:mixed_mason_jars[jars=4]{Jars:[{id:"vintagedelight:strawberry_jam_jar",Count:1b},{id:"vintagedelight:strawberry_jam_jar",Count:1b},{id:"fruitsdelight:apple_jelly",Count:1b},{id:"vintagedelight:empty_mason_jar",Count:1b}]}
 > setblock 99811 120 5 vintagedelight:strawberry_jam_jar[jars=4]
-do {"look": {"from": "99808.5 121.6 2.5", "at": "99808.5 120.3 5.5"}}
+do {"look": {"from": "99808.5 121.65 2.5", "at": "99808.5 120.3 5.5"}}
 do {"wait": 20}
 shot jars_row hide=hand,crosshair
 do {"look": {"from": "99809.5 121.4 3.6", "at": "99809.5 120.3 5.5"}}

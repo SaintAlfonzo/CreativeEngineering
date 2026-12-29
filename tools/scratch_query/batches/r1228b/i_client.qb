@@ -37,7 +37,7 @@ do {"wait": 20}
 do {"wait": "chunks"}
 > gamemode survival @s
 > setblock 100392 120 5 minecraft:grindstone[face=floor,facing=north]
-do {"look": {"from": "100392.5 121.6 3.2", "at": "100392.5 120.6 5.5"}}
+do {"look": {"from": "100392.5 121.65 3.2", "at": "100392.5 120.6 5.5"}}
 do {"wait": 10}
 do {"target": true, "expect": "block minecraft:grindstone"}
 > experience set @s 0 levels
@@ -99,7 +99,7 @@ do {"wait": 20}
 do {"wait": "chunks"}
 > gamemode survival @s
 > setblock 100440 120 5 minecraft:grindstone[face=floor,facing=north]
-do {"look": {"from": "100440.5 121.6 3.2", "at": "100440.5 120.6 5.5"}}
+do {"look": {"from": "100440.5 121.65 3.2", "at": "100440.5 120.6 5.5"}}
 do {"wait": 10}
 do {"target": true, "expect": "block minecraft:grindstone"}
 > gamerule grindstoneRepairsAll false
@@ -147,7 +147,7 @@ reject (Unknown (item|block|block type|entity|or incomplete command)|Incorrect a
 @client true
 @family client/tooltips/gear
 @commands JEI hover of seven items
-@pass text: 18 and 6.5 Attack Damage, the four echo effects once each; LOOK: colors, +15, layout
+@pass text: the four echo effects once each; LOOK (drawn with icons, no text to read): 18 on the trident, 6.5 on the tooth knife, +15 on the horse armor, colors, layout
 @fails DragonSpecials.tridentMeleeBonus, tune_tools.js rarity, EchoSwordTooltipMixin (effects listed twice)
 @from step6_3a_results.md test 8; sections 3 and 4
 @code development/creativeEquipment/src/main/java/com/SaintAlfonzo/creativeequipment/gear/DragonSpecials.java development/creativeEquipment/src/main/resources/kubejs_startup/creativeequipment/func/tune_tools.js
@@ -167,20 +167,20 @@ do {"wait": "chunks"}
 > gamemode survival @s
 do {"wait": "jei"}
 do [{"screen": "inventory"}, {"wait": 10}]
-do [{"jei_search": "dragon trident", "expect": "n [1-9]"}, {"wait": 10}, {"hover": {"jei": "dragonloot:dragon_trident"}}, {"wait": 5}, {"tooltip_text": "jei", "expect": "18 Attack Damage"}]
-shot tip_trident
+do [{"jei_search": "dragon trident", "expect": "n [1-9]"}, {"wait": 10}, {"hover": {"jei": "dragonloot:dragon_trident"}}, {"wait": 5}, {"tooltip_text": "jei", "expect": "Dragon Trident"}]
+shot tip_trident hover=jei:dragonloot:dragon_trident
 do [{"jei_search": "dragon bow", "expect": "n [1-9]"}, {"wait": 10}, {"hover": {"jei": "dragonloot:dragon_bow"}}, {"wait": 5}, {"tooltip_text": "jei", "expect": "Dragon Bow"}]
-shot tip_bow
+shot tip_bow hover=jei:dragonloot:dragon_bow
 do [{"jei_search": "dragon crossbow", "expect": "n [1-9]"}, {"wait": 10}, {"hover": {"jei": "dragonloot:dragon_crossbow"}}, {"wait": 5}, {"tooltip_text": "jei", "expect": "Dragon Crossbow"}]
-shot tip_crossbow
-do [{"jei_search": "dragon horse armor", "expect": "n [1-9]"}, {"wait": 10}, {"hover": {"jei": "dragonloot:dragon_horse_armor"}}, {"wait": 5}, {"tooltip_text": "jei", "expect": "15"}]
-shot tip_horse_armor
-do [{"jei_search": "dragon tooth knife", "expect": "n [1-9]"}, {"wait": 10}, {"hover": {"jei": "ends_delight:dragon_tooth_knife"}}, {"wait": 5}, {"tooltip_text": "jei", "expect": "6\\.5 Attack Damage"}]
-shot tip_tooth_knife
+shot tip_crossbow hover=jei:dragonloot:dragon_crossbow
+do [{"jei_search": "dragon horse armor", "expect": "n [1-9]"}, {"wait": 10}, {"hover": {"jei": "dragonloot:dragon_horse_armor"}}, {"wait": 5}, {"tooltip_text": "jei", "expect": "Dragon Horse Armor"}]
+shot tip_horse_armor hover=jei:dragonloot:dragon_horse_armor
+do [{"jei_search": "dragon tooth knife", "expect": "n [1-9]"}, {"wait": 10}, {"hover": {"jei": "ends_delight:dragon_tooth_knife"}}, {"wait": 5}, {"tooltip_text": "jei", "expect": "Dragon Tooth Knife"}]
+shot tip_tooth_knife hover=jei:ends_delight:dragon_tooth_knife
 do [{"jei_search": "felsic pickaxe", "expect": "n [1-9]"}, {"wait": 10}, {"hover": {"jei": "felsic_gear:felsic_pickaxe"}}, {"wait": 5}, {"tooltip_text": "jei", "expect": "Haste"}]
-shot tip_felsic_pickaxe
+shot tip_felsic_pickaxe hover=jei:felsic_gear:felsic_pickaxe
 do [{"jei_search": "echo sword", "expect": "n [1-9]"}, {"wait": 10}, {"hover": {"jei": "create_deep_dark:echo_sword"}}, {"wait": 5}, {"tooltip_text": "jei", "expect": "Weakness"}, {"tooltip_text": "jei", "expect": "Darkness"}, {"tooltip_text": "jei", "expect": "Blindness"}, {"tooltip_text": "jei", "expect": "Slowness"}]
-shot tip_echo_sword
+shot tip_echo_sword hover=jei:create_deep_dark:echo_sword
 count READ tooltip_text create_deep_dark:echo_sword \d+: .*Weakness == 4
 do {"jei_search": ""}
 do [{"screen": "close"}, {"wait": 3}]
@@ -277,10 +277,11 @@ do {"wait": "chunks"}
 > setblock 100579 120 6 vinery:storage_pot
 > item replace entity @s hotbar.0 with sophisticatedbackpacks:backpack{CESkin:"vinery:storage_pot"}
 do {"slot": 0}
-do {"look": {"from": "100583.5 121.6 3.0", "at": "100583.5 119.9 6.5"}}
+do {"look": {"from": "100583.5 121.65 3.0", "at": "100583.5 119.9 6.5"}}
 do {"wait": 20}
 shot pot_held
-do [{"use": "block"}, {"wait": 20}]
+# a backpack is placed by sneak and use
+do [{"walk": 4, "keys": "sneak use"}, {"wait": 20}]
 > data get block 100583 120 6
 expect (?P<SETUP_placed>following block data: .*sophisticatedbackpacks:backpack)
 expect following block data: .*CESkin: "vinery:storage_pot"
@@ -288,7 +289,7 @@ expect following block data: .*CESkin: "vinery:storage_pot"
 do {"look": {"from": "100581.5 122.0 2.5", "at": "100581.5 120.4 6.5"}}
 do {"wait": 20}
 shot pot_placed_beside_a_pot hide=hand,crosshair
-do {"look": {"from": "100583.5 121.6 3.5", "at": "100583.5 120.4 6.5"}}
+do {"look": {"from": "100583.5 121.65 3.5", "at": "100583.5 120.4 6.5"}}
 do {"wait": 10}
 do [{"use": "block"}, {"wait": 10}]
 shot pot_open

@@ -60,9 +60,9 @@ do [{"look": {"from": "101112.5 124.5 0.5", "at": "101112.5 120.5 7.0"}}, {"wait
 shot placed_all hide=hud
 do [{"look": {"from": "101106.5 122.2 3.6", "at": "101106.5 120.3 6.5"}}, {"wait": 25}]
 shot placed_fire hide=hud
-do [{"look": {"from": "101118.5 121.6 3.2", "at": "101118.5 120.5 6.5"}}, {"wait": 25}]
+do [{"look": {"from": "101118.5 121.65 3.2", "at": "101118.5 120.5 6.5"}}, {"wait": 25}]
 shot placed_placard hide=hud
-do [{"look": {"from": "101116.5 122.6 6.0", "at": "101118.5 121.2 9.5"}}, {"wait": 25}]
+do [{"look": {"from": "101116.5 122.65 6.0", "at": "101118.5 121.2 9.5"}}, {"wait": 25}]
 shot placed_stone hide=hud
 > gamemode survival @s
 > zdy click * minecraft:lime_dye 101106 120 9 lightmanscurrency:vending_machine_lime vending_dye
@@ -86,9 +86,9 @@ do [{"look": {"from": "101112.5 124.5 0.5", "at": "101112.5 120.5 7.0"}}, {"wait
 shot dyed_all hide=hud
 do [{"look": {"from": "101106.5 122.2 3.6", "at": "101106.5 120.3 6.5"}}, {"wait": 25}]
 shot dyed_fire hide=hud
-do [{"look": {"from": "101118.5 121.6 3.2", "at": "101118.5 120.5 6.5"}}, {"wait": 25}]
+do [{"look": {"from": "101118.5 121.65 3.2", "at": "101118.5 120.5 6.5"}}, {"wait": 25}]
 shot dyed_placard hide=hud
-do [{"look": {"from": "101116.5 122.6 6.0", "at": "101118.5 121.2 9.5"}}, {"wait": 25}]
+do [{"look": {"from": "101116.5 122.65 6.0", "at": "101118.5 121.2 9.5"}}, {"wait": 25}]
 shot dyed_stone hide=hud
 > gamemode survival @s
 > zdy click * supplementaries:soap 101106 120 9 lightmanscurrency:vending_machine vending_soap
@@ -112,9 +112,9 @@ do [{"look": {"from": "101112.5 124.5 0.5", "at": "101112.5 120.5 7.0"}}, {"wait
 shot soaped_all hide=hud
 do [{"look": {"from": "101106.5 122.2 3.6", "at": "101106.5 120.3 6.5"}}, {"wait": 25}]
 shot soaped_fire hide=hud
-do [{"look": {"from": "101118.5 121.6 3.2", "at": "101118.5 120.5 6.5"}}, {"wait": 25}]
+do [{"look": {"from": "101118.5 121.65 3.2", "at": "101118.5 120.5 6.5"}}, {"wait": 25}]
 shot soaped_placard hide=hud
-do [{"look": {"from": "101116.5 122.6 6.0", "at": "101118.5 121.2 9.5"}}, {"wait": 25}]
+do [{"look": {"from": "101116.5 122.65 6.0", "at": "101118.5 121.2 9.5"}}, {"wait": 25}]
 shot soaped_stone hide=hud
 > gamemode survival @s
 count \[zdy\] click [a-z_]+_dye ok=true .*ground=0 == 14

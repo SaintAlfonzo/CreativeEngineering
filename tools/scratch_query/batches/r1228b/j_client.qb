@@ -103,7 +103,7 @@ do {"wait": "chunks"}
 > data get entity @s UUID
 capture U \[I; ?(-?\d+), ?(-?\d+), ?(-?\d+), ?(-?\d+)\]
 > summon alexsmobs:grizzly_bear 100632.5 120 5.0 {Tags:["cp25bear"],Owner:[I;{U1},{U2},{U3},{U4}],BearCommand:0,NoAI:1b,PersistenceRequired:1b,CustomName:'{"text":"Bear"}',CitadelData:{HasPetBed:1b,PetBedX:100636,PetBedY:120,PetBedZ:8,PetBedDimension:"minecraft:overworld"}}
-do {"look": {"from": "100632.5 121.6 2.0", "at": "100632.5 121.0 4.5"}}
+do {"look": {"from": "100632.5 121.65 2.0", "at": "100632.5 121.0 4.5"}}
 do {"wait": 20}
 do {"target": true, "expect": "entity alexsmobs:grizzly_bear"}
 do [{"walk": 3, "keys": "use"}, {"wait": 10}]
@@ -111,9 +111,11 @@ do {"cmd": "execute if entity @s[nbt={RootVehicle:{Entity:{id:\"alexsmobs:grizzl
 do {"cmd": "execute unless entity @e[tag=cp25bear,nbt={CitadelData:{\"creativecompat:guard\":{}}}]"}
 do [{"walk": 6, "keys": "sneak"}, {"wait": 10}]
 > tp @s 100632.5 120 1.5 0 0
-do {"look": {"from": "100632.5 121.6 2.0", "at": "100632.5 121.0 4.5"}}
+do {"look": {"from": "100632.5 121.65 2.0", "at": "100632.5 121.0 4.5"}}
 do {"wait": 10}
 do {"macro": "clean_shot_end"}
+# a grizzly sheds fur; the click needs an empty hand
+> clear @s
 do [{"walk": 6, "keys": "sneak use"}, {"wait": 8}]
 shot bear_guards
 do {"macro": "clean_shot"}
@@ -123,7 +125,7 @@ do {"cmd": "execute if entity @e[tag=cp25bear,nbt={CitadelData:{\"creativecompat
 > tp @s 100632.5 120 1.5 0 0
 do {"wait": 25}
 > summon alexsmobs:elephant 100632.5 120 5.0 {Tags:["cp25elephant"],Owner:[I;{U1},{U2},{U3},{U4}],Tamed:1b,NoAI:1b,PersistenceRequired:1b,CustomName:'{"text":"Elephant"}',CitadelData:{HasPetBed:1b,PetBedX:100636,PetBedY:120,PetBedZ:8,PetBedDimension:"minecraft:overworld"}}
-do {"look": {"from": "100632.5 121.6 2.0", "at": "100632.5 121.0 4.5"}}
+do {"look": {"from": "100632.5 121.65 2.0", "at": "100632.5 121.0 4.5"}}
 do {"wait": 20}
 do {"target": true, "expect": "entity alexsmobs:elephant"}
 do [{"walk": 3, "keys": "use"}, {"wait": 10}]
@@ -131,7 +133,7 @@ do {"cmd": "execute if entity @s[nbt={RootVehicle:{Entity:{id:\"alexsmobs:elepha
 do {"cmd": "execute unless entity @e[tag=cp25elephant,nbt={CitadelData:{\"creativecompat:guard\":{}}}]"}
 do [{"walk": 6, "keys": "sneak"}, {"wait": 10}]
 > tp @s 100632.5 120 1.5 0 0
-do {"look": {"from": "100632.5 121.6 2.0", "at": "100632.5 121.0 4.5"}}
+do {"look": {"from": "100632.5 121.65 2.0", "at": "100632.5 121.0 4.5"}}
 do {"wait": 10}
 do {"macro": "clean_shot_end"}
 do [{"walk": 6, "keys": "sneak use"}, {"wait": 8}]
@@ -143,11 +145,12 @@ do {"cmd": "execute if entity @e[tag=cp25elephant,nbt={CitadelData:{\"creativeco
 > tp @s 100632.5 120 1.5 0 0
 do {"wait": 25}
 > summon minecraft:wolf 100632.5 120 4.5 {Tags:["cp25w"],Owner:[I;{U1},{U2},{U3},{U4}],DICommand:2,NoAI:1b,PersistenceRequired:1b,CustomName:'{"text":"Bedless"}'}
-do {"look": {"from": "100632.5 121.6 2.0", "at": "100632.5 120.4 4.5"}}
+do {"look": {"from": "100632.5 121.65 2.0", "at": "100632.5 120.4 4.5"}}
 do {"wait": 20}
 do {"target": true, "expect": "entity minecraft:wolf"}
 do {"macro": "clean_shot_end"}
-do [{"walk": 3, "keys": "use"}, {"wait": 8}]
+# the lines take turns, 60 ticks each: the mode first, then the bed
+do [{"walk": 3, "keys": "use"}, {"wait": 75}]
 shot needs_bed
 do {"macro": "clean_shot"}
 > data get entity @e[tag=cp25w,limit=1] DICommand
@@ -155,15 +158,15 @@ expect Bedless has the following entity data: 1(\s|$)
 > kill @e[tag=cp25w]
 do {"wait": 25}
 > summon minecraft:wolf 100632.5 120 4.5 {Tags:["cp25g"],Owner:[I;{U1},{U2},{U3},{U4}],DICommand:0,PersistenceRequired:1b,CustomName:'{"text":"Guardwolf"}',CitadelData:{HasPetBed:1b,PetBedX:100634,PetBedY:120,PetBedZ:8,PetBedDimension:"minecraft:overworld"}}
-do {"look": {"from": "100632.5 121.6 2.0", "at": "100632.5 120.4 4.5"}}
+do {"look": {"from": "100632.5 121.65 2.0", "at": "100632.5 120.4 4.5"}}
 do {"wait": 5}
 do [{"walk": 3, "keys": "use"}, {"wait": 5}]
 > summon minecraft:zombie 100634.5 120 11.5 {NoAI:1b,PersistenceRequired:1b,Attributes:[{Name:"minecraft:generic.max_health",Base:1000d}],Health:1000f,ArmorItems:[{},{},{},{id:"minecraft:iron_helmet",Count:1b}]}
 do {"macro": "clean_shot_end"}
-do {"look": {"from": "100632.5 121.6 2.0", "at": "100634.5 121.0 11.5"}}
+do {"look": {"from": "100632.5 121.65 2.0", "at": "100634.5 121.0 11.5"}}
 do {"wait": 25}
 shot marked_1
-do {"wait": 15}
+do {"wait": 45}
 shot marked_2
 look bear_guards, elephant_guards: "NAME guards this place"; needs_bed: the bed line; marked_1 or marked_2: "Guardwolf has marked a hostile" and a glowing zombie
 > clear @s
@@ -229,22 +232,22 @@ do {"wait": "chunks"}
 > setblock 100685 121 10 waystones:waystone[facing=north,half=upper]
 > setblock 100687 120 10 waystones:waystone[facing=north,half=lower]
 > setblock 100687 121 10 waystones:waystone[facing=north,half=upper]
-do [{"look": {"from": "100673.5 121.6 2.0", "at": "100673.5 120.8 4.5"}}, {"wait": 4}, {"use": "block"}, {"wait": 6}, {"screen": "close"}, {"wait": 3}]
-do [{"look": {"from": "100675.5 121.6 2.0", "at": "100675.5 120.8 4.5"}}, {"wait": 4}, {"use": "block"}, {"wait": 6}, {"screen": "close"}, {"wait": 3}]
-do [{"look": {"from": "100677.5 121.6 2.0", "at": "100677.5 120.8 4.5"}}, {"wait": 4}, {"use": "block"}, {"wait": 6}, {"screen": "close"}, {"wait": 3}]
-do [{"look": {"from": "100679.5 121.6 2.0", "at": "100679.5 120.8 4.5"}}, {"wait": 4}, {"use": "block"}, {"wait": 6}, {"screen": "close"}, {"wait": 3}]
-do [{"look": {"from": "100681.5 121.6 2.0", "at": "100681.5 120.8 4.5"}}, {"wait": 4}, {"use": "block"}, {"wait": 6}, {"screen": "close"}, {"wait": 3}]
-do [{"look": {"from": "100683.5 121.6 2.0", "at": "100683.5 120.8 4.5"}}, {"wait": 4}, {"use": "block"}, {"wait": 6}, {"screen": "close"}, {"wait": 3}]
-do [{"look": {"from": "100685.5 121.6 2.0", "at": "100685.5 120.8 4.5"}}, {"wait": 4}, {"use": "block"}, {"wait": 6}, {"screen": "close"}, {"wait": 3}]
-do [{"look": {"from": "100687.5 121.6 2.0", "at": "100687.5 120.8 4.5"}}, {"wait": 4}, {"use": "block"}, {"wait": 6}, {"screen": "close"}, {"wait": 3}]
-do [{"look": {"from": "100673.5 121.6 8.0", "at": "100673.5 120.8 10.5"}}, {"wait": 4}, {"use": "block"}, {"wait": 6}, {"screen": "close"}, {"wait": 3}]
-do [{"look": {"from": "100675.5 121.6 8.0", "at": "100675.5 120.8 10.5"}}, {"wait": 4}, {"use": "block"}, {"wait": 6}, {"screen": "close"}, {"wait": 3}]
-do [{"look": {"from": "100677.5 121.6 8.0", "at": "100677.5 120.8 10.5"}}, {"wait": 4}, {"use": "block"}, {"wait": 6}, {"screen": "close"}, {"wait": 3}]
-do [{"look": {"from": "100679.5 121.6 8.0", "at": "100679.5 120.8 10.5"}}, {"wait": 4}, {"use": "block"}, {"wait": 6}, {"screen": "close"}, {"wait": 3}]
-do [{"look": {"from": "100681.5 121.6 8.0", "at": "100681.5 120.8 10.5"}}, {"wait": 4}, {"use": "block"}, {"wait": 6}, {"screen": "close"}, {"wait": 3}]
-do [{"look": {"from": "100683.5 121.6 8.0", "at": "100683.5 120.8 10.5"}}, {"wait": 4}, {"use": "block"}, {"wait": 6}, {"screen": "close"}, {"wait": 3}]
-do [{"look": {"from": "100685.5 121.6 8.0", "at": "100685.5 120.8 10.5"}}, {"wait": 4}, {"use": "block"}, {"wait": 6}, {"screen": "close"}, {"wait": 3}]
-do [{"look": {"from": "100687.5 121.6 8.0", "at": "100687.5 120.8 10.5"}}, {"wait": 4}, {"use": "block"}, {"wait": 6}, {"screen": "close"}, {"wait": 3}]
+do [{"look": {"from": "100673.5 121.65 2.0", "at": "100673.5 120.8 4.5"}}, {"wait": 4}, {"use": "block"}, {"wait": 6}, {"screen": "close"}, {"wait": 3}]
+do [{"look": {"from": "100675.5 121.65 2.0", "at": "100675.5 120.8 4.5"}}, {"wait": 4}, {"use": "block"}, {"wait": 6}, {"screen": "close"}, {"wait": 3}]
+do [{"look": {"from": "100677.5 121.65 2.0", "at": "100677.5 120.8 4.5"}}, {"wait": 4}, {"use": "block"}, {"wait": 6}, {"screen": "close"}, {"wait": 3}]
+do [{"look": {"from": "100679.5 121.65 2.0", "at": "100679.5 120.8 4.5"}}, {"wait": 4}, {"use": "block"}, {"wait": 6}, {"screen": "close"}, {"wait": 3}]
+do [{"look": {"from": "100681.5 121.65 2.0", "at": "100681.5 120.8 4.5"}}, {"wait": 4}, {"use": "block"}, {"wait": 6}, {"screen": "close"}, {"wait": 3}]
+do [{"look": {"from": "100683.5 121.65 2.0", "at": "100683.5 120.8 4.5"}}, {"wait": 4}, {"use": "block"}, {"wait": 6}, {"screen": "close"}, {"wait": 3}]
+do [{"look": {"from": "100685.5 121.65 2.0", "at": "100685.5 120.8 4.5"}}, {"wait": 4}, {"use": "block"}, {"wait": 6}, {"screen": "close"}, {"wait": 3}]
+do [{"look": {"from": "100687.5 121.65 2.0", "at": "100687.5 120.8 4.5"}}, {"wait": 4}, {"use": "block"}, {"wait": 6}, {"screen": "close"}, {"wait": 3}]
+do [{"look": {"from": "100673.5 121.65 8.0", "at": "100673.5 120.8 10.5"}}, {"wait": 4}, {"use": "block"}, {"wait": 6}, {"screen": "close"}, {"wait": 3}]
+do [{"look": {"from": "100675.5 121.65 8.0", "at": "100675.5 120.8 10.5"}}, {"wait": 4}, {"use": "block"}, {"wait": 6}, {"screen": "close"}, {"wait": 3}]
+do [{"look": {"from": "100677.5 121.65 8.0", "at": "100677.5 120.8 10.5"}}, {"wait": 4}, {"use": "block"}, {"wait": 6}, {"screen": "close"}, {"wait": 3}]
+do [{"look": {"from": "100679.5 121.65 8.0", "at": "100679.5 120.8 10.5"}}, {"wait": 4}, {"use": "block"}, {"wait": 6}, {"screen": "close"}, {"wait": 3}]
+do [{"look": {"from": "100681.5 121.65 8.0", "at": "100681.5 120.8 10.5"}}, {"wait": 4}, {"use": "block"}, {"wait": 6}, {"screen": "close"}, {"wait": 3}]
+do [{"look": {"from": "100683.5 121.65 8.0", "at": "100683.5 120.8 10.5"}}, {"wait": 4}, {"use": "block"}, {"wait": 6}, {"screen": "close"}, {"wait": 3}]
+do [{"look": {"from": "100685.5 121.65 8.0", "at": "100685.5 120.8 10.5"}}, {"wait": 4}, {"use": "block"}, {"wait": 6}, {"screen": "close"}, {"wait": 3}]
+do [{"look": {"from": "100687.5 121.65 8.0", "at": "100687.5 120.8 10.5"}}, {"wait": 4}, {"use": "block"}, {"wait": 6}, {"screen": "close"}, {"wait": 3}]
 do {"target": true, "expect": "block waystones:waystone"}
 do [{"use": "block"}, {"wait": 15}, {"screen_info": true}, {"widgets": true}]
 count READ widgets \d+ WaystoneButton == 14
@@ -294,9 +297,9 @@ do {"wait": "chunks"}
 > fill 100722 125 6 100724 125 6 minecraft:cave_vines[berries=true]
 > fill 100725 119 4 100729 119 8 minecraft:grass_block
 > item replace entity @s hotbar.0 with minecraft:vine
-do [{"slot": 0}, {"look": {"from": "100727.5 122.6 2.5", "at": "100727.5 121.6 9.5"}}, {"wait": 30}]
+do [{"slot": 0}, {"look": {"from": "100727.5 122.65 2.5", "at": "100727.5 121.6 9.5"}}, {"wait": 30}]
 shot vines_wall
-do [{"look": {"from": "100727.5 124.6 6.5", "at": "100727.5 119.8 8.8"}}, {"wait": 10}]
+do [{"look": {"from": "100727.5 124.65 6.5", "at": "100727.5 119.8 8.8"}}, {"wait": 10}]
 shot vines_over_grass
 look vines_over_grass: the vines and the grass tops below them are one green; vines_wall: the leaves on the right are darker or bluer than the vines
 > clear @s

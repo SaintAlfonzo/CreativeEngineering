@@ -20,7 +20,9 @@ import java.util.Set;
 import java.util.function.Supplier;
 import java.util.stream.Stream;
 import net.minecraft.world.item.BlockItem;
+import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
@@ -29,7 +31,6 @@ import net.minecraftforge.fml.util.ObfuscationReflectionHelper;
 import net.minecraftforge.registries.DeferredRegister;
 import net.minecraftforge.registries.ForgeRegistries;
 import net.minecraftforge.registries.RegistryObject;
-import xfacthd.framedblocks.api.FramedBlocksAPI;
 
 /** The blocks, items and block entities this mod adds (plan step 3e). Every id here has a row in the block table. */
 public final class FrameRegistry {
@@ -76,8 +77,16 @@ public final class FrameRegistry {
 		BUTTONS.add(block(metal + "_button", () -> new MetalButton(ticks)));
 	}
 
+	/** Not FramedBlocks' tab: its sort throws on an item that is no FramedBlocks block, such as the gate and the layer. */
+	private static final CreativeModeTab TAB = new CreativeModeTab(CreativeFrames.ID) {
+		@Override
+		public ItemStack makeIcon() {
+			return new ItemStack(IRON_FENCE_GATE.get());
+		}
+	};
+
 	private static Item.Properties inTab() {
-		return new Item.Properties().tab(FramedBlocksAPI.getInstance().defaultCreativeTab());
+		return new Item.Properties().tab(TAB);
 	}
 
 	/** This mod's blocks that are FramedBlocks blocks inside: all but the iron fence gate, which is a copycat. */

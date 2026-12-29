@@ -34,8 +34,9 @@ SCRIPTS = ROOT / 'kubejs/assets/creativeframes/kubejs'
 JS = SCRIPTS / '_frame_text.js'
 OWN = 'creativeframes'
 
-# The mod's messages: Component.translatable keys in its code
+# The mod's messages: Component.translatable keys in its code, and the name of its creative tab
 MESSAGES = {
+	'itemGroup.creativeframes': 'Creative Frames',
 	'message.creativeframes.stack_refused': 'No second piece fits here: the block inside this one would be lost',
 }
 # Items whose name is an item key although they place a block
@@ -158,7 +159,10 @@ def text_faults(names, framed, originals):
 				look(file, text.replace("\\'", "'"))
 	used = set()
 	for file in (MOD / 'java').rglob('*.java'):
-		used |= set(re.findall(r'"((?:message|tooltip|msg|desc)\.creativeframes\.[a-z0-9_.]+)"', file.read_text(encoding='utf-8')))
+		code = file.read_text(encoding='utf-8')
+		used |= set(re.findall(r'"((?:message|tooltip|msg|desc)\.creativeframes\.[a-z0-9_.]+)"', code))
+		if 'new CreativeModeTab(CreativeFrames.ID)' in code:
+			used.add('itemGroup.creativeframes')
 	out += [f'{k}: used in the code, without a text' for k in sorted(used - set(MESSAGES))]
 	out += [f'{k}: has a text, but nothing uses it' for k in sorted(set(MESSAGES) - used)]
 	return out

@@ -51,7 +51,9 @@ public class ChopsticksCategory implements IRecipeCategory<ChopsticksCategory.Di
 
 	private static final TagKey<Item> FOODS = ItemTags.create(new ResourceLocation(CreativeDelight.MOD_ID, "chopstick_foods"));
 	private static final int TEXT_COLOR = 0xFF404040;
-	private static final int WIDTH = 176, LINE = 10, LINES = 4, HEIGHT = 14 + LINES * LINE;
+	private static final int WIDTH = 176, LINE = 10, LINES = 4;
+	/** Two rows for the sentence on top, which is wider than the page. */
+	private static final int HOW_LINES = 2, TOP = 4 + HOW_LINES * LINE, HEIGHT = TOP + LINES * LINE;
 
 	/** One food and its lengthened effects. */
 	public record Display(ItemStack food, List<Component> lines) {
@@ -126,16 +128,19 @@ public class ChopsticksCategory implements IRecipeCategory<ChopsticksCategory.Di
 
 	@Override
 	public void setRecipe(IRecipeLayoutBuilder builder, Display recipe, IFocusGroup focuses) {
-		builder.addSlot(RecipeIngredientRole.CATALYST, 1, 14).addItemStack(chopsticks()).setBackground(slot, -1, -1);
-		builder.addSlot(RecipeIngredientRole.INPUT, 21, 14).addItemStack(recipe.food()).setBackground(slot, -1, -1);
+		builder.addSlot(RecipeIngredientRole.CATALYST, 1, TOP).addItemStack(chopsticks()).setBackground(slot, -1, -1);
+		builder.addSlot(RecipeIngredientRole.INPUT, 21, TOP).addItemStack(recipe.food()).setBackground(slot, -1, -1);
 	}
 
 	@Override
 	public void draw(Display recipe, IRecipeSlotsView view, PoseStack pose, double mouseX, double mouseY) {
 		var font = Minecraft.getInstance().font;
-		font.draw(pose, Component.translatable("creativedelight.jei.chopsticks.how"), 1, 1, TEXT_COLOR);
+		var how = font.split(Component.translatable("creativedelight.jei.chopsticks.how"), WIDTH - 2);
+		for (int i = 0; i < how.size() && i < HOW_LINES; i++) {
+			font.draw(pose, how.get(i), 1, 1 + i * LINE, TEXT_COLOR);
+		}
 		for (int i = 0; i < recipe.lines().size() && i < LINES; i++) {
-			font.draw(pose, recipe.lines().get(i), 44, 14 + i * LINE, TEXT_COLOR);
+			font.draw(pose, recipe.lines().get(i), 44, TOP + i * LINE, TEXT_COLOR);
 		}
 	}
 }

@@ -42,7 +42,7 @@ do {"wait": "chunks"}
 do {"look": {"from": "102007.5 122.4 2.6", "at": "102007.5 120.3 7.5"}}
 do {"wait": 20}
 shot licks_front hide=hand,crosshair
-do {"look": {"from": "102006.0 122.6 4.6", "at": "102004.8 120.0 7.5"}}
+do {"look": {"from": "102006.0 122.65 4.6", "at": "102004.8 120.0 7.5"}}
 do {"wait": 10}
 shot licks_low_and_tray hide=hand,crosshair
 > fill 102000 119 0 102015 127 15 minecraft:air
@@ -111,7 +111,7 @@ do {"wait": "chunks"}
 do {"look": {"from": "102104.0 124.2 5.6", "at": "102104.0 121.8 7.5"}}
 do {"wait": 60}
 shot blubber_resting_left_boiling_right hide=hand,crosshair
-do {"look": {"from": "102102.5 123.6 6.4", "at": "102102.5 121.9 7.5"}}
+do {"look": {"from": "102102.5 123.65 6.4", "at": "102102.5 121.9 7.5"}}
 do {"wait": 30}
 shot blubber_boiling_close hide=hand,crosshair
 do {"wait": 480}

@@ -12,12 +12,15 @@ Importable: build_args(game_dir, extra) returns the argument list and launch(gam
 (tools/client_capture/run_captures.py uses both).
 """
 import glob
+import json
 import os
 import subprocess
 import sys
 import uuid
 
 USERS = os.path.expanduser("~/.local/share/atlauncher")
+# the last launch line found, without account data: ATLauncher deletes its old logs when it starts
+KEPT = os.path.expanduser("~/.cache/ce_capture/launch_args.json")
 MARKER = "Launching Minecraft with the following arguments (user related stuff has been removed): ["
 
 
@@ -30,9 +33,15 @@ def logged_args():
 		if line:
 			break
 	if line is None:
-		raise SystemExit("no logged CreativeEngineering2 launch in ATLauncher's logs/old/")
+		if os.path.exists(KEPT):
+			return json.load(open(KEPT))
+		raise SystemExit("no logged CreativeEngineering2 launch in ATLauncher's logs/old/ and none kept")
 	args = line[line.index(MARKER) + len(MARKER):line.rindex("]")].split(", ")
-	return [a.replace("USERSDIR", USERS) for a in args]
+	args = [a.replace("USERSDIR", USERS) for a in args]
+	os.makedirs(os.path.dirname(KEPT), exist_ok=True)
+	with open(KEPT, "w") as f:
+		json.dump(args, f)
+	return args
 
 
 def build_args(game_dir, extra=(), jvm_extra=(), username="Tester"):
