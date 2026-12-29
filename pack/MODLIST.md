@@ -145,6 +145,7 @@ Full data (ids, sha1, download urls) is in `manifest.json`.
 | both | creativeengineering-2.0.0.jar | `creativeengineering` | Unknown | `creativeengineering-2.0.0.jar` | local |
 | both | creativeequipment-1.0.0.jar | `creativeequipment` | Unknown | `creativeequipment-1.0.0.jar` | local |
 | both | creativeflesh-1.0.0 | `creativeflesh` |  | `creativeflesh-1.0.0.jar` | local |
+| both | creativeFrames-0.1.0 | `creativeframes` |  | `creativeFrames-0.1.0.jar` | local |
 | both | creativeLabels-1.0.1.jar | `creativelabels` | Unknown | `creativeLabels-1.0.1.jar` | local |
 | both | creativeloot-1.0.0 | `creativeloot` |  | `creativeloot-1.0.0.jar` | local |
 | both | creativemagic-1.0.0.jar | `creativemagic` | Unknown | `creativemagic-1.0.0.jar` | local |
@@ -268,7 +269,6 @@ Full data (ids, sha1, download urls) is in `manifest.json`.
 | client | Lava Clear View | `clearview` | LavaClearView-1.19.2-forge-5.0.0.jar | `LavaClearView-1.19.2-forge-5.0.0.jar` | [CF](https://www.curseforge.com/minecraft/mc-mods/lava-clear-view/files/3940274) |
 | client | Legendary Tooltips [Neo/Forge] | `legendarytooltips` | LegendaryTooltips-1.19.2-forge-1.4.0.jar | `LegendaryTooltips-1.19.2-forge-1.4.0.jar` | [CF](https://www.curseforge.com/minecraft/mc-mods/legendary-tooltips/files/4278509) |
 | both | Lightman's Currency | `lightmanscurrency` | 1.19.2-2.2.1.3g | `lightmanscurrency-1.19.2-2.2.1.3g.jar` | [CF](https://www.curseforge.com/minecraft/mc-mods/lightmans-currency/files/5807275) [MR](https://modrinth.com/mod/lightmans-currency/version/M1xoIF0K) |
-| both | Lightman's Discord Integration | `lightmansdiscord` | 1.19.2-0.2.0.3 | `lightmansdiscord-1.19.2-0.2.0.3-server.jar` | [CF](https://www.curseforge.com/minecraft/mc-mods/lightmans-discord-integration/files/4819648) [MR](https://modrinth.com/mod/ldi/version/KSRsiUEb) |
 | both | Little Contraptions | `littlecontraptions` | [Forge] 1.19.2.2 | `littlecontraptions-forge-1.19.2.2.jar` | [CF](https://www.curseforge.com/minecraft/mc-mods/little-contraptions/files/4567820) |
 | both | Little Logistics | `littlelogistics` | 1.4.0 | `littlelogistics-mc1.19.2-v1.4.0.jar` | [CF](https://www.curseforge.com/minecraft/mc-mods/little-logistics/files/4563179) [MR](https://modrinth.com/mod/little-logistics/version/B6kUZ7Kf) |
 | both | Loading Protection | `loadingprotection` | loadingprotection-1.0.2-forge-1.19.2.jar | `loadingprotection-1.0.2-forge-1.19.2.jar` | [CF](https://www.curseforge.com/minecraft/mc-mods/loading-protection/files/7477302) |
@@ -475,7 +475,6 @@ Load order is bottom-to-top as in the in-game menu (higher number = higher prior
 | Order | Pack | File | Source |
 |---|---|---|---|
 | 22 | CE2 Iron Armor Fix.zip | `CE2 Iron Armor Fix.zip` | local |
-| 23 | Copycat Framed Blocks | `Copycat Framed Block.zip` | [CF](https://www.curseforge.com/minecraft/texture-packs/copycat-framed-blocks/files/4809411) |
 | 24 | Create: ComputerCraft (CC: Tweaked) | `Create Computers 1.2.1 - 1.19.2.zip` | [CF](https://www.curseforge.com/minecraft/texture-packs/create-computercraft/files/5230447) [MR](https://modrinth.com/resourcepack/create-computercraft/version/auMwAVs0) |
 | 25 | Create Tweaks & Compats | `Create Tweaks Compats.zip` | [CF](https://www.curseforge.com/minecraft/texture-packs/create-style-modded-compats/files/5837384) |
 | 26 | Create Energistics | `Create-Energistics-1.1.2-mc1.18.x.zip` | [CF](https://www.curseforge.com/minecraft/texture-packs/create-energistics/files/6688465) [MR](https://modrinth.com/resourcepack/create-energistics/version/vKflaS1Y) |
