@@ -43,8 +43,7 @@ ServerEvents.recipes(e => {
 		R.createCrushing(MACHINE_SALT, i.raw_rock_salt, e, 'raw_rock_salt_salt')
 		R.createMilling(MACHINE_SALT, i.raw_rock_salt, e, 'raw_rock_salt_salt')
 
-		// Rock Salt Block <-> 4 rock salt (upstream 9; plan_post_scratch_1115 G2b): one block is one salt lick, worn in 4
-		// stages, each stage refilled by 1 rock salt.
+		// Rock Salt Block <-> 4 rock salt (upstream 9; plan_post_scratch_1115 G2b)
 		var ROCK_SALT_BLOCK = i.raw_rock_salt_block
 		R.remove({ id: 'salt:raw_rock_salt' }, e)
 		R.remove({ id: 'salt:raw_rock_salt_block' }, e)

@@ -64,7 +64,7 @@ public final class ShippingBin {
 	public static final RegistryObject<Item> SHIPPING_BIN_ITEM = ITEMS.register("shipping_bin",
 			() -> new ShippingBinItem(SHIPPING_BIN.get(), new Item.Properties().tab(CreativeModeTab.TAB_DECORATIONS)));
 	public static final RegistryObject<Block> COURIER_SPAWN = BLOCKS.register("courier_spawn", () -> new CourierSpawnBlock(
-			BlockBehaviour.Properties.of(Material.WOOD).strength(2.5F).sound(SoundType.WOOD)));
+			BlockBehaviour.Properties.of(Material.WOOD).strength(2.5F).sound(SoundType.WOOD).noOcclusion()));
 	public static final RegistryObject<Item> COURIER_SPAWN_ITEM = ITEMS.register("courier_spawn",
 			() -> new CourierSpawnItem(COURIER_SPAWN.get(), new Item.Properties().tab(CreativeModeTab.TAB_DECORATIONS)));
 

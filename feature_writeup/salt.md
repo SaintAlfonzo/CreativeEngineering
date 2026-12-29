@@ -192,9 +192,9 @@ booted. Queue: SQ-SALT2-10 to -21, CQ-SALT2-01, -02 (rows/SALT.qb section 3). TO
 | Step | Rule | Where |
 |---|---|---|
 | Names | Raw Rock Salt -> Rock Salt; Block of Raw Rock Salt -> Rock Salt Block; Salt Block -> Salt Dust Block (Vintage's merged `salt_block` too); ores -> Rock Salt Vein, Deepslate Rock Salt Vein; licks -> "{Waxed} {Lightly/Well/Heavily} Licked Rock Salt Block", stage 0 waxed "Waxed Rock Salt Block"; Vintage decor -> Chiseled Salt Block, Pillar, Bricks, Brick Slab/Stairs/Wall. Ids unchanged; salt lamps and Mixed Salt Bricks keep their names; the item stays "Salt" | Salt member `assets/salt/lang/en_us.json`, hearth and Vintage lang files |
-| Lick root | Stage 0 is a Rock Salt Block placed after world generation (`hearthandharvest:placed_rock_salt_block`, 8.1); the POI, the waxed stage 0 model (Rock Salt Block texture, referenced in place) and the JEI lick page follow. Salt Dust Blocks are no longer licks | hearth `SaltLick.SALT_BLOCK_ID`, `PlacedRockSaltBlock`, `models/block/waxed_salt_block.json` |
-| Refill | Rock Salt (`salt:raw_rock_salt`) restores one stage of a worn lick by hand or dispenser, waxed or not; on a full lick it does nothing. Salt, salt dust and salt layers no longer refill; licks no longer eat layers on top first; the dispenser no longer puts a layer on a full lick | hearth `SaltLick.isSalt`, `refill`, `SaltEvents` (dispenser on Rock Salt only), `LickableSaltBlock` (layer hook removed) |
-| Last wear | The heavily licked stage wears away and drops 1 Salt (salt dust; The Salt's salt without Vintage) | `SaltLick.wear` |
+| Lick root (replaced by 8.1) | Stage 0 is a Rock Salt Block placed after world generation (`hearthandharvest:placed_rock_salt_block`, 8.1); the POI, the waxed stage 0 model (Rock Salt Block texture, referenced in place) and the JEI lick page follow. Salt Dust Blocks are no longer licks | hearth `SaltLick.SALT_BLOCK_ID`, `PlacedRockSaltBlock`, `models/block/waxed_salt_block.json` |
+| Refill (stages replaced by 8.1) | Rock Salt (`salt:raw_rock_salt`) restores one stage of a worn lick by hand or dispenser, waxed or not; on a full lick it does nothing. Salt, salt dust and salt layers no longer refill; licks no longer eat layers on top first; the dispenser no longer puts a layer on a full lick | hearth `SaltLick.isSalt`, `refill`, `SaltEvents` (dispenser on Rock Salt only), `LickableSaltBlock` (layer hook removed) |
+| Last wear (now 8.1) | The heavily licked stage wears away and drops 1 Salt (salt dust; The Salt's salt without Vintage) | `SaltLick.wear` |
 | Recipes | Rock Salt Block = 4 Rock Salt (2x2), back to 4 (upstream 9 both ways, removed); heated mixing 1000 mB water + Rock Salt Block -> Rock Salt Block + 2 Salt (`rock_salt_water_salt`; `water_salt` removed); Large Salt Lamp = 7 Rock Salt, glowstone, wooden slab | CD `creativedelight/salt.js` |
 | Acid | One acid recipe in a heated basin (`powergrid_acid`); the in-water variant `powergrid_acid_in_water` is dropped (owner, 2026-11-17). Water poured first no longer becomes salt because the heated water -> salt mixing needs a Rock Salt Block in the basin | `server_scripts/other/power_grid.js` |
 | Hand click | Salt dust used on a saltable block (ice, snow; the clicked block, else the block in front of the clicked face) melts it one stage through Common's `Melting.meltStep` and spends 1 dust; a salt layer is placed only when the block is not saltable (owner, 2026-11-17). Dispenser does the same | CD `salt/SaltLayerMelt.onUseSalt`; SQ-MELT-08, SQ-MELT-08b |
@@ -204,44 +204,38 @@ booted. Queue: SQ-SALT2-10 to -21, CQ-SALT2-01, -02 (rows/SALT.qb section 3). TO
 | Rare Ice | `allowInsertingItemsToIce=false`: Rare Ice no longer takes the right click on plain ice, so salt dust and the Salt Melt act on it (1115b `#12`) | `config/rare-ice.properties` (+ `configs_edited/`) |
 
 Notes:
-- A salt layer needs a full top face below it: a worn lick (a stage below full) refuses the layer.
-- Natural Rock Salt Blocks (salt caves, beach patches) are not licks (owner, 2026-11-17, 8.1; the G6-10 "messy path"
-  that let animals wear them is withdrawn).
+- A salt layer needs a full top face below it: a worn lick refuses the layer.
 - 1115b `#13` (a salt layer on melting ice drops as dust before the vanish roll): the cause is in Creative Common
   `Melting` (the target is melted before the salt listener runs, so the layer above loses support first). Not fixed here.
 - Salt layers falling (E4, G7.5) is Creative Compat's general layer fall; the lick hook of E4 is dropped. Vintage's salt
   layer is `vintagedelight:salt` (a `SnowLayerBlock`, layers 1 to 8, loot 1 salt dust per layer).
 
-### 8.1 Placed-only licks (owner, 2026-11-17; every placement since G11)
+### 8.1 Salt Lick (owner, 2026-12-28; B152, B153, B155 of [plan_1.4.0_build.md](plan_1.4.0_build.md))
 
-Every Rock Salt Block placed after world generation is a salt lick: by a player, a fake player (Create's Deployer), a
-dispenser, Create's Schematicannon, `/setblock` or `/fill`. Only Rock Salt Blocks generated with the world (salt caves,
-beach patches, structures generated with their chunk) are never lick targets and never wear (G11 `#21`; first build
-2026-11-17 counted player placement only).
+One crafted block, `hearthandharvest:salt_lick`; Rock Salt Blocks are never licks, placed or generated. It replaces the placed twin, the
+worn and waxed stages and the placement hooks of 2026-11-17.
 
 | Part | Rule | Where |
 |---|---|---|
-| Placed twin | When `salt:raw_rock_salt_block` is set in a loaded chunk on the server, it is swapped for `hearthandharvest:placed_rock_salt_block`: same models (The Salt's four random variants), named "Rock Salt Block", drops and picks `salt:raw_rock_salt_block`, no item of its own. The hook is `BlockBehaviour.onPlace`, which world generation never calls (it writes proto chunks); for an item placement Forge calls it after the place event. Not a placement: a piston push (old state `moving_piston`) and Create contraptions setting blocks with the moving flag keep the block they carry | hearth `mixin/BlockPlaceLickMixin` (HEAD of `m_6807_`), `SaltEvents.afterPlace`, `PlacedRockSaltBlock`, blockstate and loot table under the hearth member |
-| Lick chain | Stage 0 of the chain (wax, unwax, refill back to full) is the placed twin; The Salt's block is out of the chain and out of the `salt_lick` POI type, so animals never look for it and player licks, honeycomb and Rock Salt do nothing on it | hearth `SaltLick` (plain[0]), `HHSaltRegistry.createPoi` |
-| Tooltip | The Rock Salt Block item keeps the "Animals lick this" line (placing it makes a lick); the JEI lick page names the placements | `SaltEvents.onTooltip`, hearth lang |
-| Tags | Pickaxe tag and salt melting source (`#creativecommon:melting/salt`, as the Rock Salt Block) through `crow_salt_tags.js`, inert until Creative Common's block dict has `b.placed_rock_salt_block`; until then it breaks by hand at the same hardness and does not melt ice. Blockrunner surface tags of the Rock Salt Block are not copied | CD `hearthandharvest/crow_salt_tags.js` |
+| Recipe | 4 Rock Salt Blocks over 2 Spruce Slabs give 1 | `hearthandharvest/crow_salt_recipes.js` |
+| Block | `layers` 3, 2, 1 (16, 11, 6 px high) on a 2 px wooden tray, and `waxed`. Looks: [renders](renders/art_preview/salt_lick_tray.png), spec [art_7e.md](todo/build_1_4_0/art_7e.md) | hearth `salt/SaltLickBlock`, `textures/block/salt_lick_1.png`, `salt_lick_2.png` |
+| Wear | A lick by an animal (1 in 8) or a player (1 in 20) takes one layer. The last one drops 1 Salt and leaves the tray | `SaltLick.wear`, `StayNearSaltGoal`, `SaltConfig` |
+| Tray | `hearthandharvest:salt_lick_tray`, a block of its own without item, so that it is no salt source (melting) and no lick (POI). Takes no salt back; drops 2 Spruce Slabs | `SaltLickTrayBlock` |
+| Refill | 1 Rock Salt adds a layer, by hand or dispenser, waxed or not | `SaltLick.refill`, `SaltEvents` |
+| Wax | Honeycomb keeps animals and players from licking it; an axe takes it off | `SaltEvents` |
+| Drops | A full lick drops plain; a worn or waxed one keeps layers and wax in `BlockStateTag`, shown in its tooltip | loot table `salt_lick` |
+| Old worlds | The placed twin and all worn and waxed stages load as full, unwaxed Salt Licks, blocks and items | CD `swaps/salt_lick.json` |
 
-Features (`seasoning #31`): a Rock Salt Block that a feature sets (beach patches and cave deposits, also `/place feature`)
-stays The Salt's block and is not a lick. `FeaturePlaceMixin` counts a depth on `Feature.place` (nested features
-included) and `SaltEvents.afterPlace` skips the swap while the depth is above 0. Placement by a player, a Deployer, a
-dispenser or a command still makes a lick. SQ-SALT2-10 checks the player (bot) placement, SQ-SALT2-19 the generated
-blocks and `/setblock`, `/fill`.
+Agent defaults: the tray takes no Rock Salt; waxing stays; a worn lick keeps its layers when broken; old licks come back full.
 
-Assumed (G11 build, 2026-11-17): `/setblock`, `/fill` and structures placed later (`/place`, structure blocks) count
-as placements; a structure that a mod writes into an already loaded chunk turns its Rock Salt Blocks into licks too.
+Tests:
 
-Save safety: the new block id is additive and no id is removed or renamed. Worn and waxed stages in older saves stay
-licks; unwaxing waxed stage 0 or refilling a heavily licked stage to full gives the placed twin. A POI record a save kept
-on a block that is no lick any more (Salt Dust Blocks from before section 8) is skipped by the block check in
-`StayNearSaltGoal.findSalt`, and vanilla drops records whose state left the type when the section reloads. A Rock Salt
-Block placed before this change counts as natural; break and place it again to make it a lick. Section 8 was never
-installed, so no save holds such a block as a lick. Queue: SQ-SALT2-10, -19 (generated and pushed blocks, /setblock),
--20, -21, -22 (dispenser, Deployer, Schematicannon), CQ-SALT2-02 (rows/SALT.qb section 3).
+- [ ] **HNH-104:** ([n_step7ef.qb](../tools/scratch_query/batches/r1228b/n_step7ef.qb)) recipe, refill by hand and dispenser, wax, drops, tray, plain Rock Salt Blocks.
+- [ ] **HNH-105:** four cows and a one-layer lick for 11000 ticks -> the tray is left, 1 Salt beside it, a Rock Salt Block next to them unchanged.
+- [ ] **SWP-33, SWP-34:** ([n_old_licks.qb](../tools/scratch_query/batches/r1228b/n_old_licks.qb)) the eight old blocks and seven old items load as Salt Licks.
+- [ ] **CQ-HNH-106:** ([n_client.qb](../tools/scratch_query/batches/r1228b/n_client.qb)) looks of the three heights and the tray.
+
+Retired with the old rules: SQ-SALT2-10, -11, -12 (lick part), -19 to -22, CQ-SALT2-02.
 
 ## History
 

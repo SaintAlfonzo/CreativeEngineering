@@ -382,8 +382,10 @@ the Lightman's Currency FfB mixin stays inactive). Defaults taken where the ruli
   are ours, built from the shapes for the donor's balloon texture; the courier is the villager model with the donor
   `merchant` skin.
 - **Display:** up to 12 input items in the crate, as many as `ceil(12 x value / capacity)`.
-- **Courier Spawn Point** (D8 temporary): model `farmingforblockheads:block/courier_spawn` naming the cartography table
-  textures (no texture file); recipe a chest in 8 `#minecraft:trapdoors`; axe tool; cannot be pushed by pistons.
+- **Courier Spawn Point** (looks and recipe: B151, B154 of [plan_1.4.0_build.md](plan_1.4.0_build.md), spec
+  [art_7e.md](todo/build_1_4_0/art_7e.md)): a spruce delivery table with map, compass and one Wares package on top; the front
+  faces the player who places it. Recipe PPP / PTP / PCP: planks, cartography table, chest;
+  axe tool; cannot be pushed by pistons.
 - **Tooltip and JEI:** two gray lines on the bin item, one on the spawn point; JEI "Shipping" lists the value rows with
   the bin as catalyst; WTHIT shows "Stored: N / C points". BlockRunner: no tier (furniture). Stack size 64.
 - **Not done:** storage audit tags (storage_audit.md has no container tag that fits a sell box); MCA courier skin (waits for
@@ -444,7 +446,7 @@ The rabbit trap (TODO `mod-integration #10`, ruling D7) in Creative Delight's ma
 | D7c | Scythe (section 2.3) | Pinned 2026-11-24 for later: no FfB scythe; kitchen #16 scythes take the area harvest from hoes (2.3) | pinned |
 | D10 | Rabbit trap and tamed animals: catch owned pets or not | Ruled 2026-11-24 (5.1): not caught (an owned cat, raccoon, mudskipper or warped toad is skipped) | ruled |
 | D11 | Rabbit trap catch list (2.3.1): the 18 types | Ruled 2026-11-24 (5.1): as listed; widening is `mod-integration #12` (pinned) | ruled |
-| D8 | Courier Spawn Point art and recipe | Ruled 2026-11-24 (5.1): temporary; final art and recipe are TODO rows | temporary |
+| D8 | Courier Spawn Point art and recipe | Temporary 2026-11-24 (5.1); final since 2026-12-28 (B151, B154) | done |
 | D9 | Courier Spawn Point reach and walk timeout | Ruled 2026-11-24 (5.1) | ruled |
 
 ### 5.1 Owner rulings (owner, 2026-11-23 and 2026-11-24)
@@ -524,7 +526,7 @@ The rabbit trap (TODO `mod-integration #10`, ruling D7) in Creative Delight's ma
 - [ ] **SHB-16 No path:** wall the bin in on all sides (roof, no gap) -> the courier falls back to `at_bin` behavior, no stuck courier remains.
 - [ ] **SHB-17 Far spawn point:** place a spawn point 90 blocks away (inside 96), stay near the bin -> the courier comes from it; a spawn point at 100 blocks is ignored (configured distance applies).
 - [ ] **SHB-18 Walk timeout:** put the spawn point behind a long maze, sell -> after 60 s the courier teleports to the bin with the Enderman sound; set `courierWalkTimeoutTicks` to 200 -> it teleports after 10 s.
-- [ ] **SHB-19 Courier Spawn Point block:** craft a chest surrounded by 8 trapdoors (mix oak, spruce and iron) -> 1 Courier Spawn Point with the cartography table look.
+- [ ] **SHB-19 Courier Spawn Point block:** craft planks around a cartography table with a chest below it (PPP / PTP / PCP) -> 1 Courier Spawn Point, a spruce table with map, compass and package (SHB-29 in [n_step7ef.qb](../tools/scratch_query/batches/r1228b/n_step7ef.qb), looks CQ-SHB-30).
 - [ ] **SHB-20 Credit carried:** after SHB-04's carrots, add carrots until a second sale -> the 2 credit points count toward it.
 - [ ] **SHB-21 Trap lure:** place a rabbit trap in a plains with chickens nearby, stand 10 blocks away -> the nearest chicken walks in, the trap snaps (sound, poof) and shows it.
 - [ ] **SHB-22 Release:** right-click the sprung trap -> the chicken steps out in front, the trap pops off as an item with 7 of 8 uses left; after 8 uses it is gone.

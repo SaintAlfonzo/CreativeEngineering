@@ -946,13 +946,7 @@ public final class AtmosphereConfig {
 					"architects_palette:molten_nether_bricks",
 					// salt sources that do not random tick by themselves (SQ-MELT-11): without this, packed ice beside them never melts
 					"salt:salt_block",
-					"hearthandharvest:lightly_licked_salt_block",
-					"hearthandharvest:well_licked_salt_block",
-					"hearthandharvest:heavily_licked_salt_block",
-					"hearthandharvest:waxed_salt_block",
-					"hearthandharvest:waxed_lightly_licked_salt_block",
-					"hearthandharvest:waxed_well_licked_salt_block",
-					"hearthandharvest:waxed_heavily_licked_salt_block"
+					"hearthandharvest:salt_lick"
 			), o -> o instanceof String str && str.matches("[a-z0-9_.-]+:[a-z0-9_/.-]+"));
 			snowLayerMeltChance = b.comment("Chance per tick that a snow layer with a source in reach loses one layer.")
 					.defineInRange("snowLayerMeltChance", 0.8, 0.0, 1.0);

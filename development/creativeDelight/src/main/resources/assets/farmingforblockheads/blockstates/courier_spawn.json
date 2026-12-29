@@ -1,7 +1,19 @@
 {
   "variants": {
-    "": {
+    "facing=north": {
       "model": "farmingforblockheads:block/courier_spawn"
+    },
+    "facing=east": {
+      "model": "farmingforblockheads:block/courier_spawn",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "farmingforblockheads:block/courier_spawn",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "farmingforblockheads:block/courier_spawn",
+      "y": 270
     }
   }
 }

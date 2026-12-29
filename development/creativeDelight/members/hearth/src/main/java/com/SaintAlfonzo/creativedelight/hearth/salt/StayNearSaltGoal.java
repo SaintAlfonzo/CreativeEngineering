@@ -63,7 +63,7 @@ public class StayNearSaltGoal extends Goal {
     }
 
     private boolean saltStillThere() {
-        return salt != null && SaltLick.isLickable(mob.level.getBlockState(salt).getBlock());
+        return salt != null && SaltLick.isLickable(mob.level.getBlockState(salt));
     }
 
     @Override
@@ -203,9 +203,9 @@ public class StayNearSaltGoal extends Goal {
 
     @Nullable
     private BlockPos findSalt(ServerLevel level) {
-        // The block check skips records a save kept from before generated Rock Salt Blocks left the POI type
+        // The block check skips records an older save kept on blocks that are no lick any more
         Optional<BlockPos> found = level.getPoiManager().findClosest(type -> type.is(HHSaltRegistry.SALT_LICK_POI.getKey()),
-                pos -> SaltLick.isLickable(level.getBlockState(pos).getBlock()), mob.blockPosition(),
+                pos -> SaltLick.isLickable(level.getBlockState(pos)), mob.blockPosition(),
                 SaltConfig.ANIMAL_RADIUS.get() + 2, PoiManager.Occupancy.ANY);
         return found.map(BlockPos::immutable).orElse(null);
     }

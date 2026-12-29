@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "layers=1": {
+      "model": "hearthandharvest:block/salt_lick_1"
+    },
+    "layers=2": {
+      "model": "hearthandharvest:block/salt_lick_2"
+    },
+    "layers=3": {
+      "model": "hearthandharvest:block/salt_lick_3"
+    }
+  }
+}

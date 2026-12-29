@@ -71,7 +71,8 @@
     {
       "when": {
         "oil": "false",
-        "level": "3"
+        "level": "3",
+        "boiling": "false"
       },
       "apply": {
         "model": "creativedelight:block/whale_oil_cauldron_bubbles3"

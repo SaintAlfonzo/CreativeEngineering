@@ -3,6 +3,7 @@ package com.SaintAlfonzo.creativedelight.fats;
 
 import com.SaintAlfonzo.creativedelight.cooking.CauldronBoilingRecipe;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.core.cauldron.CauldronInteraction;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.resources.ResourceLocation;
@@ -18,6 +19,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.LevelAccessor;
 import net.minecraft.world.level.block.AbstractCauldronBlock;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
@@ -40,13 +42,15 @@ public class WhaleOilCauldronBlock extends AbstractCauldronBlock {
 	public static final IntegerProperty LEVEL = IntegerProperty.create("level", 1, 3);
 	/** False = Blubber, true = whale oil. */
 	public static final BooleanProperty OIL = BooleanProperty.create("oil");
+	/** A full Blubber cauldron over heat, until its first step to oil: the model leaves out the globs under the surface. */
+	public static final BooleanProperty BOILING = BooleanProperty.create("boiling");
 	private static final ResourceLocation BLUBBER = new ResourceLocation("creativedelight", "blubber");
 	/** Ticks until the next look when there is no recipe (a reload may bring one). */
 	private static final int NO_RECIPE_WAIT = 480;
 
 	public WhaleOilCauldronBlock(Properties properties) {
 		super(properties, CauldronInteraction.EMPTY);
-		registerDefaultState(stateDefinition.any().setValue(LEVEL, 1).setValue(OIL, false));
+		registerDefaultState(stateDefinition.any().setValue(LEVEL, 1).setValue(OIL, false).setValue(BOILING, false));
 	}
 
 	@Override
@@ -66,7 +70,17 @@ public class WhaleOilCauldronBlock extends AbstractCauldronBlock {
 
 	@Override
 	protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
-		builder.add(LEVEL, OIL);
+		builder.add(LEVEL, OIL, BOILING);
+	}
+
+	private static BlockState withHeat(BlockState state, BlockGetter level, BlockPos pos) {
+		return state.setValue(BOILING, !state.getValue(OIL) && state.getValue(LEVEL) == 3 && CauldronBoilingRecipe.heated(level, pos));
+	}
+
+	/** Lighting, putting out, placing or taking the heat below changes the look at once. */
+	@Override
+	public BlockState updateShape(BlockState state, Direction side, BlockState neighbor, LevelAccessor level, BlockPos pos, BlockPos neighborPos) {
+		return side == Direction.DOWN ? withHeat(state, level, pos) : super.updateShape(state, side, neighbor, level, pos, neighborPos);
 	}
 
 	private static boolean isBlubber(ItemStack stack) {
@@ -98,7 +112,7 @@ public class WhaleOilCauldronBlock extends AbstractCauldronBlock {
 
 	private static void addBlubber(Level level, BlockPos pos, Player player, ItemStack held, BlockState next) {
 		if (level.isClientSide) return;
-		level.setBlock(pos, next, 3);
+		level.setBlock(pos, withHeat(next, level, pos), 3);
 		if (!player.getAbilities().instabuild) held.shrink(1);
 		level.playSound(null, pos, SoundEvents.SLIME_BLOCK_PLACE, SoundSource.BLOCKS, 1.0F, 1.0F);
 	}
@@ -124,10 +138,12 @@ public class WhaleOilCauldronBlock extends AbstractCauldronBlock {
 	public void tick(BlockState state, ServerLevel level, BlockPos pos, RandomSource random) {
 		if (!boils(state)) return;
 		if (!CauldronBoilingRecipe.heated(level, pos) || CauldronBoilingRecipe.of(level, this) == null) {
+			BlockState now = withHeat(state, level, pos);
+			if (now != state) level.setBlock(pos, now, 3);
 			level.scheduleTick(pos, this, stepTicks(level));
 			return;
 		}
-		level.setBlock(pos, state.setValue(LEVEL, state.getValue(LEVEL) - 1).setValue(OIL, true), 3);
+		level.setBlock(pos, state.setValue(LEVEL, state.getValue(LEVEL) - 1).setValue(OIL, true).setValue(BOILING, false), 3);
 		level.playSound(null, pos, SoundEvents.LAVA_EXTINGUISH, SoundSource.BLOCKS, 0.5F, 2.6F + (random.nextFloat() - random.nextFloat()) * 0.8F);
 	}
 

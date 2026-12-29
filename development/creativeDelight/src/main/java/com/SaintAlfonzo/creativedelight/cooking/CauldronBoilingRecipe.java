@@ -15,6 +15,7 @@ import net.minecraft.world.item.crafting.Recipe;
 import net.minecraft.world.item.crafting.RecipeSerializer;
 import net.minecraft.world.item.crafting.RecipeType;
 import net.minecraft.world.item.crafting.ShapedRecipe;
+import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
@@ -33,7 +34,7 @@ public record CauldronBoilingRecipe(ResourceLocation id, Block cauldron, Ingredi
 		implements Recipe<Container> {
 
 	/** Fire below, or a lit block below (campfire, stove). */
-	public static boolean heated(Level level, BlockPos pos) {
+	public static boolean heated(BlockGetter level, BlockPos pos) {
 		BlockState below = level.getBlockState(pos.below());
 		return below.is(Blocks.FIRE) || (below.hasProperty(BlockStateProperties.LIT) && below.getValue(BlockStateProperties.LIT));
 	}

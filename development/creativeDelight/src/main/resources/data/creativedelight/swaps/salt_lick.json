@@ -1,0 +1,14 @@
+{
+  "replaces": {
+    "hearthandharvest:salt_lick": [
+      "hearthandharvest:lightly_licked_salt_block",
+      "hearthandharvest:well_licked_salt_block",
+      "hearthandharvest:heavily_licked_salt_block",
+      "hearthandharvest:waxed_salt_block",
+      "hearthandharvest:waxed_lightly_licked_salt_block",
+      "hearthandharvest:waxed_well_licked_salt_block",
+      "hearthandharvest:waxed_heavily_licked_salt_block",
+      "hearthandharvest:placed_rock_salt_block"
+    ]
+  }
+}
