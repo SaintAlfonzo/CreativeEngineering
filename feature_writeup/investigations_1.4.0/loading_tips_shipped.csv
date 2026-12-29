@@ -1,0 +1,234 @@
+ref,id,text
+OT-001,loading_tips:you_can_use_an_axe_to_scrape_oxidation_off,"Copper turns green over time; honeycomb wax stops it, and an axe scrapes off the wax or one stage of rust"
+OT-002,loading_tips:crouch_to_avoid_falling_off_ledges,Crouch to avoid falling off ledges
+OT-003,loading_tips:gold_tools_are_faster_but_break_easily,"Gold tools mine faster than diamond, enchant well and carry Fortune II or Looting II, but wear fast and mine only what iron can"
+OT-004,loading_tips:beds_explode_in_the_nether,Beds set your spawn in the Overworld and explode in any other dimension
+OT-005,loading_tips:endermen_hate_water,"Endermen are hurt by water, anger when looked at, ignore you behind a carved pumpkin and never pick up blocks"
+OT-006,loading_tips:use_a_silk_touch_pickaxe_for_glass,"Smelt sand into glass; glass breaks into shards unless mined with Silk Touch, and shards craft back into glass"
+OT-007,loading_tips:axes_disable_shields,"Shields cut damage from the front, Creeper blasts included, and better shields cut more; an axe hit disables one for 5 seconds"
+OT-008,loading_tips:fortune_works_on_coal_diamonds_lapis_copper_and,"Fortune works on coal, copper, iron, gold, redstone, lapis, diamond, emerald and quartz ores, and on ancient debris"
+OT-009,loading_tips:torches_prevent_monster_spawns,"Monsters cannot spawn on lit blocks, or on bottom slabs, glass, carpet or leaves"
+OT-010,loading_tips:sprinting_makes_you_hungrier,Sprinting makes you hungrier
+OT-011,loading_tips:villagers_love_emeralds,"Villagers trade for emeralds, and every trade gives them experience toward better trades"
+OT-012,loading_tips:zombies_burn_in_sunlight,"Zombies, Skeletons and Phantoms burn in sunlight; a helmet, water or shade saves them, and Husks never burn"
+OT-013,loading_tips:creepers_are_afraid_of_cats,"Creepers run from cats and Ocelots, and Phantoms keep away from cats"
+OT-014,loading_tips:water_buckets_negate_fall_damage,"Land in water, powder snow, cobwebs or on a slime block to take no fall damage; hay bales and honey blocks cut it by 80%"
+OT-015,loading_tips:pigs_love_carrots,"Pigs breed with carrots, potatoes, beetroot or golden carrots, and have litters of 1 to 3 piglets"
+OT-016,loading_tips:wolves_love_bones_to_tame_and_meat_to_heal,"Tame wolves with bones and heal them with any meat, rotten flesh included"
+OT-017,loading_tips:shear_sheep_for_more_wool,Shear sheep for wool: a killed sheep drops none
+OT-018,loading_tips:milk_removes_all_potion_effects,Milk removes all potion effects
+OT-019,loading_tips:looting_increases_mob_drops,Looting increases mob drops
+OT-020,loading_tips:fire_aspect_cooks_meat_instantly,"Animals that die on fire drop cooked meat, whether from Fire Aspect, Flame or lava"
+OT-021,loading_tips:blazes_are_weak_to_snowballs,Blazes are weak to snowballs
+OT-022,loading_tips:soul_sand_slows_you_down,"Soul sand slows you down unless your boots have Soul Speed, which makes you faster on soul sand and soul soil"
+OT-023,loading_tips:scaffolding_is_great_for_building,"Scaffolding can be climbed, reaches 6 blocks out from a support, and breaks all at once from the bottom"
+OT-024,loading_tips:composters_turn_food_into_bone_meal,"Composters turn plants, food, straw, bark and sawdust into bone meal"
+OT-025,loading_tips:barrels_are_cheaper_than_chests,"Barrels cost less than chests and open with a block on top, but cannot join into a double chest"
+OT-026,loading_tips:smokers_cook_food_twice_as_fast,"Smokers cook food and blast furnaces smelt ores and raw metal twice as fast as a furnace, but take only their own kind"
+OT-027,loading_tips:anvils_can_rename_your_items,Anvils rename items cheaply and repair or combine them; costs rise with each use but never become 'Too Expensive'
+OT-028,loading_tips:grindstones_remove_enchantments,"Grindstones remove enchantments and rune colors for some XP, keep curses and names, and can rename any item for free"
+OT-029,loading_tips:lecterns_hold_books_for_reading,A lectern holds a book anyone can read and sends a redstone pulse on each page turn
+OT-030,loading_tips:stonecutters_save_stairs_and_slabs,"A stonecutter turns one block into stairs, walls or two slabs with no waste"
+OT-031,loading_tips:hoppers_move_items_between_containers,"Hoppers pull items from above, push into the container they face and stop while powered"
+OT-032,loading_tips:comparators_detect_container_fullness_compare,"Comparators detect container fullness, compare, and subtract redstone signals!"
+OT-033,loading_tips:axolotls_help_fight_guardians_and_grant,"Axolotls play dead to heal, and killing a mob one is fighting gives you Regeneration"
+OT-034,loading_tips:bees_produce_honey_and_wax,"Bees fill hives with honey; take it with a bottle, or honeycomb with shears, and keep a campfire below to calm them"
+OT-035,loading_tips:spyglasses_zoom_in_on_the_horizon,"Spyglasses, made from amethyst and copper, can be used to zoom in on distant things"
+OT-036,loading_tips:goats_can_ram_you_off_cliffs,"Goats can ram you off cliffs, and a Goat that rams a hard block drops a goat horn"
+OT-037,loading_tips:frogs_eat_small_slimes_and_magma_cubes,"Frogs eat small Slimes for slimeballs and small Magma Cubes for froglight in the Frog's color, set by its biome"
+OT-038,loading_tips:mud_is_made_from_dirt_and_water,Use a water bottle on dirt to make mud; mud above pointed dripstone dries into clay
+OT-039,loading_tips:mangrove_trees_grow_in_water,Mangrove trees grow in water
+OT-040,loading_tips:sugar_cane_grows_on_sand_or_dirt,Sugar cane grows on sand or dirt
+OT-041,loading_tips:pumpkins_need_space_to_grow,"Pumpkins and melons need a free dirt, grass or farmland block beside the stem to grow"
+OT-042,loading_tips:campfires_can_cook_four_items,Campfires place unlit and cook four items
+OT-043,loading_tips:bells_alert_villagers_to_raids,"Ring a bell, by hand or with a projectile, to send villagers indoors and make nearby raiders glow"
+OT-044,loading_tips:mending_repairs_gear_using_xp_orbs,"Mending repairs held and worn gear with the XP orbs you collect, before the XP reaches your level"
+OT-045,loading_tips:unbreaking_iii_makes_gear_last_longer,Unbreaking III makes gear last longer
+OT-046,loading_tips:silk_touch_collects_beehives_with_bees_inside,Silk Touch collects beehives with bees inside
+OT-047,loading_tips:feather_falling_iv_reduces_fall_damage,Feather Falling cuts fall damage and stops you trampling farmland
+OT-048,loading_tips:blast_protection_reduces_explosion_damage_and,"Protection, Fire, Blast and Projectile Protection exclude each other; each specific one guards best against its own damage"
+OT-049,loading_tips:thorns_damage_enemies_who_hit_you,Thorns damage enemies who hit you
+OT-050,loading_tips:respiration_iii_lets_you_breathe_longer,"Underwater, Respiration and turtle shells add breath, Aqua Affinity restores mining speed and Depth Strider speeds you up"
+OT-051,loading_tips:ender_pearls_teleport_you_instantly,"A thrown ender pearl teleports you where it lands, costs a little health and sometimes spawns an Endermite"
+OT-052,loading_tips:chorus_fruit_teleports_you_randomly,Chorus fruit teleports you randomly
+OT-053,loading_tips:gold_apples_give_extra_health_hearts,Golden foods give Regeneration and Absorption; gilded foods give more of both plus Resistance and Fire Resistance
+OT-054,loading_tips:potions_of_speed_make_you_run_faster,Potions of Speed make you run faster
+OT-055,loading_tips:potions_of_strength_increase_melee_damage,Potions of Strength increase melee damage
+OT-056,loading_tips:potions_of_haste_speed_up_mining,Potions of Haste speed up mining
+OT-057,loading_tips:potions_of_night_vision_see_in_the_dark,Potions of Night Vision let you see in the dark
+OT-058,loading_tips:potions_of_fire_resistance_stop_lava_damage,Potions of Fire Resistance stop lava damage
+OT-059,loading_tips:potions_of_water_breathing_are_for_diving,Potions of Water Breathing let you breathe underwater
+OT-060,loading_tips:lingering_potions_create_effect_clouds,Lingering potions create effect clouds
+OT-061,loading_tips:splash_potions_affect_multiple_entities,Splash potions affect multiple entities
+OT-062,loading_tips:spectral_arrows_highlight_enemies,Spectral arrows highlight enemies
+OT-063,loading_tips:weakness_potions_help_cure_zombie_villagers,"Cure a Zombie Villager with a splash Potion of Weakness, then a golden apple"
+OT-064,loading_tips:cartography_tables_zoom_out_your_maps,"Cartography tables zoom out, copy and lock maps; a cauldron of water wipes one clean"
+OT-065,loading_tips:loom_tables_make_custom_banner_designs,Looms put patterns on banners; banner pattern items unlock the rare ones
+OT-066,loading_tips:fireballs_can_be_hit_back_at_ghasts,Fireballs can be hit back at Ghasts
+OT-067,loading_tips:magma_blocks_deal_damage_when_stepped_on,Magma blocks hurt anything on them unless it crouches or wears Frost Walker boots
+OT-068,loading_tips:ice_blocks_melt_near_light_sources,"Ice melts near bright light, packed ice near lava or magma, and blue ice only where lava touches it"
+OT-069,loading_tips:blue_ice_is_the_slipperiest_block,"Blue ice is the slipperiest block to walk on. Boats have 3 speeds on ice, each slower than in vanilla: blue ice is fastest (as fast as vanilla ice), then packed ice, then plain ice"
+OT-070,loading_tips:lava_flows_further_in_the_nether,Lava flows further in the Nether
+OT-071,loading_tips:water_cannot_be_placed_in_the_nether,"Water cannot be placed in the Nether, except in a cauldron"
+OT-072,loading_tips:sponge_blocks_soak_up_nearby_water,A sponge soaks up to 256 water blocks; dry a wet one in a furnace or by placing it in the Nether
+OT-073,loading_tips:conduits_require_a_prismarine_frame,"A conduit in a prismarine frame gives Conduit Power underwater, and a full frame makes it attack hostile mobs"
+OT-074,loading_tips:beacons_require_a_pyramid_base,"A beacon's pyramid size unlocks effects, a richer base block strengthens them, payment sets the range, glass colors the beam"
+OT-075,loading_tips:elytra_let_you_glide_through_the_sky,Elytra let you glide from a height; repair them with phantom membrane
+OT-076,loading_tips:fireworks_boost_your_elytra_flight,Fireworks boost elytra flight
+OT-077,loading_tips:shulker_boxes_are_portable_chests,"Shulker boxes keep their items when broken; craft them from shulker shells, dropped by Shulkers in End Cities"
+OT-078,loading_tips:end_crystals_respawn_the_ender_dragon,End crystals respawn the Ender Dragon
+OT-079,loading_tips:silverfish_spawn_from_infested_blocks_and,"Silverfish come from spawners and from infested blocks, which look like stone but break fast"
+OT-080,loading_tips:wandering_traders_offer_exotic_items,Wandering Traders offer exotic items
+OT-081,loading_tips:lead_animals_to_move_them_easily,Leads let you walk animals and tie them to fences
+OT-082,loading_tips:name_tags_prevent_mobs_from_despawning,Name tags prevent mobs from despawning
+OT-083,loading_tips:saddles_let_you_ride_horses_and_pigs,"Saddle a horse, pig or lava-walking Strider to ride it; steer pigs with a carrot on a stick, Striders with a warped fungus on one"
+OT-084,loading_tips:horse_armor_protects_your_mount,Horse armor protects your mount
+OT-085,loading_tips:llamas_can_carry_chests_for_storage,Llamas can carry chests for storage
+OT-086,loading_tips:mules_are_a_cross_between_horses_and_donkeys,Mules are a cross between horses and donkeys
+OT-087,loading_tips:ravagers_can_be_stunned_by_shields,"Blocking a Ravager's bite with a shield stuns it, and it roars to knock you back when it recovers"
+OT-088,loading_tips:vindicators_are_fast_and_dangerous,Vindicators are fast and dangerous
+OT-089,loading_tips:pillager_outposts_hold_trapped_allays,Some Pillager outposts hold caged Allays
+OT-090,loading_tips:villagers_change_jobs_based_on_blocks,Villagers take the job of a free workstation nearby and keep it once you have traded with them
+OT-091,loading_tips:snow_golems_leave_a_trail_of_snow,Snow Golems leave snow trails and throw snowballs; shear off the pumpkin to see their face
+OT-092,loading_tips:suspicious_stew_gives_random_effects,"Suspicious stew gives one effect, set by the flower it was made with"
+OT-093,loading_tips:lava_buckets_are_the_best_furnace_fuel,Lava buckets are a great furnace fuel
+OT-094,loading_tips:wooden_buttons_have_a_longer_signal,"Wooden buttons and pressure plates react to arrows and items, stone ones only to players and mobs"
+OT-095,loading_tips:iron_doors_require_a_redstone_signal,Iron doors and iron trapdoors open only with redstone
+OT-096,loading_tips:trapdoors_can_be_used_as_ladders,An open trapdoor above a ladder can be climbed like one
+OT-097,loading_tips:stairs_can_be_waterlogged,"Stairs, slabs, fences, walls, panes and many other partial blocks can hold water"
+OT-098,loading_tips:fences_connect_to_most_solid_blocks,"Fences connect to solid blocks and are too high to jump, and fence gates in them open either way"
+OT-099,loading_tips:pointed_dripstone_fills_cauldrons,Pointed dripstone fills cauldrons
+OT-100,loading_tips:leather_boots_let_you_walk_on_snow,Powder snow freezes anyone who sinks into it; leather boots let you walk on top
+OT-101,loading_tips:magma_cubes_are_immune_to_fire,Magma cubes are immune to fire
+OT-102,loading_tips:piglin_brutes_never_barter,Piglin Brutes never barter
+OT-103,loading_tips:hoglins_are_afraid_of_warped_fungus_nether,"Hoglins breed with crimson fungus and flee warped fungus, portals and respawn anchors; out of the Nether they become Zoglins"
+OT-104,loading_tips:bastions_are_full_of_gold_blocks,"Bastions hold gold blocks and rich loot, Pigstep disc included"
+OT-105,loading_tips:compasses_point_to_world_spawn,"Compasses point to spawn in the Overworld, to your entry portal in the Nether and to the exit portal in the End"
+OT-106,loading_tips:daylight_detectors_activate_when_exposed_to,"Daylight detectors give a signal in sunlight, or at night once clicked to invert them"
+OT-107,loading_tips:sand_falls_if_there_is_no_block_below,"Sand, gravel and concrete powder fall with nothing below; a falling anvil or pointed dripstone hurts what it hits"
+OT-108,loading_tips:concrete_is_made_by_wetting_powder,Concrete powder hardens into concrete when it touches water
+OT-109,loading_tips:item_frames_can_be_placed_on_floors,"Item frames go on any face, floors and ceilings included; a glass item frame hides its frame"
+OT-110,loading_tips:honey_bottles_remove_poison,Honey bottles remove poison
+OT-111,loading_tips:sugar_speeds_up_baby_horses,"Feed baby horses sugar, wheat, apples or hay to make them grow faster"
+OT-112,loading_tips:raw_fish_heals_injured_cats,Raw fish heals injured cats
+OT-113,loading_tips:zombies_can_break_wooden_doors,Zombies break wooden doors on Hard difficulty
+OT-114,loading_tips:skeleton_horses_spawn_during_storms,Skeleton horses spawn during storms
+OT-115,loading_tips:slimes_only_spawn_in_certain_chunks,Slimes spawn in swamps at night and in certain chunks below y 40
+OT-116,loading_tips:witches_use_potions_to_heal,Witches use potions to heal
+OT-117,loading_tips:big_dripleaves_collapse_under_weight,Big dripleaves collapse under weight
+OT-118,loading_tips:glow_berries_provide_light_and_food,Glow berries provide light and food
+OT-119,loading_tips:sculk_catalysts_create_sculk_blocks,Sculk catalysts spread sculk where mobs die nearby
+OT-120,loading_tips:soul_torches_give_off_low_light,Soul torches give less light than torches but do not melt snow or ice
+OT-121,loading_tips:nether_gold_ore_drops_nuggets,Nether gold ore and gilded blackstone drop gold nuggets
+OT-122,loading_tips:twisting_vines_grow_upward,Twisting vines grow up and weeping vines grow down; both can be climbed
+OT-123,loading_tips:basalt_forms_from_blue_ice_and_lava,Lava flowing over soul soil next to blue ice turns into basalt
+OT-124,loading_tips:cobblestone_forms_from_water_and_lava,"Water and lava make cobblestone, or other stones when the lava touches certain blocks"
+OT-125,loading_tips:obsidian_forms_when_water_hits_source_lava,Obsidian forms when water hits source lava
+OT-126,loading_tips:crying_obsidian_cannot_be_moved_by_pistons,Obsidian and crying obsidian cannot be pushed by pistons
+OT-127,loading_tips:strongholds_have_libraries_full_of_books,Strongholds have libraries full of books
+OT-128,loading_tips:eyes_of_ender_lead_to_the_portal,Eyes of Ender lead to the portal
+OT-129,loading_tips:shulkers_fire_levitation_bullets,Shulkers fire levitation bullets
+OT-130,loading_tips:end_ships_hold_the_elytra,Every player can take an elytra from each End ship
+OT-131,loading_tips:armor_stands_can_hold_any_item,Armor stands have arms and can hold an item in each hand
+OT-132,loading_tips:pistons_can_push_up_to_12_blocks,"Pistons push up to 12 blocks; sticky pistons also pull one back, even another piston"
+OT-133,loading_tips:redstone_torches_invert_signals,Redstone torches invert signals
+OT-134,loading_tips:tnt_can_be_lit_with_fire_charges,"TNT is lit by flint and steel, fire charges, fire, redstone or Flame arrows"
+OT-135,loading_tips:the_recovery_compass_points_to_where_you_last,"The recovery compass, crafted with echo shards, points to where you last died"
+OT-136,loading_tips:ancient_cities_are_the_only_place_to_find_swift,"Swift Sneak, found only in Ancient City chests, lets you walk faster while crouching"
+OT-137,loading_tips:the_warden_is_completely_blind_but_has,"The blind Warden, summoned by sculk shriekers, hunts by sound; sneak to stay quiet and throw items to lure it away"
+OT-138,loading_tips:wool_blocks_dampen_vibrations_making_you,"Wool and carpet hide vibrations from sculk, steps on them included, and a minecart over wool runs silently"
+OT-139,loading_tips:allay_mobs_will_collect_items_for_you_if_you,"Allays fetch items matching the one you give them, and one dancing to a jukebox duplicates when given an amethyst shard"
+OT-140,loading_tips:glow_ink_sacs_make_sign_text_glow_in_the_dark,Glow ink sacs from Glow Squids make sign text glow and craft glowing wool and carpet; an ink sac clears sign glow
+OT-141,loading_tips:firework_rockets_with_stars_deal_blast_damage,Firework rockets with stars deal blast damage when fired from crossbows
+OT-142,loading_tips:multishot_crossbows_fire_three_arrows_for_the,"Multishot fires three arrows and Piercing goes through mobs, but not both; Quick Charge reloads faster"
+OT-143,loading_tips:sweeping_edge_increases_the_damage_of_your,Sweeping Edge increases the damage of your sword's sweep attack
+OT-144,loading_tips:knockback_is_great_for_keeping_creepers_at_a,Knockback is great for keeping Creepers at a distance
+OT-145,loading_tips:smite_deals_massive_damage_to_undead_mobs_like,"Smite hits undead harder, Bane of Arthropods hits spiders harder and cuts cobwebs fast; neither combines with Sharpness"
+OT-146,loading_tips:impaling_tridents_deal_extra_damage_to_all,Impaling tridents deal extra damage to all aquatic mobs
+OT-147,loading_tips:loyalty_tridents_fly_back_to_your_hand_after,"Tridents: Loyalty returns them, Channeling calls lightning, Riptide launches you in rain, water or a cauldron but excludes both"
+OT-148,loading_tips:infinity_bows_never_run_out_of_arrows_as_long_as,"On bows, Power adds damage, Punch knockback, Flame fire, and Infinity spares arrows; Infinity and Mending exclude each other"
+OT-149,loading_tips:tipped_arrows_can_apply_potion_effects_from_a,Tipped arrows can apply potion effects from a distance
+OT-150,loading_tips:observers_detect_block_updates_in_front_of_them,Observers detect block updates in front of them
+OT-151,loading_tips:target_blocks_give_a_stronger_redstone_signal_if,Target blocks give a stronger redstone signal if hit in the center
+OT-152,loading_tips:note_blocks_play_different_sounds_depending_on,Note blocks play different sounds depending on the block below
+OT-153,loading_tips:trapped_chests_give_off_a_redstone_signal_when,Trapped chests give off a redstone signal when opened
+OT-154,loading_tips:redstone_repeaters_can_delay_signals_up_to_0_4,Redstone repeaters can delay signals up to 0.4 seconds
+OT-155,loading_tips:droppers_move_items_while_dispensers_use_them,"Droppers move items, while dispensers use them"
+OT-156,loading_tips:dispensers_can_equip_armor_onto_players_and,Dispensers can equip armor onto players and armor stands
+OT-157,loading_tips:powered_rails_can_be_used_to_launch_minecarts_up,"Powered rails speed carts up slopes, detector rails signal when a cart passes and activator rails eject riders"
+OT-158,loading_tips:redstone_dust_can_travel_up_transparent_blocks,Redstone dust can travel up transparent blocks like glass
+OT-159,loading_tips:slime_blocks_bounce_entities_high_into_the_air,"Slime blocks bounce you, honey blocks stop jumps and let you slide down walls, and the two never stick together"
+OT-160,loading_tips:sweet_berry_bushes_slow_you_down_and_deal_damage,Sweet berry bushes slow you down and hurt you unless you wear leggings
+OT-161,loading_tips:foxes_will_pick_up_and_use_any_item_you_drop,"Foxes pick up and use dropped items, so a Fox holding a Fire Aspect sword can set you alight"
+OT-162,loading_tips:polar_bears_are_peaceful_unless_you_get_near,Polar Bears are peaceful unless you get near their cubs
+OT-163,loading_tips:pandas_have_different_personalities_based_on,"Pandas have personalities set by their genes, and a sneezing baby Panda can drop slimeballs"
+OT-164,loading_tips:parrots_mimic_the_sounds_of_nearby_hostile_mobs,"Parrots imitate nearby hostile mobs, and cookies poison them"
+OT-165,loading_tips:curing_a_zombie_villager_gives_you_massive_trade,"Hero of the Village, good gossip and curing a Zombie Villager lower prices; a cure's discount is lost if it turns again"
+OT-166,loading_tips:iron_golems_spawn_in_villages_to_protect_against,Iron Golems guard villages and drop no iron when killed; heal one with iron ingots
+OT-167,loading_tips:vindicators_named_johnny_will_attack_every,Vindicators named 'Johnny' will attack every nearby mob
+OT-168,loading_tips:totems_of_undying_must_be_held_to_save_you_from,A totem of undying saves you from your hand or your charm slot
+OT-169,loading_tips:vexes_are_summoned_by_evokers_and_can_fly,Vexes are summoned by Evokers and can fly through walls
+OT-170,loading_tips:phantoms_spawn_if_you_havent_slept_for_three,Phantoms come after {nights} nights in a row without sleep; wind chimes keep them away
+OT-171,loading_tips:slow_falling_potions_are_made_using_phantom,Slow Falling potions are made using phantom membranes
+OT-172,loading_tips:drowned_mobs_can_spawn_with_tridents_and,Drowned mobs can spawn with tridents and nautilus shells
+OT-173,loading_tips:scutes_are_dropped_when_baby_turtles_grow_into,Scutes are dropped when baby Turtles grow into adults
+OT-174,loading_tips:dolphins_will_lead_you_to_shipwrecks_if_you_feed,Dolphins will lead you to shipwrecks if you feed them fish
+OT-175,loading_tips:soul_sand_underwater_creates_bubble_columns_that,"Underwater, soul sand makes bubble columns that push up and magma blocks make ones that pull down"
+OT-176,loading_tips:kelp_can_be_smelted_into_dried_kelp_for_a_quick,Kelp can be smelted into dried kelp for a quick snack
+OT-177,loading_tips:sea_pickles_provide_light_when_placed_underwater,Sea pickles provide light when placed underwater
+OT-178,loading_tips:coral_fans_must_stay_in_water_or_they_will_turn,Coral fans must stay in water or they will turn gray
+OT-179,loading_tips:tropical_fish_can_be_carried_in_buckets,"Fish, axolotls and tadpoles can be carried in water buckets"
+OT-180,loading_tips:pufferfish_deal_poison_damage_if_you_touch_them,Pufferfish deal poison damage if you touch them
+OT-181,loading_tips:lush_caves_are_filled_with_moss_glow_berries_and,"Lush Caves are filled with moss, glow berries, and spore blossoms"
+OT-182,loading_tips:pointed_dripstone_can_be_used_to_create_infinite,Pointed dripstone can be used to create infinite lava or water
+OT-183,loading_tips:azalea_trees_mark_the_location_of_a_lush_cave,Azalea trees mark the location of a Lush Cave below
+OT-184,loading_tips:lightning_rods_protect_your_wooden_roofs_from,Lightning rods protect your wooden roofs from fire
+OT-185,loading_tips:tinted_glass_blocks_light_but_is_still,Tinted glass blocks light but is still transparent
+OT-186,loading_tips:amethyst_geodes_are_found_deep_underground_in,"Budding amethyst in underground geodes grows clusters that drop four shards; it cannot be moved, even with Silk Touch"
+OT-187,loading_tips:deepslate_is_tougher_than_stone_and_takes_longer,Deepslate is tougher than stone and takes longer to mine
+OT-188,loading_tips:end_crystal_beams_can_be_blocked_with_blocks_to,End crystal beams can be blocked with blocks to stop the Dragon's heal
+OT-189,loading_tips:the_dragon_breath_can_be_collected_in_glass,The dragon breath can be collected in glass bottles
+OT-190,loading_tips:lingering_potions_are_made_using_dragon_breath,Lingering potions are made using dragon breath
+OT-191,loading_tips:wither_skeletons_only_spawn_in_nether_fortresses,Wither Skeletons spawn only in Nether Fortresses and sometimes drop their skull
+OT-192,loading_tips:wither_skulls_are_needed_to_summon_the_wither,"Three Wither Skeleton skulls on a T of soul sand or soul soil summon the Wither, which drops a Nether star"
+OT-193,loading_tips:netherite_armor_is_fireproof_and_wont_burn_in,Netherite armor is fireproof and won't burn in lava
+OT-194,loading_tips:ancient_debris_is_most_common_at_y_level_15_in,Ancient debris is most common around y 15 in the Nether and smelts into netherite scrap
+OT-195,loading_tips:lodestones_allow_compasses_to_point_to_a,Lodestones allow compasses to point to a specific block
+OT-196,loading_tips:piglins_love_gold_and_will_barter_with_you_for,Piglins love gold and will barter with you for it
+OT-197,loading_tips:wear_gold_armor_to_stop_piglins_from_attacking,Wear gold armor to stop Piglins from attacking you
+OT-198,loading_tips:piglin_brutes_protect_bastions_and_cannot_be,Piglin Brutes protect Bastions and cannot be distracted by gold
+OT-199,loading_tips:zombified_piglins_are_neutral_until_you_attack,Zombified Piglins are neutral until you attack them
+OT-200,loading_tips:ghast_tears_are_used_to_brew_regeneration,Ghast tears are used to brew Regeneration potions
+OT-201,loading_tips:magma_cream_is_used_for_fire_resistance_potions,Magma cream is used for Fire Resistance potions
+OT-202,loading_tips:ruined_portals_appear_in_both_the_overworld_and,Ruined portals appear in both the Overworld and the Nether
+OT-203,loading_tips:respawn_anchors_allow_you_to_set_your_spawn_in,"Respawn anchors, made from crying obsidian and charged with glowstone, set your spawn in the Nether and explode elsewhere"
+OT-204,loading_tips:blackstone_can_be_used_as_a_substitute_for,Blackstone can be used as a substitute for cobblestone
+OT-205,loading_tips:basalt_deltas_are_home_to_magma_cubes_and_ash,Basalt Deltas are home to Magma Cubes and ash particles
+OT-206,loading_tips:crafting_coal_into_a_block_of_coal_gives_you_8,"A coal block smelts 80 items, 8 more than its nine coal; a dried kelp block smelts 20 and bamboo only 0.25"
+OT-207,loading_tips:frost_walker_boots_let_you_walk_on_water_and,Frost Walker boots freeze the water under you so you can walk on it
+OT-208,loading_tips:place_lava_or_water_above_pointed_dripstone_to,Place lava or water above pointed dripstone to slowly drip it into a cauldron below!
+OT-209,loading_tips:babymobs_now_have_unique_models_instead_of,Baby mobs have their own models instead of being shrunken adults
+OT-210,creativetips:jei_search_prefixes,"In the JEI search, @ finds a mod, # tooltip text, $ a tag and ^ a color, as in @create, $logs or ^red"
+OT-211,creativetips:jei_search_combined,"Search words in JEI add up: @create ^red shows red Create items, and a minus leaves items out, as in ^red -@create"
+OT-212,creativetips:grindstone_repair,"Sneak and right-click a grindstone with a worn metal sword or axe to repair it for free, up to a third"
+OT-213,creativetips:grindstone_repair_material,"With its ingot in the other hand, a grindstone repairs a metal sword or axe up to two thirds; grind enchantments off first"
+OT-214,creativetips:grindstone_repair_deployer,"A deployer using a worn metal sword or axe on a grindstone repairs it for free, up to a third"
+OT-215,loading_tips:potions_of_invisibility_greatly_reduce_mob,"Potions of Invisibility greatly reduce mob detection range, but remove armor for full effect!"
+OT-216,loading_tips:clocks_show_the_time_of_day_but_dont_work_in_the,"Clocks show the time of day, but don't work in the Nether or End!"
+OT-217,loading_tips:spiders_climb_walls_by_treating_block_sides_as,Spiders climb walls by treating block sides as ladders!
+OT-218,creativeframes:tool_guide,"Framed blocks: the Create wrench turns them, the Engineer's Hammer empties them, the Engineer's Screwdriver turns the texture"
+OT-219,creativecompat:pet_modes,Right-click your pet with an empty hand to make it stay or follow; once it has slept in a pet bed it can also wander and guard
+CT-273,creativecompat:banners_can_hang_under_blocks_and_from_rope,Banners can hang under blocks and from rope
+CT-274,creativecompat:right_click_a_belt_sail_seat_toolbox_fridge,"Right-click a belt, sail, seat, toolbox, fridge, kitchen counter or smokestack with a dye to color it in place"
+CT-275,creativecompat:a_faucet_on_a_water_source_or_a_waterlogged,A faucet on a water source or a waterlogged block never runs dry
+CT-276,creativecompat:blow_air_through_a_wet_sponge_next_to_soap,Blow air through a wet sponge next to soap with a bellows or fan to wash dye off items and blocks
+CT-277,creativecompat:mix_treats_of_one_family_in_a_jar_such_as,"Mix treats of one family in a jar, such as cookies, candies or berries; the top one comes out first"
+CT-280,creativecompat:feed_a_horse_sugar_cubes_for_30_seconds_of,Feed a horse sugar cubes for 30 seconds of extra speed; a block of sugar cubes dissolves in water
+OT-226,creativedelight:a_food_takes_up_to_two_flavors_seasonings_or,"A food holds one flavor (a seasoning, a sauce or salt) and grilled food three; each adds saturation, and most an effect"
+OT-227,creativedelight:up_to_four_mason_jars_of_the_same_kind_place,"Up to four mason jars place in one block, of the same or different kinds"
+OT-228,creativedelight:cook_skewers_of_meat_fish_or_vegetables_on_a,Cook skewers or any raw meat or fish on a grill; flip them halfway and take them off before they burn
+CT-271,creativedelight:kill_salmon_with_a_knife_for_a_chance_at,Kill salmon with a knife for a chance at caviar; cut cod and salmon into slices on a cutting board
+CT-272,creativedelight:kill_an_elder_guardian_with_a_knife_to_get_a,Kill an Elder Guardian with a knife to get a slab of its meat and its eye
+CT-278,creativedelight:soul_torches_light_only_soul_campfires_and,"Soul torches light only soul campfires, and in the End no other campfire burns"
+CT-279,creativedelight:put_food_in_a_water_trough_instead_of_water,Put food in a water trough instead of water and it breeds nearby adult animals
+CT-281,creativeengineering:brass_hands_take_gold_plates_not_brass,"Brass hands take gold plates, not brass: make one with andesite alloy at the engineer's workbench"
