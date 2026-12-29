@@ -453,12 +453,12 @@ do {"effects": true, "expect": "minecraft:speed"}
 do {"effects": true, "expect": "minecraft:night_vision"}
 # the inventory tab (a plain `screen inventory` opens Building Blocks). The click is the widget's first icon at GUI scale 4 (480x270)
 do [{"screen": "creative:inventory"}, {"wait": 20}, {"assert_screen": "CreativeModeInventoryScreen"}]
-shot inventory_tab
+shot inventory_tab hover=1,200
 shot widget_speed hover=gui:-12,-16
 shot widget_night_vision hover=gui:-12,4
 do [{"press": "t", "shift": true}, {"wait": 10}]
 shell f=config/solraspberrypie-client.toml; grep -E "locked = " $f; grep -q "locked = false" $f
-shot unlocked
+shot unlocked hover=1,200
 do [{"press": "t", "shift": true}, {"wait": 10}]
 shell f=config/solraspberrypie-client.toml; grep -E "locked = " $f; grep -q "locked = true" $f
 do [{"click": {"x": 130, "y": 51}}, {"wait": 5}]
@@ -466,7 +466,7 @@ do {"assert_screen": "EffectScreen"}
 do [{"screen": "close"}, {"wait": 5}]
 do [{"screen": "creative:combat"}, {"wait": 20}, {"assert_screen": "CreativeModeInventoryScreen"}]
 do {"hover": "off"}
-shot combat_tab
+shot combat_tab hover=1,200
 shot combat_effect hover=effect:0
 do [{"press": "t", "shift": true}, {"wait": 10}]
 shell f=config/solraspberrypie-client.toml; grep -E "locked = " $f; grep -q "locked = true" $f
@@ -476,7 +476,7 @@ do [{"screen": "close"}, {"wait": 5}]
 shell python3 $INST/tools/scratch_query/qrun.py toml config/solraspberrypie-client.toml widget x 176
 sleep 2
 do [{"hover": "off"}, {"screen": "creative:inventory"}, {"wait": 20}]
-shot inventory_right
+shot inventory_right hover=1,200
 do {"screen": "close"}
 shell python3 $INST/tools/scratch_query/qrun.py toml config/solraspberrypie-client.toml widget x -24
 do [{"hover": "off"}, {"screen": "close"}, {"wait": 3}]

@@ -358,9 +358,12 @@ do {"wait": 20}
 > setblock 99766 120 3 barbequesdelight:blossom_basin[facing=north]{Items:{Items:[{Slot:0,id:"minecraft:beef",Count:2b},{Slot:1,id:"farmersdelight:cabbage",Count:2b}]}}
 > setblock 99768 120 3 barbequesdelight:twisted_basin[facing=north]{Items:{Items:[{Slot:0,id:"minecraft:beef",Count:2b},{Slot:1,id:"farmersdelight:cabbage",Count:2b}]}}
 > setblock 99770 120 3 barbequesdelight:cherry_basin[facing=north]{Items:{Items:[{Slot:0,id:"minecraft:beef",Count:2b},{Slot:1,id:"farmersdelight:cabbage",Count:2b}]}}
+# from outside the platform, so in the air
+> gamemode spectator @s
 do {"look": {"from": "99767.5 123.65 -1.5", "at": "99767.5 120.8 6.0"}}
 do {"wait": 20}
 shot kitchen_all hide=hand,crosshair
+> gamemode survival @s
 do {"look": {"from": "99766.5 122.0 0.5", "at": "99766.5 120.2 3.5"}}
 do {"wait": 20}
 shot basins hide=hand,crosshair
@@ -420,29 +423,29 @@ do {"wait": 20}
 do {"look": {"from": "99808.5 121.65 2.5", "at": "99808.5 120.3 5.5"}}
 do {"wait": 20}
 shot jars_row hide=hand,crosshair
-do {"look": {"from": "99809.5 121.4 3.6", "at": "99809.5 120.3 5.5"}}
+do {"look": {"from": "99809.5 121.65 3.4", "at": "99809.5 120.3 5.5"}}
 do {"wait": 20}
 do {"target": true, "expect": "block vintagedelight:mixed_mason_jars"}
 shot jars_wthit
 # a jam clicked onto jars is added, not eaten, and the client agrees at once
 > setblock 99805 120 3 vintagedelight:strawberry_jam_jar[jars=1]
-do {"look": {"from": "99805.5 121.0 1.5", "at": "99805.5 120.2 3.5"}}
+do {"look": {"from": "99805.5 121.65 1.5", "at": "99805.5 120.2 3.5"}}
 do {"wait": 20}
 > item replace entity @s weapon.mainhand with vintagedelight:cherry_jam_jar 2
 do {"slot": 0}
-do [{"use": true}, {"wait": 10}, {"held": true}]
+do [{"use": "block"}, {"wait": 10}, {"held": true}]
 > execute if block 99805 120 3 vintagedelight:mixed_mason_jars[jars=2] run say MJ27 added
 expect MJ27 added
 # the milk line and the refusal of a cow that has given its milk
 > summon minecraft:cow 99808.5 120 8.5 {NoAI:1b,Age:0,PersistenceRequired:1b,Tags:["mj27"]}
 > clear @s
 > item replace entity @s weapon.mainhand with minecraft:bucket 1
-do {"look": {"from": "99808.5 120.5 6.2", "at": "99808.5 120.9 8.5"}}
+do {"look": {"from": "99808.5 121.65 6.0", "at": "99808.5 120.9 8.5"}}
 do {"wait": 20}
 shot cow_full
-do [{"use": true}, {"wait": 10}]
+do [{"use": "entity"}, {"wait": 10}, {"held": true, "expect": "minecraft:milk_bucket"}]
 > item replace entity @s weapon.mainhand with minecraft:bucket 1
-do [{"use": true}, {"wait": 5}]
+do [{"use": "entity"}, {"wait": 5}]
 shot cow_refused
 do {"held": true}
 > execute if entity @s[nbt={SelectedItem:{id:"minecraft:bucket"}}] run say MJ27 refused

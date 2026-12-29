@@ -86,14 +86,13 @@ srv> gamemode creative @a
 sleep 2
 do {"effects": true, "expect": "minecraft:speed"}
 do {"effects": true, "expect": "minecraft:jump_boost"}
-do [{"screen": "inventory"}, {"wait": 20}, {"assert_screen": "CreativeModeInventoryScreen"}]
-do [{"hover": {"anchor": "gui", "x": -12, "y": -16}}, {"wait": 5}]
-shot sa_widget
+do [{"screen": "creative:inventory"}, {"wait": 20}, {"assert_screen": "CreativeModeInventoryScreen"}]
+shot sa_widget hover=gui:-12,-16
 do [{"click": {"x": 130, "y": 51}}, {"wait": 5}, {"click": {"x": 210, "y": 96}}, {"wait": 5}, {"click": {"x": 370, "y": 186}}, {"wait": 5}]
 do {"assert_screen": "EffectScreen"}
 do [{"screen": "close"}, {"wait": 5}]
 do [{"screen": "creative:combat"}, {"wait": 20}, {"hover": "off"}]
-shot sa_combat_tab
+shot sa_combat_tab hover=1,200
 do [{"click": {"x": 130, "y": 51}}, {"wait": 5}, {"click": {"x": 210, "y": 96}}, {"wait": 5}, {"click": {"x": 370, "y": 186}}, {"wait": 5}]
 do {"assert_screen": "CreativeModeInventoryScreen"}
 do [{"screen": "close"}, {"wait": 5}]

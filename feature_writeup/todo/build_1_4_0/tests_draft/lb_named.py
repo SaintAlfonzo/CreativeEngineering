@@ -11,6 +11,9 @@ from collections import Counter
 
 FOOD = re.compile(r'\{(?=[^{}]*\bSlot: \d+)(?=[^{}]*\bCount: (\d+)b)[^{}]*\bid: "minecraft:(\w+)"')
 
+# names that are not the id in words
+IDS = {"steak": "cooked_beef"}
+
 
 def main():
 	path, mark, names = sys.argv[1], sys.argv[2], sys.argv[3:]
@@ -22,7 +25,8 @@ def main():
 	bad = 0
 	for name, before, after in zip(names, boxes, boxes[1:]):
 		eaten = list((before - after).elements())
-		ok = eaten == [name.strip().lower().replace(" ", "_")] and not after - before
+		want = name.strip().lower().replace(" ", "_")
+		ok = eaten == [IDS.get(want, want)] and not after - before
 		bad += not ok
 		print(f"named {name}, eaten {','.join(eaten) or 'none'} {'OK' if ok else 'BAD'}")
 	sys.exit(1 if bad else 0)

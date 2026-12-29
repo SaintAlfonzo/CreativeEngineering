@@ -111,7 +111,7 @@ do {"wait": 3}
 do [{"walk": 4, "keys": "sneak use"}, {"wait": 2}]
 shot enchanted_refused
 do {"held": true}
-expect READ held main minecraft:iron_sword x1 off minecraft:iron_ingot x4
+expect READ held main minecraft:iron_sword x1( nbt \{.*\})? off minecraft:iron_ingot x4
 > data get entity @s SelectedItem.tag.Damage
 expect following entity data: 249\b
 > item replace entity @s weapon.mainhand with minecraft:iron_sword{Damage:249}
@@ -125,7 +125,7 @@ do [{"walk": 4, "keys": "sneak use"}, {"wait": 10}]
 > data get entity @s SelectedItem.tag.Damage
 expect following entity data: 35\b
 do {"held": true}
-expect READ held main minecraft:wooden_sword x1 off minecraft:oak_planks x3
+expect READ held main minecraft:wooden_sword x1( nbt \{.*\})? off minecraft:oak_planks x3
 > execute if block 100440 121 5 minecraft:air if block 100440 120 4 minecraft:air run say GR59 NO-PLANK
 expect \] GR59 NO-PLANK
 > gamerule grindstoneRepairsAll false
@@ -184,7 +184,7 @@ shot tip_echo_sword hover=jei:create_deep_dark:echo_sword
 count READ tooltip_text create_deep_dark:echo_sword \d+: .*Weakness == 4
 do {"jei_search": ""}
 do [{"screen": "close"}, {"wait": 3}]
-look tip_trident, tip_bow, tip_crossbow, tip_horse_armor, tip_tooth_knife: the name in the epic color; the horse armor line reads +15; tip_tooth_knife says that its damage is magic or ignores armor, if a line exists
+look tip_trident, tip_bow, tip_crossbow, tip_horse_armor, tip_tooth_knife: the name in the epic color; horse armor names its effects (no armor number in its tooltip, as in vanilla; the 15 is read on the horse in GT-317); tip_tooth_knife says that its damage is magic or ignores armor, if a line exists
 look tip_echo_sword: one "On hit" block with Weakness II (5 sec.), Darkness (5 sec.), Blindness (5 sec.), Slowness II (3 sec.), no second list of Create: Deep Dark; tip_felsic_pickaxe: Haste while held, with the crouching line
 > gamemode creative @s
 > effect clear @s
@@ -277,11 +277,14 @@ do {"wait": "chunks"}
 > setblock 100579 120 6 vinery:storage_pot
 > item replace entity @s hotbar.0 with sophisticatedbackpacks:backpack{CESkin:"vinery:storage_pot"}
 do {"slot": 0}
-do {"look": {"from": "100583.5 121.65 3.0", "at": "100583.5 119.9 6.5"}}
+# against a stone behind the spot: sneaking lowers the eyes, a click on the ground lands one block nearer
+> setblock 100583 120 7 minecraft:stone
+do {"look": {"from": "100583.5 121.65 3.0", "at": "100583.5 120.95 6.5"}}
 do {"wait": 20}
 shot pot_held
 # a backpack is placed by sneak and use
 do [{"walk": 4, "keys": "sneak use"}, {"wait": 20}]
+> setblock 100583 120 7 minecraft:air
 > data get block 100583 120 6
 expect (?P<SETUP_placed>following block data: .*sophisticatedbackpacks:backpack)
 expect following block data: .*CESkin: "vinery:storage_pot"

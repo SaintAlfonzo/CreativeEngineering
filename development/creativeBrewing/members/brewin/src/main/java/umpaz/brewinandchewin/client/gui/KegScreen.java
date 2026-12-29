@@ -153,7 +153,7 @@ public class KegScreen extends AbstractContainerScreen<KegMenu> implements Recip
       if (this.isHovering(120, 19, 24, 28, mouseX, mouseY) && !this.menu.kegTank.isEmpty() && this.ghostAllowsTank()) {
          BnCConfiguration.Client config = BnCConfiguration.CLIENT_CONFIG.get();
          AbstractedFluidStack tank = this.menu.kegTank.getAbstractedFluid();
-         Component containerComponent = BnCTextUtils.getTranslation("container.keg.served_in", this.servedIn(tank)).withStyle(ChatFormatting.GRAY);
+         Component servedIn = this.servedIn(tank);
          Component component = BrewinAndChewin.getHelper()
             .getFluidDisplayName(tank)
             .plainCopy()
@@ -164,7 +164,11 @@ public class KegScreen extends AbstractContainerScreen<KegMenu> implements Recip
                      FluidUnit.convert(this.menu.kegTank.getFluidCapacity(), FluidUnit.getLoaderUnit(), config.displayUnit())
                   )
             );
-         List<Component> components = new ArrayList<>(List.of(component, containerComponent));
+         List<Component> components = new ArrayList<>(List.of(component));
+         // Port: no line for a fluid that nothing holds, such as Dragon Tonic, which only goes on to another brew
+         if (!servedIn.getString().isEmpty()) {
+            components.add(BnCTextUtils.getTranslation("container.keg.served_in", servedIn).withStyle(ChatFormatting.GRAY));
+         }
          // Port (alcohol.md 8.2, 8.7): the drink's effects, and the pipe rule while it's on.
          BoozeItem.addFluidEffectLines(tank.fluid(), components);
          KegItem.addPipeRuleLine(components);
