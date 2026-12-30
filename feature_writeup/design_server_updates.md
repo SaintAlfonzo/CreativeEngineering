@@ -106,11 +106,17 @@ switching that version means changing the site, and that is what needed a token.
 - If a third version is published before the server took the second, it replaces the second. A player who last joined on
   the first version may then get the third at start and go back to the server's version at the join: one extra restart.
 
-**Simpler variant, now recommended (D50 a).** The launcher already downloads and checks the signed pack for the server. It
-can keep the client files too and serve the version in use, and the one before it, on its own port, also while the game is
-down. Then there is one GitHub address, no unused one to track, and a rollback needs nothing from GitHub. The owner's
-signature still decides: the launcher cannot change a file. A self-made certificate is enough when the player joined
-through the invite with the pinned key (the offline test runs that way; downloading the files so is not tested yet).
+**Now recommended instead of two addresses (D50 a): one site with a folder per version.**
+
+- `v/<version>/` holds `head`, `head.sig` and `journal`; `objects/` is shared, since files are named by their content. A
+  second version costs only its changed files. The newest 3 versions stay (D51).
+- The server names `saintalfonzo.github.io/v/<version>`. The unpatched client refuses a folder there, so players need the
+  patched jar: `AddressHelpers` accepts a folder, `LaneConnector` connects without it, `Connection` puts it before the
+  three list names.
+- Tried 2026-12-29 outside the project, with AutoModpack's client code and two signed versions on one local site: old,
+  new, old, new each gave the right list and files. Not tried: in the game, from GitHub, with the real server naming the
+  folder.
+- The other route is the launcher handing the pack out from the server itself (D50 b).
 
 ### 3.4 Command and schedule
 
@@ -173,4 +179,4 @@ The signing and invite tests of the plan follow (R63).
 | # | Decision | By | Date |
 |---|---|---|---|
 | R62 to R79 | Goal in section 1; exact words in the plan's rulings table | owner | 2026-12-29 |
-| D50 | Open, in the decisions file | owner | |
+| D50, D51 | Open, in the decisions file | owner | |

@@ -369,7 +369,7 @@ left -> bottom left.
 ## Server updates (designed, not built)
 
 [design_server_updates.md](design_server_updates.md): a launcher outside the game updates the server from the same signed
-site, backs up first and goes back by itself; a command and a load guard in Creative Common. Open: D50 in
+site, backs up first and goes back by itself; a command and a load guard in Creative Common. Open: D50, D51 in
 [plan_update_pipeline_decisions.md](plan_update_pipeline_decisions.md). Until it is built, updates are copied by hand and
 applied with `apply.sh server <folder>` ([deploy.md](deploy.md)).
 
@@ -532,6 +532,7 @@ whose proxy may drop login messages.
 
 ## Running changes
 
+- 2026-12-29: folder per version on the one site tried offline with a patched client, works; now recommended in D50; D51 opened.
 - 2026-12-29: D50 rewritten: the game server hands out the signed pack, recommended over a second GitHub address.
 - 2026-12-29: D44, D45, D48 answered (R77 to R79); D50 got a one-address option.
 - 2026-12-29: D41 to D43, D46, D47, D49 answered (R71 to R76), D50 opened. Offline check added: a game follows the address
