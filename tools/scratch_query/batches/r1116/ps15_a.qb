@@ -60,6 +60,7 @@ look before the ticks: ice and packed ice kept with a 1-layer salt layer above, 
 ## SQ-PS15-02 | dispenser with salt dust facing air over grass, air over air, ice, packed ice, snow layer, salt layer 3, stone
 @family server/blocks/gameplay
 @feature melting
+> forceload add 288 304 335 319
 > setblock 300 -60 310 minecraft:dispenser[facing=east]
 > data merge block 300 -60 310 {Items:[{Slot:0b,id:"vintagedelight:salt_dust",Count:4b}]}
 > setblock 305 -57 310 minecraft:dispenser[facing=east]

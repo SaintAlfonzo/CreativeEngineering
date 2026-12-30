@@ -45,9 +45,9 @@ All of these, checked before step 1:
 
 | Step | Rows | Who | Built | Run state | Blocker |
 |---|---|---|---|---|---|
-| 1 Select (offline) | Rebuild rows.csv. Tick tiers already passed in r1228b and r1229 but not written back. Mark each test: server, client with a text check, client screenshot only, stale, missing. `qrun.py lint`, `qrun.py dry`, `qprescreen.py`; record the time estimate here | `scratch-judge`, then `doc-pass` for ticks | no | - | start gate |
-| 2 Server, existing tests | Open `S` with a current test: cheapest first, then worldgen (fresh world per group) | runner | no | not run | step 1 |
-| 3 Server, missing tests | Write batch rows for open `S` without one, rehearse (`qrehearse.py`), run | `general-purpose` writes, runner runs | no | not run | step 2 |
+| 1 Select (offline) | Rebuild rows.csv. Tick tiers already passed in r1228b and r1229 but not written back. Mark each test: server, client with a text check, client screenshot only, stale, missing. `qrun.py lint`, `qrun.py dry`, `qprescreen.py`; record the time estimate here | `scratch-judge`, then `doc-pass` for ticks | yes | done 2026-12-30 (r1230) | - |
+| 2 Server, existing tests | Open `S` with a current test: cheapest first, then worldgen (fresh world per group) | runner | yes | done 2026-12-30: 4 rows left to run, 3 PASS, 1 batch fault | - |
+| 3 Server, missing tests | Write batch rows for open `S` without one, rehearse (`qrehearse.py`), run | `general-purpose` writes, runner runs | yes (`r1230/a_server.qb`) | done 2026-12-30: 21 PASS | - |
 | 4 Client, existing tests | Open `C` with a text check; screenshot-only tests are skipped here | runner | no | not run | step 2 |
 | 5 Client, missing tests | Write rows only where a log or count can judge the result; the rest go to step 6's list | `general-purpose`, runner | no | not run | step 4 |
 | 6 Hand over | Verdicts to TODO rows, FAILs as rows, one list of what needs the owner (with image links), `check_all.py --docs` | runner, `doc-pass` | no | - | step 5 |
@@ -63,3 +63,7 @@ All of these, checked before step 1:
 ## Running changes
 
 - 2026-12-30: plan written. Nothing run.
+- 2026-12-30: step 1. Most open tiers had already passed and were not written back (evidence rows named only the first id of a
+  `@from` list): 283 tiers ticked from recorded verdicts, 90 rows Complete. Nearly every "never run" draft is superseded by a later row.
+  `tools/scratch_query/qopen.py` rebuilds `rows.csv`.
+- 2026-12-30: steps 2 and 3. Run doc: [scratch_run_2026-12-30.md](testing/scratch_run_2026-12-30.md).

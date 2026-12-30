@@ -266,9 +266,9 @@ sleep 8
 > summon neapolitan:plantain_spider 290515.5 -60 31038.5 {Tags:["pt31pweb","pt31m"],NoAI:1b,PersistenceRequired:1b,Silent:1b}
 > summon minecraft:iron_golem 290526.5 -60 31042.5 {PlayerCreated:1b,Tags:["pt31t"],NoAI:1b,PersistenceRequired:1b}
 > summon neapolitan:plantain_spider 290515.5 -60 31042.5 {Tags:["pt31prazor","pt31m"],NoAI:1b,PersistenceRequired:1b,Silent:1b}
-> summon minecraft:villager 290526.5 -60 31046.5 {Tags:["pt31t"],NoAI:1b,PersistenceRequired:1b}
+> summon mca:male_villager 290526.5 -60 31046.5 {Tags:["pt31t"],NoAI:1b,PersistenceRequired:1b}
 > summon minecraft:zombie 290515.5 -60 31046.5 {Tags:["pt31zopen","pt31m"],NoAI:1b,PersistenceRequired:1b,Silent:1b}
-> summon minecraft:villager 290526.5 -60 31050.5 {Tags:["pt31t"],NoAI:1b,PersistenceRequired:1b}
+> summon mca:male_villager 290526.5 -60 31050.5 {Tags:["pt31t"],NoAI:1b,PersistenceRequired:1b}
 > summon minecraft:zombie 290515.5 -60 31050.5 {Tags:["pt31zrazor","pt31m"],NoAI:1b,PersistenceRequired:1b,Silent:1b}
 sleep 1
 > zpth watch pt31sopen 2400 2

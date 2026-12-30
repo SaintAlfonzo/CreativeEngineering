@@ -1,0 +1,594 @@
+# SPDX-License-Identifier: GPL-3.0-only
+# 1.4 open testing (plan_1.4_open_testing.md, 2026-12-30): server rows for open TODO rows without a test. World group A (superflat,
+# ground at y -61), one boot. x 320000 to 320671, z 52000 to 52031, one 32 x 32 area per row.
+
+@@section 1
+@@title Open 1.4 rows without a server test: recipes, foods, blocks
+@@family server/data/food
+@@feature recipes_cooking food_families
+@@phase server
+@@date 2026-12-30
+@@prep difficulty=normal spawn-monsters=false spawn-animals=true spawn-npcs=true
+@@jars creativedelight creativecommon creativedevtools
+
+## SQ-RC-210 | Bread block: knife to crustless, 3 blocks to 6 slabs, stonecutter to slab and nub
+@group A
+@commands rdetail of the cutting, slab and stonecutting recipes; craft the slab
+@pass knife recipe bread block -> crustless bread block; 3 bread blocks -> 6 slabs; block -> slab and slab -> nub in the stonecutter
+@fails kubejs/data/creativedelight/kubejs/ bread block recipes
+@from baking/baked-goods #10
+@code kubejs/data/creativedelight/kubejs/
+pace 0.4
+> forceload add 320000 52000 320031 52031
+> pbot spawn sr10 320010.5 -60 52010.5 minecraft:overworld survival
+waitlog \[starter-kit\] .* kit given to sr10 30
+> clear sr10
+> effect clear sr10
+> pbot pickup sr10 off
+> cdevtest rdetail creativedelight:farmersdelightcutting/crustless_bread_block
+> cdevtest rdetail bread_block_to_bread_slab_by_stonecutting
+> cdevtest rdetail bread_slab_to_bread_nub_by_stonecutting
+> zc3 craft sr10 architects_palette:bread_block|architects_palette:bread_block|architects_palette:bread_block|-|-|-|-|-|-
+expect result=architects_palette:crustless_bread_block\*1 ingredients=architects_palette:bread_block
+expect result=architects_palette:bread_slab\*\d+ ingredients=architects_palette:bread_block
+expect result=architects_palette:bread_nub\*\d+ ingredients=architects_palette:bread_slab
+sleep 1
+expect \[c3\] craft: recipe creativedelight:shaped/bread_slab -> 6 architects_palette:bread_slab
+reject (\[cdevtest\] .*(done=0|error=|placed=false)|\[(c3|zr30)\] (error|no player|unknown)|Unknown (item|block|block type|entity|or incomplete command)|Incorrect argument for command|That position is not loaded|No player was found|no such bot|no such item)
+
+## SQ-RC-211 | Cherry, blueberry and truffle pie: baked, cut to 4 slices, slices back to a pie, slices taken from the placed pie
+@group A
+@commands rdetail of the baking and cutting recipes; craft each pie from 4 slices; place each and take a slice with a knife
+@pass each pie bakes from a pie crust, 3 fruit and 2 sweeteners in a pie tin, cuts to 4 slices, 4 slices give the pie, and a knife click on the placed pie raises bites from 0 to 1
+@fails baking.js PIES; the placed blocks; placed_food_slices.json
+@from baking/baked-goods #13; baking/baked-goods #14; baking/cakes-and-pies #3
+@code kubejs/data/creativedelight/kubejs/
+pace 0.4
+> forceload add 320032 52000 320063 52031
+> pbot spawn sr11 320042.5 -60 52010.5 minecraft:overworld survival
+waitlog \[starter-kit\] .* kit given to sr11 30
+> clear sr11
+> effect clear sr11
+> pbot pickup sr11 off
+> cdevtest rdetail creativedelight:baking/cherry_pie
+> cdevtest rdetail creativedelight:farmersdelightcutting/cherry_pie_slice_from
+> zc3 craft sr11 create_central_kitchen:cherry_pie_slice|create_central_kitchen:cherry_pie_slice|create_central_kitchen:cherry_pie_slice|create_central_kitchen:cherry_pie_slice|-|-|-|-|-
+expect id=creativedelight:baking/cherry_pie serializer=creativedelight:baking result=create_central_kitchen:cherry_pie\*1 ingredients=farmersdelight:pie_crust,vinery:cherry,vinery:cherry,vinery:cherry,minecraft:sugar
+expect serializer=farmersdelight:cutting result=create_central_kitchen:cherry_pie_slice\*4 ingredients=create_central_kitchen:cherry_pie
+> cdevtest rdetail creativedelight:baking/blueberry_pie
+> cdevtest rdetail creativedelight:farmersdelightcutting/blueberry_pie_slice_from
+> zc3 craft sr11 delightful:blueberry_pie_slice|delightful:blueberry_pie_slice|delightful:blueberry_pie_slice|delightful:blueberry_pie_slice|-|-|-|-|-
+expect id=creativedelight:baking/blueberry_pie serializer=creativedelight:baking result=delightful:blueberry_pie\*1 ingredients=farmersdelight:pie_crust,fruitsdelight:blueberry,fruitsdelight:blueberry,fruitsdelight:blueberry,minecraft:sugar
+expect serializer=farmersdelight:cutting result=delightful:blueberry_pie_slice\*4 ingredients=delightful:blueberry_pie
+> cdevtest rdetail creativedelight:baking/truffle_pie
+> cdevtest rdetail creativedelight:farmersdelightcutting/truffle_pie_slice_from
+> zc3 craft sr11 create_central_kitchen:truffle_pie_slice|create_central_kitchen:truffle_pie_slice|create_central_kitchen:truffle_pie_slice|create_central_kitchen:truffle_pie_slice|-|-|-|-|-
+expect id=creativedelight:baking/truffle_pie serializer=creativedelight:baking result=create_central_kitchen:truffle_pie\*1 ingredients=farmersdelight:pie_crust,fungidelight:truffle,fungidelight:truffle,fungidelight:truffle,minecraft:sugar
+expect serializer=farmersdelight:cutting result=create_central_kitchen:truffle_pie_slice\*4 ingredients=create_central_kitchen:truffle_pie
+> cdevtest use 320036 -61 52012 held=create_central_kitchen:cherry_pie face=up stand=320036,-60,52014
+> cdevtest state 320036 -60 52012
+> cdevtest use 320036 -60 52012 held=farmersdelight:iron_knife face=up stand=320036,-60,52014
+> cdevtest state 320036 -60 52012
+expect pos=320036,-60,52012 state="[a-z_]+:cherry_pie\[bites=0
+expect pos=320036,-60,52012 state="[a-z_]+:cherry_pie\[bites=1
+> cdevtest use 320039 -61 52012 held=delightful:blueberry_pie face=up stand=320039,-60,52014
+> cdevtest state 320039 -60 52012
+> cdevtest use 320039 -60 52012 held=farmersdelight:iron_knife face=up stand=320039,-60,52014
+> cdevtest state 320039 -60 52012
+expect pos=320039,-60,52012 state="[a-z_]+:blueberry_pie\[bites=0
+expect pos=320039,-60,52012 state="[a-z_]+:blueberry_pie\[bites=1
+> cdevtest use 320042 -61 52012 held=create_central_kitchen:truffle_pie face=up stand=320042,-60,52014
+> cdevtest state 320042 -60 52012
+> cdevtest use 320042 -60 52012 held=farmersdelight:iron_knife face=up stand=320042,-60,52014
+> cdevtest state 320042 -60 52012
+expect pos=320042,-60,52012 state="[a-z_]+:truffle_pie\[bites=0
+expect pos=320042,-60,52012 state="[a-z_]+:truffle_pie\[bites=1
+sleep 1
+expect \[c3\] craft: recipe creativedelight:shapeless/cherry_pie_from_slices -> 1 create_central_kitchen:cherry_pie
+expect \[c3\] craft: recipe creativedelight:shapeless/blueberry_pie_from_slices -> 1 delightful:blueberry_pie
+expect \[c3\] craft: recipe creativedelight:shapeless/truffle_pie_from_slices -> 1 create_central_kitchen:truffle_pie
+reject (\[cdevtest\] .*(done=0|error=|placed=false)|\[(c3|zr30)\] (error|no player|unknown)|Unknown (item|block|block type|entity|or incomplete command)|Incorrect argument for command|That position is not loaded|No player was found|no such bot|no such item)
+
+## SQ-RC-212 | Pancakes: 3 by hand, 5 from the heated mixer, 4 from batter
+@group A
+@commands craft the hand recipe, rdetail of the mixing and cooking pot ones
+@pass hand recipe gives 3, mixer 5 for 250 mB milk, cooking pot 4 from 3 batter
+@fails kubejs/data/creativedelight/kubejs/ pancake recipes
+@from merges/baking #1; dishes/meals #37
+@code kubejs/data/creativedelight/kubejs/
+pace 0.4
+> forceload add 320064 52000 320095 52031
+> pbot spawn sr12 320074.5 -60 52010.5 minecraft:overworld survival
+waitlog \[starter-kit\] .* kit given to sr12 30
+> clear sr12
+> effect clear sr12
+> pbot pickup sr12 off
+> zc3 craft sr12 minecraft:sugar|minecraft:egg|minecraft:milk_bucket|create:wheat_flour|-|-|-|-|-
+> cdevtest rdetail pancake_by_mixing
+> cdevtest rdetail creativedelight:farmersdelightcooking/pancakes_from_batter
+expect milk_250_to_5_pancake_by_mixing serializer=create:mixing result=supplementaries:pancake\*5
+expect serializer=farmersdelight:cooking result=supplementaries:pancake\*4 ingredients=rusticdelight:batter,rusticdelight:batter,rusticdelight:batter
+sleep 1
+expect \[c3\] craft: recipe creativedelight:shapeless/\S*3_pancake_by_shapeless -> 3 supplementaries:pancake
+reject (\[cdevtest\] .*(done=0|error=|placed=false)|\[(c3|zr30)\] (error|no player|unknown)|Unknown (item|block|block type|entity|or incomplete command)|Incorrect argument for command|That position is not loaded|No player was found|no such bot|no such item)
+
+## SQ-RC-213 | Steak and Broccoli, Squid and Pickles, Cheesy Pasta: the hand recipes
+@group A
+@commands craft each dish with its documented ingredients; sea pickle in place of the pickle
+@pass both steak and broccoli recipes, squid and pickles with a pickle and cheesy pasta with broth, flaxen wedge, pasta, sauce and 2 cooked fish; the raw sea pickle gives no squid and pickles
+@fails kubejs/data/creativedelight/kubejs/ dish recipes
+@from dishes/meals #35; dishes/pickles-and-ferments #2; merges/dishes #5
+@code kubejs/data/creativedelight/kubejs/
+pace 0.4
+> forceload add 320096 52000 320127 52031
+> pbot spawn sr13 320106.5 -60 52010.5 minecraft:overworld survival
+waitlog \[starter-kit\] .* kit given to sr13 30
+> clear sr13
+> effect clear sr13
+> pbot pickup sr13 off
+> zc3 craft sr13 minecraft:cooked_beef|veggiesdelight:broccoli|farmersdelight:cooked_rice|-|-|-|-|-|-
+> zc3 craft sr13 minecraft:cooked_beef|veggiesdelight:broccoli|minecraft:baked_potato|minecraft:bowl|-|-|-|-|-
+> zc3 craft sr13 rusticdelight:cooked_calamari|minecraft:baked_potato|vintagedelight:pickle|minecraft:carrot|minecraft:bowl|-|-|-|-
+> zc3 craft sr13 rusticdelight:cooked_calamari|minecraft:baked_potato|minecraft:sea_pickle|minecraft:carrot|minecraft:bowl|-|-|-|-
+> zc3 craft sr13 farmersdelight:bone_broth|brewinandchewin:flaxen_cheese_wedge|farmersdelight:raw_pasta|farmersdelight:tomato_sauce|minecraft:cooked_cod|minecraft:cooked_cod|-|-|-
+sleep 1
+expect \[c3\] craft: recipe creativedelight:shapeless/steak_and_broccoli_cooked_manual_only -> 1 veggiesdelight:steak_and_broccoli
+expect \[c3\] craft: recipe creativedelight:shapeless/steak_and_broccoli_baked_cooked_manual_only -> 1 veggiesdelight:steak_and_broccoli
+expect \[c3\] craft: recipe creativedelight:shapeless/squid_and_pickles -> 1 oceanic_delight:squid_and_pickles
+expect \[c3\] craft: recipe creativedelight:shapeless/cheesy_pasta_cooked_manual_only -> 1 brewinandchewin:cheesy_pasta
+count \[c3\] craft: no recipe == 1
+reject (\[cdevtest\] .*(done=0|error=|placed=false)|\[(c3|zr30)\] (error|no player|unknown)|Unknown (item|block|block type|entity|or incomplete command)|Incorrect argument for command|That position is not loaded|No player was found|no such bot|no such item)
+
+## SQ-RC-214 | Fermenting: 5 pickles from 5 cucumbers and salt, century egg from a pickled egg and coal
+@group A
+@commands rdetail of the two jar recipes, every recipe that makes a century egg
+@pass pickle: 5 cucumber or zucchini + salt dust -> 5; century egg: pickled egg + coal, and besides it only the salting of a finished egg
+@fails kubejs/data/creativedelight/kubejs/ pickling recipes
+@from dishes/pickles-and-ferments #2; dishes/pickles-and-ferments #9
+@code kubejs/data/creativedelight/kubejs/
+pace 0.4
+> forceload add 320128 52000 320159 52031
+> cdevtest rdetail creativedelight:pickling/pickle_from_fermenting
+> cdevtest rdetail creativedelight:pickling/century_egg_from_fermenting
+> cdevtest makes vintagedelight:century_egg
+expect result=vintagedelight:pickle\*5 ingredients=vintagedelight:cucumber/veggiesdelight:zucchini,.*,vintagedelight:salt_dust$
+expect result=vintagedelight:century_egg\*1 ingredients=vintagedelight:pickled_egg,minecraft:coal$
+expect verb=makes item=vintagedelight:century_egg n=2
+expect verb=makes id=creativedelight:createmixing/salting/vintagedelight_century_egg
+sleep 1
+reject (\[cdevtest\] .*(done=0|error=|placed=false)|\[(c3|zr30)\] (error|no player|unknown)|Unknown (item|block|block type|entity|or incomplete command)|Incorrect argument for command|That position is not loaded|No player was found|no such bot|no such item)
+
+## SQ-RC-215 | Hostile Delight recipes and tags: slime syrup, candied salad, spiked tartare, guardian roll
+@group A
+@commands rdetail of the slime syrup and salad, craft tartare, roll and salad, tags of the fillet
+@pass slime syrup: 2 candied slime + honey -> 2; tartare 2 fillets + cactus + bowl -> 1; roll 2 fillets + cooked rice -> 2; candied salad takes any greens; the fillet is raw sliced fish
+@fails kubejs/data/creativedelight/kubejs/ Hostile Delight recipes
+@from dishes/mod-additions #50; dishes/mod-additions #51
+@code kubejs/data/creativedelight/kubejs/
+pace 0.4
+> forceload add 320160 52000 320191 52031
+> pbot spawn sr15 320170.5 -60 52010.5 minecraft:overworld survival
+waitlog \[starter-kit\] .* kit given to sr15 30
+> clear sr15
+> effect clear sr15
+> pbot pickup sr15 off
+> cdevtest rdetail creativedelight:farmersdelightcooking/slime_syrup
+> zc3 craft sr15 hostiledelight:guardianfillet|hostiledelight:guardianfillet|delightful:cactus_flesh|minecraft:bowl|-|-|-|-|-
+> zc3 craft sr15 hostiledelight:guardianfillet|hostiledelight:guardianfillet|farmersdelight:cooked_rice|-|-|-|-|-|-
+> zc3 craft sr15 hostiledelight:silmesyrup|farmersdelight:cabbage_leaf|minecraft:kelp|veggiesdelight:dandelion_leaf|minecraft:bowl|-|-|-|-
+> cdevtest tagsof hostiledelight:guardianfillet
+expect serializer=farmersdelight:cooking result=hostiledelight:silmesyrup\*2 ingredients=hostiledelight:candiedslime,hostiledelight:candiedslime,minecraft:honey_bottle
+expect id=hostiledelight:guardianfillet item_tags=.*creativedelight:food_type/raw/fish/sliced
+sleep 1
+expect \[c3\] craft: recipe creativedelight:shapeless/spiked_tartare -> 1 hostiledelight:guardiantartar
+expect \[c3\] craft: recipe creativedelight:shapeless/guardianroll -> 2 hostiledelight:guardianroll
+expect \[c3\] craft: recipe hostiledelight:csaladrecp -> 1 hostiledelight:candiedsalad
+reject (\[cdevtest\] .*(done=0|error=|placed=false)|\[(c3|zr30)\] (error|no player|unknown)|Unknown (item|block|block type|entity|or incomplete command)|Incorrect argument for command|That position is not loaded|No player was found|no such bot|no such item)
+
+## SQ-RC-216 | Recipes taken out: Explorer's Compass, Prickly Pear Juice, dragon barks
+@group A
+@commands `makes` for the compass and the juice, registry search for the Create Dreams barks
+@pass no recipe makes the compass or the juice; no immersive_weathering create_dd bark is registered, the other barks are
+@fails the recipe removals; the bark strip list
+@from recipes/magic #1; recipes/progression #1; dishes/drinks #19; merges/dreams-and-desires #9
+@code kubejs/data
+pace 0.4
+> forceload add 320192 52000 320223 52031
+> cdevtest makes explorerscompass:explorerscompass
+> cdevtest makes delightful:prickly_pear_juice
+> cdevtest reg item immersive_weathering:create_dd.*bark
+> cdevtest reg item immersive_weathering:oak_bark
+expect verb=makes item=explorerscompass:explorerscompass n=0
+expect verb=makes item=delightful:prickly_pear_juice n=0
+expect verb=reg kind=item regex=immersive_weathering:create_dd.\*bark n=0
+expect verb=reg kind=item regex=immersive_weathering:oak_bark n=1
+sleep 1
+reject (\[cdevtest\] .*(done=0|error=|placed=false)|\[(c3|zr30)\] (error|no player|unknown)|Unknown (item|block|block type|entity|or incomplete command)|Incorrect argument for command|That position is not loaded|No player was found|no such bot|no such item)
+
+## SQ-RC-217 | Dragon horse armor is made from netherite horse armor only
+@group A
+@family server/data/gear
+@commands rdetail and makes of the dragon horse armor
+@pass one recipe, the sequenced assembly, starting from the netherite horse armor
+@fails creativeequipment dragon_horse_armor recipe; the dragonloot recipe removal
+@from gear/gear-tuning #14
+@code kubejs/data/creativeequipment
+pace 0.4
+> forceload add 320224 52000 320255 52031
+> cdevtest makes dragonloot:dragon_horse_armor
+> cdevtest rdetail dragon_horse_armor
+expect verb=makes item=dragonloot:dragon_horse_armor n=1
+expect dragon_horse_armor_sequenced_assembly part=start value=netherite_horse_armor:netherite_horse_armor
+sleep 1
+reject (\[cdevtest\] .*(done=0|error=|placed=false)|\[(c3|zr30)\] (error|no player|unknown)|Unknown (item|block|block type|entity|or incomplete command)|Incorrect argument for command|That position is not loaded|No player was found|no such bot|no such item)
+
+## SQ-RC-218 | Oven recipe: iron plates over brick blocks
+@group A
+@commands craft the oven; makes
+@pass three iron plates over a ring of bricks blocks -> 1 oven, the only recipe
+@fails kubejs/data/creativedelight/kubejs/ oven recipe
+@from cooking/oven #2
+@code kubejs/data/creativedelight/kubejs/
+pace 0.4
+> forceload add 320256 52000 320287 52031
+> pbot spawn sr18 320266.5 -60 52010.5 minecraft:overworld survival
+waitlog \[starter-kit\] .* kit given to sr18 30
+> clear sr18
+> effect clear sr18
+> pbot pickup sr18 off
+> zc3 craft sr18 immersiveengineering:plate_iron|immersiveengineering:plate_iron|immersiveengineering:plate_iron|minecraft:bricks|-|minecraft:bricks|minecraft:bricks|minecraft:bricks|minecraft:bricks
+> cdevtest makes creativedelight:oven
+expect verb=makes item=creativedelight:oven n=1
+sleep 1
+expect \[c3\] craft: recipe creativedelight:shaped/oven -> 1 creativedelight:oven
+reject (\[cdevtest\] .*(done=0|error=|placed=false)|\[(c3|zr30)\] (error|no player|unknown)|Unknown (item|block|block type|entity|or incomplete command)|Incorrect argument for command|That position is not loaded|No player was found|no such bot|no such item)
+
+## SQ-RC-219 | Can additives by section: salad vinegar, raw veggie salt or vinegar, raw fruit sweet or vinegar, cooked meat salt, soup salt, cookies sugar
+@group A
+@commands craft one can per section with its additive, then a salad with sugar and cooked beef with vinegar
+@pass each additive of can_parity.md "Additives per section" makes the can; sugar in a salad can and vinegar in a cooked meat can make none
+@fails tools/gen_can_types.py SECTIONS
+@from cans/canning #19
+@code tools/gen_can_types.py kubejs/data/creativedelight/kubejs/
+pace 0.4
+> forceload add 320288 52000 320319 52031
+> pbot spawn sr19b 320298.5 -60 52010.5 minecraft:overworld survival
+waitlog \[starter-kit\] .* kit given to sr19b 30
+> clear sr19b
+> effect clear sr19b
+> pbot pickup sr19b off
+> zc3 craft sr19b canned_goods:empty_can|farmersdelight:mixed_salad|farmersdelight:mixed_salad|farmersdelight:mixed_salad|farmersdelight:mixed_salad|farmersdelight:mixed_salad|vintagedelight:vinegar_jar|-|-
+> zc3 craft sr19b canned_goods:empty_can|farmersdelight:fruit_salad|farmersdelight:fruit_salad|farmersdelight:fruit_salad|farmersdelight:fruit_salad|farmersdelight:fruit_salad|vintagedelight:vinegar_jar|-|-
+> zc3 craft sr19b canned_goods:empty_can|minecraft:carrot|minecraft:carrot|vintagedelight:salt_dust|-|-|-|-|-
+> zc3 craft sr19b canned_goods:empty_can|minecraft:carrot|minecraft:carrot|vintagedelight:vinegar_jar|-|-|-|-|-
+> zc3 craft sr19b canned_goods:empty_can|minecraft:apple|minecraft:apple|minecraft:sugar|-|-|-|-|-
+> zc3 craft sr19b canned_goods:empty_can|minecraft:apple|minecraft:apple|vintagedelight:vinegar_jar|-|-|-|-|-
+> zc3 craft sr19b canned_goods:empty_can|minecraft:cooked_beef|minecraft:cooked_beef|minecraft:cooked_beef|minecraft:cooked_beef|vintagedelight:salt_dust|-|-|-
+> zc3 craft sr19b canned_goods:empty_can|farmersdelight:beef_stew|farmersdelight:beef_stew|farmersdelight:beef_stew|vintagedelight:salt_dust|-|-|-|-
+> zc3 craft sr19b canned_goods:empty_can|minecraft:cookie|minecraft:cookie|minecraft:cookie|minecraft:cookie|minecraft:cookie|minecraft:cookie|minecraft:sugar|-
+> zc3 craft sr19b canned_goods:empty_can|farmersdelight:fruit_salad|farmersdelight:fruit_salad|farmersdelight:fruit_salad|farmersdelight:fruit_salad|farmersdelight:fruit_salad|minecraft:sugar|-|-
+> zc3 craft sr19b canned_goods:empty_can|minecraft:cooked_beef|minecraft:cooked_beef|minecraft:cooked_beef|minecraft:cooked_beef|vintagedelight:vinegar_jar|-|-|-
+count \[c3\] craft: recipe creativedelight:shapeless/canned_carrot -> 1 == 2
+count \[c3\] craft: recipe creativedelight:shapeless/canned_apple -> 1 == 2
+sleep 1
+expect \[c3\] craft: recipe creativedelight:shapeless/canned_mixed_salad -> 1
+expect \[c3\] craft: recipe creativedelight:shapeless/canned_fruit_salad -> 1
+expect \[c3\] craft: recipe creativedelight:shapeless/canned_carrot -> 1
+expect \[c3\] craft: recipe creativedelight:shapeless/canned_carrot -> 1
+expect \[c3\] craft: recipe creativedelight:shapeless/canned_apple -> 1
+expect \[c3\] craft: recipe creativedelight:shapeless/canned_apple -> 1
+expect \[c3\] craft: recipe creativedelight:shapeless/canned_beef -> 1
+expect \[c3\] craft: recipe creativedelight:shapeless/canned_beef_stew_broth -> 1
+expect \[c3\] craft: recipe creativedelight:shapeless/canned_cookies_sugar -> 1
+count \[c3\] craft: no recipe == 2
+reject (\[cdevtest\] .*(done=0|error=|placed=false)|\[(c3|zr30)\] (error|no player|unknown)|Unknown (item|block|block type|entity|or incomplete command)|Incorrect argument for command|That position is not loaded|No player was found|no such bot|no such item)
+
+## SQ-RC-220 | Cherry and blueberry pie filling cans
+@group A
+@commands craft each can from 4 slices and the pie from the can and a crust
+@pass can from 4 slices; can + pie crust -> the pie
+@fails tools/gen_can_types.py pie section
+@from baking/baked-goods #13; baking/baked-goods #14
+@code kubejs/data/creativedelight/kubejs/
+pace 0.4
+> forceload add 320320 52000 320351 52031
+> pbot spawn sr20 320330.5 -60 52010.5 minecraft:overworld survival
+waitlog \[starter-kit\] .* kit given to sr20 30
+> clear sr20
+> effect clear sr20
+> pbot pickup sr20 off
+> zc3 craft sr20 canned_goods:empty_can|create_central_kitchen:cherry_pie_slice|create_central_kitchen:cherry_pie_slice|create_central_kitchen:cherry_pie_slice|create_central_kitchen:cherry_pie_slice|-|-|-|-
+> zc3 craft sr20 canned_goods:empty_can|delightful:blueberry_pie_slice|delightful:blueberry_pie_slice|delightful:blueberry_pie_slice|delightful:blueberry_pie_slice|-|-|-|-
+> zc3 craft sr20 creativedelight:canned_cherry_pie_filling|farmersdelight:pie_crust|-|-|-|-|-|-|-
+> zc3 craft sr20 creativedelight:canned_blueberry_pie_filling|farmersdelight:pie_crust|-|-|-|-|-|-|-
+sleep 1
+expect \[c3\] craft: recipe creativedelight:shapeless/canned_cherry_pie_filling -> 1
+expect \[c3\] craft: recipe creativedelight:shapeless/canned_blueberry_pie_filling -> 1
+expect \[c3\] craft: recipe \S*canned_cherry_pie_filling_pie_manual_only -> 1 create_central_kitchen:cherry_pie
+expect \[c3\] craft: recipe \S*canned_blueberry_pie_filling_pie_manual_only -> 1 delightful:blueberry_pie
+reject (\[cdevtest\] .*(done=0|error=|placed=false)|\[(c3|zr30)\] (error|no player|unknown)|Unknown (item|block|block type|entity|or incomplete command)|Incorrect argument for command|That position is not loaded|No player was found|no such bot|no such item)
+
+## SQ-FO-100 | Sugar seasons sweets only: cookies and sweet rolls take it, steak does not
+@group A
+@feature food_families
+@commands craft sugar and powdered sugar onto a cookie, sugar onto a sweet roll, sugar onto cooked beef; a bot eats a plain and a sugared cookie from 10 food and 0 saturation
+@pass sugar and powdered sugar give the food the flavor creativedelight:sugar; no recipe for beef; the sugared cookie has 2 more saturation points than the plain one
+@fails kubejs flavors.js
+@from food/seasoning #5
+@code kubejs/data/creativedelight/kubejs/
+pace 0.4
+> forceload add 320352 52000 320383 52031
+> pbot spawn sf00d 320362.5 -60 52010.5 minecraft:overworld survival
+waitlog \[starter-kit\] .* kit given to sf00d 30
+> clear sf00d
+> effect clear sf00d
+> pbot pickup sf00d off
+> zc3 craft sf00d minecraft:cookie|minecraft:sugar|-|-|-|-|-|-|-
+> zc3 craft sf00d minecraft:cookie|creativedelight:powdered_sugar|-|-|-|-|-|-|-
+> zc3 craft sf00d create:sweet_roll|minecraft:sugar|-|-|-|-|-|-|-
+> zc3 craft sf00d minecraft:cooked_beef|minecraft:sugar|-|-|-|-|-|-|-
+> gamerule naturalRegeneration false
+> pbot hunger sf00d 10 0
+> item replace entity sf00d weapon.mainhand with minecraft:cookie
+> pbot eat sf00d
+sleep 3
+> data get entity sf00d foodSaturationLevel
+sleep 0.5
+capture PLAIN sf00d has the following entity data: ([\d.]+)f
+> pbot hunger sf00d 10 0
+> item replace entity sf00d weapon.mainhand with minecraft:cookie{Flavors:["creativedelight:sugar"],FlavorFirst:"creativedelight:sugar",FlavorLast:"creativedelight:sugar"}
+> pbot eat sf00d
+sleep 3
+> data get entity sf00d foodSaturationLevel
+sleep 0.5
+capture SWEET sf00d has the following entity data: ([\d.]+)f
+shell python3 -c "print('SF100 plus %.1f ok=%s' % ({SWEET} - {PLAIN}, abs({SWEET} - {PLAIN} - 2) < 0.3))" | while IFS= read -r l; do echo "say [qshell] $l" > in.fifo; sleep 0.3; done
+sleep 1
+expect \[qshell\] SF100 .* ok=True
+sleep 1
+expect \[c3\] craft: recipe creativedelight:shapeless/flavor/sugar -> 1 minecraft:cookie nbt \{.*creativedelight:sugar
+expect \[c3\] craft: recipe creativedelight:shapeless/flavor/sugar -> 1 minecraft:cookie nbt \{.*creativedelight:sugar
+expect \[c3\] craft: recipe creativedelight:shapeless/flavor/sugar -> 1 create:sweet_roll
+count \[c3\] craft: no recipe == 1
+reject (\[cdevtest\] .*(done=0|error=|placed=false)|\[(c3|zr30)\] (error|no player|unknown)|Unknown (item|block|block type|entity|or incomplete command)|Incorrect argument for command|That position is not loaded|No player was found|no such bot|no such item)
+
+## SQ-FO-101 | Skewer food type: skewers are handheld/skewer, corn dogs plain handheld
+@group A
+@feature food_families
+@commands tagsof on four skewers and a corn dog
+@pass each skewer in creativedelight:food_type/handheld/skewer; the corn dog in food_type/handheld and not in /skewer
+@fails kubejs/data/creativedelight/kubejs/barbequesdelight/food_types.js
+@from dishes/meals #13
+@code kubejs/data/creativedelight/kubejs/barbequesdelight/food_types.js
+pace 0.4
+> forceload add 320384 52000 320415 52031
+> cdevtest tagsof farmersdelight:barbecue_stick
+> cdevtest reg item (corn_dog|corndog)
+> cdevtest tag item creativedelight:food_type/handheld/skewer
+expect id=farmersdelight:barbecue_stick item_tags=.*creativedelight:food_type/handheld/skewer
+expect food_type/handheld/skewer.* n=18
+reject food_type/handheld/skewer.*corn_?dog
+sleep 1
+reject (\[cdevtest\] .*(done=0|error=|placed=false)|\[(c3|zr30)\] (error|no player|unknown)|Unknown (item|block|block type|entity|or incomplete command)|Incorrect argument for command|That position is not loaded|No player was found|no such bot|no such item)
+
+## SQ-PO-49 | Placeholder brewing reagents: Magic Resistance, Luck, Bad Luck; the unbrewable ones stay unbrewable
+@group A
+@feature potions
+@family server/data/effects
+@commands `cdevtest potion` for each pair
+@pass thick + amethyst shard -> magic resistance; awkward + four leaf clover -> luck, + redstone -> long luck; awkward + silverfish bottle -> bad luck; no conduit power, dolphin or hero potion exists
+@fails creativecommon potion recipes
+@from potions/potions #4; potions/potions #10
+@code development/creativeCommon
+pace 0.4
+> forceload add 320416 52000 320447 52031
+> cdevtest potion minecraft:thick minecraft:amethyst_shard
+> cdevtest potion minecraft:awkward buzzier_bees:four_leaf_clover
+> cdevtest potion minecraft:luck minecraft:redstone
+> cdevtest potion minecraft:awkward buzzier_bees:silverfish_bottle
+> cdevtest reg potion (conduit_power|dolphins_grace|hero_of)
+expect ingredient=minecraft:amethyst_shard output="minecraft:potion creativecommon:magic_resistance"
+expect ingredient=buzzier_bees:four_leaf_clover output="minecraft:potion minecraft:luck"
+expect ingredient=minecraft:redstone output="minecraft:potion buzzier_bees:long_luck"
+expect ingredient=buzzier_bees:silverfish_bottle output="minecraft:potion buzzier_bees:unluck"
+expect kind=potion regex=\(conduit_power\|dolphins_grace\|hero_of\) n=0
+sleep 1
+reject (\[cdevtest\] .*(done=0|error=|placed=false)|\[(c3|zr30)\] (error|no player|unknown)|Unknown (item|block|block type|entity|or incomplete command)|Incorrect argument for command|That position is not loaded|No player was found|no such bot|no such item)
+
+## SQ-EF-68 | Fish oil gives no Oiled
+@group A
+@feature effects
+@family server/player/food
+@commands a bot drinks fish oil, its effects are read
+@pass the drink is used up and the bot has no effect named oiled
+@fails FishOilNoOiledMixin
+@from potions/effects #12
+@code development/creativeDelight
+pace 0.4
+> forceload add 320448 52000 320479 52031
+> pbot spawn se68 320458.5 -60 52010.5 minecraft:overworld survival
+waitlog \[starter-kit\] .* kit given to se68 30
+> clear se68
+> effect clear se68
+> pbot pickup se68 off
+> pbot hunger se68 10 0
+> give se68 alexsmobs:fish_oil 1
+> item replace entity se68 weapon.mainhand with alexsmobs:fish_oil
+> clear se68 minecraft:glass_bottle
+> pbot eat se68
+sleep 5
+> data get entity se68 ActiveEffects
+> data get entity se68 SelectedItem
+expect (Found no elements matching ActiveEffects|se68 has the following entity data: \[)
+expect se68 has the following entity data: \{.*id: "minecraft:glass_bottle"|Found no elements matching SelectedItem
+reject (?i)alexsmobs:oiled
+sleep 1
+reject (\[cdevtest\] .*(done=0|error=|placed=false)|\[(c3|zr30)\] (error|no player|unknown)|Unknown (item|block|block type|entity|or incomplete command)|Incorrect argument for command|That position is not loaded|No player was found|no such bot|no such item)
+
+## SQ-CD-51 | Corn Husk Bundle places like a log
+@group A
+@feature corn_delight
+@family server/blocks/farming
+@commands place it on the ground, against an east face and against a south face
+@pass axis y, x and z
+@fails HHBlocks corn_husk_bundle
+@from farming/crops #50
+@code development/creativeDelight
+pace 0.4
+> forceload add 320480 52000 320511 52031
+> setblock 320488 -60 52012 minecraft:stone
+> setblock 320488 -60 52018 minecraft:stone
+> cdevtest use 320484 -61 52012 held=hearthandharvest:corn_husk_bundle face=up stand=320484,-60,52014
+> cdevtest use 320488 -60 52012 held=hearthandharvest:corn_husk_bundle face=east stand=320491,-60,52012
+> cdevtest use 320488 -60 52018 held=hearthandharvest:corn_husk_bundle face=south stand=320488,-60,52021
+> cdevtest state 320484 -60 52012
+> cdevtest state 320489 -60 52012
+> cdevtest state 320488 -60 52019
+expect pos=320484,-60,52012 state="hearthandharvest:corn_husk_bundle\[axis=y\]"
+expect pos=320489,-60,52012 state="hearthandharvest:corn_husk_bundle\[axis=x\]"
+expect pos=320488,-60,52019 state="hearthandharvest:corn_husk_bundle\[axis=z\]"
+sleep 1
+reject (\[cdevtest\] .*(done=0|error=|placed=false)|\[(c3|zr30)\] (error|no player|unknown)|Unknown (item|block|block type|entity|or incomplete command)|Incorrect argument for command|That position is not loaded|No player was found|no such bot|no such item)
+
+## SQ-FO-102 | Salt layers grow under a standing player without a push
+@group A
+@feature salt
+@family server/player/food
+@commands a bot stands in a one layer salt block; salt dust is used on it three times
+@pass the block grows to 4 layers and the bot stays at y -60
+@fails SaltLayerBlock.getCollisionShape
+@from food/seasoning #7
+@code development/creativeDelight
+pace 0.4
+> forceload add 320512 52000 320543 52031
+> pbot spawn sf02 320522.5 -60 52010.5 minecraft:overworld survival
+waitlog \[starter-kit\] .* kit given to sf02 30
+> clear sf02
+> effect clear sf02
+> pbot pickup sf02 off
+> setblock 320520 -60 52008 vintagedelight:salt[layers=1]
+> tp sf02 320520.5 -60 52008.5
+> cdevtest use 320520 -60 52008 as=sf02 held=vintagedelight:salt_dust*4 face=up
+> cdevtest use 320520 -60 52008 as=sf02 held=vintagedelight:salt_dust*4 face=up
+> cdevtest use 320520 -60 52008 as=sf02 held=vintagedelight:salt_dust*4 face=up
+sleep 1
+> cdevtest state 320520 -60 52008
+> data get entity sf02 Pos
+expect pos=320520,-60,52008 state="vintagedelight:salt\[layers=4\]"
+expect sf02 has the following entity data: \[320520\.5d, -60\.0d, 52008\.5d\]
+sleep 1
+reject (\[cdevtest\] .*(done=0|error=|placed=false)|\[(c3|zr30)\] (error|no player|unknown)|Unknown (item|block|block type|entity|or incomplete command)|Incorrect argument for command|That position is not loaded|No player was found|no such bot|no such item)
+
+## SQ-BP-09 | Backpack skins: smithing keeps the backpack data, wrong block refused, crafting alone clears
+@group A
+@feature backpack_skins
+@family server/data/gear
+@commands `zr30 smith` on an iron backpack with contents id and color; an oak log; the storage pot; the skinned backpack alone in a grid
+@pass result is the iron backpack with the same contentsUuid and color plus CESkin; no recipe for the oak log; crafting gives it back without CESkin
+@fails creativeequipment backpackskin
+@from items/storage-and-item-loss #4, BP-01, BP-02
+@code development/creativeEquipment/src/main/java/com/SaintAlfonzo/creativeequipment/backpackskin/BackpackSkins.java
+pace 0.4
+> forceload add 320544 52000 320575 52031
+> pbot spawn sb09b 320554.5 -60 52010.5 minecraft:overworld survival
+waitlog \[starter-kit\] .* kit given to sb09b 30
+> clear sb09b
+> effect clear sb09b
+> pbot pickup sb09b off
+> zr30 smith sophisticatedbackpacks:iron_backpack{contentsUuid:[I;1,2,3,4],clothColor:255}|vinery:basket
+> zr30 smith sophisticatedbackpacks:backpack|vinery:storage_pot
+> zr30 smith sophisticatedbackpacks:backpack|minecraft:oak_log
+> zc3 craft sb09b sophisticatedbackpacks:iron_backpack{contentsUuid:[I;1,2,3,4],clothColor:255,CESkin:"vinery:basket"}|-|-|-|-|-|-|-|-
+expect smith: recipe creativeequipment:smithing/backpack_skin -> 1 sophisticatedbackpacks:iron_backpack nbt (?=.*CESkin:"vinery:basket")(?=.*contentsUuid:\[I;1,2,3,4\])(?=.*clothColor:255)
+expect smith: recipe creativeequipment:smithing/backpack_skin -> 1 sophisticatedbackpacks:backpack nbt .*CESkin:"vinery:storage_pot"
+count smith: no recipe == 1
+sleep 1
+expect \[c3\] craft: recipe creativeequipment:backpackskin/backpack_skin_clear -> 1 sophisticatedbackpacks:iron_backpack nbt \{clothColor:255,contentsUuid:\[I;1,2,3,4\]\}
+reject (\[cdevtest\] .*(done=0|error=|placed=false)|\[(c3|zr30)\] (error|no player|unknown)|Unknown (item|block|block type|entity|or incomplete command)|Incorrect argument for command|That position is not loaded|No player was found|no such bot|no such item)
+
+## SQ-CMP-112 | Every generated stack size is live
+@group A
+@feature stack_sizes
+@family server/data/pack
+@commands `zr30 stacks`: each entry of stack_sizes.json against the item's max stack size
+@pass over 1000 entries right, none wrong, none missing
+@fails kubejs/startup_scripts/changes/stack_sizes.js; tools/gen_stack_sizes.py
+@from items/stack-sizes #4
+@code kubejs/generation_scripts/stacks/stack_sizes.json
+pace 0.4
+> forceload add 320576 52000 320607 52031
+> zr30 stacks
+expect stacks: ok \d{4,} wrong 0 missing 0
+sleep 1
+reject (\[cdevtest\] .*(done=0|error=|placed=false)|\[(c3|zr30)\] (error|no player|unknown)|Unknown (item|block|block type|entity|or incomplete command)|Incorrect argument for command|That position is not loaded|No player was found|no such bot|no such item)
+
+## SQ-FBB-42 | Frostbitten Backport fetches no assets on a server
+@group A
+@feature creative_split
+@family server/load/mobs
+@commands after the boot: no frostbittenbackport_assets folder, no asset line in the log
+@pass the folder does not exist and the log names no asset build or download
+@fails client/assets only registered on the client
+@from creative-split #9
+@code development/frostbittenBackport
+pace 0.4
+> forceload add 320608 52000 320639 52031
+shell [ -e frostbittenbackport_assets ] && R=there || R=none; N=$(grep -icE "26\.4 (client jar|assets)|frostbittenbackport_assets" logs/latest.log); echo "say [qshell] FBB42 folder $R lines $N" > in.fifo
+sleep 1
+expect \[qshell\] FBB42 folder none lines 0$
+> cdevtest reg entity frostbitten
+expect kind=entity .*frostbitten
+sleep 1
+reject (\[cdevtest\] .*(done=0|error=|placed=false)|\[(c3|zr30)\] (error|no player|unknown)|Unknown (item|block|block type|entity|or incomplete command)|Incorrect argument for command|That position is not loaded|No player was found|no such bot|no such item)
+
+## SQ-CSW-251 | A mob on soul sand in the open reads the open sky, like one on stone
+@group A
+@feature creative_atmosphere
+@family server/entities/effects
+@commands temperate summer base 5.0 (freezing in the open, one level warmer under a roof); a zombie on stone, one on soul sand, one on mud, one on stone under a roof
+@pass stone, soul sand and mud: `creativeatmosphere:freezing`; under the roof: `creativeatmosphere:cold`
+@fails MobTemperature.head
+@from temperature #169, CSW-93
+@code development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/temperature/MobTemperature.java
+pace 0.4
+> forceload add 320640 52000 320671 52031
+> gamerule doDaylightCycle false
+> gamerule doWeatherCycle false
+> gamerule doMobSpawning false
+> weather clear
+> season set MID_SUMMER
+> time set noon
+shell python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeatmosphere-common.toml temperature.mobs convertTicks 72000
+shell python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeatmosphere-common.toml temperature.mobs convertExtremeTicks 72000
+shell python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeatmosphere-common.toml temperature.climate temperate "[50.0, 50.0, 50.0, 5.0, 5.0, 5.0, 50.0, 50.0, 50.0, 0.0, 0.0, 0.0]"
+> cdevreload elements
+waitlog \[cdevreload\] elements: 30
+> setblock 320644 -61 52010 minecraft:stone
+> setblock 320650 -61 52010 minecraft:soul_sand
+> setblock 320656 -61 52010 minecraft:mud
+> setblock 320664 -61 52010 minecraft:stone
+> fill 320660 -57 52006 320668 -57 52014 minecraft:stone
+> summon minecraft:zombie 320644.5 -60 52010.5 {NoAI:1b,PersistenceRequired:1b,CustomName:'"z250a"',ArmorItems:[{},{},{},{id:"minecraft:carved_pumpkin",Count:1b}]}
+> summon minecraft:zombie 320650.5 -60.125 52010.5 {NoAI:1b,PersistenceRequired:1b,CustomName:'"z250b"',ArmorItems:[{},{},{},{id:"minecraft:carved_pumpkin",Count:1b}]}
+> summon minecraft:zombie 320656.5 -60.125 52010.5 {NoAI:1b,PersistenceRequired:1b,CustomName:'"z250c"',ArmorItems:[{},{},{},{id:"minecraft:carved_pumpkin",Count:1b}]}
+> summon minecraft:zombie 320664.5 -60 52010.5 {NoAI:1b,PersistenceRequired:1b,CustomName:'"z250d"',ArmorItems:[{},{},{},{id:"minecraft:carved_pumpkin",Count:1b}]}
+> cdevtest tickwarp 400
+waitlog verb=tickwarp end=done ticks=400 300
+> data get entity @e[name=z250a,limit=1] ActiveEffects
+> data get entity @e[name=z250b,limit=1] ActiveEffects
+> data get entity @e[name=z250c,limit=1] ActiveEffects
+> data get entity @e[name=z250d,limit=1] ActiveEffects
+> elementstemp 320644 -60 52010
+sleep 1
+expect z250a has the following entity data: .*creativeatmosphere:freezing
+expect z250b has the following entity data: .*creativeatmosphere:freezing
+expect z250c has the following entity data: .*creativeatmosphere:freezing
+expect z250d has the following entity data: .*creativeatmosphere:cold
+> kill @e[type=minecraft:zombie,name=z250a]
+> kill @e[type=minecraft:zombie,name=z250b]
+> kill @e[type=minecraft:zombie,name=z250c]
+> kill @e[type=minecraft:zombie,name=z250d]
+shell python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeatmosphere-common.toml temperature.climate temperate "[50.0, 50.0, 50.0, 67.5, 67.5, 67.5, 50.0, 50.0, 50.0, 32.5, 32.5, 32.5]"
+> cdevreload elements
+sleep 1
+reject (\[cdevtest\] .*(done=0|error=|placed=false)|\[(c3|zr30)\] (error|no player|unknown)|Unknown (item|block|block type|entity|or incomplete command)|Incorrect argument for command|That position is not loaded|No player was found|no such bot|no such item)
