@@ -21,7 +21,7 @@ Row: `performance-and-server #68`. Open decisions: [plan_seed_preview_decisions.
 | SPV-10 | "build me the new visualisations without making any tool changes yet" | Pictures and this plan only | 2026-12-30 | chat 2026-12-30 |
 | SPV-11 | "what additional worldgen features can be drawn on the map, like mountain ridges, rivers/lakes/ponds, in a 'feature' mode" | Section 2.2: trial picture and list; the marks: SPV-13 | 2026-12-30 | chat 2026-12-30 |
 | SPV-12 | "draw a line fir rivers thin similar to the mountain ridge, increase the image resolution (not generation)", "thin is good" | Rivers and ridges are thin, solid, smoothed lines; the picture has 4 pixels per measured point; section 2.2 | 2026-12-30 | chat 2026-12-30 |
-| SPV-13 | "add plateaus, valleys, dunes to the features" | Everything of the trial plus these three (answers SPV-D3); dunes are marked once the pack has some (CNT-D4) | 2026-12-30 | chat 2026-12-30 |
+| SPV-13 | "add plateaus, valleys, dunes to the features" | Everything of the trial plus these three (answers SPV-D3); dunes are marked once the pack has some (CNT-23) | 2026-12-30 | chat 2026-12-30 |
 | SPV-14 | "dont use jpg" | Pictures are PNG | 2026-12-30 | chat 2026-12-30 |
 
 ## 1. What it will look like
@@ -76,7 +76,7 @@ A third view: land colored by height, with the features drawn on top. Trial: [fe
 | Craters and calderas | the biomes; Terralith digs them by the same noises | in the trial |
 | Plateaus | rough height: above 95, nearly level, from 0.15 square kilometers | in the trial, outlined |
 | Valleys without a river | rough height: the middle line of long low strips, from 400 blocks | in the trial |
-| Dunes | the rule chosen in CNT-D4 | wanted; the pack has no dunes yet |
+| Dunes | the two dune biomes of CNT-23 | wanted; the pack has no dunes yet |
 | Arches, floating islands, lava rivers near bedrock | noises and biomes in the pack's files | possible the same way, not wanted for now |
 | Cave biomes, large caves | needs the full terrain at many depths | possible, slow; for a chosen seed only |
 | Small lakes, waterfalls, springs, ravines | rolled per chunk while it generates | not from noises; needs the game to generate the chunks |

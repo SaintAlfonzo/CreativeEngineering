@@ -3,21 +3,22 @@ from seeds16 import *
 from links import label
 import heapq
 # All lengths in blocks. The knobs of the new water:
-KN=dict(lake_cell=1500,lake_p=.62,lake_r=(70,260),isle=(.3,12),isle_cell=900,isle_p=1.1,pond_high=((85,120,170),(1,3.5,6)),region=6000,few=.25,many=1.9,pond_cell=450,pond_p=.26,pond_gap=(650,1000),mouth=1900,far=3000,min_land=9,fail=4.2,give_up=.2,early=550,arm_every=1050,arm_p=.95,arm=(700,1900),arm2_p=.5,arm_lake=.35,arm_dry=.27,broken=.36,broken_dry=.6,mountain=1.9,lake_cost=.15,river_cost=.35,shore=300)
+KN=dict(lake_cell=1500,lake_p=.62,lake_r=(70,260),isle=(.3,12),isle_cell=900,isle_p=1.1,pond_high=((85,120,170),(1,3.5,6)),region=6000,few=.25,many=1.9,pond_cell=450,pond_p=.26,pond_gap=(650,1000),mouth=1000,far=3000,min_land=9,fail=6,give_up=.2,early=550,arm_every=650,arm_p=.95,arm=(700,1900),arm2_p=.5,arm_lake=.35,arm_dry=.27,broken=.36,broken_dry=.6,mountain=1.9,mouth_p=1,crowd=480,lake_cost=.15,river_cost=.35,shore=300)
 WET=[(('ocean','beach','shore'),0),(('desert','badlands','canyon','sands','mesa','volcan','caldera','yellowstone','ashen','steppe','oasis'),.06),(('savanna','shrub','arid','spires'),.3),(('peaks','cliffs','mountain','slopes','crags','scarlet'),.35),(('swamp','marsh','bog','mangrove'),1.6),(('taiga','siberian','cold','snowy','frozen','ice','glacier','winter'),1.25)]
-def base_maps(s):                             # ground with mountains, coasts and hills but no rivers; 640 x 640 at 50 blocks
-    f=f'{D}rt_{s}.npz'
+def base_maps(s,p2=0):                             # ground with mountains, coasts and hills but no rivers; 640 x 640 at 50 blocks
+    f=f'{D}rt_{s}'+(f'_{p2}' if p2 else '')+'.npz'      # p2: larger landmasses (bigger.py)
     if os.path.exists(f): z=np.load(f); return z['y'],z['b']
-    n=640; a=shape(s); g=f'{D}rr{s}'; run([f"{g} {s} -10 1,1,2,2,1,1,0,0 {SET['D']['z']} 0 0 0 0 {WB} {n} raw"]); a=np.fromfile(g,'<f4').reshape(n,n)+a; os.remove(g)
+    if p2: from bigger import shape_big
+    n=640; a=shape_big(s,p2)[0] if p2 else shape(s); g=f'{D}rr{s}'; run([f"{g} {s} -10 1,1,2,2,1,1,0,0 {SET['D']['z']} 0 0 0 0 {WB} {n} raw"]); a=np.fromfile(g,'<f4').reshape(n,n)+a; os.remove(g)
     t=level(SET['D']['p']); U=np.array(Q_ALL); F=np.searchsorted(U,a)/len(U); p=SET['D']['p']; lo=1-p; rk=np.where(a>=t,1-(1-F)/p*.568,F/lo*.432); rk=np.where(F<.0053,F,rk); c=np.interp(rk,np.linspace(0,1,len(U)),U).astype(np.float32)
-    where=f'0 0 {WB} {n}'; e0=K.Ev(s,where,f'rt{s}').fetch(['minecraft:ridge']); r=e0('tectonic:overworld/ridges'); r=np.where(r<0,-1,1)*np.maximum(abs(r),.22)          # today's river valleys taken out
-    ev=K.Ev(s,where,f'ru{s}',given={'minecraft:overworld/continents':c.ravel(),'tectonic:overworld/ridges':r.astype(np.float32)}).fetch([k for k in NAMES if k!='minecraft:ridge']); T,y=K.params(ev); b=K.biomes_fast(np.trunc(T*1e4).astype(np.float32),K.table(),n)
+    where=f'0 0 {WB} {n}'; e0=K.Ev(s,where,f'rt{s}{p2}').fetch(['minecraft:ridge']); r=e0('tectonic:overworld/ridges'); r=np.where(r<0,-1,1)*np.maximum(abs(r),.22)          # today's river valleys taken out
+    ev=K.Ev(s,where,f'ru{s}{p2}',given={'minecraft:overworld/continents':c.ravel(),'tectonic:overworld/ridges':r.astype(np.float32)}).fetch([k for k in NAMES if k!='minecraft:ridge']); T,y=K.params(ev); b=K.biomes_fast(np.trunc(T*1e4).astype(np.float32),K.table(),n)
     y=np.broadcast_to(y,n*n).reshape(n,n).astype(np.float32); np.savez(f,y=y,b=b.reshape(n,n).astype(np.uint8)); return y,b.reshape(n,n).astype(np.uint8)
 def smooth_noise(rng,n,cells):                # soft random hills, -1 to 1
     a=Image.fromarray(rng.normal(size=(cells+3,cells+3)).astype(np.float32)).resize((n,n),Image.BICUBIC); a=np.asarray(a); return a/abs(a).max()
 def reach(m,r): return morph(m.astype(np.float32),r,np.maximum)>.5
-def plan(s,kn=KN):
-    y,b=base_maps(s); n=len(y); rng=np.random.default_rng(abs(s)%2**63); N=np.array(K.table()[3]); oc=np.char.find(N[b],'ocean')>=0; low=oc|(y<60); L=label(low); A=np.bincount(L.ravel()); sea=low&(A[L]>=400); old=low&~sea; land=~sea
+def plan(s,kn=KN,p2=0):
+    y,b=base_maps(s,p2); n=len(y); rng=np.random.default_rng(abs(s)%2**63); N=np.array(K.table()[3]); oc=np.char.find(N[b],'ocean')>=0; low=oc|(y<60); L=label(low); A=np.bincount(L.ravel()); sea=low&(A[L]>=400); old=low&~sea; land=~sea
     w=np.ones(len(N)); 
     for i,q in enumerate(N):
         for ks,v in WET:
@@ -48,9 +49,12 @@ def plan(s,kn=KN):
     bend=[(smooth_noise(rng,n,WB//1500)*260+smooth_noise(rng,n,WB//600)*40).astype(np.float32) for _ in (0,1)]      # the same shift for all rivers at one place, so joins stay joined
     cost=(1+np.maximum((ys-72)/13,0)**kn['mountain'])*np.clip(wind,.3,2.4)+np.interp(dsea,(100,300,700,1500),(3.5,3,1.2,0)); cost=np.where(lake,kn['lake_cost'],cost); riv=np.zeros((n,n),int); rivers=[]; ponds=[]
     coast=land&reach(sea,STEP); NB=[(a,c,(a*a+c*c)**.5) for a in (-2,-1,0,1,2) for c in (-2,-1,0,1,2) if (a or c) and max(abs(a),abs(c))*(a*a+c*c!=5)<2 or a*a+c*c==5]; ends=[]; dry=np.zeros((n,n),bool); gi=np.mgrid[0:n,0:n]; disc=lambda p,r: (gi[0]-p[0])**2+(gi[1]-p[1])**2<(r/STEP)**2
-    fld=[-1,None]
+    RD=14; kern=np.hypot(*np.mgrid[-RD:RD+1,-RD:RD+1]).astype(np.float32); apart=np.full((n+2*RD,n+2*RD),99.,np.float32); fld=[0,None]      # distance to the nearest river in cells, kept up to date river by river
     def crowd():                               # extra cost near older rivers, more the nearer: rivers keep apart unless they join
-        if fld[0]!=len(rivers): fld[:]=[len(rivers),1.2*reach(riv>0,650)+1.8*reach(riv>0,450)+3*reach(riv>0,250)]
+        if fld[0]!=len(rivers) or fld[1] is None:
+            for q,_ in rivers[fld[0]:]:
+                for v in set(q): np.minimum(apart[v[0]:v[0]+2*RD+1,v[1]:v[1]+2*RD+1],kern,out=apart[v[0]:v[0]+2*RD+1,v[1]:v[1]+2*RD+1])
+            a=apart[RD:-RD,RD:-RD]*STEP; fld[:]=[len(rivers),1.2*(a<=kn['crowd'])+1.8*(a<=kn['crowd']*.7)+3*(a<=250)]
         return fld[1]
     order=[k for k in np.argsort(-area) if k and area[k]>=kn['min_land']]
     for k in order:
@@ -59,7 +63,7 @@ def plan(s,kn=KN):
             if any((m0[0]-e[0])**2+(m0[1]-e[1])**2<(kn['mouth']*gap/STEP)**2 for e in ends): continue
             if any((m0[0]-e[0])**2+(m0[1]-e[1])**2<(550/STEP)**2 for e in fails): continue
             gap=rng.uniform(.6,1.7)          # uneven spacing
-            if rng.random()>.88: ends.append(tuple(m0)); continue
+            if rng.random()>kn['mouth_p']: ends.append(tuple(m0)); continue
             m0=tuple(int(v) for v in m0); dist={m0:0.}; prev={}; cr=crowd(); H=[(0.,m0)]; best=None; seen=set(); far=kn['far']/STEP; lim=1e9
             while H:
                 c,p=heapq.heappop(H)
@@ -114,10 +118,7 @@ def plan(s,kn=KN):
             q=lambda p: min(((abs(a)+abs(c),(p[0]+a,p[1]+c)) for a in range(-4,5) for c in range(-4,5) if 0<=p[0]+a<n and 0<=p[1]+c<n and sea[p[0]+a,p[1]+c]),default=(0,p))[1]      # ends reach into the sea
             rivers.append(([q(m0)]+path+([q(path[-1])] if kind=='sea' else []),kind)); ends.append(m0); 
             if kind=='sea': ends.append(path[-1])
-    aw_=[-1,None]
-    def away():
-        if aw_[0]!=len(rivers): aw_[:]=[len(rivers),reach(riv>0,400)]
-        return aw_[1]
+    def away(): crowd(); return apart[RD:-RD,RD:-RD]*STEP<=400
     wide=reach(lake,550); mains=len(rivers)                          # side arms: from a river away into the land, to a lake, another river or a pond
     t=-1
     while t+1<len(rivers):                     # the arms themselves are visited too, with a lower chance
@@ -195,6 +196,9 @@ def plan(s,kn=KN):
                 if arm and near_(p[z-1])==near_(p[0]): curves.append(p[:0]); continue      # a branch does not loop back to its own river
                 p=snap(-1,p[:z]); i=i[:z]; kd='arm river' if arm else 'river'; rivers[len(curves)]=(path,kd)
         if (len(p)*12<700 or np.quantile(dsea[i[:,0],i[:,1]],.8)<=300) and not kd.startswith('arm'): p=p[:0]      # too short, or only along the coast
+        if len(p)>40:
+            i=np.clip((p/STEP).astype(int),0,n-1)
+            if sea[i[20:-20,0],i[20:-20,1]].any(): p=p[:0]      # clipped the sea on its way to a join
         curves.append(p); tree+=[p] if len(p) else []
     lp=(np.argwhere(lake)+.5)*STEP
     for k,(path,kd) in enumerate(rivers):      # the drawn dry end too: shortened until 350 blocks clear of all other water
@@ -222,6 +226,14 @@ def plan(s,kn=KN):
     for (i,j) in tries:                        # ponds keep their distance from each other, so they do not clump
         i,j=int(i),int(j); g=rng.uniform(*kn['pond_gap'])/STEP
         if not near[i,j] and not lk2[i,j] and all((i-v[0])**2+(j-v[1])**2>g*g for v in ponds): ponds.append((i,j,rng.uniform(12,38),0))
+    if len(lp):                                # last look: a pond that touches a lake goes, its river ends in the lake
+        ok=[]
+        for v in ponds:
+            c=np.array((v[0]+.5,v[1]+.5))*STEP
+            if np.hypot(*(lp-c).T).min()>v[2]+60: ok.append(v); continue
+            for k,(path,kd) in enumerate(rivers):
+                if kd.endswith('pond') and np.hypot(*(curves[k][-1]-c))<60: rivers[k]=(path,kd.replace('pond','lake'))
+        ponds=ok
     return dict(curves=curves,y=y,b=b,sea=sea,lake=lake,rivers=rivers,ponds=ponds,lakes=lakes,land=land,area=area,bend=bend)
 def curve(path,bend,k=10):                 # path of cells -> smooth line in blocks from the corner
     p=(np.array(path,float)+.5)*STEP; i=np.array(path); p=p+np.stack([bend[0][i[:,0],i[:,1]],bend[1][i[:,0],i[:,1]]],1)
@@ -230,12 +242,7 @@ def curve(path,bend,k=10):                 # path of cells -> smooth line in blo
     for _ in range(3): a=p[:-1]*.75+p[1:]*.25; b=p[:-1]*.25+p[1:]*.75; p=np.concatenate([p[:1],np.stack([a,b],1).reshape(-1,2),p[-1:]])
     return p
 if __name__=='__main__':
-    t=time.time(); SD=[int(v) for v in open(D+'seeds16.txt').read().split()]; pickd=[SD[i] for i in (8,5,0,12)]
-    with Pool(4) as P: R=P.map(plan,pickd,chunksize=1)
-    import pickle; pickle.dump((pickd,R),open(D+'route.pkl','wb'))
-    from collections import Counter
-    for r in R:                            # high ground on the way: a deep gorge or a tunnel
-        h=np.concatenate([[r['y'][p] for p in q if not r['lake'][p]] for q,_ in r['rivers']]); print('river line under ground over 80 / 100 / 140: %.2f %.2f %.2f'%tuple((h>v).mean() for v in (80,100,140)))
-    for s,r in zip(pickd,R):
-        kd=Counter(k for _,k in r['rivers']); ln=[len(p)*STEP*1.15 for p,_ in r['rivers']]; la=r['land'].sum()*(STEP/1000)**2; print(SD.index(s)+1,dict(kd),'lakes',len(r['lakes']),'ponds',len(r['ponds']),'length km %.0f, longest %.1f, per km2 land %.2f'%(sum(ln)/1e3,max(ln)/1e3,sum(ln)/1e3/la))
-    print('%.0f s'%(time.time()-t))
+    import pickle; from collections import Counter; t=time.time(); rd=lambda f: [int(v) for v in open(D+f).read().split()]; SD=rd('seeds16.txt'); kn=dict(KN,**eval('dict(%s)'%os.environ.get('KNOBS',''))); out=os.environ.get('OUT_PKL','route.pkl')
+    J=[(SD[i],0) for i in (8,5,0,12)] if len(sys.argv)<2 else [(s,p) for s in rd('seeds_new4.txt') for p in (0,)] if sys.argv[1]=='new' else [(s,p) for s in rd('seeds_new4.txt')[:2] for p in (.68,.84)]
+    with Pool(int(os.environ.get('PROCS',4))) as P: R=P.starmap(plan,[(s,kn,p) for s,p in J],chunksize=1)
+    pickle.dump(([s for s,_ in J],R,[p for _,p in J]),open(D+out,'wb')); print('%s: %.0f s'%(out,time.time()-t))
