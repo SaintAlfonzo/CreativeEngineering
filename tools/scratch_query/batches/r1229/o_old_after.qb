@@ -44,9 +44,9 @@ expect verb=state pos=332027,-60,31004 state="?lightmanscurrency:shelf_2x2_oak\[
 > cdevtest state 332031 -60 31004
 expect verb=state pos=332031,-60,31004 state="?lightmanscurrency:bookshelf_trader_oak\[
 > cdevtest state 332003 -60 31010
-expect verb=state pos=332003,-60,31010 state="?lightmanscurrency:auction_stand_oak\[
+expect verb=state pos=332003,-60,31010 state="?lightmanscurrency:auction_stand_oak\b
 > cdevtest state 332007 -60 31010
-expect verb=state pos=332007,-60,31010 state="?lightmanscurrency:auction_stand_oak\[
+expect verb=state pos=332007,-60,31010 state="?lightmanscurrency:auction_stand_oak\b
 > cdevtest inv 332003 -60 31016
 expect verb=inv slot=0 item="?lightmanscurrency:shelf_oak(\{[^}]*\})?\*5\b
 expect verb=inv slot=1 item="?lightmanscurrency:card_display_oak_yellow(\{[^}]*\})?\*3\b

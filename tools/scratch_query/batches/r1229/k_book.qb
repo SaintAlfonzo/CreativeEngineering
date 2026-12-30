@@ -66,8 +66,8 @@ do [{"click_widget": "Creative Atmosphere"}, {"wait": "screen:GuiBookEntry"}, {"
 shot entry
 do [{"scroll": -1}, {"wait": 10}]
 shot entry_next
-# a page turn is a step of its own in the history of Patchouli
-do [{"press": "backspace"}, {"wait": 5}, {"press": "backspace"}, {"wait": 5}, {"press": "backspace"}, {"wait": 5}, {"assert_screen": "GuiBookLanding"}, {"screen": "close"}, {"wait": 5}]
+# the search field of a family page takes the backspace key, so the Back arrow is clicked
+do [{"click_widget": "Back"}, {"wait": 5}, {"click_widget": "Back"}, {"wait": 5}, {"assert_screen": "GuiBookLanding"}, {"screen": "close"}, {"wait": 5}]
 > execute in minecraft:the_nether run tp @s 0.5 100 0.5 0 0
 do {"wait": "chunks"}
 sleep 3
@@ -80,7 +80,7 @@ do [{"widgets": true, "expect": "\"The Nether\"", "reject": "\"(The End|Disabled
 shot landing_nether
 do [{"click_widget": "The Nether"}, {"wait": "screen:GuiBookCategory"}, {"wait": 10}, {"click_widget": "Vanilla"}, {"wait": "screen:GuiBookEntry"}, {"wait": 10}]
 shot nether_entry
-do [{"press": "backspace"}, {"wait": 5}, {"press": "backspace"}, {"wait": 5}, {"assert_screen": "GuiBookLanding"}, {"screen": "close"}, {"wait": 5}]
+do [{"click_widget": "Back"}, {"wait": 5}, {"click_widget": "Back"}, {"wait": 5}, {"assert_screen": "GuiBookLanding"}, {"screen": "close"}, {"wait": 5}]
 > clear @s
 do {"macro": "clean_shot_end"}
 look landing: the text fits above the icons, 17 icons in rows of four, none past the page edge, no missing icon; family: the description and the list of mods, nothing cut off
@@ -120,7 +120,7 @@ do {"widgets": true, "expect": "\"Disabled tips\""}
 shell python3 "$INST/tools/scratch_query/qrun.py" toml config/creativecompat-common.toml vine_shearing enabled true
 sleep 4
 do {"widgets": true, "reject": "\"Disabled tips\""}
-do [{"press": "backspace"}, {"wait": 5}, {"press": "backspace"}, {"wait": 5}, {"assert_screen": "GuiBookLanding"}, {"screen": "close"}, {"wait": 5}]
+do [{"assert_screen": "GuiBookLanding"}, {"screen": "close"}, {"wait": 5}]
 > clear @s
 do {"macro": "clean_shot_end"}
 shell python3 "$INST/tools/scratch_query/qrun.py" toml config/creativecompat-common.toml vine_shearing enabled true; python3 "$INST/tools/scratch_query/qrun.py" toml config/creativecommon-client.toml tip_book showDisabled true
@@ -149,8 +149,8 @@ shot after_f3t
 do {"wait": 200}
 do [{"assert_screen": "GuiBookEntry"}, {"screen_info": true, "expect": "Vanilla"}]
 shot after_reload
-do [{"press": "backspace"}, {"wait": 5}, {"assert_screen": "GuiBookCategory"}, {"screen_info": true, "expect": "Animals and Pets"}]
-do [{"press": "backspace"}, {"wait": 5}, {"press": "backspace"}, {"wait": 5}, {"assert_screen": "GuiBookLanding"}, {"screen": "close"}, {"wait": 5}]
+do [{"click_widget": "Back"}, {"wait": 5}, {"assert_screen": "GuiBookCategory"}, {"screen_info": true, "expect": "Animals and Pets"}]
+do [{"click_widget": "Back"}, {"wait": 5}, {"assert_screen": "GuiBookLanding"}, {"screen": "close"}, {"wait": 5}]
 > clear @s
 do {"macro": "clean_shot_end"}
 look before, after_f3t and after_reload show the same two tips
@@ -178,7 +178,7 @@ do [{"screen": "close"}, {"wait": 3}, {"screen": "inventory"}, {"wait": 10}]
 do {"jei_search": "Canned Banana Bread", "expect": "n 0"}
 do {"jei_search": "Canned Cantaloupe Bread", "expect": "n 0"}
 do {"jei_search": "Canned Cauliflower Bread", "expect": "n 0"}
-do {"jei_search": "Canned Cornbread", "expect": "n 1 first canned_goods:canned_cornbread_stuffing"}
+do {"jei_search": "Canned Cornbread", "expect": "n 1 first creativedelight:canned_cornbread_stuffing"}
 do {"jei_search": "Canned Garlic Bread", "expect": "n 0"}
 do {"jei_search": "Canned Honey Bread", "expect": "n 0"}
 do {"jei_search": "Canned Sourdough", "expect": "n 0"}

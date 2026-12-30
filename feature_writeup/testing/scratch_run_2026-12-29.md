@@ -65,3 +65,15 @@ Step 8 of [plan_1.4.0_leftovers.md](../plan_1.4.0_leftovers.md), authorized by t
   turned up again), LB-27 (the click outside the menu landed on JEI's side).
 - JC-36 moved to the paired launch: operators see creative items in JEI on purpose, and the player of a single-player capture is always one.
 - LTP-70 stays with live play: villagers summoned without data are babies.
+- 01:28 title pictures (K3 to K6): CMP-108 to CMP-111 checks pass, four different pictures of the pack in four starts, the End one never before the End was visited.
+- 01:35 fog (K2): only the Nether wastes shot has a long view. BF-FIX CMP-107: the probe stepped over thin walls and kept the biome under the player, not the one asked for; rerun
+  after boot Z.
+- 01:41 pair again (P2): LB-27 PASS, the copy and the dropped box both hold 2 apples and 1 bread; JC-36 PASS, creative yes, operator yes, survival without operator rights no.
+- 01:49 client again (K2): eight corrected rows run clean. BF-FIX LTP-66 to LTP-68: the search field of a family page in Patchouli takes the backspace key, so the Back arrow is clicked;
+  they run once more with the fog.
+- 01:50 O1 refused to start, a game process this run did not start was up; the scripts wait now.
+- 01:57 old world (O1, O2): SWP-37, SWP-39, SWP-40 PASS; SWP-38 PASS by reading, only its pattern was wrong (auction stands have no properties): shelves, displays, stands and
+  traders are oak and stocked, no old id in the trader file, the can keeps 3 servings.
+- BR-113 PASS, every marked block has its new speed; LTP-49 PASS, sawdust composts.
+- 01:59 boot Z: the server stops before "Done (" with Forge's line about `create_gravity` and Creative Atmosphere's reason; the copied jar is deleted.
+- 02:11 client (K3): LTP-66 to LTP-68 and CP-39 run clean. CMP-107: open views in four biomes, no seam seen; none found in the crimson forest.

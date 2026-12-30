@@ -776,7 +776,7 @@ The covered/uncovered split comes from bytecode, not a running JEI. A few looks 
 
 Rows of scratch run r1229 ([README](../tools/scratch_query/batches/r1229/README.md): boots and setup). Each line names its batch.
 
-- [ ] **JC-36:** ([k_client.qb](../tools/scratch_query/batches/r1229/k_client.qb)) Creative Energy is in JEI in creative and not in survival. Expected: listed in creative only.
+- [x] **JC-36:** ([p_pair.qb](../tools/scratch_query/batches/r1229/p_pair.qb)) The Creative Generator is in JEI in creative and for operators, not in survival. Expected: listed, listed, not listed. *2026-12-30 scratch server PASSED (r1229).*
 - [ ] **JC-37:** ([k_client.qb](../tools/scratch_query/batches/r1229/k_client.qb)) JEI: Salt Dust melting rows, Salt Lick note, Shrimp Fried Rice, Bread with Jam, no Mulberry Bread, the huge mushroom blocks. Expected: the old Mulberry Bread is not listed; LOOK: as the look lines say.
 
 ## 8. History

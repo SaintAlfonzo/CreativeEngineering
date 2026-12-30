@@ -19,7 +19,7 @@
 //   /zct size TAG LABEL             hitbox and eye height
 //   /zct tries DIM X Z R N FEATURE LABEL [mixed|pure]   (mixed: chunks of river and land, pure: river only) N runs of the placement rules of a placed feature (not the plant) from the chunks
 //                                   within R chunks of block X Z: "tries LABEL river=N passed=N per_1000=N", chunks whose middle is a river
-//   /zct vista NAME                 moves NAME, a spectator, to the loaded spot within 24 blocks with the longest free view
+//   /zct vista NAME [BIOME]         moves NAME, a spectator, to the loaded spot within 36 blocks with the longest free view
 //   /zct farfog on|off              [fog] netherFarTerrainFog in memory (read when the Nether is entered)
 //   /zct cmds NAME CMD ...          which commands NAME may use
 (() => {
@@ -235,27 +235,35 @@
 		})
 	}
 
-	function vista(p) {
+	// blocks free of anything along one line from the eye, up to 100; the first 8 in single steps, so a thin wall in front counts
+	function freeLine(level, x, y, z, yaw, drop) {
+		var a = yaw * Math.PI / 180, sx = -Math.sin(a), sz = Math.cos(a), far = 0
+		for (var d = 1; d <= 100; d += d < 8 ? 1 : 2) {
+			var at = new $TPos(Math.floor(x + sx * d), Math.floor(y - drop * d), Math.floor(z + sz * d))
+			if (!level.isLoaded(at) || !level.getBlockState(at).isAir()) break
+			far = d
+		}
+		return far
+	}
+	function vista(p, want) {
 		var level = p.level, best = null, at = p.blockPosition()
-		var biome = String(level.getBiome(at).unwrapKey().get().location())
-		for (var dx = -24; dx <= 24; dx += 12) for (var dz = -24; dz <= 24; dz += 12) for (var y = 40; y <= 100; y += 12) {
+		var biome = want || String(level.getBiome(at).unwrapKey().get().location())
+		for (var dx = -36; dx <= 36; dx += 12) for (var dz = -36; dz <= 36; dz += 12) for (var y = 40; y <= 100; y += 12) {
 			var pos = new $TPos(at.getX() + dx, y, at.getZ() + dz)
 			if (!level.isLoaded(pos) || !level.getBlockState(pos).isAir() || String(level.getBiome(pos).unwrapKey().get().location()) != biome) continue
-			var eye = new $TVec(pos.getX() + 0.5, y + 0.5, pos.getZ() + 0.5)
-			for (var yaw = 0; yaw < 360; yaw += 15) {
+			var ex = pos.getX() + 0.5, ey = y + 0.5, ez = pos.getZ() + 0.5
+			for (var yaw = 0; yaw < 360; yaw += 30) {
 				// own steps instead of level.clip: a clip called from here ran on without an end and generated chunks
-				var a = yaw * Math.PI / 180, sx = -Math.sin(a) * 2, sz = Math.cos(a) * 2, far = 0
-				for (var n = 1; n <= 50; n++) {
-					var at2 = new $TPos(Math.floor(pos.getX() + 0.5 + sx * n), Math.floor(y + 0.5 - 0.16 * n), Math.floor(pos.getZ() + 0.5 + sz * n))
-					if (!level.isLoaded(at2) || !level.getBlockState(at2).isAir()) break
-					far = n * 2
-				}
-				if (best == null || far > best.far) best = { far: far, eye: eye, yaw: yaw }
+				var mid = freeLine(level, ex, ey, ez, yaw, 0.04)
+				if (best != null && mid * 3 <= best.sum) continue
+				var sum = mid + Math.min(mid, freeLine(level, ex, ey, ez, yaw - 20, 0.04)) + Math.min(mid, freeLine(level, ex, ey, ez, yaw + 20, 0.04))
+				if (best == null || sum > best.sum) best = { sum: sum, far: mid, x: ex, y: ey, z: ez, yaw: yaw }
 			}
 		}
 		if (best == null) { out('vista none biome=' + biome); return }
-		p.server.runCommandSilent('execute as ' + p.getGameProfile().getName() + ' at @s run tp @s ' + best.eye.x() + ' ' + (best.eye.y() - 1.62).toFixed(2) + ' ' + best.eye.z() + ' ' + best.yaw + ' 2')
-		out('vista biome=' + biome + ' free=' + best.far.toFixed(0) + ' at=' + best.eye.x() + ',' + (best.eye.y() - 1.62).toFixed(2) + ',' + best.eye.z() + ' yaw=' + best.yaw)
+		var feet = (best.y - 1.62).toFixed(2)
+		p.server.runCommandSilent('execute as ' + p.getGameProfile().getName() + ' at @s run tp @s ' + best.x + ' ' + feet + ' ' + best.z + ' ' + best.yaw + ' 2')
+		out('vista biome=' + biome + ' free=' + best.far.toFixed(0) + ' sum=' + best.sum.toFixed(0) + ' at=' + best.x + ',' + feet + ',' + best.z + ' yaw=' + best.yaw)
 	}
 
 	function tries(server, a) {
@@ -348,7 +356,7 @@
 				return
 			}
 			case 'tries': tries(server, a); return
-			case 'vista': vista(player(server, a[1])); return
+			case 'vista': vista(player(server, a[1]), a[2]); return
 			case 'farfog': Java.loadClass('com.SaintAlfonzo.creativecompat.CompatConfig').FOG.netherFarTerrainFog.set(a[1] == 'on'); out('farfog ' + a[1]); return
 			case 'cmds': {
 				var source = player(server, a[1]).createCommandSourceStack(), root = server.getCommands().getDispatcher().getRoot()
