@@ -515,6 +515,11 @@ whose proxy may drop login messages.
 | R80 | D50 "use the version folders, keep newest 3 versions on the site" | One GitHub site with a folder per version; the server names the folder it runs. Players keep our patched AutoModpack jar until it can do this itself (narrows R56) | 2026-12-29 | chat 2026-12-29 |
 | R81 | D51 "use the version folders, keep newest 3 versions on the site" | Publishing keeps the newest 3 versions and removes older ones with the files only they used | 2026-12-29 | chat 2026-12-29 |
 | R82 | "id like to test amps defaul secure invite this test as well" | `/automodpack invite` on the test server joins the in-game tests, with the throwaway key only (design_server_updates.md section 8, tests 6 and 7); the real key stays off the server | 2026-12-29 | chat 2026-12-29 |
+| R83 | "existing world settings skip is fine, this is a one time issue and i will manually tweaks whats needs to be" | Setup keeps skipping the world's config files when no world is there; the owner adjusts the moved world by hand | 2026-12-30 | chat 2026-12-30 |
+| R84 | "memory should be 6gb on clients. server memory shouldnt be touched, resource options are optimized for the current machine" | Starter zip stays at 6 GB. The real server setup writes no memory value of its own; the owner carries memory and Java options over from the present server | 2026-12-30 | chat 2026-12-30 |
+| R85 | "clearing the test site will be a first step in publishing the 1.4.0 pack to to github, and all test versions will be removed" | First step of the 1.4.0 publish: every test version, test file and test starter zip leaves the site | 2026-12-30 | chat 2026-12-30 |
+| R86 | "use the custom built start script, and strip down the server of files it doesnt need or systems it doesnt use (give me a breakdown first)" | `start.sh` / `start.bat` are the only start scripts of a new server. What else leaves the server list waits for the owner's answer to the breakdown | 2026-12-30 | chat 2026-12-30 |
+| R87 | "the 1.4.0 finished decision will come after 1.4.0+ testing" | 1.4.0 is staged and published only after the owner says so, after the 1.4.0+ tests (adds to R42) | 2026-12-30 | chat 2026-12-30 |
 
 ## Order
 
