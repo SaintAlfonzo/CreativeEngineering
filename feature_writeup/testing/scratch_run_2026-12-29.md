@@ -51,3 +51,10 @@ Step 8 of [plan_1.4.0_leftovers.md](../plan_1.4.0_leftovers.md), authorized by t
 - LTP-29 and the hands of LTP-48 need a client: new rows LTP-69 and LTP-70 (K1).
 - BF-FIX CP-35 (health read before the heal), ATM-85 (husks not frozen this time: 1 and 4), LTP-23 (caviar is `salmon_eggs`), LTP-36 (the shulker box goes to the hand), LTP-39 (the
   cow died of the spikes), LTP-41 (dirt may turn to grass), LTP-46 (limit 260), LTP-51 (zombies ignore invulnerable villagers), LTP-54 (the second fruit waits 10 game minutes).
+- 2026-12-30 00:36 reruns done with new bot names (a returning bot gets no starter kit, so its row waits 30 s and fails): all corrected rows PASS. EDL-33 judged PASS from the raw orbs:
+  4 x 80 + 180 = 500 experience, one egg after each of five dragons. ATM-85 judged PASS: each husk is either frozen or not, both damages are right.
+- Finding `misc-gameplay #21`: the first dragon of a world also gives 500, not 12,000, because YUNG's Better End Island leaves the killed flag on. Older than this work.
+- LTP-51: a head on a fence does not stop a zombie with a target (Quark's flee goal ranks below the attack) -> false tip number 11.
+- LTP-58: a cart leaves dreamwood logs on the far side but no longer floats: stone behind them stops it.
+- Owner marks for the block speed outliers built (plan L48): BR-113 joins boot O2, with LTP-49 (sawdust).
+- 00:41 server A2 down; Creative Delight and Creative Atmosphere built.

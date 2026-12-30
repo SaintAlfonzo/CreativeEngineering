@@ -1406,10 +1406,10 @@ expect verb=state pos=311316,-59,42004 state="?minecraft:soul_fire
 > fill 311312 -61 42000 311343 -61 42031 minecraft:grass_block
 reject (\[cdevtest\] .*(done=0|error=|placed=false)|Unknown (item|block|block type|entity|or incomplete command)|Incorrect argument for command|That position is not loaded|No player was found|no such bot|no such item)
 
-## LTP-51 | A head on a fence keeps hostile mobs 5 blocks away
+## LTP-51 | A head on a fence does not hold a zombie that chases a villager
 @group A
 @commands night; two villagers without AI in open ground, one beside a fence with a skeleton skull a bot put there, one without; a zombie 11 blocks from each, 30 s
-@pass the zombie of the bare villager reaches it (within 3 blocks), the other stays at least 4 blocks from the head
+@pass the zombie of the bare villager reaches it (within 3 blocks), so does the one at the head: the head only turns away mobs without a target (tip is wrong)
 @fails quark Skull Pikes, Pike Range 5; both zombies stay away: they had no target (setup)
 @from interface #46; tips creativecompat:put_a_creeper_skeleton_or_zombie_head_on_a
 @family server/entities/mobs
@@ -1441,7 +1441,7 @@ sleep 5
 > execute positioned 311386.5 -60 42006.5 if entity @e[tag=l270b,distance=..3] run say LTP-51 bare villager reached
 end
 expect LTP-51 bare villager reached
-reject LTP-51 inside the pike range
+expect LTP-51 inside the pike range
 > time set noon
 > pbot remove l270
 > kill @e[type=!minecraft:player,x=311360,y=-64,z=42000,dx=31,dy=40,dz=31]

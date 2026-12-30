@@ -269,7 +269,7 @@ creativecompat:you_can_place_a_sponge_straight_onto_water,You can place a sponge
 creativecompat:mud_brick_lattices_hold_water_without,Mud brick lattices hold water without spilling it,server,LTP-42
 creativecompat:land_on_a_feather_block_to_take_no_fall,Land on a feather block to take no fall damage,server,LTP-44
 creativecompat:light_crying_obsidian_for_a_soul_fire_that,Light crying obsidian for a soul fire that never goes out,server,LTP-50
-creativecompat:put_a_creeper_skeleton_or_zombie_head_on_a,"creeper, skeleton, zombie head on a fence keeps hostiles 5 blocks off",server,LTP-51
+creativecompat:put_a_creeper_skeleton_or_zombie_head_on_a,"creeper, skeleton, zombie head on a fence keeps hostiles 5 blocks off",false,only for mobs without a target: Quark's flee goal (priority 3) never interrupts an attack (zombies 2); a chasing zombie stood under the head for 30 s (LTP-51 2026-12-30)
 creativecompat:dye_item_frames_quivers_books_lunchboxes_and,"frames, quivers, books, lunchboxes, goggles dye in the grid like leather",data,code or config: Quark dyeable item frames; LunchboxDyeRecipe; dyeing.md 2
 creativecompat:a_sleeping_bag_skips_the_night_without,A sleeping bag skips the night without moving your spawn point,server,LTP-52
 creativecompat:a_natures_compass_guides_you_to_any_biome,A nature's compass guides you to any biome,live,its screen; code or config: kubejs/exported/recipes (2026-12-27): nature's compass from saplings and a terrasteel ingot

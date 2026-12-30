@@ -15,7 +15,7 @@ BlockEvents.modification(e => {
 		})
 	})
 
-	// Outliers the owner marked 2026-12-30 (feature_writeup/todo/leftovers_1_4_0/blockrunner_outliers.md, blockrunner.md 3.5):
+	// Grip and jump of single blocks brought back in line (feature_writeup/todo/leftovers_1_4_0/blockrunner_outliers.md, blockrunner.md 3.5):
 	// the block's own grip goes back to its look-alikes', the tier gives the speed.
 	var item = global.item
 	var friction = (ids, value) => ids.forEach(id => e.modify(id, block => { block.setFriction(value) }))

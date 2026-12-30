@@ -76,7 +76,7 @@ ServerEvents.tags('block', e => {
 	t.addMatching(e, runner.concrete, [
 		item.t_concrete, 'immersiveengineering:*concrete*', 'engineersdecor:*rebar_concrete*',
 		'immersiveengineering:*hempcrete*', 'dustrial_decor:*cinder*',
-		'pneumaticcraft:smooth_plastic_brick_*',   // "Great for running on!" (owner, 2026-12-30)
+		'pneumaticcraft:smooth_plastic_brick_*',   // "Great for running on!"
 	])
 
 	t.addMatching(e, runner.slippery, [
@@ -84,7 +84,7 @@ ServerEvents.tags('block', e => {
 		item.thin_ice,
 		// Frostbitten's packed ice brick shapes walk like its packed ice bricks (#minecraft:ice) (SQ-BRA-03)
 		item.packed_ice_brick_slab, item.packed_ice_brick_stairs, item.packed_ice_brick_wall,
-		// blocks that slide by their own friction (owner, 2026-12-30)
+		// blocks that slide by their own friction
 		item.crystallized_honey_block, '/^philipsruins:frozen_(dark_prismarine|prismarine|prismarine_bricks|sea_lantern)$/',
 	])
 

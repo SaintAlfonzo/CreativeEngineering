@@ -474,7 +474,7 @@ Drafted rows, linted and dry-run only; none has run. Boot groups, setup and rigs
 
 Rows of scratch run r1229 ([README](../tools/scratch_query/batches/r1229/README.md): boots and setup). Each line names its batch.
 
-- [ ] **EDL-33:** ([a_mixins.qb](../tools/scratch_query/batches/r1229/a_mixins.qb)) Dragon egg after every kill: first dragon, a respawned second with the egg taken, a third with the egg left. Expected: one egg on the exit portal after each death, also after the third, whose egg found the old one there; no egg as an item; the second and third dragon leave about 500 experience, never 12000; PreviouslyKilled still true.
+- [x] **EDL-33:** ([a_mixins.qb](../tools/scratch_query/batches/r1229/a_mixins.qb)) Dragon egg after every kill: first dragon, a respawned second with the egg taken, a third with the egg left. Expected: one egg on the exit portal after each death, also after the third, whose egg found the old one there; no egg as an item; the second and third dragon leave about 500 experience, never 12000; PreviouslyKilled still true. *2026-12-30 scratch server PASSED (r1229).*
 - [x] **EDL-34:** ([b_server.qb](../tools/scratch_query/batches/r1229/b_server.qb)) Either dragon egg cut with a Nether Star on a cutting board: Liquid Dragon Egg and Half Dragon Egg Shell. Expected: both items from both eggs. *2026-12-29 scratch server PASSED (r1229).*
 
 ## Owner note (scratchpad 2026-11-13, not built)

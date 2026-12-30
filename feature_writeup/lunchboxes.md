@@ -210,7 +210,7 @@ Rows of scratch run r1229 ([README](../tools/scratch_query/batches/r1229/README.
 - [ ] **LB-26:** ([p_pair.qb](../tools/scratch_query/batches/r1229/p_pair.qb)) The same with a named, dyed box in random order: food, name, color and order stay. Expected: before and after the server has the food, the name Red Box, color 11546150 and the order random.
 - [ ] **LB-27:** ([p_pair.qb](../tools/scratch_query/batches/r1229/p_pair.qb)) A box copied with the middle button and one dropped from the creative menu each hold the food. Expected: the server has two boxes with 2 apples and 1 bread each; the dropped one lies there with the same food.
 - [ ] **LB-28:** ([p_pair.qb](../tools/scratch_query/batches/r1229/p_pair.qb)) Survival: a filled box moved in the inventory and through a chest is unchanged and never doubled. Expected: the food is the same after each step, one box in all.
-- [ ] **LB-29:** ([b_server.qb](../tools/scratch_query/batches/r1229/b_server.qb)) An ancient fruit can in a lunchbox: eaten from the box it gives its experience once. Expected: 10 points after the first bite, 20 after the second.
+- [x] **LB-29:** ([b_server.qb](../tools/scratch_query/batches/r1229/b_server.qb)) An ancient fruit can in a lunchbox: eaten from the box it gives its experience once. Expected: 10 points after the first bite, 20 after the second. *2026-12-30 scratch server PASSED (r1229).*
 
 ## 8. History
 

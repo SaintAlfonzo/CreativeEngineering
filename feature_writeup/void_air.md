@@ -77,9 +77,9 @@ Headless: `bash tools/test_void_air.sh` (rule lines, places, countdown, bubble c
 In game, in survival:
 
 - [x] **VOID-01 Nether roof:** stand on the roof, no gear -> void bubbles run down in 30 s, then half a heart every 2 s to death; the message names the void. One block under the roof the bar refills. *2026-12-29 scratch server PASSED (r1229).*
-- [ ] **VOID-02 Overworld fall:** dig through the bottom and fall -> bubbles start below the world and go on after the return to the top, until the landing; then the air refills.
-- [ ] **VOID-03 End:** enter the End, no gear -> 45 s of bubbles on the island, then 1 heart every 3 s; the same in an End city.
-- [ ] **VOID-04 End void:** fall off an island -> no void damage above Y 0, 2 hearts a hit below it.
+- [x] **VOID-02 Overworld fall:** dig through the bottom and fall -> bubbles start below the world and go on after the return to the top, until the landing; then the air refills. *2026-12-30 scratch server PASSED (r1229).*
+- [x] **VOID-03 End:** enter the End, no gear -> 45 s of bubbles on the island, then 1 heart every 3 s; the same in an End city. *2026-12-30 scratch server PASSED (r1229).*
+- [x] **VOID-04 End void:** fall off an island -> no void damage above Y 0, 2 hearts a hit below it. *2026-12-30 scratch server PASSED (r1229).*
 - [x] **VOID-05 Create gear:** diving helmet and filled backtank in the End -> no loss of air, Create's timer shows, the tank drops 1 a second; empty tank, or either piece alone -> bubbles run down. *2026-12-29 scratch server PASSED (r1229).*
 - [ ] **VOID-06 PneumaticCraft:** pneumatic helmet with scuba upgrade and pressure in the End -> the bar drops to half, then refills from the pressure; no damage.
 - [x] **VOID-07 Potions:** Water Breathing in the End -> no protection. *2026-12-29 scratch server PASSED (r1229).*

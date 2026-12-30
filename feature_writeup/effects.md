@@ -1054,7 +1054,7 @@ Drafted rows, linted and dry-run only; none has run. Boot groups, setup and rigs
 Rows of scratch run r1229 ([README](../tools/scratch_query/batches/r1229/README.md): boots and setup). Each line names its batch.
 
 - [x] **EF-65:** ([b_server.qb](../tools/scratch_query/batches/r1229/b_server.qb)) Magnet reaches 5 blocks, 6 at level II. Expected: level I leaves it, level II brings it into the inventory. *2026-12-29 scratch server PASSED (r1229).*
-- [ ] **EF-66:** ([b_server.qb](../tools/scratch_query/batches/r1229/b_server.qb)) Experience effect: a 10-point orb gives 10, 15 and 20 points. Expected: total 10, 25, 45.
+- [x] **EF-66:** ([b_server.qb](../tools/scratch_query/batches/r1229/b_server.qb)) Experience effect: a 10-point orb gives 10, 15 and 20 points. Expected: total 10, 25, 45. *2026-12-30 scratch server PASSED (r1229).*
 - [ ] **EF-67:** ([k_client.qb](../tools/scratch_query/batches/r1229/k_client.qb)) JEED: the hazard cans are listed under Poison. Expected: LOOK: the can is on the Poison page.
 
 ## 9. History

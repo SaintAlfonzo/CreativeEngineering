@@ -376,7 +376,7 @@ PhantomWing confirmed MIT for the Forge builds and welcomed the port. Effects:
 
 Rows of scratch run r1229 ([README](../tools/scratch_query/batches/r1229/README.md): boots and setup). Each line names its batch.
 
-- [ ] **RD-49:** ([b_server.qb](../tools/scratch_query/batches/r1229/b_server.qb)) Bell pepper seeds: 1% of ancient city, sky village and balloon chests. Expected: 25 to 85 seeds in each (50 expected; 150 at the old share of 3%).
+- [x] **RD-49:** ([b_server.qb](../tools/scratch_query/batches/r1229/b_server.qb)) Bell pepper seeds: 1% of ancient city, sky village and balloon chests. Expected: 25 to 85 seeds in each (50 expected; 150 at the old share of 3%). *2026-12-30 scratch server PASSED (r1229).*
 
 ## History
 
