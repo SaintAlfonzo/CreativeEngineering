@@ -31,20 +31,26 @@ All 2026-12-30, owner, in the coordinator session (AskUserQuestion).
 | M13 | Testing: "Faulted and skipped, Close passed rows" | Both in. The hand-play checklist is not |
 | M14 | Older rows: "Small fixes, food builts moves to food additions, textures does too" | Small fixes in; the food builds and the named textures move to `food_additions` |
 | M15 | "cactus damage is lowered by cold" (chat) | Cactus damage joins the whitelist of M7 |
+| M16 | FF2: "pin to sacks and crates, ideally as many sack and crate parity as possible, a unifeid golden crate texture could be used to cover any without a texture made yet" | Pinned to the crates and sacks update |
+| M17 | CD1: "Decide during porting" | Pinned to the mod porting update |
+| M18 | Harvestable: "integrate all berries and fruiting vines to have partial harvestability at 2nd to last stage, make it clear in wthit that its a partial harvest with less yield"; yield: "about half, pinned to food additions" | `wthit #25` and tip CT-121 move to `food_additions`. Reading: the whole partial harvest moves, not only the amount |
+| M19 | Echo art: "echo ingot palette on iron tool set for now, animations later", then "B even spread" | Static placeholders in the source (`textures/tools #2`); jar not built yet. Render: [echo_iron_tools.png](../test_captures/judgement/decisions_2026-12-30/echo_iron_tools.png) |
+| M20 | Frost icon: "Add to leftovers 2" | `effects #26`: draw the picked icon for armor points that come from effects |
 
 ## Order
 
 | Step | Rows | Who | Built | Run state | Blocker |
 |---|---|---|---|---|---|
 | 1 Data and scripts | `cooking-recipes #4` (M2, M3; agent default AD2), `soups-salads-and-sandwiches #1`, `jei-ordering #18`, mushroom rates on `wild-crops #27` (M10), book recipe on `tooltips #29` (M5), `canning #30` (M6) | agent | no | not run | none |
-| 2 Java | `temperature #191` (M7), effect lines on `hostile-delight #10` (M1), `storage-and-item-loss #23` quivers, then the Immersive Engineering items (design first) | agent | no | not run | none |
+| 2 Java | `temperature #191` (M7), effect lines on `hostile-delight #10` (M1), `effects #26` (M20), `storage-and-item-loss #23` quivers, then the Immersive Engineering items (design first) | agent | no | not run | none |
 | 3 Distant view | `creative-compat-publish #68` (M8). `creative-compat-publish #69` (M9): first find out whether the installed Distant Horizons can send server terrain to clients, then build; record pregen time and disk size | agent | no | not run | none |
 | 4 Tips | `tooltips #45` (M11): notes at the top of and inside [loading_tips.md](investigations_1.4.0/loading_tips.md), side-by-side view (item tips joined onto loading tips, several per loading tip where they match), book generated again; show the owner a shot of the view before writing tests | agent | no | not run | AD3 |
-| 5 Small fixes | `blocks/flower-pots #10`, `items/storage-and-item-loss #5`, `wthit #25` (the Harvestable review needs the owner; CT-121 is held on it) | agent / owner | no | not run | `wthit #25` owner review |
+| 5 Small fixes | `blocks/flower-pots #10`, `items/storage-and-item-loss #5` | agent / owner | no | not run | none |
 | 6 Investigation | `performance-and-server #66` | agent | no | not run | none |
 | 7 Testing | `generators-and-tests #89`: tests of steps 1 to 6 and the faulted and skipped rows `CQ-FF-04`, `SQ-PTH-31`, `CQ-FTW-01`, `FBB-36`, `CQ-CMP-98`, `SQ-TP-17` (rewrite, two clients) | agent | no | not run | steps 1 to 6 |
 | 8 Row close | `process #20`: rows marked Testing whose listed tiers all carry `+` (92 in `1.4.0+` on 2026-12-30): check each, set Complete | `doc-pass` | no | - | none |
 
 ## Running changes
 
+- 2026-12-30: M16 to M20 answered; echo placeholders installed in the source; `wthit #25` moved out.
 - 2026-12-30: plan written from the owner's answers. Food builds and textures moved to `food_additions`. Nothing built.

@@ -74,9 +74,6 @@ OC1, WC1, HH1 and CK1 were answered 2026-12-05 (owner); rulings in [plan_1.3.1.m
 - **HH4** (`largecontent/mod-additions #60`): should villages inside meta structures get crow nests on their roofs?
   `RoofNests.java` only accepts `#minecraft:village`, so they may get none (not proven). Rec: yes. Alt: leave them out.
   Answer:
-- **CD1** (`creativedelight/members #34`): Chef's Delight, Applied Cooking, KubeJS Delight and Engineer's Delight are
-  still separate jars. Fold them into Creative Delight? Rec: leave them separate. Alt: fold in those whose license
-  allows it. Answer:
 - **CD3** (`creativedelight/framework #5`): close the question of which quality-of-life switches the config has? Rec:
   yes, the built list is final. Alt: review the list. Answer:
 

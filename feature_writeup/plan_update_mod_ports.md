@@ -20,6 +20,7 @@ Rows: `ports/featureporting #3`; related: `gameplay/blockrunner #12` (boat speed
 | MP6 | "add the ice boat nerf to keep all ice boats at water movement speed on all ices" | Boats on every ice (blue, packed, plain, frosted, tagged modded) move at water speed; this replaces the tiers of `gameplay/blockrunner #12`; players and items unchanged (MD3, AskUserQuestion) | 2026-12-28 | chat |
 | MP7 | MD1: own update | The batch ships as the keyed update `mod_ports`, not in 1.4.0 | 2026-12-28 | AskUserQuestion |
 | MP8 | "ice, snow, permafrost, froststone under farmland up to 3 blocks add frozen ground" | Any of these 1 to 3 blocks below the farmland stops growth and shows the MP3 line. Froststone is the pack's name for `quark:permafrost`; permafrost is `immersive_weathering:permafrost` | 2026-12-28 | AskUserQuestion |
+| MP9 | CD1: "Decide during porting" | Whether Chef's Delight, Applied Cooking, KubeJS Delight and Engineer's Delight fold into Creative Delight is decided in this update, with each license checked then (reopens the 2026-12-24 keep-standalone ruling, `creativedelight/members #34`) | 2026-12-30 | AskUserQuestion |
 
 ## Scope
 

@@ -13,6 +13,7 @@ number and order the owner sets.
 | # | Item (owner's words) | Ruling | Date | Source |
 |---|---|---|---|---|
 | R1 | D5 row 10: "this goes in a crate/sack plan, extradelight has many crates/sacks that can be integrated or used as source textures for this and other compressed farming products" | Key `crates_sacks`; mature dandelion crate and other compressed farming products; integrate Extra Delight crates and sacks or use them as texture sources | 2026-12-22 | [plan_finish_off_decisions.md](plan_finish_off_decisions.md) D5 |
+| R9 | "pin to sacks and crates, ideally as many sack and crate parity as possible, a unifeid golden crate texture could be used to cover any without a texture made yet" | Golden food crates (`food/types-and-tuning #17`) in this update; aim for crate and sack parity; one shared golden crate texture covers foods without their own | 2026-12-30 | AskUserQuestion |
 
 ## Rows moved in
 
