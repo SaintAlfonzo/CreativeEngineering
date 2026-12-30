@@ -174,6 +174,17 @@ of land between islands stay when links are cut. Islands then joined the landmas
   of the biomes are the same; the rest lie mostly at coasts and rivers. The new continents themselves have not run in the game yet.
 - Land 38 to 53 %, largest landmass 28 to 87 square kilometers, 0.1 to 1.1 % of the map in the range of the rare ocean islands (1.0 % in the dump).
 
+Ocean biomes, average of the 16 seeds in percent of the map; in brackets the same seeds with today's generation (owner's question, 2026-12-30):
+
+| Sea | Shallow | Deep | Together | Share of all ocean |
+|---|---|---|---|---|
+| Normal | 8.9 (5.5) | 10.6 (9.9) | 19.5 (15.4) | 36 % (37 %) |
+| Cold | 5.6 (3.5) | 6.7 (6.2) | 12.4 (9.7) | 23 % (23 %) |
+| Lukewarm | 5.4 (3.2) | 6.6 (5.5) | 12.0 (8.7) | 22 % (21 %) |
+| Frozen | 3.4 (2.3) | 3.8 (3.3) | 7.2 (5.6) | 13 % (13 %) |
+| Warm | 2.8 (2.2) | none in the game | 2.8 (2.2) | 5 % (5 %) |
+| **All** | 26.1 (16.7) | 27.8 (24.8) | 53.9 (41.5) | |
+
 ## 3. Changing it
 
 In Creative Worldgen, as one step between Minecraft's continent function and Tectonic's curve, so that all users of the number (Tectonic, Terralith's arches and
