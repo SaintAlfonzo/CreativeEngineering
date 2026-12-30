@@ -49,7 +49,7 @@
 	#fires only the pieces left under the cap, so a chain of TNT does not flood the level.
 	#0 = no cap.
 	#Range: 0 ~ 4096
-	maxNearby = 32
+	maxNearby = 64
 	#Master on/off switch for TNT shrapnel.
 	enabled = true
 	#Base shrapnel speed, in blocks/tick.

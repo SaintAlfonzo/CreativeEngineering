@@ -26,6 +26,7 @@ public final class AtmosphereConfig {
 	public static final Surface SURFACE;
 	public static final Weather WEATHER;
 	public static final Gravity GRAVITY;
+	public static final VoidAir VOID_AIR;
 	public static final MeltingConfig MELTING;
 	public static final Snow SNOW;
 	public static final com.SaintAlfonzo.creativeatmosphere.temperature.TempConfig TEMPERATURE;
@@ -46,6 +47,8 @@ public final class AtmosphereConfig {
 		WEATHER = new Weather(builder);
 		// gravity and falls in the End (ruling CA-31)
 		GRAVITY = new Gravity(builder);
+		// no air in the void (row misc-gameplay #7)
+		VOID_AIR = new VoidAir(builder);
 		// melting, from Creative Common (plan_wave2_publish.md W2-8; melting/, feature_writeup/melting.md)
 		MELTING = new MeltingConfig(builder);
 		// snowfall and deep snow (plan_cold_sweat.md 6)
@@ -106,10 +109,33 @@ public final class AtmosphereConfig {
 			b.comment("Gravity in the End.").push("gravity");
 			end = b.comment("Gravity in the End as a share of the Overworld's (1.0 = the same). Fall acceleration and the highest",
 							"fall speed follow it. Fall damage too: at 0.5 a fall starts to hurt from twice the height and each",
-							"point of damage takes twice the blocks. Replaces Create: Gravity's value there, not its oxygen rule.")
+							"point of damage takes twice the blocks. Replaces Create: Gravity's value there; its oxygen rule: [void_air].")
 					.defineInRange("end", 0.5, 0.05, 1.0);
 			crouchJump = b.comment("A crouching player jumps no higher in the End than elsewhere.").define("crouchJump", true);
 			b.pop();
+		}
+	}
+
+	/** {@code [void_air]}: no air in the void (voidair/VoidAir, feature_writeup/void_air.md). */
+	public static final class VoidAir {
+		public final ForgeConfigSpec.BooleanValue enabled;
+		public final ForgeConfigSpec.ConfigValue<List<? extends String>> rules;
+		public final ForgeConfigSpec.IntValue endVoidY;
+
+		private VoidAir(ForgeConfigSpec.Builder b) {
+			b.comment("No air in the void: survival players run out of air there, then take damage. A diving helmet and a",
+					"backtank with air, or PneumaticCraft's scuba upgrade with pressure, supply air; potions do not.").push("void_air");
+			enabled = b.comment("Off: no void air, the End's void damage where vanilla has it, Create: Gravity's oxygen rule on.")
+					.define("enabled", true);
+			rules = b.comment("Where there is no air: \"dimension; where; seconds of air; damage; seconds between damage\".",
+							"where: all, above Y, below Y or below bottom (the lowest block). Damage in half hearts. The first line",
+							"that covers the player counts. Water: 15 seconds of air, then 2 damage a second. Wither: 1 every 2 seconds.",
+							"Create: Gravity's oxygen rule is off in every dimension listed here.")
+					.defineList("rules", com.SaintAlfonzo.creativeatmosphere.voidair.VoidRules.DEFAULTS,
+							com.SaintAlfonzo.creativeatmosphere.voidair.VoidRules::valid);
+			endVoidY = b.comment("The End: void damage starts below this height (vanilla: -64). -64 or lower = vanilla.")
+					.defineInRange("endVoidY", 0, -2048, 2048);
+			b.pop(); // void_air
 		}
 	}
 
@@ -335,7 +361,7 @@ public final class AtmosphereConfig {
 					"Chain cap: most shrapnel pieces in flight within 32 blocks of a new burst. A burst",
 					"fires only the pieces left under the cap, so a chain of TNT does not flood the level.",
 					"0 = no cap."
-			).defineInRange("maxNearby", 32, 0, 4096);
+			).defineInRange("maxNearby", 64, 0, 4096);
 
 			hitsNonLiving = b.comment(
 					"Shrapnel also hits minecarts, boats, item frames and armor stands (false: living",

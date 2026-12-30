@@ -52,7 +52,8 @@ public class CDMixinPlugin extends GatedMixinPlugin {
 	private static final String COMPARTMENT_PREFIX = "com.SaintAlfonzo.creativedelight.mixin.";
 
 	/** Mod id -> the only version its compartment applies to. */
-	private static final Map<String, String> FOR_VERSION = Map.of("fruitsdelight", "0.5.11");
+	private static final Map<String, String> FOR_VERSION = Map.of("fruitsdelight", "0.5.11",
+			"appleskin", "2.4.2+mc1.19");
 
 	private static final String HOOKS = "com/SaintAlfonzo/creativedelight/compat/FruitsDelightHooks";
 

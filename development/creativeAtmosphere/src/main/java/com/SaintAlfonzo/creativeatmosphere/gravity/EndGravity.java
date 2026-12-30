@@ -33,7 +33,7 @@ import net.minecraftforge.event.entity.living.LivingEvent.LivingTickEvent;
  * </ul>
  *
  * Create: Gravity's own biome gravity, with its 7.5% cut of the fall distance a tick, is off everywhere (mixin
- * {@code CreateGravityFallMixin}, CA-35); its oxygen rule stays. Whoever wears its anti low gravity boots (Create's diving
+ * {@code CreateGravityFallMixin}, CA-35); {@code voidair.VoidAir} replaces its oxygen rule. Whoever wears its anti low gravity boots (Create's diving
  * boots) keeps Overworld gravity and Overworld falls. Gliding on an elytra keeps Overworld gravity.
  */
 public final class EndGravity {

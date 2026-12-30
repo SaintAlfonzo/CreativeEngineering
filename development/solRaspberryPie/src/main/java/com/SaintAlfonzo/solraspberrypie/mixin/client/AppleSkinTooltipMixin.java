@@ -1,7 +1,9 @@
 // SPDX-License-Identifier: GPL-3.0-only
 package com.SaintAlfonzo.solraspberrypie.mixin.client;
 
+import com.SaintAlfonzo.solraspberrypie.client.AlcoholShanks;
 import com.SaintAlfonzo.solraspberrypie.client.FoodRow;
+import net.minecraft.world.item.ItemStack;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.injection.At;
@@ -22,6 +24,8 @@ public abstract class AppleSkinTooltipMixin implements FoodRow {
 	private int saturationBars;
 	@Shadow
 	private String saturationBarsText;
+	@Shadow
+	private ItemStack itemStack;
 
 	@Inject(method = "<init>", at = @At("RETURN"))
 	private void solrp$noZeroSaturation(CallbackInfo ci) {
@@ -38,5 +42,10 @@ public abstract class AppleSkinTooltipMixin implements FoodRow {
 	@Override
 	public boolean solrp$noSaturation() {
 		return biggestSaturationIncrement == 0;
+	}
+
+	@Override
+	public boolean solrp$alcohol() {
+		return AlcoholShanks.isAlcohol(itemStack);
 	}
 }

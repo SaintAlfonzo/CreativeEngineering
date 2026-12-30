@@ -73,6 +73,7 @@ prefix, its owner doc and the renamed ones are in
 | Creative Brewing | [creative_brewing.md](creative_brewing.md) | `CBR-` |
 | Creative Brewing publish prep | [plan_cb_publish.md](old_plans_need_execute/plan_cb_publish.md), [plan_cb_polish.md](plans_archive/plan_cb_polish.md) | `SQ-DCM-`, `SQ-CBS-`, `SQ-CDFO-`, `CQ-CBS-`, `CQ-CDFO-`, `SQ-CBA-`, `CQ-CBA-`, `SQ-CBO-`, `CQ-CBO-`, `SQ-CBP-`, `CQ-CBP-`, `SQ-CDFL-` |
 | Creative Atmosphere | [creative_atmosphere.md](creative_atmosphere.md); calendar [creative_calendar.md](creative_calendar.md), temperature and world physics [creative_elements.md](creative_elements.md) | `ATM-`, `SQ-CAL`, `CAL-`, `CSW-`, `BR-`, `SRM-` |
+| Void air (Nether roof, below the Overworld, the End) | [void_air.md](void_air.md) | `VOID-` |
 | Creative Compat | [creative_compat.md](creative_compat.md) | `SQ-CMP`, `CMP-`, `AFK-` |
 | Creative Paths (Via Romana addon) | [creative_paths.md](creative_paths.md) | `CPT-` |
 | Vibrant Vaults | [vibrant_vaults.md](vibrant_vaults.md) | `VBV-` |

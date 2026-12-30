@@ -118,6 +118,17 @@
       "dimension": "minecraft:the_end"
     },
     {
+      "id": "creativeatmosphere:there_is_no_air_above_the_nether_roof",
+      "text": "There is no air above the Nether roof or below the Overworld; a diving helmet and a filled backtank let you breathe",
+      "config": "creativeatmosphere-common:void_air.enabled"
+    },
+    {
+      "id": "creativeatmosphere:the_end_has_no_air_your_breath_lasts",
+      "text": "The End has no air: your breath lasts 45 seconds, then it hurts. Bring a diving helmet and a filled backtank; potions do not help",
+      "dimension": "minecraft:the_end",
+      "config": "creativeatmosphere-common:void_air.enabled"
+    },
+    {
       "id": "creativeatmosphere:dropped_wood_burns_after_1_second_in_fire",
       "text": "Dropped wood burns after 1 second in fire, drinks after 3 and glass after 5; enchanted items survive fire and lava",
       "config": "creativeatmosphere-common:item_physics.timedBurn"

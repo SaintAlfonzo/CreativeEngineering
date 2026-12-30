@@ -27,4 +27,6 @@ dependencies {
 	compileOnly fg.deobf('local:jei-1.19.2-forge:11.8.1.1034')
 	// AppleSkin 2.4.2: the food tooltip row mixin (plan_diet_books_r2.md A11); gated on appleskin at that version.
 	compileOnly fg.deobf('local:appleskin-forge-mc1.19:2.4.2')
+	// KubeJS: the pack's list of removed items (compat/PackRemoved). Optional: read only while KubeJS is loaded.
+	compileOnly files(rootProject.file('development/creativeCommon/libs/kubejs-forge-1902.6.2-build.73.jar'))
 }

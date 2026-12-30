@@ -102,6 +102,8 @@ public class AtmosphereMixinPlugin extends GatedMixinPlugin {
 			Map.entry("CreateWashingWetMixin", List.of("create")),
 			// soot and wax on glass, landings on icicles and ice crystals (rows temperature #138, #139, #148)
 			Map.entry("CreateFanSootMixin", List.of("create")),
+			// the backtank timer in the void (voidair/, row misc-gameplay #7)
+			Map.entry("CreateAirDisplayMixin", List.of("create")),
 			Map.entry("CreateFanGlassMixin", List.of("create")),
 			Map.entry("CreateFanKilnMixin", List.of("create")),
 			Map.entry("IcicleLandMixin", List.of("immersive_weathering", "frostbittenbackport")),
@@ -113,6 +115,7 @@ public class AtmosphereMixinPlugin extends GatedMixinPlugin {
 			// the ItemPhysic tie needs Create: Gravity too (NEEDS_ALL)
 			Map.entry("CreateGravityServerStartMixin", GRAVITY),
 			Map.entry("CreateGravityFallMixin", GRAVITY),
+			Map.entry("CreateGravityOxygenMixin", GRAVITY),
 			Map.entry("LowGravityPullMixin", GRAVITY),
 			Map.entry("LowGravitySlowPullMixin", GRAVITY),
 			Map.entry("LowGravityArrowMixin", GRAVITY),

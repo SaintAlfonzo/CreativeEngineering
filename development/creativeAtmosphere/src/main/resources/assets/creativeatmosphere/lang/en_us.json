@@ -66,6 +66,8 @@
   "effect.creativeatmosphere.burning.description": "Your body is burning. Heat blur, and 1 heart of heat damage every 3 seconds (none while already on fire or in lava; it can kill on normal and hard). Trade-off: Speed III (60% faster movement; sprinting allowed at the normal hunger cost). Also everything Hot and Warm do: Mining Fatigue (30% slower mining), sweating, view sway, attacks deal 15% less damage. Hungry faster, jumping costs 50% more hunger. No sleeping.",
   "death.attack.creativeatmosphere.hypothermia": "%1$s froze to death",
   "death.attack.creativeatmosphere.hypothermia.player": "%1$s froze to death while fighting %2$s",
+  "death.attack.creativeatmosphere.void_air": "%1$s ran out of air in the void",
+  "death.attack.creativeatmosphere.void_air.player": "%1$s ran out of air in the void while fighting %2$s",
   "death.attack.creativeatmosphere.heatstroke": "%1$s died of heatstroke",
   "death.attack.creativeatmosphere.heatstroke.player": "%1$s died of heatstroke while fighting %2$s",
   "creativeatmosphere.temperature.title": "Temperature",

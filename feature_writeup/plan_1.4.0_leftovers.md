@@ -122,3 +122,5 @@ and whether a changelog bullet was added.
   lower ground. The `structure_tuning.md` lines to change are listed in the step 2 results, for step 9.
 - 2026-12-29: step 4 built. The new dragon and creative menu mixins have not run in a game yet: look at them first at the first boot. `crops #73` was already
   built. New rows: `pancakes #2` (free bottle) and the other containers that lose contents in the creative menu.
+- 2026-12-29: step 5a (Atmosphere, Raspberry Pie, the can line) built and installed: [results](todo/leftovers_1_4_0/step5a_results.md), [void_air.md](void_air.md). Two
+  new tips are not in `tip_families.csv` yet (step 6).

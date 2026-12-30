@@ -253,6 +253,7 @@ same pass as the renames.
 | `VH-` | [visceral_heap.md](../visceral_heap.md) | CQ-VH (5), SQ-VH (14) | plan_visceral_heap.md |  |
 | `VJ-` | [vinery_jei.md](../vinery_jei.md) |  |  |  |
 | `VN-` | [vinery.md](../vinery.md) |  |  |  |
+| `VOID-` | [void_air.md](../void_air.md) |  |  | new 2026-12-29 (misc-gameplay #7) |
 | `VS-` | [vine_shearing.md](../vine_shearing.md) | SQ-VS (4) |  |  |
 | `VTD-` | [vintage_delight.md](../vintage_delight.md) |  | ocean_delight.md |  |
 | `WCD-` | [creative_delight.md](../creative_delight.md) | SQ-WCD (7) |  | not in the README index yet |

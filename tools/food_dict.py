@@ -238,10 +238,13 @@ def read_dict():
 # ---------------------------------------------------------------- what is a food
 
 def excluded_ids(key_val):
-	out = set()
 	types = json.loads((INSTANCE / 'kubejs/generation_scripts/food/food_types.json').read_text())
-	out |= {key_val.get(k) for k in types['excluded']}
-	out |= {key_val.get(k) for k in P.removed_item_keys()}
+	return ({key_val.get(k) for k in types['excluded']} | removed_ids(key_val)) - {None}
+
+
+def removed_ids(key_val):
+	"""The pack's removed and merged items (global.removedItems without the jars' own lists, P.jar_removed_ids)."""
+	out = {key_val.get(k) for k in P.removed_item_keys()}
 	# merge pairs: the pack's list (dict keys), and Creative Delight's swap lists (ids; item_merges.md 1.1, 6)
 	p = P.PACK_REMOVED / 'item_merges.js'
 	out |= {key_val.get(k) for k in re.findall(r'\[\s*i\.(\w+)\s*,\s*i\.\w+\s*\]', p.read_text())}

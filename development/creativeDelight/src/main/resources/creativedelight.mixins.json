@@ -114,6 +114,8 @@
     "create.HarvesterWeedsMixin"
   ],
   "client": [
+    "appleskin.AppleSkinCanTooltipMixin",
+    "appleskin.AppleSkinCanRowMixin",
     "hostiledelight.LiteralTooltipMixin",
     "minecraft.BreakOverlayClipMixin",
     "farmersdelight.CookingPotScreenRemainderMixin",

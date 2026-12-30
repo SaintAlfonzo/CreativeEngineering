@@ -28,6 +28,9 @@
     "CreateGravityServerStartMixin",
     "CreateGravityFallMixin",
     "EndFallMixin",
+    "VoidAirRefillMixin",
+    "ServerPlayerDimensionMixin",
+    "CreateGravityOxygenMixin",
     "BoatIceFrictionMixin",
     "FrozenMobGripMixin",
     "ItemPhysicServerMixin",
@@ -135,6 +138,7 @@
   ],
   "client": [
     "ItemPhysicDriftMixin",
+    "CreateAirDisplayMixin",
     "BreezyWindParticleMixin",
     "PrettyRainSandMixin",
     "SeasonTintMixin",

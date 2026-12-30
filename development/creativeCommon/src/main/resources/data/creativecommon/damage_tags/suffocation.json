@@ -4,6 +4,7 @@
     "inWall",
     "drown",
     "out_of_oxygen",
+    "creativeatmosphere.void_air",
     "plastic_block"
   ]
 }

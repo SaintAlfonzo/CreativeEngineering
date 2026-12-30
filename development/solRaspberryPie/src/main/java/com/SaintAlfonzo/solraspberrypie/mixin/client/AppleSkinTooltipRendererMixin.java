@@ -1,11 +1,13 @@
 // SPDX-License-Identifier: GPL-3.0-only
 package com.SaintAlfonzo.solraspberrypie.mixin.client;
 
+import com.SaintAlfonzo.solraspberrypie.client.AlcoholShanks;
 import com.SaintAlfonzo.solraspberrypie.client.FoodRow;
 import com.SaintAlfonzo.solraspberrypie.client.FoodTooltips;
 import com.SaintAlfonzo.solraspberrypie.logic.Drinks;
 import com.mojang.blaze3d.vertex.PoseStack;
 import net.minecraft.client.gui.Font;
+import net.minecraft.client.gui.GuiComponent;
 import net.minecraft.client.renderer.entity.ItemRenderer;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
@@ -38,11 +40,23 @@ public abstract class AppleSkinTooltipRendererMixin {
 	private boolean solrp$shanksOnly;
 
 	@Unique
+	private boolean solrp$alcohol;
+
+	@Unique
 	private boolean solrp$shifted;
 
 	@Inject(method = "<init>", at = @At("RETURN"))
 	private void solrp$row(@Coerce Object tooltip, CallbackInfo ci) {
 		solrp$shanksOnly = tooltip instanceof FoodRow row && row.solrp$noSaturation();
+		solrp$alcohol = tooltip instanceof FoodRow row && row.solrp$alcohol();
+	}
+
+	/** The shank icons are 9 wide, the saturation icons 7: alcohol gets its own shanks (tooltips #42). */
+	@Redirect(method = "m_183452_", at = @At(value = "INVOKE",
+			target = "Lnet/minecraft/client/gui/GuiComponent;m_93143_(Lcom/mojang/blaze3d/vertex/PoseStack;IIIFFIIII)V"))
+	private void solrp$drawIcon(PoseStack pose, int x, int y, int z, float u, float v, int w, int h, int texWidth, int texHeight) {
+		if (solrp$alcohol && w == 9) AlcoholShanks.draw(pose, x, y, z, (int) u);
+		else GuiComponent.blit(pose, x, y, z, u, v, w, h, texWidth, texHeight);
 	}
 
 	@Inject(method = "m_142103_", at = @At("HEAD"), cancellable = true)

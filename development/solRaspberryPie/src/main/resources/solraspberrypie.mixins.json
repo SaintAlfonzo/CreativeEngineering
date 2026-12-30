@@ -23,6 +23,7 @@
     "client.AppleSkinTooltipRendererMixin",
     "client.CarrotBookScreenMixin",
     "client.CarrotFoodDataMixin",
+    "client.CarrotFoodItemsMixin",
     "client.ClientLanguageMixin",
     "client.DiversityPageMixin",
     "client.EffectRenderingInventoryScreenMixin",

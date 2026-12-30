@@ -20,3 +20,6 @@ No open questions (2026-12-29): every question is a ruling L2 to L33 in the plan
 - `ports/fungiport #2`: six Fungi foods just outside the type bands keep their values.
 - `cans/canning #20`: Canned Chorus Fruit no longer drops random blocks, it teleports; golden chorus cans teleport only as far as the
   plain fruit; nausea is capped at level I; soda effects unchanged and not in the tooltip. Seasoning on a canned food is still lost.
+- `misc-gameplay #7`: Nether starts at Y 128 (on top of the roof); Nether and Overworld do half a heart every 2 s after 30 s; End void
+  hits below Y 0 are vanilla's 2 hearts. Create: Gravity's own End oxygen rule is off where void air applies.
+- `food-tuning #91`: a removed food that was already eaten stays in the eaten list.

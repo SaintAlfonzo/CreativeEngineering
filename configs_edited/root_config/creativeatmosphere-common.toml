@@ -935,11 +935,25 @@
 [gravity]
 	#Gravity in the End as a share of the Overworld's (1.0 = the same). Fall acceleration and the highest
 	#fall speed follow it. Fall damage too: at 0.5 a fall starts to hurt from twice the height and each
-	#point of damage takes twice the blocks. Replaces Create: Gravity's value there, not its oxygen rule.
+	#point of damage takes twice the blocks. Replaces Create: Gravity's value there; its oxygen rule: [void_air].
 	#Range: 0.05 ~ 1.0
 	end = 0.5
 	#A crouching player jumps no higher in the End than elsewhere.
 	crouchJump = true
+
+#No air in the void: survival players run out of air there, then take damage. A diving helmet and a
+#backtank with air, or PneumaticCraft's scuba upgrade with pressure, supply air; potions do not.
+[void_air]
+	#Off: no void air, the End's void damage where vanilla has it, Create: Gravity's oxygen rule on.
+	enabled = true
+	#Where there is no air: "dimension; where; seconds of air; damage; seconds between damage".
+	#where: all, above Y, below Y or below bottom (the lowest block). Damage in half hearts. The first line
+	#that covers the player counts. Water: 15 seconds of air, then 2 damage a second. Wither: 1 every 2 seconds.
+	#Create: Gravity's oxygen rule is off in every dimension listed here.
+	rules = ["minecraft:the_nether; above 128; 30; 1; 2", "minecraft:overworld; below bottom; 30; 1; 2", "minecraft:the_end; all; 45; 2; 3"]
+	#The End: void damage starts below this height (vanilla: -64). -64 or lower = vanilla.
+	#Range: -2048 ~ 2048
+	endVoidY = 0
 
 #TNT shrapnel: when a primed TNT entity or a burning TNT item explodes, it also
 #flings out a burst of fast, gravity-immune projectiles mostly along the horizontal
@@ -975,7 +989,7 @@
 	#fires only the pieces left under the cap, so a chain of TNT does not flood the level.
 	#0 = no cap.
 	#Range: 0 ~ 4096
-	maxNearby = 32
+	maxNearby = 64
 	#Master on/off switch for TNT shrapnel.
 	enabled = true
 	#Base shrapnel speed, in blocks/tick.

@@ -111,6 +111,11 @@ public class CreativeAtmosphere {
 		// fall damage by the block landed on (row blockrunner #21); gravity in the End (row misc-gameplay #14)
 		MinecraftForge.EVENT_BUS.addListener(com.SaintAlfonzo.creativeatmosphere.surface.SoftLanding::onFall);
 		MinecraftForge.EVENT_BUS.addListener(com.SaintAlfonzo.creativeatmosphere.gravity.EndGravity::onTick);
+		// no air above the Nether roof, below the Overworld and in the End (row misc-gameplay #7, void_air.md)
+		com.SaintAlfonzo.creativeatmosphere.voidair.VoidAir.register();
+		if (FMLEnvironment.dist == Dist.CLIENT) {
+			com.SaintAlfonzo.creativeatmosphere.voidair.client.VoidAirHud.register(ModList.get().isLoaded("create"));
+		}
 		// neighbor counts baked into the chunk (surface/PassCounts, plan_post_scratch_1115b.md C2): a chunk capability,
 		// saved on the server; block changes drop them through mixin/LevelChunkPassMixin
 		modEventBus.addListener(com.SaintAlfonzo.creativeatmosphere.surface.PassCounts::registerCaps);
