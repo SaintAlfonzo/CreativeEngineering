@@ -64,6 +64,9 @@ docs; nothing was run. Check each premise again before editing.
 | L41 | `dishes/jams #3`, bread cans | "all canned bread merged into 1 can, follows vanilla bread". On hold: which cans are included (golden and effect breads) is being asked | 2026-12-29 | owner, relayed by session "Coordinator" |
 | L42 | `ports/fungiport #2` | "Keep mod values": the six Fungi foods outside their bands stay | 2026-12-29 | owner, relayed by session "Coordinator" |
 | L43 | `food-tuning #91` | "Hide it there too": removed foods leave the eaten list as well. Read as: the display and its count; the saved record stays | 2026-12-29 | owner, relayed by session "Coordinator" |
+| L44 | `misc-gameplay #20` | Create: Gravity is removed "In 1.4.0": the low gravity rules in Creative Atmosphere stop depending on it, then the jar goes (was LD6). With void air switched off the End has no air rule: accepted | 2026-12-29 | owner, relayed by session "Coordinator" |
+| L45 | same row, the guard patches for Create: Gravity | "delete, fail to start game if create gravity and creative atmosphere are both loaded, leave log note about creative atmosphere implementing and being incompatible with create gravity" | 2026-12-29 | owner, relayed by session "Coordinator" |
+| L46 | `dishes/jams #3`, bread cans (completes L41) | "all but golden, gilded adzuki and sweet roll", read as: Golden, Gilded, Adzuki Bun and Sweet Roll cans stay; Garlic, Cauliflower, Cantaloupe, Banana, Honey, Cornbread, Sourdough and Nether Sourdough cans become Canned Bread. The breads themselves are unchanged | 2026-12-29 | owner, relayed by session "Coordinator" |
 
 ## Premise results for the build rows
 
