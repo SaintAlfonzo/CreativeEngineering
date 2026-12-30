@@ -54,6 +54,13 @@ if [ -f "server.jar" ]; then
     # (The pack line here was "$FINALJAVAARGS=", which only printed "command not found".)
 fi
 
+# With the launcher installed (updater/), it runs the game: it checks for updates, restarts after a crash and goes back
+# to the version before when an update fails. Settings: updater/settings.properties.
+if [ -f updater/launcher-next.jar ]; then mv -f updater/launcher-next.jar updater/launcher.jar; fi
+if [ -f updater/launcher.jar ]; then
+    exec $JAVAPATH -Xmx256m -jar updater/launcher.jar $JAVAPATH $FINALJAVAARGS -jar server.jar ${LAUNCHARGS:-nogui}
+fi
+
 echo Launching below command
 echo -----------------------
 echo $JAVAPATH $FINALJAVAARGS -jar server.jar "$LAUNCHARGS"

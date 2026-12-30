@@ -66,6 +66,16 @@ IF EXIST "%~dp0server.jar" (
     REM other JVM option at all.
 )
 
+:: With the launcher installed (updater\), it runs the game: it checks for updates, restarts after a crash and goes back
+:: to the version before when an update fails. Settings: updater\settings.properties.
+if exist updater\launcher-next.jar move /y updater\launcher-next.jar updater\launcher.jar >nul
+if not defined launchargs set launchargs=nogui
+if exist updater\launcher.jar (
+    %javapath% -Xmx256m -jar updater\launcher.jar %javapath% %finaljavaargs% -jar server.jar %launchargs%
+    PAUSE
+    exit /b
+)
+
 echo Launching below command
 echo -----------------------
 echo %javapath% %finaljavaargs% -jar server.jar %launchargs%

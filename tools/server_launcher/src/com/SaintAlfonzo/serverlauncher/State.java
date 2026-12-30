@@ -19,6 +19,7 @@ final class State {
 	enum Phase {
 		NONE,
 		APPLYING,    // files are being changed; the game is not running. A new start puts the old files back
+		RESTORING,   // files and world from before are being put back; a new start does it again
 		CHECKING,    // first start; players may not join yet
 		WATCHING     // players may join; a crash still goes back
 	}

@@ -18,8 +18,10 @@
 
 init, publish and check-key ask for the password: run them yourself in a terminal. The password is never an argument.
 
-The files are exactly the client half of a version staged by tools/build_deploy.py: every path and sha1 comes from
-deploy/history/<version>.json, so players and server get the same files. The unmodified AutoModpack jar runs without
+The files are those of a version staged by tools/build_deploy.py: every path and sha1 comes from
+deploy/history/<version>.json. One publish holds both halves: the signed pack is the players' half, and one of its files
+(kubejs/pack_server_files.json) lists the server's half for tools/server_launcher (design_server_updates.md 3.1).
+The site keeps the newest 3 versions, each in v/<version>-<number>/; the game server names the one it runs. The unmodified AutoModpack jar runs without
 Minecraft, signs the pack and writes a static export; before anything is pushed the export is checked against that list
 and its signature against the recorded fingerprint. The plain key exists only in /dev/shm while the jar runs.
 
@@ -42,6 +44,7 @@ import subprocess
 import sys
 import tempfile
 import time
+import urllib.parse
 import urllib.request
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -54,6 +57,10 @@ SHM_PREFIX = 'ce_publish.'       # use_home() adds the publishing folder's own m
 NOTICES = 'licenses/resource_packs.txt'    # in the pack: license texts of the edited packs we hand out ourselves
 SITE_DEFAULT = '~/pages/SaintAlfonzo.github.io'
 DOCUMENTS = ('head', 'journal', 'head.sig')
+VERSIONS = 'v'                             # on the site: v/<version>-<number>/ holds the documents of one version
+INDEX = 'v/index.json'                     # the versions on the site, newest first; not signed, only says where to look
+KEEP_VERSIONS = 3                          # R81
+SERVER_LIST = 'kubejs/pack_server_files.json'    # in the pack: the server's half, so the pack's signature covers it
 MIN_PASSWORD = 12
 TEST_FILES = os.path.join(amp.HERE, 'test_files')      # extra files of the small test pack, laid out like the game folder
 HISTORY = ('instance-id', 'server/journal.jsonl', 'server/current-projection.json')    # of work/automodpack
@@ -216,7 +223,7 @@ def check_key(home):
 		os.symlink(os.path.join(home, 'cache'), os.path.join(trial, 'cache'))
 		KEY_HOME[trial] = KEY_HOME.get(home, home)
 		try:
-			want = stage(trial, {}, '', 'key check')
+			want = stage(trial, {}, '', 'key check', '{}\n')
 			check_export(trial, sign(trial, password), want)
 		finally:
 			del KEY_HOME[trial]
@@ -306,6 +313,21 @@ def client_files(record):
 	return out
 
 
+def server_files(record):
+	"""The same for the server half. "@world/" stands for the server's world folder."""
+	import build_deploy as bd
+	left_out = amp.settings()['leave_out']
+	out = {}
+	for category, files in record['files'].items():
+		targets, folder = (bd.CATEGORIES.get(category) or bd.RETIRED_CATEGORIES[category])
+		if 'server' in targets:
+			out.update({path: (category, rel, sha) for rel, sha in files.items()
+						for path in [f'{folder}/{rel}' if folder else rel] if path not in left_out})
+	for name, rel in bd.world_configs({rel: rel for rel in record['files'].get('defaultconfigs', {})}).items():
+		out[f'@world/serverconfig/{name}'] = ('defaultconfigs', rel, record['files']['defaultconfigs'][rel])
+	return out
+
+
 def places(category, rel, extra):
 	"""Where a staged file can be found again, best first."""
 	import build_deploy as bd
@@ -342,14 +364,19 @@ def staged_version(version, folder):
 	with open(bd.history_path(version), encoding='utf8') as f:
 		record = json.load(f)
 	extra = generated_files(version, folder)
-	found, lost = {}, []
-	for target, (category, rel, sha) in sorted(client_files(record).items()):
-		for path in places(category, rel, extra):
-			if os.path.isfile(path) and file_hash(path) == sha:
-				found[target] = (path, sha)
-				break
-		else:
-			lost.append(target)
+	known, lost = {}, []
+
+	def find(half):
+		found = {}
+		for target, (category, rel, sha) in sorted(half.items()):
+			if (category, rel) not in known:
+				known[category, rel] = next((p for p in places(category, rel, extra) if os.path.isfile(p) and file_hash(p) == sha), None)
+			if known[category, rel]:
+				found[target] = (known[category, rel], sha)
+			else:
+				lost.append(target)
+		return found
+	found, record['serverFiles'] = find(client_files(record)), find(server_files(record))
 	if lost:
 		raise Stop(f'{len(lost)} file(s) changed since {version} was staged, so players would not match the server:\n  '
 				   + '\n  '.join(lost[:15]) + ('\n  ...' if len(lost) > 15 else '')
@@ -369,7 +396,15 @@ def working_tree(folder):
 	enabled, _ = bd.enabled_resource_packs()
 	record = {'resourcePackOrder': enabled, 'stamps': bd.jar_stamps(files),
 			  'files': {c: {rel: None for rel in paths} for c, paths in files.items()}}
-	return record, {t: (files[c][rel], file_hash(files[c][rel])) for t, (c, rel, _) in client_files(record).items()}
+	hashes = {}
+
+	def find(half):
+		for _, (c, rel, _) in half.items():
+			if (c, rel) not in hashes:
+				hashes[c, rel] = file_hash(files[c][rel])
+		return {t: (files[c][rel], hashes[c, rel]) for t, (c, rel, _) in half.items()}
+	record['serverFiles'] = find(server_files(record))
+	return record, find(client_files(record))
 
 
 def read_list(path):
@@ -393,7 +428,8 @@ def listed_jar(name):
 def listed_pack(path):
 	"""A small test pack: the listed mods, the switched-on resource packs and the files of test_files/."""
 	import build_deploy as bd
-	mods = {row['file']: listed_jar(row['file']) for row in read_list(path)}
+	rows = read_list(path)
+	mods = {row['file']: listed_jar(row['file']) for row in rows}
 	enabled, _ = bd.enabled_resource_packs()
 	found = {f'mods/{name}': (source, file_hash(source)) for name, source in mods.items()}
 	for entry in enabled:
@@ -412,7 +448,63 @@ def listed_pack(path):
 		for n in names:
 			source = os.path.join(d, n)
 			found[os.path.relpath(source, TEST_FILES).replace(os.sep, '/')] = (source, file_hash(source))
-	return {'resourcePackOrder': enabled, 'stamps': bd.jar_stamps({'mods': mods})}, found
+	server = {f'mods/{row["file"]}': found[f'mods/{row["file"]}'] for row in rows if row['side'] == 'both'}
+	return {'resourcePackOrder': enabled, 'stamps': bd.jar_stamps({'mods': mods}), 'serverFiles': server}, found
+
+
+def download_links():
+	"""{sha1: address} of the files other sites hand out: the pack manifest's mods and the donor jars."""
+	links = {}
+	with open(os.path.join(ROOT, 'pack', 'manifest.json'), encoding='utf8') as f:
+		mods = json.load(f)['mods']
+	for mod in mods:
+		source = mod.get('source')
+		if not isinstance(source, dict):
+			continue
+		if (source.get('modrinth') or {}).get('download'):
+			links[mod['sha1']] = source['modrinth']['download']
+		elif source.get('curseforge'):
+			number = source['curseforge']['fileId']
+			links[mod['sha1']] = (f'https://mediafilez.forgecdn.net/files/{number // 1000}/{number % 1000}/'
+								  + urllib.parse.quote(mod['file']))
+	with open(os.path.join(ROOT, 'tools', 'donor_fetch', 'donors.csv'), encoding='utf8', newline='') as f:
+		links.update({row['sha1']: row['url'] for row in csv.DictReader(f) if row['method'] == 'direct'})
+	return links
+
+
+def browser_only():
+	"""Names of the files whose authors allow no download by a program: the settings' mods and such donor jars."""
+	with open(os.path.join(ROOT, 'tools', 'donor_fetch', 'donors.csv'), encoding='utf8', newline='') as f:
+		return set(amp.settings()['browser_only']) | {row['file'] for row in csv.DictReader(f) if row['method'] == 'browser'}
+
+
+def server_list(home, record, label):
+	"""(text of SERVER_LIST, {path: (source, sha1)} of the files the site itself must carry for the server).
+
+	A file is fetched from "url", from the site when it has none, or put in place by the owner ("hand": its author
+	allows no other downloads, R76)."""
+	conf = amp.settings()
+	by_hand, links = browser_only(), download_links()
+	files, hosted, foreign = {}, {}, []
+	pin = conf['automodpack']
+	jar, launcher = amp.amp_jar(home), amp.launcher_jar(home)
+	links[file_hash(jar)] = pin['url']
+	extra = {f'mods/{pin["file"]}': (jar, file_hash(jar)), 'updater/launcher.jar': (launcher, file_hash(launcher))}
+	for path, (source, sha) in sorted({**record.get('serverFiles', {}), **extra}.items()):
+		entry = files[path] = {'sha1': sha, 'size': os.path.getsize(source)}
+		if os.path.basename(path) in by_hand:
+			entry['hand'] = True
+		elif sha in links:
+			entry['url'] = links[sha]
+		else:
+			hosted[path] = (source, sha)
+			if path.endswith(('.jar', '.zip')) and path not in extra and os.path.basename(path) not in (record.get('stamps') or ()):
+				foreign.append(path)
+	if foreign:
+		raise Stop('no download address in pack/manifest.json, and not our own jar, so the public site would have to carry it:\n  '
+				   + '\n  '.join(foreign))
+	return json.dumps({'schema': 1, 'version': label, 'minecraft': conf['test_server']['minecraft'],
+					   'forge': conf['test_server']['forge'], 'files': files}, indent=0, ensure_ascii=False) + '\n', hosted
 
 
 def options_txt(record):
@@ -424,7 +516,7 @@ def options_txt(record):
 		('resourcePacks', packs), ('incompatibleResourcePacks', [p for p in packs if p in flagged])) if values)
 
 
-def stage(home, found, options, label):
+def stage(home, found, options, label, server_text):
 	"""Writes AutoModpack's input folder; returns {path: sha1} of what the published pack must contain."""
 	work = os.path.join(home, 'work')
 	group = os.path.join(work, 'automodpack', 'host-modpack', 'main')
@@ -447,6 +539,11 @@ def stage(home, found, options, label):
 		with open(path, 'w', encoding='utf8') as f:
 			f.write(options)
 		want['options.txt'] = file_hash(path)
+	path = os.path.join(group, SERVER_LIST)
+	os.makedirs(os.path.dirname(path), exist_ok=True)
+	with open(path, 'w', encoding='utf8') as f:
+		f.write(server_text)
+	want[SERVER_LIST] = file_hash(path)
 	path = os.path.join(group, NOTICES)
 	os.makedirs(os.path.dirname(path), exist_ok=True)
 	shutil.copyfile(os.path.join(amp.HERE, 'resource_pack_notices.txt'), path)
@@ -517,6 +614,23 @@ def check_export(home, export, want):
 		if size >= FILE_LIMIT:
 			raise Stop(f'exported file {name} is {size / 1e6:.0f} MB; GitHub refuses files of 100 MB and more')
 	return hosted
+
+
+def add_server_files(home, export, hosted, for_server, record):
+	"""The server's own files join the export; and no mod counts as downloadable that opens in a player's browser."""
+	with open(os.path.join(home, 'last_run.log'), encoding='utf8') as f:
+		browser = {os.path.basename(p) for p in re.findall(r'Players will download (.+?) in their browser', f.read())}
+	new = sorted(browser & {os.path.basename(p) for p in record.get('serverFiles', {})} - browser_only())
+	if new:
+		raise Stop('these mods allow no downloads by programs; add them to "browser_only" in tools/player_pack/settings.json:\n  '
+				   + '\n  '.join(new))
+	for path, (source, sha) in for_server.items():
+		target = os.path.join(export, 'objects', sha)
+		if not os.path.isfile(target):
+			shutil.copyfile(source, target)
+			if file_hash(target) != sha:
+				raise Stop(f'{path} changed while publishing')
+		hosted[sha] = os.path.getsize(target)
 
 
 def privacy_patterns():
@@ -602,38 +716,84 @@ def check_site(site, remote):
 		raise Stop(f'{site} and GitHub differ: push or pull there first')
 
 
+def versions(site):
+	"""The versions on the site, newest first: [{"folder", "number", "version"}]."""
+	path = os.path.join(site, INDEX)
+	if not os.path.isfile(path):
+		return []
+	with open(path, encoding='utf8') as f:
+		return json.load(f)['versions']
+
+
+def newest(site):
+	"""The folder with the newest version's documents: None on an empty site, the site itself in the layout before folders."""
+	listed = versions(site)
+	if listed:
+		return os.path.join(site, VERSIONS, listed[0]['folder'])
+	return site if os.path.isfile(os.path.join(site, 'head')) else None
+
+
 def check_history(site, export):
 	"""The live journal must be the start of the new one, or players' games would see a different pack."""
-	live = os.path.join(site, 'journal')
-	if not os.path.isfile(live):
+	live = newest(site)
+	if not live:
 		return
-	with open(live, 'rb') as a, open(os.path.join(export, 'journal'), 'rb') as b:
+	with open(os.path.join(live, 'journal'), 'rb') as a, open(os.path.join(export, 'journal'), 'rb') as b:
 		if not b.read().startswith(a.read()):
 			raise Stop('the version journal in the publishing folder does not continue the published one: '
 					   'restore work/ from a backup (or from the machine that published last)')
 
 
-def update_site(home, site, export, hosted):
-	"""Copies the export; files of the version before stay one round, for players in the middle of a download."""
+def objects_of(folder, objects):
+	"""Names in objects/ that the version in this folder needs: the pack's files, its policy, the server's files."""
+	with open(os.path.join(folder, 'head'), encoding='utf8') as f:
+		names = {json.load(f)['policySha1']}
+	pack = pack_files(folder)
+	names |= set(pack.values())
+	listing = os.path.join(objects, pack.get(SERVER_LIST, '-'))
+	if os.path.isfile(listing):
+		with open(listing, encoding='utf8') as f:
+			names |= {entry['sha1'] for entry in json.load(f)['files'].values()}
+	return names
+
+
+def update_site(home, site, export, hosted, label):
+	"""Adds the export as the newest version, drops versions past KEEP_VERSIONS and the files only they used."""
 	objects = os.path.join(site, 'objects')
 	os.makedirs(objects, exist_ok=True)
-	before = set(pack_files(site).values()) if os.path.isfile(os.path.join(site, 'head')) else set()
-	policy = {json.load(open(os.path.join(d, 'head'), encoding='utf8'))['policySha1'] for d in (site, export)
-			  if os.path.isfile(os.path.join(d, 'head'))}
-	for name in os.listdir(objects):
-		if name not in hosted and name not in before | policy:
-			os.remove(os.path.join(objects, name))
 	for name in hosted:
 		if not os.path.isfile(os.path.join(objects, name)):
 			shutil.copyfile(os.path.join(export, 'objects', name), os.path.join(objects, name))
+	with open(os.path.join(export, 'head'), encoding='utf8') as f:
+		number = json.load(f)['journalHead']
+	entry = {'folder': f'{label}-{number}', 'number': number, 'version': label}
+	listed = [entry, *(v for v in versions(site) if v['number'] != number)][:KEEP_VERSIONS]
+	folder = os.path.join(site, VERSIONS, entry['folder'])
+	os.makedirs(folder, exist_ok=True)
 	for name in DOCUMENTS:
-		shutil.copyfile(os.path.join(export, name), os.path.join(site, name))
+		shutil.copyfile(os.path.join(export, name), os.path.join(folder, name))
+		with contextlib.suppress(FileNotFoundError):    # the layout before folders
+			os.remove(os.path.join(site, name))
+	with open(os.path.join(site, INDEX), 'w', encoding='utf8') as f:
+		json.dump({'schema': 1, 'versions': listed}, f, indent=1)
+		f.write('\n')
+	needed = set()
+	for name in os.listdir(os.path.join(site, VERSIONS)):
+		path = os.path.join(site, VERSIONS, name)
+		if name in {v['folder'] for v in listed}:
+			needed |= objects_of(path, objects)
+		elif os.path.isdir(path):
+			shutil.rmtree(path)
+	for name in os.listdir(objects):
+		if name not in needed:
+			os.remove(os.path.join(objects, name))
 	open(os.path.join(site, '.nojekyll'), 'a').close()
 	total = sum(os.path.getsize(os.path.join(d, f)) for d, _, names in os.walk(site) if '.git' not in d.split(os.sep) for f in names)
 	if total > SITE_LIMIT:
 		git(site, 'reset', '--hard', '--quiet')
-		git(site, 'clean', '-fdq', 'objects')
+		git(site, 'clean', '-fdq', 'objects', VERSIONS)
 		raise Stop(f'the site would be {total / 1e6:.0f} MB; GitHub Pages allows 1 GB. Nothing was pushed.')
+	return entry['folder']
 
 
 def publish(home, site, version, push, listing=None):
@@ -652,14 +812,16 @@ def publish(home, site, version, push, listing=None):
 			record, found = listed_pack(listing)
 		else:
 			record, found = staged_version(version, folder) if version else working_tree(folder)
-		want = stage(home, found, options_txt(record), label)
+		text, for_server = server_list(home, record, label)
+		want = stage(home, found, options_txt(record), label, text)
 	password = ask_password('Password for the signing key: ')
 	print('building and signing (looks every mod up on Modrinth and CurseForge)...')
 	export = sign(home, password)
 	del password
 	hosted = check_export(home, export, want)
-	check_privacy(export, want, hosted)
-	before = pack_files(site) if os.path.isfile(os.path.join(site, 'head')) else {}
+	add_server_files(home, export, hosted, for_server, record)
+	check_privacy(export, {**{path: sha for path, (_, sha) in for_server.items()}, **want}, hosted)
+	before = pack_files(newest(site)) if newest(site) else {}
 	report(before, want, hosted, record, home)
 	if not push:
 		print(f'\nNot pushed. The signed export is in {export}')
@@ -668,12 +830,13 @@ def publish(home, site, version, push, listing=None):
 	answer = f'publish {label}'
 	if input(f'\nEveryone with the invite gets this. Type "{answer}" to push it, anything else to stop: ').strip() != answer:
 		raise Stop('stopped; nothing was pushed')
-	update_site(home, site, export, hosted)
-	git(site, 'add', '-A', '--', *DOCUMENTS, 'objects', '.nojekyll')
+	folder = update_site(home, site, export, hosted, label)
+	git(site, 'add', '-A', '--', '.')
 	git(site, 'commit', '--quiet', '-m', f'Pack {label}')
 	git(site, 'push', '--quiet', 'origin', 'main')
 	print('Back up the new version history now: publish_pack.py backup <folder on another disk>')
-	print(f'pushed {label}. GitHub keeps old copies for 10 minutes: then run "publish_pack.py verify" and start the server.')
+	print(f'pushed {label} as {VERSIONS}/{folder}. GitHub keeps old copies for 10 minutes: then run "publish_pack.py verify". '
+		  'Servers with the launcher find it at their next check, or with "serverpack update".')
 
 
 def fetch(url):
@@ -684,16 +847,21 @@ def fetch(url):
 
 def verify(home, site):
 	"""The live documents are the ones pushed, signed by our key, and the site's jars can be downloaded."""
-	url = amp.settings()['site']['url']
+	url, local = amp.settings()['site']['url'], newest(site)
+	if not local:
+		raise Stop('nothing is published')
+	where = os.path.relpath(local, site).replace(os.sep, '/').lstrip('.')
 	with tempfile.TemporaryDirectory() as folder:
-		for name in DOCUMENTS:
-			with open(os.path.join(folder, name), 'wb') as f:
-				f.write(fetch(f'{url}/{name}'))
-			if file_hash(os.path.join(folder, name)) != file_hash(os.path.join(site, name)):
-				raise Stop(f'{url}/{name} is not the pushed one yet: wait and try again')
+		for rel, own in [(f'{where}/{name}'.lstrip('/'), os.path.join(local, name)) for name in DOCUMENTS] + (
+				[(INDEX, os.path.join(site, INDEX))] if where else []):
+			path = os.path.join(folder, os.path.basename(rel))
+			with open(path, 'wb') as f:
+				f.write(fetch(f'{url}/{rel}'))
+			if file_hash(path) != file_hash(own):
+				raise Stop(f'{url}/{rel} is not the pushed one yet: wait and try again')
 		if amp.tool(home, 'verify', folder) != recorded_fingerprint(home):
 			raise Stop('the live site is NOT signed by your key')
-		jars = {sha: path for path, sha in pack_files(folder).items() if path.endswith('.jar')}
+		jars = {sha: path for path, sha in pack_files(folder).items() if path.endswith('.jar') or path == SERVER_LIST}
 	hosted = [sha for sha in jars if os.path.isfile(os.path.join(site, 'objects', sha))]
 	with tempfile.TemporaryDirectory() as folder:
 		for sha in hosted:
@@ -702,7 +870,7 @@ def verify(home, site):
 				f.write(fetch(f'{url}/objects/{sha}'))
 			if file_hash(path) != sha:
 				raise Stop(f'{jars[sha]} arrives damaged from the site')
-	print(f'live site: signed by your key, same as pushed, {len(hosted)} jar(s) downloaded and checked')
+	print(f'live site {where or "/"}: signed by your key, same as pushed, {len(hosted)} file(s) downloaded and checked')
 
 
 def main():

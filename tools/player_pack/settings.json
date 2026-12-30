@@ -6,15 +6,17 @@
   "url": "https://cdn.modrinth.com/data/k68glP2e/versions/dJoTyC7s/automodpack-5.0.0-rc.11.jar",
   "sha256": "171646a9aca5e4bd28b07796c14628c879d79cc7c6070fb5e302ca4752625642",
   "client_fix": {
-   "_note": "Starter zip only: the pinned jar with two classes patched, until an official version downloads from GitHub Pages and opens links under GameMode. Delete this block to ship the official jar.",
-   "file": "automodpack-5.0.0-rc.11-ce2.jar",
+   "_note": "Players only: the pinned jar with four classes patched: GitHub Pages downloads, links under GameMode, and a folder in the pack address (several versions on one site). An official version replaces it only when it can do all three.",
+   "file": "automodpack-5.0.0-rc.11-ce3.jar",
    "patch": "tools/player_pack/automodpack_client_fix.patch",
    "source_url": "https://raw.githubusercontent.com/Skidamek/AutoModpack/v5.0.0-rc.11/",
    "sources": {
     "core/src/main/java/pl/skidam/automodpack_core/protocol/Connection.java": "c251c00d753ba4b62bf47c9109f1d2fff5655e2ce8f195de26440270c548081a",
-    "core/src/main/java/pl/skidam/automodpack_core/net/UriOpener.java": "4d2a15fc6de7940f5384575c2287c383a96dd86a2659a116a3e1f8b80e884446"
+    "core/src/main/java/pl/skidam/automodpack_core/net/UriOpener.java": "4d2a15fc6de7940f5384575c2287c383a96dd86a2659a116a3e1f8b80e884446",
+    "core/src/main/java/pl/skidam/automodpack_core/protocol/LaneConnector.java": "58ac63d32d68083f9e7b33c6839c55e9e4a9c96e4959c1cf17709d71dcbf762b",
+    "core/src/main/java/pl/skidam/automodpack_core/net/AddressHelpers.java": "2744cbc4d708e9009df1050ffa4c5d8c85e51b05c84b0d47479f8401b60167fe"
    },
-   "sha256": "02b47c974eb2911d462f6287794dafbf8e18d93c7ca8e7c9fb0f172381a17fcf"
+   "sha256": "a9b4ef94979328204b2d9b7d4d5f48912a36208092fa97d33aa2a6d93ff637ff"
   }
  },
  "site": {
@@ -29,6 +31,17 @@
   "resourcepacks/Create Tweaks Compats.zip": "MIT (owner, 2026-12-29); notice in resource_pack_notices.txt",
   "resourcepacks/Engineers_GUIs_1.18.2_v.01.0.zip": "MIT (owner, 2026-12-29); notice in resource_pack_notices.txt"
  },
+ "browser_only": [
+  "quark_delight_1.0.0_forge_1.19.2.jar",
+  "create_recycle_1.0.2_forge_1.19.2.jar",
+  "nocube's_create_compact_exp_1.0.4_forge_1.19.2.jar",
+  "nock_enough_arrows-1.19.2-1.2.0.jar",
+  "portablewardrobearmorswap-1.0.2-forge-1.19.2.jar",
+  "nocube's_villagers_sell_animals_1.2.1_forge_1.19.2.jar",
+  "ElytraBombing-Forge-1.19.2-1.0.0.jar",
+  "Unwrecked Ships Plus 1.19-1.0.4 Forge.jar",
+  "volcanic_caverns-1.19.2-1.2.2.jar"
+ ],
  "test_server": {
   "minecraft": "1.19.2",
   "forge": "43.3.9",

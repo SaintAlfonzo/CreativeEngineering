@@ -12,19 +12,22 @@ import java.nio.file.Path;
 import java.nio.file.attribute.FileTime;
 import java.time.Duration;
 import java.util.List;
+import java.util.Set;
 import java.util.concurrent.TimeUnit;
 import java.util.regex.Pattern;
+import java.util.stream.Collectors;
 import java.util.stream.Stream;
 
 /** One run of the game: its console, and what can be told from outside about how it is doing. */
 final class Game {
 	private static final Pattern READY = Pattern.compile("Done \\([\\d.,]+s\\)! For help");
-	private static final Duration LINGER = Duration.ofSeconds(60);
+	private static final Duration LINGER = Duration.ofSeconds(Integer.getInteger("launcher.linger", 60));
 
 	private final Path server;
 	private final Process process;
 	private final long started = System.nanoTime();
-	private final FileTime startedAt = FileTime.fromMillis(System.currentTimeMillis() - 1000);
+	private final long startedAt = System.currentTimeMillis();
+	private final Set<Path> oldReports;
 	private volatile long readyAt;
 	private volatile long endingAt;        // saved or crashed: only the program itself still has to end
 	private volatile boolean stoppedByCommand, crashLine, someoneJoined;
@@ -34,6 +37,7 @@ final class Game {
 
 	Game(Path server, List<String> command) throws IOException {
 		this.server = server;
+		oldReports = crashReports();
 		process = new ProcessBuilder(command).directory(server.toFile()).redirectErrorStream(true).start();
 		reader = new Thread(this::read, "game output");
 		reader.setDaemon(true);
@@ -101,7 +105,7 @@ final class Game {
 		if (readyAt == 0 || stopRequested) return false;
 		try {
 			FileTime beat = Files.getLastModifiedTime(server.resolve("updater/heartbeat"));
-			return beat.compareTo(startedAt) > 0 && System.currentTimeMillis() - beat.toMillis() > limit.toMillis();
+			return beat.toMillis() > startedAt && System.currentTimeMillis() - beat.toMillis() > limit.toMillis();
 		} catch (IOException e) {
 			return false;
 		}
@@ -147,8 +151,9 @@ final class Game {
 	/** After the end: did it crash? The exit code alone does not say, 1.19.2 ends a crash in the tick loop with 0. */
 	boolean crashed() {
 		finish();
-		if (crashLine || newCrashReport()) return true;
+		if (crashLine || !oldReports.containsAll(crashReports())) return true;
 		if (stopRequested) return false;
+		if (stoppedByCommand && endingAt != 0) return false;     // saved; ended by hand only because it lingered
 		return killed || !stoppedByCommand || process.exitValue() != 0;
 	}
 
@@ -160,13 +165,12 @@ final class Game {
 		}
 	}
 
-	private boolean newCrashReport() {
+	private Set<Path> crashReports() {
 		try (Stream<Path> files = Files.list(server.resolve("crash-reports"))) {
-			for (Path f : files.toList()) if (Files.getLastModifiedTime(f).compareTo(startedAt) > 0) return true;
-		} catch (IOException ignored) {
-			// no such folder: no reports
+			return files.collect(Collectors.toSet());
+		} catch (IOException e) {
+			return Set.of();       // no such folder: no reports
 		}
-		return false;
 	}
 
 	static Duration since(long nanos) {

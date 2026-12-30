@@ -3,6 +3,7 @@
 import hashlib
 import json
 import os
+import re
 import shutil
 import subprocess
 import tempfile
@@ -22,6 +23,8 @@ CLASSPATH = [
 		'netty-buffer', 'netty-codec', 'netty-common', 'netty-handler', 'netty-resolver', 'netty-transport',
 		'netty-transport-classes-epoll', 'netty-transport-native-unix-common')),
 ]
+
+LAUNCHER_LIBS = ('automodpack.jar', 'gson.jar')      # in updater/lib/ on the server
 
 
 class Stop(Exception):
@@ -142,6 +145,53 @@ def java(home, *args, cwd=None, timeout=1800, classes=''):
 	return subprocess.run(['java', '-Xmx1g', '-Dfile.encoding=UTF-8', '-cp', classes + classpath(home), *args], cwd=cwd, env=env,
 						  timeout=timeout, text=True, encoding='utf8', errors='replace',
 						  stdin=subprocess.DEVNULL, stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
+
+
+def launcher_jar(home):
+	"""tools/server_launcher compiled against the pinned jar, byte for byte the same each time; its libraries lie beside it in lib/."""
+	src = os.path.join(ROOT, 'tools', 'server_launcher', 'src')
+	sources = sorted(os.path.join(d, n) for d, _, names in os.walk(src) for n in names if n.endswith('.java'))
+	digest = hashlib.sha256(settings()['automodpack']['sha256'].encode())
+	for path in sources:
+		digest.update(file_hash(path).encode())
+	path = os.path.join(home, 'cache', f'launcher-{digest.hexdigest()[:16]}.jar')
+	if os.path.isfile(path):
+		return path
+	with tempfile.TemporaryDirectory(prefix='ce-launcher-') as tmp:
+		done = subprocess.run(['javac', '--release', '17', '-proc:none', '-Xlint:all', '-Werror', '-cp', classpath(home), '-d', tmp, *sources],
+							  text=True, stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
+		if done.returncode:
+			raise Stop('the server launcher does not compile:\n' + done.stdout)
+		manifest = ('Manifest-Version: 1.0\nMain-Class: com.SaintAlfonzo.serverlauncher.Launcher\nClass-Path: '
+					+ ' '.join('lib/' + n for n in LAUNCHER_LIBS) + '\n\n')
+		with zipfile.ZipFile(path + '.part', 'w', zipfile.ZIP_DEFLATED) as z:
+			def add(name, data):
+				z.writestr(zipfile.ZipInfo(name, (1980, 1, 1, 0, 0, 0)), data, zipfile.ZIP_DEFLATED)
+			add('META-INF/MANIFEST.MF', manifest)
+			for d, dirs, names in os.walk(tmp):
+				dirs.sort()
+				for n in sorted(names):
+					with open(os.path.join(d, n), 'rb') as f:
+						add(os.path.relpath(os.path.join(d, n), tmp).replace(os.sep, '/'), f.read())
+	os.replace(path + '.part', path)
+	return path
+
+
+def launcher_settings(**values):
+	"""The launcher's default settings text (Settings.java) with these values."""
+	with open(os.path.join(ROOT, 'tools', 'server_launcher', 'src', 'com', 'SaintAlfonzo', 'serverlauncher', 'Settings.java'), encoding='utf8') as f:
+		text = f.read().split('DEFAULTS = """', 1)[1].split('"""', 1)[0]
+	text = ''.join(line.strip() + '\n' for line in text.splitlines()[1:])
+	for key, value in values.items():
+		text, found = re.subn(rf'^{key}=.*$', lambda _: f'{key}={value}', text, flags=re.M)
+		if found != 1:
+			raise Stop(f'Settings.java has no setting {key}')
+	return text
+
+
+def launcher_libs(home):
+	"""{name in updater/lib/: path} the launcher needs: AutoModpack for the signature check, gson."""
+	return dict(zip(LAUNCHER_LIBS, (amp_jar(home), os.path.join(LIBRARIES, CLASSPATH[0]))))
 
 
 def tool_classes(home):

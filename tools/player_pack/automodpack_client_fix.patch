@@ -2,9 +2,11 @@ Creative Engineering 2 changes to AutoModpack 5.0.0-rc.11 (LGPL-3.0-or-later, by
 Connection: a ranged file request names "identity", as HttpFileDownloader already does. GitHub Pages compresses a range
 when it is offered and then counts it in compressed bytes, which the size check rejects.
 UriOpener: links and folders open under GameMode on Linux (the opener's output is discarded, not a closed pipe).
+AddressHelpers, LaneConnector, Connection: a pack address may name a folder ("example.org/v/1.4.0-12"), so a static host
+can keep several signed versions. The lists come from the folder; the files, named by their content, stay in /objects/.
 --- a/core/src/main/java/pl/skidam/automodpack_core/protocol/Connection.java
 +++ b/core/src/main/java/pl/skidam/automodpack_core/protocol/Connection.java
-@@ -47,8 +47,8 @@
+@@ -47,10 +47,12 @@
  	// TE is a connection option the sender must name in Connection. Every coded request offers both: an answer coded
  	// in content although TE was offered shows a hop dropped TE. Accept-Encoding also serves servers before 5.0.0
  	// stable, which code a range itself; the object hash still judges every byte either way.
@@ -14,8 +16,31 @@ UriOpener: links and folders open under GameMode on Linux (the opener's output i
 +	private static final String CODINGS_OFFER = TRANSFER_CODINGS_OFFER + ACCEPT_ENCODING;
  	// Our own server never redirects; the cap exists for foreign static hosts, so only a misconfigured redirect loop touches it.
  	private static final int MAX_REDIRECTS = 3;
++	// Lists come from the version's folder; files stay at /objects/, named by content and shared by every version.
++	private final String folder;
  	// Response header lines are tiny; a line past this or a block of this many lines is a hostile or broken peer.
-@@ -499,7 +499,8 @@
+ 	private static final int MAX_HEADER_LINES = 128;
+ 	/** One response head; the body hash decides document changes, the etag is cached, and Retry-After drives throttled retries. */
+@@ -96,7 +98,8 @@
+ 	}
+ 
+ 	Connection(SSLSocket socket, Socket transport, Supplier<LaneTrust> laneTrust, String secret, String hostHeader,
+-			Executor executor, Runnable onSlotFreed, CodingLedger codings) throws IOException {
++			Executor executor, Runnable onSlotFreed, CodingLedger codings, String folder) throws IOException {
++		this.folder = folder;
+ 		if (socket == null || socket.isClosed()) throw new IOException("Server connection is closed");
+ 		if (transport != null && transport.isClosed()) throw new IOException("Server connection is closed");
+ 		this.socket = socket;
+@@ -218,7 +221,7 @@
+ 			OutputStream tap) {
+ 		return submit(
+ 				new Pending<>(
+-						"/" + new String(key, StandardCharsets.UTF_8), destination, chunkCallback, WIRE_CHUNK_BYTES,
++						folder + "/" + new String(key, StandardCharsets.UTF_8), destination, chunkCallback, WIRE_CHUNK_BYTES,
+ 						() -> documentHeaders(conditional),
+ 						(request, head) -> deliverDocument(request, conditional, tap, head)));
+ 	}
+@@ -499,7 +502,8 @@
  		String end = take.endInclusive() >= 0 ? "-" + take.endInclusive() : "-";
  		String range = take.endInclusive() >= 0 || take.offset() > 0 ? "Range: bytes=" + take.offset() + end + "\r\n"
  				: "";
@@ -25,6 +50,57 @@ UriOpener: links and folders open under GameMode on Linux (the opener's output i
  	}
  
  	private void deliverObject(Pending<Path> request, ObjectTake take, ResponseHead head) throws IOException {
+--- a/core/src/main/java/pl/skidam/automodpack_core/protocol/LaneConnector.java
++++ b/core/src/main/java/pl/skidam/automodpack_core/protocol/LaneConnector.java
+@@ -1,5 +1,6 @@
+ package pl.skidam.automodpack_core.protocol;
+ 
++
+ import static pl.skidam.automodpack_core.protocol.NetUtils.*;
+ 
+ import java.io.BufferedInputStream;
+@@ -113,7 +114,8 @@
+ 			ConnectionJsons.ConnectionInfo connectionInfo,
+ 			Deadline deadline) {
+ 		InetSocketAddress endpoint = connectionInfo.endpoint;
+-		String host = endpoint.getHostString();
++		String named = endpoint.getHostString();
++		String host = named.substring(0, named.length() - AddressHelpers.folder(named).length());
+ 		int port = endpoint.getPort();
+ 		Deadline dnsDeadline = deadline.phase(NetworkTimings.DIRECT_DNS_TIMEOUT);
+ 		if (PeerHosts.isPeerHost(host)) {
+@@ -180,7 +182,8 @@
+ 						candidate.socket().setSoTimeout(NetworkTimings.TRANSFER_IDLE_TIMEOUT_MILLIS);
+ 						connection = new Connection(
+ 								candidate.socket(), candidate.transport(), () -> sessionTrust.trustOf(leafFingerprint),
+-								secret, hostHeader, DownloadClient.NET_EXECUTOR, slotFreed, codings);
++								secret, hostHeader, DownloadClient.NET_EXECUTOR, slotFreed, codings,
++								AddressHelpers.folder(connectionInfo.endpoint.getHostString()));
+ 						if (validated.verdict() != CandidateTrustValidation.Verdict.PLAYER) {
+ 							return CompletableFuture.completedFuture(connection);
+ 						}
+--- a/core/src/main/java/pl/skidam/automodpack_core/net/AddressHelpers.java
++++ b/core/src/main/java/pl/skidam/automodpack_core/net/AddressHelpers.java
+@@ -146,8 +146,19 @@
+ 		return host.startsWith("[") && host.endsWith("]") ? host.substring(1, host.length() - 1) : host;
+ 	}
+ 
++	/** The folder of a static host that keeps several versions, "/v/1.4.1" of "example.org/v/1.4.1"; empty without one. */
++	public static String folder(String host) {
++		int slash = host.indexOf('/');
++		return slash < 0 ? "" : host.substring(slash);
++	}
++
+ 	private static String normalizeHost(String host) {
+ 		if (host == null) throw new IllegalArgumentException("Host is required");
++		String folder = folder(host.trim());
++		if (!folder.isEmpty()) {
++			if (!folder.matches("(/[A-Za-z0-9_-][A-Za-z0-9._-]*)+")) throw new IllegalArgumentException("Invalid folder: " + host);
++			return normalizeHost(host.trim().substring(0, host.trim().indexOf('/'))) + folder;
++		}
+ 		String normalized = host.trim();
+ 		if (normalized.isEmpty()) throw new IllegalArgumentException("Host is blank");
+ 
 --- a/core/src/main/java/pl/skidam/automodpack_core/net/UriOpener.java
 +++ b/core/src/main/java/pl/skidam/automodpack_core/net/UriOpener.java
 @@ -24,13 +24,13 @@

@@ -1,9 +1,9 @@
 <!-- SPDX-License-Identifier: GPL-3.0-only -->
 # Server updates, restarts and load guard (2026-12-29)
 
-**Type:** design doc ([layout.md](todo/layout.md) type d). Nothing here is built. Parent plan:
-[plan_update_pipeline.md](plan_update_pipeline.md) (rulings R62 to R79); open questions:
-[plan_update_pipeline_decisions.md](plan_update_pipeline_decisions.md). Row: `releases #15`.
+**Type:** design doc ([layout.md](todo/layout.md) type d). Parent plan:
+[plan_update_pipeline.md](plan_update_pipeline.md) (rulings R62 to R81). Row with the status: `releases #15`. How the
+built parts work: section 7.
 
 ## 1. Goal (owner, 2026-12-29)
 
@@ -54,9 +54,9 @@ signature check can be reused. A system service (`Restart=always`) then only has
 The published site already lists nearly every file a server needs: the only server-only category in `build_deploy.py` is
 nine files (`LaunchServer`, `perf/`), which are public in this repository. So there is no second payload:
 
-- `publish_pack.py` adds one signed server list: path, checksum, and server, client or both, from the same tables as
-  today's payload (`mod_sides.md`, `CATEGORIES`). The server skips client files; players never get the nine.
-  The list and the player pack come from one publish, so the two sides cannot drift apart.
+- `publish_pack.py` adds one signed server list: path, checksum and source of every server file, from the same tables as
+  the payload (`mod_sides.md`, `CATEGORIES`). It is a file of the player pack (`kubejs/pack_server_files.json`), so the
+  pack's signature covers it and the two sides cannot drift apart. Players get the list, never the server-only files.
 - The launcher has the signing key's fingerprint from the setup script and refuses any list not signed by it.
 - Of the 380 server mods, 243 can come from Modrinth and 115 from CurseForge (nine of them only through a browser); 22 are our own,
   from the site.
@@ -86,37 +86,19 @@ watch. The two worlds cannot be merged, so play on the old version since the rol
 ### 3.3 When players get it (R71)
 
 Players get a version when they first join a server that runs it. The server says at every join where its pack is
-(`advertised-host` in `automodpack/server.toml`), and the player's game remembers that address for its check at start. So
-two public addresses are enough, and the server picks between them:
+(`advertised-host` in `automodpack/server.toml`), and the player's game remembers that address for its check at start.
 
-1. The owner publishes and signs as now. The files go to the address the server is **not** using.
-2. The server checks both addresses and finds the newer version. With the update the launcher sets that
-   address in `server.toml`. Nothing on GitHub changes.
-3. A player's game starts with the version of the server it last joined, gets the new one at the next join, and restarts.
-4. After a rollback the server names the old address again, whose files were never touched.
+One site with a folder per version (R80), the newest 3 kept (R81):
 
-The server only reads public files, so it needs no GitHub token. An earlier draft had one site with one live version;
-switching that version means changing the site, and that is what needed a token.
-
-- Checked offline (`tools/test_publish_pack.sh`, 2026-12-29, AutoModpack's own client code): one game sent to the old, new,
-  old and new address takes the matching signed version each time. This covers the signed list, not installing the files.
-- AutoModpack needs the files at the root of an address, and a GitHub account has one such address. The second one comes
-  from a free GitHub organization or another host (D50). The whole pack is about 51 MB on the site.
-- `publish_pack.py` has to know which address is in use: it asks the server, or the owner when the server is not reachable.
-- If a third version is published before the server took the second, it replaces the second. A player who last joined on
-  the first version may then get the third at start and go back to the server's version at the join: one extra restart.
-
-**Now recommended instead of two addresses (D50 a): one site with a folder per version.**
-
-- `v/<version>/` holds `head`, `head.sig` and `journal`; `objects/` is shared, since files are named by their content. A
-  second version costs only its changed files. The newest 3 versions stay (D51).
-- The server names `saintalfonzo.github.io/v/<version>`. The unpatched client refuses a folder there, so players need the
-  patched jar: `AddressHelpers` accepts a folder, `LaneConnector` connects without it, `Connection` puts it before the
-  three list names.
-- Tried 2026-12-29 outside the project, with AutoModpack's client code and two signed versions on one local site: old,
-  new, old, new each gave the right list and files. Not tried: in the game, from GitHub, with the real server naming the
-  folder.
-- The other route is the launcher handing the pack out from the server itself (D50 b).
+- `v/<version>-<number>/` holds the signed documents `head`, `head.sig` and `journal`; `v/index.json` lists the folders,
+  newest first. `objects/` is shared, since files are named by their content, so a version costs only its changed files.
+- The launcher takes the newest folder and names it to players with the update: `saintalfonzo.github.io/v/1.4.0-12`.
+  After a rollback it names the old one again. Nothing on GitHub changes, and the server needs no token.
+- A player whose server is more than 2 published versions behind can still play, but a new player cannot install that
+  version any more: publishing a fourth removes it.
+- AutoModpack itself refuses a folder in the address, so players need our patched jar: `AddressHelpers` accepts a folder,
+  `LaneConnector` connects without it, `Connection` puts it before the three list names. Players return to the official
+  jar (R56) once it can do this. The server runs the official jar.
 
 ### 3.4 Command and schedule
 
@@ -159,7 +141,7 @@ spot unusual load per player early. To find out in the load tests:
 | Part | Work | Tested without the game |
 |---|---|---|
 | A | Launcher: start, watch, schedule, update, backup, rollback; setup script adds it | Yes, against a stand-in program that starts, hangs or crashes on request |
-| B | `publish_pack.py`: signed server list, two addresses | Yes, on the test site with the throwaway key |
+| B | `publish_pack.py`: signed server list, a folder per version | Yes, on the test site with the throwaway key |
 | C | Creative Common: `/serverpack`, warnings | Partly |
 | D | Creative Common: load guard, load per player | Pinned until the load tests |
 
@@ -179,4 +161,49 @@ The signing and invite tests of the plan follow (R63).
 | # | Decision | By | Date |
 |---|---|---|---|
 | R62 to R79 | Goal in section 1; exact words in the plan's rulings table | owner | 2026-12-29 |
-| D50, D51 | Open, in the decisions file | owner | |
+| R80, R81 | A folder per version on the one site; the newest 3 stay | owner | 2026-12-29 |
+
+## 7. How the built parts work
+
+**Publishing** ([publish_pack.py](../tools/publish_pack.py)): each server file in the list is hosted by the site, has a
+Modrinth or CurseForge download address, or is marked as put in by hand (`browser_only` in
+[settings.json](../tools/player_pack/settings.json), and jars that arrived through the browser).
+
+**Launcher** ([tools/server_launcher/](../tools/server_launcher)): Java 17, started by `start.sh`, `start.bat` or
+`LaunchServer` with the game's start command after it. Everything of its own is in `updater/`:
+
+| Name | What it is |
+|---|---|
+| `settings.properties` | Site, key fingerprint, memory, check and restart times, warnings, backup limits; every setting explained in the file |
+| `state.json` | The installed version and the step an update is in, so a power cut in the middle is finished or undone at the next start |
+| `drop/` | Files that have to be put in by hand (R76) |
+| `backups/`, `set_aside/` | Files and world from before an update; worlds put aside by a rollback |
+| `launcher-next.jar` | A newer launcher; the start script swaps it in |
+| `launcher.log` | What it did |
+
+- Console: `serverpack check`, `update [now|minutes]`, `cancel`, `rollback`, `restart [now|minutes]`, `stop`, `status`,
+  `world list`, `world restore <name>`.
+- Exit codes: 0 stopped by a command, 3 gave up, 1 could not start.
+- A file an admin edited (`config/`, `defaultconfigs/`, the world's `serverconfig/`) is replaced only when the pack
+  changed it. `LaunchServer` keeps its memory and Java path lines.
+- A crash is a crash line in the console, a new crash report, or a game that ended without being told to.
+
+**New server** ([build_server_setup.py](../tools/build_server_setup.py) `--home <publishing folder>`): writes a folder with
+`setup.sh`, `setup.ps1`, a readme and an archive: Forge, the launcher, its settings, AutoModpack's `server.toml` and the
+mods no program may download. The setup runs `launcher.jar --install`, which fetches the newest signed version. It
+needs internet and Java 17 or 21. `ce2-server.service` in the new folder runs it as a system service.
+
+**For part C (Creative Common).** The game and the launcher talk through files in `updater/`:
+
+| File | Written by | Meaning |
+|---|---|---|
+| `request.json` | game | `{"command", "by"}`: a `serverpack` command from chat; written under another name and renamed |
+| `status.json` | launcher | `number, message, installed, phase`; a new number is a new message for admins |
+| `closed` | launcher | While it exists, joins are refused; its text is the reason |
+| `heartbeat` | game | Touched from the main thread every few seconds; too old means the game hangs |
+
+Until part C exists: commands work in the console only, joins stay open during the 2-minute check, and a hang is noticed
+only by the watchdog.
+
+**Tests without the game:** `bash tools/test_server_launcher.sh` (a stand-in game that crashes, hangs and ends on
+request) and `bash tools/test_publish_pack.sh`.

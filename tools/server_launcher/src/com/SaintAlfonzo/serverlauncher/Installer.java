@@ -259,6 +259,14 @@ final class Installer {
 		Files.move(fresh, real);
 	}
 
+	/** A cut-off restoreWorld() can leave no world, only the finished copy; without this the game would make a new one. */
+	void finishWorld() throws IOException {
+		Path world = world(), real = Files.exists(world) ? world.toRealPath() : world;
+		Path fresh = real.resolveSibling(real.getFileName() + ".restoring");
+		if (!Files.exists(real) && Files.exists(fresh)) Files.move(fresh, real);
+		else Disk.deleteTree(fresh);
+	}
+
 	List<Path> list(Path folder) throws IOException {
 		if (!Files.isDirectory(folder)) return List.of();
 		try (Stream<Path> s = Files.list(folder)) {

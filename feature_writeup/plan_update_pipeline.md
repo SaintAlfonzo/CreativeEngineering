@@ -266,13 +266,16 @@ before mods load.
   refused).
 - **Rehearsal 2026-12-29** (whole pack, test key, not pushed): 2729 files, 34 s, 51 MB on the public site, no donor jar
   among them, 11 browser downloads (the 9 blocked mods, `Golden crit.zip`, `create_style_pretty_fluid_pipes.zip`).
+- **Site layout (R80, R81):** `v/<version>-<number>/` per version, newest 3; shared `objects/`; `v/index.json`. With the
+  signed server list the whole pack is about 100 MB on the site (rehearsal, 2026-12-29).
 - **Starter zip:** AutoModpack rc.11, its client presets, name, icon. Placeholders in
   [settings.json](../tools/player_pack/settings.json): memory (`releases #12`), Java arguments.
 
 **Server, once hosted (last step, R38):**
 
-1. Install the pinned AutoModpack jar; write `automodpack/server.toml` from [automodpack_audit.md](automodpack_audit.md)
-   with `modpack-host = false`, `connection-mode = "HTTP"`, the GitHub Pages address as `advertised-host`, port 443, and
+1. `build_server_setup.py --home ~/ce_publish` and its setup script (design section 7) do this step: install the pinned
+   AutoModpack jar; write `automodpack/server.toml` from [automodpack_audit.md](automodpack_audit.md)
+   with `modpack-host = false`, `connection-mode = "HTTP"`, the version's folder on the GitHub Pages site as `advertised-host`, port 443, and
    `[secrets] validate = false`. The server gets no signing key of ours.
 2. Join once with a clean starter instance.
 3. Make the invite: the server's address plus the fingerprint of the owner's key (`<address>#amp2=<fingerprint>`), and
@@ -315,10 +318,9 @@ The two resource packs of D36 also open in the browser: 3 browser downloads.
 - `publish_pack.py --home ~/ce_publish_test publish --list tools/player_pack/test_pack.csv` publishes the listed mods
   and the resource packs, with the same signing, checks and typed confirmation as a version. It refuses the real key's
   folder. A resource pack switched on in `options.txt` but missing from `resourcepacks/` is left out and named.
-- `build_test_server.py` writes `~/ce_publish_test/out/flashdrive/` (R53): `ce2-test-server.tar.gz` (153 MB: Forge
-  43.3.9 from Forge's installer, 17 mods, AutoModpack rc.11, `server.toml`, 4 GB memory; no world, key or `eula.txt`),
-  `setup.sh`, `setup.ps1`, `README.txt`. Setup needs Java 17 or 21 (the server is Debian with Java 21) and no internet. `setup.sh` tried here (install, jar
-  check, non-empty folder and damaged archive refused); `setup.ps1` not run.
+- [build_server_setup.py](../tools/build_server_setup.py) `--home ~/ce_publish_test` writes the server's setup folder. Since
+  R80 the setup fetches the signed pack itself, so it needs internet ([design](design_server_updates.md) section 7).
+  The first form (`build_test_server.py`, R53) carried the mods and ran on the owner's Debian server.
 - Checked 2026-12-29: publish test 36/36; dry run without push: 39 files, 7 (2 MB) from the site, 4 browser downloads.
   Neither the server nor a join has been run.
 
@@ -366,12 +368,11 @@ Changed by hand in the `Test` instance on 2026-12-29 (old value in brackets). Mu
 Mouse Tweaks scroll direction 1 (0). Must be replaced by the pack: Curios button X offset 15 -> 30 (was 0), corner top
 left -> bottom left.
 
-## Server updates (designed, not built)
+## Server updates
 
 [design_server_updates.md](design_server_updates.md): a launcher outside the game updates the server from the same signed
-site, backs up first and goes back by itself; a command and a load guard in Creative Common. Open: D50, D51 in
-[plan_update_pipeline_decisions.md](plan_update_pipeline_decisions.md). Until it is built, updates are copied by hand and
-applied with `apply.sh server <folder>` ([deploy.md](deploy.md)).
+site, backs up first and goes back by itself. Status: `releases #15`; the load guard waits (`releases #16`, `#17`). Until
+a server runs the launcher, updates are copied by hand and applied with `apply.sh server <folder>` ([deploy.md](deploy.md)).
 
 ## Review for holes (2026-12-28; AutoModpack rc.11 source and docs, our code; nothing run)
 
@@ -511,6 +512,8 @@ whose proxy may drop login messages.
 | R77 | D44 "rec" | Updates carry the AutoModpack jar; its settings, whitelist and online mode are left alone, except the pack address | 2026-12-29 | chat 2026-12-29 |
 | R78 | D45 "rec" | A scheduled check installs by itself: warn players, count down 10 minutes, update | 2026-12-29 | chat 2026-12-29 |
 | R79 | D48 "rec" | Update backups: the newest 5 and everything under 30 days, in their own folder | 2026-12-29 | chat 2026-12-29 |
+| R80 | D50 "use the version folders, keep newest 3 versions on the site" | One GitHub site with a folder per version; the server names the folder it runs. Players keep our patched AutoModpack jar until it can do this itself (narrows R56) | 2026-12-29 | chat 2026-12-29 |
+| R81 | D51 "use the version folders, keep newest 3 versions on the site" | Publishing keeps the newest 3 versions and removes older ones with the files only they used | 2026-12-29 | chat 2026-12-29 |
 
 ## Order
 
@@ -532,6 +535,9 @@ whose proxy may drop login messages.
 
 ## Running changes
 
+- 2026-12-29: D50, D51 answered (R80, R81), owner: "start the build". Built: version folders and the signed server list in
+  `publish_pack.py`, the patched client jar (four classes), the launcher, the server setup folder. Offline only. Next: the
+  in-game command in Creative Common, then the test site and starter zip again in the new layout.
 - 2026-12-29: folder per version on the one site tried offline with a patched client, works; now recommended in D50; D51 opened.
 - 2026-12-29: D50 rewritten: the game server hands out the signed pack, recommended over a second GitHub address.
 - 2026-12-29: D44, D45, D48 answered (R77 to R79); D50 got a one-address option.

@@ -2,6 +2,7 @@
 """Offline checks of publish_pack.py and build_starter_zip.py: test keys, temp folders, a bare repository as GitHub.
 Run through tools/test_publish_pack.sh. Uses only files AutoModpack never looks up on Modrinth or CurseForge."""
 import contextlib
+import functools
 import http.server
 import io
 import json
@@ -129,7 +130,8 @@ with tempfile.TemporaryDirectory() as t:
 			f.write(text)
 		files[rel] = (path, amp.file_hash(path))
 
-	pp.staged_version = lambda version, folder: ({'resourcePackOrder': ['vanilla', 'file/A.zip'], 'stamps': {}}, dict(files))
+	for_server = lambda: {p: f for p, f in files.items() if not p.startswith('pack_config/')}
+	pp.staged_version = lambda version, folder: ({'resourcePackOrder': ['vanilla', 'file/A.zip'], 'stamps': {}, 'serverFiles': for_server()}, dict(files))
 	shipped = lambda: git('-C', remote, 'log', '--format=%s', 'main').splitlines()
 
 	refuses('no terminal: no password prompt', 'terminal', pp.ask_password, '')
@@ -161,30 +163,38 @@ with tempfile.TemporaryDirectory() as t:
 	ok('first version pushed', shipped() == ['Pack 1.0.0', 'landing'])
 	ok('landing page kept', open(os.path.join(site, 'index.html')).read() == 'landing')
 	ok('pack holds every file, server scripts and dot files too',
-	   set(pp.pack_files(site)) == set(files) | {'options.txt', pp.NOTICES})
-	ok('site is signed by the key', amp.tool(home, 'verify', site) == fingerprint)
+	   set(pp.pack_files(pp.newest(site))) == set(files) | {'options.txt', pp.NOTICES, pp.SERVER_LIST})
+	ok('site is signed by the key', amp.tool(home, 'verify', pp.newest(site)) == fingerprint)
 	ok('no plain key left', not plain_keys(home, site) and not in_memory())
 
 	old = files['config/a.txt'][1]
 	put('config/a.txt', 'two')
 	answers[:], say[:] = [PASSWORD], ['publish 1.1.0']
 	text = quiet(pp.publish, home, site, '1.1.0', True)
-	ok('changes are counted', '0 new, 1 changed, 0 removed' in text)
-	ok('old file stays one round', os.path.isfile(os.path.join(site, 'objects', old)))
+	ok('changes are counted', '0 new, 2 changed, 0 removed' in text)
+	ok('the older version stays complete', os.path.isfile(os.path.join(site, 'objects', old)) and len(pp.versions(site)) == 2)
 	del files['pack_config/.hidden']
 	answers[:], say[:] = [PASSWORD], ['publish 1.2.0']
 	text = quiet(pp.publish, home, site, '1.2.0', True)
-	ok('removed file is reported', '0 new, 0 changed, 1 removed' in text)
-	ok('then the old file goes', not os.path.exists(os.path.join(site, 'objects', old)))
+	ok('removed file is reported', '0 new, 1 changed, 1 removed' in text)
+	ok('three versions stay', [v['version'] for v in pp.versions(site)] == ['1.2.0', '1.1.0', '1.0.0'] and os.path.isfile(os.path.join(site, 'objects', old)))
+	put('config/b.txt', 'b')
+	answers[:], say[:] = [PASSWORD], ['publish 1.2.0']
+	quiet(pp.publish, home, site, '1.2.0', True)
+	ok('the fourth one drops the oldest and its files', [v['version'] for v in pp.versions(site)] == ['1.2.0', '1.2.0', '1.1.0']
+	   and not os.path.exists(os.path.join(site, 'objects', old)) and len(os.listdir(os.path.join(site, 'v'))) == 4)
+	ok('every version on the site has all its files', all(
+		sha in os.listdir(os.path.join(site, 'objects')) for v in pp.versions(site)
+		for sha in set(pp.pack_files(os.path.join(site, 'v', v['folder'])).values())))
 
 	# What a player's game makes of a signed pack: the pinned jar's own client code against a local copy of the site.
 	classes = os.path.join(t, 'classes')
 	done = subprocess.run(['javac', '-proc:none', '-cp', amp.classpath(home), '-d', classes, os.path.join(HERE, 'ClientCheck.java')],
 						  text=True, stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
 	ok('client check compiles' + ('' if not done.returncode else ':\n' + done.stdout), not done.returncode)
-	client = lambda *args: amp.java(home, 'ClientCheck', *args, timeout=60, classes=classes + os.pathsep).stdout
+	client = lambda *args: amp.java(home, 'ClientCheck', *args, timeout=60, classes=os.pathsep.join([classes, amp.client_jar(home), ''])).stdout
 	serve = os.path.join(t, 'serve')
-	with open(os.path.join(site, 'head'), encoding='utf8') as f:
+	with open(os.path.join(pp.newest(site), 'head'), encoding='utf8') as f:
 		pack_id = json.load(f)['policy']['modpackId']
 	other_home = os.path.join(t, 'other')
 	os.makedirs(other_home)
@@ -193,15 +203,15 @@ with tempfile.TemporaryDirectory() as t:
 	quiet(pp.init, other_home)
 	other_print = pp.recorded_fingerprint(other_home)
 
-	def joins(name, saved=fingerprint):
-		out = client(os.path.join(t, 'game-' + name), str(web.server_port), pack_id, saved)
+	def joins(name, saved=fingerprint, number=0):
+		out = client(os.path.join(t, 'game-' + name), str(web.server_port), '/v/' + pp.versions(serve)[number]['folder'], pack_id, saved)
 		return next((line for line in out.splitlines() if line.startswith('RESULT ')), out[-600:])
 
 	def served(**changes):
 		shutil.rmtree(serve, ignore_errors=True)
 		shutil.copytree(site, serve, ignore=shutil.ignore_patterns('.git'))
 		for doc, change in changes.items():
-			path = os.path.join(serve, doc.replace('_', '.'))
+			path = os.path.join(pp.newest(serve), doc.replace('_', '.'))
 			with open(path, 'rb') as f:
 				data = f.read()
 			os.remove(path)
@@ -244,17 +254,15 @@ with tempfile.TemporaryDirectory() as t:
 	shutil.copytree(os.path.join(home, 'cache'), os.path.join(new_home, 'cache'))
 	answers[:], say[:] = [PASSWORD], ['publish 1.2.1']
 	quiet(pp.publish, new_home, site, '1.2.1', True)
-	ok('a restored machine continues the history', shipped()[0] == 'Pack 1.2.1' and amp.tool(home, 'verify', site) == fingerprint)
-	older = os.path.join(t, 'older')
-	shutil.copytree(site, older, ignore=shutil.ignore_patterns('.git'))
+	ok('a restored machine continues the history', shipped()[0] == 'Pack 1.2.1' and amp.tool(home, 'verify', pp.newest(site)) == fingerprint)
 	shutil.rmtree(os.path.join(home, 'work'))
 	shutil.copytree(os.path.join(new_home, 'work'), os.path.join(home, 'work'))
 	pp.KEY_HOME[home] = other_home
 	refuses('--key-home without --list', 'test pack', pp.publish, home, site, '1.2.2', True)
-	real_list, pp.listed_pack = pp.listed_pack, lambda listing: ({'resourcePackOrder': [], 'stamps': {}}, dict(files))
+	real_list, pp.listed_pack = pp.listed_pack, lambda listing: ({'resourcePackOrder': [], 'stamps': {}, 'serverFiles': for_server()}, dict(files))
 	answers[:], say[:] = [PASSWORD], ['publish test']
 	quiet(pp.publish, home, site, None, True, 'list')
-	ok('the test pack goes on under the other key', amp.tool(home, 'verify', site) == other_print)
+	ok('the test pack goes on under the other key', amp.tool(home, 'verify', pp.newest(site)) == other_print)
 	pp.listed_pack = real_list
 	del pp.KEY_HOME[home]
 	with local_site(serve, t) as web:
@@ -264,15 +272,50 @@ with tempfile.TemporaryDirectory() as t:
 	put('config/a.txt', 'three')
 	answers[:], say[:] = [PASSWORD], ['publish 1.2.2']
 	quiet(pp.publish, home, site, '1.2.2', True)
-	# The game server names the download address at each join, so it picks the version: old and new on two addresses.
+	# The game server names the version's folder at each join, so it picks the version, back to an older one too.
 	served()
-	token = lambda folder: json.load(open(os.path.join(folder, 'head'), encoding='utf8'))['contentToken']
-	with local_site(older, t) as one, local_site(serve, t) as two:
-		seen = []
-		for web in (one, two, one, two):
-			seen.append(joins('moved'))
-		ok('game: takes the version of the address it is sent to, back to an older one too' + ('' if len(set(seen)) == 2 else f': {seen}'),
-		   token(older) != token(serve) and seen == ['RESULT accepted ' + token(f) for f in (older, serve, older, serve)])
+	token = lambda number: json.load(open(os.path.join(serve, 'v', pp.versions(serve)[number]['folder'], 'head'), encoding='utf8'))['contentToken']
+	with local_site(serve, t) as web:
+		seen = [joins('moved', number=n) for n in (2, 0, 2)]
+		ok('game: takes the version of the folder it is sent to' + f': {seen}', token(0) != token(2)
+		   and seen == ['RESULT accepted ' + token(n) for n in (2, 0, 2)])
+	with open(os.path.join(site, 'objects', pp.pack_files(pp.newest(site))[pp.SERVER_LIST]), encoding='utf8') as f:
+		listing = json.load(f)['files']
+	ok('server list: the server\'s half, AutoModpack from Modrinth, the launcher from the site',
+	   {'config/a.txt', 'kubejs/server_scripts/s.js', 'updater/launcher.jar'} <= set(listing) and not any(p.startswith('pack_config/') for p in listing)
+	   and listing[f'mods/{settings["automodpack"]["file"]}']['url'] == settings['automodpack']['url']
+	   and os.path.isfile(os.path.join(site, 'objects', listing['updater/launcher.jar']['sha1'])))
+	# The real launcher reads this real publish (its own cases: tools/test_server_launcher.sh).
+	server = os.path.join(t, 'server')
+	os.makedirs(os.path.join(server, 'updater', 'lib'))
+	os.makedirs(os.path.join(server, 'automodpack'))
+	os.makedirs(os.path.join(server, 'mods'))
+	with open(os.path.join(server, 'mods', 'behave.txt'), 'w') as f:
+		f.write('ok')
+	shutil.copyfile(amp.launcher_jar(home), os.path.join(server, 'updater', 'launcher.jar'))
+	for name, path in amp.launcher_libs(home).items():
+		shutil.copyfile(path, os.path.join(server, 'updater', 'lib', name))
+	subprocess.run(['javac', '-proc:none', '-d', classes, os.path.join(TOOLS, 'server_launcher', 'test', 'FakeGame.java')], check=True)
+	web = http.server.ThreadingHTTPServer(('127.0.0.1', 0), functools.partial(http.server.SimpleHTTPRequestHandler, directory=serve))
+	threading.Thread(target=web.serve_forever, daemon=True).start()
+	with open(os.path.join(server, 'updater', 'settings.properties'), 'w') as f:
+		f.write(f'site=http://127.0.0.1:{web.server_port}\nfingerprint={fingerprint}\nwarn=1s\nupdate.check=\n')
+	with open(os.path.join(server, 'automodpack', 'server.toml'), 'w') as f:
+		f.write(f'advertised-host = "127.0.0.1/v/{pp.versions(serve)[2]["folder"]}"\n')
+	run = subprocess.Popen(['java', '-jar', 'updater/launcher.jar', 'java', '-cp', classes, 'FakeGame'], cwd=server, text=True,
+						   stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
+	threading.Timer(40, run.kill).start()
+	run.stdin.write('serverpack check\n')
+	run.stdin.flush()
+	last = ''
+	for last in run.stdout:
+		if 'update available' in last or 'check failed' in last or 'up to date' in last or 'unknown which' in last:
+			break
+	run.stdin.write('serverpack stop\n')
+	run.stdin.flush()
+	run.communicate(timeout=30)
+	web.shutdown()
+	ok(f'launcher: finds the newest version of this publish: {last.strip()}', 'update available: 1.2.2' in last)
 
 	put('config/a.txt', 'log written to /home/' + 'somebody/x')
 	answers[:], say[:] = [PASSWORD], ['publish 1.2.1']
@@ -286,7 +329,7 @@ with tempfile.TemporaryDirectory() as t:
 	refuses('changed head', 'does not cover this head', pp.check_export, home, export, {})
 	with open(pp.key_paths(home)[1], 'w') as f:
 		f.write('0' * 64)
-	refuses('another key', 'not by your key', pp.check_export, home, site, pp.pack_files(site))
+	refuses('another key', 'not by your key', pp.check_export, home, pp.newest(site), {})
 	with open(pp.key_paths(home)[1], 'w') as f:
 		f.write(fingerprint)
 
