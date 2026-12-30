@@ -81,6 +81,9 @@ if (global.CD) global.CD.genPut('can_types', 'quark', {
    "always": true,
    "glow": false,
    "effects": [],
+   "acts": [
+    "exp 10"
+   ],
    "sources": [
     "ancient_fruit"
    ],

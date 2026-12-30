@@ -16,6 +16,10 @@ if (global.CD) global.CD.genPut('can_types', 'buzzier_bees', {
    "always": false,
    "glow": false,
    "effects": [],
+   "acts": [
+    "cure minecraft:mining_fatigue",
+    "cure minecraft:poison"
+   ],
    "sources": [
     "glazed_porkchop"
    ],
@@ -64,6 +68,10 @@ if (global.CD) global.CD.genPut('can_types', 'buzzier_bees', {
    "always": false,
    "glow": false,
    "effects": [],
+   "acts": [
+    "cure minecraft:slowness",
+    "cure minecraft:poison"
+   ],
    "sources": [
     "honey_bread"
    ],

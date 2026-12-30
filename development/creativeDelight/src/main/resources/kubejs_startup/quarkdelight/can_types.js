@@ -15,7 +15,14 @@ if (global.CD) global.CD.genPut('can_types', 'quarkdelight', {
    "fast": false,
    "always": false,
    "glow": false,
-   "effects": [],
+   "effects": [
+    {
+     "effect": global.effect.nourishment,
+     "ticks": 3600,
+     "amp": 0,
+     "chance": 1
+    }
+   ],
    "sources": [
     "crab_pasta"
    ],
@@ -45,7 +52,17 @@ if (global.CD) global.CD.genPut('can_types', 'quarkdelight', {
    "fast": true,
    "always": false,
    "glow": false,
-   "effects": [],
+   "effects": [
+    {
+     "effect": global.effect.regeneration,
+     "ticks": 165,
+     "amp": 0,
+     "chance": 1
+    }
+   ],
+   "acts": [
+    "exp 8"
+   ],
    "sources": [
     "bowl_of_exotic_fruits"
    ],
@@ -92,7 +109,20 @@ if (global.CD) global.CD.genPut('can_types', 'quarkdelight', {
    "fast": true,
    "always": false,
    "glow": false,
-   "effects": [],
+   "effects": [
+    {
+     "effect": global.effect.glowing,
+     "ticks": 1800,
+     "amp": 0,
+     "chance": 1
+    },
+    {
+     "effect": global.effect.regeneration,
+     "ticks": 82,
+     "amp": 0,
+     "chance": 1
+    }
+   ],
    "sources": [
     "lush_moss_salad"
    ],
@@ -139,7 +169,14 @@ if (global.CD) global.CD.genPut('can_types', 'quarkdelight', {
    "fast": false,
    "always": false,
    "glow": false,
-   "effects": [],
+   "effects": [
+    {
+     "effect": global.effect.comfort,
+     "ticks": 3600,
+     "amp": 0,
+     "chance": 1
+    }
+   ],
    "sources": [
     "miso_with_bamboo_sprouts"
    ],

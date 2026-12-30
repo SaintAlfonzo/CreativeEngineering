@@ -89,6 +89,7 @@ public class CDMixinPlugin extends GatedMixinPlugin {
 	 * serves, for the mods whose ids have one. Any other segment is its mod id.
 	 */
 	private static final Map<String, String> PACKAGE_MOD_IDS = Map.of(
+			"cannedgoods", "canned_goods",
 			"createcentralkitchen", "create_central_kitchen",
 			"immersiveweathering", "immersive_weathering",
 			"mysteriousmountainlib", "mysterious_mountain_lib",

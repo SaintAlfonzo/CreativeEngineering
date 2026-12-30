@@ -671,16 +671,9 @@ CATALOG_JSON = EXPORT / 'catalog.json'
 
 # Effects Canned Goods applies in code on top of the food properties (javap of its procedures; every one
 # runs in finishUsingItem). The dump only sees food properties, so these are listed by hand.
-CANNED_CODE_EFFECTS = {
-	'canned_goods:canned_golden_apples': 'regeneration III 5s, absorption II 120s',
-	'canned_goods:canned_enchanted_apples': 'regeneration III 20s, resistance II 300s, fire_resistance II 300s, absorption V 120s',
-	'canned_goods:canned_glow_berries': 'glowing II 3s',
+CANNED_CODE_EFFECTS = {   # what the food values do not show; the cans' come from gen_can_types.py (CanActs)
 	'canned_goods:canned_honey_bottles': 'clears poison',
-	'canned_goods:canned_posionous_potatos': 'poison II 5s (always)',
-	'canned_goods:canned_pufferfishs': 'hunger IV 15s, nausea II 15s, poison III 60s',
-	'canned_goods:canned_rotten_flesh': 'hunger II 30s (always)',
-	'canned_goods:canned_spider_eyes': 'poison II 5s',
-	'canned_goods:canned_suspicious_stew': 'night_vision II, fire_resistance II, blindness II, saturation II, 11s each',
+	'canned_goods:canned_suspicious_stew': '3 random brewable effects, level II, 5s each',
 	'canned_goods:canned_chorus_fruits': 'random teleport (like chorus fruit)',
 	'canned_goods:hot_hot_hotpot': 'regeneration II, speed II, fire_resistance II 75s, sets you on fire 5s',
 	'canned_goods:soda': 'speed II 30s',

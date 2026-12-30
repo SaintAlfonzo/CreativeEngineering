@@ -8,6 +8,7 @@ import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.ListTag;
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.network.chat.Component;
+import net.minecraft.network.protocol.game.ServerboundSetCreativeModeSlotPacket;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.Bootstrap;
 import net.minecraft.util.RandomSource;
@@ -175,6 +176,7 @@ public class LunchboxRecipesTest {
 		order(copper, iron);
 		next(copper);
 		sync(bag, copper, iron, netherite);
+		creativeMenu(register(new ResourceLocation("test", "lunchbox"), new SyncedBox()));
 
 		System.out.println(fails == 0 ? "ALL " + checks + " OK" : fails + " FAILED");
 	}
@@ -311,6 +313,45 @@ public class LunchboxRecipesTest {
 		food(tie).setStackInSlot(1, new ItemStack(Items.APPLE));
 		check(LunchboxOrder.best(food(tie), LunchboxRecipesTest::gain) == 0, "best: a rounding error is a tie, the first slot wins");
 		check(LunchboxOrder.best(food(tie), s -> s.is(Items.APPLE) ? -1 : -2) == 1, "best picks among foods that add nothing");
+	}
+
+	/** A lunchbox with what LunchboxSyncMixin adds in game. */
+	static final class SyncedBox extends FoodContainerItem {
+		SyncedBox() {
+			super(9, "lunchbox");
+		}
+
+		@Override
+		public CompoundTag getShareTag(ItemStack stack) {
+			return LunchboxSync.write(stack);
+		}
+
+		@Override
+		public void readShareTag(ItemStack stack, CompoundTag tag) {
+			LunchboxSync.read(stack, tag);
+		}
+	}
+
+	/** LB-25: a box the client puts down in the creative menu, through Minecraft's own packet and byte code. */
+	static void creativeMenu(Item item) {
+		ItemStack server = packed(item);
+		LunchboxOrder.set(server, LunchboxOrder.RANDOM.ordinal());
+		server.getOrCreateTag().putInt(LunchboxOrder.TAG_SEED, 7);
+		FriendlyByteBuf buf = new FriendlyByteBuf(io.netty.buffer.Unpooled.buffer());
+		ItemStack client = buf.writeItem(server).readItem();
+		check(ItemStack.matches(server, client), "creative menu: the client holds the whole box");
+
+		new ServerboundSetCreativeModeSlotPacket(36, client).write(buf);
+		ItemStack plain = new ServerboundSetCreativeModeSlotPacket(buf).getItem();
+		check(Lunchboxes.isEmpty(plain) && plain.getTag().equals(server.getTag()), "creative menu: the plain packet has the tag and no food (the cause)");
+
+		// the packet's own call with the flag LunchboxCreativePacketMixin gives it
+		ItemStack back = buf.writeItemStack(client, LunchboxSync.carries(client)).readItem();
+		check(ItemStack.matches(server, back), "creative menu: food, name, order and seed come back, nothing doubled");
+		keeps(back, 9, 8, "creative menu");
+		check(!back.save(new CompoundTag()).toString().contains(LunchboxSync.TAG_FOOD), "creative menu: the packet key stays on no stack");
+		check(!LunchboxSync.carries(new ItemStack(Items.BREAD)) && !LunchboxSync.carries(new ItemStack(Items.SHULKER_BOX))
+				&& !LunchboxSync.carries(ItemStack.EMPTY), "creative menu: other items are sent as before");
 	}
 
 	/** The food travels with the stack's packet and leaves no trace on a stack (B118). */

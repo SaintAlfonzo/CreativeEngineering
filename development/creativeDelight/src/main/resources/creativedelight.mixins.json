@@ -81,6 +81,8 @@
     "quark.QuarkHoeAreaHarvestMixin",
     "quark.QuarkHoeHarvestMixin",
     "quark.QuarkOwnPickMixin",
+    "cannedgoods.CannedGoodsEffectsMixin",
+    "solapplepie.LunchboxCreativePacketMixin",
     "solapplepie.LunchboxFoodOnlyMixin",
     "solapplepie.LunchboxMenuMixin",
     "solapplepie.LunchboxOrderMixin",

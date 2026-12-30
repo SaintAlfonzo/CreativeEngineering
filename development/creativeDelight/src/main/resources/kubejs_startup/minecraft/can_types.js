@@ -1043,8 +1043,26 @@ if (global.CD) global.CD.genPut('can_types', 'minecraft', {
    "fast": false,
    "always": false,
    "glow": false,
-   "effects": [],
-   "code_fx": true,
+   "effects": [
+    {
+     "effect": global.effect.hunger,
+     "ticks": 300,
+     "amp": 3,
+     "chance": 1
+    },
+    {
+     "effect": global.effect.nausea,
+     "ticks": 300,
+     "amp": 1,
+     "chance": 1
+    },
+    {
+     "effect": global.effect.poison,
+     "ticks": 1200,
+     "amp": 2,
+     "chance": 1
+    }
+   ],
    "sources": [
     "pufferfish"
    ],
@@ -1072,8 +1090,14 @@ if (global.CD) global.CD.genPut('can_types', 'minecraft', {
    "fast": false,
    "always": false,
    "glow": false,
-   "effects": [],
-   "code_fx": true,
+   "effects": [
+    {
+     "effect": global.effect.poison,
+     "ticks": 100,
+     "amp": 1,
+     "chance": 1
+    }
+   ],
    "sources": [
     "poisonous_potato"
    ],
@@ -1101,8 +1125,14 @@ if (global.CD) global.CD.genPut('can_types', 'minecraft', {
    "fast": false,
    "always": false,
    "glow": false,
-   "effects": [],
-   "code_fx": true,
+   "effects": [
+    {
+     "effect": global.effect.poison,
+     "ticks": 100,
+     "amp": 1,
+     "chance": 1
+    }
+   ],
    "sources": [
     "spider_eye"
    ],
@@ -1130,8 +1160,14 @@ if (global.CD) global.CD.genPut('can_types', 'minecraft', {
    "fast": false,
    "always": false,
    "glow": false,
-   "effects": [],
-   "code_fx": true,
+   "effects": [
+    {
+     "effect": global.effect.hunger,
+     "ticks": 600,
+     "amp": 1,
+     "chance": 1
+    }
+   ],
    "sources": [
     "rotten_flesh"
    ],
@@ -1160,7 +1196,9 @@ if (global.CD) global.CD.genPut('can_types', 'minecraft', {
    "always": true,
    "glow": false,
    "effects": [],
-   "code_fx": true,
+   "acts": [
+    "teleport"
+   ],
    "sources": [
     "chorus_fruit"
    ],
@@ -1813,7 +1851,9 @@ if (global.CD) global.CD.genPut('can_types', 'minecraft', {
    "always": false,
    "glow": false,
    "effects": [],
-   "code_fx": true,
+   "acts": [
+    "cure minecraft:poison"
+   ],
    "sources": [
     "honey_bottle"
    ],
@@ -1843,7 +1883,9 @@ if (global.CD) global.CD.genPut('can_types', 'minecraft', {
    "always": true,
    "glow": false,
    "effects": [],
-   "clear_effects": true,
+   "acts": [
+    "cure_all"
+   ],
    "sources": [
     "minecraft_milk_bucket"
    ],
@@ -1920,8 +1962,14 @@ if (global.CD) global.CD.genPut('can_types', 'minecraft', {
    "fast": false,
    "always": false,
    "glow": false,
-   "effects": [],
-   "code_fx": true,
+   "effects": [
+    {
+     "effect": global.effect.glowing,
+     "ticks": 300,
+     "amp": 0,
+     "chance": 1
+    }
+   ],
    "sources": [
     "glow_berries"
    ],
@@ -2039,8 +2087,26 @@ if (global.CD) global.CD.genPut('can_types', 'minecraft', {
    "fast": false,
    "always": true,
    "glow": false,
-   "effects": [],
-   "code_fx": true,
+   "effects": [
+    {
+     "effect": global.effect.regeneration,
+     "ticks": 33,
+     "amp": 1,
+     "chance": 1
+    },
+    {
+     "effect": global.effect.speed,
+     "ticks": 200,
+     "amp": 1,
+     "chance": 1
+    },
+    {
+     "effect": global.effect.nourishment,
+     "ticks": 200,
+     "amp": 0,
+     "chance": 1
+    }
+   ],
    "sources": [
     "golden_apple"
    ],
@@ -2056,8 +2122,26 @@ if (global.CD) global.CD.genPut('can_types', 'minecraft', {
    "fast": false,
    "always": true,
    "glow": true,
-   "effects": [],
-   "code_fx": true,
+   "effects": [
+    {
+     "effect": global.effect.regeneration,
+     "ticks": 133,
+     "amp": 2,
+     "chance": 1
+    },
+    {
+     "effect": global.effect.speed,
+     "ticks": 400,
+     "amp": 2,
+     "chance": 1
+    },
+    {
+     "effect": global.effect.nourishment,
+     "ticks": 400,
+     "amp": 0,
+     "chance": 1
+    }
+   ],
    "sources": [
     "enchanted_golden_apple"
    ],
@@ -2097,7 +2181,9 @@ if (global.CD) global.CD.genPut('can_types', 'minecraft', {
    "always": true,
    "glow": false,
    "effects": [],
-   "code_fx": true,
+   "acts": [
+    "random_effects 3"
+   ],
    "sources": [
     "suspicious_stew"
    ],

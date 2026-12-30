@@ -297,6 +297,9 @@ if (global.CD) global.CD.genPut('can_types', 'upgrade_aquatic', {
    "always": true,
    "glow": false,
    "effects": [],
+   "acts": [
+    "air 100"
+   ],
    "sources": [
     "boiled_blue_pickerelweed"
    ],
@@ -344,6 +347,9 @@ if (global.CD) global.CD.genPut('can_types', 'upgrade_aquatic', {
    "always": true,
    "glow": false,
    "effects": [],
+   "acts": [
+    "air 75"
+   ],
    "sources": [
     "boiled_purple_pickerelweed"
    ],

@@ -18,3 +18,5 @@ No open questions (2026-12-29): every question is a ruling L2 to L33 in the plan
   An empty tray takes Rock Salt Blocks only; sneaking places the block.
 - `dishes/jams #3`: the Mulberry Bread can becomes Canned Bread (10 / 12 per serving, was 18 / 14.4).
 - `ports/fungiport #2`: six Fungi foods just outside the type bands keep their values.
+- `cans/canning #20`: Canned Chorus Fruit no longer drops random blocks, it teleports; golden chorus cans teleport only as far as the
+  plain fruit; nausea is capped at level I; soda effects unchanged and not in the tooltip. Seasoning on a canned food is still lost.

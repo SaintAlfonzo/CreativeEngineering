@@ -14,7 +14,7 @@ import javax.annotation.Nullable;
  * on a dedicated server the client saw an empty box until its screen was open, and the "Next" line had nothing to name.
  * Forge's share tag is what a packet writes and reads for a stack: here a copy of the stack's tag plus the food under
  * {@link #TAG_FOOD}. Reading takes the key out again, so it is never on a stack, and saves, recipes and compares see the
- * tag they always did.
+ * tag they always did. A client sends it back only from the creative menu ({@code LunchboxCreativePacketMixin}).
  */
 public final class LunchboxSync {
 	/** Only ever in a packet. */
@@ -34,6 +34,11 @@ public final class LunchboxSync {
 		CompoundTag out = tag == null ? new CompoundTag() : tag.copy();
 		out.put(TAG_FOOD, food.serializeNBT());
 		return out;
+	}
+
+	/** Whether the creative menu has to send this stack with {@link #write}: its plain tag lacks the food. */
+	public static boolean carries(ItemStack stack) {
+		return Lunchboxes.isLunchbox(stack);
 	}
 
 	/** Sets the stack's tag, and its food when the packet names any. */

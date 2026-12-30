@@ -8,7 +8,8 @@ Two kinds of section (SECTIONS below, mirroring the Goal comments in kubejs/data
   meal  a meal is a fixed size (hunger, saturation points), e.g. the Baked Potato meal of raw veggies. The recipe is
         sized by the first (whole) source's value, at most 8 (the grid less the can); the other sources are its
         sliced forms and share the same slots and count. No recipe makes a partly full can.
-Effects are copied with scaled durations, except for Canned Goods cans whose own code applies them (code_fx).
+Effects are copied with scaled durations; what a food does in its item's code (teleport, cures, healing) comes from CODE_FX and
+CODE_ACTS. Canned Goods' own effect code is switched off (CannedGoodsEffectsMixin): the cans here are the one place.
 Cans without their own sprite (Creative Delight's assets/creativedelight/textures/item/<key>.png) get their family's sprite
 (GROUP_SPRITE, one per section); a can whose label the owner still has to pick waits for its sprite (opt needs_sprite).
 
@@ -142,8 +143,8 @@ CAN_OPTS = {
 
 # explicit cans: (section, can key, display name, source keys (first = value source), existing Canned Goods can?[, opts])
 # opts: input = recipe input keys instead of the sources (tags, feast blocks); pie = whole pie a full can + pie crust
-#       makes; code_fx = Canned Goods applies the effects itself (no copy); values = fixed meal for a food not in the
-#       catalog (hunger, modifier, meat, always, clear_effects); meal = this can's own (hunger, saturation points) meal
+#       makes; fx = [(effect id, ticks, amp, chance)] effects instead of the copied ones; acts = acts instead of the source's
+#       (CODE_ACTS); values = fixed meal for a food not in the catalog (hunger, modifier, meat, always, acts); meal = this can's own (hunger, saturation points) meal
 #       in a meal section, instead of the section's; adv / n / servings = this can's own additive ratio, recipe count,
 #       servings; counts = (basic, additive) item counts in a meal section instead of the sizing rule; fx_ticks = {effect id: ticks} fixed effect lengths; extra_fx = [(effect id, ticks, amp, chance)] effects added after the copied ones; food = False: not edible (an ingredient can);
 #       needs_sprite = leave the can out (WAITING_ART) until its own <key>.png exists, instead of the section's sprite
@@ -242,14 +243,15 @@ EXPLICIT = [
 	('raw_fish', 'canned_caviar', 'Canned Caviar', ['caviar'], False),
 	('raw_fish', 'canned_shrimp', 'Canned Shrimp', ['shrimp', 'shrimp_slices'], False),
 
-	# Canned Goods' hazard cans: its code applies the bad effects on eating
-	('hazard', 'canned_pufferfishs', None, ['pufferfish'], True, dict(code_fx=True, meal=(4, 2))),   # a fish: Fish Meal
-	('hazard', 'canned_posionous_potatos', None, ['poisonous_potato'], True, dict(code_fx=True)),
-	('hazard', 'canned_spider_eyes', None, ['spider_eye'], True, dict(code_fx=True)),
-	('hazard', 'canned_rotten_flesh', None, ['rotten_flesh'], True, dict(code_fx=True)),
+	# Canned Goods' hazard cans keep the effects its code gave (food.md 3.18), stronger than the food's
+	('hazard', 'canned_pufferfishs', None, ['pufferfish'], True, dict(meal=(4, 2), fx=[   # a fish: Fish Meal
+		('minecraft:hunger', 300, 3, 1), ('minecraft:nausea', 300, 1, 1), ('minecraft:poison', 1200, 2, 1)])),
+	('hazard', 'canned_posionous_potatos', None, ['poisonous_potato'], True, dict(fx=[('minecraft:poison', 100, 1, 1)])),
+	('hazard', 'canned_spider_eyes', None, ['spider_eye'], True, dict(fx=[('minecraft:poison', 100, 1, 1)])),
+	('hazard', 'canned_rotten_flesh', None, ['rotten_flesh'], True, dict(fx=[('minecraft:hunger', 600, 1, 1)])),
 	('hazard', 'canned_maggots', 'Canned Maggots', ['maggot'], False, dict(meal=(2, 1))),   # small meal, like shulker
 
-	('special', 'canned_chorus_fruits', None, ['chorus_fruit'], True, dict(code_fx=True)),   # teleports in code
+	('special', 'canned_chorus_fruits', None, ['chorus_fruit'], True),
 	('special', 'canned_ancient_fruit', 'Canned Ancient Fruit', ['ancient_fruit'], False),
 
 	('cookies', 'canned_cookies', None, ['cookie'], True),
@@ -444,11 +446,11 @@ EXPLICIT = [
 	('feast', 'canned_lasagna', 'Canned Lasagna', ['lasagna_slice'], False, dict(input=['lasagna_pan'])),
 	# Canned Stuffed Bell Peppers is gone (canning #23): CD swaps/cans.json turns old ones into Canned Bell Pepper Medley
 
-	# drinks: honey clears poison in Canned Goods' code; milk is not a food, the can clears effects itself
-	('drink', 'canned_honey_bottles', None, ['honey_bottle'], True, dict(code_fx=True)),
+	# drinks: milk is not a food, its can clears every effect as a bucket does
+	('drink', 'canned_honey_bottles', None, ['honey_bottle'], True),
 	# any full milk bucket, iron or wooden, cow, goat or nut milk (plan_wood_bucket_batch_1121.md R1, R11)
 	('drink', 'canned_powdered_milk', 'Canned Powdered Milk', ['minecraft_milk_bucket'], False,
-	 dict(input=['t_milk_buckets'], values=dict(hunger=1, modifier=0.1, always=True, clear_effects=True))),
+	 dict(input=['t_milk_buckets'], values=dict(hunger=1, modifier=0.1, always=True, acts=['cure_all']))),
 	# Bayberry Juice (id bayberry_soup, a soup can until 1.4.0; canning #1)
 	('drink', 'canned_bayberry_soup', 'Canned Bayberry Juice', ['bayberry_soup'], False),
 
@@ -473,17 +475,17 @@ EXPLICIT = [
 	('raw_veggie', 'canned_beets', None, ['minecraft_beetroot'], True, dict(norecipe=True)),
 	('raw_veggie', 'canned_potatos', None, ['minecraft_potato'], True, dict(norecipe=True)),
 	('raw_fruit', 'canned_apples', None, ['apple'], True, dict(norecipe=True)),
-	('raw_fruit', 'canned_glow_berries', None, ['glow_berries'], True, dict(norecipe=True, code_fx=True)),
+	('raw_fruit', 'canned_glow_berries', None, ['glow_berries'], True, dict(norecipe=True)),
 	('raw_fruit', 'canned_melon_slice', None, ['melon'], True, dict(norecipe=True)),
 	('raw_fruit', 'canned_sweet_berries', None, ['sweet_berries'], True, dict(norecipe=True)),
 	('pie', 'canned_carrots', None, ['delightful_pumpkin_pie_slice'], True, dict(norecipe=True)),   # pumpkin pies
 	('golden', 'canned_pumpkin_pie', None, ['golden_carrot'], True, dict(norecipe=True)),        # golden carrots
 	('golden', 'canned_golden_carrot', None, ['golden_carrot'], True, dict(norecipe=True)),
 	('golden', 'canned_golden_melon_slice', 'Canned Golden Melon Slice', ['golden_melon_slice'], False, dict(norecipe=True)),   # merged into the glistering one (swaps/merges_goldenfood.json)
-	('golden', 'canned_golden_apples', None, ['golden_apple'], True, dict(norecipe=True, code_fx=True)),
-	('golden', 'canned_enchanted_apples', None, ['enchanted_golden_apple'], True, dict(norecipe=True, code_fx=True)),
+	('golden', 'canned_golden_apples', None, ['golden_apple'], True, dict(norecipe=True)),
+	('golden', 'canned_enchanted_apples', None, ['enchanted_golden_apple'], True, dict(norecipe=True)),
 	('soup', 'canned_beetroot_soup', None, ['beetroot_soup'], True, dict(norecipe=True)),
-	('soup', 'canned_suspicious_stew', None, ['suspicious_stew'], True, dict(norecipe=True, code_fx=True)),
+	('soup', 'canned_suspicious_stew', None, ['suspicious_stew'], True, dict(norecipe=True, acts=['random_effects 3'])),
 	# Canned Food and the Hot Hot Hotpot are removed from the pack (startup_scripts/removed/removed_items.js)
 ]
 
@@ -556,6 +558,36 @@ def meal_values(src, mult):
 	return hunger, modifier
 
 
+# What eating a food does in its item's code, which /dumpfood cannot see (read from the jars; canning #20). CODE_FX: effects, as
+# the catalog lists them; CODE_ACTS: the rest, as Creative Delight's food/CanActs reads them, one string per act:
+# 'teleport' (as a chorus fruit), 'cure <effect id>', 'cure_all', 'heal <health points>', 'exp <points>', 'air <ticks>',
+# 'random_effects <n>'. A new modded food with its own finishUsingItem needs a row here before it is canned.
+def _fx(effect, seconds, amplifier=0):
+	return OrderedDict([('effect', effect), ('amplifier', amplifier), ('seconds', seconds), ('chance', 1)])
+
+
+CODE_FX = {   # Quark Delight's eating procedures
+	'quarkdelight:crab_pasta': [_fx('farmersdelight:nourishment', 240)],
+	'quarkdelight:miso_with_bamboo_sprouts': [_fx('farmersdelight:comfort', 240)],
+	'quarkdelight:lush_moss_salad': [_fx('minecraft:glowing', 120), _fx('minecraft:regeneration', 5.5)],
+	'quarkdelight:bowl_of_exotic_fruits': [_fx('minecraft:regeneration', 11)],
+}
+CODE_ACTS = {
+	'minecraft:chorus_fruit': ['teleport'],
+	'goldenfood:golden_chorus_fruit': ['teleport'],
+	'goldenfood:enchanted_golden_chorus_fruit': ['teleport'],
+	'minecraft:honey_bottle': ['cure minecraft:poison'],
+	'buzzier_bees:honey_bread': ['cure minecraft:slowness', 'cure minecraft:poison'],
+	'buzzier_bees:glazed_porkchop': ['cure minecraft:mining_fatigue', 'cure minecraft:poison'],
+	'neapolitan:strawberries': ['heal 2'],
+	'neapolitan:white_strawberries': ['heal 4'],
+	'quark:ancient_fruit': ['exp 10'],   # quark-common.toml "Ancient Fruit Exp Value"
+	'quarkdelight:bowl_of_exotic_fruits': ['exp 10'],
+	'upgrade_aquatic:boiled_blue_pickerelweed': ['air 100'],
+	'upgrade_aquatic:boiled_purple_pickerelweed': ['air 75'],
+}
+
+
 # effects the pack never applies ([effects] removed in creativecommon-common.toml): cans don't copy them (effects #27)
 DROPPED_EFFECTS = {'fruitsdelight:suspicious_smell'}
 
@@ -568,6 +600,15 @@ def scaled_effects(src, dur, fixed_ticks=None):
 		ticks = (fixed_ticks or {}).get(fx['effect']) or max(1, int(round(fx['seconds'] * dur * 20)))
 		out.append(OrderedDict([('effect', fx['effect']), ('ticks', ticks), ('amp', fx['amplifier']),
 								('chance', fx['chance'])]))
+	return out
+
+
+def scaled_acts(food_id, dur):
+	"""CODE_ACTS of a food, the amounts scaled like effect lengths."""
+	out = []
+	for act in CODE_ACTS.get(food_id, []):
+		kind, _, amount = act.partition(' ')
+		out.append('%s %d' % (kind, max(1, int(int(amount) * dur + 0.5))) if amount.isdigit() else act)
 	return out
 
 
@@ -693,8 +734,8 @@ def build(foods, names, keymap_all, keymap_base, types):
 			c['always'] = bool(fixed.get('always'))
 			c['glow'] = False
 			c['effects'] = []
-			if fixed.get('clear_effects'):
-				c['clear_effects'] = True
+			if fixed.get('acts'):
+				c['acts'] = fixed['acts']
 		else:
 			srcs = [foods[ids_of(k)] for k in sources]
 			src = srcs[0]
@@ -710,11 +751,12 @@ def build(foods, names, keymap_all, keymap_base, types):
 			c['fast'] = bool(spec['fast'] or ('F' in flags and 'meal' not in spec))
 			c['always'] = 'A' in flags
 			c['glow'] = section == 'golden' and sources[0].startswith('enchanted_')
-			c['effects'] = [] if opts.get('code_fx') else scaled_effects(src, spec['dur'], opts.get('fx_ticks', {}))
-			for eff, ticks, amp, chance in opts.get('extra_fx', []):
+			c['effects'] = [] if 'fx' in opts else scaled_effects(src, spec['dur'], opts.get('fx_ticks', {}))
+			for eff, ticks, amp, chance in opts.get('fx', []) + opts.get('extra_fx', []):
 				c['effects'].append(OrderedDict([('effect', eff), ('ticks', ticks), ('amp', amp), ('chance', chance)]))
-		if opts.get('code_fx'):
-			c['code_fx'] = True
+			acts = opts['acts'] if 'acts' in opts else scaled_acts(src['id'], spec['dur'])
+			if acts:
+				c['acts'] = acts
 		c['sources'] = sources
 		inputs = opts.get('input', sources)
 		if opts.get('norecipe'):
@@ -886,6 +928,10 @@ def main():
 	types = types_json['types']
 	apply_comfort_nourishment(foods, keymap_base)
 	apply_pizza_values(foods, keymap_base)
+	for fid, fx in CODE_FX.items():
+		if fid in foods:
+			have = {e['effect'] for e in foods[fid].get('effects') or []}
+			foods[fid]['effects'] = list(foods[fid].get('effects') or []) + [e for e in fx if e['effect'] not in have]
 
 	cans, problems = build(foods, names, keymap_base, keymap_base, types)
 	if WAITING:
@@ -908,7 +954,7 @@ def main():
 	out = OrderedDict()
 	out['_readme'] = [
 		'Generated by tools/gen_can_types.py from kubejs/exported/food/catalog.json. Do not edit by hand, edit SECTIONS / EXPLICIT in the script.',
-		'cans: can item_dict key -> values per meal, effects (ticks) and recipes. existing = a Canned Goods can whose food values are overridden at startup.',
+		'cans: can item_dict key -> values per meal, effects (ticks), acts (what else eating does, CanActs) and recipes. existing = a Canned Goods can whose food values are overridden at startup.',
 		'recipes: inputs are {any: item_dict keys (alternatives), n: how many}; a recipe always also takes an empty can.',
 		'Read by development/creativeDelight/src/main/resources/kubejs_startup/creativedelight/cans.js (items, overrides) and kubejs/data/creativedelight/kubejs/creativedelight/canning.js (recipes).',
 	]

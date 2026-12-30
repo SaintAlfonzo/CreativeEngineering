@@ -88,6 +88,9 @@ if (global.CD) global.CD.genPut('can_types', 'neapolitan', {
    "always": false,
    "glow": false,
    "effects": [],
+   "acts": [
+    "heal 2"
+   ],
    "sources": [
     "strawberries"
    ],
@@ -153,6 +156,9 @@ if (global.CD) global.CD.genPut('can_types', 'neapolitan', {
    "always": false,
    "glow": false,
    "effects": [],
+   "acts": [
+    "heal 4"
+   ],
    "sources": [
     "white_strawberries"
    ],
