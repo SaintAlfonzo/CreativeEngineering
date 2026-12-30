@@ -1,0 +1,327 @@
+# SPDX-License-Identifier: GPL-3.0-only
+# Run r1230, plan_1.4_open_testing.md step 5: draft client rows of older batches (r1201d/rows) that a text reply can judge.
+# Pair mode only: qrun.py pair OUT GAME BATCH RES (srv> is the console, do is the client).
+@@section 1
+@@title r1230: draft client rows judged by text
+@@phase client
+@@date 2026-12-30
+
+## CQ-FF-03 | Tropical Pizza: names and the Misnomer line
+@group pair
+@client true
+@family client/tooltips/food
+@feature tropical_pizza
+@commands tooltip text of the pizza and its slice
+@pass both names, both with "Misnomer, invented in Canada" (the placed art is a look)
+@fails vintagedelight/client.js
+@from tooltips #22
+@code kubejs/assets/creativedelight/kubejs/vintagedelight/client.js
+do [{"screen": "close"}, {"wait": 5}]
+do {"wait": "jei"}
+do {"tooltip_text": "vintagedelight:tropical_pizza", "expect": "0: *Tropical Pizza *$"}
+do {"tooltip_text": "vintagedelight:tropical_pizza_slice", "expect": "0: *Tropical Pizza Slice *$"}
+do {"tooltip_text": "vintagedelight:tropical_pizza", "expect": "Misnomer, invented in Canada"}
+do {"tooltip_text": "vintagedelight:tropical_pizza_slice", "expect": "Misnomer, invented in Canada"}
+do [{"screen": "close"}, {"wait": 3}]
+reject (Unknown (item|block|block type|entity)|That position is not loaded|No player was found)
+
+## CQ-FF-04 | No recipe shows a barrier in a sliced potato slot
+@group pair
+@client true
+@family client/jei/food
+@feature food_tags
+@commands recipes that use the barrier item; uses of both sliced potatoes
+@pass none of the recipes with a barrier (an empty tag shows as one) is a potato dish; both slices are used by the same dishes
+@fails an empty #forge:sliced_potato(es) tag
+@from dishes/ingredients #28
+@code kubejs/data/creativedelight/kubejs
+do [{"screen": "close"}, {"wait": 5}]
+do {"wait": "jei"}
+srv> cdevtest uses minecraft:barrier
+srv> cdevtest uses rusticdelight:potato_slices
+srv:expect verb=uses item=rusticdelight:potato_slices alone=\d+ shared=[1-9]
+srv> cdevtest uses creativedelight:sliced_sweet_potato
+srv:expect verb=uses item=creativedelight:sliced_sweet_potato alone=\d+ shared=[1-9]
+look the uses lines of minecraft:barrier (the first list) name no potato dish
+do [{"screen": "close"}, {"wait": 3}]
+reject (Unknown (item|block|block type|entity)|That position is not loaded|No player was found)
+
+## CQ-GLD2-04 | Gilded names: carrot, canned bread, incomplete apple
+@group pair
+@client true
+@family client/tooltips/food
+@feature gilded_food
+@commands tooltip text of three items
+@pass Gilded Carrot, Canned Gilded Bread, Incomplete Gilded Apple
+@fails names in goldenfood and canned food scripts
+@from food/types-and-tuning #22
+@code kubejs/assets/creativedelight
+do [{"screen": "close"}, {"wait": 5}]
+do {"wait": "jei"}
+do {"tooltip_text": "goldenfood:enchanted_golden_carrot", "expect": "0: *Gilded Carrot *$"}
+do {"tooltip_text": "creativedelight:canned_enchanted_golden_bread", "expect": "0: *Canned Gilded Bread *$"}
+do {"tooltip_text": "kubejs:incomplete_enchanted_golden_apple", "expect": "0: *Incomplete Gilded Apple *$"}
+do [{"screen": "close"}, {"wait": 3}]
+reject (Unknown (item|block|block type|entity)|That position is not loaded|No player was found)
+
+## CQ-MND-03 | Miner's Delight names are translated on a client
+@group pair
+@client true
+@family client/tooltips/food
+@feature miners_delight
+@commands tooltip text of three items; JEI search
+@pass English names, no item.miners_delight key in JEI
+@fails lang files missing from the nested jar
+@from ports/fungiport #1
+@code development/creativeDelight/members
+do [{"screen": "close"}, {"wait": 5}]
+do {"wait": "jei"}
+do {"tooltip_text": "miners_delight:cave_carrot", "expect": "0: *Cave Carrot *$"}
+do {"tooltip_text": "miners_delight:copper_pot", "expect": "0: *Copper Pot *$"}
+do {"tooltip_text": "miners_delight:gossypium", "expect": "0: *Gossypium *$"}
+do {"jei_search": "item.miners_delight", "expect": "\" n 0 "}
+do [{"screen": "close"}, {"wait": 3}]
+reject (Unknown (item|block|block type|entity)|That position is not loaded|No player was found)
+
+## CQ-NCR-01 | Create Deco cast iron block is Cast Iron Plating
+@group pair
+@client true
+@family client/tooltips/interface
+@feature names
+@commands tooltip text of both cast iron blocks; JEI search
+@pass Cast Iron Plating and Cast Iron Block
+@fails names.js
+@from gameplay/blockrunner #2
+@code kubejs/assets
+do [{"screen": "close"}, {"wait": 5}]
+do {"wait": "jei"}
+do {"tooltip_text": "createdeco:cast_iron_block", "expect": "0: *Cast Iron Plating *$"}
+do {"tooltip_text": "dustrial_decor:cast_iron_block", "expect": "0: *Cast Iron Block *$"}
+do {"jei_search": "cast iron plating", "expect": "createdeco:cast_iron_block"}
+do [{"screen": "close"}, {"wait": 3}]
+reject (Unknown (item|block|block type|entity)|That position is not loaded|No player was found)
+
+## CQ-SALT2-01 | Rock salt names and one Water Evaporation page
+@group pair
+@client true
+@family client/jei/food
+@feature salt
+@commands tooltip text of the salt blocks; JEI tabs of the salt recipes
+@pass the names of the row's list; one water evaporation tab
+@fails names.js; the salt JEI category
+@from tooling/scratch-1115-follow-ups #21
+@code kubejs/assets/creativedelight
+do [{"screen": "close"}, {"wait": 5}]
+do {"wait": "jei"}
+do {"tooltip_text": "salt:raw_rock_salt", "expect": "0: *Rock Salt *$"}
+do {"tooltip_text": "salt:raw_rock_salt_block", "expect": "0: *Rock Salt Block *$"}
+do {"tooltip_text": "salt:salt_block", "expect": "0: *Salt Dust Block *$"}
+do {"tooltip_text": "salt:rock_salt_ore", "expect": "0: *Rock Salt Vein *$"}
+do {"tooltip_text": "salt:deepslate_rock_salt_ore", "expect": "0: *Deepslate Rock Salt Vein *$"}
+do {"tooltip_text": "vintagedelight:smooth_salt_block", "expect": "0: *Chiseled Salt Block *$"}
+do {"tooltip_text": "vintagedelight:salt_bricks", "expect": "0: *Chiseled Salt Bricks *$"}
+do [{"screen": "jei_recipes:vintagedelight:salt_dust"}, {"wait": 5}, {"jei_tab": true}]
+do {"screen": "close"}
+look the jei_tab line of the salt recipes lists one water evaporation tab
+do [{"screen": "close"}, {"wait": 3}]
+reject (Unknown (item|block|block type|entity)|That position is not loaded|No player was found)
+
+## CQ-EN-26 | JEI information pages on the sawblade and the precision sawblade
+@group pair
+@client true
+@family client/jei/tech
+@feature sawmill
+@commands JEI recipes of both blades, information tab
+@pass each has an Information tab; the script loads without an error
+@fails engineering/jei_info.js
+@from engineering/sawmill-and-components #3
+@code kubejs/assets/creativeengineering/kubejs/engineering/jei_info.js
+do [{"screen": "close"}, {"wait": 5}]
+do {"wait": "jei"}
+do [{"screen": "jei_recipes:immersiveengineering:sawblade"}, {"wait": 5}, {"jei_tab": "jei:information", "expect": "jei:information page 1/"}]
+shot sawblade_info
+do {"screen": "close"}
+do [{"screen": "jei_recipes:creativeengineering:precision_sawblade"}, {"wait": 5}, {"jei_tab": "jei:information", "expect": "jei:information page 1/"}]
+shot precision_info
+cli:shell ! grep -E "(ERROR|rror).*engineering/jei_info" logs/kubejs/client.log
+look sawblade_info: logs and wood give 6 planks with bark and sawdust, planks 2 slabs; precision_info: the 12 shapes and the workbench recipe
+do [{"screen": "close"}, {"wait": 3}]
+reject (Unknown (item|block|block type|entity)|That position is not loaded|No player was found)
+
+## CQ-CDJ-01 | All members of the Creative Delight jar load on a client
+@group pair
+@client true
+@family client/load/pack
+@feature creative_delight_members
+@commands the members line of the client log
+@pass a members line, no NOT loaded or not nested line (the mod list screen is a look)
+@fails the nested jar list
+@from creativedelight/members #35
+@code development/creativeDelight/members
+do [{"screen": "close"}, {"wait": 5}]
+do {"wait": "jei"}
+cli:shell grep -E "\[creativedelight\] members: \[.*veggiesdelight, vintagedelight, fungidelight, miners_delight, displaydelight" logs/latest.log | wc -c | grep -vx 0
+cli:shell ! grep -E "NOT loaded|not nested|not from the Creative Delight jar" logs/latest.log
+do [{"screen": "close"}, {"wait": 3}]
+reject (Unknown (item|block|block type|entity)|That position is not loaded|No player was found)
+
+## CQ-CC-01 | Client launch: loading tips counted, no mixin failure
+@group pair
+@client true
+@family client/load/interface
+@feature loading_tips
+@commands client log after the launch
+@pass a "Loading tips: N tips from M files" line, 0 unmatched ids, no "Mixin apply failed"
+@fails a mixin of ours or Heartstone
+@from tooling/generators-and-tests #6
+@code development/creativeCommon
+do [{"screen": "close"}, {"wait": 5}]
+do {"wait": "jei"}
+cli:shell grep -E "Loading tips: [0-9]+ tips from [0-9]+ files .*, 0 id clashes, 0 unmatched ids" logs/latest.log
+cli:shell ! grep "Mixin apply failed" logs/latest.log
+do [{"screen": "close"}, {"wait": 3}]
+reject (Unknown (item|block|block type|entity)|That position is not loaded|No player was found)
+
+## CQ-AV-02 | Crafting unlocks no recipe
+@group pair
+@client true
+@family client/input/interface
+@feature recipe_unlocks
+@commands length of the recipe book before and after planks are held and sticks crafted by hand
+@pass the same number twice; the sticks are made
+@fails an unlock trigger left: advancements, the crafting menu
+@from conventions #27
+@code kubejs/data
+do [{"screen": "close"}, {"wait": 5}]
+do {"wait": "jei"}
+srv> op @a
+srv> gamemode survival @a
+srv> clear @a
+srv> scoreboard objectives add av dummy
+srv> execute as @a store result score @s av run data get entity @s recipeBook.recipes
+srv> scoreboard objectives add av2 dummy
+srv> item replace entity @a hotbar.0 with minecraft:oak_planks 2
+sleep 2
+do [{"screen": "inventory"}, {"wait": 5}, {"click_slot": 36}, {"click_slot": 1, "button": 1}, {"click_slot": 3, "button": 1}, {"wait": 5}, {"slot_item": 0, "expect": "minecraft:stick x4"}, {"click_slot": 0, "shift": true}, {"wait": 10}]
+do {"screen": "close"}
+srv> clear @a minecraft:stick 0
+srv:expect Found 4 matching items
+srv> execute as @a store result score @s av2 run data get entity @s recipeBook.recipes
+srv> execute as @a if score @s av = @s av2 run say AV02 SAME
+srv:expect \] AV02 SAME
+srv> scoreboard objectives remove av2
+srv> clear @a
+srv> scoreboard objectives remove av
+do [{"screen": "close"}, {"wait": 3}]
+reject (Unknown (item|block|block type|entity)|That position is not loaded|No player was found)
+
+## CQ-RPI-91 | /solrp diversity get: allowed to an operator, refused to others
+@group pair
+@client true
+@family client/input/food
+@feature raspberry_pie
+@commands the client runs the command as an operator and after a deop
+@pass operator: current and highest diversity; without op: the command is refused
+@fails SolRpCommands permission
+@from food-tuning #63
+@code development/solRaspberryPie
+do [{"screen": "close"}, {"wait": 5}]
+do {"wait": "jei"}
+srv> op @a
+srv> solrp diversity set @a 40
+sleep 2
+do {"cmd": "solrp diversity get @s"}
+cli:expect food diversity 40\.00, highest \d+\.00
+srv> deop @a
+sleep 2
+do {"cmd": "solrp diversity get @s", "allow_fail": true}
+sleep 1
+cli:expect (Unknown or incomplete command|Incorrect argument|do not have permission)
+cli:count food diversity 40\.00, highest == 1
+srv> op @a
+srv> solrp reset @a
+do [{"screen": "close"}, {"wait": 3}]
+reject (Unknown (item|block|block type|entity)|That position is not loaded|No player was found)
+
+## CQ-RPI-93 | Fleet-Footed holds Feather Feet: no fall damage while it lasts, none left after
+@group pair
+@client true
+@family client/world/effects
+@feature held_effects
+@commands Fleet-Footed given, effects read, a fall from 12 blocks; cleared, the same fall
+@pass Feather Feet is there with it and gone after; health 20 after the first fall, lower after the second
+@fails HeldEffectParts, CompoundEffects
+@from food-tuning #65
+@code development/creativeCompat
+do [{"screen": "close"}, {"wait": 5}]
+do {"wait": "jei"}
+srv> op @a
+srv> gamemode creative @a
+srv> effect clear @a
+srv> forceload add 73008 0 73023 15
+sleep 2
+srv> tp @a 73016.5 -60 8.5
+do {"wait": "chunks"}
+srv> gamemode survival @a
+srv> effect give @a minecraft:instant_health 1 5
+srv> effect give @a alexsmobs:fleet_footed 60
+sleep 2
+do {"effects": true, "expect": "botania:feather_feet"}
+srv> say RPI93 BEFORE
+srv> execute as @a run data get entity @s Health
+srv> tp @a 73016.5 -48 8.5
+sleep 5
+srv> say RPI93 HELD
+srv> execute as @a run data get entity @s Health
+srv> effect give @a minecraft:instant_health 1 5
+sleep 2
+srv> tp @a 73016.5 -40 8.5
+sleep 5
+srv> say RPI93 HELD20
+srv> execute as @a run data get entity @s Health
+srv> effect give @a minecraft:instant_health 1 5
+sleep 2
+srv> effect clear @a alexsmobs:fleet_footed
+sleep 2
+do {"effects": true, "reject": "feather_feet"}
+srv> tp @a 73016.5 -48 8.5
+sleep 5
+srv> execute as @a run data get entity @s Health
+srv:expect entity data: (1?\d)\.\d*f
+look health after RPI93 HELD (12 blocks) and HELD20 (20 blocks) equals the health at RPI93 BEFORE
+srv> gamemode creative @a
+srv> forceload remove 73008 0 73023 15
+do [{"screen": "close"}, {"wait": 3}]
+reject (Unknown (item|block|block type|entity)|That position is not loaded|No player was found)
+
+## CQ-RC-221 | No recipe has an ingredient that nothing fills
+@group pair
+@client true
+@family client/jei/food
+@feature recipes
+@commands recipes that take the barrier item (what JEI draws for an empty tag); the other recipes of their results
+@pass none; else the look names them
+@fails an empty tag in a mod recipe that no script removes or replaces
+@from found by CQ-FF-04 (r1230)
+@code kubejs/data
+do [{"screen": "close"}, {"wait": 5}]
+do {"wait": "jei"}
+srv> cdevtest uses minecraft:barrier
+srv:expect verb=uses item=minecraft:barrier alone=0 shared=0
+srv> cdevtest makes powergrid:copper_coil
+srv> cdevtest makes powergrid:fe_inverter
+srv> cdevtest makes powergrid:ceiling_tile
+srv> cdevtest makes ends_delight:ender_noodle
+srv> cdevtest makes ends_delight:shulker_soup
+srv> cdevtest makes ends_delight:stir_fried_shulker_meat
+srv> cdevtest makes ends_delight:shulker_omelette_mixture
+srv> cdevtest makes ends_delight:steamed_dragon_egg_block
+srv> cdevtest rdetail ends_delight:food/ender_noodle
+srv> cdevtest rdetail ends_delight:food/shulker_soup
+srv> cdevtest rdetail ends_delight:food/steamed_dragon_egg_block
+srv> cdevtest rdetail design_decor:stonecutting/vault_from_container
+do {"jei_search": "@ends_delight ender noodle"}
+do {"jei_search": "copper coil"}
+do {"jei_search": "@ends_delight shulker"}
+do [{"screen": "close"}, {"wait": 3}]
+reject (Unknown (item|block|block type|entity)|That position is not loaded|No player was found)

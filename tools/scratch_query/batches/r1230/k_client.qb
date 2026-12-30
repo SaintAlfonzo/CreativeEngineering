@@ -1,0 +1,372 @@
+# SPDX-License-Identifier: GPL-3.0-only
+# 1.4 open testing (plan_1.4_open_testing.md step 5, 2026-12-30): client rows judged by text (tooltip lines, JEI search counts, JEI tabs, screens). One shared
+# launch, full pack, void capture world. Names are read as the client shows them; {"translate": KEY} on a paper item reads any text of the running client.
+
+@@section 1
+@@title Open 1.4 client tests a text can judge
+@@family client/jei/interface
+@@feature jei_coverage
+@@phase client
+@@date 2026-12-30
+@@jars creativedelight creativecommon creativecompat creativebrewing creativedevtools
+
+## JW-39 | World tabs in JEI: every tab opens, with its new name
+@group client
+@client true
+@commands open each world category and read its page count; read the nine titles
+@pass each tab opens; Lava Interactions, not Lava Generation; Stripping has a page per few logs (20 or more), Block Dyeing 200 or more
+@fails gen_jei_world.py, WorldInteractionJEI, the lang keys creativecommon.jei.world
+@from jei/jei-coverage #13; jei/jei-coverage #16; jei/jei-coverage #17; jei/jei-coverage #18; jei/jei-coverage #20; jei/jei-coverage #21; jei/jei-coverage #23; jei/jei-coverage #26
+@code development/creativeCompat/src/main tools/gen_jei_world.py
+do [{"screen": "close"}, {"wait": 3}]
+do {"wait": "jei"}
+do {"tooltip_text": "minecraft:paper", "nbt": "{display:{Name:'{\"translate\":\"creativecommon.jei.world.stripping\"}'}}", "expect": "Stripping\\b"}
+do {"tooltip_text": "minecraft:paper", "nbt": "{display:{Name:'{\"translate\":\"creativecommon.jei.world.soaping\"}'}}", "expect": "Soap Washing\\b"}
+do {"tooltip_text": "minecraft:paper", "nbt": "{display:{Name:'{\"translate\":\"creativecommon.jei.world.dyeing\"}'}}", "expect": "Block Dyeing\\b"}
+do {"tooltip_text": "minecraft:paper", "nbt": "{display:{Name:'{\"translate\":\"creativecommon.jei.world.lava_generation\"}'}}", "expect": "Lava Interactions\\b"}
+do {"tooltip_text": "minecraft:paper", "nbt": "{display:{Name:'{\"translate\":\"creativecommon.jei.world.burning\"}'}}", "expect": "Burning\\b"}
+do {"tooltip_text": "minecraft:paper", "nbt": "{display:{Name:'{\"translate\":\"creativecommon.jei.world.jar_storage\"}'}}", "expect": "Jar Storage\\b"}
+do {"tooltip_text": "minecraft:paper", "nbt": "{display:{Name:'{\"translate\":\"creativecommon.jei.world.jar_interaction\"}'}}", "expect": "Jar Fluids\\b"}
+do {"tooltip_text": "minecraft:paper", "nbt": "{display:{Name:'{\"translate\":\"creativecommon.jei.world.knife_drops\"}'}}", "expect": "Knife and Machete Drops\\b"}
+do {"tooltip_text": "minecraft:paper", "nbt": "{display:{Name:'{\"translate\":\"creativecommon.jei.world.campfire\"}'}}", "expect": "Campfire Rules\\b"}
+do [{"screen": "jei_category:creativecompat:world/stripping"}, {"wait": 3}, {"jei_tab": true, "expect": "world/stripping page 1/(2\\d|3\\d)"}]
+do [{"screen": "jei_category:creativecompat:world/soaping"}, {"wait": 3}, {"jei_tab": true, "expect": "world/soaping page 1/\\d+"}]
+do [{"screen": "jei_category:creativecompat:world/dyeing"}, {"wait": 3}, {"jei_tab": true, "expect": "world/dyeing page 1/\\d{3,}"}]
+do [{"screen": "jei_category:creativecompat:world/lava_generation"}, {"wait": 3}, {"jei_tab": true, "expect": "world/lava_generation page 1/\\d+"}]
+do [{"screen": "jei_category:creativecompat:world/burning"}, {"wait": 3}, {"jei_tab": true, "expect": "world/burning page 1/\\d+"}]
+do [{"screen": "jei_category:creativecompat:world/jar_storage"}, {"wait": 3}, {"jei_tab": true, "expect": "world/jar_storage page 1/\\d+"}]
+do [{"screen": "jei_category:creativecompat:world/jar_interaction"}, {"wait": 3}, {"jei_tab": true, "expect": "world/jar_interaction page 1/\\d+"}]
+do [{"screen": "jei_category:creativecompat:world/knife_drops"}, {"wait": 3}, {"jei_tab": true, "expect": "world/knife_drops page 1/\\d+"}]
+do [{"screen": "jei_category:creativecompat:world/campfire"}, {"wait": 3}, {"jei_tab": true, "expect": "world/campfire page 1/\\d+"}]
+do [{"screen": "close"}, {"wait": 3}]
+reject (Unknown (item|block|block type|entity|or incomplete command)|Incorrect argument for command|That position is not loaded|No player was found)
+
+## JC-38 | JEI pages: feast servings, grape planting, flavor page of cooked fish, information pages of backpacks and string lights
+@group client
+@client true
+@commands open the pages and read their tabs
+@pass feast plating page opens (10 pages); grape planting page opens; cooked cod has the flavor tab; backpack and string light have an information tab; a wooden furniture and the cherry ladder and bookshelf have crafting
+@fails FeastPlatingJEI, GrapePlantingCategory, FlavorJEI, jei_info.js
+@from meals #72; alcohol/vineryport #23; seasoning #45; jei-coverage #46; wood-recipes #3; wood-recipes #10
+@code kubejs/assets development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/compat/jei
+do [{"screen": "close"}, {"wait": 3}]
+do {"wait": "jei"}
+do [{"screen": "jei_category:creativedelight:feast_plating"}, {"wait": 3}, {"jei_tab": true, "expect": "feast_plating page 1/\\d+"}]
+do [{"screen": "jei_category:vinery:grape_planting"}, {"wait": 3}, {"jei_tab": true, "expect": "grape_planting page 1/\\d+"}]
+do [{"screen": "jei_uses:minecraft:cooked_cod"}, {"wait": 3}, {"jei_tab": "creativedelight:flavor", "expect": "creativedelight:flavor page 1/\\d+"}]
+do [{"screen": "jei_recipes:sophisticatedbackpacks:backpack"}, {"wait": 3}, {"jei_tab": true, "expect": "jei:information"}]
+do [{"screen": "jei_recipes:powergrid:string_light_cord"}, {"wait": 3}, {"jei_tab": true, "expect": "jei:information"}]
+do [{"screen": "jei_recipes:creativedelight:cherry_ladder"}, {"wait": 3}, {"jei_tab": true, "expect": "minecraft:crafting"}]
+do [{"screen": "jei_recipes:creativedelight:cherry_bookshelf"}, {"wait": 3}, {"jei_tab": true, "expect": "minecraft:crafting"}]
+do [{"screen": "jei_recipes:everycomp:hc/vinery/cherry_chair"}, {"wait": 3}, {"jei_tab": true, "expect": "minecraft:crafting"}]
+do [{"screen": "jei_recipes:everycomp:hc/quark/blossom_chair"}, {"wait": 3}, {"jei_tab": true, "expect": "minecraft:crafting"}]
+do [{"screen": "jei_recipes:everycomp:hc/quark/ancient_chair"}, {"wait": 3}, {"jei_tab": true, "expect": "minecraft:crafting"}]
+do [{"screen": "jei_recipes:everycomp:hc/quark/azalea_chair"}, {"wait": 3}, {"jei_tab": true, "expect": "minecraft:crafting"}]
+do [{"screen": "jei_recipes:everycomp:hc/architects_palette/twisted_chair"}, {"wait": 3}, {"jei_tab": true, "expect": "minecraft:crafting"}]
+do [{"screen": "close"}, {"wait": 3}]
+reject (Unknown (item|block|block type|entity|or incomplete command)|Incorrect argument for command|That position is not loaded|No player was found)
+
+## JO-25 | JEI order: the 34 sections, resources, food, machines, oxidized, gear, guns, potions, technical
+@group client
+@client true
+@feature jei_ordering
+@commands switch the order report on, /reload, then `jei_order_check.py` reads the report JEI wrote
+@pass every line ok
+@fails order.js, PackOrderTree; a milk line: something hides the fluid after the pack adds it
+@from jei/jei-ordering #2; jei/jei-ordering #3; jei/jei-ordering #6; jei-ordering #11; jei-ordering #13; jei-ordering #14; jei-ordering #15; ui/effects #5, JO-20, JO-21, JO-22, JO-24
+@code development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/compat/jei kubejs/assets/creativecompat/kubejs
+do [{"screen": "close"}, {"wait": 3}]
+do {"wait": "jei"}
+shell rm -f kubejs/exported/jei_order.json; python3 "$INST/tools/scratch_query/qrun.py" toml config/creativecompat-common.toml jei orderReport true
+sleep 3
+do [{"cmd": "reload", "allow_fail": true}, {"wait": 300}, {"wait": "jei"}]
+waitlog \[jei order\] report: \d+ ids 200
+shell python3 "$INST/tools/scratch_query/batches/r1230/jei_order_check.py" --skip milk
+do [{"screen": "close"}, {"wait": 3}]
+reject (Unknown (item|block|block type|entity|or incomplete command)|Incorrect argument for command|That position is not loaded|No player was found)
+
+## JO-27 | The Milk fluid stands behind the Milk Bucket in JEI
+@group client
+@client true
+@feature jei_ordering
+@commands JEI search "milk" for fluids; the milk lines of `jei_order_check.py` on the report JO-25 wrote
+@pass the fluid minecraft:milk is listed, second in the food section
+@fails Neapolitan's JEI plugin removes the fluid at runtime (the report names it in removedBy) after the pack's script added it
+@from jei-ordering #13, JO-21
+@needs JO-25
+@code kubejs/assets/creativecompat/kubejs development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/compat/jei
+do [{"screen": "close"}, {"wait": 3}]
+do {"wait": "jei"}
+do {"jei_search": "milk", "fluids": true}
+shell python3 "$INST/tools/scratch_query/batches/r1230/jei_order_check.py" --only milk
+expect jei_search "milk" fluids n .*minecraft:milk(,|$|\s)
+
+## JO-26 | JEI order player options: a changed wood or color grouping sorts the list again
+@group client
+@client true
+@feature jei_ordering
+@commands the two keys have their defaults; woodGrouping is set to WOOD and back, colorGrouping to MATERIAL and back
+@pass defaults FORM and COLOR; each change logs a new sort line, the oak entries come in another order after the wood change, the concrete entries after the color change
+@fails creativecompat-client.toml [jei]; PackIngredientOrder re-sort
+@from jei-ordering #17, JO-23
+@code development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/compat/jei
+do [{"screen": "close"}, {"wait": 3}]
+do {"wait": "jei"}
+shell grep -q 'woodGrouping = "FORM"' config/creativecompat-client.toml && grep -q 'colorGrouping = "COLOR"' config/creativecompat-client.toml && echo defaults ok
+do {"jei_search": "oak"}
+do {"jei_search": "@minecraft concrete"}
+shell sed -i 's/woodGrouping = "FORM"/woodGrouping = "WOOD"/' config/creativecompat-client.toml
+waitlog \[jei order\] sorted \d+ 30
+do {"jei_search": "oak"}
+shell sed -i 's/woodGrouping = "WOOD"/woodGrouping = "FORM"/' config/creativecompat-client.toml
+waitlog \[jei order\] sorted \d+ 30
+shell sed -i 's/colorGrouping = "COLOR"/colorGrouping = "MATERIAL"/' config/creativecompat-client.toml
+waitlog \[jei order\] sorted \d+ 30
+do {"jei_search": "@minecraft concrete"}
+shell sed -i 's/colorGrouping = "MATERIAL"/colorGrouping = "COLOR"/' config/creativecompat-client.toml
+waitlog \[jei order\] sorted \d+ 30
+shell python3 "$INST/tools/scratch_query/batches/r1230/jo26_replies.py" logs/latest.log
+do [{"screen": "close"}, {"wait": 3}]
+reject (Unknown (item|block|block type|entity|or incomplete command)|Incorrect argument for command|That position is not loaded|No player was found)
+
+## HTD-50 | Hostile Delight: removed items are gone from JEI, renamed ones carry their new name
+@group client
+@client true
+@family client/jei/food
+@feature hostile_delight
+@commands JEI searches of 20 removed names; names of 5 kept items
+@pass 0 hits for each removed name; Blazing Apple, Blazing Sauce, Blazing Cookie, Ender Cream, Spiked Tartare
+@fails hostile_items.js, removed_items.js, names.js
+@from largecontent/mod-additions #44; largecontent/mod-additions #45, HTD-21
+@code kubejs/data/creativedelight kubejs/startup_scripts/removed
+do [{"screen": "close"}, {"wait": 3}]
+do {"wait": "jei"}
+do {"jei_search": "magma jelly", "expect": "\" n 0 "}
+do {"jei_search": "frozen flesh", "expect": "\" n 0 "}
+do {"jei_search": "ghast blood", "expect": "\" n 0 "}
+do {"jei_search": "ghast brew", "expect": "\" n 0 "}
+do {"jei_search": "guardian soup", "expect": "\" n 0 "}
+do {"jei_search": "guardian ratty", "expect": "\" n 0 "}
+do {"jei_search": "guardian burger", "expect": "\" n 0 "}
+do {"jei_search": "guardian sandwich", "expect": "\" n 0 "}
+do {"jei_search": "gazing cookie", "expect": "\" n 0 "}
+do {"jei_search": "vein cookie", "expect": "\" n 0 "}
+do {"jei_search": "trembling cookie", "expect": "\" n 0 "}
+do {"jei_search": "swelling cookie", "expect": "\" n 0 "}
+do {"jei_search": "crawling cookie", "expect": "\" n 0 "}
+do {"jei_search": "blazing ale", "expect": "\" n 0 "}
+do {"jei_search": "marine cocktail", "expect": "\" n 0 "}
+do {"jei_search": "dragon tonic", "expect": "\" n 0 "}
+do {"jei_search": "sunset ade", "expect": "\" n 0 "}
+do {"jei_search": "emitting cookie", "expect": "\" n 0 "}
+do {"jei_search": "ardent sauce", "expect": "\" n 0 "}
+do {"jei_search": "magical butter", "expect": "\" n 0 "}
+do {"tooltip_text": "hostiledelight:blazingapple", "expect": "Blazing Apple"}
+do {"tooltip_text": "hostiledelight:ardentsauce", "expect": "Blazing Sauce"}
+do {"tooltip_text": "hostiledelight:blazecookie", "expect": "Blazing Cookie"}
+do {"tooltip_text": "hostiledelight:magicalbutter", "expect": "Ender Cream"}
+do {"tooltip_text": "hostiledelight:guardiantartar", "expect": "Spiked Tartare"}
+do {"jei_search": "@hostile", "expect": "n [1-9]"}
+do [{"screen": "close"}, {"wait": 3}]
+reject (Unknown (item|block|block type|entity|or incomplete command)|Incorrect argument for command|That position is not loaded|No player was found)
+
+## HTD-51 | Hostile Delight tooltips: the effects of the food, none of the mod's own lines
+@group client
+@client true
+@family client/tooltips/food
+@feature hostile_delight
+@commands tooltip text of six foods
+@pass each food with a food effect shows it (Blazing Sauce: Fire Resistance, Blazing Cookie: Strength, Spiked Tartare: Water Breathing, Glowing Apple: Haste); Ender Cream: Gives 55 experience
+@fails no line for food effects outside Farmer's Delight's own item classes
+@from largecontent/mod-additions #43, HTD-21
+@code kubejs/assets/creativedelight/kubejs/hostiledelight/tooltips.js
+do [{"screen": "close"}, {"wait": 3}]
+do {"wait": "jei"}
+do {"tooltip_text": "hostiledelight:magicalbutter", "expect": "Gives 55 experience"}
+do {"tooltip_text": "hostiledelight:ardentsauce"}
+do {"tooltip_text": "hostiledelight:blazecookie"}
+do {"tooltip_text": "hostiledelight:guardiantartar"}
+do {"tooltip_text": "hostiledelight:glowapple"}
+expect tooltip_text hostiledelight:ardentsauce \d+: .*Fire Resistance
+expect tooltip_text hostiledelight:blazecookie \d+: .*Strength
+expect tooltip_text hostiledelight:guardiantartar \d+: .*Water Breathing
+expect tooltip_text hostiledelight:glowapple \d+: .*Haste
+do [{"screen": "close"}, {"wait": 3}]
+reject (Unknown (item|block|block type|entity|or incomplete command)|Incorrect argument for command|That position is not loaded|No player was found)
+
+## CQ-FO-103 | Soup has no meat, stew has: the renamed soups and stews
+@group client
+@client true
+@family client/tooltips/food
+@feature food_families
+@commands names of twelve renamed dishes and cans
+@pass the names of names.js: Chicken Stew, Pork Stew, Mushroom Soup and so on
+@fails names.js
+@from dishes/meals #66
+@code kubejs/assets/creativedelight/kubejs/creativedelight/names.js
+do [{"screen": "close"}, {"wait": 3}]
+do {"wait": "jei"}
+do {"tooltip_text": "farmersdelight:chicken_soup", "expect": "Chicken Stew"}
+do {"tooltip_text": "farmersdelight:pumpkin_soup", "expect": "Pumpkin Stew"}
+do {"tooltip_text": "corn_delight:corn_soup", "expect": "Corn Stew"}
+do {"tooltip_text": "farmersdelight:noodle_soup", "expect": "Pork Stew"}
+do {"tooltip_text": "minecraft:mushroom_stew", "expect": "Mushroom Soup"}
+do {"tooltip_text": "minecraft:suspicious_stew", "expect": "Suspicious Soup"}
+do {"tooltip_text": "endersdelight:amberveil_stew", "expect": "Amberveil Soup"}
+do {"tooltip_text": "endersdelight:chorus_stew", "expect": "Chorus Soup"}
+do {"tooltip_text": "ends_delight:shulker_soup", "expect": "Shulker Stew"}
+do {"tooltip_text": "hostiledelight:slimestew", "expect": "Slime Soup"}
+do {"tooltip_text": "creativedelight:canned_chicken_soup", "expect": "Canned Chicken Stew"}
+do {"tooltip_text": "canned_goods:canned_mushrooms", "expect": "Canned Mushroom Soup"}
+do {"jei_search": "chicken soup", "expect": "\" n 0 "}
+do [{"screen": "close"}, {"wait": 3}]
+reject (Unknown (item|block|block type|entity|or incomplete command)|Incorrect argument for command|That position is not loaded|No player was found)
+
+## CQ-FO-104 | The bottle and bucket of Mushroom Soup and Suspicious Soup carry the new names
+@group client
+@client true
+@family client/jei/food
+@feature food_families
+@commands JEI searches
+@pass no item is called Mushroom Stew or Suspicious Stew
+@fails names.js: creativedelight mushroom_stew_bottle, mushroom_stew_bucket, suspicious_stew_bottle, suspicious_stew_bucket
+@from dishes/meals #66
+@code kubejs/assets/creativedelight/kubejs/creativedelight/names.js
+do [{"screen": "close"}, {"wait": 3}]
+do {"wait": "jei"}
+do {"jei_search": "mushroom stew", "expect": "\" n 0 "}
+do {"jei_search": "suspicious stew", "expect": "\" n 0 "}
+do [{"screen": "close"}, {"wait": 3}]
+reject (Unknown (item|block|block type|entity|or incomplete command)|Incorrect argument for command|That position is not loaded|No player was found)
+
+## CQ-FO-105 | Items taken out are not in JEI: cake paste, Dark Cherry names, Prickly Pear Juice, Dragon Egg Shell Knife, cut wood variants
+@group client
+@client true
+@family client/jei/food
+@feature food_families
+@commands JEI searches
+@pass 0 hits for each; the Dragon Tooth Knife is there
+@fails removed_items.js; the vinery lang; wood cuts
+@from breads-and-dough #1; alcohol/vineryport #13; dishes/drinks #19; gear/tuning #22; wood-recipes #2; mod-integration #244; recipes/wood #3
+@code kubejs/startup_scripts/removed
+do [{"screen": "close"}, {"wait": 3}]
+do {"wait": "jei"}
+do {"jei_search": "cake paste", "expect": "\" n 0 "}
+do {"jei_search": "dark cherry", "expect": "\" n 0 "}
+do {"jei_search": "prickly pear juice", "expect": "\" n 0 "}
+do {"jei_search": "egg shell knife", "expect": "\" n 0 "}
+do {"jei_search": "umbran", "expect": "\" n 0 "}
+do {"jei_search": "hellbark", "expect": "\" n 0 "}
+do {"jei_search": "jacaranda", "expect": "\" n 0 "}
+do {"jei_search": "@decor container", "expect": "\" n 0 "}
+do {"jei_search": "river planks", "expect": "\" n 0 "}
+do {"jei_search": "river log", "expect": "\" n 0 "}
+do {"jei_search": "dragon tooth knife", "expect": "n 1 first ends_delight:dragon_tooth_knife"}
+do [{"screen": "close"}, {"wait": 3}]
+reject (Unknown (item|block|block type|entity|or incomplete command)|Incorrect argument for command|That position is not loaded|No player was found)
+
+## EF-69 | JEED texts of 16 effects are the pack's own; Power Outage has none
+@group client
+@client true
+@family client/jei/effects
+@feature effects
+@commands each effect's description as the client reads it; the JEED page of Shocked and Dolphin's Grace
+@pass the texts of gen_effect_descriptions.py; both pages open
+@fails gen_effect_descriptions.py; a later pack that overrides the lang file
+@from ui/effects #1; ui/effects #2; ui/effects #3; effect-text #2
+@code tools/gen_effect_descriptions.py
+do [{"screen": "close"}, {"wait": 3}]
+do {"wait": "jei"}
+do {"tooltip_text": "minecraft:paper", "nbt": "{display:{Name:'{\"translate\":\"effect.minecraft.dolphins_grace.description\"}'}}", "expect": "swimming.*dolphin"}
+do {"tooltip_text": "minecraft:paper", "nbt": "{display:{Name:'{\"translate\":\"effect.creativecommon.shocked.description\"}'}}", "expect": "No walking.*Tesla coils"}
+do {"tooltip_text": "minecraft:paper", "nbt": "{display:{Name:'{\"translate\":\"effect.hearthandharvest.horse_boost.description\"}'}}", "expect": "\\+25% speed and jump"}
+do {"tooltip_text": "minecraft:paper", "nbt": "{display:{Name:'{\"translate\":\"effect.better_beacons.long_reach.description\"}'}}", "expect": "block reach by 3"}
+do {"tooltip_text": "minecraft:paper", "nbt": "{display:{Name:'{\"translate\":\"effect.better_beacons.patrol_nullifier.description\"}'}}", "expect": "patrols"}
+do {"tooltip_text": "minecraft:paper", "nbt": "{display:{Name:'{\"translate\":\"effect.better_beacons.phantom_bane.description\"}'}}", "expect": "Phantoms"}
+do {"tooltip_text": "minecraft:paper", "nbt": "{display:{Name:'{\"translate\":\"effect.everythingcopper.copper_poisoning.description\"}'}}", "expect": "Poison I"}
+do {"tooltip_text": "minecraft:paper", "nbt": "{display:{Name:'{\"translate\":\"effect.hostiledelight.dioxide.description\"}'}}", "expect": "air bar"}
+do {"tooltip_text": "minecraft:paper", "nbt": "{display:{Name:'{\"translate\":\"effect.hostiledelight.collapsing.description\"}'}}", "expect": "3 more health"}
+do {"tooltip_text": "minecraft:paper", "nbt": "{display:{Name:'{\"translate\":\"effect.farmersdelight.comfort.description\"}'}}", "expect": "half a heart every 4 seconds"}
+do {"tooltip_text": "minecraft:paper", "nbt": "{display:{Name:'{\"translate\":\"effect.botania.soul_cross.description\"}'}}", "expect": "heals you by 5%"}
+do {"tooltip_text": "minecraft:paper", "nbt": "{display:{Name:'{\"translate\":\"effect.vinery.teleport.description\"}'}}", "expect": "random safe spot"}
+do {"tooltip_text": "minecraft:paper", "nbt": "{display:{Name:'{\"translate\":\"effect.immersiveengineering.flashed.description\"}'}}", "expect": "flash white"}
+do {"tooltip_text": "minecraft:paper", "nbt": "{display:{Name:'{\"translate\":\"effect.farmersrespite.caffeinated.description\"}'}}", "expect": "attack speed by 20%"}
+do {"tooltip_text": "minecraft:paper", "nbt": "{display:{Name:'{\"translate\":\"effect.vinery.double_jump.description\"}'}}", "expect": "jump again in mid-air"}
+do {"tooltip_text": "minecraft:paper", "nbt": "{display:{Name:'{\"translate\":\"effect.vinery.frosty_armor.description\"}'}}", "expect": "\\+4 armor"}
+do [{"screen": "jei_recipes:effect:creativecommon:shocked"}, {"wait": 3}, {"jei_tab": true, "expect": "jeed:effect_info"}]
+do [{"screen": "jei_recipes:effect:minecraft:dolphins_grace"}, {"wait": 3}, {"jei_tab": true, "expect": "jeed:effect_info"}]
+reject TODO: write
+do [{"screen": "close"}, {"wait": 3}]
+reject (Unknown (item|block|block type|entity|or incomplete command)|Incorrect argument for command|That position is not loaded|No player was found)
+
+## TT-48 | Placeable lines: plain, while sneaking, on a coaster
+@group client
+@client true
+@family client/tooltips/food
+@feature placeable_food
+@commands tooltip text of five foods
+@pass Apple Pie and Cherry Pie "Placeable"; Beef Stew "Placeable (while sneaking)" and "Placeable on a coaster"; Golden Apple "Placeable on a coaster"; Bread has none
+@fails placeable_tooltip.js; placeabletags.js
+@from creativedelight/qol #2; food/placeable #1
+@code kubejs/assets/creativedelight/kubejs/_qol/placeable_tooltip.js
+do [{"screen": "close"}, {"wait": 3}]
+do {"wait": "jei"}
+do {"tooltip_text": "farmersdelight:apple_pie", "expect": "\\d: Placeable(\\n|$|[^ (])"}
+do {"tooltip_text": "create_central_kitchen:cherry_pie", "expect": "Placeable"}
+do {"tooltip_text": "farmersdelight:beef_stew", "expect": "Placeable \\(while sneaking\\)"}
+do {"tooltip_text": "farmersdelight:beef_stew", "expect": "Placeable on a coaster"}
+do {"tooltip_text": "minecraft:golden_apple", "expect": "Placeable on a coaster", "reject": "Placeable( \\(|$)"}
+do {"tooltip_text": "minecraft:cooked_beef"}
+do [{"screen": "close"}, {"wait": 3}]
+reject (Unknown (item|block|block type|entity|or incomplete command)|Incorrect argument for command|That position is not loaded|No player was found)
+
+## FBB-43 | Frostbitten Backport builds its art on the first client launch
+@group client
+@client true
+@family client/load/mobs
+@feature creative_split
+@commands the boot log of this fresh game folder; the names of the mob's items
+@pass 275 files built, no error; the folder exists
+@fails AssetBuilder; Mojang's download was unreachable (then it retries at the next launch)
+@from creative-split #9
+@code development/frostbittenBackport/src/main/java/com/SaintAlfonzo/frostbittenbackport/client/assets
+do [{"screen": "close"}, {"wait": 3}]
+do {"wait": "jei"}
+bootexpect FrostbittenAssets: built 275 files
+shell [ -d frostbittenbackport_assets/pack/assets ] && find frostbittenbackport_assets/pack -type f | wc -l
+do [{"screen": "close"}, {"wait": 3}]
+reject (Unknown (item|block|block type|entity|or incomplete command)|Incorrect argument for command|That position is not loaded|No player was found)
+
+## BP-10 | Lunchbox screen takes bread and refuses the pumpkin pie
+@group client
+@client true
+@family client/screens/food
+@feature lunchboxes
+@commands an open lunchbox in survival; sneak and use opens the 9 slots; shift-click pie, then bread
+@pass the pie stays in the inventory, the bread goes in
+@fails LunchboxFoodOnlyMixin; FoodSlot
+@from items/storage-and-item-loss #13
+@code development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight
+do [{"screen": "close"}, {"wait": 3}]
+do {"wait": "jei"}
+do {"macro": "clean_shot"}
+> gamemode creative @s
+> tp @s 102884.5 125 4.5
+do {"wait": 60}
+> fill 102880 118 0 102887 118 7 minecraft:stone
+> tp @s 102884.5 119 4.5
+> gamemode survival @s
+> item replace entity @s hotbar.0 with solapplepie:lunchbox
+> item replace entity @s hotbar.1 with minecraft:pumpkin_pie 3
+> item replace entity @s hotbar.2 with minecraft:bread 3
+do [{"wait": 10}, {"slot": 0}, {"walk": 12, "keys": "sneak use"}, {"wait": 10}, {"screen_info": true, "expect": "FoodContainerScreen"}]
+do [{"slot_item": 37, "expect": "pumpkin_pie x3"}, {"slot_item": 38, "expect": "bread x3"}]
+do [{"click_slot": 37, "shift": true}, {"wait": 5}, {"slot_item": 0, "expect": "0 empty"}]
+do [{"click_slot": 38, "shift": true}, {"wait": 5}, {"slot_item": 0, "expect": "minecraft:bread"}, {"slot_item": 38, "expect": "38 (empty|minecraft:bread x2)"}]
+do [{"screen": "close"}, {"wait": 5}]
+do {"tooltip_text": "solapplepie:lunchbox", "expect": "Food slots: 9"}
+do {"tooltip_text": "minecraft:pumpkin_pie", "reject": "Diversity"}
+> gamemode creative @s
+do [{"screen": "close"}, {"wait": 3}]
+reject (Unknown (item|block|block type|entity|or incomplete command)|Incorrect argument for command|That position is not loaded|No player was found)
+

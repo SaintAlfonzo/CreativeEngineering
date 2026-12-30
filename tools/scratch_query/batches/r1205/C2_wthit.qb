@@ -272,16 +272,16 @@ sleep 2
 > cdevtest use 6669 100 4 held=minecraft:shears face=up stand=6669,101,6
 > cdevtest state 6666 100 4
 > cdevtest state 6669 100 4
-do {"look": {"from": "6666 103 6", "at": "6666 101 4"}}
+do {"look": {"from": "6666.5 103 6.5", "at": "6666.5 100.9 4.5"}}
 do {"wait": "chunks"}
 do {"wait": 20}
 do {"target": true, "expect": "minecraft:grass_block"}
 shot grass_sheared
-do {"look": {"from": "6669 103 6", "at": "6669 101 4"}}
+do {"look": {"from": "6669.5 103 6.5", "at": "6669.5 100.9 4.5"}}
 do {"wait": 20}
 do {"target": true, "expect": "minecraft:mycelium"}
 shot mycelium_sheared
-do {"look": {"from": "6672 103 6", "at": "6672 101 4"}}
+do {"look": {"from": "6672.5 103 6.5", "at": "6672.5 100.9 4.5"}}
 do {"wait": 20}
 shot grass_plain
 look the two sheared blocks show the Sheared line, the plain grass none
@@ -315,7 +315,7 @@ look Barrier and Structure Void named by WTHIT
 do {"macro": "clean_shot_end"}
 
 ## CQ-WL-10 | Barrier hidden after /deop, back after /op without a relog (WL-42)
-@group client
+@group client (pair)
 @commands client joined to the run's own dedicated server (`qrun.py pair`); the console deops the player, the player looks at a barrier; the console ops again, look again
 @pass LOOK: deopped, the barrier shows the block behind it (or nothing); opped again, "Barrier" without a relog
 @fails the op state not re-read by `WthitOperatorBlocks` (cached at login)
@@ -329,6 +329,9 @@ srv> fill 6712 101 0 6727 106 15 minecraft:air
 srv> setblock 6716 101 4 minecraft:barrier
 srv> setblock 6716 101 3 minecraft:oak_planks
 srv> setblock 6716 102 3 minecraft:oak_planks
+# a join asks "Save your settings on this server?" on top of everything until it is answered
+sleep 5
+do [{"screen": "close"}, {"wait": 10}]
 do {"look": {"from": "6716 102.62 7", "at": "6716 101 4"}}
 do {"wait": "chunks"}
 do {"wait": 20}

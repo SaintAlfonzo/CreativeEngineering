@@ -1,11 +1,11 @@
 # Scratch runner claim
 
 One session runs scratch servers or clients at a time (skill `scratch-test`, part B1). Claim this file before
-Updated: 2026-12-30 06:08
+Updated: 2026-12-30 07:05
 State: running
 Runner: 1.4 open testing runner (agent of Coordinator 4bbf47)
 ETA: -
-Phase: server A (superflat) up for new rows, step 3
+Phase: --help
 Run: r1230
 Previous: r1229 finished 2026-12-30 05:55: all rows of the 1.4.0 leftovers plan run and judged (servers, pair, clients, world generation), dump r1229d installed; scratch_run_2026-12-29.md
 Previous: r1229 finished 2026-12-29 23:17: paused 2026-12-29 23:16 for the update pipeline (releases #15); boot A judged up to LTP-35, LTP-36 to LTP-59 and all later boots open; continues after its done; scratch_run_2026-12-29.md

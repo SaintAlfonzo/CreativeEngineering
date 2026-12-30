@@ -1081,3 +1081,15 @@ the removed `feature_writeup/testing/scratch_queue.md` under "World groups" (git
 - (r1219c) Launch notes hide in more places than headers: a row's own `@commands` (CQ-TT-04 `paletteDemo = true`) and
   `@modset` (CQ-CCB-03 reduced set) also ask for their own launch; check both before a list runs.
 - `cdevtest state` shape_top is the block's outline shape (getShape), not its collision shape; never compare a player's y with it (r1222 CQ-SRM-04).
+
+## Pair joins, JEI search and hollow passes (r1230)
+
+- A pair client's join asks "Save your settings on this server?": the screen stays open and blocks walking, WTHIT and hovers. Start each pair
+  row with `sleep 5` and `do [{"screen":"close"}]`. A player who died in the row before stays down: set creative, then clear the platform.
+- In JEI's search `%` is a creative tab search with no result here (`%oak` finds nothing) and `@ends_delight` finds nothing; `oak` and
+  `@minecraft concrete` work. A search with 0 results lets a "none of these is listed" check pass: first expect a count above 0.
+- A row that opens a container must read something only that screen has (a slot, the title). BP-10 passed all its checks with no screen
+  open. The lunchbox opens with sneak and use (`{"walk": 12, "keys": "sneak use"}`), not with a plain use.
+- `run_captures.py serve --config creativecompat-common.toml:jei:orderReport=true` did not hold: set it in the running game's file with
+  `qrun.py toml`, then `/reload`.
+- `READ` output is matched line by line, so one `expect` cannot span two tooltip lines: write one expect per line.

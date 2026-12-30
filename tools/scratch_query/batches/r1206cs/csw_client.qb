@@ -133,24 +133,26 @@ look CQ-CSW-17: shell.txt shows each value kept (last PLUS_MINUS, the default)
 @fails LevelEffect descriptions (lang effect.creativeatmosphere.*.description), JEED
 @from CSW-25
 do {"macro": "clean_shot"}
+do {"cmd": "gamemode creative", "allow_fail": true}
+do [{"cmd": "tp @s 2013.5 -60 2016.5 0 0"}, {"wait": "chunks"}]
 do {"cmd": "gamemode survival", "allow_fail": true}
 do {"cmd": "effect give @s creativeatmosphere:cold 60 0", "allow_fail": true}
 do {"effects": true, "expect": "creativeatmosphere:cold"}
 do {"screen": "inventory"}
 do {"wait": 2}
-shot effect_cold
+shot effect_cold hover=480,505
 do {"screen": "close"}
 do {"cmd": "effect give @s creativeatmosphere:freezing 60 0", "allow_fail": true}
 do {"effects": true, "expect": "creativeatmosphere:freezing"}
 do {"screen": "inventory"}
 do {"wait": 2}
-shot effect_freezing
+shot effect_freezing hover=480,505
 do {"screen": "close"}
 do {"cmd": "effect give @s creativeatmosphere:burning 60 0", "allow_fail": true}
 do {"effects": true, "expect": "creativeatmosphere:burning"}
 do {"screen": "inventory"}
 do {"wait": 2}
-shot effect_burning
+shot effect_burning hover=480,505
 do {"screen": "close"}
 do {"wait": 40}
 do {"effects": true}

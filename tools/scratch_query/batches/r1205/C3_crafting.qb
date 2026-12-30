@@ -146,8 +146,11 @@ do {"macro": "clean_shot_end"}
 @from BP-01 BP-02
 @code feature_writeup/backpack_skins.md development/creativeEquipment/src/main/java/com/SaintAlfonzo/creativeequipment
 do {"macro": "clean_shot"}
+> gamemode creative @s
 > forceload add 70256 0 70271 15
-sleep 2
+do {"look": {"from": "70259 103 7", "at": "70259 101 4"}}
+do {"wait": "chunks"}
+do {"wait": 20}
 > fill 70256 100 0 70271 100 15 minecraft:stone
 > fill 70256 101 0 70271 106 15 minecraft:air
 > setblock 70259 101 4 minecraft:smithing_table
@@ -168,18 +171,18 @@ do {"slot_item": 3, "expect": "sophisticatedbackpacks:backpack .*nbt .*vinery:ba
 expect slot_item 3 sophisticatedbackpacks:backpack .*contentsUuid
 expect slot_item 3 sophisticatedbackpacks:backpack .*pickup_upgrade
 shot skinned
-do {"click_slot": 2, "shift": true}
+do [{"click_slot": 1}, {"click_slot": 32}, {"wait": 3}]
 do {"click_slot": 33, "shift": true}
 do {"wait": 5}
 do {"slot_item": 3, "expect": "empty"}
-do {"click_slot": 2, "shift": true}
+do [{"click_slot": 1}, {"click_slot": 33}, {"wait": 3}]
 do {"click_slot": 34, "shift": true}
 do {"wait": 5}
 do {"slot_item": 3, "expect": "empty"}
-do {"click_slot": 2, "shift": true}
+do [{"click_slot": 1}, {"click_slot": 34}, {"wait": 3}]
 do {"click_slot": 32, "shift": true}
 do {"wait": 5}
-do {"click_slot": 3, "shift": true}
+do [{"click_slot": 3}, {"click_slot": 31}, {"wait": 3}]
 do {"screen": "close"}
 do {"look": {"from": "70263 103 7", "at": "70263 101 4"}}
 do [{"slot": 8}, {"use": "block"}, {"wait": "screen:CraftingScreen"}]

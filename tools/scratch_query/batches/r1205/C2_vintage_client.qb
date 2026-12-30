@@ -158,8 +158,8 @@ look the Canned Fish recipe lines take cooked cod (`cdevtest rdetail` on the ids
 
 ## CQ-VTD-06 | Kimchi, Nut Mash and the Nut Mash and Jam Sandwich merges (VTD-83, VTD-84, VTD-85)
 @group client
-@commands `/cdevtest makes` and `rdetail` for kimchi, nut mash jar, the sandwich (`vintagedelight:pb_j`) and Pad Thai; `/cdevtest makes` for Brewin's kimchi and Delightful's sandwich; JEI searches "Kimchi", "Nut Butter", "Nut Dough", "Nut Mash"; a chest holding an old Nut Butter bottle
-@pass one kimchi in JEI (Vintage's); kimchi recipes: a pickling jar recipe with 4 cabbage leaves + salt + one of the listed sides giving 4, the ghost pepper recipe kept, no `brewinandchewin:` kimchi recipe; nut mash: a cooking pot recipe of 5 nuts + sugar giving 3 jars into empty mason jars; no nut mash bottle, nut butter or nut dough in JEI; the sandwich from bread + nut mash + jam, both jars back empty; Delightful's sandwich gone; Pad Thai takes a Nut Mash; the old Nut Butter bottle reads as Nut Mash
+@commands `/cdevtest makes` and `rdetail` for kimchi, nut mash jar, the sandwich (`vintagedelight:pb_j`) and Pad Thai; `/cdevtest makes` for Brewin's kimchi and Delightful's sandwich; JEI searches "Kimchi", "Nut Butter", "Nut Mash"; a chest holding an old Nut Butter bottle
+@pass one kimchi in JEI (Vintage's); kimchi recipes: a pickling jar recipe with 4 cabbage leaves + salt + one of the listed sides giving 4, the ghost pepper recipe kept, no `brewinandchewin:` kimchi recipe; nut mash: a cooking pot recipe of 5 nuts + sugar giving 3 jars into empty mason jars; no nut mash bottle, or nut butter in JEI (Nut Dough is back since 1.4.0, FO-92); the sandwich from bread + nut mash + jam, both jars back empty; Delightful's sandwich gone; Pad Thai takes a Nut Mash; the old Nut Butter bottle reads as Nut Mash
 @fails kimchi: Creative Delight's pickling recipes (`merges/dishes #9`); nut mash and sandwich: `merges/dishes #7` recipe overrides, `swaps/merges_delightful.json` (nut butter -> nut mash jar, the sandwich)
 @from VTD-83 VTD-84 VTD-85
 > cdevtest makes vintagedelight:kimchi
@@ -176,17 +176,20 @@ reject verb=makes item=delightful:nut_butter_and_jelly_sandwich n=[1-9]
 > cdevtest makes vintagedelight:pad_thai
 expect verb=makes item=vintagedelight:pad_thai n=[1-9]
 do {"screen": "inventory"}
-do {"jei_search": "Kimchi"}
+do {"jei_search": "Kimchi", "reject": "brewinandchewin:"}
 do {"jei_search": "Nut Butter", "reject": "first \\S*(nut_butter|nut_mash_bottle)"}
-do {"jei_search": "Nut Dough", "reject": "first \\S*nut_dough"}
 do {"jei_search": "Nut Mash", "reject": "nut_mash_bottle"}
 do {"jei_search": ""}
 do {"screen": "close"}
-expect READ jei_search "Kimchi" n 1 first vintagedelight:kimchi
+expect READ jei_search "Kimchi" n 2 first vintagedelight:kimchi,creativedelight:canned_kimchi
 > forceload add 6832 0 6847 15
 sleep 2
 > setblock 6836 100 4 minecraft:chest{Items:[{Slot:0b,id:"delightful:nut_butter_bottle",Count:1b}]}
 > cdevtest inv 6836 100 4
+> cdevtest rdetail creativedelight:pickling/kimchi_pickle
+> cdevtest rdetail creativedelight:farmersdelightcooking/nut_mash_jar
+> cdevtest rdetail creativedelight:shaped/pb_j_manual_only
+> cdevtest rdetail creativedelight:farmersdelightcooking/pad_thai
 look rdetail lines (run `cdevtest rdetail ID` on each id the makes lines print): kimchi sides list, nut mash 5 nuts + sugar into jars, sandwich jars back empty, Pad Thai with nut mash; the chest slot reads vintagedelight:nut_mash_jar (or air if swaps only run on chunk load: then check by hand in an old save)
 > setblock 6836 100 4 minecraft:air
 > forceload remove 6832 0 6847 15

@@ -297,14 +297,15 @@ do {"macro": "clean_shot_end"}
 @@table
 
 ## SRM-24 | Client and server agree in snow: wading 5 layers and a 16-layer pile, standing on a snowy poppy, no rubber-banding
-@group client
+@group client (pair)
 @commands pair run, survival: the client walks 12 blocks through 5 layers, through a 16-layer pile, and onto a snowy poppy (2 layers); player_pos read on the client
-@pass no "moved wrongly" or "moved too quickly" line in the server log during the walks; READ walk end lines reach the far end; LOOK: no snap-back in the shots
+@pass no "moved wrongly" line in the server log during the walks; READ walk end lines reach the far end; LOOK: no snap-back in the shots
 @fails rubber-banding: the pile collision differs between client and server (SnowPileMotion runs on one side only) or Snow! Real Magic's collision cache (thinnerBoundingBox)
 @code development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/surface/SnowPileMotion.java
 @from SRM-24
 srv> op @a
-srv> gamemode survival @a
+# creative until the floor stands: the row before it can leave the player in the air, and a dead player never moves
+srv> gamemode creative @a
 srv> forceload add 72000 0 72031 15
 sleep 2
 srv> fill 72000 100 0 72031 100 15 minecraft:stone
@@ -317,21 +318,37 @@ srv> clear @a
 srv> effect clear @a
 srv> tp @a 72002.5 101.7 3.5 -90 10
 sleep 3
+# a join asks "Save your settings on this server?" on top of everything until it is answered
+sleep 5
+do [{"screen": "close"}, {"wait": 10}]
+srv> cdevtest state 72006 101 3
+srv> cdevtest state 72006 101 7
+srv> cdevtest state 72006 102 7
+srv> cdevtest state 72010 101 11
 do {"fly": false}
+srv> gamemode survival @a
+srv> tp @a 72002.5 101.7 3.5 -90 10
+do {"wait": "chunks"}
 do {"wait": 20}
 do {"walk": 60, "keys": "forward", "after": 10}
-do {"player_pos": true}
+do {"player_pos": true, "expect": "720(0[5-9]|1[0-9])\\."}
 shot wade_five_layers
 srv> tp @a 72002.5 103 7.5 -90 10
 do {"wait": 30}
 do {"walk": 80, "keys": "forward", "after": 10}
-do {"player_pos": true}
+do {"player_pos": true, "expect": "720(0[3-9]|1[0-9])\\."}
 shot wade_sixteen_layers
 srv> tp @a 72010.5 101.5 11.5 -90 30
 do {"wait": 30}
 do {"player_pos": true}
 shot stand_on_snowy_poppy
-reject moved wrongly|moved too quickly
+srv> cdevtest state 72006 101 3
+srv> cdevtest state 72006 101 7
+srv> cdevtest state 72006 102 7
+srv> cdevtest state 72010 101 11
+srv> data get entity @a[limit=1] Inventory
+# "moved too quickly" comes from the row's own teleports (the delta is the teleport), never from a walk
+reject moved wrongly
 look SRM-24: walk end lines moved about 10 blocks on 5 layers and fewer in the 16-layer pile, no snap-back; the poppy cell holds the player at its snow height
 srv> gamemode creative @a
 srv> fill 72000 100 0 72031 108 15 minecraft:air

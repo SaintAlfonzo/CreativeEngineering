@@ -48,9 +48,9 @@ All of these, checked before step 1:
 | 1 Select (offline) | Rebuild rows.csv. Tick tiers already passed in r1228b and r1229 but not written back. Mark each test: server, client with a text check, client screenshot only, stale, missing. `qrun.py lint`, `qrun.py dry`, `qprescreen.py`; record the time estimate here | `scratch-judge`, then `doc-pass` for ticks | yes | done 2026-12-30 (r1230) | - |
 | 2 Server, existing tests | Open `S` with a current test: cheapest first, then worldgen (fresh world per group) | runner | yes | done 2026-12-30: 4 rows left to run, 3 PASS, 1 batch fault | - |
 | 3 Server, missing tests | Write batch rows for open `S` without one, rehearse (`qrehearse.py`), run | `general-purpose` writes, runner runs | yes (`r1230/a_server.qb`) | done 2026-12-30: 21 PASS | - |
-| 4 Client, existing tests | Open `C` with a text check; screenshot-only tests are skipped here | runner | no | not run | step 2 |
-| 5 Client, missing tests | Write rows only where a log or count can judge the result; the rest go to step 6's list | `general-purpose`, runner | no | not run | step 4 |
-| 6 Hand over | Verdicts to TODO rows, FAILs as rows, one list of what needs the owner (with image links), `check_all.py --docs` | runner, `doc-pass` | no | - | step 5 |
+| 4 Client, existing tests | Open `C` with a text check; screenshot-only tests are skipped here | runner | yes | done 2026-12-30: 15 rows, 7 PASS, 8 with new shots for the owner | - |
+| 5 Client, missing tests | Write rows only where a log or count can judge the result; the rest go to step 6's list | `general-purpose`, runner | yes (`r1230/k_client.qb`, `p_pair.qb`) | done 2026-12-30: 27 rows, 22 PASS, 4 FAIL, 1 batch fault | - |
+| 6 Hand over | Verdicts to TODO rows, FAILs as rows, one list of what needs the owner (with image links), `check_all.py --docs` | runner | yes | done 2026-12-30 | owner: [owner_looks.md](todo/open_testing_1_4/owner_looks.md) and the questions in the run doc 3.4 |
 
 ## Step rules
 
@@ -67,3 +67,6 @@ All of these, checked before step 1:
   `@from` list): 283 tiers ticked from recorded verdicts, 90 rows Complete. Nearly every "never run" draft is superseded by a later row.
   `tools/scratch_query/qopen.py` rebuilds `rows.csv`.
 - 2026-12-30: steps 2 and 3. Run doc: [scratch_run_2026-12-30.md](testing/scratch_run_2026-12-30.md).
+- 2026-12-30: steps 4 to 6. Findings, rows not run and owner questions: run doc section 3. Four new rows: `jei-ordering #18`,
+  `hostile-delight #10`, `soups-salads-and-sandwiches #1`, `cooking-recipes #4`. About 185 draft client rows and 138 open client rows without a
+  test id were not run: only a look or hand play can judge them. `qopen.py --looks` writes the owner's picture list.

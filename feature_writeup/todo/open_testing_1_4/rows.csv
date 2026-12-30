@@ -5,7 +5,6 @@ baking/baked-goods #14,1.4.0,,yes,SQ-RC-211=pass SQ-RC-220=pass,,C
 baking/baked-goods #2,1.4.0,,yes,SQ-FF-23=pass SQ-FF-26=pass SQ-INV-07=pass SQ-VDF-04=pass,,C
 blocks/dyeing #1,1.4.0,,yes,SQ-DY-01=pass SQ-DY-03=batch-fault SQ-W3G-08U=never!,,C
 blocks/framed-and-decor #14,1.4.0,,yes,KT-40=pass,,C
-breads-and-dough #1,1.4.0,,yes,RC-193=pass RC-200=pass,,C
 cakes-and-pies #1,1.4.0,,yes,EDL-33=batch-fault EDL-34=pass,TT-47=owner,
 cakes-and-pies #3,1.4.0,,yes,RC-202=pass SQ-RC-211=pass,,C
 canning #27,1.4.0,yes,yes,,,S C
@@ -31,7 +30,6 @@ dishes/ocean #6,1.4.0,,yes,VD-55=pass,,C
 dishes/pickles-and-ferments #2,1.4.0,,yes,SQ-RC-213=pass SQ-RC-214=pass,,C
 dishes/pickles-and-ferments #5,1.4.0,,yes,VTD-88=pass VTD-90=pass,,C
 dishes/pickles-and-ferments #9,1.4.0,,yes,SQ-RC-214=pass VTD-35=pass,,C
-drinks #19,1.4.0,,yes,SQ-RC-216=pass,,C
 engineering/dreams-and-desires #9,1.4.0,,yes,SQ-RC-216=pass,,C
 farming/crops #25,1.4.0,,yes,DF-12=pass DF-13=pass,DF-14=owner,
 farming/crops #33,1.4.0,,yes,SQ-WCT-01=pass SQ-WCT-08=pass,,C
@@ -46,7 +44,6 @@ gameplay/blockrunner #5,1.4.0,,yes,BR-113=pass BR-28=pass,,C
 gameplay/misc #9,1.4.0,,yes,GR-56=pass,,C
 gear-tuning #12,1.4.0,,yes,,,C
 gear/tuning #16,1.4.0,,yes,SQ-PSU-02=pass,,C
-gear/tuning #22,1.4.0,,yes,GT-315=pass MG-70=pass,,C
 ingredients #45,1.4.0,,yes,FO-95=pass,,C
 interface #27,1.4.0,,yes,,CQ-GT-319=owner,
 interface #28,1.4.0,,yes,,CQ-CMP-100=owner,
@@ -59,26 +56,20 @@ interface #48,1.4.0,yes,yes,,,S C
 items/jars #11,1.4.0,,yes,,,C
 items/jars #14,1.4.0,,yes,,,C
 items/jars #2,1.4.0,,yes,MJ-22=pass MJ-23=pass MJ-24=pass MJ-25=pass,,C
-items/storage-and-item-loss #11,1.4.0,,yes,,CQ-BP-06=batch-fault,
+items/storage-and-item-loss #11,1.4.0,,yes,,CQ-BP-06=look,
 jei-coverage #34,1.4.0,,yes,,JC-36=pass,
-jei-ordering #11,1.4.0,,yes,,,C
-jei-ordering #15,1.4.0,,yes,,,C
+jei-ordering #15,1.4.0,,yes,,JO-25=pass,
 jei/jei-coverage #2,1.4.0,,yes,JW-33=pass,CQ-JW-33=owner JW-29=owner,
 jei/jei-coverage #30,1.4.0,,yes,,CQ-CMP-99=owner,
 jei/jei-coverage #31,1.4.0,,yes,,,C
 jei/jei-coverage #32,1.4.0,,yes,,,C
-jei/jei-ordering #2,1.4.0,,yes,JO-16=pass,,C
-jei/jei-ordering #3,1.4.0,,yes,,,C
-jei/jei-ordering #6,1.4.0,,yes,JO-16=pass,,C
+jei/jei-ordering #2,1.4.0,,yes,JO-16=pass,JO-25=pass,
 kitchen #42,1.4.0,,yes,,CQ-FO-85=owner,
-kitchen #43,1.4.0,,yes,LB-17=pass LB-18=pass,LB-19=owner LB-20=pass LB-21=pass LB-22=harness LB-23=pass LB-24=pass,
+kitchen #43,1.4.0,,yes,LB-17=pass LB-18=pass,LB-19=owner LB-20=pass LB-21=pass LB-22=pass LB-23=pass LB-24=pass,
 largecontent/mod-additions #42,1.4.0,,yes,SQ-CMP-87=pass,,C
-largecontent/mod-additions #43,1.4.0,,yes,,,C
-largecontent/mod-additions #44,1.4.0,,yes,MG-70=pass RC-202=pass SWP-28=pass,,C
-largecontent/mod-additions #45,1.4.0,,yes,RC-202=pass,,C
+largecontent/mod-additions #43,1.4.0,,yes,,HTD-51=fail,
 largecontent/mod-additions #59,1.4.0,,yes,HNH-104=pass HNH-105=pass SWP-33=pass SWP-34=pass,CQ-HNH-106=owner,
-largecontent/mod-additions #7,1.4.0,,yes,MND-61=pass SQ-MDP-01=pass SQ-MDP-02=never! SQ-MDP-06=pass SQ-MDP-14=pass SQ-MDP-17=pass SQ-VDF-09=pass,CQ-MND-01=never!,C
-meals #72,1.4.0,,yes,,,C
+largecontent/mod-additions #7,1.4.0,,yes,MND-61=pass SQ-MDP-01=pass SQ-MDP-02=never! SQ-MDP-06=pass SQ-MDP-14=pass SQ-MDP-17=pass SQ-VDF-09=pass,CQ-MND-01=never! CQ-MND-03=pass!,C
 melons-and-stems #1,1.4.0,,yes,SQ-PSF-02=pass,CQ-PSF-02=look CR-125=owner,
 melons-and-stems #4,1.4.0,,yes,CR-124=batch-fault DF-12=pass DF-13=pass,DF-14=owner,
 merges/baking #1,1.4.0,,yes,SQ-RC-212=pass,,C
@@ -115,12 +106,10 @@ releases #10,1.4.0,yes,yes,,,S C
 releases #11,1.4.0,yes,yes,,,S C
 sawmill-and-components #17,1.4.0,,yes,RC-204=pass RC-205=pass,CQ-RC-206=owner,
 seasoning #40,1.4.0,,yes,SQ-PS15-01=pass SQ-PS15-02=pass SQ-PS15-23=pass,JC-37=owner,
-seasoning #45,1.4.0,,yes,FO-96=pass,,C
-storage-and-item-loss #16,1.4.0,,yes,LB-17=pass LB-18=pass,LB-19=owner LB-20=pass LB-21=pass LB-22=harness LB-23=pass LB-24=pass,
+storage-and-item-loss #16,1.4.0,,yes,LB-17=pass LB-18=pass,LB-19=owner LB-20=pass LB-21=pass LB-22=pass LB-23=pass LB-24=pass,
 structure-contents #2,1.4.0,,yes,,CQ-CMP-89=owner,
-tooltips #22,1.4.0,,yes,,CQ-FF-03=never! CQ-FF-10=look,
 tooltips #23,1.4.0,,yes,,CQ-CMP-99=owner,
-tooltips #26,1.4.0,yes,,,CQ-GR-59=batch-fault,S
+tooltips #26,1.4.0,yes,,,CQ-GR-59=look,S
 tooltips #29,1.4.0,,yes,LTP-63=pass LTP-64=pass,LTP-65=owner LTP-66=owner LTP-68=owner,
 tooltips #42,1.4.0,,yes,,TT-46=owner,
 trees #8,1.4.0,,yes,,CQ-BR-112=owner,
@@ -129,9 +118,6 @@ ui/effects #10,1.4.0,,yes,,CQ-CMP-100=owner CQ-DUMP-06=never!,
 ui/loadingtips #2,1.4.0,,yes,LTP-19=pass LTP-20=pass,,C
 ui/names #11,1.4.0,,yes,SQ-CMP-92=pass,CQ-CMP-105=owner CQ-CMP-99=owner,
 ui/tooltips #2,1.4.0,,yes,SQ-LB-02=pass,CQ-LB-02=look TT-46=owner TT-47=owner,
-wood-recipes #10,1.4.0,,yes,KT-40=pass SWP-35=pass SWP-35A=pass,,C
-wood-recipes #2,1.4.0,,yes,PF-125=pass PF-126=pass PF-127=batch-fault PF-128=batch-fault PF-129=pass PF-130=pass PF-131=pass PF-132=pass PF-133=pass PF-134=pass PF-135=pass,,C
-wood-recipes #3,1.4.0,,yes,RW-36=pass,,C
 wood-recipes #4,1.4.0,,yes,KT-40=pass,,C
 wood-recipes #7,1.4.0,,yes,,,C
 wood-recipes #8,1.4.0,,yes,KT-40=pass,,C
@@ -141,10 +127,8 @@ alcohol/brewinport #5,1.4.0+,,yes,,AL-78=look CQ-AL-02=look,
 alcohol/brewinport #6,1.4.0+,,yes,AL-80=pass AL-84=pass SQ-OM-01=pass,AL-79=look,
 alcohol/brewinport #8,1.4.0+,,yes,AL-91=pass,CQ-AL-01=pass CQ-AL-06=look,
 alcohol/vineryport #1,1.4.0+,yes,yes,VB-98=pass,,C
-alcohol/vineryport #13,1.4.0+,,yes,VB-68=pass VB-70=pass VB-71=pass,,C
 alcohol/vineryport #14,1.4.0+,,yes,SQ-OM-14=pass VB-98=pass,CQ-VB-57=look,
 alcohol/vineryport #2,1.4.0+,,yes,SQ-VB-64=pass SQ-VB-65=pass,,C
-alcohol/vineryport #23,1.4.0+,,yes,,,C
 alcohol/vineryport #6,1.4.0+,,yes,,CQ-VB-56=look,
 baking/baked-goods #11,1.4.0+,,yes,MJ-10=pass,CQ-MJ-01=look,
 baking/baked-goods #18,1.4.0+,,yes,SQ-FF-24=pass,CQ-FF-11=look,
@@ -182,7 +166,7 @@ conventions #23,1.4.0+,yes,yes,SQ-EX-01=pass SQ-RFX-01=pass SQ-RFX-06=pass,CQ-RF
 conventions #24,1.4.0+,yes,yes,SQ-RFX-01=pass SQ-RFX-29=pass,CQ-RFX-01=pass CQ-RFX-03=look,
 conventions #25,1.4.0+,yes,,SQ-RFX-04=pass,,
 conventions #26,1.4.0+,yes,,SQ-HH-1269=pass SQ-MDL-01=pass SQ-RFX-21=pass,,
-conventions #27,1.4.0+,yes,yes,SQ-AV-01=pass,CQ-AV-01=never! CQ-AV-02=never!,C
+conventions #27,1.4.0+,yes,yes,SQ-AV-01=pass SQ-AV-02=pass SQ-AV-03=pass SQ-AV-04=pass,CQ-AV-01=never! CQ-AV-02=pass!,C
 conventions #28,1.4.0+,,yes,SQ-PST-09c=pass SQ-PST-10c=pass SQ-RFX-24=pass,,C
 conventions #30,1.4.0+,yes,yes,SQ-BM-03=never! SQ-CAL-09=never! SQ-EX-01=pass SQ-RFX-25=never!,CQ-RFX-05=never!,C
 conventions #32,1.4.0+,yes,yes,SQ-RFX-28=pass,CQ-TT-01=pass,
@@ -224,7 +208,6 @@ creative-compat-publish #7,1.4.0+,yes,yes,SQ-CMP-27=pass SQ-CMP-28=pass SQ-CMP-2
 creative-split #12,1.4.0+,,yes,,,C
 creative-split #21,1.4.0+,,yes,,CQ-FBB-35b=pass FBB-35=pass FBB-36=batch-fault,
 creative-split #7,1.4.0+,yes,,CSW-57=pass FBB-15=pass SQ-FBB-15b=pass,CQ-FBB-15=look FBB-37=look,
-creative-split #9,1.4.0+,,yes,SQ-FBB-42=pass,,C
 creativebrewing/bundle #2,1.4.0+,,yes,SQ-CBJ-01=pass SQ-CBR-01=pass,CQ-CBR-01=look CQ-NM-09=pass CQ-SPF-03=pass,
 creativecommon/publish #2,1.4.0+,,yes,SQ-CMV-04=pass,CQ-CMV-03=never!,C
 creativedelight/members #10,1.4.0+,yes,,,,S
@@ -233,10 +216,9 @@ creativedelight/members #23,1.4.0+,,yes,SQ-CM-33=pass SQ-CM-34=pass,CQ-CM-33=loo
 creativedelight/members #28,1.4.0+,,yes,,CQ-UI-02=look,
 creativedelight/members #31,1.4.0+,,yes,,CQ-MND-01=never! CQ-PJL-09=look,
 creativedelight/members #32,1.4.0+,,yes,SQ-MXS-01=pass SQ-MXS-03=pass VTD-46=pass,CQ-MXS-04=look,
-creativedelight/members #35,1.4.0+,,yes,DDP-13=pass SQ-CDFW-10=pass SQ-CDJ-05=pass SQ-CDJ-09=pass SQ-DDP-01=pass SQ-DDP-02=pass SQ-DDP-06=never! SQ-DDP-07=pass SQ-MDP-17=pass SQ-VTD8-01=pass,CQ-CDJ-01=never! CQ-DDP-01=never! CQ-DDP-04=look,
+creativedelight/members #35,1.4.0+,,yes,DDP-13=pass SQ-CDFW-10=pass SQ-CDJ-05=pass SQ-CDJ-09=pass SQ-DDP-01=pass SQ-DDP-02=pass SQ-DDP-06=never! SQ-DDP-07=pass SQ-MDP-17=pass SQ-VTD8-01=pass,CQ-CDJ-01=pass! CQ-DDP-01=never! CQ-DDP-04=look,
 creativedelight/members #55,1.4.0+,,yes,SQ-RDB-01=pass,CQ-RDB-01=look,
 creativedelight/qol #1,1.4.0+,,yes,SQ-CDQ-00=pass SQ-CDQ-01=pass,CQ-CDQ-01=look,
-creativedelight/qol #2,1.4.0+,,yes,SQ-CDQ-04=never!,,C
 creativedelight/qol #6,1.4.0+,,yes,SQ-CDQ-07=never!,CQ-WL-43=look,
 creativedelight/swappers #4,1.4.0+,yes,yes,SQ-SWL-01=never!,CQ-SWL-01=never! CQ-SWL-02=never!,S C
 creativesplit/deps #27,1.4.0+,,yes,SQ-CDW-01=pass SQ-DEP-02=pass SQ-DEP-09a=pass SQ-DEP-09b=pass SQ-MIN-03=pass,CQ-DEP-01=never!,C
@@ -254,24 +236,23 @@ dishes/ingredients #17,1.4.0+,,yes,SQ-FF-17=pass SQ-FF-18=pass,CQ-FF-18=look FF-
 dishes/ingredients #18,1.4.0+,,yes,SQ-RC-03=pass,CQ-FF-14=look,
 dishes/ingredients #21,1.4.0+,,yes,SQ-FF-20=pass,CQ-FF-20=pass FF-20=look,
 dishes/ingredients #27,1.4.0+,,yes,SQ-FF-16=pass SQ-FF-18=pass,CQ-FF-18=look FF-18=look,
-dishes/ingredients #28,1.4.0+,,yes,SQ-MRD-03=pass SQ-SSP-02=pass,CQ-FF-04=never! CQ-FF-15=look,
+dishes/ingredients #28,1.4.0+,,yes,SQ-MRD-03=pass SQ-SSP-02=pass,CQ-FF-04=batch-fault! CQ-FF-15=look CQ-RC-221=fail,
 dishes/ingredients #36,1.4.0+,,yes,SQ-CDFL-05=pass,CQ-CDFL-03=look,
 dishes/ingredients #43,1.4.0+,,yes,SQ-OB-05=pass,CQ-OB-05=look,
 dishes/jams #4,1.4.0+,,yes,SQ-BJ-01=pass SQ-HH-1322=pass,CQ-PJL-08=pass CQ-PJL-09=look CQ-PJL-10=look,
 dishes/jams #8,1.4.0+,,yes,SQ-PJL-01=pass,CQ-PJL-06=never! CQ-PJL-07=never! CQ-PJL-08=pass CQ-PJL-09=look CQ-PJL-10=look,
 dishes/meals #12,1.4.0+,,yes,SQ-FF-16=pass SQ-PCK-01=pass,CQ-FF-16=look CQ-PCK-01=never! FF-16=look,
 dishes/meals #23,1.4.0+,,yes,SQ-FO-06=pass,CQ-FF-16=look,
-dishes/meals #27,1.4.0+,,yes,SQ-FF-13=pass,CQ-FF-03=never! CQ-FF-10=look,
+dishes/meals #27,1.4.0+,,yes,SQ-FF-13=pass,CQ-FF-03=pass! CQ-FF-10=look,
 dishes/meals #44,1.4.0+,,yes,SQ-FF-05=pass,CQ-FF-17=look,
 dishes/meals #45,1.4.0+,,yes,SQ-FF-03=pass SQ-FF-04=pass,CQ-FF-18=look,
 dishes/meals #50,1.4.0+,,yes,BBQ-20=pass BBQ-24=pass SQ-BBQ2-01=pass SQ-BBQ2-04=pass,CQ-BBQ2-01=look!,C
 dishes/meals #62,1.4.0+,,yes,SQ-BBQ-14=pass,BBQ-14=look BBQ-32=look,
-dishes/meals #66,1.4.0+,yes,yes,,,S C
+dishes/meals #66,1.4.0+,yes,yes,,CQ-FO-103=pass CQ-FO-104=fail,S
 dishes/pickles-and-ferments #1,1.4.0+,,yes,SQ-CDB-01=pass SQ-CDB-08=pass SQ-CDB-12=pass,CQ-CMP-33=look CQ-DUMP-04=never! CQ-JT-01=pass CQ-JW-02=look SQ-CDB-14=never!,
 dishes/pickles-and-ferments #6,1.4.0+,,yes,SQ-FCB-01=pass SQ-FF-28=pass,VTD-87=look,
 dyeing #10,1.4.0+,,yes,SQ-DYE-30=pass,CQ-DYE-31=look,
 effect-text #1,1.4.0+,,yes,SQ-CBO-36=pass,CQ-EF-07=look,
-effect-text #2,1.4.0+,,yes,,,C
 effects #24,1.4.0+,yes,,SQ-EFX-14=never! SQ-EFX-15=pass SQ-EFX-16=pass SQ-EFX-17=pass,CQ-CC13-03=pass CQ-CPP-01=pass,
 effects #29,1.4.0+,,yes,SQ-EF-14=batch-fault! SQ-EF-43=pass SQ-ELB-01=pass SQ-ELB-04=pass SQ-ELB-19=pass,CQ-EF-06=pass CQ-ELB-01=look,
 electrified-blocks #1,1.4.0+,,yes,SQ-ELB-07=pass SQ-ELB-11=pass SQ-ELB-23=pass SQ-ELB-30=pass SQ-ELB-40=pass SQ-ELB-44=pass,CQ-ELB-07=look,
@@ -286,7 +267,6 @@ engineering/dreams-and-desires #3,1.4.0+,,yes,EN-19=pass,CQ-EN-19=look,
 engineering/dreams-and-desires #4,1.4.0+,,yes,SQ-RW-23=pass SQ-RW-28=pass,CQ-RW-23=look CQ-RW-28=pass,
 engineering/dreams-and-desires #6,1.4.0+,,yes,SQ-DD-08=pass,CQ-NM-07=pass CQ-WL-22=look,
 engineering/sawmill-and-components #1,1.4.0+,,yes,SQ-EN-26=pass SQ-EN-27=pass SQ-EN-32=pass,CQ-EN-27=look CQ-EN-28=look CQ-MG-56=look CQ-SPF-03=pass,
-engineering/sawmill-and-components #3,1.4.0+,,yes,,CQ-EN-25=never! CQ-EN-26=never!,C
 farming/composting #3,1.4.0+,,yes,SQ-CM-10=pass SQ-CM-37=pass SQ-CM-38=pass SQ-CM-39=pass SQ-CM-40=pass SQ-CM-41=pass,CM-10=look,
 farming/crops #13,1.4.0+,,yes,SQ-SPC-01=pass,CQ-SPC-01=look,
 farming/crops #20,1.4.0+,,yes,SQ-PSF-05=pass SQ-PSF-07=pass,CQ-PSF-01=never! CQ-PSF-02=look,
@@ -329,15 +309,13 @@ food-tuning #6,1.4.0+,,yes,,CQ-RPI-108=look,
 food-tuning #60,1.4.0+,,yes,SQ-RPI-16=pass,CQ-RPI-114=look,
 food-tuning #61,1.4.0+,,yes,,CQ-RPI-103=look CQ-RPI-73=never!,
 food-tuning #62,1.4.0+,,yes,,CQ-FF-05=never! CQ-FF-21=pass,
-food-tuning #63,1.4.0+,,yes,,CQ-RPI-83=batch-fault CQ-RPI-84=never! CQ-RPI-85=pass CQ-RPI-86=never! CQ-RPI-87=batch-fault CQ-RPI-88=never! CQ-RPI-89=never! CQ-RPI-90=never! CQ-RPI-91=never!,
-food-tuning #65,1.4.0+,,yes,SQ-RPI-112=pass,CQ-RPI-124=pass CQ-RPI-126=look CQ-RPI-93=never!,
+food-tuning #63,1.4.0+,,yes,,CQ-RPI-83=pass CQ-RPI-84=never! CQ-RPI-85=pass CQ-RPI-86=never! CQ-RPI-87=pass CQ-RPI-88=never! CQ-RPI-89=never! CQ-RPI-90=never! CQ-RPI-91=pass!,
 food-tuning #7,1.4.0+,,yes,,CQ-FDI-10=look,
 food-tuning #8,1.4.0+,,yes,,,C
 food-tuning #9,1.4.0+,,yes,,CQ-RPI-109=look,
 food/drinks #1,1.4.0+,,yes,SQ-DRK-09=pass SQ-DRK-10=pass SQ-DRK-11=pass,CQ-DRK-03=look,
 food/drinks #15,1.4.0+,,yes,SQ-DRK-01=pass,CQ-DRK-01=look,
 food/drinks #9,1.4.0+,,yes,SQ-DRK-01=pass SQ-DRK-02=pass SQ-DRK-07=pass,CQ-DRK-01=look CQ-DRK-02=look,
-food/placeable #1,1.4.0+,,yes,PL-09=pass SQ-PL-01=pass,,C
 food/placeable #6,1.4.0+,,yes,SQ-PL-01=pass,CQ-PL-02=never! PL-10=look,
 food/seasoning #14,1.4.0+,,yes,,CQ-FO-61=look CQ-PRI-02=look,
 food/seasoning #15,1.4.0+,,yes,,CQ-FO-60=never! FO-54=look,
@@ -345,8 +323,8 @@ food/seasoning #21,1.4.0+,,yes,,CQ-BBQF-02=pass CQ-LNG-01=pass CQ-TSY-01=look SQ
 food/seasoning #7,1.4.0+,,yes,SQ-FO-102=pass,CQ-VTD-03=look CQ-VTDA-01=look!,
 food/seasoning #8,1.4.0+,,yes,SQ-FO-30=pass,CQ-FO-66=pass FO-30=look FO-54=look,
 food/seasoning #9,1.4.0+,,yes,,FO-55=look SQ-MIN-05=pass,
-food/types-and-tuning #22,1.4.0+,,yes,SQ-GLD2-01=pass,CQ-GLD2-04=never! CQ-GLD2-06=look,
-food/types-and-tuning #23,1.4.0+,,yes,,CQ-GLD2-04=never! CQ-GLD2-05=look,
+food/types-and-tuning #22,1.4.0+,,yes,SQ-GLD2-01=pass,CQ-GLD2-04=pass! CQ-GLD2-06=look,
+food/types-and-tuning #23,1.4.0+,,yes,,CQ-GLD2-04=pass! CQ-GLD2-05=look,
 food/types-and-tuning #32,1.4.0+,,yes,,CQ-RPI-118=look CQ-RPI-33=never!,
 food/types-and-tuning #36,1.4.0+,,yes,,CQ-RPI-110=look CQ-RPI-31=never!,
 food/types-and-tuning #37,1.4.0+,,yes,,CQ-RPI-118=look CQ-RPI-33=never! CQ-RPI-44=never!,
@@ -356,7 +334,7 @@ gameplay/blockrunner #10,1.4.0+,,yes,SQ-PS15B-03=pass SQ-PTH-01=pass SQ-PTH-19=p
 gameplay/blockrunner #15,1.4.0+,,yes,,CQ-PS15B-05=look!,C
 gameplay/blockrunner #16,1.4.0+,,yes,,CQ-PS15B-05=look!,C
 gameplay/blockrunner #17,1.4.0+,,yes,,CQ-PS15B-06=look!,C
-gameplay/blockrunner #2,1.4.0+,,yes,SQ-BRA-01=pass SQ-BRA-03=pass SQ-BRA-07=pass SQ-INV-12=pass,CQ-BR-02=look CQ-BR-06=look CQ-NCR-01=never! CQ-PRT-04=look!,
+gameplay/blockrunner #2,1.4.0+,,yes,SQ-BRA-01=pass SQ-BRA-03=pass SQ-BRA-07=pass SQ-INV-12=pass,CQ-BR-02=look CQ-BR-06=look CQ-NCR-01=pass! CQ-PRT-04=look!,
 gameplay/blockrunner #6,1.4.0+,,yes,,CQ-PSU-03=never!,C
 gameplay/blockrunner #7,1.4.0+,,yes,,CQ-SINK-01=never!,C
 gameplay/blockrunner #8,1.4.0+,,yes,SQ-VH-07=pass,CQ-VH-01=pass CQ-VH-02=look CQ-VH-03=never! CQ-VH-04=pass CQ-VH-05=never!,
@@ -367,7 +345,7 @@ gameplay/misc #14,1.4.0+,,yes,,,C
 gameplay/misc #19,1.4.0+,,yes,SQ-CS-09=pass,CQ-CS-07=look CQ-PSU-01=never!,
 gameplay/misc #20,1.4.0+,,yes,SQ-CS-10=pass,CQ-PSU-01=never!,C
 gameplay/misc #5,1.4.0+,,yes,SQ-PA-01=pass,CQ-PA-01=never!,C
-gameplay/misc #6,1.4.0+,,yes,SQ-SG-01=pass WL-36=pass,CQ-WL-36=look,
+gameplay/misc #6,1.4.0+,,yes,SQ-SG-01=pass WL-36=pass,CQ-WL-08=look CQ-WL-36=look,
 gameplay/misc #8,1.4.0+,,yes,,CQ-FX-27=look,
 gameplay/time #1,1.4.0+,,yes,SQ-TI-01=pass TI-29=pass,CQ-TI-01=look,
 gameplay/time #5,1.4.0+,,yes,,TI-30=look,
@@ -408,43 +386,31 @@ interface #34,1.4.0+,yes,,,,S
 interface #36,1.4.0+,,yes,,CQ-INT-36=look,
 interface #37,1.4.0+,,yes,,CQ-INT-36=look,
 interface #38,1.4.0+,,yes,,CQ-INT-38=look,
-interface #39,1.4.0+,,yes,,CSW-109=fail,
-interface #40,1.4.0+,,yes,,CSW-109=fail,
+interface #39,1.4.0+,,yes,,CSW-109=look,
+interface #40,1.4.0+,,yes,,CSW-109=look,
 interface #41,1.4.0+,,yes,,,C
 item-physics #21,1.4.0+,,yes,,IP-57=look,
 item-physics #29,1.4.0+,,yes,SQ-ATM-29=pass,CQ-ATM-05=look,
 items/item-physics #4,1.4.0+,,yes,NW-21=pass SQ-NW-11=never SQ-PSM-05=pass SQ-PSW-02=pass SQ-PSW-03=pass SQ-PSW-04=pass SQ-PSW-05=pass ST-335=owner,,C
 items/item-physics #6,1.4.0+,,yes,SQ-IP-18=pass SQ-IP-23=pass SQ-IP-25=pass,,C
 items/jars #6,1.4.0+,,yes,,CQ-JC-03=look,
-items/storage-and-item-loss #13,1.4.0+,,yes,SQ-FDI-04=pass SQ-PS15-13=pass SQ-RD-26=pass,,C
-items/storage-and-item-loss #4,1.4.0+,,yes,SQ-BP-09=pass,CQ-BP-01=look,
+items/storage-and-item-loss #4,1.4.0+,,yes,SQ-BP-09=pass,CQ-BP-01=look CQ-BP-02=pass,
 items/storage-and-item-loss #7,1.4.0+,,yes,SQ-SB-01=never! SQ-SB-09=pass,CQ-SB-09=look,
 items/storage-and-item-loss #8,1.4.0+,,yes,SQ-CMP-34=pass,,C
 items/storage-and-item-loss #9,1.4.0+,,yes,SQ-LB-01=pass,CQ-LB-01=look,
 jei-coverage #38,1.4.0+,,yes,,CQ-IP-62=look,
 jei-coverage #42,1.4.0+,,yes,,CQ-SH-03=look CQ-SH-03b=look,
-jei-coverage #46,1.4.0+,,yes,,,C
-jei-ordering #13,1.4.0+,,yes,,,C
-jei-ordering #14,1.4.0+,,yes,,,C
-jei-ordering #17,1.4.0+,,yes,,,C
+jei-ordering #13,1.4.0+,,yes,,JO-25=pass JO-27=fail,
 jei-ordering #9,1.4.0+,,yes,,CQ-OXD-04=look!,C
 jei/jei-coverage #1,1.4.0+,,yes,,CQ-JC-06=look,
 jei/jei-coverage #10,1.4.0+,,yes,,CQ-JT-04=never!,C
 jei/jei-coverage #11,1.4.0+,,yes,,,C
 jei/jei-coverage #12,1.4.0+,,yes,,,C
-jei/jei-coverage #13,1.4.0+,,yes,,,C
 jei/jei-coverage #15,1.4.0+,,yes,,CQ-VTDA-01=look!,C
-jei/jei-coverage #16,1.4.0+,,yes,,,C
-jei/jei-coverage #17,1.4.0+,,yes,,,C
-jei/jei-coverage #18,1.4.0+,,yes,,,C
 jei/jei-coverage #19,1.4.0+,,yes,,,C
-jei/jei-coverage #20,1.4.0+,,yes,,,C
-jei/jei-coverage #21,1.4.0+,,yes,,,C
 jei/jei-coverage #22,1.4.0+,,yes,,,C
-jei/jei-coverage #23,1.4.0+,,yes,,,C
 jei/jei-coverage #24,1.4.0+,,yes,,,C
 jei/jei-coverage #25,1.4.0+,,yes,,,C
-jei/jei-coverage #26,1.4.0+,,yes,,,C
 jei/jei-coverage #27,1.4.0+,,yes,JW-27=pass,CQ-JT-07=look! CQ-JW-01=look,
 jei/jei-coverage #29,1.4.0+,,yes,,CQ-JC-02=look,
 jei/jei-coverage #4,1.4.0+,,yes,,CQ-JC-04=look CQ-JC-06=look CQ-JC-07=look CQ-JC-10=pass,
@@ -483,7 +449,7 @@ licence/compat #3,1.4.0+,,yes,,,C
 locate #1,1.4.0+,yes,yes,SQ-LO-41=pass SQ-LO-42=pass SQ-LO-43=pass SQ-LO-44=pass SQ-LO-45=harness SQ-LO-46=pass,CQ-LO-01=never!,C
 locate #4,1.4.0+,,yes,,,C
 loot-tables #6,1.4.0+,yes,,LOOT-15=owner LOOT-16=pass,,
-merges/dishes #9,1.4.0+,,yes,SQ-PRI-01=pass SQ-VTDA-11=pass,CQ-MG-58=pass CQ-MG-60=pass CQ-VTD-06=fail,
+merges/dishes #9,1.4.0+,,yes,SQ-PRI-01=pass SQ-VTDA-11=pass,CQ-MG-58=pass CQ-MG-60=pass CQ-VTD-06=pass,
 merges/fruit #1,1.4.0+,,yes,SQ-CM-01=pass,CQ-MG-58=pass CQ-WL-43=look,
 merges/materials #1,1.4.0+,,yes,SQ-MG-16=pass SQ-MG-53=pass SQ-MG-67=pass,CQ-MG-56=look,
 merges/materials #2,1.4.0+,,yes,SQ-MG-24=pass SQ-MG-51=pass SQ-MG-52=pass SQ-MG-66=pass,CQ-MG-51=look CQ-MG-52=pass,
@@ -511,9 +477,9 @@ mod-integration #114,1.4.0+,,yes,,YMB-14=look,
 mod-integration #115,1.4.0+,,yes,,YMB-14=look,
 mod-integration #116,1.4.0+,,yes,,YMB-14=look,
 mod-integration #128,1.4.0+,,yes,SRM-26=pass SRM-36=pass,,C
-mod-integration #130,1.4.0+,,yes,SQ-PET-10=pass SQ-PET-20=pass SQ-PET-28=pass,CQ-PET-10=fail CQ-PET-14=look CQ-PET-17=pass,
-mod-integration #131,1.4.0+,,yes,SQ-PET-10=pass SQ-PET-30=pass,CQ-PET-10=fail,
-mod-integration #132,1.4.0+,,yes,,CQ-PET-03=never CQ-PET-11=look CQ-PET-12=look,
+mod-integration #130,1.4.0+,,yes,SQ-PET-10=pass SQ-PET-20=pass SQ-PET-28=pass,CQ-PET-10=look CQ-PET-14=look CQ-PET-17=pass,
+mod-integration #131,1.4.0+,,yes,SQ-PET-10=pass SQ-PET-30=pass,CQ-PET-10=look,
+mod-integration #132,1.4.0+,,yes,,CQ-PET-03=look CQ-PET-11=look CQ-PET-12=look,
 mod-integration #138,1.4.0+,,yes,PETS-05=owner SQ-CBO-13=pass SQ-CBO-17=pass SQ-CBP-01=pass SQ-PET-29=pass,CQ-PET-01=look,
 mod-integration #147,1.4.0+,,yes,,CQ-OXD-48=look CQ-OXD-49=look CQ-OXD-50=look CQ-OXD-51=look,
 mod-integration #15,1.4.0+,,yes,SQ-SRM-04=pass SQ-SRM-07=fail! SRM-04=pass,CQ-SRM-04=pass,
@@ -522,7 +488,6 @@ mod-integration #153,1.4.0+,,yes,SQ-OXD-32=pass,,C
 mod-integration #157,1.4.0+,,yes,,CQ-OXD-36=look CQ-OXD-44=pass,
 mod-integration #158,1.4.0+,,yes,,,C
 mod-integration #159,1.4.0+,,yes,,CQ-OXD-46=look,
-mod-integration #16,1.4.0+,,yes,SQ-SRM-01=pass SQ-SRM-07=fail! SQ-SRM-15=pass SQ-SRM-17=never SRM-01=pass SRM-07=pass SRM-17=pass,CQ-SRM-01=never! CQ-SRM-04=pass SRM-24=never,
 mod-integration #160,1.4.0+,,yes,SQ-OXD-06=pass,CQ-HTD-04=pass CQ-OXD-01=look CQ-OXD-36=look CQ-TTP-03=look SQ-MIN-05=pass,
 mod-integration #162,1.4.0+,yes,,CSW-102=never! CSW-240=pass,,
 mod-integration #163,1.4.0+,,yes,SRM-40=pass SRM-41=pass SRM-42=pass SRM-43=pass,SRM-44=look,
@@ -534,7 +499,6 @@ mod-integration #208,1.4.0+,,yes,,CQ-BUG-01=look,
 mod-integration #21,1.4.0+,yes,yes,,CQ-SRM-02=never!,S C
 mod-integration #212,1.4.0+,,yes,SQ-CPT-01=pass SQ-CPT-04=never,CQ-CPT-01=look CQ-CPT-02=pass,
 mod-integration #22,1.4.0+,yes,yes,,CQ-SRM-02=never!,S C
-mod-integration #244,1.4.0+,,yes,VBV-06=pass,,C
 mod-integration #25,1.4.0+,,yes,SQ-SRM-11=pass,CQ-SRM-02=never!,C
 mod-integration #29,1.4.0+,,yes,SQ-YMB-09=pass YMB-01=pass YMB-02=pass YMB-10=pass YMB-13=pass,CQ-YMB-01=look CQ-YMB-02=look CQ-YMB-05=pass CQ-YMB-09=look CQ-YMB-10=pass YMB-05=pass YMB-09=pass YMB-14=look,
 mod-integration #33,1.4.0+,,yes,,CQ-OXD-01=look CQ-OXD-10=look,
@@ -567,7 +531,7 @@ performance-and-server #42,1.4.0+,,yes,PF-123=pass PF-42=pass PF-43=pass PF-44=p
 performance-and-server #44,1.4.0+,,yes,PF-121=pass PF-122=pass PF-123=pass PF-124=batch-fault,PF-45=look,
 performance-and-server #9,1.4.0+,,yes,SQ-PF-07=pass,CQ-PF-01=never!,C
 ports/babymobport #1,1.4.0+,,yes,SQ-BM-03=never! SQ-UPG-11=pass,CQ-BM-01=never! CQ-BM-02=never! CQ-BM-03=never! CQ-BM-04=never! CQ-BM-05=never! CQ-BM-06=never! CQ-BM-07=never! CQ-BM-15=look,
-ports/fungiport #1,1.4.0+,,yes,FGD-40=pass FO-31=pass JO-16=pass PL-09=pass RB-14=pass RC-15=pass RC-55=pass RC-69=pass SQ-AD-01=never! SQ-AE-01=pass SQ-CDF-03=never! SQ-CDJ-05=pass SQ-CDJ-06=never! SQ-CDJ-08=never! SQ-CDQ-08=never! SQ-CFR-07=pass SQ-CM-01=pass SQ-DDP-01=pass SQ-DDP-06=never! SQ-FDB-08=never! SQ-FDB-12=never! SQ-FGD-00=pass SQ-FGD-01=pass SQ-FGD-06=pass SQ-FGD-07=pass SQ-FGD-08=pass SQ-FGD-10=pass SQ-FGD-12=pass SQ-FGD-13=pass SQ-FGD-14=pass SQ-FGD-19=pass SQ-FGD-21=pass SQ-FGD-22=pass SQ-FGD-25=pass SQ-FO-30=pass SQ-FP-01=pass SQ-FP-03=pass SQ-KT-01=pass SQ-LO-46=pass SQ-MT-01=pass SQ-NE-07=pass SQ-NE-17=pass SQ-NEST-02=pass SQ-NM-02=pass SQ-NM-03=pass SQ-PL-01=pass SQ-PR-01=never! SQ-RSP-08=pass SQ-SK-03=never! SQ-SNF-02=pass SQ-SPF-02=pass SQ-VP-13=pass SQ-VTD-02=pass SQ-VTD4-08=pass ST-135=pass VD-02=pass VD-06=pass VD-21=pass VD-32=pass VD-33=pass VTD-10=pass VTD-24=pass VTD-26=pass VTD-35=pass VTD-48=pass VTD-52=pass VTD-53=pass,CQ-DDP-02=never! CQ-DUMP-01=never! CQ-DUMP-02=never! CQ-FGD-01=look CQ-JO-01=never! CQ-MND-03=never! CQ-MT-01=never! CQ-NEW-02=never! CQ-NEW-03=never! CQ-NEW-04=never! CQ-NEW-05=never! CQ-NEW-06=never! CQ-OLD-01=never! CQ-OLD-02=never! CQ-OLD-03=never! CQ-OLD-04=never! CQ-OLD-05=never! CQ-OLD-06=never! CQ-RB-01=look CQ-VD-02=look CQ-VP-01=never! CQ-VP-02=never! CQ-VP-03=never! CQ-VP-04=never! CQ-VP-05=never! CQ-VP-06=never! CQ-VP-07=never! CQ-VP-08=never! CQ-VP-09=never! CQ-VP-10=never! CQ-VP-11=never! CQ-VP-12=never! CQ-VP-13=never! CQ-VP-14=never! CQ-VTD-02=pass CQ-VTD-03=look CQ-VTD-04=look CQ-VTD-05=look CQ-WT-04=never! FO-30=look MJ-12=look SN-48=pass WL-32=look WL-33=look,
+ports/fungiport #1,1.4.0+,,yes,FGD-40=pass FO-31=pass JO-16=pass PL-09=pass RB-14=pass RC-15=pass RC-55=pass RC-69=pass SQ-AD-01=never! SQ-AE-01=pass SQ-CDF-03=never! SQ-CDJ-05=pass SQ-CDJ-06=never! SQ-CDJ-08=never! SQ-CDQ-08=never! SQ-CFR-07=pass SQ-CM-01=pass SQ-DDP-01=pass SQ-DDP-06=never! SQ-FDB-08=never! SQ-FDB-12=never! SQ-FGD-00=pass SQ-FGD-01=pass SQ-FGD-06=pass SQ-FGD-07=pass SQ-FGD-08=pass SQ-FGD-10=pass SQ-FGD-12=pass SQ-FGD-13=pass SQ-FGD-14=pass SQ-FGD-19=pass SQ-FGD-21=pass SQ-FGD-22=pass SQ-FGD-25=pass SQ-FO-30=pass SQ-FP-01=pass SQ-FP-03=pass SQ-KT-01=pass SQ-LO-46=pass SQ-MT-01=pass SQ-NE-07=pass SQ-NE-17=pass SQ-NEST-02=pass SQ-NM-02=pass SQ-NM-03=pass SQ-PL-01=pass SQ-PR-01=never! SQ-RSP-08=pass SQ-SK-03=never! SQ-SNF-02=pass SQ-SPF-02=pass SQ-VP-13=pass SQ-VTD-02=pass SQ-VTD4-08=pass ST-135=pass VD-02=pass VD-06=pass VD-21=pass VD-32=pass VD-33=pass VTD-10=pass VTD-24=pass VTD-26=pass VTD-35=pass VTD-48=pass VTD-52=pass VTD-53=pass,CQ-DDP-02=never! CQ-DUMP-01=never! CQ-DUMP-02=never! CQ-FGD-01=look CQ-JO-01=never! CQ-MND-03=pass! CQ-MT-01=never! CQ-NEW-02=never! CQ-NEW-03=never! CQ-NEW-04=never! CQ-NEW-05=never! CQ-NEW-06=never! CQ-OLD-01=never! CQ-OLD-02=never! CQ-OLD-03=never! CQ-OLD-04=never! CQ-OLD-05=never! CQ-OLD-06=never! CQ-RB-01=look CQ-VD-02=look CQ-VP-01=never! CQ-VP-02=never! CQ-VP-03=never! CQ-VP-04=never! CQ-VP-05=never! CQ-VP-06=never! CQ-VP-07=never! CQ-VP-08=never! CQ-VP-09=never! CQ-VP-10=never! CQ-VP-11=never! CQ-VP-12=never! CQ-VP-13=never! CQ-VP-14=never! CQ-VTD-02=pass CQ-VTD-03=look CQ-VTD-04=look CQ-VTD-05=look CQ-WT-04=never! FO-30=look MJ-12=look SN-48=pass WL-32=look WL-33=look,
 ports/fungiport #3,1.4.0+,,yes,SQ-CM-36=pass SQ-FGD-01=pass SQ-FGD-02=pass,CQ-MG-56=look CQ-NM-07=pass,
 ports/veggiesport #1,1.4.0+,,yes,SQ-VP-00=pass SQ-VP-03=pass SQ-VP-04=pass SQ-VP-06=pass SQ-VP-08=pass SQ-VP-14=never! SQ-VP-15=pass,,C
 ports/veggiesport #3,1.4.0+,,yes,,CQ-VD-02=look,
@@ -587,7 +551,6 @@ recipes/engineering #5,1.4.0+,yes,yes,RE-29=pass,,C
 recipes/engineering #8,1.4.0+,,yes,SQ-RE-40=pass,,C
 recipes/magic #3,1.4.0+,,yes,,,C
 recipes/progression #3,1.4.0+,,yes,RP-06=pass SQ-GF31-01=pass,CQ-GF31-01=look CQ-GF31-05=look CQ-GF31-06=look,
-recipes/wood #3,1.4.0+,,yes,RW-16=pass RW-17=pass RW-18=pass,,C
 releases #5,1.4.0+,yes,yes,SQ-DNR-E-03=pass SQ-DNR-E-04=pass SQ-DNR-O-05=pass SQ-RDB-06=batch-fault!,,C
 releases #6,1.4.0+,yes,,,CQ-PLU-05=look CQ-PLU-06=look CQ-PLU-07=look CQ-PLU-08=pass CQ-PLU-09=pass CQ-PLU-10=pass,S
 releases #7,1.4.0+,yes,yes,,,S C
@@ -617,7 +580,7 @@ sweets #8,1.4.0+,,yes,SQ-SMO-01=pass SQ-SMO-02=pass SQ-SMO-03=pass SQ-SMO-04=pas
 temperature #1,1.4.0+,,yes,CSW-02=pass CSW-11=pass CSW-17=pass CSW-24=pass,CQ-CSW-17=pass,
 temperature #101,1.4.0+,yes,,CSW-103=pass SQ-CS-10=pass,CQ-CSW-103=look CQ-CSW-106=look,
 temperature #102,1.4.0+,yes,,CSW-227=pass CSW-228=pass CSW-67=pass,CQ-CSW-244=look,
-temperature #103,1.4.0+,,yes,CSW-235=pass CSW-25=pass CSW-26=pass CSW-27=pass,CQ-CSW-244=look CQ-CSW-25=fail,
+temperature #103,1.4.0+,,yes,CSW-235=pass CSW-25=pass CSW-26=pass CSW-27=pass,CQ-CSW-244=look CQ-CSW-25=look,
 temperature #104,1.4.0+,yes,,CSW-231=pass,,
 temperature #105,1.4.0+,yes,,FBB-39=owner FBB-40=pass,,
 temperature #106,1.4.0+,yes,yes,CSW-226=pass CSW-36=pass,CSW-75=pass,
@@ -655,7 +618,7 @@ temperature #53,1.4.0+,,yes,,CSW-79=look,
 temperature #55,1.4.0+,yes,yes,CSW-225=pass CSW-73=pass,CSW-71=look CSW-72=look CSW-74=look,
 temperature #56,1.4.0+,yes,yes,CSW-225=pass,CSW-71=look CSW-72=look CSW-74=look,
 temperature #57,1.4.0+,yes,yes,CSW-229=pass,CSW-75=pass,
-temperature #6,1.4.0+,,yes,CSW-02=pass CSW-03=pass CSW-11=pass CSW-24=pass CSW-25=pass CSW-27=pass CSW-28=pass CSW-29=pass,CQ-CSW-244=look CQ-CSW-25=fail CSW-30=look CSW-33=look,
+temperature #6,1.4.0+,,yes,CSW-02=pass CSW-03=pass CSW-11=pass CSW-24=pass CSW-25=pass CSW-27=pass CSW-28=pass CSW-29=pass,CQ-CSW-244=look CQ-CSW-25=look CSW-30=look CSW-33=look,
 temperature #61,1.4.0+,,yes,CSW-76=pass,CQ-CSW-76=look,
 temperature #68,1.4.0+,,yes,,CSW-90=look,
 temperature #69,1.4.0+,,yes,,CSW-91=look,
@@ -693,9 +656,8 @@ tnt-and-portal #44,1.4.0+,,yes,SQ-NP-20=pass,CQ-NP-14=look CQ-NP-20=look,
 tooling/conventions #11,1.4.0+,yes,yes,SQ-RFX-01=pass SQ-RFX-15=pass SQ-RFX-30=inconclusive!,CQ-RFX-01=pass,
 tooling/conventions #6,1.4.0+,,yes,SQ-CDV-03=pass,,C
 tooling/generators-and-tests #17,1.4.0+,yes,,SQ-TX-01=pass SQ-TX-19=pass,CQ-TX-02=look SQ-RD-32=never!,
-tooling/generators-and-tests #6,1.4.0+,,yes,SQ-CC-01=pass SQ-CC-12=never!,CQ-CC-01=never! CQ-TXC-01=never!,C
+tooling/generators-and-tests #6,1.4.0+,,yes,SQ-CC-01=pass SQ-CC-12=never!,CQ-CC-01=pass! CQ-TXC-01=never!,C
 tooling/scratch-1115-follow-ups #1,1.4.0+,,yes,SQ-PG-01b=pass,CQ-PG-03=look!,C
-tooling/scratch-1115-follow-ups #21,1.4.0+,,yes,SQ-PS15-07=pass SQ-SALT2-10=pass SQ-SALT2-14=pass SQ-SALT2-19=pass SQ-SALT2-21=never!,CQ-SALT2-01=never! CQ-SALT2-02=never! CQ-SALT2-03=pass CQ-WL-43=look,
 tooling/scratch-1115-follow-ups #23,1.4.0+,,yes,SQ-BS-52=pass SQ-PS15B-10=pass SQ-PS15B-13=pass SQ-PS15B-17=pass SQ-PS15B-23=pass SQ-PS15B-24=pass SQ-PS15B-25=never! SQ-W2G-15=pass,CQ-PS15B-03=never!,C
 tooling/scratch-1115-follow-ups #24,1.4.0+,yes,yes,,CQ-RPI-41=look! CQ-RPI-46=never!,S C
 tooling/scratch-1115-follow-ups #8,1.4.0+,,yes,SQ-PS15-07=pass,CQ-PS15-06=look,
@@ -706,12 +668,8 @@ tooltips #25,1.4.0+,,yes,SQ-CC-05=pass,CQ-CC-05=never! CQ-HTD-04=pass CQ-OXD-01=
 tooltips #27,1.4.0+,,yes,,CQ-TT-27=look,
 ui/changelog #1,1.4.0+,,yes,SQ-CL-01=never,CQ-CL-13=never!,C
 ui/changelog #3,1.4.0+,,yes,,CQ-CL-13=never! CQ-CL-16=look,
-ui/effects #1,1.4.0+,,yes,SQ-EF-44=pass SQ-EFX-21=pass,,C
 ui/effects #12,1.4.0+,,yes,SQ-FGD-16=pass SQ-FGD-18=pass,CQ-CDM2-01=never! CQ-EF-07=look,
-ui/effects #2,1.4.0+,,yes,,,C
-ui/effects #3,1.4.0+,,yes,,,C
 ui/effects #4,1.4.0+,,yes,,CQ-EF-02=look CQ-EF-07=look,
-ui/effects #5,1.4.0+,,yes,,,C
 ui/effects #6,1.4.0+,,yes,SQ-EF-12=pass,CQ-EF-01=look CQ-NM-11=pass,
 ui/effects #7,1.4.0+,,yes,,CQ-EF-03=look CQ-NM-11=pass,
 ui/effects #8,1.4.0+,,yes,SQ-EF-01=pass,CQ-EF-01=look,
@@ -738,14 +696,14 @@ ui/wthit #11,1.4.0+,,yes,SQ-WT-01=pass,CQ-WL-21=look CQ-WT-01=never!,
 ui/wthit #12,1.4.0+,,yes,,CQ-WL-21=look,
 ui/wthit #14,1.4.0+,,yes,,,C
 ui/wthit #16,1.4.0+,,yes,,,C
-ui/wthit #2,1.4.0+,,yes,,CQ-DUMP-03=never! CQ-WL-07=look CQ-WL-08=fail,
+ui/wthit #2,1.4.0+,,yes,,CQ-DUMP-03=never! CQ-WL-07=look CQ-WL-08=look,
 ui/wthit #3,1.4.0+,,yes,,CQ-WL-11=look CQ-WL-15=look,
 ui/wthit #4,1.4.0+,,yes,,CQ-WL-16=look CQ-WL-19=look,
 ui/wthit #5,1.4.0+,,yes,,CQ-WL-20=look,
 ui/wthit #6,1.4.0+,,yes,,,C
 ui/wthit #7,1.4.0+,,yes,,,C
-ui/wthit #8,1.4.0+,,yes,,CQ-WL-09=look CQ-WL-10=harness,
-ui/wthit #9,1.4.0+,,yes,,CQ-WT-03=never!,C
+ui/wthit #8,1.4.0+,,yes,,CQ-WL-09=look CQ-WL-10=look,
+ui/wthit #9,1.4.0+,,yes,,CQ-WL-10=look CQ-WT-03=never!,
 worldgen/biomes #1,1.4.0+,yes,,SQ-WG-01=pass,,
 worldgen/biomes #5,1.4.0+,,yes,SQ-MG-21=pass SQ-MG-22=pass SQ-PF-01=pass,CQ-MG-51=look CQ-PF-01=never!,
 wthit #21,1.4.0+,,yes,,CQ-TT-27=look,

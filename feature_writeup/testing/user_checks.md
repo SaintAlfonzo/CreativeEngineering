@@ -78,6 +78,7 @@ Run doc: [scratch_run_2026-12-22.md](scratch_run_2026-12-22.md) section 8.
 
 Shots up to number 84 are judged; verdicts are on the TODO rows. The walkthrough goes oldest capture first and
 continues at the checks captured from 2026-12-18 20:40 on. About 115 tests in this file still have no verdict.
+Every open look of the 1.4.0 and 1.4.0+ rows with its pictures, oldest first: [owner_looks.md](../todo/open_testing_1_4/owner_looks.md) (2026-12-30).
 
 ## Portal look of the r1225 run (owner, 2026-12-26)
 
