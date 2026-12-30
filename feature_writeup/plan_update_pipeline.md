@@ -314,8 +314,7 @@ The two resource packs of D36 also open in the browser: 3 browser downloads.
 
 - `publish_pack.py --home ~/ce_publish_test publish --list tools/player_pack/test_pack.csv` publishes the listed mods
   and the resource packs, with the same signing, checks and typed confirmation as a version. It refuses the real key's
-  folder. A resource pack switched on in `options.txt` but missing from `resourcepacks/` is left out and named (now:
-  `Copycat Framed Block.zip`).
+  folder. A resource pack switched on in `options.txt` but missing from `resourcepacks/` is left out and named.
 - `build_test_server.py` writes `~/ce_publish_test/out/flashdrive/` (R53): `ce2-test-server.tar.gz` (153 MB: Forge
   43.3.9 from Forge's installer, 17 mods, AutoModpack rc.11, `server.toml`, 4 GB memory; no world, key or `eula.txt`),
   `setup.sh`, `setup.ps1`, `README.txt`. Setup needs Java 17 or 21 (the server is Debian with Java 21) and no internet. `setup.sh` tried here (install, jar
@@ -336,6 +335,51 @@ invite; accept, finish the browser downloads, restart, join.
 
 **Afterwards:** the test files are removed from the site before 1.4.0 is published, and the test instance is deleted.
 The server runs on another machine (R51), and a throwaway key signs (R52).
+
+## Default keybinds (built 2026-12-29)
+
+- [keybinds.csv](../tools/player_pack/keybinds.csv) (key, value, note) holds what real players get, empty for now;
+  [test_keybinds.csv](../tools/player_pack/test_keybinds.csv) is for the small test pack. `publish_pack.py` writes the
+  rows into the partial `options.txt` that also switches the resource packs on, after the `version:` line, and refuses an
+  unknown key, a wrong value and a key listed twice.
+- AutoModpack merges them into the player's own file, on the first install and on updates. A key the player changes stays
+  theirs until the pack changes that same row; then the pack's value arrives once. A row added later also replaces what
+  the player had set for that key. Keys not in the list are never touched.
+- Players on the hand-copied 1.3.0 route do not get them.
+
+## Signing tests (tools built 2026-12-29)
+
+New in `publish_pack.py`: `check-key`, `backup <folder>`, `restore <backup>`, and `--key-home`, which signs the small
+test pack with another folder's key while files and history stay in the test folder, so the real history stays unused.
+`test_files/` holds extra files of the test pack (now `config/curios-client.toml`).
+
+Offline (`tools/test_publish_pack.sh`, 64 checks), with AutoModpack's own client code: a pack signed by the saved key is
+taken; an unsigned one, a damaged signature, a changed file list and another key are refused; the new pinned address is
+then accepted; keybinds arrive on install and update while the player's other settings stay.
+
+In the game, in this order (R61):
+
+| Test | Who does what | Passes when |
+|---|---|---|
+| 1 Update | published with the throwaway key; the owner starts the `Test` instance and joins | the update is applied; sprint is left Shift, crouch left Ctrl; the values below that stay are unchanged; the Curios button sits bottom left |
+| 2 Real key | owner: `check-key`, `backup`, then publish the test pack with `--key-home ~/ce_publish` | the `Test` instance shows "Server identity mismatch" and downloads nothing |
+| 3 Invite | owner: `publish_pack.py --home ~/ce_publish_test --key-home ~/ce_publish invite <address>`, pasted into Edit Server; whitelist on | the pack syncs again; a player not on the whitelist cannot join |
+
+The invite comes from `publish_pack.py`, never from `/automodpack invite` on the server: that one names the server's own
+key, not the key that signs the pack.
+
+Changed by hand in the `Test` instance on 2026-12-29 (old value in brackets). Must stay: inventory I (E), drop Z (Q), swap
+hands H (F), render distance 9 (12), GUI scale 3 (auto), AppleSkin flash 0.3 (0.65) and exhaustion underlay off (on),
+Mouse Tweaks scroll direction 1 (0). Must be replaced by the pack: Curios button X offset 15 -> 30 (was 0), corner top
+left -> bottom left.
+
+## Server updates (design open, R58)
+
+Today `build_deploy.py` makes a payload that is copied by hand and applied with `apply.sh server <folder>`
+([deploy.md](deploy.md)). It holds no AutoModpack jar or `server.toml`; only the small test server has them. Fixed by
+earlier rulings: whitelist and online mode on (R32), files for players come from the site (R34), the host is not chosen
+(R38). What the design has to settle is in
+[plan_update_pipeline_decisions.md](plan_update_pipeline_decisions.md), D40 to D44.
 
 ## Review for holes (2026-12-28; AutoModpack rc.11 source and docs, our code; nothing run)
 
@@ -452,6 +496,11 @@ whose proxy may drop login messages.
 | R54 | "after AMP delivery is successful and before signing is tested, the AMP secure invite transfer option is needed, since this will be a whitelist server i want strict control of its users" | Order: delivery test, then secure transfer for whitelisted players only, then signing. How: D39 | 2026-12-29 | chat 2026-12-29 |
 | R55 | "the github is public and im not worried about people downloading the files w/o whitelist" | The pack files may be public; the whitelist restricts joining only (narrows R54's download restriction; agent reading: the pinned invite of R20 is still wanted) | 2026-12-29 | chat 2026-12-29 |
 | R56 | D39 "id like to go the custom automodpack version route for now, the bug was reported and the official version will be used when updated" | Players' starter zip carries rc.11 with two classes patched (`client_fix` in `tools/player_pack/settings.json`); GitHub Pages stays the host. Publishing and the server use the official jar. When an official version downloads from GitHub Pages: move the pin, delete the `client_fix` block (replaces the "stock jar" part of R33 for the client) | 2026-12-29 | chat 2026-12-29 |
+| R57 | "build out the update signing mechanism on this machine" | Signing gets a key check, backup and restore, and the test pack signed with the real key on the test history | 2026-12-29 | chat 2026-12-29 |
+| R58 | "the server update mechanism needs more design work before implementing" | Nothing is built for server updates, AutoModpack in the `build_deploy.py` payload included, until D40 to D44 are answered | 2026-12-29 | chat 2026-12-29 |
+| R59 | "1.4.0 content, on server and client side, is on hold until i determine content is finished in a later session" | The 1.4.0 trial and everything after it wait for the owner's word | 2026-12-29 | chat 2026-12-29 |
+| R60 | "build the default keybind system to pass keybinds on install and updates to the client and set a test of swapping sprint and crouch" | The pack can ship default keybinds from a list (section below); the list for real players stays empty until the keys are assigned (`releases #4`) | 2026-12-29 | chat 2026-12-29 |
+| R61 | "the amp invite will be tested after signing is built and tested" | Order: update test, real key, invite | 2026-12-29 | chat 2026-12-29 |
 
 ## Order
 
@@ -527,6 +576,9 @@ whose proxy may drop login messages.
 - 2026-12-29: site repository live with a placeholder page; publish script and starter zip built (steps 6, 7); D28 opened (two resource packs whose copies here match no CurseForge file).
 - 2026-12-29: the two resource packs of D28 compared with their CurseForge files: one file differs in each, both on purpose (R40).
 - 2026-12-29: D28 answered (R41); license notice added to the published pack.
+- 2026-12-29: signing tools and default keybinds built (R57, R60); update published to the test site with the throwaway key
+  (1 changed: `options.txt` with the sprint and crouch swap; 1 new: a Curios config). D40 to D44 opened for server
+  updates. The leftover name `Copycat Framed Block.zip` (removed 2026-12-28, CF57) is out of the owner's `options.txt`.
 - 2026-12-29: fourth join test passed (owner: "success!!"): fresh import of starter zip test 3, signed pack, browser
   files, restart, join; 52 seconds in the world and a normal exit. Same pack without Nock Enough Arrows, so that mod was
   the cause of the drop. Delivery is proven on Linux with the small pack; next in R54's order: an update to an existing

@@ -8,10 +8,15 @@
   python3 tools/publish_pack.py publish --working-tree --no-push    the same on the current files, never pushed
   python3 tools/publish_pack.py --home ~/ce_publish_test publish --list tools/player_pack/test_pack.csv
                                                           a small test pack, signed by a throwaway key
+  python3 tools/publish_pack.py --home ~/ce_publish_test --key-home ~/ce_publish publish --list tools/player_pack/test_pack.csv
+                                                          the test pack and its history, signed by the real key
   python3 tools/publish_pack.py verify                    check the live site, 10 minutes after a publish
+  python3 tools/publish_pack.py check-key                 does the password open the key, and does the key sign?
+  python3 tools/publish_pack.py backup <folder>           copy the encrypted key and the version history, e.g. to a USB stick
+  python3 tools/publish_pack.py restore <backup folder>   put a backup into an empty publishing folder (a new machine)
   python3 tools/publish_pack.py invite <server address>   the address players add (last step of server setup)
 
-init and publish ask for the password: run them yourself in a terminal. The password is never an argument.
+init, publish and check-key ask for the password: run them yourself in a terminal. The password is never an argument.
 
 The files are exactly the client half of a version staged by tools/build_deploy.py: every path and sha1 comes from
 deploy/history/<version>.json, so players and server get the same files. The unmodified AutoModpack jar runs without
@@ -19,7 +24,10 @@ Minecraft, signs the pack and writes a static export; before anything is pushed 
 and its signature against the recorded fingerprint. The plain key exists only in /dev/shm while the jar runs.
 
 Publishing folder (~/ce_publish, or --home / CE_PUBLISH_HOME): signing-key.gpg (keep a copy elsewhere), fingerprint.txt,
-work/ (AutoModpack's version journal: back it up too), data/, cache/, out/.
+work/ (AutoModpack's version journal: "backup" copies it), data/, cache/, out/.
+
+Default keybinds: tools/player_pack/keybinds.csv (test packs: test_keybinds.csv). They arrive with the first install; a
+later change of a row replaces that key for everyone once, and every other key a player changed stays theirs.
 """
 import argparse
 import contextlib
@@ -36,6 +44,7 @@ import signal
 import subprocess
 import sys
 import tempfile
+import time
 import urllib.request
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -49,9 +58,15 @@ NOTICES = 'licenses/resource_packs.txt'    # in the pack: license texts of the e
 SITE_DEFAULT = '~/pages/SaintAlfonzo.github.io'
 DOCUMENTS = ('head', 'journal', 'head.sig')
 MIN_PASSWORD = 12
+KEYBINDS = os.path.join(amp.HERE, 'keybinds.csv')
+TEST_KEYBINDS = os.path.join(amp.HERE, 'test_keybinds.csv')
+TEST_FILES = os.path.join(amp.HERE, 'test_files')      # extra files of the small test pack, laid out like the game folder
+HISTORY = ('instance-id', 'server/journal.jsonl', 'server/current-projection.json')    # of work/automodpack
+BACKUP_LIST = 'sha256.txt'
 FILE_LIMIT = 100 * 1000 * 1000    # GitHub refuses larger files
 SITE_LIMIT = 950 * 1000 * 1000    # GitHub Pages: 1 GB per site
 LINK_FROM = 1 << 20               # larger files are hard-linked into the work folder, smaller ones copied
+KEY_VALUE = re.compile(r'^key\.(keyboard|mouse)\.[a-z0-9.]+(:(CONTROL|SHIFT|ALT))?$')
 NOREPLY = re.compile(r'@users\.noreply\.github\.com$')
 HEX64 = re.compile(r'^[0-9a-f]{64}$')
 
@@ -153,7 +168,11 @@ def remove_leftovers():
 			print(f'removed {path}, left by a run that was killed')
 
 
+KEY_HOME = {}    # publishing folder -> the folder whose key signs for it (--key-home)
+
+
 def key_paths(home):
+	home = KEY_HOME.get(home, home)
 	return os.path.join(home, 'signing-key.gpg'), os.path.join(home, 'fingerprint.txt')
 
 
@@ -192,6 +211,83 @@ def init(home):
 		f.write(fingerprint + '\n')
 	print(f'signing key: {key}\nfingerprint: {fingerprint}\n'
 		  'Copy signing-key.gpg to a USB stick now. Without the file or the password every player needs a new invite.')
+
+
+def check_key(home):
+	"""Opens the key with the password and signs a one-file pack in a temporary folder; the real history is not touched."""
+	fingerprint = recorded_fingerprint(home)
+	password = ask_password('Password for the signing key: ')
+	with tempfile.TemporaryDirectory(prefix='ce-check-') as trial:
+		os.makedirs(os.path.join(home, 'cache'), exist_ok=True)
+		os.symlink(os.path.join(home, 'cache'), os.path.join(trial, 'cache'))
+		KEY_HOME[trial] = KEY_HOME.get(home, home)
+		try:
+			want = stage(trial, {}, '', 'key check')
+			check_export(trial, sign(trial, password), want)
+		finally:
+			del KEY_HOME[trial]
+	print(f'the key opens and signs; fingerprint {fingerprint}')
+
+
+def backup(home, target):
+	"""Copies the encrypted key, the fingerprint and the version history into a new dated folder, then reads them back."""
+	recorded_fingerprint(home)
+	target = os.path.abspath(os.path.expanduser(target))
+	if not os.path.isdir(target):
+		raise Stop(f'no such folder: {target}')
+	if (target + os.sep).startswith((ROOT + os.sep, home + os.sep)):
+		raise Stop('the backup belongs on another disk, not in the instance or the publishing folder')
+	files = {os.path.basename(p): p for p in key_paths(home)}
+	missing = [n for n, p in files.items() if not os.path.isfile(p)]
+	if missing:
+		raise Stop(f'missing in the publishing folder: {", ".join(missing)}')
+	for rel in HISTORY:
+		path = os.path.join(home, 'work', 'automodpack', rel)
+		if os.path.isfile(path):
+			files['history/' + rel] = path
+	folder = os.path.join(target, time.strftime('ce_publish_backup_%Y-%m-%d_%H%M%S'))
+	os.mkdir(folder, 0o700)
+	sums = {}
+	for name, source in files.items():
+		path = os.path.join(folder, name)
+		os.makedirs(os.path.dirname(path), exist_ok=True)
+		shutil.copyfile(source, path)
+		with open(path, 'rb') as f:
+			os.fsync(f.fileno())
+		sums[name] = file_hash(path, 'sha256')
+		if sums[name] != file_hash(source, 'sha256'):
+			raise Stop(f'{path} does not read back the same: do not trust this disk')
+	with open(os.path.join(folder, BACKUP_LIST), 'w', encoding='utf8') as f:
+		f.write(''.join(f'{sha}  {name}\n' for name, sha in sums.items()))
+	print(f'backup: {folder}\n  key and fingerprint' + (', version history' if len(files) > 2 else '; nothing published yet, so no version history')
+		  + '\n  The key in it is still encrypted: the password is not in the backup.')
+	return folder
+
+
+def restore(home, folder):
+	"""A backup into a publishing folder that has neither key nor history."""
+	folder = os.path.abspath(os.path.expanduser(folder))
+	work = os.path.join(home, 'work', 'automodpack')
+	if any(map(os.path.exists, key_paths(home))) or os.path.exists(os.path.join(work, HISTORY[1])):
+		raise Stop(f'{home} already has a key or a version history: restore only into an empty publishing folder')
+	try:
+		with open(os.path.join(folder, BACKUP_LIST), encoding='utf8') as f:
+			sums = {name: sha for sha, name in (line.rstrip('\n').split('  ', 1) for line in f)}
+	except (OSError, ValueError):
+		raise Stop(f'{folder} is not a backup made by this script') from None
+	names = [os.path.basename(p) for p in key_paths(home)]
+	allowed = {*names, *('history/' + rel for rel in HISTORY)}
+	if not set(names) <= sums.keys() <= allowed:
+		raise Stop(f'{folder}: the file list is not that of a backup')
+	for name, sha in sums.items():
+		if not os.path.isfile(os.path.join(folder, name)) or file_hash(os.path.join(folder, name), 'sha256') != sha:
+			raise Stop(f'{name} in the backup is missing or damaged; nothing was restored')
+	for name in sums:
+		path = os.path.join(home, name) if name in names else os.path.join(work, name[len('history/'):])
+		os.makedirs(os.path.dirname(path), mode=0o700, exist_ok=True)
+		with open(os.path.join(folder, name), 'rb') as a, open(os.open(path, os.O_WRONLY | os.O_CREAT, 0o600), 'wb') as b:
+			shutil.copyfileobj(a, b)
+	print(f'restored {len(sums)} files into {home}; fingerprint {recorded_fingerprint(home)}\nNow run "check-key".')
 
 
 # ── the pack's files ─────────────────────────────────────────────────────────
@@ -301,7 +397,7 @@ def listed_jar(name):
 
 
 def listed_pack(path):
-	"""A small test pack: the listed mods and the switched-on resource packs, no configs or scripts."""
+	"""A small test pack: the listed mods, the switched-on resource packs and the files of test_files/."""
 	import build_deploy as bd
 	mods = {row['file']: listed_jar(row['file']) for row in read_list(path)}
 	enabled, _ = bd.enabled_resource_packs()
@@ -318,15 +414,39 @@ def listed_pack(path):
 			target = f'resourcepacks/{entry[len("file/"):]}'
 			if target not in amp.settings()['leave_out']:
 				found[target] = (source, file_hash(source))
+	for d, _, names in os.walk(TEST_FILES):
+		for n in names:
+			source = os.path.join(d, n)
+			found[os.path.relpath(source, TEST_FILES).replace(os.sep, '/')] = (source, file_hash(source))
 	return {'resourcePackOrder': enabled, 'stamps': bd.jar_stamps({'mods': mods})}, found
 
 
-def options_txt(record):
-	"""Partial options.txt that switches the pack's resource packs on; merged into the player's own file."""
+def keybinds(path):
+	"""options.txt lines of a keybind list (key,value,note), after the version line the game needs to read them."""
+	with open(path, encoding='utf8', newline='') as f:
+		rows = list(csv.DictReader(f))
+	if not rows:
+		return []
+	with open(os.path.join(ROOT, 'options.txt'), encoding='utf8') as f:
+		mine = dict(line.rstrip('\n').split(':', 1) for line in f if ':' in line)
+	for row in rows:
+		key, value = row.get('key') or '', row.get('value') or ''
+		if key not in mine or not key.startswith('key_'):
+			raise Stop(f'{path}: {key or "(empty)"} is not a keybind of this instance\'s options.txt')
+		if not KEY_VALUE.match(value):
+			raise Stop(f'{path}: {key} has the value {value or "(empty)"}; expected e.g. key.keyboard.r or key.keyboard.r:CONTROL')
+	keys = [row['key'] for row in rows]
+	if len(set(keys)) != len(keys):
+		raise Stop(f'{path}: a keybind is listed twice')
+	return [f'version:{mine["version"]}', *(f'{row["key"]}:{row["value"]}' for row in rows)]
+
+
+def options_txt(record, keys):
+	"""Partial options.txt with the keybinds of the list and the resource packs switched on; merged into the player's file."""
 	import build_deploy as bd
 	packs = [p for p in record['resourcePackOrder'] if p.startswith('file/') and not bd.players_own_pack(p)]
 	flagged = bd.enabled_resource_packs()[1]
-	return ''.join(f'{key}:{json.dumps(["...", *values], ensure_ascii=False)}\n' for key, values in (
+	return ''.join(line + '\n' for line in keybinds(keys)) + ''.join(f'{key}:{json.dumps(["...", *values], ensure_ascii=False)}\n' for key, values in (
 		('resourcePacks', packs), ('incompatibleResourcePacks', [p for p in packs if p in flagged])) if values)
 
 
@@ -546,6 +666,8 @@ def publish(home, site, version, push, listing=None):
 	remote = amp.settings()['site']['remote']
 	if listing and push and home == os.path.abspath(os.path.expanduser('~/ce_publish')):
 		raise Stop('a test pack must not start the real version history: use --home ~/ce_publish_test')
+	if home in KEY_HOME and not listing:
+		raise Stop('--key-home is for the small test pack (--list) only')
 	label = 'test' if listing else version or 'trial'
 	recorded_fingerprint(home)
 	if push:
@@ -556,7 +678,7 @@ def publish(home, site, version, push, listing=None):
 			record, found = listed_pack(listing)
 		else:
 			record, found = staged_version(version, folder) if version else working_tree(folder)
-		want = stage(home, found, options_txt(record), label)
+		want = stage(home, found, options_txt(record, TEST_KEYBINDS if listing else KEYBINDS), label)
 	password = ask_password('Password for the signing key: ')
 	print('building and signing (looks every mod up on Modrinth and CurseForge)...')
 	export = sign(home, password)
@@ -576,6 +698,7 @@ def publish(home, site, version, push, listing=None):
 	git(site, 'add', '-A', '--', *DOCUMENTS, 'objects', '.nojekyll')
 	git(site, 'commit', '--quiet', '-m', f'Pack {label}')
 	git(site, 'push', '--quiet', 'origin', 'main')
+	print('Back up the new version history now: publish_pack.py backup <folder on another disk>')
 	print(f'pushed {label}. GitHub keeps old copies for 10 minutes: then run "publish_pack.py verify" and start the server.')
 
 
@@ -611,6 +734,7 @@ def verify(home, site):
 def main():
 	ap = argparse.ArgumentParser(description='Sign a pack version and publish it to the download site.')
 	ap.add_argument('--home', help='publishing folder (default ~/ce_publish)')
+	ap.add_argument('--key-home', help='sign and check with the key of this publishing folder (small test pack only)')
 	ap.add_argument('--site', default=SITE_DEFAULT, help=f'site repository (default {SITE_DEFAULT})')
 	sub = ap.add_subparsers(dest='command', required=True)
 	sub.add_parser('init', help='create the signing key')
@@ -620,6 +744,11 @@ def main():
 	p.add_argument('--list', help='a small test pack: the mods of this CSV list and the resource packs')
 	p.add_argument('--no-push', action='store_true', help='stop after the signed export')
 	sub.add_parser('verify', help='check the live site')
+	sub.add_parser('check-key', help='test the password and the key without publishing')
+	p = sub.add_parser('backup', help='copy the encrypted key and the version history to another disk')
+	p.add_argument('folder')
+	p = sub.add_parser('restore', help='put a backup into an empty publishing folder')
+	p.add_argument('folder')
 	p = sub.add_parser('invite', help='the address players add')
 	p.add_argument('address')
 	args = ap.parse_args()
@@ -634,6 +763,10 @@ def main():
 		signal.signal(s, stop)
 	try:
 		home = use_home(args.home)
+		if args.key_home:
+			if args.command not in ('publish', 'verify', 'invite', 'check-key'):
+				raise Stop(f'--key-home does not go with {args.command}')
+			KEY_HOME[home] = os.path.abspath(os.path.expanduser(args.key_home))
 		site = os.path.abspath(os.path.expanduser(args.site))
 		with open(os.path.join(home, '.lock'), 'w') as lock:
 			try:
@@ -647,6 +780,12 @@ def main():
 				publish(home, site, args.version, not args.no_push, args.list)
 			elif args.command == 'verify':
 				verify(home, site)
+			elif args.command == 'check-key':
+				check_key(home)
+			elif args.command == 'backup':
+				backup(home, args.folder)
+			elif args.command == 'restore':
+				restore(home, args.folder)
 			else:
 				if not re.fullmatch(r'[A-Za-z0-9.\-]+(:\d{1,5})?', args.address):
 					raise Stop(f'not a server address: {args.address}')
