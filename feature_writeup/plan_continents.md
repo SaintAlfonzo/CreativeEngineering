@@ -258,20 +258,25 @@ The same maps in biome colors, without and with the lines (asked for by the owne
 
 ### 2.10 One seed in detail
 
-Asked for by the owner, 2026-12-30: continent sizes, biome colors and a detailed map of one seed, 15,000 blocks out from 0, 0, with the border at 10,000. Seed 19
-(4545735129411331521), chosen because 0, 0 lies on its largest continent.
+Asked for by the owner, 2026-12-30: continent sizes, biome colors and a detailed map of one seed, 15,000 blocks out from 0, 0, with the border at 10,000. The first
+try, seed 19, was turned down: "the center continent stretches too far out of the border and is too connected in that seed" (382 square kilometers, 164 of them inside).
+Seed 21 (-6862878977486248364) replaces it, found by a short scan (`scan.py`).
 
 | Picture | What it shows |
 |---|---|
-| [seed_19_continent_sizes.png](seed_preview/seed_19_continent_sizes.png) | Every landmass from 20 square kilometers in its own color, with its whole size and the part inside the border |
-| [seed_19_biomes.png](seed_preview/seed_19_biomes.png) | Biome colors with relief |
-| [seed_19_detailed.png](seed_preview/seed_19_detailed.png) | Heights, mountain chains, highest points, rivers, lakes, ponds, valleys, plateaus and dune areas |
+| [seed_21_continent_sizes.png](seed_preview/seed_21_continent_sizes.png) | Every landmass from 20 square kilometers in its own color, with its whole size and the part inside the border |
+| [seed_21_biomes.png](seed_preview/seed_21_biomes.png) | Biome colors with relief |
+| [seed_21_detailed.png](seed_preview/seed_21_detailed.png) | Heights, mountain chains, highest points, rivers, lakes, ponds, valleys and plateaus |
 
+- The continent at 0, 0 has 55 square kilometers, all inside the border, with sea on every side. Two more (31 and 27) lie inside as good as whole. Parts of seven others
+  reach in. 65 islands together have 25.
+- Inside the border: 52 % land, 29 % of the sea deep.
+- The scan looks for a continent of 50 to 190 square kilometers at 0, 0 with at least 97 % of it inside the border. 4 of 12 random seeds had one, so such seeds are
+  common. The best four: -6862878977486248364, -1168686547547086240 (92 square kilometers), -2420808735397926444 (108), -7057207634840124728 (63).
 - One point per 10 blocks (`fine.py`), against 50 on the wide maps. Both agree: the same biome at every shared point, heights apart by 0.6 blocks (median).
-- Inside the border: 55 % land, 34 % of the sea deep. The largest continent has 382 square kilometers, 164 of them inside. 57 islands together have 26.
-- Rivers, lakes and ponds are those of the wide map in 2.9.
-- Dune areas are drawn from 0.25 square kilometers. In the whole picture only steep dunes reach that (0.9 square kilometers, none inside the border), so the larger
-  share for the two dune biomes (CNT-23) is needed.
+- No area of the two dune biomes reaches 0.25 square kilometers in the whole picture, so the larger share for them (CNT-23) is needed.
+- To fix when building: where a continent grows into open shallow sea, its tip can get straight edges like a diamond (seen near x 5,500, z 8,700). The growth has to
+  spread evenly in all directions.
 
 ## 3. Changing it
 
