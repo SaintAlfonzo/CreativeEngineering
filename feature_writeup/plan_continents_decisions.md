@@ -6,14 +6,12 @@
 Answer by id in chat or after `Answer:`; "rec" takes the recommended option. An answered item becomes a ruling in the
 plan and leaves this file. When it is empty it stays, with a note saying so, for reuse by testing and fixes.
 
-## CNT-D1: how strongly are the continents separated?
+## CNT-D1: C or D?
 
-Size and coasts stay as today; land strips that join two bodies become sea ([by landmass](seed_preview/continent_bodies.png),
-[second seed](seed_preview/continent_bodies_seed2.png), [what is cut](seed_preview/continent_links_what_goes.png)). Today 81 % of all land is one piece.
+C was liked on the first seed. Both on the same six seeds, 80,000 x 80,000 blocks each: [C](seed_preview/continent_wide_C.png), [D](seed_preview/continent_wide_D.png).
 
-- **a:** A: 55 % land, links under 800 blocks cut. 3 % of the map changes, largest piece 36 %. Some straits are very narrow.
-- **b (rec):** B: as A, each cut widened by 300 blocks on every side. 4 % changes, largest piece 36 %; the pieces are clearly apart.
-- **c:** C: 53 % land, links under 1,000 blocks cut and widened. 7 % changes, largest piece 24 %; more sea to cross.
-- **d:** another cell of [the grid](seed_preview/continent_links.png).
+- **a:** C. 50 % land, landmasses of about 52 square kilometers; half of them have a neighbor less than 400 blocks away.
+- **b (rec):** D. 44 % land, about 41 square kilometers, at least 1,000 blocks of sea between them. Needs one more step in the code.
+- **c:** between the two: C's size and land with D's distance of 1,000 blocks.
 
 Answer:

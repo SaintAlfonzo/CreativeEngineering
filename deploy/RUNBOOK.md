@@ -118,6 +118,6 @@ feature_writeup/briefs/worldgen_locate.md "locate #3").
    Nether and End: only with a Creative Worldgen jar whose DH clip is limited to the Overworld (it is from 2026-11-02).
 4. Put `max-tick-time` back, set `continueOnRestart` and `serverGeneration` back to false. Players receive the pregenerated terrain only with
    Creative Compat's `sendStoredTerrain` patch (plan_server_world.md 1.1, `performance-and-server #74`): the jar on the server must have it. Set
-   `generationCenterChunkX`, `generationCenterChunkZ` and `generationMaxChunkRadius` (313 for a 5,000 block border) in the server's
+   `generationCenterChunkX`, `generationCenterChunkZ` and `generationMaxChunkRadius` (625 for a 10,000 block border) in the server's
    `config/DistantHorizons.toml`. Restart, run the section 3 checks.
 5. Record the DH pregen wall time and the size of the DH data folder in feature_writeup/locate.md 3.7.

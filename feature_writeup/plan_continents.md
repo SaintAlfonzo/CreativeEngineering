@@ -15,6 +15,7 @@ Row: `biomes #34`. Open decisions: [plan_continents_decisions.md](plan_continent
 | CNT-4 | "this should be shipped as a list of paired seeds and offsets in config so any seed can and no seed always is" | Section 4: a list in the config; a seed that is not in it is never moved | 2026-12-30 | chat 2026-12-30 |
 | CNT-5 | "i didnt like any of the previews", "i like the shape and closeness of the continents" | Size and coast shape stay as they are today; the four sheets of 2.1 are out | 2026-12-30 | chat 2026-12-30 |
 | CNT-6 | "id like closeness to be slightly pushed out and id really like to stop sprawling small connections between large bodies of land (overall look more jigsaw than web)" | Section 2.2; strength open in CNT-D1 | 2026-12-30 | chat 2026-12-30 |
+| CNT-7 | "i like c on the first seed, generate me several seeds at a wider range than the 4 per seed, and give me a render for a slightly smaller continent size and a larger seperation distance" | C is the base; section 2.3 with setting D | 2026-12-30 | chat 2026-12-30 |
 
 ## 1. What makes the continents
 
@@ -99,6 +100,39 @@ blocks. Only links go; headlands and small islands stay. Averages of 12 seeds; "
 - Cutting the links does the work: under 800 blocks they are 0.9 % of the map, and without them the largest piece falls from 81 to 42 % with no other change. More sea alone (55 %) only gets to 72 %.
 - Cutting all thin land instead (headlands and islands too) removes 6 % and separates no better.
 
+### 2.3 Third round: six seeds, 80,000 x 80,000 blocks each (CNT-7)
+
+| Sheet | Setting |
+|---|---|
+| [continent_wide_C.png](seed_preview/continent_wide_C.png) | C, as in 2.2 |
+| [continent_wide_D.png](seed_preview/continent_wide_D.png) | D: continents at 85 % size, 50 % land before the cut, links under 1,000 cut and widened, and at least 1,000 blocks of sea between landmasses of 5 square kilometers or more |
+
+Averages of the six seeds; landmasses count from 20 square kilometers, the last row from 5:
+
+| | C | D |
+|---|---|---|
+| Land | 50 % | 44 % |
+| Landmasses per map | 29 | 36 |
+| Middle landmass | 52 square kilometers | 41 square kilometers |
+| Largest, share of all land | 14 % | 6 % |
+| Land across | 3,800 | 3,100 |
+| Landmasses with a neighbor nearer than 400 / 900 blocks (3 seeds) | 50 % / 90 % | 0 % / 0 % |
+
+D needs one more step in the code than C: next to the links it also finds the narrow seas between two landmasses and widens them. In the open sea nothing changes.
+
+### 2.4 Where the thin links come from
+
+Continentalness is a sum of waves of about 4,000, 2,000, 1,000 and 500 blocks and finer. Measured on six seeds, as height above the sea level of the number:
+
+| | In the landmasses | In the links |
+|---|---|---|
+| Large waves (4,000 and 2,000) | +0.29 | +0.03 |
+| Middle waves (1,000 and 500) | +0.04 | +0.07 |
+
+A link lies where the slopes of two landmasses meet in a saddle, right at sea level. Whether the saddle is land is then decided by the middle waves: 38 % of the link area would be sea without them. No mod or
+file places links on purpose. Tectonic's noise makes the middle waves twice as strong as the smooth case would be, so it has many of them, along with the bays the owner likes. That is why the links are
+cut by themselves instead of weakening those waves.
+
 ## 3. Changing it
 
 In Creative Worldgen, as one step between Minecraft's continent function and Tectonic's curve, so that all users of the number (Tectonic, Terralith's arches and
@@ -153,3 +187,4 @@ Land and sea of an 80,000 x 80,000 map take 0.15 seconds outside the game, so st
 - 2026-12-30: plan written; sheets drawn with a program outside the repo. The seed in the world dump is rounded: `7379340783510277000` is really
   `7379340783510276805` (`biomes #33`).
 - 2026-12-30: CNT-4 to CNT-6: size and coast shape stay, links are cut, offset as a config list. Second round of sheets (2.2).
+- 2026-12-30: CNT-7: C is the base; six seeds at a wider range, setting D, and the source of the links (2.3, 2.4).

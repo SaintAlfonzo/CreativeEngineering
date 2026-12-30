@@ -12,7 +12,7 @@ Row: `performance-and-server #68`. Open decisions: [plan_seed_preview_decisions.
 | SPV-1 | "build a plan to build the tool*", "and give me a visualization" | This plan; the pictures below | 2026-12-30 | chat 2026-12-30 |
 | SPV-2 | "generate biome colors based on their tint, or snow/sand if frozen/arid" | Section 2 | 2026-12-30 | chat 2026-12-30 |
 | SPV-3 | "as well as stone for stone biomes" | Section 2 | 2026-12-30 | chat 2026-12-30 |
-| SPV-4 | "need a 8-10k radius" | Pictures show 10,000 blocks to each side with a square at 8,000; whether the border grows too is SWR-D5 | 2026-12-30 | chat 2026-12-30 |
+| SPV-4 | "need a 8-10k radius" | Pictures show 10,000 blocks to each side with a square at 8,000; the border is 10,000 (SWR-11) | 2026-12-30 | chat 2026-12-30 |
 | SPV-5 | "a second visualization that seperates green/sand/snow/water only" | Every map in two views; section 2.1 | 2026-12-30 | chat 2026-12-30 |
 | SPV-6 | "a seed that is centered on a 'continent' would be a great find, a way to find these specifically is desired if simple" | Seeds and places are ranked by the continent score, section 4.1 (answers SPV-D1) | 2026-12-30 | chat 2026-12-30 |
 | SPV-7 | "world spawns can be moved", "investigate generating a huge preview of a single seed, and finding a place for a good world spawn" | Section 4.2 | 2026-12-30 | chat 2026-12-30 |

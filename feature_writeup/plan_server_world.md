@@ -22,6 +22,7 @@ Rows: `python3 tools/todo.py find --plan plan_server_world.md --open`. Open deci
 | SWR-8 | "16 dimensions at 2k will be generated, if the seed visualizer can find that many" | Up to 16 trial dimensions, 2,000 blocks from the center (answers SWR-D3) | 2026-12-30 | chat 2026-12-30 |
 | SWR-9 | "server assume at least 100gigs will be availible for backups" | Whole-world backups stay; space in the pipeline plan, R92 (answers SWR-D4) | 2026-12-30 | chat 2026-12-30 |
 | SWR-10 | "build a plan to build the tool*", "and give me a visualization" | [plan_seed_preview.md](plan_seed_preview.md), with pictures | 2026-12-30 | chat 2026-12-30 |
+| SWR-11 | "10k is the border radius" | World border 10,000 blocks from the center; replaces SWR-7 (answers SWR-D5) | 2026-12-30 | chat 2026-12-30 |
 
 ## 1. Pregenerated distant terrain does not reach players with today's settings
 
@@ -46,7 +47,7 @@ new file: their game asks as soon as the server says that it may.
 | `ServerPlayerState.sendConfigMessage` | tells the player "generator off", so the game never asks | tells the player "full chunks only"; the server's own setting stays off |
 | `FullDataSourceRequestHandler.queueWorldGenForRequestMessage` | refuses every request | takes it |
 | `FullDataSourceRequestHandler.tryFulfillDataSourceRequestGroup` | would hand missing terrain to the generator and, without one, never answer | sends what is stored; for a section with nothing stored it answers "rejected" at once |
-| `generationMaxChunkRadius` and center | 0, no limit | 313 chunks around the center (5,000 blocks), so games do not ask beyond the border |
+| `generationMaxChunkRadius` and center | 0, no limit | 625 chunks around the center (10,000 blocks), so games do not ask beyond the border |
 
 - "Full chunks only" makes the server split large requests into 64 x 64 block sections. A 64-chunk view is about 1,000 sections: at the shipped
   20 requests a second at least 50 seconds, longer when 200 KB/s is the tighter limit. The stand-in players of section 3 measure it.
@@ -142,13 +143,14 @@ only, without DH's own files:
 |---|---|---|---|
 | 1,000 | 15,600 | 26 min | 0.1 GB |
 | 2,000 | 62,500 | 1.7 h | 0.4 GB |
-| **5,000 (chosen; SWR-D5 asks again)** | 390,600 | 11 h | 2.4 GB |
+| 5,000 | 390,600 | 11 h | 2.4 GB |
 | 8,000 | 1,000,000 | 28 h | 6 GB |
-| 10,000 | 1,562,500 | 43 h | 9.4 GB |
+| **10,000 (chosen, SWR-11)** | 1,562,500 | 43 h | 9.4 GB |
 
 - The first trial dimension gives the real server's own numbers; the table is redone with them.
-- Simple Backups copies the whole world each time (`onlyModified = false`), and the launcher does so before every update. Ten copies at 5,000
-  blocks are about 25 GB plus Distant Horizons' files, within the 80 GB of R92.
+- Simple Backups copies the whole world each time (`onlyModified = false`), and the launcher does so before every update. At 10,000 blocks one
+  copy is about 9.4 GB plus Distant Horizons' files, so the 80 GB of R92 hold about eight copies instead of ten; the oldest go first. With one every two hours
+  that is 16 hours of play. To keep more: a longer time between backups or more space, set in the launcher's settings.
 - `max-tick-time=-1` during the run; the launcher's `hang` limit has to be raised for it too.
 
 ## 6. Seed preview tool
@@ -174,3 +176,4 @@ coordinates as their center, and 0, 0 has to stay inside the border for the End 
 - 2026-12-30: plan written from the owner's message and a reading of the three mods' code; RUNBOOK section 7 points at SWR-D1.
 - 2026-12-30: SWR-D1 to SWR-D4 answered (SWR-6 to SWR-9); patch designed (1.1); Blueprint's own copy of the seed found (section 4); tool moved to its own plan.
 - 2026-12-30: SWR-D5 asks whether the border grows; a moved spawn moves every center (section 6).
+- 2026-12-30: SWR-D5 answered: 10,000 (SWR-11).
