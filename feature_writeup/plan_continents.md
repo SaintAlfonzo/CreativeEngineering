@@ -281,6 +281,15 @@ Seed 21 (-6862878977486248364) replaces it, found by a short scan (`scan.py`).
 - To fix when building: where a continent grows into open shallow sea, its tip can get straight edges like a diamond (seen near x 5,500, z 8,700). The growth has to
   spread evenly in all directions.
 
+### 2.11 Seed 22: baseline before the world bounds
+
+[seed_22_biomes_water.png](seed_preview/seed_22_biomes_water.png): biome colors with rivers, lakes and river ponds, all rules up to CNT-27, border of 10,000 (asked for
+by the owner, 2026-12-30). Seed 546415150978914324, the first one drawn, not picked from a scan. The rectangle, ocean skirt and climate gradient of
+[plan_server_world.md](plan_server_world.md) (SWR-14 to SWR-16) are not in it.
+
+- Inside the border: 55 % land, 42 % of the ocean biomes deep, 98 km of rivers, 28 lakes, 7 river ponds. 0, 0 lies in the sea.
+- Seven landmasses from 20 square kilometers reach in; six of them are cut by the border.
+
 ## 3. Changing it
 
 In Creative Worldgen, as one step between Minecraft's continent function and Tectonic's curve, so that all users of the number (Tectonic, Terralith's arches and
@@ -457,3 +466,4 @@ Land and sea of an 80,000 x 80,000 map take 0.15 seconds outside the game, so st
 - 2026-12-30: CNT-21 to CNT-23: 1.5 times the rivers, four new seeds as large pictures, larger continents for a check (2.7), dune biomes and tunnels chosen.
 - 2026-12-30: CNT-24 to CNT-26: slightly larger continents chosen, gradual sea with 35 % deep (2.8), no rivers along the coast, branches farther apart (7).
 - 2026-12-30: one seed in detail, seed 21 (2.10). CNT-27: 47 % of the ocean biomes deep (2.8).
+- 2026-12-30: seed 22, an unpicked random seed, drawn as the baseline for the world bounds (2.11).

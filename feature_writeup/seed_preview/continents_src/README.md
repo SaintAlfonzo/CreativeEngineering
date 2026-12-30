@@ -25,6 +25,8 @@ Not a maintained tool; they ran in a scratch folder, and the paths in `lib.py` n
 | `routewide.py`, `contours.py` | The wide maps (`../wide_seed_*.png`), one landmass at a time; the lines of the mountain chains |
 | `scan.py` | Looks for random seeds with a compact continent at 0, 0 that ends inside the border |
 | `fine.py`, `finepic.py` | One seed in detail (`../seed_21_*.png`): one point per 10 blocks, then the continent sizes, biome colors and detailed map |
+| `waterpic.py` | Biome colors with only rivers, lakes and the ponds at the end of a river (`../seed_22_biomes_water.png`); run `fine.py` for the seed first |
+| `colors.py`, `tops.py` | The biome colors (`COL`); `seeds16.py` looks for them in a folder `viz` next to the programs' folder |
 | `oceans.py` | Ocean biome shares of the 16 seeds, new and today |
 | `feat.py` | The feature mode trial (`../feature_mode_trial.png`) |
 
