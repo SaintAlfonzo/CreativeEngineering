@@ -38,12 +38,16 @@ All 2026-12-30, owner, in the coordinator session (AskUserQuestion).
 | M20 | Frost icon: "Add to leftovers 2" | `effects #26`: draw the picked icon for armor points that come from effects |
 | M21 | Potion buckets: "copy kubejs layrs, render differences" | `texture-tooling #15`: KubeJS layers copied; jar not built. [Before and after](../test_captures/judgement/decisions_2026-12-30/potion_buckets_before_after.png) |
 | M22 | 25 pinned `1.4.0` rows, ticked per group | Versions set on the rows: food rows to `food_additions` except `food-tuning #81`; train hulls and boilers, `pillagers #10`, `mod-integration #9`, `locate #2` (before structure testing) and `pack/release #2` stay; integrations and the rabbit trap to `1.4.1+`; the rest to `1.4.0+` |
+| M23 | Bucket liquid: "pick the most diverse colors from the potion fluid" | Liquid layers recolored with the Create potion fluid's colors, widest spread; jar not built. [Before and after](../test_captures/judgement/decisions_2026-12-30/potion_bucket_installed.png) |
+| M24 | Seasonings without their own seasoned icon: "Remove all 13" | Switched off until food additions brings icons: cumin, pepper, chili, honey mustard, buffalo, barbeque, grilled, ghost pepper, ice, chorus sauce, glowing sauce, blazing sauce, relish. Earlier note: "seasonings w/o recipes should mirror current trades" |
+| M25 | `pack/release #2`: "pin to food additions, with wine aging tied in" | Moved |
+| M26 | Kept 1.4.0 rows: "should be noted already" | They stay on their TODO rows as `1.4.0`; not added as plan steps |
 
 ## Order
 
 | Step | Rows | Who | Built | Run state | Blocker |
 |---|---|---|---|---|---|
-| 1 Data and scripts | `cooking-recipes #4` (M2, M3; agent default AD2), `soups-salads-and-sandwiches #1`, `jei-ordering #18`, mushroom rates on `wild-crops #27` (M10), book recipe on `tooltips #29` (M5), `canning #30` (M6) | agent | no | not run | none |
+| 1 Data and scripts | Flavors off (M24, agent default AD4); `cooking-recipes #4` (M2, M3; agent default AD2), `soups-salads-and-sandwiches #1`, `jei-ordering #18`, mushroom rates on `wild-crops #27` (M10), book recipe on `tooltips #29` (M5), `canning #30` (M6) | agent | no | not run | none |
 | 2 Java | `temperature #191` (M7), effect lines on `hostile-delight #10` (M1), `effects #26` (M20), `storage-and-item-loss #23` quivers, then the Immersive Engineering items (design first) | agent | no | not run | none |
 | 3 Distant view | `creative-compat-publish #68` (M8). `creative-compat-publish #69` (M9): first find out whether the installed Distant Horizons can send server terrain to clients, then build; record pregen time and disk size | agent | no | not run | none |
 | 4 Tips | `tooltips #45` (M11): notes at the top of and inside [loading_tips.md](investigations_1.4.0/loading_tips.md), side-by-side view (item tips joined onto loading tips, several per loading tip where they match), book generated again; show the owner a shot of the view before writing tests | agent | no | not run | AD3 |
