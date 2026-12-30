@@ -1,0 +1,149 @@
+<!-- SPDX-License-Identifier: GPL-3.0-only -->
+# Server updates, restarts and load guard (2026-12-29)
+
+**Type:** design doc ([layout.md](todo/layout.md) type d). Nothing here is built. Parent plan:
+[plan_update_pipeline.md](plan_update_pipeline.md) (rulings R62 to R70); open questions:
+[plan_update_pipeline_decisions.md](plan_update_pipeline_decisions.md). Row: `releases #15`.
+
+## 1. Goal (owner, 2026-12-29)
+
+- First setup of a server may be a manual script. Updates should need little to no effort.
+- One command, from the server console or an admin in chat: look for an update, apply it, restart.
+- Back to the old version by itself when the update fails, the game crashes on start, or it crashes shortly after.
+- The world is always backed up first; backups around updates are kept longer.
+- The server gets its updates from GitHub. A configurable schedule checks for them, for example daily at midnight.
+- Scheduled restarts, and actions on load before the server goes down: restart after sustained load, kick players,
+  switch features off.
+
+## 2. What exists
+
+| Need | Found | Verdict |
+|---|---|---|
+| Update, health check, rollback | [packctl](https://github.com/sennecools/packctl) (MIT, pre-1.0): staged update and rollback; no world backup, health check, schedule or GitHub source. [beaconsync](https://github.com/RealDoc06/beaconsync) (MIT, alpha): backup and rollback, but its own hub and a Fabric-only companion | None fits; both are young projects. Used as patterns |
+| The same in a script | [Minecraft_moded pull request 172](https://github.com/limanov7kiy/Minecraft_moded/pull/172): the server follows a git tag, copies first, puts back on an error | Closest pattern; no crash check after start |
+| Panels | Pterodactyl, Pelican, Crafty, CubeCoders AMP: schedules, backups, restart after a crash | None documents a signed pack update with rollback. Our launcher has to run under one, not need one |
+| World backups while playing | Simple Backups, already in the pack: every 120 minutes, newest 10, 25 GB | Stays for that. It cannot keep one backup longer or report that one is finished, so update backups are separate |
+| Scheduled and load restarts | [Auto Restart](https://www.curseforge.com/minecraft/mc-mods/auto-restart) 2.0.1 (2022, All Rights Reserved): times with warnings, low TPS restart | Would work, but something outside still has to start the server again, and that part can do the schedule too |
+| Lower load by itself | [ServerCore](https://github.com/Wesley1808/ServerCore) 1.3.6 (2024): lowers random-tick distance, simulation distance, view distance and mob cap when a tick takes over 35 ms; off by default. Its jar changes about 60 game classes (villagers, mob AI range, spawning, chunk ticking) | Good idea, wide overlap with our own changes; D46 |
+| | Adaptive Performance Tweaks 11.6.1 (2026, MIT): limits items, spawns and game rules by load, no mixins | Alternative for D46 |
+| Kick by load | No 1.19.2 Forge mod found | Ours |
+| Diagnosis | `perf/report.sh` and the always-on recording, already in the pack | Used by the launcher after each crash |
+
+`LaunchServer.sh` starts the game once and then waits for a key. `apply.sh` checks, removes and copies files, but has no
+backup and no way back.
+
+**A crash cannot be read from the exit code.** After a crash in the tick loop, 1.19.2 runs its normal shutdown and sets no
+error code (read in the game's classes; only the watchdog calls `System.exit`). The launcher looks for a stop it did not
+ask for, a new file in `crash-reports/`, and a server that stops answering.
+
+## 3. Design
+
+Three parts. The first must be outside the game: a mod cannot restart or roll back a game that crashed.
+
+| Part | Where | Job |
+|---|---|---|
+| Launcher | Small Java program, started by `LaunchServer.sh` in place of the game | Starts and watches the game; checks, downloads, backs up, applies, rolls back; schedules |
+| Server command and load guard | Creative Common | `/serverpack`, warnings to players, load measurements and actions |
+| Publishing | `tools/publish_pack.py` and a job in the site repository | Gives players the new version when the server is ready for it |
+
+Java because every server has it, it runs on Debian and Windows, under a panel or a system service, and AutoModpack's own
+signature check can be reused. A system service (`Restart=always`) then only has to keep the launcher running.
+
+### 3.1 One source for server and players
+
+The published site already lists nearly every file a server needs: the only server-only category in `build_deploy.py` is
+nine files (`LaunchServer`, `perf/`), which are public in this repository. So there is no second payload:
+
+- `publish_pack.py` adds one signed server list: path, checksum, and server, client or both. The files are those of the
+  player pack plus the nine.
+- The launcher has the signing key's fingerprint from the setup script and refuses any list not signed by it.
+- Of the 380 server mods, 243 can come from Modrinth and 115 from CurseForge (nine of them only through a browser); 22 are our own,
+  from the site.
+- Those nine (plan section "CurseForge route") cannot be fetched by a program. They are already on a set-up server. When one changes, the check names the file and stops before anything is touched
+  (D49).
+
+### 3.2 An update, step by step
+
+| # | Step | If it fails |
+|---|---|---|
+| 1 | Check the signed list; compare versions | Nothing happened; admins are told |
+| 2 | Download everything into a side folder while the game runs; compare checksums; check disk space for the backup | Same |
+| 3 | Warn players, count down, stop the game, wait until it has really ended | The game did not end: no files are touched, admins are told |
+| 4 | Copy the world, configs and every file about to change; compare the copy | Start the old version again |
+| 5 | Remove files the pack dropped, copy the new ones. Never touched: world, whitelist, ops, `server.properties`, `automodpack/server.toml` | Put the copy back, start the old version |
+| 6 | Start; passed when the game reports it is done and answers for 2 minutes | Put files **and world** back, start the old version. Nobody has joined yet, so nothing is lost |
+| 7 | Give players the new version (3.3); watch for 30 minutes | A crash in this time: D43 |
+
+After a rollback the version is marked bad, so the schedule does not try it again. The broken world and logs are kept
+aside, and `perf/report.sh` collects the crash. If the old version does not start either, the launcher stops trying and
+keeps everything as it is.
+
+### 3.3 When players get it
+
+Players' games update at start (R35), so a pack published before the server has it locks those players out until the
+server updates, which could be a day with a midnight schedule. Recommended (D41):
+
+1. The owner publishes and signs as now. The files go to a waiting folder on the site.
+2. The server updates from there. After step 6 it asks GitHub to run one prepared job, which makes the waiting version
+   the live one.
+3. After a rollback it asks for the job that puts the previous version back.
+
+The server needs a GitHub token for the site repository with only the "Actions: write" permission, which is what starting
+a job [needs](https://docs.github.com/en/rest/authentication/permissions-required-for-fine-grained-personal-access-tokens).
+The job accepts only versions the owner has signed. GitHub keeps old copies for 10 minutes, so players wait about that
+long after the server is back.
+
+To prove first, offline: that a player's game accepts the previous signed files again. AutoModpack's documented way back
+is a new version with the old content. If the old files are refused, `publish_pack.py` signs that way-back version together
+with each release, so it still takes one password.
+
+### 3.4 Command and schedule
+
+`/serverpack` for the console and permission level 4: `check`, `update [now|minutes]`, `cancel`, `rollback`,
+`restart [minutes]`, `status`. It writes a request file that the launcher reads; without the launcher it says so.
+
+One settings file for the launcher: check times, restart times, warning times, what a scheduled check may do (D45), backup
+limits (D48). Three crashes within 30 minutes outside an update leave the server stopped.
+
+### 3.5 Load guard
+
+Measured every few seconds, acted on only when it lasts: average tick time, memory still used after a cleanup, free disk
+space. The numbers are starting values, to be set from measurements on the real host.
+
+| Level | When (start value) | Action |
+|---|---|---|
+| 1 | Tick over 50 ms for 1 minute | Simulation distance, then view distance, down in steps; the settings' list of commands runs, for example `chunky pause` |
+| 2 | Still over 50 ms after 3 minutes, or memory over 90 % | No new joins except admins; idle players are kicked; admins are told |
+| 3 | Over 100 ms for 5 minutes, or memory over 95 % | Save, warn, restart in 2 minutes |
+| Outside | No answer for 3 minutes | The launcher collects a report, ends the process and starts it again |
+
+Low disk space stops backups from failing silently: admins are told, and updates are refused. Each level steps back when
+the load has been normal for 5 minutes. After two load restarts within an hour the guard stops restarting and tells
+admins, since a restart does not help then.
+
+## 4. What the pack has to build
+
+| Part | Work | Tested without the game |
+|---|---|---|
+| A | Launcher: start, watch, schedule, update, backup, rollback; setup script adds it | Yes, against a stand-in program that starts, hangs or crashes on request |
+| B | `publish_pack.py`: signed server list, waiting folder; the job in the site repository | Yes, on the test site with the throwaway key |
+| C | Creative Common: `/serverpack`, warnings | Partly |
+| D | Creative Common: load guard | Rules yes, effect no |
+
+Order: B, A, C, then one live run on a test server when the owner says so; D after that, since it does not block updates.
+The signing and invite tests of the plan follow (R63).
+
+## 5. Agent defaults (say so to change one)
+
+- The first start after an update has 15 minutes before it counts as failed.
+- Players see warnings at 10, 5 and 1 minutes and at 10 seconds.
+- An update backup that does not fit on the disk stops the update; old update backups are never deleted to make room.
+- The launcher replaces itself only at its next start.
+- `apply.sh` stays for the last hand-copied update (R43).
+
+## 6. Decision log
+
+| # | Decision | By | Date |
+|---|---|---|---|
+| R62 to R70 | Goal in section 1; exact words in the plan's rulings table | owner | 2026-12-29 |
+| D41 to D49 | Open, in the decisions file | owner | |

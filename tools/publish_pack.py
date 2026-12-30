@@ -25,9 +25,6 @@ and its signature against the recorded fingerprint. The plain key exists only in
 
 Publishing folder (~/ce_publish, or --home / CE_PUBLISH_HOME): signing-key.gpg (keep a copy elsewhere), fingerprint.txt,
 work/ (AutoModpack's version journal: "backup" copies it), data/, cache/, out/.
-
-Default keybinds: tools/player_pack/keybinds.csv (test packs: test_keybinds.csv). They arrive with the first install; a
-later change of a row replaces that key for everyone once, and every other key a player changed stays theirs.
 """
 import argparse
 import contextlib
@@ -58,15 +55,12 @@ NOTICES = 'licenses/resource_packs.txt'    # in the pack: license texts of the e
 SITE_DEFAULT = '~/pages/SaintAlfonzo.github.io'
 DOCUMENTS = ('head', 'journal', 'head.sig')
 MIN_PASSWORD = 12
-KEYBINDS = os.path.join(amp.HERE, 'keybinds.csv')
-TEST_KEYBINDS = os.path.join(amp.HERE, 'test_keybinds.csv')
 TEST_FILES = os.path.join(amp.HERE, 'test_files')      # extra files of the small test pack, laid out like the game folder
 HISTORY = ('instance-id', 'server/journal.jsonl', 'server/current-projection.json')    # of work/automodpack
 BACKUP_LIST = 'sha256.txt'
 FILE_LIMIT = 100 * 1000 * 1000    # GitHub refuses larger files
 SITE_LIMIT = 950 * 1000 * 1000    # GitHub Pages: 1 GB per site
 LINK_FROM = 1 << 20               # larger files are hard-linked into the work folder, smaller ones copied
-KEY_VALUE = re.compile(r'^key\.(keyboard|mouse)\.[a-z0-9.]+(:(CONTROL|SHIFT|ALT))?$')
 NOREPLY = re.compile(r'@users\.noreply\.github\.com$')
 HEX64 = re.compile(r'^[0-9a-f]{64}$')
 
@@ -421,32 +415,12 @@ def listed_pack(path):
 	return {'resourcePackOrder': enabled, 'stamps': bd.jar_stamps({'mods': mods})}, found
 
 
-def keybinds(path):
-	"""options.txt lines of a keybind list (key,value,note), after the version line the game needs to read them."""
-	with open(path, encoding='utf8', newline='') as f:
-		rows = list(csv.DictReader(f))
-	if not rows:
-		return []
-	with open(os.path.join(ROOT, 'options.txt'), encoding='utf8') as f:
-		mine = dict(line.rstrip('\n').split(':', 1) for line in f if ':' in line)
-	for row in rows:
-		key, value = row.get('key') or '', row.get('value') or ''
-		if key not in mine or not key.startswith('key_'):
-			raise Stop(f'{path}: {key or "(empty)"} is not a keybind of this instance\'s options.txt')
-		if not KEY_VALUE.match(value):
-			raise Stop(f'{path}: {key} has the value {value or "(empty)"}; expected e.g. key.keyboard.r or key.keyboard.r:CONTROL')
-	keys = [row['key'] for row in rows]
-	if len(set(keys)) != len(keys):
-		raise Stop(f'{path}: a keybind is listed twice')
-	return [f'version:{mine["version"]}', *(f'{row["key"]}:{row["value"]}' for row in rows)]
-
-
-def options_txt(record, keys):
-	"""Partial options.txt with the keybinds of the list and the resource packs switched on; merged into the player's file."""
+def options_txt(record):
+	"""Partial options.txt that switches the pack's resource packs on; merged into the player's own file."""
 	import build_deploy as bd
 	packs = [p for p in record['resourcePackOrder'] if p.startswith('file/') and not bd.players_own_pack(p)]
 	flagged = bd.enabled_resource_packs()[1]
-	return ''.join(line + '\n' for line in keybinds(keys)) + ''.join(f'{key}:{json.dumps(["...", *values], ensure_ascii=False)}\n' for key, values in (
+	return ''.join(f'{key}:{json.dumps(["...", *values], ensure_ascii=False)}\n' for key, values in (
 		('resourcePacks', packs), ('incompatibleResourcePacks', [p for p in packs if p in flagged])) if values)
 
 
@@ -678,7 +652,7 @@ def publish(home, site, version, push, listing=None):
 			record, found = listed_pack(listing)
 		else:
 			record, found = staged_version(version, folder) if version else working_tree(folder)
-		want = stage(home, found, options_txt(record, TEST_KEYBINDS if listing else KEYBINDS), label)
+		want = stage(home, found, options_txt(record), label)
 	password = ask_password('Password for the signing key: ')
 	print('building and signing (looks every mod up on Modrinth and CurseForge)...')
 	export = sign(home, password)

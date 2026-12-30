@@ -194,7 +194,7 @@ with tempfile.TemporaryDirectory() as t:
 	other_print = pp.recorded_fingerprint(other_home)
 
 	def joins(name, saved=fingerprint):
-		out = client('join', os.path.join(t, 'game-' + name), str(web.server_port), pack_id, saved)
+		out = client(os.path.join(t, 'game-' + name), str(web.server_port), pack_id, saved)
 		return next((line for line in out.splitlines() if line.startswith('RESULT ')), out[-600:])
 
 	def served(**changes):
@@ -219,43 +219,6 @@ with tempfile.TemporaryDirectory() as t:
 		ok('game: refuses a damaged signature', 'accepted' not in joins('damaged'))
 		served(head=lambda b: b.replace(b'config/a.txt', b'config/b.txt'))
 		ok('game: refuses a changed file list under the old signature', 'accepted' not in joins('changed'))
-
-	# Default keybinds: the pack's rows arrive, the player's own changes stay until the pack changes that same key.
-	version = next(line.strip() for line in open(os.path.join(amp.ROOT, 'options.txt'), encoding='utf8') if line.startswith('version:'))
-	record = {'resourcePackOrder': ['file/A.zip'], 'stamps': {}}
-
-	def patch(name, *rows):
-		listing = os.path.join(t, name + '.csv')
-		with open(listing, 'w') as f:
-			f.write('key,value,note\n' + ''.join(f'key_key.{k},{v},\n' for k, v in rows))
-		path = os.path.join(t, name + '.txt')
-		with open(path, 'w') as f:
-			f.write(pp.options_txt(record, listing))
-		return path
-
-	none, swap = patch('none'), patch('swap', ('sprint', 'key.keyboard.left.shift'), ('sneak', 'key.keyboard.left.control'))
-	later = patch('later', ('sprint', 'key.keyboard.r'), ('sneak', 'key.keyboard.left.control'))
-	ok('no keybind rows, no keybind lines', 'key_' not in open(none).read() and 'version' not in open(none).read())
-	ok('keybinds come after the version line', open(swap).read().startswith(version + '\nkey_key.sprint:'))
-	mine = os.path.join(t, 'options.txt')
-	with open(mine, 'w') as f:
-		f.write(f'{version}\nrenderDistance:12\nresourcePacks:["vanilla"]\nkey_key.sprint:key.keyboard.left.control\n'
-				'key_key.sneak:key.keyboard.left.shift\nkey_key.inventory:key.keyboard.e\n')
-	after = client('merge', mine, 'pack:' + swap)
-	ok('install: swapped keys arrive', 'sprint:key.keyboard.left.shift' in after and 'sneak:key.keyboard.left.control' in after)
-	after = client('merge', mine, 'pack:' + none, 'set:key_key.inventory:key.keyboard.i', 'set:renderDistance:9', 'pack:' + swap)
-	ok('update: swapped keys arrive', 'sprint:key.keyboard.left.shift' in after and 'sneak:key.keyboard.left.control' in after)
-	ok('update: the player\'s other settings stay', 'inventory:key.keyboard.i' in after and 'renderDistance:9' in after and 'file/A.zip' in after)
-	own = ('pack:' + swap, 'set:key_key.sprint:key.keyboard.v', 'set:key_key.sneak:key.keyboard.c')
-	after = client('merge', mine, *own, 'pack:' + swap)
-	ok('a player\'s change of a pack key stays', 'sprint:key.keyboard.v' in after and 'sneak:key.keyboard.c' in after)
-	after = client('merge', mine, *own, 'pack:' + later)
-	ok('a row changed later replaces that key only', 'sprint:key.keyboard.r' in after and 'sneak:key.keyboard.c' in after)
-	refuses('an unknown keybind', 'not a keybind', patch, 'typo', ('sprnt', 'key.keyboard.r'))
-	refuses('a wrong key name', 'expected e.g.', patch, 'value', ('sprint', 'LSHIFT'))
-	refuses('a keybind listed twice', 'twice', patch, 'twice', ('sprint', 'key.keyboard.r'), ('sprint', 'key.keyboard.v'))
-	for name in (pp.KEYBINDS, pp.TEST_KEYBINDS):
-		pp.keybinds(name)
 
 	# Key check, backup and restore, the test pack signed with another folder's key.
 	before = pp.file_hash(os.path.join(home, 'work', 'automodpack', 'server', 'journal.jsonl'))

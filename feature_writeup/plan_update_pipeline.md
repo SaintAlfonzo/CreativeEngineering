@@ -336,50 +336,42 @@ invite; accept, finish the browser downloads, restart, join.
 **Afterwards:** the test files are removed from the site before 1.4.0 is published, and the test instance is deleted.
 The server runs on another machine (R51), and a throwaway key signs (R52).
 
-## Default keybinds (built 2026-12-29)
+## Default keybinds (withdrawn 2026-12-29, R62)
 
-- [keybinds.csv](../tools/player_pack/keybinds.csv) (key, value, note) holds what real players get, empty for now;
-  [test_keybinds.csv](../tools/player_pack/test_keybinds.csv) is for the small test pack. `publish_pack.py` writes the
-  rows into the partial `options.txt` that also switches the resource packs on, after the `version:` line, and refuses an
-  unknown key, a wrong value and a key listed twice.
-- AutoModpack merges them into the player's own file, on the first install and on updates. A key the player changes stays
-  theirs until the pack changes that same row; then the pack's value arrives once. A row added later also replaces what
-  the player had set for that key. Keys not in the list are never touched.
-- Players on the hand-copied 1.3.0 route do not get them.
+The keybind lists and their tests were built and removed again the same day. They wait until later in the deploy
+pipeline (`releases #4`); commit 9f812bed4 holds the working version.
 
-## Signing tests (tools built 2026-12-29)
+## Signing tests (tools built 2026-12-29; in-game tests on hold, R63)
 
 New in `publish_pack.py`: `check-key`, `backup <folder>`, `restore <backup>`, and `--key-home`, which signs the small
 test pack with another folder's key while files and history stay in the test folder, so the real history stays unused.
 `test_files/` holds extra files of the test pack (now `config/curios-client.toml`).
 
-Offline (`tools/test_publish_pack.sh`, 64 checks), with AutoModpack's own client code: a pack signed by the saved key is
+Offline (`tools/test_publish_pack.sh`, 54 checks), with AutoModpack's own client code: a pack signed by the saved key is
 taken; an unsigned one, a damaged signature, a changed file list and another key are refused; the new pinned address is
-then accepted; keybinds arrive on install and update while the player's other settings stay.
+then accepted.
 
 In the game, in this order (R61):
 
 | Test | Who does what | Passes when |
 |---|---|---|
-| 1 Update | published with the throwaway key; the owner starts the `Test` instance and joins | the update is applied; sprint is left Shift, crouch left Ctrl; the values below that stay are unchanged; the Curios button sits bottom left |
+| 1 Update | published with the throwaway key; the owner starts the `Test` instance and joins | the update is applied; the values below that stay are unchanged; the Curios button sits bottom left |
 | 2 Real key | owner: `check-key`, `backup`, then publish the test pack with `--key-home ~/ce_publish` | the `Test` instance shows "Server identity mismatch" and downloads nothing |
 | 3 Invite | owner: `publish_pack.py --home ~/ce_publish_test --key-home ~/ce_publish invite <address>`, pasted into Edit Server; whitelist on | the pack syncs again; a player not on the whitelist cannot join |
 
 The invite comes from `publish_pack.py`, never from `/automodpack invite` on the server: that one names the server's own
 key, not the key that signs the pack.
 
-Changed by hand in the `Test` instance on 2026-12-29 (old value in brackets). Must stay: inventory I (E), drop Z (Q), swap
-hands H (F), render distance 9 (12), GUI scale 3 (auto), AppleSkin flash 0.3 (0.65) and exhaustion underlay off (on),
+Changed by hand in the `Test` instance on 2026-12-29 (old value in brackets). Must stay: render distance 9 (12), GUI scale 3 (auto), AppleSkin flash 0.3 (0.65) and exhaustion underlay off (on),
 Mouse Tweaks scroll direction 1 (0). Must be replaced by the pack: Curios button X offset 15 -> 30 (was 0), corner top
 left -> bottom left.
 
-## Server updates (design open, R58)
+## Server updates (designed, not built)
 
-Today `build_deploy.py` makes a payload that is copied by hand and applied with `apply.sh server <folder>`
-([deploy.md](deploy.md)). It holds no AutoModpack jar or `server.toml`; only the small test server has them. Fixed by
-earlier rulings: whitelist and online mode on (R32), files for players come from the site (R34), the host is not chosen
-(R38). What the design has to settle is in
-[plan_update_pipeline_decisions.md](plan_update_pipeline_decisions.md), D40 to D44.
+[design_server_updates.md](design_server_updates.md): a launcher outside the game updates the server from the same signed
+site, backs up first and goes back by itself; a command and a load guard in Creative Common. Open: D41 to D49 in
+[plan_update_pipeline_decisions.md](plan_update_pipeline_decisions.md). Until it is built, updates are copied by hand and
+applied with `apply.sh server <folder>` ([deploy.md](deploy.md)).
 
 ## Review for holes (2026-12-28; AutoModpack rc.11 source and docs, our code; nothing run)
 
@@ -501,6 +493,15 @@ whose proxy may drop login messages.
 | R59 | "1.4.0 content, on server and client side, is on hold until i determine content is finished in a later session" | The 1.4.0 trial and everything after it wait for the owner's word | 2026-12-29 | chat 2026-12-29 |
 | R60 | "build the default keybind system to pass keybinds on install and updates to the client and set a test of swapping sprint and crouch" | The pack can ship default keybinds from a list (section below); the list for real players stays empty until the keys are assigned (`releases #4`) | 2026-12-29 | chat 2026-12-29 |
 | R61 | "the amp invite will be tested after signing is built and tested" | Order: update test, real key, invite | 2026-12-29 | chat 2026-12-29 |
+| R62 | "clear any keybind work done, this will wait until later in the deploy pipeline" | Keybind lists, tests and the published swap removed (replaces R60); `releases #4` waits | 2026-12-29 | chat 2026-12-29 |
+| R63 | "further testing also waits until server update pipeline is established" | The in-game signing and invite tests wait for server updates (changes the time of R61, not its order) | 2026-12-29 | chat 2026-12-29 |
+| R64 | "server init can be a manual script (only done a few times), but id like updates to be applied with little to no effort" | Setup by script; updates by command or schedule | 2026-12-29 | chat 2026-12-29 |
+| R65 | "a command in the server cmd or from admins in chat should look for an update, apply and reboot, and rollback to the old update if the update fails, new game crashes on start, or the game crashes shortly after the update" | One command for console and admins, with automatic rollback in these three cases | 2026-12-29 | chat 2026-12-29 |
+| R66 | "worlds should always be backed up before any of these actions, and backups around updates kept for longer" | World backup before every update; own, longer retention | 2026-12-29 | chat 2026-12-29 |
+| R67 | "the server should ultimately reach out to github for its updates" | Answers D40: the server fetches updates itself, from GitHub | 2026-12-29 | chat 2026-12-29 |
+| R68 | "a schedule for update checking should be configurable, for example checking every day at midnight" | Check times are a setting | 2026-12-29 | chat 2026-12-29 |
+| R69 | "id also like scheduled restarts and actions based on resources monitoring (restart after sustained load, kick players/disable features before they cause bigger issues" | Scheduled restarts and a load guard are part of the design | 2026-12-29 | chat 2026-12-29 |
+| R70 | "investigate what resources exist for completing these actions already, and determine what needs to be implemented by the pack" | Investigation and design only; nothing is built until the open decisions are answered | 2026-12-29 | chat 2026-12-29 |
 
 ## Order
 
@@ -522,6 +523,8 @@ whose proxy may drop login messages.
 
 ## Running changes
 
+- 2026-12-29: keybind work removed (R62), test site republished without it; server updates investigated and designed
+  (R63 to R70), D40 answered, D41 to D44 rewritten, D45 to D49 opened.
 - 2026-12-13: investigation above written; no code.
 - 2026-12-13: CurseForge route checked (R1); donor jars are the blocker (decision D5).
 - 2026-12-13: donor fetch script built and tested headless (R2); R3, R4 recorded.

@@ -41,6 +41,7 @@ prefix, its owner doc and the renamed ones are in
 | Trash slot | [trashslot.md](trashslot.md) | `TS-` |
 | Fridge sort item loss | [plan.md](testing/fridge_sort/plan.md) | `FS-` |
 | Deploy pipeline | [deploy.md](deploy.md) | `DP-`, `PLU-` |
+| Server updates, restarts and load guard (design) | [design_server_updates.md](design_server_updates.md) | none |
 | Vinery JEI pages | [vinery_jei.md](vinery_jei.md) | `VJ-` |
 | Vinery | [vinery.md](vinery.md) | `VN-` |
 | Food catalog | [food_catalog.md](food_catalog.md) | none |
