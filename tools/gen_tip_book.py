@@ -4,17 +4,19 @@
 
     python3 tools/gen_tip_book.py            write kubejs/assets/creativecompat/patchouli_books/book_of_tips/en_us/
     python3 tools/gen_tip_book.py --check    write nothing; exit 1 when a file is out of date or a rule below is broken
-    python3 tools/gen_tip_book.py --report   also print the pages per family and in each state
+    python3 tools/gen_tip_book.py --report   also print the tips per family and in each state
 
 Texts, switches and dimensions come from the shipped tips.json files and version_filter.json (tools/loading_tips_md.py reads
 them by the loader's rules); a tip's source mod and family from feature_writeup/todo/leftovers_1_4_0/tip_families.csv. A tip
 without a row there stops the run with its id. After any tip edit a rerun is enough.
 
-The book: one category per family (one entry per mod, one page per tip), "Tips by mod" with the same pages, one entry per
-mod, and "Disabled tips" with a second page for every tip that has a config switch. Patchouli shows a page while its flag is
-set: tip_on_<id>, or tip_off_<id> under Disabled tips. Creative Compat's client/TipBook.java sets them from the loading
-screens' own check. An entry and a category carry all flags of their pages, so none shows empty, and no entry outlives its
-category (Patchouli stops loading a book there). book.json is in Creative Compat's jar (data/creativecompat/patchouli_books/).
+The book: one category per family (one entry per mod), "Tips by mod" with the same tips, one entry per mod with the topics as
+headings, and "Disabled tips" with every tip that has a config switch. An entry's page list has one item per tip, of the type
+creativecompat:tip (client/TipPage.java): the game puts as many whole tips on a page as fit, since only it knows which show.
+A tip shows while its flag is set: tip_on_<id>, or tip_off_<id> under Disabled tips. Creative Compat's client/TipBook.java
+sets them from the loading screens' own check. An entry and a category carry all flags of their tips, so none shows empty, and
+no entry outlives its category (Patchouli stops loading a book there). book.json is in Creative Compat's jar
+(data/creativecompat/patchouli_books/).
 """
 import argparse
 import csv
@@ -77,11 +79,12 @@ SHORT_SOURCES = {'Spice of Life: Raspberry Pie': 'SoL: Raspberry Pie'}
 DEFAULT_FONT = '42466662444626266666666666225656766666666466666666666666666464663666665662653666666646666664247'
 UNIFORM_FONT = '41344441224424244344444444223434444444444344444444444444444242442444443443343444444434444442124'
 PAGE_WIDTH, LINE_HEIGHT, PAGE_HEIGHT = 116, 9, 156		# GuiBook
-TITLE_HEIGHT = 12										# PageText.getTextHeight with a title
-PAGE_LINES = (PAGE_HEIGHT - TITLE_HEIGHT) // LINE_HEIGHT
+TITLE_HEIGHT = 12										# TipPage.FIRST_LINE
+PAGE_LINES = (PAGE_HEIGHT - TITLE_HEIGHT) // LINE_HEIGHT - 1			# TipPage.BOTTOM
 HEADING_WIDTH = 126										# a centered heading may reach 5 px past both ends of the text
 LIST_WIDTH = PAGE_WIDTH - 12 + 4						# GuiButtonEntry: the icon; 4 px of the margin are free
 KEY_WIDTH = 60											# room for a key's name, as "Left Control"
+BULLET, BULLET_WIDTH = '$(li)', 14						# the indent, the dot and its space, rounded up
 
 
 def fail(message):
@@ -122,7 +125,7 @@ def off_text(tip):
 		file, path = key.split(':', 1)
 		section, _, name = path.rpartition('.')
 		names.append(f"$(o){f'[{section}] ' if section else ''}{name}$() in {file}.toml")
-	return (f"$(#a00)Off:$() {tip_text(tip)}$(br2)" + ('Its switch: ' if len(names) == 1 else 'Needs all of these on:$(br)')
+	return (f"$(#a00)Off:$() {tip_text(tip)}$(br)" + ('Its switch: ' if len(names) == 1 else 'Needs all of these on:$(br)')
 			+ '$(br)'.join(names))
 
 
@@ -130,11 +133,11 @@ def lines(text):
 	"""How many lines the text takes in the book (TextLayouter): breaks after spaces and hyphens, long words cut."""
 	count = 0
 	for paragraph in text.replace('$(br2)', '\n\n').replace('$(br)', '\n').split('\n'):
-		paragraph = re.sub(r'\$\(k:[^)]*\)', '\0', paragraph)
+		paragraph = re.sub(r'\$\(k:[^)]*\)', '\0', paragraph).replace(BULLET, '\1')
 		paragraph = re.sub(r'\$\([^)]*\)', '', paragraph)
 		used, count = 0, count + 1
 		for word in re.findall(r'[^ -]*[ -]*', paragraph):
-			size = lambda part: sum(KEY_WIDTH if c == '\0' else width(c, UNIFORM_FONT) for c in part)
+			size = lambda part: sum({'\0': KEY_WIDTH, '\1': BULLET_WIDTH}.get(c) or width(c, UNIFORM_FONT) for c in part)
 			if used and used + size(word.rstrip()) > PAGE_WIDTH:
 				used, count = 0, count + 1
 			used += size(word)
@@ -143,23 +146,14 @@ def lines(text):
 	return count
 
 
-def split(text):
-	"""The text in parts that each fit a page, cut between words; almost always one part."""
-	parts, words = [], text.split(' ')
-	while words:
-		take = len(words)
-		while lines(' '.join(words[:take])) > PAGE_LINES:
-			take -= 1
-		parts.append(' '.join(words[:take]))
-		words = words[take:]
-	return parts
-
-
 # ---- book
 
-def pages(tip, state, title):
-	text = off_text(tip) if state == 'off' else tip_text(tip)
-	return [{'type': 'patchouli:text', 'flag': f"tip_{state}_{tip['id']}", 'title': title, 'text': part} for part in split(text)]
+def pages(tip, state, title, topic):
+	"""The tip as an item of an entry's page list."""
+	text = BULLET + (off_text(tip) if state == 'off' else tip_text(tip))
+	if lines(text) + bool(topic) > PAGE_LINES:
+		fail(f"{tip['id']}: {lines(text)} lines, a page has {PAGE_LINES}: shorten the tip")
+	return [{'type': f'{BOOK_NS}:tip', 'flag': f"tip_{state}_{tip['id']}", 'title': title, **({'topic': topic} if topic else {}), 'text': text}]
 
 
 def any_flag(all_pages):
@@ -184,29 +178,29 @@ def build(tips, families):
 			for page in content:
 				if width(page['title'], DEFAULT_FONT) > HEADING_WIDTH:
 					fail(f"page heading '{page['title']}' is wider than {HEADING_WIDTH} px: add a shorter one")
-			# Page 0 shows the entry's name and starts lower. It is never shown, so every tip looks the same whichever of
-			# its neighbors are hidden.
 			out[f'entries/{folder}/{file}.json'] = {'name': title, 'icon': item, 'category': f'{BOOK_NS}:{folder}',
 					'sortnum': number, 'read_by_default': True, 'flag': any_flag(content),
-					'pages': [{'type': 'patchouli:empty', 'flag': '!mod:patchouli'}, *content]}
+					'pages': content}
 
-	def by_source(selected, state, title):
+	def by_source(selected, state, title, topic=lambda tip: ''):
 		"""One entry per mod: Vanilla first, then by name."""
 		found = {}
 		for tip in selected:
-			found.setdefault(families[tip['id']]['source'], []).extend(pages(tip, state, title(tip)))
+			found.setdefault(families[tip['id']]['source'], []).extend(pages(tip, state, title(tip), topic(tip)))
 		return [(('Off: ' if state == 'off' else '') + SHORT_SOURCES.get(s, s), slug(s), f"minecraft:{SOURCE_ICONS.get(s, 'paper')}",
 				 0 if s == 'Vanilla' else 1, content) for s, content in sorted(found.items())]
 
 	source = lambda tip: SHORT_SOURCES.get(families[tip['id']]['source'], families[tip['id']]['source'])
 	heading = {name: short or name for name, _, short in FAMILIES}
+	order_of = {name: number for number, (name, _, _) in enumerate(FAMILIES)}
 	for order, (name, icon, _) in enumerate(FAMILIES):
 		selected = [t for t in tips if families[t['id']]['family'] == name]
 		if not selected:
 			fail(f"family '{name}' has no tip left: remove it from FAMILIES")
 		category(name, heading[name], icon, order, f'{name}.$(br2)One chapter per mod.', by_source(selected, 'on', source))
-	category(BY_MOD[0], BY_MOD[0], BY_MOD[1], len(FAMILIES), 'Every tip again, one chapter per mod. The topic is above each tip.',
-			 by_source(tips, 'on', lambda tip: heading[families[tip['id']]['family']]))
+	category(BY_MOD[0], BY_MOD[0], BY_MOD[1], len(FAMILIES), 'Every tip again, one chapter per mod, sorted by topic.',
+			 by_source(sorted(tips, key=lambda tip: order_of[families[tip['id']]['family']]), 'on', source,
+					   lambda tip: heading[families[tip['id']]['family']]))
 	category(DISABLED[0], DISABLED[0], DISABLED[1], len(FAMILIES) + 1,
 			 'Tips of features that are off in the configs, each with its switch.$(br2)To leave them out of the book, set '
 			 '$(o)[tip_book] showDisabled$() to false in creativecommon-client.toml.',
@@ -221,8 +215,6 @@ def build(tips, families):
 def shown(book, flags):
 	"""[(category file, tip id, state)] of the pages Patchouli shows with these flags set; fails where it would stop."""
 	def on(expression):
-		if expression == '!mod:patchouli':
-			return False
 		return any(f in flags for f in expression.lstrip('|').split(','))
 	categories = {f'{BOOK_NS}:{Path(p).stem}' for p, c in book.items() if p.startswith('categories/') and on(c['flag'])}
 	filled, out = set(), []
@@ -269,7 +261,7 @@ def check_states(book, tips):
 				expected += 2
 		found = shown(book, flags)
 		if len(found) != expected or len(set(found)) != expected:
-			fail(f'{name}: {len(found)} tip pages, {expected} expected')
+			fail(f'{name}: {len(found)} tips shown, {expected} expected')
 		result.append((name, found))
 	return result
 
@@ -302,9 +294,9 @@ def main():
 	extra = sorted(set(OUT.rglob('*.json')) - set(texts))
 	stale = [p for p, text in texts.items() if not p.is_file() or p.read_text(encoding='utf-8') != text]
 	if args.report:
-		all_pages = [p for path, e in book.items() if path.startswith('entries/') for p in e['pages'] if p['type'] == 'patchouli:text']
-		print(f'{len(tips)} tips, {len(all_pages)} pages, {sum(p.startswith("entries/") for p in book)} entries; longest page '
-			  f'{max(lines(p["text"]) for p in all_pages)} of {PAGE_LINES} lines; {len(all_pages) - len({(p["flag"], p["title"]) for p in all_pages})} pages from splits')
+		all_pages = [p for path, e in book.items() if path.startswith('entries/') for p in e['pages'] if p['type'] == f'{BOOK_NS}:tip']
+		print(f'{len(tips)} tips, {len(all_pages)} times in {sum(p.startswith("entries/") for p in book)} entries; longest '
+			  f'{max(lines(p["text"]) for p in all_pages)} of {PAGE_LINES} lines, {sum(lines(p["text"]) for p in all_pages) / len(all_pages):.1f} on average')
 		for name, found in states:
 			count = {}
 			for folder, _, _ in found:

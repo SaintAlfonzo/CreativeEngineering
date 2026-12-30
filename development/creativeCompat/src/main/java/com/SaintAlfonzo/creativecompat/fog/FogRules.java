@@ -18,6 +18,22 @@ public final class FogRules {
 		return entry instanceof String s && s.matches("[a-z0-9_.-]+:[a-z0-9_./-]+=[0-9A-Fa-f]{6}");
 	}
 
+	/** True for {@code namespace:path=blocks}. */
+	public static boolean isDistance(Object entry) {
+		return entry instanceof String s && s.matches("[a-z0-9_.-]+:[a-z0-9_./-]+=[0-9]{1,4}");
+	}
+
+	/** Biome id -> blocks, read as {@link #colors}. */
+	public static Map<String, Integer> distances(List<? extends String> lines) {
+		Map<String, Integer> out = new HashMap<>();
+		for (String line : lines) {
+			if (!isDistance(line)) continue;
+			int eq = line.indexOf('=');
+			out.put(line.substring(0, eq), Integer.parseInt(line.substring(eq + 1)));
+		}
+		return out;
+	}
+
 	/** Biome id -> color; a malformed line is left out, the last line of a biome counts. */
 	public static Map<String, Integer> colors(List<? extends String> lines) {
 		Map<String, Integer> out = new HashMap<>();
@@ -30,14 +46,14 @@ public final class FogRules {
 	}
 
 	/**
-	 * The fog of the Nether. Where nothing is drawn past the render distance the fog has to be full there, and it then
-	 * starts no later than halfway.
+	 * The fog of the Nether: from {@code start} it thickens up to the end of what is drawn (the render distance or, where
+	 * it reaches farther, distant terrain; 0 = none), or up to {@code end} if that is nearer and not 0. At least the last
+	 * quarter fades, so a short render distance does not end in a wall.
 	 */
-	public static Span span(int start, int end, float renderDistance, boolean farTerrain) {
-		float full = Math.max(end, 1);
-		if (!farTerrain && full > renderDistance) full = renderDistance;
-		float from = Math.min(start, full >= end ? full - 1 : full / 2);
-		return new Span(Math.max(from, 0), full);
+	public static Span span(float start, int end, float renderDistance, float farTerrain) {
+		float full = Math.max(renderDistance, farTerrain);
+		if (end > 0) full = Math.min(full, end);
+		return new Span(Math.min(start, full * 0.75F), full);
 	}
 
 	/**

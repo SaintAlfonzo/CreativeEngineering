@@ -67,7 +67,7 @@ files. Built since: [step6b_results.md](step6b_results.md), which names where th
 from the loading screen's own check (Common makes it public) on login, config change and first dimension visit, then
 reloads the book. The option is `showDisabled` (default on) in `creativecommon-client.toml`; off, no `tip_off` is set.
 
-- One page per tip, one entry per mod in a family (106 entries). Entries and categories carry the OR of their pages' flags,
+- One page per tip (since 2026-12-30 as many as fit, [loading_tips.md](../../loading_tips.md)), one entry per mod in a family (106 entries). Entries and categories carry the OR of their pages' flags,
   so none is shown empty and fact 4 cannot happen. Tips of an absent jar get neither flag, so they stay hidden.
 - "Tips by mod" repeats the same pages with one entry per mod: that is the second sort order.
 - Entries need `read_by_default`, or Patchouli sorts unread ones first. Key names become `$(k:...)`. The two tips with a

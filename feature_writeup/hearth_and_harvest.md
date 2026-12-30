@@ -1193,7 +1193,7 @@ Rows of scratch run r1229 ([README](../tools/scratch_query/batches/r1229/README.
 
 - [x] **HNH-107:** ([b_server.qb](../tools/scratch_query/batches/r1229/b_server.qb)) Salt Lick refilled with Rock Salt Blocks: a layer each, waxed too, the empty tray only by a block; the third block is placed. Expected: 2, then 3 layers with one block spent each, the third set beside the full lick; waxed 1 -> 2; Rock Salt leaves the tray empty, a block makes it a lick with 1 layer; no tag melting/salt. *2026-12-29 scratch server PASSED (r1229).*
 - [x] **HNH-108:** ([b_server.qb](../tools/scratch_query/batches/r1229/b_server.qb)) Dispensers refill a Salt Lick from all six sides with Rock Salt and Rock Salt Blocks; a full lick leaves the block in the dispenser. Expected: 2 layers at each and one item spent; the full lick keeps 3 layers and its dispenser both blocks, nothing thrown out. *2026-12-29 scratch server PASSED (r1229).*
-- [ ] **HNH-109:** ([w_world.qb](../tools/scratch_query/batches/r1229/w_world.qb)) A Salt Lick melts no ice, packed ice or snow in a cold biome; a Salt Block at the same place does. Expected: all four blocks around the lick are left; ice beside the Salt Block is gone.
+- [x] **HNH-109:** ([w_world.qb](../tools/scratch_query/batches/r1229/w_world.qb)) A Salt Lick melts no ice, packed ice or snow in a cold biome; a Salt Block at the same place does. Expected: all four blocks around the lick are left; ice beside the Salt Block is gone. *2026-12-30 r1229: PASS*
 - [ ] **HNH-110:** ([k_client.qb](../tools/scratch_query/batches/r1229/k_client.qb)) Looks: the six watering cans, in frames and in the hand. Expected: LOOK: six different cans.
 
 ## 9. History

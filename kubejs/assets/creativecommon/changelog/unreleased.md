@@ -349,6 +349,7 @@
 - **Fixed:** Lone villagers spawn naturally [never]. Tree-top crow nests generate in about 1 in 8 forest chunks [1 in 16]. Myrtrees rubber trees no longer generate in the 23 biomes that still had them.
 - **Fixed:** Geodes in undersea cliffs are covered in sea floor blocks on the side over the drop too [bare basalt and calcite]. New chunks only.
 - **Fixed:** Snow drifts no longer form walls taller than a block or sit on permafrost in shallow piles.
+- **Fixed:** Immersive Engineering Sawdust could not be composted.
 
 - **Fixed:** Mobs in the Nether drop their loot [dropped nothing].
 - **Changed:** Chocolate and caramel bricks, Permafrost and Rainbow Glass no longer slide. Polished, chiseled and pillar Packed Ice slide like Packed Ice; Paraffin Wax slides like ice at 0.85x speed [1.68x].
@@ -560,7 +561,7 @@
 - **Changed:** Driftwood is more common on rivers and beaches, half as common in swamps and a quarter in oceans; driftwood flotillas are more common, old refineries rarer; a refinery's ore pile holds coal to diamond by depth [iron].
 - **Removed:** Advanced Peripherals structures and Rare Ice; placed Rare Ice becomes ice.
 - **Changed:** Frostfire Caves and the Frosted Dungeon have no soul fire.
-- **Changed:** Nether fog starts at 6 chunks and is solid at 12, one color per biome, on distant terrain too.
+- **Changed:** Nether fog starts at 4 chunks in basalt deltas and soul sand valleys and at 6 chunks elsewhere, and thickens up to the end of the view, one color per biome, on distant terrain too.
 - **Changed:** Waystones need a diamond pickaxe to break, and the waystone list is taller.
 - **Changed:** Spiders walk through every web and razor wire, which still hurts them; a Hanging Cobweb slows like a cobweb.
 - **New:** Underground bunkers generate, rarely, mostly under high ground.

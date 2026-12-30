@@ -7,7 +7,7 @@ owner.
 Answer by id in chat or after `Answer:`; "rec" takes the recommended option. An answered item becomes a ruling in the
 plan and leaves this file. When it is empty it stays, with a note saying so, for reuse by testing and fixes.
 
-No open questions (2026-12-29): every question is a ruling L2 to L47 in the plan. This file stays for reuse.
+No open questions (2026-12-29): every question is a ruling L2 to L52 in the plan. This file stays for reuse.
 
 ## Agent defaults (unconfirmed)
 
@@ -24,3 +24,9 @@ Taken in step 8 (test runs, 2026-12-29):
   therefore 1.8 to 2 instead of always 2.
 - **LA6** Honey cans and other healing or curing cans can only be eaten below full hunger, like ordinary food (powdered milk always). A vanilla honey bottle can
   be drunk at any time.
+
+Taken for the owner's notes on the pictures (2026-12-30, L51 and L52):
+
+- **LA7** "The end of render distance" of the Nether fog is the end of what is drawn: 12 chunks with Distant Horizons (its Nether distance in the pack), else the
+  render distance. With Distant Horizons and render distance 8 the fog is therefore full at 12 chunks as before, not at 8.
+- **LA8** Tips by mod is sorted by topic, with each topic in bold above its tips, since several topics now share a page.

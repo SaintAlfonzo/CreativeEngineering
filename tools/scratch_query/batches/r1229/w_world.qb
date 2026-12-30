@@ -1,7 +1,7 @@
 # SPDX-License-Identifier: GPL-3.0-only
 # 1.4.0 leftovers, step 8 (2026-12-29): new-world rows of steps 2 and 5c and the lick beside ice. World group B: a NEW normal world, seed
 # 8675309. Run in order: ST-344 reads the starts that the census of ST-214 saved. No probe is used here: the /reload that brings one in
-# would drop Chunky's and other late commands. No row has run.
+# would drop Chunky's and other late commands. Run 2026-12-30.
 
 @@section 1
 @@title 1.4.0 leftovers steps 2 and 5c: underground groups, bunkers, located dungeons
@@ -95,8 +95,6 @@ capture U The nearest underground_bunkers:underground_bunker is at \[(-?\d+), (~
 waitlog The nearest underground_bunkers:underground_bunker is at 125
 > forceload add {U1} {U3}
 sleep 20
-> execute if loaded {U1} 0 {U3} run say ST345 loaded
-waitlog ST345 loaded 30
 > execute positioned {U1} 0 {U3} run locate structure underground_bunkers:underground_bunker
 waitlog The nearest underground_bunkers:underground_bunker is at \[{U1}, 125
 > forceload remove {U1} {U3}
@@ -156,7 +154,7 @@ expect verb=count block=minecraft:packed_ice n=1\b
 expect verb=count block=minecraft:snow_block n=1\b
 > say HNH109 beside the salt block
 > cdevtest count {I1+16} 200 {I3} {I1+31} 200 {I3+15} minecraft:ice
-look the last count is under 2: a Salt Block, which is still in melting/salt, melted ice at the same place. Still 2: the rig melts nothing here and the lick's lines prove little
+look the last count is not 2: 3 = packed ice melted one step to ice, under 2 = ice melted. Still 2: the rig melts nothing here and the lick's lines prove little
 > cdevtest state {I1+5} 200 {I3+7}
 expect verb=state .*state="?hearthandharvest:salt_lick\[layers=3
 > fill {I1} 199 {I3} {I1+31} 203 {I3+15} minecraft:air

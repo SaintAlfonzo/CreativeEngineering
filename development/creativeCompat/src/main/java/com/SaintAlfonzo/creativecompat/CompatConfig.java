@@ -153,6 +153,7 @@ public final class CompatConfig {
 	public static final class Fog {
 		public final ForgeConfigSpec.BooleanValue nether;
 		public final ForgeConfigSpec.IntValue netherStart;
+		public final ForgeConfigSpec.ConfigValue<List<? extends String>> netherStartBiomes;
 		public final ForgeConfigSpec.IntValue netherEnd;
 		public final ForgeConfigSpec.ConfigValue<List<? extends String>> colors;
 		public final ForgeConfigSpec.IntValue netherFarTerrain;
@@ -164,11 +165,19 @@ public final class CompatConfig {
 					"Fog in the Nether at the distances below. It shows with Distant Horizons too, whose enableVanillaFog = false",
 					"hides the game's fog. Off: the game's own fog, or none with Distant Horizons. Takes effect at once."
 			).define("nether", true);
-			netherStart = b.comment("Blocks from you where the Nether's fog starts (96 = 6 chunks).").defineInRange("netherStart", 96, 0, 1024);
+			netherStart = b.comment(
+					"Blocks from you where the Nether's fog starts (96 = 6 chunks). From there it thickens up to netherEnd. With a short",
+					"render distance it starts at three quarters of the way there at the latest."
+			).defineInRange("netherStart", 96, 0, 1024);
+			netherStartBiomes = b.comment(
+					"The same for single biomes, \"biome=blocks\" (64 = 4 chunks); it changes smoothly where two biomes meet."
+			).defineListAllowEmpty(List.of("netherStartBiomes"), () -> List.of(
+					"minecraft:basalt_deltas=64", "minecraft:soul_sand_valley=64"),
+					com.SaintAlfonzo.creativecompat.fog.FogRules::isDistance);
 			netherEnd = b.comment(
-					"Blocks from you where it hides everything (192 = 12 chunks). Without Distant Horizons it ends with the",
-					"render distance, if that is nearer."
-			).defineInRange("netherEnd", 192, 1, 1024);
+					"Blocks from you where it hides everything. 0: at the end of what is drawn, which is the render distance, or",
+					"netherFarTerrain below with Distant Horizons where that is farther."
+			).defineInRange("netherEnd", 0, 0, 1024);
 			colors = b.comment(
 					"Fog color per biome, \"biome=RRGGBB\", in any dimension and through Immersive Portals. A biome not listed keeps",
 					"its own. Empty: every biome keeps its own. Takes effect at once."

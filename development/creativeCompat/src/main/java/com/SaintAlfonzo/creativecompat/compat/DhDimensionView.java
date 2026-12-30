@@ -2,6 +2,7 @@ package com.SaintAlfonzo.creativecompat.compat;
 
 import com.SaintAlfonzo.creativecompat.CompatConfig;
 import com.SaintAlfonzo.creativecompat.CreativeCompat;
+import com.SaintAlfonzo.creativecompat.fog.BiomeFog;
 import com.SaintAlfonzo.creativecompat.fog.FogRules;
 import com.seibel.distanthorizons.api.DhApi;
 import com.seibel.distanthorizons.api.enums.rendering.EDhApiFogColorMode;
@@ -31,11 +32,15 @@ import net.minecraftforge.eventbus.api.SubscribeEvent;
  * itself and the fog is pinned on (end 1.0 = the LOD edge, max thickness 1.0), so the cutoff is never a hard edge. With it
  * on, DH either draws no fog or the same fog as near terrain (ruling B164): between the same two distances from the
  * camera in all directions, along the game's curve ({@code FogRules.FAR_DENSITY}), in the world's fog color, which DH asks
- * {@code FogRenderer} for each frame, so [fog] colors and the blend between biomes apply.
+ * {@code FogRenderer} for each frame, so [fog] colors and the blend between biomes apply. The distances depend on the biome,
+ * so they are compared each tick; DH reads them for each frame and reloads nothing.
  */
 public final class DhDimensionView {
 
 	private static boolean applied;
+	/** The fog distant terrain has now; null while [fog] nether does not set it. */
+	private static FogRules.Span span;
+	private static float radius;
 
 	private DhDimensionView() {}
 
@@ -49,6 +54,7 @@ public final class DhDimensionView {
 		if (event.phase != TickEvent.Phase.END) return;
 		ClientLevel level = Minecraft.getInstance().level;
 		if (level != null && isNether(level) != applied) apply(!applied);
+		if (applied && span != null) applySpan(DhApi.Delayed.configs.graphics().fog().farFog());
 	}
 
 	@SubscribeEvent
@@ -75,6 +81,7 @@ public final class DhDimensionView {
 			IDhApiGraphicsConfig graphics = configs.graphics();
 			IDhApiFarFogConfig farFog = graphics.fog().farFog();
 			CompatConfig.Fog ours = CompatConfig.FOG;
+			span = null;
 			if (!nether) {
 				graphics.chunkRenderDistance().clearValue();
 				graphics.fog().enableDhFog().clearValue();
@@ -88,12 +95,10 @@ public final class DhDimensionView {
 				graphics.fog().color().clearValue();
 			} else if (ours.nether.get()) {
 				int chunks = ours.netherFarTerrain.get();
-				float radius = chunks * 16.0F;
-				float limit = 1.41F; // DH takes no distance past 1.414 of the radius
+				radius = chunks * 16.0F;
 				set(graphics.chunkRenderDistance(), chunks);
 				set(graphics.fog().enableDhFog(), ours.netherFarTerrainFog.get());
-				set(farFog.farFogStartDistance(), Math.min(Math.min(ours.netherStart.get(), ours.netherEnd.get() - 1) / radius, limit - 0.01F));
-				set(farFog.farFogEndDistance(), Math.min(ours.netherEnd.get() / radius, limit));
+				applySpan(farFog);
 				set(farFog.farFogMinThickness(), 0.0F);
 				set(farFog.farFogMaxThickness(), FogRules.FAR_THICKNESS);
 				set(farFog.farFogFalloff(), EDhApiFogFalloff.EXPONENTIAL_SQUARED);
@@ -109,6 +114,15 @@ public final class DhDimensionView {
 		} catch (Throwable t) {
 			CreativeCompat.LOGGER.error("[creativecompat] Distant Horizons dimension overrides failed", t);
 		}
+	}
+
+	private static void applySpan(IDhApiFarFogConfig farFog) {
+		FogRules.Span now = BiomeFog.span();
+		if (now.equals(span)) return;
+		span = now;
+		float limit = 1.41F; // DH takes no distance past 1.414 of the radius
+		set(farFog.farFogStartDistance(), Math.min(now.start() / radius, limit - 0.01F));
+		set(farFog.farFogEndDistance(), Math.min(now.end() / radius, limit));
 	}
 
 	private static <T> void set(IDhApiConfigValue<T> value, T to) {

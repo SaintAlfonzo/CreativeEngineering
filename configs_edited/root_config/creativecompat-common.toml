@@ -676,13 +676,16 @@
 	#Fog in the Nether at the distances below. It shows with Distant Horizons too, whose enableVanillaFog = false
 	#hides the game's fog. Off: the game's own fog, or none with Distant Horizons. Takes effect at once.
 	nether = true
-	#Blocks from you where the Nether's fog starts (96 = 6 chunks).
+	#Blocks from you where the Nether's fog starts (96 = 6 chunks). From there it thickens up to netherEnd. With a short
+	#render distance it starts at three quarters of the way there at the latest.
 	#Range: 0 ~ 1024
 	netherStart = 96
-	#Blocks from you where it hides everything (192 = 12 chunks). Without Distant Horizons it ends with the
-	#render distance, if that is nearer.
-	#Range: 1 ~ 1024
-	netherEnd = 192
+	#The same for single biomes, "biome=blocks" (64 = 4 chunks); it changes smoothly where two biomes meet.
+	netherStartBiomes = ["minecraft:basalt_deltas=64", "minecraft:soul_sand_valley=64"]
+	#Blocks from you where it hides everything. 0: at the end of what is drawn, which is the render distance, or
+	#netherFarTerrain below with Distant Horizons where that is farther.
+	#Range: 0 ~ 1024
+	netherEnd = 0
 	#Fog color per biome, "biome=RRGGBB", in any dimension and through Immersive Portals. A biome not listed keeps
 	#its own. Empty: every biome keeps its own. Takes effect at once.
 	colors = ["minecraft:nether_wastes=5A0C08", "minecraft:basalt_deltas=000000", "minecraft:crimson_forest=C9552F", "minecraft:warped_forest=0C4F54", "minecraft:soul_sand_valley=4B3826"]

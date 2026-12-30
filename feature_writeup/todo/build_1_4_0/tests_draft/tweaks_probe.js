@@ -20,6 +20,8 @@
 //   /zct tries DIM X Z R N FEATURE LABEL [mixed|pure]   (mixed: chunks of river and land, pure: river only) N runs of the placement rules of a placed feature (not the plant) from the chunks
 //                                   within R chunks of block X Z: "tries LABEL river=N passed=N per_1000=N", chunks whose middle is a river
 //   /zct vista NAME [BIOME]         moves NAME, a spectator, to the loaded spot within 36 blocks with the longest free view
+//   /zct fog LABEL                  singleplayer client: "fog LABEL near=START-END far=START-END" in blocks, of the game's terrain fog and of Distant
+//                                   Horizons' fog, where the camera is
 //   /zct farfog on|off              [fog] netherFarTerrainFog in memory (read when the Nether is entered)
 //   /zct cmds NAME CMD ...          which commands NAME may use
 (() => {
@@ -357,6 +359,13 @@
 			}
 			case 'tries': tries(server, a); return
 			case 'vista': vista(player(server, a[1]), a[2]); return
+			case 'fog':
+				var near = Java.loadClass('com.SaintAlfonzo.creativecompat.fog.BiomeFog').span()
+				var far = Java.loadClass('com.seibel.distanthorizons.api.DhApi$Delayed').configs.graphics()
+				var radius = 16 * Number(far.chunkRenderDistance().getValue()), farFog = far.fog().farFog()
+				out('fog ' + a[1] + ' near=' + Math.round(near.start()) + '-' + Math.round(near.end()) + ' far=' + Math.round(radius * Number(farFog.farFogStartDistance().getValue()))
+					+ '-' + Math.round(radius * Number(farFog.farFogEndDistance().getValue())))
+				return
 			case 'farfog': Java.loadClass('com.SaintAlfonzo.creativecompat.CompatConfig').FOG.netherFarTerrainFog.set(a[1] == 'on'); out('farfog ' + a[1]); return
 			case 'cmds': {
 				var source = player(server, a[1]).createCommandSourceStack(), root = server.getCommands().getDispatcher().getRoot()

@@ -45,7 +45,7 @@ reject (Unknown (item|block|block type|entity|or incomplete command)|Incorrect a
 @client true
 @commands the book used from the hand, a category and an entry clicked, a page turned; the Nether visited; the book again
 @pass The Nether, The End and Disabled tips are not listed at first; after the visit The Nether is, The End is not; no crash; LOOK: the shots
-@fails TipBook (flags, reload), gen_tip_book.py (layout). The first shell line failing: the game folder already has a record of a visit, delete the file before the launch (rig)
+@fails TipBook (flags, reload), TipPage (tips on a page), gen_tip_book.py (texts). The first shell line failing: the game folder already has a record of a visit, delete the file before the launch (rig)
 @from feature_writeup/todo/leftovers_1_4_0/step6b_results.md tests Landing page, Family, First visit
 @needs a game folder where nobody was in the Nether or the End
 @owner the look and the size of the text at the pack's GUI scale
@@ -80,11 +80,19 @@ do [{"widgets": true, "expect": "\"The Nether\"", "reject": "\"(The End|Disabled
 shot landing_nether
 do [{"click_widget": "The Nether"}, {"wait": "screen:GuiBookCategory"}, {"wait": 10}, {"click_widget": "Vanilla"}, {"wait": "screen:GuiBookEntry"}, {"wait": 10}]
 shot nether_entry
+do [{"click_widget": "Back"}, {"wait": 5}, {"click_widget": "Back"}, {"wait": 5}, {"assert_screen": "GuiBookLanding"}]
+do [{"click_widget": "Tips by mod"}, {"wait": "screen:GuiBookCategory"}, {"wait": 10}, {"click_widget": "Vanilla"}, {"wait": "screen:GuiBookEntry"}, {"wait": 10}]
+shot by_mod
+do [{"scroll": -1}, {"wait": 10}]
+shot by_mod_next
+do [{"scroll": -1}, {"wait": 10}]
+shot by_mod_third
 do [{"click_widget": "Back"}, {"wait": 5}, {"click_widget": "Back"}, {"wait": 5}, {"assert_screen": "GuiBookLanding"}, {"screen": "close"}, {"wait": 5}]
 > clear @s
 do {"macro": "clean_shot_end"}
 look landing: the text fits above the icons, 17 icons in rows of four, none past the page edge, no missing icon; family: the description and the list of mods, nothing cut off
-look entry, entry_next, nether_entry: one tip a page under the mod's name, first page not blank, text inside the page, page numbers below
+look entry, entry_next, nether_entry: several tips a page under the mod's name, a bullet before each, every tip whole on its page, no blank page, text inside the page
+look by_mod and its next two: the same, with a bold topic above the first tip of each topic and at the top of each page, never alone at the bottom
 reject (?i)---- Minecraft Crash Report
 reject (?i)(Error (loading|while loading).*book_of_tips|Queried for unknown config flag)
 reject (Unknown (item|block|block type|entity|or incomplete command)|Incorrect argument for command|That position is not loaded|No player was found)
@@ -141,7 +149,7 @@ do {"wait": "jei"}
 > gamemode creative @s
 > item replace entity @s hotbar.4 with patchouli:guide_book{"patchouli:book":"creativecompat:book_of_tips"}
 do [{"slot": 4}, {"wait": 5}, {"use": "item"}, {"wait": "screen:GuiBookLanding"}, {"wait": 10}]
-do [{"click_widget": "Animals and Pets"}, {"wait": "screen:GuiBookCategory"}, {"wait": 10}, {"click_widget": "Vanilla"}, {"wait": "screen:GuiBookEntry"}, {"wait": 10}, {"scroll": -1}, {"wait": 10}]
+do [{"click_widget": "Tips by mod"}, {"wait": "screen:GuiBookCategory"}, {"wait": 10}, {"click_widget": "Vanilla"}, {"wait": "screen:GuiBookEntry"}, {"wait": 10}, {"scroll": -1}, {"wait": 10}]
 shot before
 do [{"reload": true}, {"wait": 60}, {"assert_screen": "GuiBookEntry"}, {"screen_info": true, "expect": "Vanilla"}]
 shot after_f3t
@@ -149,11 +157,11 @@ shot after_f3t
 do {"wait": 200}
 do [{"assert_screen": "GuiBookEntry"}, {"screen_info": true, "expect": "Vanilla"}]
 shot after_reload
-do [{"click_widget": "Back"}, {"wait": 5}, {"assert_screen": "GuiBookCategory"}, {"screen_info": true, "expect": "Animals and Pets"}]
+do [{"click_widget": "Back"}, {"wait": 5}, {"assert_screen": "GuiBookCategory"}, {"screen_info": true, "expect": "Tips by mod"}]
 do [{"click_widget": "Back"}, {"wait": 5}, {"assert_screen": "GuiBookLanding"}, {"screen": "close"}, {"wait": 5}]
 > clear @s
 do {"macro": "clean_shot_end"}
-look before, after_f3t and after_reload show the same two tips
+look before, after_f3t and after_reload show the same two pages
 reject (?i)---- Minecraft Crash Report
 # a book of another mod names two icons that do not exist; the reload logs them
 reject ((?<!Invalid icon item stack: )Unknown (item|block|block type|entity|or incomplete command)|Incorrect argument for command|That position is not loaded|No player was found)

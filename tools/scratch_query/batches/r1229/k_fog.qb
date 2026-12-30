@@ -14,11 +14,12 @@
 @@sources feature_writeup/todo/leftovers_1_4_0/step5b_results.md
 @@code development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/fog development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/compat/DhDimensionView.java
 
-## CMP-107 | Distant Nether fog: no seam between near and distant terrain in five biomes
+## CMP-107 | Nether fog from 4 chunks in basalt deltas and soul sand valley, from 6 in the other three, thickening to 12: no seam between near and distant terrain
 @group client
 @client true
 @commands render distance 8, Distant Horizons on; a spectator in each vanilla Nether biome at the spot with the longest free view, one shot each
-@pass the vista lines name the five biomes; LOOK: no seam in color or density
+@pass the fog lines read 64-192 in basalt deltas and soul sand valley and 96-192 in the others, near and far alike; LOOK: no seam in color or density, a gradual thickening
+@odds a spot within about 10 blocks of another biome reads a start between 64 and 96: the blend, no FAIL
 @fails BiomeFog, DhDimensionView.apply. No distant terrain: Distant Horizons is not in the launch or had no time to build it. free under 60: a closed spot, no FAIL
 @from feature_writeup/todo/leftovers_1_4_0/step5b_results.md test Distant fog (creative-compat-publish #66)
 do [{"screen": "close"}, {"wait": 3}]
@@ -38,6 +39,9 @@ do {"wait": "chunks"}
 do {"wait": 500}
 shot nether_wastes hide=hud
 expect \[zct\] vista biome=minecraft:nether_wastes free=
+> zct fog nether_wastes
+waitlog \[zct\] (fog nether_wastes|error) 30
+expect \[zct\] fog nether_wastes near=96-192 far=96-192
 > execute in minecraft:the_nether positioned 0 70 0 run locate biome minecraft:basalt_deltas
 waitlog The nearest minecraft:basalt_deltas 300
 capture B The nearest minecraft:basalt_deltas is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
@@ -50,6 +54,9 @@ do {"wait": "chunks"}
 do {"wait": 500}
 shot basalt_deltas hide=hud
 expect \[zct\] vista biome=minecraft:basalt_deltas free=
+> zct fog basalt_deltas
+waitlog \[zct\] (fog basalt_deltas|error) 30
+expect \[zct\] fog basalt_deltas near=64-192 far=64-192
 > execute in minecraft:the_nether positioned 0 70 0 run locate biome minecraft:crimson_forest
 waitlog The nearest minecraft:crimson_forest 300
 capture C The nearest minecraft:crimson_forest is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
@@ -62,6 +69,9 @@ do {"wait": "chunks"}
 do {"wait": 500}
 shot crimson_forest hide=hud
 expect \[zct\] vista biome=minecraft:crimson_forest free=
+> zct fog crimson_forest
+waitlog \[zct\] (fog crimson_forest|error) 30
+expect \[zct\] fog crimson_forest near=96-192 far=96-192
 > execute in minecraft:the_nether positioned 0 70 0 run locate biome minecraft:warped_forest
 waitlog The nearest minecraft:warped_forest 300
 capture D The nearest minecraft:warped_forest is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
@@ -74,6 +84,9 @@ do {"wait": "chunks"}
 do {"wait": 500}
 shot warped_forest hide=hud
 expect \[zct\] vista biome=minecraft:warped_forest free=
+> zct fog warped_forest
+waitlog \[zct\] (fog warped_forest|error) 30
+expect \[zct\] fog warped_forest near=96-192 far=96-192
 > execute in minecraft:the_nether positioned 0 70 0 run locate biome minecraft:soul_sand_valley
 waitlog The nearest minecraft:soul_sand_valley 300
 capture E The nearest minecraft:soul_sand_valley is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
@@ -86,9 +99,12 @@ do {"wait": "chunks"}
 do {"wait": 500}
 shot soul_sand_valley hide=hud
 expect \[zct\] vista biome=minecraft:soul_sand_valley free=
+> zct fog soul_sand_valley
+waitlog \[zct\] (fog soul_sand_valley|error) 30
+expect \[zct\] fog soul_sand_valley near=64-192 far=64-192
 > execute in minecraft:overworld run tp @s 0 121 0 0 0
 do {"wait": "chunks"}
 > gamemode creative @s
 do {"macro": "clean_shot_end"}
-look each biome from 6 to 12 chunks: the near terrain fades into the distant one with no ring, step or change of color where one ends and the other begins; colors as before: wastes dark red, deltas black-gray, crimson orange-red, warped teal, soul sand valley brown
+look each biome: clear up to 4 chunks (deltas, soul sand valley) or 6 (the others), then gradually thicker up to 12, no wall; the near terrain fades into the distant one with no ring, step or change of color where one ends and the other begins; colors as before: wastes dark red, deltas black-gray, crimson orange-red, warped teal, soul sand valley brown
 reject (\[zct\] error|Unknown (item|block|block type|entity|or incomplete command)|Incorrect argument for command|That position is not loaded|No player was found)

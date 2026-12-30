@@ -2046,7 +2046,7 @@ Scratch run r1126q (2026-11-26, [scratch_run_2026-11-26.md](testing/scratch_run_
 
 With `[fog] nether` on (Creative Compat, default), `DhDimensionView` draws distant terrain in the Nether to
 `[fog] netherFarTerrain` chunks (12, was 32 of 19.1) with Distant Horizons fog off (`netherFarTerrainFog` false then; on since 1.4.0, ruling B123); the
-game's own Nether fog starts and ends at `[fog] netherStart` and `netherEnd` ([creative_compat.md](creative_compat.md)
+game's own Nether fog has the same distances, `[fog] netherStart`, `netherStartBiomes` and `netherEnd` ([creative_compat.md](creative_compat.md)
 1.3). With `nether` off, the 19.1 settings apply (32 chunks, thick at the edge). The overrides are cleared in every other
 dimension, also when another world is seen through an Immersive Portals portal.
 

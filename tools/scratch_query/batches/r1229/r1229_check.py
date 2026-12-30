@@ -128,20 +128,24 @@ def cmd_bunkers(a):
 		found[(x >> 4, z >> 4)] = (x, z, bb[1], bb[4])
 	if not found: check(False, 'no bunker start saved in this square (census not run here, or save-all missing)'); return
 	todo = sorted(found)[:240]
-	for cx, cz in todo: console('forceload add %d %d' % (cx * 16, cz * 16))
+	# a few at a time: every one brings hundreds of half made chunks around it, and 20 at once filled a 6 GB heap
 	heights, end = {}, time.time() + a.secs
-	while len(heights) < len(todo) and time.time() < end:
-		time.sleep(20)
-		console('save-all flush')
+	for first in range(0, len(todo), 4):
+		group = todo[first:first + 4]
+		for cx, cz in group: console('forceload add %d %d' % (cx * 16, cz * 16))
+		while any(k not in heights for k in group) and time.time() < end:
+			time.sleep(10)
+			console('save-all flush')
+			time.sleep(8)
+			for path in {os.path.join(region_dir('overworld'), 'r.%d.%d.mca' % (cx >> 5, cz >> 5)) for cx, cz in group if (cx, cz) not in heights}:
+				for d in R.chunks(path):
+					key = (d['xPos'], d['zPos'])
+					if key in found and key not in heights and R.full(d):
+						x, z = found[key][:2]
+						y = ground(d, x, z)
+						if y is not None: heights[key] = y
+		for cx, cz in group: console('forceload remove %d %d' % (cx * 16, cz * 16))
 		time.sleep(10)
-		for path in {os.path.join(region_dir('overworld'), 'r.%d.%d.mca' % (cx >> 5, cz >> 5)) for cx, cz in todo if (cx, cz) not in heights}:
-			for d in R.chunks(path):
-				key = (d['xPos'], d['zPos'])
-				if key in found and key not in heights and R.full(d):
-					x, z = found[key][:2]
-					y = ground(d, x, z)
-					if y is not None: heights[key] = y
-	for cx, cz in todo: console('forceload remove %d %d' % (cx * 16, cz * 16))
 	check(len(heights) == len(todo), '%d of %d bunker chunks became full in %d s' % (len(heights), len(todo), a.secs))
 	rows = [(found[k][0], found[k][1], heights[k], found[k][3]) for k in sorted(heights)]
 	for x, z, y, top in rows: print('     bunker %d %d ground y %d, first piece up to y %d' % (x, z, y, top))

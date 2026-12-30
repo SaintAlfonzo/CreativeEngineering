@@ -31,7 +31,7 @@ import java.util.Map;
  * The Book of Tips (TODO tooltips #29): the loading screen tips as a Patchouli book. Its {@code book.json} is in this jar's
  * data; tools/gen_tip_book.py writes its pages into the pack's {@code kubejs/assets/creativecompat/patchouli_books/}.
  *
- * <p>Every page names a Patchouli flag: {@code tip_on_<id>} in the tip's family, {@code tip_off_<id>} under Disabled tips.
+ * <p>Every tip ({@link TipPage}) names a Patchouli flag: {@code tip_on_<id>} in the tip's family, {@code tip_off_<id>} under Disabled tips.
  * Both come from the loading screens' own check ({@link Tip}), so a tip about the Nether is in neither before the first
  * visit. Patchouli reads flags only while it loads a book, so a change loads the book again. An open book shows the
  * contents of its own load; it is opened again at the same place after every load, Patchouli's own ({@code /reload},
@@ -47,6 +47,7 @@ public final class TipBook {
 	private TipBook() {}
 
 	public static void register() {
+		TipPage.register();
 		// before Patchouli's first load of the session, which follows the first advancement packet
 		MinecraftForge.EVENT_BUS.addListener((ClientPlayerNetworkEvent.LoggingIn event) -> updateFlags());
 		MinecraftForge.EVENT_BUS.addListener(TipBook::onTick);

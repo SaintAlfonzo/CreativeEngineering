@@ -90,7 +90,10 @@ tips". The item is Patchouli's guide book with its blue book model, listed in JE
 - **Generator:** `tools/gen_tip_book.py` reads the shipped `tips.json` files, `version_filter.json` and
   [tip_families.csv](todo/leftovers_1_4_0/tip_families.csv), and writes `kubejs/assets/creativecompat/patchouli_books/`.
   A tip without a family stops it. Run it after any tip change; `check_all.py` (`tip_book`) fails until then.
-- **Flags:** every page has a Patchouli flag (`tip_on_<id>` in its family, `tip_off_<id>` under Disabled tips). Creative
+- **Pages:** as many whole tips as fit, one bullet each (owner, 2026-12-30). Creative Compat `client/TipPage.java` (page type
+  `creativecompat:tip`) measures them with the game's font when an entry is first looked at, since only the game knows which
+  tips show. Tips by mod is sorted by topic, with the topic in bold above its tips and again on each new page.
+- **Flags:** every tip has a Patchouli flag (`tip_on_<id>` in its family, `tip_off_<id>` under Disabled tips). Creative
   Compat `client/TipBook.java` sets them from the loading screens' own check, at login and then once a second, and loads
   the book again when one changed (config edits, first Nether or End visit, operator level). An open book is opened again
   at the same page after every load, Patchouli's own included.
@@ -206,7 +209,7 @@ Rows of scratch run r1229 ([README](../tools/scratch_query/batches/r1229/README.
 - [x] **LTP-63:** ([c_book_cans.qb](../tools/scratch_query/batches/r1229/c_book_cans.qb)) Book of Tips: a book, two lapis and a diamond on the two diagonals. Expected: one Patchouli guide book that carries the book's id; no recipe for the other two. *2026-12-29 scratch server PASSED (r1229).*
 - [x] **LTP-64:** ([c_book_cans.qb](../tools/scratch_query/batches/r1229/c_book_cans.qb)) Book of Tips in chests: 20% in libraries, 30% in librarian houses, 2% in dungeons, none elsewhere. Expected: 880 to 1119, 1370 to 1629 and 60 to 139 books; none in a mineshaft or a village smith. *2026-12-29 scratch server PASSED (r1229).*
 - [ ] **LTP-65:** ([k_book.qb](../tools/scratch_query/batches/r1229/k_book.qb)) Book of Tips in JEI: found by name, its recipe shown. Expected: one entry named Book of Tips, no raw key; LOOK: the recipe.
-- [ ] **LTP-66:** ([k_book.qb](../tools/scratch_query/batches/r1229/k_book.qb)) Book of Tips opened: landing page, a family, its pages; Nether tips only after the first visit. Expected: The Nether, The End and Disabled tips are not listed at first; after the visit The Nether is, The End is not; no crash; LOOK: the shots.
+- [ ] **LTP-66:** ([k_book.qb](../tools/scratch_query/batches/r1229/k_book.qb)) Book of Tips opened: landing page, a family, its pages with several whole tips each; Nether tips only after the first visit. Expected: The Nether, The End and Disabled tips are not listed at first; after the visit The Nether is, The End is not; no crash; LOOK: the shots.
 - [ ] **LTP-67:** ([k_book.qb](../tools/scratch_query/batches/r1229/k_book.qb)) A switch off: its tip moves to Disabled tips while the book is open; showDisabled off hides them. Expected: Disabled tips is listed within 4 seconds, with one entry, Off: Creative Compat; gone with showDisabled off; gone with the switch on; LOOK: the page.
 - [ ] **LTP-68:** ([k_book.qb](../tools/scratch_query/batches/r1229/k_book.qb)) F3+T and /reload with the book open on a page: the same page stays, with its text. Expected: the entry is still open after both; back leads to its category and to the landing page; LOOK: three equal shots.
 - [x] **LTP-69:** ([client.qb](../tools/scratch_query/batches/r1229_tips/client.qb)) An armor stand takes an item in each hand; a player's rope arrow hangs a rope. Expected: sword and shield on the stand; rope blocks at the wall. *2026-12-30 scratch client PASSED (r1229).*

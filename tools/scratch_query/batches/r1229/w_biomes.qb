@@ -74,6 +74,7 @@ waitlog Saved the game 300
 shell python3 "$INST/tools/scratch_query/batches/r1229/r1229_check.py" chunks river upgrade_aquatic:driftwood_log,upgrade_aquatic:driftwood,upgrade_aquatic:stripped_driftwood_log,upgrade_aquatic:stripped_driftwood 4 --box 1380 1180 2020 1820
 shell python3 "$INST/tools/scratch_query/batches/r1229/r1229_check.py" chunks beach upgrade_aquatic:driftwood_log,upgrade_aquatic:driftwood,upgrade_aquatic:stripped_driftwood_log,upgrade_aquatic:stripped_driftwood 4 --box 1380 1180 2020 1820
 look the two lines: chunks of 1000 beside the estimates 13 and 10; the beach count leaves the dry-land driftwood in
+# a world of beach only has few shores (2 of 1681 chunks on 2026-12-30): count beach chunks of an ordinary world instead
 reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found|no such bot|no such item)
 
 ## ST-348 | Witch villages on new swamp chunks leave the hills around them whole

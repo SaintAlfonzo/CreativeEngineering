@@ -77,3 +77,11 @@ Step 8 of [plan_1.4.0_leftovers.md](../plan_1.4.0_leftovers.md), authorized by t
 - BR-113 PASS, every marked block has its new speed; LTP-49 PASS, sawdust composts.
 - 01:59 boot Z: the server stops before "Done (" with Forge's line about `create_gravity` and Creative Atmosphere's reason; the copied jar is deleted.
 - 02:11 client (K3): LTP-66 to LTP-68 and CP-39 run clean. CMP-107: open views in four biomes, no seam seen; none found in the crimson forest.
+- 02:16 world generation (W1): both censuses in range, 0 false negatives. Then `r1229_check.py bunkers` force loaded 20 far-apart chunks at once and the 6 GB heap ran full: the workers
+  died and every later row waited on nothing. The server's flight recording shows 3.7 to 3.9 GB through both censuses, so no leak. BF-FIX: four chunks at a time.
+- 04:14 W1 again from ST-344 on the same world: ST-344, ST-213, HNH-109, CR-132 PASS. ST-345 PASS by reading (`execute if loaded` is not in 1.19.2; line removed).
+- 04:35 one-biome worlds (W2): CR-131, ST-348 PASS. WG-44: river 7.7 per 1000 chunks; the world of beach only has hardly any shore (1.2), beaches of the ordinary world W1 have
+  driftwood in 15 of 866 chunks (17 per 1000): PASS by reading.
+- Finding for `farming/wild-crops #27` (12,996 chunks, most of them ocean): wild rice stands 9 times where 100 were tried, so it is about as common as carrots and not four times as
+  common (its ruling); morel 4, inky cap 2 and the four mushroom colonies 3 to 6 plants in all of them, about 1 in 3000 chunks. Nothing was changed.
+- Owner notes on the pictures (L51, L52): Nether fog distances per biome and several tips a page; built and installed 05:08, CMP-107 and LTP-66 to LTP-68 run again.

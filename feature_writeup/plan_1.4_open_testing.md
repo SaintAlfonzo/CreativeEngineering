@@ -1,0 +1,65 @@
+<!-- SPDX-License-Identifier: GPL-3.0-only -->
+# 1.4 open testing plan (2026-12-30)
+
+**Type:** plan ([layout.md](todo/layout.md) type b) and the run doc index of its execution. Row status and row text stay
+in `todo.csv`.
+
+Rows: [rows.csv](todo/open_testing_1_4/rows.csv), a snapshot of 2026-12-30; step 1 rebuilds it. No open questions.
+Run rules: skill `scratch-test`. The run is authorized (T4) and starts when the start gate holds.
+
+## Scope
+
+Rows of versions `1.4.0` and `1.4.0+`, status `Testing`, with an `S` or `C` tier not yet `+`.
+
+| Count (snapshot) | Rows |
+|---|---|
+| All | 929 |
+| Open `S` (server) | 216; 132 name an existing batch test |
+| Open `C` (client) | 812; 668 name an existing batch test |
+| No batch test found | 193 |
+
+A row can be open in both tiers. A named batch test may be stale or cover only part of its row.
+
+Out: tiers `P` (play) and `T` (tuning), batch rows marked `@owner`, anything that needs a behavior or feature choice,
+rows not yet built.
+
+## Owner rulings
+
+| # | Item (owner's words) | Ruling | Date | Source |
+|---|---|---|---|---|
+| T1 | "build a plan to start executing the open and decision free 1.4.0+ testing after the build sessions work is complete" | Plan now, run after the leftovers build | 2026-12-30 | owner, coordinator session |
+| T2 | "1.4.0 and 1.4.0+" | Both versions, the 1.4.0 leftovers first | 2026-12-30 | owner, coordinator session |
+| T3 | "Server + checkable client" | All server tests; client tests a log or a clear pass rule can judge. Screenshots that need the owner are collected for one review | 2026-12-30 | owner, coordinator session |
+| T4 | "can you start an opus high effort execution of the test plan when the current agent says its done?" | The run is authorized: the coordinator session starts a fresh Opus agent at high effort once the leftovers session reports steps 8 and 9 done and the start gate holds | 2026-12-30 | owner, coordinator session |
+
+## Start gate
+
+All of these, checked before step 1:
+
+- [plan_1.4.0_leftovers.md](plan_1.4.0_leftovers.md) steps 8 and 9 are done and committed.
+- [RUNNER.md](testing/RUNNER.md) is `idle` and no game JVM is up (the update pipeline session shares the machine).
+- `python3 tools/jarstamp.py pending` lists nothing.
+- Dumps in `kubejs/exported` match the installed jars.
+
+## Order
+
+| Step | Rows | Who | Built | Run state | Blocker |
+|---|---|---|---|---|---|
+| 1 Select (offline) | Rebuild rows.csv. Tick tiers already passed in r1228b and r1229 but not written back. Mark each test: server, client with a text check, client screenshot only, stale, missing. `qrun.py lint`, `qrun.py dry`, `qprescreen.py`; record the time estimate here | `scratch-judge`, then `doc-pass` for ticks | no | - | start gate |
+| 2 Server, existing tests | Open `S` with a current test: cheapest first, then worldgen (fresh world per group) | runner | no | not run | step 1 |
+| 3 Server, missing tests | Write batch rows for open `S` without one, rehearse (`qrehearse.py`), run | `general-purpose` writes, runner runs | no | not run | step 2 |
+| 4 Client, existing tests | Open `C` with a text check; screenshot-only tests are skipped here | runner | no | not run | step 2 |
+| 5 Client, missing tests | Write rows only where a log or count can judge the result; the rest go to step 6's list | `general-purpose`, runner | no | not run | step 4 |
+| 6 Hand over | Verdicts to TODO rows, FAILs as rows, one list of what needs the owner (with image links), `check_all.py --docs` | runner, `doc-pass` | no | - | step 5 |
+
+## Step rules
+
+- One claim in RUNNER.md, one run doc per run (`testing/scratch_run_<date>.md`), results in `perf/runs/<run id>/`.
+- Product bugs are logged with a TODO row and are not fixed in-run (skill default 2). Test faults are fixed and rerun.
+- Commit at the end of each step, push to `agent_staging`.
+- Run it as `qrun.py drive` with `scratch_timer.py`, so a long queue needs no polling.
+- A step too long for one sitting stops at a row boundary; the run doc names what is left.
+
+## Running changes
+
+- 2026-12-30: plan written. Nothing run.
