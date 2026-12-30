@@ -1,0 +1,147 @@
+# SPDX-License-Identifier: GPL-3.0-only
+# Loading tips of 1.4.0 (interface #46, 2026-12-29): the tips only a client shows. One shared launch (full pack, void
+# capture world). Tooltips and JEI searches are read as text; the shots of the last two rows need a judge.
+# Own platforms at y 119, x 101200 to 101263, z 0 to 15.
+
+@@section 1
+@@title Loading tips: tooltips, JEI searches, beams, labels, messages
+@@family client/tooltips/interface
+@@feature loading_tips
+@@phase client
+@@date 2026-12-29
+@@reviewed 2026-12-29
+@@jars creativeatmosphere creativecommon creativecompat creativedelight creativelabels creativedevtools
+@@sources feature_writeup/loading_tips.md
+@@code kubejs/assets/creativetips
+
+## LTP-60 | Tooltips and JEI searches that tips describe
+@group client
+@client true
+@commands JEI searches for wheat seeds, the calendar and an iron hoe with the tooltip read as text; the search signs @ # $ ^ and minus
+@pass the seed names a season; the calendar names the date and the next season; the hoe names its harvest area; every search with a sign finds something, ^red with @create finds only Create items, with -@create none
+@fails Creative Atmosphere crop tooltip, the calendar tooltip, Creative Delight harvest line; the prefix settings in config/jei/
+@from interface #46; tips creativeatmosphere:a_seeds_tooltip_names_its_fertile_season creativeatmosphere:hover_over_a_calendar_to_see_the_date_the creativedelight:right_click_ripe_crops_to_harvest_and OT-210 OT-211
+do [{"screen": "close"}, {"wait": 3}]
+do {"macro": "clean_shot"}
+do {"wait": "jei"}
+do {"screen": "inventory"}
+do {"wait": 10}
+do [{"jei_search": "wheat seeds", "expect": "minecraft:wheat_seeds"}, {"wait": 10}, {"hover": {"jei": "minecraft:wheat_seeds"}}, {"wait": 5}, {"tooltip_text": "jei", "expect": "(?i)(spring|summer|autumn|winter)"}]
+shot tip_seeds hover=jei:minecraft:wheat_seeds
+do [{"jei_search": "calendar", "expect": "sereneseasons:calendar"}, {"wait": 10}, {"hover": {"jei": "sereneseasons:calendar"}}, {"wait": 5}, {"tooltip_text": "jei", "expect": "(?i)(spring|summer|autumn|winter)"}]
+shot tip_calendar hover=jei:sereneseasons:calendar
+do [{"jei_search": "iron hoe", "expect": "minecraft:iron_hoe"}, {"wait": 10}, {"hover": {"jei": "minecraft:iron_hoe"}}, {"wait": 5}, {"tooltip_text": "jei", "expect": "(?i)harvest"}]
+shot tip_hoe hover=jei:minecraft:iron_hoe
+do {"jei_search": "@create", "expect": "create:"}
+do {"jei_search": "#harvest", "expect": "n [1-9]"}
+do {"jei_search": "$logs", "expect": "n [1-9]"}
+do {"jei_search": "^red", "expect": "n [1-9]"}
+shot jei_red
+do {"jei_search": "@create ^red", "expect": "create", "reject": " minecraft:"}
+shot jei_create_red
+do {"jei_search": "^red -@create", "expect": "n [1-9]", "reject": " create:"}
+do {"jei_search": ""}
+look tip_calendar: the date, the next season and the days until it; tip_hoe: the area stands first; jei_red: the items are mostly red
+do [{"screen": "close"}, {"wait": 5}]
+do {"macro": "clean_shot_end"}
+reject (Unknown (item|block|block type|entity|or incomplete command)|Incorrect argument for command|That position is not loaded|No player was found)
+
+## LTP-61 | Looks: beacon beam through corundum and tinted glass, the Silk Touch line, a glint in another color
+@group client
+@client true
+@commands three beacons on iron: free, with a red corundum cluster above, with tinted glass above; WTHIT on glass; two enchanted swords in item frames, one with a red rune
+@pass LOOK: see the look lines
+@fails quark corundum and tinted glass beam rules, WTHIT needs_silk_touch tag, quark color runes (rune NBT of the sword: quark:RuneColor)
+@from interface #46; tips creativecompat:some_blocks_drop_nothing_or_something_else creativecompat:corundum_clusters_bend_and_tint_beacon_beams creativemagic:combine_enchanted_gear_with_a_color_rune
+do [{"screen": "close"}, {"wait": 3}]
+do {"macro": "clean_shot"}
+do {"wait": "jei"}
+> time set midnight
+> forceload add 101200 0 101231 15
+do {"wait": 20}
+> fill 101200 119 0 101231 119 15 minecraft:stone
+> fill 101200 120 0 101231 135 15 minecraft:air
+> fill 101203 119 9 101205 119 11 minecraft:iron_block
+> fill 101211 119 9 101213 119 11 minecraft:iron_block
+> fill 101219 119 9 101221 119 11 minecraft:iron_block
+> setblock 101204 120 10 minecraft:beacon
+> setblock 101212 120 10 minecraft:beacon
+> setblock 101220 120 10 minecraft:beacon
+> setblock 101212 124 10 quark:red_corundum_cluster[facing=east]
+> setblock 101220 124 10 minecraft:tinted_glass
+> tp @s 101212.5 120 1.5 0 0
+do {"wait": "chunks"}
+do {"wait": 120}
+do {"look": {"from": "101212.5 122.0 -8.0", "at": "101212.5 126.0 10.5"}}
+do {"wait": 20}
+shot beams hide=hand,crosshair
+> time set noon
+> setblock 101206 121 4 minecraft:glass
+> setblock 101210 120 4 minecraft:stone
+> setblock 101210 121 4 minecraft:stone
+> summon minecraft:item_frame 101210 121 3 {Facing:2b,Item:{id:"minecraft:diamond_sword",Count:1b,tag:{Enchantments:[{id:"minecraft:sharpness",lvl:1s}]}}}
+> setblock 101212 121 4 minecraft:stone
+> summon minecraft:item_frame 101212 121 3 {Facing:2b,Item:{id:"minecraft:diamond_sword",Count:1b,tag:{Enchantments:[{id:"minecraft:sharpness",lvl:1s}],"quark:RuneAttached":1b,"quark:RuneColor":{id:"quark:red_rune",Count:1b}}}}
+do {"look": {"from": "101206.5 121.65 1.5", "at": "101206.5 121.5 4.5"}}
+do {"wait": 20}
+do {"target": true, "expect": "block minecraft:glass"}
+shot wthit_glass
+do {"look": {"from": "101211.5 121.65 1.0", "at": "101211.5 121.5 4.0"}}
+do {"wait": 20}
+shot glint hide=hand,crosshair
+> kill @e[type=minecraft:item_frame,x=101200,y=118,z=0,dx=32,dy=10,dz=16]
+> fill 101200 119 0 101231 135 15 minecraft:air
+> forceload remove 101200 0 101231 15
+look beams: the middle beam bends sideways at the cluster and is red after it, the right one is fainter above the glass, the left one is plain
+look wthit_glass: the tooltip says that glass needs Silk Touch (or what it drops); glint: the right sword shines red, the left purple
+do [{"screen": "close"}, {"wait": 5}]
+do {"macro": "clean_shot_end"}
+reject (Unknown (item|block|block type|entity|or incomplete command)|Incorrect argument for command|That position is not loaded|No player was found)
+
+## LTP-62 | Messages: globe, altimeter, speaker block, label with an item, sticky note, message arrow
+@group client
+@client true
+@commands right-clicks on a globe and an altimeter; a speaker block powered beside the player; labels and notes placed with their items; a renamed message arrow stuck in a wall
+@pass the chat or the line above the hotbar gives X and Z, then the height; the speaker text is in chat; LOOK for the rest
+@fails supplementaries globe, altimeter, speaker_block; creativelabels
+@from interface #46; tips creativecompat:right_click_a_globe_to_read_your_x_and_z creativeengineering:power_a_speaker_block_with_redstone_to creativelabels:sneak_and_right_click_a_placed_label_with creativelabels:sticky_notes_keep_their_text_when_you_pick creativeequipment:rename_a_message_arrow_and_fire_it_your
+do [{"screen": "close"}, {"wait": 3}]
+do {"macro": "clean_shot"}
+do {"wait": "jei"}
+> time set noon
+> forceload add 101232 0 101263 15
+do {"wait": 20}
+> fill 101232 119 0 101263 119 15 minecraft:stone
+> fill 101232 120 0 101263 127 15 minecraft:air
+> tp @s 101240.5 120 1.5 0 0
+do {"wait": "chunks"}
+> setblock 101240 120 4 supplementaries:globe[facing=north]
+do [{"look": {"from": "101240.5 121.65 1.8", "at": "101240.5 120.4 4.5"}}, {"wait": 10}, {"target": true, "expect": "block supplementaries:globe"}, {"use": "block"}, {"wait": 8}]
+shot globe
+> item replace entity @s weapon.mainhand with supplementaries:altimeter
+do [{"wait": 10}, {"look": {"from": "101244.5 121.65 1.8", "at": "101244.5 126.0 9.5"}}, {"wait": 5}, {"use": true}, {"wait": 8}]
+shot altimeter
+> item replace entity @s weapon.mainhand with minecraft:air
+> setblock 101248 120 4 supplementaries:speaker_block[facing=north]{Message:"ltp speaker text",Mode:0,Volume:32.0d,CustomName:'{"text":"LTP"}'}
+> setblock 101248 120 5 minecraft:redstone_block
+waitlog \[CHAT\].*ltp speaker text 20
+> fill 101252 120 6 101258 123 6 minecraft:oak_planks
+> setblock 101253 121 5 minecraft:chest[facing=north]
+> tp @s 101253.5 120 2.5 0 0
+> item replace entity @s weapon.mainhand with creativelabels:label 4
+do [{"wait": 10}, {"look": {"from": "101256.5 121.65 3.0", "at": "101256.5 121.5 6.0"}}, {"wait": 5}, {"use": "block"}, {"wait": 10}]
+> item replace entity @s weapon.mainhand with creativelabels:sticky_note 4
+do [{"wait": 10}, {"look": {"from": "101255.5 121.65 3.0", "at": "101255.5 122.5 6.0"}}, {"wait": 5}, {"use": "block"}, {"wait": 10}, {"screen": "close"}, {"wait": 5}]
+shot labels
+> summon nock_enough_arrows:message_arrow 101257.5 122.5 5.9 {inGround:1b,NoGravity:1b,CustomName:'{"text":"hello ltp"}',CustomNameVisible:1b}
+do {"wait": 20}
+shot message_arrow
+> kill @e[type=!minecraft:player,x=101232,y=118,z=0,dx=32,dy=12,dz=16]
+> clear @s
+> fill 101232 119 0 101263 127 15 minecraft:air
+> forceload remove 101232 0 101263 15
+look globe: X 101240 and Z near 2 are shown; altimeter: a height near 120; labels: a label and a sticky note on the planks; message_arrow: `hello ltp` is shown beside the arrow
+look sneak + use with an item on the label, glow ink and the note's writer line are left to live play (they need a sneaking client click)
+do [{"screen": "close"}, {"wait": 5}]
+do {"macro": "clean_shot_end"}
+reject (Unknown (item|block|block type|entity|or incomplete command)|Incorrect argument for command|That position is not loaded|No player was found)

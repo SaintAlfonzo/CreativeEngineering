@@ -1,0 +1,211 @@
+# SPDX-License-Identifier: GPL-3.0-only
+# Loading tips of 1.4.0 (interface #46, 2026-12-29): recipes, tags, brewing, loot and fuel that tips state. Group A superflat, no player.
+# Which tip each row checks, and the tips that need no row: feature_writeup/todo/leftovers_1_4_0/tip_tests.csv.
+
+@@section 1
+@@title Loading tips: recipes, tags, brewing, loot, fuel
+@@family server/data/tech
+@@feature loading_tips
+@@phase server
+@@date 2026-12-29
+@@reviewed 2026-12-29
+@@prep difficulty=normal spawn-monsters=true spawn-animals=true spawn-npcs=true
+@@jars creativecommon creativedelight creativeengineering creativeequipment creativebrewing creativedevtools
+@@sources feature_writeup/loading_tips.md
+@@code kubejs/data kubejs/assets/creativetips
+
+## LTP-21 | Recipes that the Engineering and Equipment tips state
+@group A
+@commands `/cdevtest rdetail`, `makes`, `uses`, `tag` for the crafter, filters, brass hand, netherite shard, solder, cinder flour, felsic and dragon gear, elytra copy
+@pass crafters take gold plates and no brass; filters, nozzle and sleeping bag take Tough Fabric; netherite shards come from crushing only; copper and lead wire are solder; cinder flour has filling recipes; the dragon sword starts from the felsic one; elytra and dragon scale give an elytra; the brass hand takes gold plates in the grid and at the workbench
+@fails the recipe script of the id in the failed line; the tip text when the recipe is meant
+@from interface #46; tips creativeengineering:program_a_precision_sawblade_in_an creativeengineering:soak_sawdust_in_creosote_oil_with_a_spout creativeengineering:tough_fabric_works_in_place_of_wool_in creativeengineering:mechanical_crafters_need_gold_not_brass creativeengineering:netherite_shards_cant_be_crafted_by_hand creativeengineering:cinder_flour_is_a_volatile_reagent_the creativeengineering:copper_or_lead_wire_works_as_solder_in_the CT-281 creativeequipment:felsic_gear_can_be_bound_to_dragon_scale creativeequipment:craft_an_elytra_with_a_dragon_scale_to_get
+@code kubejs/data/creativeengineering kubejs/data/creativeequipment
+pace 0.4
+> say LTP-21 begin
+> cdevtest rdetail creativeengineering:shaped/forge_ingots_gold_to_2_mechanical_crafter_by_shaped
+> cdevtest makes create:mechanical_crafter
+> cdevtest rdetail create:crafting/kinetics/brass_hand
+> cdevtest rdetail creativeengineering:blueprint/components/3_plate_gold_to_1_brass_hand_by_components
+> cdevtest makes create:brass_hand
+> cdevtest uses immersiveengineering:hemp_fabric
+> cdevtest makes create_crush_everything:netherite_shard
+> cdevtest tag item immersiveengineering:circuits/solder
+> cdevtest uses create:cinder_flour
+> cdevtest uses creativeengineering:precision_sawblade
+> cdevtest makes creativeengineering:precision_sawblade
+> cdevtest makes creativeengineering:creosote_soaked_sawdust
+> cdevtest uses creativeengineering:creosote_soaked_sawdust
+> cdevtest makes dragonloot:dragon_sword
+> cdevtest rdetail creativeequipment:createsequencedassembly/dragon_sword_sequenced_assembly
+> cdevtest rdetail creativeequipment:elytraduplication/dragon_scale_elytra
+> cdevtest uses dragonloot:dragon_scale
+sleep 2
+expect verb=rdetail id=creativeengineering:shaped/forge_ingots_gold_to_2_mechanical_crafter_by_shaped \S+ result=create:mechanical_crafter\*2 ingredients=\S*gold
+reject verb=rdetail id=creativeengineering:shaped/forge_ingots_gold_to_2_mechanical_crafter_by_shaped .*brass
+expect verb=rdetail id=create:crafting/kinetics/brass_hand .*gold
+reject verb=rdetail id=create:crafting/kinetics/brass_hand .*(plate_brass|brass_sheet)
+expect verb=makes id=creativeengineering:blueprint/components/3_plate_gold_to_1_brass_hand_by_components
+expect verb=uses id=create:crafting/kinetics/filter\s
+expect verb=uses id=create:crafting/kinetics/attribute_filter\s
+expect verb=uses id=create:crafting/kinetics/nozzle\s
+expect verb=uses id=comforts:sleeping_bag_\S+\s
+expect verb=makes id=\S+ result=create_crush_everything:netherite_shard\S* serializer=create:crushing
+reject verb=makes id=\S+ result=create_crush_everything:netherite_shard\S* serializer=minecraft:
+expect verb=tag kind=item tag=immersiveengineering:circuits/solder n=\d+ ids=(?=\S*copper)(?=\S*lead)
+expect verb=uses id=creativeengineering:createfilling/cinder_redstone_filling\s
+expect verb=uses id=creativeengineering:createfilling/cinder_glowstone_filling\s
+expect verb=makes id=creativeengineering:blueprint/precision_sawblades/precision_sawblade_\S+ .*serializer=immersiveengineering:blueprint
+expect verb=makes id=\S+ result=creativeengineering:creosote_soaked_sawdust\S* serializer=create:filling
+expect verb=makes id=\S+ result=creativeengineering:creosote_soaked_sawdust\S* serializer=immersiveengineering:bottling_machine
+expect verb=uses id=creativeengineering:shapeless/wood_pellets_manual_only\s
+expect verb=rdetail id=creativeequipment:createsequencedassembly/dragon_sword_sequenced_assembly part=start value=\S*felsic
+expect verb=rdetail id=creativeequipment:elytraduplication/dragon_scale_elytra .*elytra
+look the brass hand line lists andesite alloy; the netherite shard line lists nothing but crushing; the last rdetail names dragon scale and elytra
+reject (\[cdevtest\] .*(done=0|error=|placed=false)|Unknown (item|block|block type|entity|or incomplete command)|Incorrect argument for command|That position is not loaded|No player was found|no such bot|no such item)
+
+## LTP-22 | Potions and other vanilla recipes that tips state
+@group A
+@commands `/cdevtest potion`, `makes`, `item` for Slow Falling, Regeneration, magma cream, Wrappist shards, the recovery compass and scrap
+@pass phantom membrane gives Slow Falling, a ghast tear Regeneration, magma cream the potion now shown as Fire Immunity, a Wrappist shard in a thick potion Long Reach; echo shards make the recovery compass; ancient debris smelts into scrap
+@fails effect swaps of Creative Common (a potion id left out), creativebrewing long_reach; a removed vanilla recipe
+@from interface #46; tips OT-171 OT-200 OT-201 creativeworldgen:wrappist_geodes_grow_in_the_outer_end_the OT-135 OT-194 OT-195 OT-203
+@family server/data/effects
+pace 0.4
+> say LTP-22 begin
+> cdevtest potion minecraft:awkward minecraft:phantom_membrane
+> cdevtest potion minecraft:awkward minecraft:ghast_tear
+> cdevtest potion minecraft:awkward minecraft:magma_cream
+> cdevtest potion minecraft:thick geode:wrappist_shard
+> cdevtest makes minecraft:recovery_compass
+> cdevtest makes minecraft:netherite_scrap
+> cdevtest makes minecraft:lodestone
+> cdevtest makes minecraft:respawn_anchor
+sleep 2
+expect verb=potion potion=minecraft:awkward ingredient=minecraft:phantom_membrane output=.*slow_falling
+expect verb=potion potion=minecraft:awkward ingredient=minecraft:ghast_tear output=.*regeneration
+expect verb=potion potion=minecraft:awkward ingredient=minecraft:magma_cream output=.*(fire_resistance|fire_immunity)
+expect verb=potion potion=minecraft:thick ingredient=geode:wrappist_shard output=.*long_reach
+expect verb=makes id=\S+ result=minecraft:recovery_compass
+expect verb=makes id=\S+ result=minecraft:netherite_scrap\S* serializer=minecraft:(blasting|smelting)
+expect verb=makes id=\S+ result=minecraft:lodestone
+expect verb=makes id=\S+ result=minecraft:respawn_anchor
+reject (\[cdevtest\] .*(done=0|error=|placed=false)|Unknown (item|block|block type|entity|or incomplete command)|Incorrect argument for command|That position is not loaded|No player was found|no such bot|no such item)
+
+## LTP-23 | Block and mob drops that tips state
+@group A
+@commands `/cdevtest loot` of ores, debris, gilded blackstone, and amethyst; `/cdevtest kill` of cows, pigs, chickens and sheep on fire, salmon and an Elder Guardian with a knife
+@pass Fortune III multiplies all nine ores and ancient debris; budding amethyst drops nothing with Silk Touch; nether gold ore gives nuggets; animals on fire give cooked meat only; a sheep gives no wool; a knife gives salmon caviar and an Elder Guardian its slab and eye
+@fails loot modifiers of quark, creativecommon and creativedelight; the loot table of the block or mob in the failed line
+@from interface #46; tips OT-008 OT-017 OT-020 OT-121 OT-186 CT-271 CT-272
+@family server/data/loot
+pace 0.4
+> forceload add 310016 42000 310047 42031
+sleep 2
+> say LTP-23 begin
+> cdevtest place 310020 -60 42004 minecraft:coal_ore
+> cdevtest place 310021 -60 42004 minecraft:copper_ore
+> cdevtest place 310022 -60 42004 minecraft:iron_ore
+> cdevtest place 310023 -60 42004 minecraft:gold_ore
+> cdevtest place 310024 -60 42004 minecraft:redstone_ore
+> cdevtest place 310025 -60 42004 minecraft:lapis_ore
+> cdevtest place 310026 -60 42004 minecraft:diamond_ore
+> cdevtest place 310027 -60 42004 minecraft:emerald_ore
+> cdevtest place 310028 -60 42004 minecraft:nether_quartz_ore
+> cdevtest place 310029 -60 42004 minecraft:ancient_debris
+> cdevtest place 310030 -60 42004 minecraft:nether_gold_ore
+> cdevtest place 310031 -60 42004 minecraft:gilded_blackstone
+> cdevtest place 310032 -60 42004 minecraft:amethyst_cluster
+> cdevtest place 310033 -60 42004 minecraft:budding_amethyst
+> cdevtest loot 310020 -60 42004 tool=minecraft:netherite_pickaxe rolls=200
+> cdevtest loot 310020 -60 42004 tool=minecraft:netherite_pickaxe{Enchantments:[{id:'minecraft:fortune',lvl:3s}]} rolls=200
+> cdevtest loot 310021 -60 42004 tool=minecraft:netherite_pickaxe rolls=200
+> cdevtest loot 310021 -60 42004 tool=minecraft:netherite_pickaxe{Enchantments:[{id:'minecraft:fortune',lvl:3s}]} rolls=200
+> cdevtest loot 310022 -60 42004 tool=minecraft:netherite_pickaxe rolls=200
+> cdevtest loot 310022 -60 42004 tool=minecraft:netherite_pickaxe{Enchantments:[{id:'minecraft:fortune',lvl:3s}]} rolls=200
+> cdevtest loot 310023 -60 42004 tool=minecraft:netherite_pickaxe rolls=200
+> cdevtest loot 310023 -60 42004 tool=minecraft:netherite_pickaxe{Enchantments:[{id:'minecraft:fortune',lvl:3s}]} rolls=200
+> cdevtest loot 310024 -60 42004 tool=minecraft:netherite_pickaxe rolls=200
+> cdevtest loot 310024 -60 42004 tool=minecraft:netherite_pickaxe{Enchantments:[{id:'minecraft:fortune',lvl:3s}]} rolls=200
+> cdevtest loot 310025 -60 42004 tool=minecraft:netherite_pickaxe rolls=200
+> cdevtest loot 310025 -60 42004 tool=minecraft:netherite_pickaxe{Enchantments:[{id:'minecraft:fortune',lvl:3s}]} rolls=200
+> cdevtest loot 310026 -60 42004 tool=minecraft:netherite_pickaxe rolls=200
+> cdevtest loot 310026 -60 42004 tool=minecraft:netherite_pickaxe{Enchantments:[{id:'minecraft:fortune',lvl:3s}]} rolls=200
+> cdevtest loot 310027 -60 42004 tool=minecraft:netherite_pickaxe rolls=200
+> cdevtest loot 310027 -60 42004 tool=minecraft:netherite_pickaxe{Enchantments:[{id:'minecraft:fortune',lvl:3s}]} rolls=200
+> cdevtest loot 310028 -60 42004 tool=minecraft:netherite_pickaxe rolls=200
+> cdevtest loot 310028 -60 42004 tool=minecraft:netherite_pickaxe{Enchantments:[{id:'minecraft:fortune',lvl:3s}]} rolls=200
+> cdevtest loot 310029 -60 42004 tool=minecraft:netherite_pickaxe rolls=200
+> cdevtest loot 310029 -60 42004 tool=minecraft:netherite_pickaxe{Enchantments:[{id:'minecraft:fortune',lvl:3s}]} rolls=200
+shell python3 -I "$INST/tools/scratch_query/batches/r1229_tips/ltp_check.py" LTP-23 'verb=loot .*(?:coal|raw_copper|raw_iron|raw_gold|redstone|lapis_lazuli|diamond|emerald|quartz|ancient_debris|scrap)[a-z_]*:(\d+)' 'len(v)==20 and all(b>a*1.3 for a,b in zip(v[0::2],v[1::2]))'
+> cdevtest loot 310030 -60 42004 tool=minecraft:netherite_pickaxe rolls=20
+> cdevtest loot 310031 -60 42004 tool=minecraft:netherite_pickaxe rolls=200
+> cdevtest loot 310032 -60 42004 tool=minecraft:netherite_pickaxe rolls=20
+> cdevtest loot 310033 -60 42004 tool=minecraft:netherite_pickaxe{Enchantments:[{id:'minecraft:silk_touch',lvl:1s}]} rolls=20
+expect verb=loot state="?minecraft:nether_gold_ore.*drops=\S*minecraft:gold_nugget:
+expect verb=loot state="?minecraft:gilded_blackstone.*drops=\S*minecraft:gold_nugget:
+expect verb=loot state="?minecraft:amethyst_cluster.*drops=\S*minecraft:amethyst_shard:80\b
+reject verb=loot state="?minecraft:budding_amethyst.*drops=\S*budding
+> cdevtest kill 310024 -60 42016 minecraft:cow n=10 fire
+> cdevtest kill 310024 -60 42016 minecraft:pig n=10 fire
+> cdevtest kill 310024 -60 42016 minecraft:chicken n=10 fire
+> cdevtest kill 310024 -60 42016 minecraft:sheep n=10 fire
+> cdevtest kill 310024 -60 42016 minecraft:sheep n=20
+> cdevtest kill 310024 -60 42016 minecraft:salmon n=60 held=farmersdelight:iron_knife
+> cdevtest kill 310024 -60 42016 minecraft:elder_guardian n=3 held=farmersdelight:iron_knife
+expect verb=kill drops=\S*minecraft:cooked_beef:
+expect verb=kill drops=\S*minecraft:cooked_porkchop:
+expect verb=kill drops=\S*minecraft:cooked_chicken:
+expect verb=kill drops=\S*minecraft:cooked_mutton:
+expect verb=kill drops=\S*(roe|caviar)
+expect verb=kill drops=(?=\S*elder_guardian_slab)(?=\S*elder_guardian_eye)
+reject verb=kill drops=\S*_wool
+reject verb=kill drops=\S*minecraft:(beef|porkchop):
+> kill @e[type=!minecraft:player,x=310016,y=-64,z=42000,dx=31,dy=40,dz=31]
+> fill 310016 -60 42000 310047 -50 42031 minecraft:air
+reject (\[cdevtest\] .*(done=0|error=|placed=false)|Unknown (item|block|block type|entity|or incomplete command)|Incorrect argument for command|That position is not loaded|No player was found|no such bot|no such item)
+
+## LTP-24 | Fuel values: coal block 80 items, dried kelp block 20, bamboo a quarter, lava 100; smoker and blast furnace twice as fast
+@group A
+@commands furnaces lit with one fuel each and `BurnTime` read; 5 bamboo with 4 raw iron, warped 1200 ticks; `CookTimeTotal` of a smoker and a blast furnace
+@pass BurnTime just under 16000, 4000 and 20000; one iron ingot from 5 bamboo (one quarter each, the rest burns with nothing done); cook time 100 against 200
+@fails a fuel value changed by a mod or a KubeJS fuel event
+@from interface #46; tips OT-206 OT-093 OT-026
+pace 0.4
+> forceload add 310064 42000 310095 42031
+sleep 2
+> say LTP-24 begin
+> setblock 310068 -60 42004 minecraft:furnace
+> setblock 310070 -60 42004 minecraft:furnace
+> setblock 310072 -60 42004 minecraft:furnace
+> setblock 310074 -60 42004 minecraft:furnace
+> setblock 310076 -60 42004 minecraft:smoker
+> setblock 310078 -60 42004 minecraft:blast_furnace
+> item replace block 310068 -60 42004 container.0 with minecraft:raw_iron 64
+> item replace block 310068 -60 42004 container.1 with minecraft:coal_block 1
+> item replace block 310070 -60 42004 container.0 with minecraft:raw_iron 64
+> item replace block 310070 -60 42004 container.1 with minecraft:dried_kelp_block 1
+> item replace block 310072 -60 42004 container.0 with minecraft:raw_iron 64
+> item replace block 310072 -60 42004 container.1 with minecraft:lava_bucket 1
+> item replace block 310074 -60 42004 container.1 with minecraft:bamboo 5
+> item replace block 310074 -60 42004 container.0 with minecraft:raw_iron 4
+> item replace block 310076 -60 42004 container.0 with minecraft:beef 4
+> item replace block 310076 -60 42004 container.1 with minecraft:coal 1
+> item replace block 310078 -60 42004 container.0 with minecraft:raw_iron 4
+> item replace block 310078 -60 42004 container.1 with minecraft:coal 1
+sleep 1
+> data get block 310068 -60 42004 BurnTime
+> data get block 310070 -60 42004 BurnTime
+> data get block 310072 -60 42004 BurnTime
+> data get block 310074 -60 42004 CookTimeTotal
+> data get block 310076 -60 42004 CookTimeTotal
+> data get block 310078 -60 42004 CookTimeTotal
+shell python3 -I "$INST/tools/scratch_query/batches/r1229_tips/ltp_check.py" LTP-24 'has the following block data: (\d+)s?$' 'len(v)==6 and 15600<=v[0]<=16000 and 3600<=v[1]<=4000 and 19600<=v[2]<=20000 and v[3:]==[200,100,100]'
+> cdevtest tickwarp 600
+waitlog verb=tickwarp end=done 120
+> data get block 310074 -60 42004 Items
+expect block data: .*Count: 1b[^}]*minecraft:iron_ingot|block data: .*minecraft:iron_ingot[^}]*Count: 1b
+reject block data: .*minecraft:bamboo
+> kill @e[type=!minecraft:player,x=310064,y=-64,z=42000,dx=31,dy=40,dz=31]
+> fill 310064 -60 42000 310095 -50 42031 minecraft:air
+reject (\[cdevtest\] .*(done=0|error=|placed=false)|Unknown (item|block|block type|entity|or incomplete command)|Incorrect argument for command|That position is not loaded|No player was found|no such bot|no such item)

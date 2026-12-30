@@ -1,0 +1,1841 @@
+# SPDX-License-Identifier: GPL-3.0-only
+# Loading tips of 1.4.0 (interface #46, 2026-12-29): tips whose behavior no earlier test proves, played on the superflat with bots. Same boot as a_data.qb.
+# Every row brings its own chunks and bots and clears them; ltp_check.py reads values that must be compared.
+# Which tip each row checks, and the tips that need no row: feature_writeup/todo/leftovers_1_4_0/tip_tests.csv.
+
+@@section 2
+@@title Loading tips: behavior on a server
+@@family server/blocks/gameplay
+@@feature loading_tips
+@@phase server
+@@date 2026-12-29
+@@reviewed 2026-12-29
+@@prep difficulty=normal spawn-monsters=true spawn-animals=true spawn-npcs=true
+@@jars creativecommon creativecompat creativedelight creativeequipment creativebrewing creativedevtools cdevperfbot
+@@sources feature_writeup/loading_tips.md
+@@code kubejs/assets/creativetips
+
+## LTP-25 | Pigs take golden carrots; a poisonous potato keeps a baby pig small
+@group A
+@commands a bot feeds a grown pig a carrot, another a golden carrot; it gives one piglet up to 45 poisonous potatoes
+@pass both pigs are in love (`InLove` above 0); the piglet carries the poison potato mark
+@fails golden carrot refused: the breeding list of pigs (tip 015 is then false); no mark: Quark Poison Potato Usage
+@from interface #46; tips OT-015 creativecompat:a_poisonous_potato_has_a_1_in_10_chance_to
+@family server/entities/mobs
+@odds 0.1 45
+pace 0.4
+> forceload add 310112 42000 310143 42031
+sleep 2
+> say LTP-25 begin
+> pbot spawn l53 310120.5 -60 42008.5 minecraft:overworld survival
+waitlog \[starter-kit\] .* kit given to l53 30
+> clear l53
+> effect clear l53
+> pbot pickup l53 off
+> summon minecraft:pig 310120.5 -60 42010.5 {NoAI:1b,PersistenceRequired:1b,Tags:["l53a"]}
+> summon minecraft:pig 310123.5 -60 42008.5 {NoAI:1b,PersistenceRequired:1b,Tags:["l53b"]}
+> summon minecraft:pig 310117.5 -60 42008.5 {NoAI:1b,PersistenceRequired:1b,Age:-24000,Tags:["l53c"]}
+> pbot inv l53 select 0
+> pbot inv l53 set 0 minecraft:carrot 1
+> pbot interact l53 @e[tag=l53a,limit=1]
+> pbot inv l53 set 0 minecraft:golden_carrot 1
+> pbot interact l53 @e[tag=l53b,limit=1]
+> data get entity @e[tag=l53a,limit=1] InLove
+> data get entity @e[tag=l53b,limit=1] InLove
+shell python3 -I "$INST/tools/scratch_query/batches/r1229_tips/ltp_check.py" LTP-25 'following entity data: (\d+)$' 'len(v)==2 and v[0]>0 and v[1]>0'
+> pbot inv l53 set 0 minecraft:poisonous_potato 45
+repeat 45
+> pbot interact l53 @e[tag=l53c,limit=1]
+end
+> data get entity @e[tag=l53c,limit=1] ForgeData
+expect following entity data: .*poison_potato_applied
+> pbot remove l53
+> kill @e[type=!minecraft:player,x=310112,y=-64,z=42000,dx=31,dy=40,dz=31]
+> fill 310112 -60 42000 310143 -50 42031 minecraft:air
+reject (\[cdevtest\] .*(done=0|error=|placed=false)|Unknown (item|block|block type|entity|or incomplete command)|Incorrect argument for command|That position is not loaded|No player was found|no such bot|no such item)
+
+## LTP-26 | Horses: sugar cubes give 30 s of speed, a rotten apple and a sinister carrot turn them; a sugar block melts in water
+@group A
+@commands a bot uses a sugar cube on one tame horse, a rotten apple on a second, a sinister carrot on a zombie horse; a block of sugar cubes beside water
+@pass the first horse has Speed for about 600 ticks; the others are a zombie horse and a skeleton horse; the sugar block beside water is gone, the dry one stays
+@fails supplementaries sugar config; Domestication Innovation horse conversion (it may take a few seconds: look at the entity lines)
+@from interface #46; tips creativecompat:a_rotten_apple_turns_a_horse_into_a_zombie CT-280
+@family server/entities/mobs
+pace 0.4
+> forceload add 310160 42000 310191 42031
+sleep 2
+> say LTP-26 begin
+> pbot spawn l278 310168.5 -60 42008.5 minecraft:overworld survival
+waitlog \[starter-kit\] .* kit given to l278 30
+> clear l278
+> effect clear l278
+> pbot pickup l278 off
+> summon minecraft:horse 310168.5 -60 42011.5 {NoAI:1b,Tame:1b,PersistenceRequired:1b,Tags:["l278a"]}
+> summon minecraft:horse 310172.5 -60 42008.5 {NoAI:1b,Tame:1b,PersistenceRequired:1b,Tags:["l278b"]}
+> summon minecraft:zombie_horse 310164.5 -60 42008.5 {NoAI:1b,Tame:1b,PersistenceRequired:1b,Tags:["l278c"]}
+> pbot inv l278 select 0
+> pbot inv l278 set 0 supplementaries:sugar_cube 4
+> pbot interact l278 @e[tag=l278a,limit=1]
+> data get entity @e[tag=l278a,limit=1] ActiveEffects
+expect following entity data: .*minecraft:speed
+shell python3 -I "$INST/tools/scratch_query/batches/r1229_tips/ltp_check.py" LTP-26 'Duration: (\d+)' 'any(500<=n<=600 for n in v)'
+> pbot inv l278 set 0 domesticationinnovation:rotten_apple 4
+> pbot interact l278 @e[tag=l278b,limit=1]
+> pbot inv l278 set 0 domesticationinnovation:sinister_carrot 4
+> pbot interact l278 @e[tag=l278c,limit=1]
+sleep 15
+> cdevtest entities 310172 -60 42008 2
+> cdevtest entities 310164 -60 42008 2
+expect verb=entities type=minecraft:zombie_horse .*x=310172
+expect verb=entities type=minecraft:skeleton_horse .*x=310164
+> fill 310180 -61 42020 310182 -61 42022 minecraft:stone
+> setblock 310181 -61 42021 minecraft:water
+> setblock 310181 -60 42021 supplementaries:sugar_cube
+> setblock 310186 -60 42026 supplementaries:sugar_cube
+> setblock 310182 -60 42021 minecraft:stone
+sleep 10
+> cdevtest state 310181 -60 42021
+> cdevtest state 310186 -60 42026
+expect verb=state pos=310186,-60,42026 state="?supplementaries:sugar_cube
+reject verb=state pos=310181,-60,42021 state="?supplementaries:sugar_cube
+> pbot remove l278
+> kill @e[type=!minecraft:player,x=310160,y=-64,z=42000,dx=31,dy=40,dz=31]
+> fill 310160 -60 42000 310191 -50 42031 minecraft:air
+> fill 310160 -63 42000 310191 -62 42031 minecraft:dirt
+> fill 310160 -61 42000 310191 -61 42031 minecraft:grass_block
+reject (\[cdevtest\] .*(done=0|error=|placed=false)|Unknown (item|block|block type|entity|or incomplete command)|Incorrect argument for command|That position is not loaded|No player was found|no such bot|no such item)
+
+## LTP-27 | Deed of ownership: the second player who uses it on the pet owns it
+@group A
+@commands wolf of bot A; A uses the deed on it; the same deed goes to bot B, B uses it on the wolf; Owner compared with B's UUID
+@pass before: storing the owner over B's UUID changes the storage; after B's use it changes nothing, so the owner is B
+@fails Domestication Innovation DeedOfOwnershipItem; the interact lines show what each bot held after
+@from interface #46; tips creativecompat:use_a_deed_of_ownership_on_your_pet_then_let
+@family server/entities/mobs
+pace 0.4
+> forceload add 310208 42000 310239 42031
+sleep 2
+> say LTP-27 begin
+> pbot spawn l276a 310216.5 -60 42008.5 minecraft:overworld survival
+waitlog \[starter-kit\] .* kit given to l276a 30
+> clear l276a
+> effect clear l276a
+> pbot pickup l276a off
+> pbot spawn l276b 310220.5 -60 42008.5 minecraft:overworld survival
+waitlog \[starter-kit\] .* kit given to l276b 30
+> clear l276b
+> effect clear l276b
+> pbot pickup l276b off
+> summon minecraft:wolf 310218.5 -60 42010.5 {NoAI:1b,PersistenceRequired:1b,Tags:["l276"]}
+> data modify entity @e[tag=l276,limit=1] Owner set from entity l276a UUID
+> data modify storage ltp:deed o set from entity l276b UUID
+> data modify storage ltp:deed o set from entity @e[tag=l276,limit=1] Owner
+expect Modified storage ltp:deed
+> pbot inv l276a select 0
+> pbot inv l276b select 0
+> pbot inv l276a set 0 domesticationinnovation:deed_of_ownership 1
+> pbot interact l276a @e[tag=l276,limit=1]
+> item replace entity l276b weapon.mainhand from entity l276a weapon.mainhand
+> pbot interact l276b @e[tag=l276,limit=1]
+> data modify storage ltp:deed o set from entity l276b UUID
+> say LTP-27 after
+> data modify storage ltp:deed o set from entity @e[tag=l276,limit=1] Owner
+sleep 1
+shell sed -n "/LTP-27 after\$/,\$p" logs/latest.log | grep -q "Nothing changed"
+> pbot remove l276a
+> pbot remove l276b
+> kill @e[type=!minecraft:player,x=310208,y=-64,z=42000,dx=31,dy=40,dz=31]
+> fill 310208 -60 42000 310239 -50 42031 minecraft:air
+reject (\[cdevtest\] .*(done=0|error=|placed=false)|Unknown (item|block|block type|entity|or incomplete command)|Incorrect argument for command|That position is not loaded|No player was found|no such bot|no such item)
+
+## LTP-28 | A flute bound to a horse calls it
+@group A
+@commands a bot uses the flute on its tame horse, walks off by /tp 18 blocks, plays it
+@pass the flute holds the pet (`Pet` tag); the horse stands within 6 blocks of the bot afterwards
+@fails supplementaries flute; the horse was not owned by the bot (setup)
+@from interface #46; tips creativecompat:bind_a_flute_to_your_horse_and_play_it_to
+@family server/entities/mobs
+pace 0.4
+> forceload add 310256 42000 310287 42031
+sleep 2
+> say LTP-28 begin
+> pbot spawn l279 310260.5 -60 42004.5 minecraft:overworld survival
+waitlog \[starter-kit\] .* kit given to l279 30
+> clear l279
+> effect clear l279
+> pbot pickup l279 off
+> summon minecraft:horse 310260.5 -60 42007.5 {Tame:1b,PersistenceRequired:1b,Tags:["l279"]}
+> data modify entity @e[tag=l279,limit=1] Owner set from entity l279 UUID
+> pbot inv l279 select 0
+> pbot inv l279 set 0 supplementaries:flute 1
+> pbot interact l279 @e[tag=l279,limit=1]
+> data get entity l279 SelectedItem
+expect following entity data: .*Pet
+> tp l279 310278.5 -60 42022.5
+sleep 1
+> execute at l279 if entity @e[tag=l279,distance=..6] run say LTP-28 near before
+> pbot useitem l279 main 5
+sleep 4
+> execute at l279 if entity @e[tag=l279,distance=..6] run say LTP-28 near after
+expect LTP-28 near after
+reject LTP-28 near before
+> pbot remove l279
+> kill @e[type=!minecraft:player,x=310256,y=-64,z=42000,dx=31,dy=40,dz=31]
+> fill 310256 -60 42000 310287 -50 42031 minecraft:air
+reject (\[cdevtest\] .*(done=0|error=|placed=false)|Unknown (item|block|block type|entity|or incomplete command)|Incorrect argument for command|That position is not loaded|No player was found|no such bot|no such item)
+
+## LTP-29 | Two matchmaker's rings marry two unmarried villagers within 5 blocks
+@group A
+@commands a bot with two rings uses them on a male villager, a female one stands 3 blocks away; then a pair 12 blocks apart
+@pass the rings of the first pair are used up; the second pair keeps both rings
+@fails Minecraft Comes Alive MatchmakersRingItem; both villagers must be adults and unmarried (setup)
+@from interface #46; tips creativecompat:hold_two_matchmakers_rings_and_use_one_on_a
+@family server/entities/mobs
+pace 0.4
+> forceload add 310304 42000 310335 42031
+sleep 2
+> say LTP-29 begin
+> pbot spawn l287 310310.5 -60 42006.5 minecraft:overworld survival
+waitlog \[starter-kit\] .* kit given to l287 30
+> clear l287
+> effect clear l287
+> pbot pickup l287 off
+> summon mca:male_villager 310310.5 -60 42008.5 {NoAI:1b,Age:0,PersistenceRequired:1b,Tags:["l287a"]}
+> summon mca:female_villager 310313.5 -60 42008.5 {NoAI:1b,Age:0,PersistenceRequired:1b,Tags:["l287b"]}
+> pbot inv l287 select 0
+> pbot inv l287 set 0 mca:matchmakers_ring 2
+> pbot interact l287 @e[tag=l287a,limit=1]
+sleep 1
+> execute if entity @a[name=l287,nbt=!{SelectedItem:{id:"mca:matchmakers_ring",Count:2b}}] run say LTP-29 rings used near
+> kill @e[tag=l287a]
+> kill @e[tag=l287b]
+> summon mca:male_villager 310310.5 -60 42008.5 {NoAI:1b,Age:0,PersistenceRequired:1b,Tags:["l287c"]}
+> summon mca:female_villager 310324.5 -60 42008.5 {NoAI:1b,Age:0,PersistenceRequired:1b,Tags:["l287d"]}
+> pbot inv l287 set 0 mca:matchmakers_ring 2
+> pbot interact l287 @e[tag=l287c,limit=1]
+sleep 1
+> execute if entity @a[name=l287,nbt={SelectedItem:{id:"mca:matchmakers_ring",Count:2b}}] run say LTP-29 rings kept far
+expect LTP-29 rings used near
+expect LTP-29 rings kept far
+> pbot remove l287
+> kill @e[type=!minecraft:player,x=310304,y=-64,z=42000,dx=31,dy=40,dz=31]
+> fill 310304 -60 42000 310335 -50 42031 minecraft:air
+reject (\[cdevtest\] .*(done=0|error=|placed=false)|Unknown (item|block|block type|entity|or incomplete command)|Incorrect argument for command|That position is not loaded|No player was found|no such bot|no such item)
+
+## LTP-30 | Slime in a bucket gets excited in a slime chunk; a cage takes a chicken and a calf but no cow, a jar takes a bee
+@group A
+@commands a bot catches the mobs, then carries the slime bucket through 60 chunks and its `excited` tag is read in each
+@pass bucket, cage and jar hold the mobs, the cow stays; the tag is 1 in some chunk and not in all
+@fails Quark Slime In A Bucket; supplementaries mob tags of cage and jar
+@from interface #46; tips creativecompat:catch_a_small_slime_in_a_bucket_it_jiggles creativecompat:catch_small_animals_and_most_babies_in_a
+@family server/entities/mobs
+@odds 0.1 60
+pace 0.4
+> forceload add 310352 42000 310383 42031
+sleep 2
+> say LTP-30 begin
+> pbot spawn l288 310360.5 -60 42008.5 minecraft:overworld survival
+waitlog \[starter-kit\] .* kit given to l288 30
+> clear l288
+> effect clear l288
+> pbot pickup l288 off
+> summon minecraft:chicken 310360.5 -60 42010.5 {NoAI:1b,PersistenceRequired:1b,Tags:["l288ch"]}
+> summon minecraft:cow 310363.5 -60 42008.5 {NoAI:1b,PersistenceRequired:1b,Tags:["l288cow"]}
+> summon minecraft:cow 310357.5 -60 42008.5 {NoAI:1b,Age:-24000,PersistenceRequired:1b,Tags:["l288calf"]}
+> summon minecraft:bee 310360.5 -60 42006.5 {NoAI:1b,PersistenceRequired:1b,Tags:["l288bee"]}
+> summon minecraft:slime 310362.5 -60 42010.5 {NoAI:1b,Size:0,PersistenceRequired:1b,Tags:["l288sl"]}
+> pbot inv l288 select 0
+> pbot inv l288 set 0 supplementaries:cage 1
+> pbot interact l288 @e[tag=l288cow,limit=1]
+> pbot interact l288 @e[tag=l288ch,limit=1]
+> pbot inv l288 set 0 supplementaries:cage 1
+> pbot interact l288 @e[tag=l288calf,limit=1]
+> pbot inv l288 set 0 supplementaries:jar 1
+> pbot interact l288 @e[tag=l288bee,limit=1]
+> pbot inv l288 set 0 minecraft:bucket 1
+> pbot interact l288 @e[tag=l288sl,limit=1]
+sleep 1
+> execute if entity @e[tag=l288cow] run say LTP-30 cow still there
+> execute unless entity @e[tag=l288ch] run say LTP-30 chicken caught
+> execute unless entity @e[tag=l288calf] run say LTP-30 calf caught
+> execute unless entity @e[tag=l288bee] run say LTP-30 bee caught
+> execute unless entity @e[tag=l288sl] run say LTP-30 slime caught
+expect LTP-30 cow still there
+expect LTP-30 chicken caught
+expect LTP-30 calf caught
+expect LTP-30 bee caught
+expect LTP-30 slime caught
+> tp l288 310360.5 -60 42072.5
+sleep 0.5
+> data get entity l288 SelectedItem.tag.excited
+> tp l288 310376.5 -60 42072.5
+sleep 0.5
+> data get entity l288 SelectedItem.tag.excited
+> tp l288 310392.5 -60 42072.5
+sleep 0.5
+> data get entity l288 SelectedItem.tag.excited
+> tp l288 310408.5 -60 42072.5
+sleep 0.5
+> data get entity l288 SelectedItem.tag.excited
+> tp l288 310424.5 -60 42072.5
+sleep 0.5
+> data get entity l288 SelectedItem.tag.excited
+> tp l288 310440.5 -60 42072.5
+sleep 0.5
+> data get entity l288 SelectedItem.tag.excited
+> tp l288 310456.5 -60 42072.5
+sleep 0.5
+> data get entity l288 SelectedItem.tag.excited
+> tp l288 310472.5 -60 42072.5
+sleep 0.5
+> data get entity l288 SelectedItem.tag.excited
+> tp l288 310488.5 -60 42072.5
+sleep 0.5
+> data get entity l288 SelectedItem.tag.excited
+> tp l288 310504.5 -60 42072.5
+sleep 0.5
+> data get entity l288 SelectedItem.tag.excited
+> tp l288 310520.5 -60 42072.5
+sleep 0.5
+> data get entity l288 SelectedItem.tag.excited
+> tp l288 310536.5 -60 42072.5
+sleep 0.5
+> data get entity l288 SelectedItem.tag.excited
+> tp l288 310552.5 -60 42072.5
+sleep 0.5
+> data get entity l288 SelectedItem.tag.excited
+> tp l288 310568.5 -60 42072.5
+sleep 0.5
+> data get entity l288 SelectedItem.tag.excited
+> tp l288 310584.5 -60 42072.5
+sleep 0.5
+> data get entity l288 SelectedItem.tag.excited
+> tp l288 310360.5 -60 42088.5
+sleep 0.5
+> data get entity l288 SelectedItem.tag.excited
+> tp l288 310376.5 -60 42088.5
+sleep 0.5
+> data get entity l288 SelectedItem.tag.excited
+> tp l288 310392.5 -60 42088.5
+sleep 0.5
+> data get entity l288 SelectedItem.tag.excited
+> tp l288 310408.5 -60 42088.5
+sleep 0.5
+> data get entity l288 SelectedItem.tag.excited
+> tp l288 310424.5 -60 42088.5
+sleep 0.5
+> data get entity l288 SelectedItem.tag.excited
+> tp l288 310440.5 -60 42088.5
+sleep 0.5
+> data get entity l288 SelectedItem.tag.excited
+> tp l288 310456.5 -60 42088.5
+sleep 0.5
+> data get entity l288 SelectedItem.tag.excited
+> tp l288 310472.5 -60 42088.5
+sleep 0.5
+> data get entity l288 SelectedItem.tag.excited
+> tp l288 310488.5 -60 42088.5
+sleep 0.5
+> data get entity l288 SelectedItem.tag.excited
+> tp l288 310504.5 -60 42088.5
+sleep 0.5
+> data get entity l288 SelectedItem.tag.excited
+> tp l288 310520.5 -60 42088.5
+sleep 0.5
+> data get entity l288 SelectedItem.tag.excited
+> tp l288 310536.5 -60 42088.5
+sleep 0.5
+> data get entity l288 SelectedItem.tag.excited
+> tp l288 310552.5 -60 42088.5
+sleep 0.5
+> data get entity l288 SelectedItem.tag.excited
+> tp l288 310568.5 -60 42088.5
+sleep 0.5
+> data get entity l288 SelectedItem.tag.excited
+> tp l288 310584.5 -60 42088.5
+sleep 0.5
+> data get entity l288 SelectedItem.tag.excited
+> tp l288 310360.5 -60 42104.5
+sleep 0.5
+> data get entity l288 SelectedItem.tag.excited
+> tp l288 310376.5 -60 42104.5
+sleep 0.5
+> data get entity l288 SelectedItem.tag.excited
+> tp l288 310392.5 -60 42104.5
+sleep 0.5
+> data get entity l288 SelectedItem.tag.excited
+> tp l288 310408.5 -60 42104.5
+sleep 0.5
+> data get entity l288 SelectedItem.tag.excited
+> tp l288 310424.5 -60 42104.5
+sleep 0.5
+> data get entity l288 SelectedItem.tag.excited
+> tp l288 310440.5 -60 42104.5
+sleep 0.5
+> data get entity l288 SelectedItem.tag.excited
+> tp l288 310456.5 -60 42104.5
+sleep 0.5
+> data get entity l288 SelectedItem.tag.excited
+> tp l288 310472.5 -60 42104.5
+sleep 0.5
+> data get entity l288 SelectedItem.tag.excited
+> tp l288 310488.5 -60 42104.5
+sleep 0.5
+> data get entity l288 SelectedItem.tag.excited
+> tp l288 310504.5 -60 42104.5
+sleep 0.5
+> data get entity l288 SelectedItem.tag.excited
+> tp l288 310520.5 -60 42104.5
+sleep 0.5
+> data get entity l288 SelectedItem.tag.excited
+> tp l288 310536.5 -60 42104.5
+sleep 0.5
+> data get entity l288 SelectedItem.tag.excited
+> tp l288 310552.5 -60 42104.5
+sleep 0.5
+> data get entity l288 SelectedItem.tag.excited
+> tp l288 310568.5 -60 42104.5
+sleep 0.5
+> data get entity l288 SelectedItem.tag.excited
+> tp l288 310584.5 -60 42104.5
+sleep 0.5
+> data get entity l288 SelectedItem.tag.excited
+> tp l288 310360.5 -60 42120.5
+sleep 0.5
+> data get entity l288 SelectedItem.tag.excited
+> tp l288 310376.5 -60 42120.5
+sleep 0.5
+> data get entity l288 SelectedItem.tag.excited
+> tp l288 310392.5 -60 42120.5
+sleep 0.5
+> data get entity l288 SelectedItem.tag.excited
+> tp l288 310408.5 -60 42120.5
+sleep 0.5
+> data get entity l288 SelectedItem.tag.excited
+> tp l288 310424.5 -60 42120.5
+sleep 0.5
+> data get entity l288 SelectedItem.tag.excited
+> tp l288 310440.5 -60 42120.5
+sleep 0.5
+> data get entity l288 SelectedItem.tag.excited
+> tp l288 310456.5 -60 42120.5
+sleep 0.5
+> data get entity l288 SelectedItem.tag.excited
+> tp l288 310472.5 -60 42120.5
+sleep 0.5
+> data get entity l288 SelectedItem.tag.excited
+> tp l288 310488.5 -60 42120.5
+sleep 0.5
+> data get entity l288 SelectedItem.tag.excited
+> tp l288 310504.5 -60 42120.5
+sleep 0.5
+> data get entity l288 SelectedItem.tag.excited
+> tp l288 310520.5 -60 42120.5
+sleep 0.5
+> data get entity l288 SelectedItem.tag.excited
+> tp l288 310536.5 -60 42120.5
+sleep 0.5
+> data get entity l288 SelectedItem.tag.excited
+> tp l288 310552.5 -60 42120.5
+sleep 0.5
+> data get entity l288 SelectedItem.tag.excited
+> tp l288 310568.5 -60 42120.5
+sleep 0.5
+> data get entity l288 SelectedItem.tag.excited
+> tp l288 310584.5 -60 42120.5
+sleep 0.5
+> data get entity l288 SelectedItem.tag.excited
+shell python3 -I "$INST/tools/scratch_query/batches/r1229_tips/ltp_check.py" LTP-30 'following entity data: (\d)b$' '1 in v and (0 in v or len(v)<60)'
+> pbot remove l288
+> kill @e[type=!minecraft:player,x=310352,y=-64,z=42000,dx=31,dy=40,dz=31]
+> fill 310352 -60 42000 310383 -50 42031 minecraft:air
+reject (\[cdevtest\] .*(done=0|error=|placed=false)|Unknown (item|block|block type|entity|or incomplete command)|Incorrect argument for command|That position is not loaded|No player was found|no such bot|no such item)
+
+## LTP-31 | Crate holds 640 items; more than three filled sacks slow the carrier
+@group A
+@commands three hoppers push 960 stone into a crate (warp 3200 ticks); a bot carries three, then five filled sacks
+@pass the crate stops at 640 and 320 wait in the hoppers; no slowing with three sacks, the Overencumbered effect with five
+@fails quark crate Max Items; supplementaries sack_increment 3
+@from interface #46; tips creativecompat:a_storage_crate_holds_640_items_of_any_kind creativecompat:sacks_keep_their_contents_when_picked_up_but
+pace 0.4
+> forceload add 310400 42000 310431 42031
+sleep 2
+> say LTP-31 begin
+> setblock 310408 -58 42008 quark:crate
+> setblock 310408 -57 42008 minecraft:hopper[facing=down]
+> setblock 310407 -58 42008 minecraft:hopper[facing=east]
+> setblock 310409 -58 42008 minecraft:hopper[facing=west]
+> item replace block 310408 -57 42008 container.0 with minecraft:stone 64
+> item replace block 310408 -57 42008 container.1 with minecraft:stone 64
+> item replace block 310408 -57 42008 container.2 with minecraft:stone 64
+> item replace block 310408 -57 42008 container.3 with minecraft:stone 64
+> item replace block 310408 -57 42008 container.4 with minecraft:stone 64
+> item replace block 310407 -58 42008 container.0 with minecraft:stone 64
+> item replace block 310407 -58 42008 container.1 with minecraft:stone 64
+> item replace block 310407 -58 42008 container.2 with minecraft:stone 64
+> item replace block 310407 -58 42008 container.3 with minecraft:stone 64
+> item replace block 310407 -58 42008 container.4 with minecraft:stone 64
+> item replace block 310409 -58 42008 container.0 with minecraft:stone 64
+> item replace block 310409 -58 42008 container.1 with minecraft:stone 64
+> item replace block 310409 -58 42008 container.2 with minecraft:stone 64
+> item replace block 310409 -58 42008 container.3 with minecraft:stone 64
+> item replace block 310409 -58 42008 container.4 with minecraft:stone 64
+> cdevtest tickwarp 3200
+waitlog verb=tickwarp end=done 200
+> cdevtest inv 310408 -57 42008
+> cdevtest inv 310407 -58 42008
+> cdevtest inv 310409 -58 42008
+shell python3 -I "$INST/tools/scratch_query/batches/r1229_tips/ltp_check.py" LTP-31 'verb=inv slot=\d+ item=minecraft:stone\*(\d+)' 'sum(v)==320'
+> pbot spawn l299 310420.5 -60 42020.5 minecraft:overworld survival
+waitlog \[starter-kit\] .* kit given to l299 30
+> clear l299
+> effect clear l299
+> pbot pickup l299 off
+> item replace entity l299 container.9 with supplementaries:sack{BlockEntityTag:{Items:[{Slot:0b,id:"minecraft:dirt",Count:1b}]}} 1
+> item replace entity l299 container.10 with supplementaries:sack{BlockEntityTag:{Items:[{Slot:0b,id:"minecraft:dirt",Count:1b}]}} 1
+> item replace entity l299 container.11 with supplementaries:sack{BlockEntityTag:{Items:[{Slot:0b,id:"minecraft:dirt",Count:1b}]}} 1
+sleep 3
+> cdevtest player l299
+> item replace entity l299 container.12 with supplementaries:sack{BlockEntityTag:{Items:[{Slot:0b,id:"minecraft:dirt",Count:1b}]}} 1
+> item replace entity l299 container.13 with supplementaries:sack{BlockEntityTag:{Items:[{Slot:0b,id:"minecraft:dirt",Count:1b}]}} 1
+sleep 3
+> cdevtest player l299
+shell python3 -I "$INST/tools/scratch_query/batches/r1229_tips/ltp_check.py" LTP-31 'verb=player .*effects=(\S+)' 'len(v)==2 and v[0].count("overencumbered")==0 and v[1].count("overencumbered")==1'
+> pbot remove l299
+> kill @e[type=!minecraft:player,x=310400,y=-64,z=42000,dx=31,dy=40,dz=31]
+> fill 310400 -60 42000 310431 -50 42031 minecraft:air
+reject (\[cdevtest\] .*(done=0|error=|placed=false)|Unknown (item|block|block type|entity|or incomplete command)|Incorrect argument for command|That position is not loaded|No player was found|no such bot|no such item)
+
+## LTP-32 | Feeding trough: animals eat from it and breed
+@group A
+@commands four cows in a pen around a trough with 64 wheat; warp 3600 ticks
+@pass there are more than four cows and less wheat
+@fails quark Feeding Trough (love chance a third per meal); the cows must stand in its range (setup)
+@from interface #46; tips creativecompat:fill_a_feeding_trough_and_nearby_animals
+@family server/entities/mobs
+pace 0.4
+> forceload add 310448 42000 310479 42031
+sleep 2
+> say LTP-32 begin
+> fill 310452 -60 42004 310460 -60 42012 minecraft:oak_fence outline
+> fill 310453 -60 42005 310459 -60 42011 minecraft:air
+> setblock 310456 -60 42008 quark:feeding_trough
+> item replace block 310456 -60 42008 container.0 with minecraft:wheat 64
+> summon minecraft:cow 310454.5 -60 42006.5 {PersistenceRequired:1b}
+> summon minecraft:cow 310458.5 -60 42006.5 {PersistenceRequired:1b}
+> summon minecraft:cow 310454.5 -60 42010.5 {PersistenceRequired:1b}
+> summon minecraft:cow 310458.5 -60 42010.5 {PersistenceRequired:1b}
+> pbot spawn l290 310464.5 -60 42008.5 minecraft:overworld survival
+waitlog \[starter-kit\] .* kit given to l290 30
+> clear l290
+> effect clear l290
+> pbot pickup l290 off
+> cdevtest tickwarp 3600
+waitlog verb=tickwarp end=done 240
+> cdevtest entities 310456 -60 42008 8 type=minecraft:cow
+> cdevtest inv 310456 -60 42008
+expect verb=entities n=([5-9]|\d\d) by_type=minecraft:cow
+reject verb=inv slot=0 item=minecraft:wheat\*64
+> pbot remove l290
+> kill @e[type=!minecraft:player,x=310448,y=-64,z=42000,dx=31,dy=40,dz=31]
+> fill 310448 -60 42000 310479 -50 42031 minecraft:air
+reject (\[cdevtest\] .*(done=0|error=|placed=false)|Unknown (item|block|block type|entity|or incomplete command)|Incorrect argument for command|That position is not loaded|No player was found|no such bot|no such item)
+
+## LTP-33 | Pistons: a full chest moves, chains hold blocks, jam and jello of one fruit stick, flint sparks on iron; a dispenser places a block
+@group A
+@commands each piston gets a redstone block; the chest holds a diamond; the chain joins two stones; apple jelly pushed with apple jello on top, and with banana jam on top; flint passes an iron block six times
+@pass chest and diamond one block on; both stones moved; the apple jello moved and the banana jam stayed; fire beside the flint; stone above the dispenser
+@fails quark Pistons Move Tile Entities, Chains Connect Blocks, Dispensers Place Blocks; the jam stick rule of Creative Delight; architects_palette flint
+@from interface #46; tips creativecompat:pistons_can_push_chests_and_other_storage creativeengineering:quark_chains_hold_blocks_together_when_a creativedelight:jam_and_jello_blocks_of_the_same_fruit_stick creativecompat:push_a_flint_block_past_an_iron_block_with_a
+pace 0.4
+> forceload add 310496 42000 310527 42031
+sleep 2
+> say LTP-33 begin
+> setblock 310500 -60 42004 minecraft:piston[facing=east]
+> setblock 310501 -60 42004 minecraft:chest{Items:[{Slot:0b,id:"minecraft:diamond",Count:3b}]}
+> setblock 310499 -60 42004 minecraft:redstone_block
+> setblock 310500 -60 42008 minecraft:piston[facing=east]
+> setblock 310501 -60 42008 minecraft:stone
+> setblock 310501 -60 42009 minecraft:chain[axis=z]
+> setblock 310501 -60 42010 minecraft:stone
+> setblock 310499 -60 42008 minecraft:redstone_block
+> setblock 310500 -60 42014 minecraft:piston[facing=east]
+> setblock 310501 -60 42014 fruitsdelight:apple_jelly_block
+> setblock 310501 -59 42014 fruitsdelight:apple_jello_block
+> setblock 310499 -60 42014 minecraft:redstone_block
+> setblock 310500 -60 42018 minecraft:piston[facing=east]
+> setblock 310501 -60 42018 fruitsdelight:apple_jelly_block
+> setblock 310501 -59 42018 vintagedelight:banana_jam_block
+> setblock 310499 -60 42018 minecraft:redstone_block
+> setblock 310516 -60 42004 minecraft:dispenser[facing=up]{Items:[{Slot:0b,id:"minecraft:stone",Count:4b}]}
+> setblock 310515 -60 42004 minecraft:redstone_block
+> fill 310514 -61 42012 310524 -61 42020 minecraft:netherrack
+> setblock 310516 -60 42016 minecraft:sticky_piston[facing=east]
+> setblock 310517 -60 42016 architects_palette:flint_block
+> setblock 310518 -60 42017 minecraft:iron_block
+> setblock 310517 -60 42017 minecraft:iron_block
+repeat 6
+> setblock 310515 -60 42016 minecraft:redstone_block
+sleep 1
+> setblock 310515 -60 42016 minecraft:air
+sleep 1
+end
+sleep 2
+> cdevtest state 310502 -60 42004
+> cdevtest inv 310502 -60 42004
+> cdevtest state 310502 -60 42008
+> cdevtest state 310502 -60 42010
+> cdevtest state 310502 -59 42014
+> cdevtest state 310502 -60 42018
+> cdevtest state 310501 -59 42018
+> cdevtest state 310516 -59 42004
+> cdevtest count 310512 -60 42010 310526 -58 42022 minecraft:fire
+expect verb=state pos=310502,-60,42004 state="?minecraft:chest
+expect verb=inv slot=0 item=minecraft:diamond\*3
+expect verb=state pos=310502,-60,42008 state="?minecraft:stone\b
+expect verb=state pos=310502,-60,42010 state="?minecraft:stone\b
+expect verb=state pos=310502,-59,42014 state="?fruitsdelight:apple_jello_block
+expect verb=state pos=310502,-60,42018 state="?fruitsdelight:apple_jelly_block
+expect verb=state pos=310501,-59,42018 state="?vintagedelight:banana_jam_block
+expect verb=state pos=310516,-59,42004 state="?minecraft:stone\b
+expect verb=count block=minecraft:fire n=[1-9]
+> kill @e[type=!minecraft:player,x=310496,y=-64,z=42000,dx=31,dy=40,dz=31]
+> fill 310496 -60 42000 310527 -50 42031 minecraft:air
+> fill 310496 -63 42000 310527 -62 42031 minecraft:dirt
+> fill 310496 -61 42000 310527 -61 42031 minecraft:grass_block
+reject (\[cdevtest\] .*(done=0|error=|placed=false)|Unknown (item|block|block type|entity|or incomplete command)|Incorrect argument for command|That position is not loaded|No player was found|no such bot|no such item)
+
+## LTP-34 | Redstone parts: obsidian plate for players only, ender watcher, cog blocks lose one level, powered gold door and trapdoor stay as they are
+@group A
+@commands a cow and an item on one obsidian plate, a bot on another; a bot looks at an ender watcher's center, then its edge; redstone block beside four cogs, one of them up; clicks on gold doors and trapdoors with and without power
+@pass plate powered by the bot only; the center gives more power than the edge; the cogs fall by one each; the unpowered door and trapdoor open, the powered ones stay closed, one powered open stays open
+@fails quark Obsidian Plate, Ender Watcher; supplementaries cog_block, gold_door, gold_trapdoor
+@from interface #46; tips creativecompat:obsidian_pressure_plates_only_trigger_for creativecompat:an_ender_watcher_gives_a_redstone_signal creativecompat:cog_blocks_carry_analog_redstone_signals_in creativecompat:a_powered_gold_door_or_trapdoor_locks_as_it
+pace 0.4
+> forceload add 310544 42000 310575 42031
+sleep 2
+> say LTP-34 begin
+> setblock 310548 -60 42004 quark:obsidian_pressure_plate
+> setblock 310552 -60 42004 quark:obsidian_pressure_plate
+> summon minecraft:cow 310548.5 -60 42004.5 {NoAI:1b,PersistenceRequired:1b}
+> summon minecraft:item 310548.5 -59.5 42004.5 {Item:{id:"minecraft:stone",Count:1b}}
+> pbot spawn l292 310552.5 -60 42007.5 minecraft:overworld survival
+waitlog \[starter-kit\] .* kit given to l292 30
+> clear l292
+> effect clear l292
+> pbot pickup l292 off
+> tp l292 310552.5 -59.9 42004.5
+sleep 2
+> cdevtest state 310548 -60 42004
+> cdevtest state 310552 -60 42004
+expect verb=state pos=310548,-60,42004 state="quark:obsidian_pressure_plate\[powered=false
+expect verb=state pos=310552,-60,42004 state="quark:obsidian_pressure_plate\[powered=true
+> setblock 310552 -58 42020 quark:ender_watcher
+> tp l292 310552.5 -60 42014.5
+> pbot lookat l292 310552.5 -57.5 42020
+sleep 2
+> cdevtest state 310552 -58 42020
+> pbot lookat l292 310552.9 -57.9 42020
+sleep 2
+> cdevtest state 310552 -58 42020
+shell python3 -I "$INST/tools/scratch_query/batches/r1229_tips/ltp_check.py" LTP-34 'state="quark:ender_watcher\[[^\]]*power=(\d+)' 'len(v)==2 and v[0]>v[1]>0'
+> setblock 310560 -60 42004 supplementaries:cog_block
+> setblock 310561 -60 42004 supplementaries:cog_block
+> setblock 310562 -60 42004 supplementaries:cog_block
+> setblock 310562 -59 42004 supplementaries:cog_block
+> setblock 310559 -60 42004 minecraft:redstone_block
+sleep 2
+> cdevtest state 310560 -60 42004
+> cdevtest state 310561 -60 42004
+> cdevtest state 310562 -60 42004
+> cdevtest state 310562 -59 42004
+shell python3 -I "$INST/tools/scratch_query/batches/r1229_tips/ltp_check.py" LTP-34 'supplementaries:cog_block\[power=(\d+)' 'len(v)==4 and v[0]>=14 and all(a-b==1 for a,b in zip(v,v[1:]))'
+> setblock 310560 -60 42012 supplementaries:gold_trapdoor
+> setblock 310563 -60 42012 supplementaries:gold_trapdoor
+> setblock 310564 -60 42012 minecraft:redstone_block
+> setblock 310566 -60 42012 supplementaries:gold_trapdoor[open=true]
+> setblock 310567 -60 42012 minecraft:redstone_block
+> setblock 310560 -60 42018 supplementaries:gold_door[half=lower]
+> setblock 310560 -59 42018 supplementaries:gold_door[half=upper]
+> setblock 310564 -60 42018 supplementaries:gold_door[half=lower]
+> setblock 310564 -59 42018 supplementaries:gold_door[half=upper]
+> setblock 310565 -60 42018 minecraft:redstone_block
+sleep 1
+> cdevtest use 310560 -60 42012 held=none
+> cdevtest use 310563 -60 42012 held=none
+> cdevtest use 310566 -60 42012 held=none
+> cdevtest use 310560 -60 42018 held=none face=north
+> cdevtest use 310564 -60 42018 held=none face=north
+> cdevtest state 310560 -60 42012
+> cdevtest state 310563 -60 42012
+> cdevtest state 310566 -60 42012
+> cdevtest state 310560 -60 42018
+> cdevtest state 310564 -60 42018
+expect verb=state pos=310560,-60,42012 state="[^"]*open=true
+expect verb=state pos=310563,-60,42012 state="[^"]*open=false
+expect verb=state pos=310566,-60,42012 state="[^"]*open=true
+expect verb=state pos=310560,-60,42018 state="[^"]*open=true
+expect verb=state pos=310564,-60,42018 state="[^"]*open=false
+> pbot remove l292
+> kill @e[type=!minecraft:player,x=310544,y=-64,z=42000,dx=31,dy=40,dz=31]
+> fill 310544 -60 42000 310575 -50 42031 minecraft:air
+reject (\[cdevtest\] .*(done=0|error=|placed=false)|Unknown (item|block|block type|entity|or incomplete command)|Incorrect argument for command|That position is not loaded|No player was found|no such bot|no such item)
+
+## LTP-35 | Grates: items fall through, animals do not cross
+@group A
+@commands an item dropped on a grate over a pit; two cow lanes to a bot with wheat, one with a grate strip, one with stone
+@pass the item lies under the grate; the cow of the stone lane reaches the bot's end, the cow of the grate lane does not
+@fails quark grate; the stone lane also stuck: the cow was not tempted (setup)
+@from interface #46; tips creativecompat:animals_wont_cross_grates_and_items_fall
+@family server/entities/mobs
+pace 0.4
+> forceload add 310592 42000 310623 42031
+sleep 2
+> say LTP-35 begin
+> fill 310594 -62 42002 310596 -61 42004 minecraft:air
+> setblock 310595 -60 42003 quark:grate
+> summon minecraft:item 310595.5 -58 42003.5 {Item:{id:"minecraft:stone",Count:1b}}
+sleep 3
+> cdevtest entities 310595 -62 42003 2 type=minecraft:item
+shell python3 -I "$INST/tools/scratch_query/batches/r1229_tips/ltp_check.py" LTP-35 'verb=entities type=minecraft:item .* y=(-?[\d.]+)' 'v[0]<-60.5'
+> fill 310598 -60 42008 310604 -59 42024 minecraft:oak_fence hollow
+> fill 310599 -60 42009 310603 -59 42023 minecraft:air
+> fill 310601 -60 42009 310601 -59 42020 minecraft:oak_fence
+> fill 310599 -61 42014 310600 -61 42016 quark:grate
+> fill 310602 -61 42014 310603 -61 42016 minecraft:stone
+> fill 310599 -63 42014 310600 -62 42016 minecraft:air
+> summon minecraft:cow 310600 -60 42010.5 {PersistenceRequired:1b,Tags:["l294g"]}
+> summon minecraft:cow 310603 -60 42010.5 {PersistenceRequired:1b,Tags:["l294s"]}
+> pbot spawn l294 310601.5 -60 42019.5 minecraft:overworld survival
+waitlog \[starter-kit\] .* kit given to l294 30
+> clear l294
+> effect clear l294
+> pbot pickup l294 off
+> tp l294 310601.5 -60 42022.5
+> pbot hold l294 minecraft:wheat 1
+sleep 25
+> execute as @e[tag=l294s] at @s if entity @s[x=310598,y=-62,z=42017,dx=7,dy=5,dz=8] run say LTP-35 stone lane crossed
+> execute as @e[tag=l294g] at @s if entity @s[x=310598,y=-62,z=42017,dx=7,dy=5,dz=8] run say LTP-35 grate lane crossed
+expect LTP-35 stone lane crossed
+reject LTP-35 grate lane crossed
+> pbot remove l294
+> kill @e[type=!minecraft:player,x=310592,y=-64,z=42000,dx=31,dy=40,dz=31]
+> fill 310592 -60 42000 310623 -50 42031 minecraft:air
+> fill 310592 -63 42000 310623 -62 42031 minecraft:dirt
+> fill 310592 -61 42000 310623 -61 42031 minecraft:grass_block
+reject (\[cdevtest\] .*(done=0|error=|placed=false)|Unknown (item|block|block type|entity|or incomplete command)|Incorrect argument for command|That position is not loaded|No player was found|no such bot|no such item)
+
+## LTP-36 | Shulker shells pack a chest; a named key locks a netherite door and a safe
+@group A
+@commands a sneaking bot with a shell in each hand clicks a chest of diamonds; a bot sets a key named code1 on door and safe, then an unlocked hand, a key named code2 and key code1 try the door
+@pass a shulker box with the diamonds stands or lies there, the chest is gone; only the right key opens the door; door and safe hold the password
+@fails quark Shulker Packing; supplementaries KeyLockable (a password is set only on an unlocked block)
+@from interface #46; tips creativecompat:hold_shulker_shells_in_both_hands_and_sneak creativecompat:rename_a_key_to_set_its_code_then_lock_safes
+@family server/player/gameplay
+pace 0.4
+> forceload add 310640 42000 310671 42031
+sleep 2
+> say LTP-36 begin
+> pbot spawn l297 310648.5 -60 42008.5 minecraft:overworld survival
+waitlog \[starter-kit\] .* kit given to l297 30
+> clear l297
+> effect clear l297
+> pbot pickup l297 off
+> setblock 310648 -60 42010 minecraft:chest{Items:[{Slot:0b,id:"minecraft:diamond",Count:5b}]}
+> pbot inv l297 select 0
+> pbot inv l297 set 0 minecraft:shulker_shell 1
+> pbot inv l297 set 40 minecraft:shulker_shell 1
+> pbot sneak l297 on
+> cdevtest use 310648 -60 42010 as=l297 face=north hand=client
+> pbot sneak l297 off
+> cdevtest state 310648 -60 42010
+> cdevtest be 310648 -60 42010
+> cdevtest entities 310648 -60 42010 3 type=minecraft:item nbt
+expect (verb=state pos=310648,-60,42010 state="?minecraft:shulker_box|verb=entities type=minecraft:item .*shulker_box)
+expect (verb=be be=minecraft:shulker_box .*minecraft:diamond|verb=entities type=minecraft:item .*shulker_box.*minecraft:diamond)
+reject verb=state pos=310648,-60,42010 state="?minecraft:chest
+> setblock 310654 -60 42010 supplementaries:netherite_door[half=lower]
+> setblock 310654 -59 42010 supplementaries:netherite_door[half=upper]
+> setblock 310657 -60 42010 supplementaries:safe
+> tp l297 310655.5 -60 42008.5
+> item replace entity l297 weapon.offhand with minecraft:air
+> item replace entity l297 weapon.mainhand with supplementaries:key{display:{Name:'{"text":"code1"}'}} 1
+> cdevtest use 310654 -60 42010 as=l297 face=north
+> cdevtest use 310657 -60 42010 as=l297 face=north
+> pbot close l297
+> cdevtest be 310654 -60 42010
+> cdevtest be 310654 -59 42010
+> cdevtest be 310657 -60 42010
+shell python3 -I "$INST/tools/scratch_query/batches/r1229_tips/ltp_check.py" LTP-36 'verb=be .*(code1)' 'len(v)>=2'
+> setblock 310654 -60 42010 supplementaries:netherite_door[half=lower,open=false]
+> say LTP-36 door tries
+> item replace entity l297 weapon.mainhand with minecraft:air
+> cdevtest use 310654 -60 42010 as=l297 face=north
+> cdevtest state 310654 -60 42010
+> item replace entity l297 weapon.mainhand with supplementaries:key{display:{Name:'{"text":"code2"}'}} 1
+> cdevtest use 310654 -60 42010 as=l297 face=north
+> cdevtest state 310654 -60 42010
+> item replace entity l297 weapon.mainhand with supplementaries:key{display:{Name:'{"text":"code1"}'}} 1
+> cdevtest use 310654 -60 42010 as=l297 face=north
+> cdevtest state 310654 -60 42010
+shell python3 -I "$INST/tools/scratch_query/batches/r1229_tips/ltp_check.py" LTP-36 'verb=state pos=310654,-60,42010 state="[^"]*open=(true|false)' 'v==["false","false","true"]'
+> pbot remove l297
+> kill @e[type=!minecraft:player,x=310640,y=-64,z=42000,dx=31,dy=40,dz=31]
+> fill 310640 -60 42000 310671 -50 42031 minecraft:air
+reject (\[cdevtest\] .*(done=0|error=|placed=false)|Unknown (item|block|block type|entity|or incomplete command)|Incorrect argument for command|That position is not loaded|No player was found|no such bot|no such item)
+
+## LTP-37 | Faucets empty a cauldron and never run dry on water; pointed dripstone fills a cauldron
+@group A
+@commands faucets behind a full cauldron, a water source and a waterlogged slab, an empty cauldron under each, opened by hand; a dripstone under water over a cauldron, 400 random ticks
+@pass the three cauldrons fill, the first source cauldron is emptied, water source and slab stay as they are after a second filling; the dripstone cauldron has water
+@fails supplementaries faucet (it points away from its source); a dry cauldron with an open faucet: the facing of the setup
+@from interface #46; tips creativecompat:a_faucet_empties_the_cauldron_jar_tank_hive CT-275 OT-099
+pace 0.4
+> forceload add 310688 42000 310719 42031
+sleep 2
+> say LTP-37 begin
+> setblock 310692 -59 42004 minecraft:water_cauldron[level=3]
+> setblock 310693 -59 42004 supplementaries:faucet[facing=east]
+> setblock 310693 -60 42004 minecraft:cauldron
+> fill 310691 -59 42009 310693 -59 42011 minecraft:stone
+> setblock 310692 -59 42010 minecraft:water
+> setblock 310693 -59 42010 supplementaries:faucet[facing=east]
+> setblock 310693 -60 42010 minecraft:cauldron
+> setblock 310692 -59 42016 minecraft:oak_slab[waterlogged=true]
+> setblock 310693 -59 42016 supplementaries:faucet[facing=east]
+> setblock 310693 -60 42016 minecraft:cauldron
+> fill 310691 -59 42015 310692 -59 42015 minecraft:stone
+> fill 310691 -59 42017 310692 -59 42017 minecraft:stone
+> setblock 310691 -59 42016 minecraft:stone
+> cdevtest use 310693 -59 42004 held=none
+> cdevtest use 310693 -59 42010 held=none
+> cdevtest use 310693 -59 42016 held=none
+sleep 15
+> cdevtest state 310692 -59 42004
+> cdevtest state 310693 -60 42004
+> cdevtest state 310693 -60 42010
+> cdevtest state 310693 -60 42016
+expect verb=state pos=310692,-59,42004 state="?minecraft:cauldron
+expect verb=state pos=310693,-60,42004 state="minecraft:water_cauldron\[level=3
+expect verb=state pos=310693,-60,42010 state="minecraft:water_cauldron\[level=3
+expect verb=state pos=310693,-60,42016 state="minecraft:water_cauldron\[level=3
+> setblock 310693 -60 42010 minecraft:cauldron
+> setblock 310693 -60 42016 minecraft:cauldron
+sleep 15
+> say LTP-37 second filling
+> cdevtest state 310692 -59 42010
+> cdevtest state 310692 -59 42016
+> cdevtest state 310693 -60 42010
+> cdevtest state 310693 -60 42016
+sleep 1
+shell sed -n "/LTP-37 second filling\$/,\$p" logs/latest.log | grep -c "water_cauldron.level=3" | grep -qx 2
+expect verb=state pos=310692,-59,42010 state="?minecraft:water
+expect verb=state pos=310692,-59,42016 state="[^"]*waterlogged=true
+> setblock 310708 -55 42020 minecraft:stone
+> setblock 310708 -54 42020 minecraft:water
+> setblock 310708 -56 42020 minecraft:pointed_dripstone[vertical_direction=down,thickness=tip]
+> setblock 310708 -60 42020 minecraft:cauldron
+> cdevtest randomtick 310708 -56 42020 310708 -56 42020 400
+sleep 8
+> cdevtest state 310708 -60 42020
+expect verb=state pos=310708,-60,42020 state="minecraft:water_cauldron
+> kill @e[type=!minecraft:player,x=310688,y=-64,z=42000,dx=31,dy=40,dz=31]
+> fill 310688 -60 42000 310719 -50 42031 minecraft:air
+reject (\[cdevtest\] .*(done=0|error=|placed=false)|Unknown (item|block|block type|entity|or incomplete command)|Incorrect argument for command|That position is not loaded|No player was found|no such bot|no such item)
+
+## LTP-38 | Bellows speed up a furnace
+@group A
+@commands two furnaces with raw iron and coal, a bellows blows into one and is pressed again and again by redstone; iron ingots after 30 s
+@pass the furnace with the bellows is further on
+@fails supplementaries bellows config; the bellows does not face the furnace (setup)
+@from interface #46; tips creativecompat:bellows_speed_up_furnaces_smokers_kilns_and
+pace 0.4
+> forceload add 310736 42000 310767 42031
+sleep 2
+> say LTP-38 begin
+> setblock 310740 -60 42004 minecraft:furnace
+> setblock 310740 -60 42012 minecraft:furnace
+> setblock 310739 -60 42004 supplementaries:bellows[facing=east]
+> item replace block 310740 -60 42004 container.0 with minecraft:raw_iron 64
+> item replace block 310740 -60 42012 container.0 with minecraft:raw_iron 64
+> item replace block 310740 -60 42004 container.1 with minecraft:coal 8
+> item replace block 310740 -60 42012 container.1 with minecraft:coal 8
+> setblock 310738 -60 42004 minecraft:redstone_block
+sleep 30
+> setblock 310738 -60 42004 minecraft:air
+> data get block 310740 -60 42004 Items[{Slot:2b}].Count
+> data get block 310740 -60 42012 Items[{Slot:2b}].Count
+shell python3 -I "$INST/tools/scratch_query/batches/r1229_tips/ltp_check.py" LTP-38 'following block data: (\d+)b?$' 'len(v)==2 and v[0]>v[1]>0'
+> kill @e[type=!minecraft:player,x=310736,y=-64,z=42000,dx=31,dy=40,dz=31]
+> fill 310736 -60 42000 310767 -50 42031 minecraft:air
+reject (\[cdevtest\] .*(done=0|error=|placed=false)|Unknown (item|block|block type|entity|or incomplete command)|Incorrect argument for command|That position is not loaded|No player was found|no such bot|no such item)
+
+## LTP-39 | Bamboo spikes take a lingering potion and hold 16 uses
+@group A
+@commands a bot uses a lingering Potion of Poison on bamboo spikes; a cow is put on them
+@pass the spikes are tipped, `Charges` 16 or less after the cow, `Potion` minecraft:poison, the cow has Poison
+@fails supplementaries bamboo_spikes; only_allow_harmful
+@from interface #46; tips creativecompat:right_click_bamboo_spikes_with_a_lingering
+pace 0.4
+> forceload add 310784 42000 310815 42031
+sleep 2
+> say LTP-39 begin
+> pbot spawn l304 310792.5 -60 42008.5 minecraft:overworld survival
+waitlog \[starter-kit\] .* kit given to l304 30
+> clear l304
+> effect clear l304
+> pbot pickup l304 off
+> setblock 310792 -60 42010 supplementaries:bamboo_spikes[facing=up]
+> item replace entity l304 weapon.mainhand with minecraft:lingering_potion{Potion:"minecraft:poison"} 1
+> cdevtest use 310792 -60 42010 as=l304 face=up
+> cdevtest state 310792 -60 42010
+> cdevtest be 310792 -60 42010
+expect verb=state pos=310792,-60,42010 state="[^"]*tipped\=true
+expect verb=be .*Charges:? ?16
+expect verb=be .*minecraft:poison
+> summon minecraft:cow 310792.5 -59 42010.5 {PersistenceRequired:1b,Tags:["l304"]}
+sleep 3
+> data get entity @e[tag=l304,limit=1] ActiveEffects
+expect following entity data: .*minecraft:poison
+> pbot remove l304
+> kill @e[type=!minecraft:player,x=310784,y=-64,z=42000,dx=31,dy=40,dz=31]
+> fill 310784 -60 42000 310815 -50 42031 minecraft:air
+reject (\[cdevtest\] .*(done=0|error=|placed=false)|Unknown (item|block|block type|entity|or incomplete command)|Incorrect argument for command|That position is not loaded|No player was found|no such bot|no such item)
+
+## LTP-40 | Bombs hurt mobs and break plants only, they set off TNT; a blue bomb sets off a Creeper
+@group A
+@commands a bot throws a bomb at a stone floor with grass plants and a cow, one at TNT, one blue bomb beside a Creeper
+@pass the stone is whole, the plants are gone, the cow is hurt; the TNT is gone; the Creeper is gone
+@fails supplementaries bomb config (WEAK breaks fragile blocks only); a throw that missed: the entity lines
+@from interface #46; tips creativecompat:bombs_hurt_mobs_but_break_only_fragile
+pace 0.4
+> forceload add 310832 42000 310863 42031
+sleep 2
+> say LTP-40 begin
+> fill 310836 -61 42010 310844 -61 42018 minecraft:grass_block
+> fill 310836 -60 42019 310844 -57 42019 minecraft:stone
+> fill 310839 -60 42017 310841 -60 42018 minecraft:grass
+> summon minecraft:cow 310842.5 -60 42018 {NoAI:1b,PersistenceRequired:1b,Tags:["l308"],Health:10.0f}
+> cdevtest hurts @e[tag=l308,limit=1] 200
+> pbot spawn l308 310840.5 -60 42011.5 minecraft:overworld survival
+waitlog \[starter-kit\] .* kit given to l308 30
+> clear l308
+> effect clear l308
+> pbot pickup l308 off
+> pbot lookat l308 310840.5 -59.5 42019
+> pbot inv l308 select 0
+> pbot inv l308 set 0 supplementaries:bomb 1
+> pbot useitem l308 main 1
+sleep 5
+> cdevtest count 310836 -60 42019 310844 -57 42019 minecraft:stone
+> cdevtest count 310839 -60 42017 310841 -60 42018 minecraft:grass
+expect verb=count block=minecraft:stone n=36\b
+shell python3 -I "$INST/tools/scratch_query/batches/r1229_tips/ltp_check.py" LTP-40 'verb=count block=minecraft:grass n=(\d+)' 'v[0]<6'
+expect verb=hurts who=\S+ t=\d+ source=\S*explosion
+> setblock 310840 -60 42018 minecraft:tnt
+> pbot lookat l308 310840.5 -59.5 42018
+> pbot inv l308 set 0 supplementaries:bomb 1
+> pbot useitem l308 main 1
+sleep 8
+> cdevtest state 310840 -60 42018
+reject verb=state pos=310840,-60,42018 state="?minecraft:tnt
+> fill 310836 -60 42019 310844 -57 42019 minecraft:stone
+> fill 310836 -63 42010 310844 -61 42018 minecraft:stone
+> summon minecraft:creeper 310842.5 -60 42017.5 {NoAI:1b,PersistenceRequired:1b,Tags:["l308c"],Attributes:[{Name:"minecraft:generic.max_health",Base:100.0d}],Health:100.0f}
+> pbot lookat l308 310840.5 -59.5 42019
+> pbot inv l308 set 0 supplementaries:bomb_blue 1
+> pbot useitem l308 main 1
+sleep 8
+> execute unless entity @e[tag=l308c] run say LTP-40 creeper gone
+expect LTP-40 creeper gone
+> pbot remove l308
+> kill @e[type=!minecraft:player,x=310832,y=-64,z=42000,dx=31,dy=40,dz=31]
+> fill 310832 -60 42000 310863 -50 42031 minecraft:air
+> fill 310832 -63 42000 310863 -62 42031 minecraft:dirt
+> fill 310832 -61 42000 310863 -61 42031 minecraft:grass_block
+reject (\[cdevtest\] .*(done=0|error=|placed=false)|Unknown (item|block|block type|entity|or incomplete command)|Incorrect argument for command|That position is not loaded|No player was found|no such bot|no such item)
+
+## LTP-41 | Trowel mixes the blocks of the hotbar
+@group A
+@commands a bot with stone, dirt and planks in the hotbar uses the trowel 18 times on the ground
+@pass 18 blocks stand there, at least two kinds, the trowel is still held
+@fails quark trowel; a block count under 18: the bot stood too far off (setup)
+@from interface #46; tips creativecompat:a_trowel_places_a_random_block_from_your
+@family server/player/gameplay
+pace 0.4
+> forceload add 310880 42000 310911 42031
+sleep 2
+> say LTP-41 begin
+> pbot spawn l309 310886.5 -60 42004.5 minecraft:overworld survival
+waitlog \[starter-kit\] .* kit given to l309 30
+> clear l309
+> effect clear l309
+> pbot pickup l309 off
+> pbot inv l309 set 0 quark:trowel 1
+> pbot inv l309 set 1 minecraft:stone 64
+> pbot inv l309 set 2 minecraft:dirt 64
+> pbot inv l309 set 3 minecraft:oak_planks 64
+> pbot inv l309 select 0
+> pbot use l309 310883 -61 42006 up
+> pbot use l309 310883 -61 42007 up
+> pbot use l309 310883 -61 42008 up
+> pbot use l309 310884 -61 42006 up
+> pbot use l309 310884 -61 42007 up
+> pbot use l309 310884 -61 42008 up
+> pbot use l309 310885 -61 42006 up
+> pbot use l309 310885 -61 42007 up
+> pbot use l309 310885 -61 42008 up
+> pbot use l309 310886 -61 42006 up
+> pbot use l309 310886 -61 42007 up
+> pbot use l309 310886 -61 42008 up
+> pbot use l309 310887 -61 42006 up
+> pbot use l309 310887 -61 42007 up
+> pbot use l309 310887 -61 42008 up
+> pbot use l309 310888 -61 42006 up
+> pbot use l309 310888 -61 42007 up
+> pbot use l309 310888 -61 42008 up
+> cdevtest count 310883 -60 42006 310888 -60 42008 minecraft:stone
+> cdevtest count 310883 -60 42006 310888 -60 42008 minecraft:dirt
+> cdevtest count 310883 -60 42006 310888 -60 42008 minecraft:oak_planks
+shell python3 -I "$INST/tools/scratch_query/batches/r1229_tips/ltp_check.py" LTP-41 'verb=count block=\S+ n=(\d+)' 'sum(v)==18 and len([n for n in v if n])>=2'
+> pbot remove l309
+> kill @e[type=!minecraft:player,x=310880,y=-64,z=42000,dx=31,dy=40,dz=31]
+> fill 310880 -60 42000 310911 -50 42031 minecraft:air
+reject (\[cdevtest\] .*(done=0|error=|placed=false)|Unknown (item|block|block type|entity|or incomplete command)|Incorrect argument for command|That position is not loaded|No player was found|no such bot|no such item)
+
+## LTP-42 | Placing: banner under a block and from rope, ladder onto a ladder, sponge on water; a lattice holds water, a cut vine stops growing
+@group A
+@commands a bot uses a white banner on a ceiling and under a rope, ladders on a ladder, a sponge while it looks at water; lattice waterlogged in the air; one vine sheared, one not, 600 random ticks each
+@pass hanging banners; three ladders in a row; a wet sponge on the water; no water beside the lattice; the cut vine stays one block, the other grows
+@fails supplementaries ceiling banner; quark Enhanced Ladders, Sponge On Water Placement, Shear Vines; architects or creative lattice block
+@from interface #46; tips CT-273 creativecompat:right_click_a_ladder_with_another_ladder_to creativecompat:you_can_place_a_sponge_straight_onto_water creativecompat:mud_brick_lattices_hold_water_without creativecompat:shear_a_vine_to_stop_it_from_growing
+pace 0.4
+> forceload add 310928 42000 310959 42031
+sleep 2
+> say LTP-42 begin
+> pbot spawn l317 310936.5 -60 42008.5 minecraft:overworld survival
+waitlog \[starter-kit\] .* kit given to l317 30
+> clear l317
+> effect clear l317
+> pbot pickup l317 off
+> setblock 310936 -57 42010 minecraft:stone
+> setblock 310938 -57 42010 minecraft:stone
+> setblock 310938 -58 42010 supplementaries:rope[up=true,down=true]
+> pbot inv l317 select 0
+> pbot inv l317 set 0 minecraft:white_banner 4
+> pbot use l317 310936 -57 42010 down
+> pbot use l317 310938 -58 42010 down
+> cdevtest state 310936 -58 42010
+> cdevtest state 310938 -59 42010
+expect verb=state pos=310936,-58,42010 state="?supplementaries:ceiling_banner
+expect verb=state pos=310938,-59,42010 state="?supplementaries:ceiling_banner
+> fill 310932 -60 42011 310932 -56 42011 minecraft:stone
+> setblock 310932 -57 42010 minecraft:ladder[facing=north]
+> tp l317 310932.5 -60 42008.5
+> pbot inv l317 set 0 minecraft:ladder 4
+> pbot use l317 310932 -57 42010 north
+> pbot use l317 310932 -57 42010 north
+> cdevtest state 310932 -58 42010
+> cdevtest state 310932 -59 42010
+expect verb=state pos=310932,-58,42010 state="?minecraft:ladder
+expect verb=state pos=310932,-59,42010 state="?minecraft:ladder
+> fill 310944 -61 42006 310950 -61 42012 minecraft:water
+> tp l317 310947.5 -60 42004.5
+> pbot lookat l317 310947.5 -60.1 42007.5
+> pbot inv l317 set 0 minecraft:sponge 2
+> pbot useitem l317 main 1
+sleep 1
+> cdevtest count 310944 -61 42006 310950 -59 42012 minecraft:wet_sponge
+expect verb=count block=minecraft:wet_sponge n=[1-9]
+> setblock 310954 -58 42008 quark:mud_brick_lattice[waterlogged=true]
+sleep 3
+> cdevtest count 310953 -60 42007 310955 -58 42009 minecraft:water
+expect verb=count block=minecraft:water n=0\b
+> fill 310932 -58 42020 310932 -50 42020 minecraft:stone
+> fill 310940 -58 42020 310940 -50 42020 minecraft:stone
+> setblock 310932 -51 42021 minecraft:vine[north=true]
+> setblock 310940 -51 42021 minecraft:vine[north=true]
+> cdevtest use 310932 -51 42021 held=minecraft:shears face=south stand=310932,-51,42023
+> cdevtest state 310932 -51 42021
+> cdevtest randomtick 310931 -58 42019 310933 -50 42022 600
+> cdevtest randomtick 310939 -58 42019 310941 -50 42022 600
+sleep 2
+> cdevtest count 310930 -60 42018 310934 -50 42023 quark:cut_vine
+> cdevtest count 310930 -60 42018 310934 -50 42023 minecraft:vine
+> cdevtest count 310938 -60 42018 310942 -50 42023 minecraft:vine
+expect verb=state pos=310932,-51,42021 state="quark:cut_vine
+shell python3 -I "$INST/tools/scratch_query/batches/r1229_tips/ltp_check.py" LTP-42 'verb=count block=(?:quark:cut_vine|minecraft:vine) n=(\d+)' 'v[0]==1 and v[1]==0 and v[2]>1'
+> pbot remove l317
+> kill @e[type=!minecraft:player,x=310928,y=-64,z=42000,dx=31,dy=40,dz=31]
+> fill 310928 -60 42000 310959 -50 42031 minecraft:air
+> fill 310928 -63 42000 310959 -62 42031 minecraft:dirt
+> fill 310928 -61 42000 310959 -61 42031 minecraft:grass_block
+reject (\[cdevtest\] .*(done=0|error=|placed=false)|Unknown (item|block|block type|entity|or incomplete command)|Incorrect argument for command|That position is not loaded|No player was found|no such bot|no such item)
+
+## LTP-43 | Pancakes stack to 8 and take toppings; an empty hand toggles pot handle and kettle lid; pot, copper pot, kettle and safe keep what is in them when broken
+@group A
+@commands a pancake used on a stack of 7 and of 8, honey and chocolate on two stacks; a bot punches a cooking pot and a kettle; four filled blocks broken
+@pass eight pancakes and no ninth; honey and chocolate toppings; the state of handle and lid changes and the blocks stay; the dropped items hold the contents
+@fails supplementaries pancake; Creative Delight pot punch; block entity drops of the four blocks
+@from interface #46; tips creativecompat:stack_up_to_8_pancakes_and_top_them_with creativedelight:left_click_a_cooking_pot_or_kettle_with_an creativedelight:cooking_pots_kettles_jars_sacks_safes
+pace 0.4
+> forceload add 310976 42000 311007 42031
+sleep 2
+> say LTP-43 begin
+> setblock 310980 -60 42004 supplementaries:pancake[pancakes=7]
+> setblock 310982 -60 42004 supplementaries:pancake[pancakes=8]
+> setblock 310984 -60 42004 supplementaries:pancake[pancakes=2]
+> setblock 310986 -60 42004 supplementaries:pancake[pancakes=2]
+> cdevtest use 310980 -60 42004 held=supplementaries:pancake
+> cdevtest use 310982 -60 42004 held=supplementaries:pancake
+> cdevtest use 310984 -60 42004 held=minecraft:honey_bottle
+> cdevtest tag item supplementaries:chocolate_bars
+> cdevtest use 310986 -60 42004 held=create:bar_of_chocolate
+> cdevtest state 310980 -60 42004
+> cdevtest state 310982 -59 42004
+> cdevtest state 310984 -60 42004
+> cdevtest state 310986 -60 42004
+expect verb=state pos=310980,-60,42004 state="supplementaries:pancake\[[^"]*pancakes\=8
+expect verb=state pos=310984,-60,42004 state="[^"]*topping\=honey
+expect verb=state pos=310986,-60,42004 state="[^"]*topping\=chocolate
+> pbot spawn l328 310984.5 -60 42012.5 minecraft:overworld survival
+waitlog \[starter-kit\] .* kit given to l328 30
+> clear l328
+> effect clear l328
+> pbot pickup l328 off
+> setblock 310984 -60 42014 farmersdelight:cooking_pot[facing=north,support=none]
+> setblock 310985 -60 42014 farmersrespite:kettle[facing=north,lid=true,support=none]
+> pbot punch l328 310984 -60 42014 north
+> pbot punch l328 310985 -60 42014 north
+sleep 1
+> cdevtest state 310984 -60 42014
+> cdevtest state 310985 -60 42014
+expect verb=state pos=310984,-60,42014 state="farmersdelight:cooking_pot\[[^"]*support=handle
+expect verb=state pos=310985,-60,42014 state="farmersrespite:kettle\[[^"]*lid=false
+> setblock 310980 -60 42020 farmersdelight:cooking_pot[facing=north,support=none]
+> setblock 310984 -60 42020 miners_delight:copper_pot
+> setblock 310988 -60 42020 farmersrespite:kettle[facing=north,lid=true,support=none]
+> setblock 310992 -60 42020 supplementaries:safe{Items:[{Slot:0b,id:"minecraft:emerald",Count:2b}]}
+> data modify block 310980 -60 42020 Inventory set value {Size:9,Items:[{Slot:0,id:"minecraft:carrot",Count:3b}]}
+> data modify block 310984 -60 42020 Inventory set value {Size:9,Items:[{Slot:0,id:"minecraft:potato",Count:3b}]}
+> data modify block 310988 -60 42020 Inventory set value {Size:6,Items:[{Slot:0,id:"minecraft:apple",Count:3b}]}
+> cdevtest inv 310980 -60 42020 face=null
+> cdevtest inv 310984 -60 42020 face=null
+> cdevtest inv 310988 -60 42020 face=null
+> cdevtest break 310980 -60 42020 held=minecraft:diamond_pickaxe keep
+> cdevtest break 310984 -60 42020 held=minecraft:diamond_pickaxe keep
+> cdevtest break 310988 -60 42020 held=minecraft:diamond_pickaxe keep
+> cdevtest break 310992 -60 42020 held=minecraft:netherite_pickaxe keep
+> cdevtest entities 310986 -60 42020 10 type=minecraft:item nbt
+expect verb=entities type=minecraft:item .*farmersdelight:cooking_pot.*minecraft:carrot|verb=entities type=minecraft:item .*minecraft:carrot.*farmersdelight:cooking_pot
+expect verb=entities type=minecraft:item .*miners_delight:copper_pot.*minecraft:potato|verb=entities type=minecraft:item .*minecraft:potato.*miners_delight:copper_pot
+expect verb=entities type=minecraft:item .*farmersrespite:kettle.*minecraft:apple|verb=entities type=minecraft:item .*minecraft:apple.*farmersrespite:kettle
+expect verb=entities type=minecraft:item .*supplementaries:safe.*minecraft:emerald|verb=entities type=minecraft:item .*minecraft:emerald.*supplementaries:safe
+> pbot remove l328
+> kill @e[type=!minecraft:player,x=310976,y=-64,z=42000,dx=31,dy=40,dz=31]
+> fill 310976 -60 42000 311007 -50 42031 minecraft:air
+reject (\[cdevtest\] .*(done=0|error=|placed=false)|Unknown (item|block|block type|entity|or incomplete command)|Incorrect argument for command|That position is not loaded|No player was found|no such bot|no such item)
+
+## LTP-44 | Falls from 20 blocks: none on slime, feather, powder snow, cobweb and water, a fifth on hay and honey
+@group A
+@commands eight strong pigs dropped at once from 20 blocks onto stone, feather block, slime block, powder snow, cobweb, water, hay bale and honey block; hits read
+@pass the stone pig takes 17, the hay and honey pigs 3 or 4, the others nothing from the fall
+@fails quark feather block; Creative Elements fall rules by block (the owner keeps an audit of them for tip 014)
+@from interface #46; tips OT-014 creativecompat:land_on_a_feather_block_to_take_no_fall
+@family server/entities/mobs
+pace 0.4
+> forceload add 311024 42000 311055 42031
+sleep 2
+> say LTP-44 begin
+> fill 311028 -61 42004 311054 -61 42008 minecraft:stone
+> setblock 311032 -60 42006 supplementaries:feather_block
+> setblock 311035 -60 42006 minecraft:slime_block
+> fill 311037 -60 42005 311039 -58 42007 minecraft:powder_snow
+> setblock 311041 -60 42006 minecraft:cobweb
+> setblock 311044 -61 42006 minecraft:water
+> setblock 311044 -62 42006 minecraft:water
+> setblock 311044 -63 42006 minecraft:water
+> setblock 311047 -60 42006 minecraft:hay_block
+> setblock 311050 -60 42006 minecraft:honey_block
+> summon minecraft:pig 311029.5 -40 42006.5 {NoGravity:1b,PersistenceRequired:1b,Tags:["l52","l52stone"],Attributes:[{Name:"minecraft:generic.max_health",Base:100.0d},{Name:"minecraft:generic.movement_speed",Base:0.0d}],Health:100.0f}
+> summon minecraft:pig 311032.5 -40 42006.5 {NoGravity:1b,PersistenceRequired:1b,Tags:["l52","l52feather"],Attributes:[{Name:"minecraft:generic.max_health",Base:100.0d},{Name:"minecraft:generic.movement_speed",Base:0.0d}],Health:100.0f}
+> summon minecraft:pig 311035.5 -40 42006.5 {NoGravity:1b,PersistenceRequired:1b,Tags:["l52","l52slime"],Attributes:[{Name:"minecraft:generic.max_health",Base:100.0d},{Name:"minecraft:generic.movement_speed",Base:0.0d}],Health:100.0f}
+> summon minecraft:pig 311038.5 -40 42006.5 {NoGravity:1b,PersistenceRequired:1b,Tags:["l52","l52snow"],Attributes:[{Name:"minecraft:generic.max_health",Base:100.0d},{Name:"minecraft:generic.movement_speed",Base:0.0d}],Health:100.0f}
+> summon minecraft:pig 311041.5 -40 42006.5 {NoGravity:1b,PersistenceRequired:1b,Tags:["l52","l52web"],Attributes:[{Name:"minecraft:generic.max_health",Base:100.0d},{Name:"minecraft:generic.movement_speed",Base:0.0d}],Health:100.0f}
+> summon minecraft:pig 311044.5 -40 42006.5 {NoGravity:1b,PersistenceRequired:1b,Tags:["l52","l52water"],Attributes:[{Name:"minecraft:generic.max_health",Base:100.0d},{Name:"minecraft:generic.movement_speed",Base:0.0d}],Health:100.0f}
+> summon minecraft:pig 311047.5 -40 42006.5 {NoGravity:1b,PersistenceRequired:1b,Tags:["l52","l52hay"],Attributes:[{Name:"minecraft:generic.max_health",Base:100.0d},{Name:"minecraft:generic.movement_speed",Base:0.0d}],Health:100.0f}
+> summon minecraft:pig 311050.5 -40 42006.5 {NoGravity:1b,PersistenceRequired:1b,Tags:["l52","l52honey"],Attributes:[{Name:"minecraft:generic.max_health",Base:100.0d},{Name:"minecraft:generic.movement_speed",Base:0.0d}],Health:100.0f}
+> execute as @e[tag=l52] run data merge entity @s {NoGravity:0b}
+sleep 6
+> execute as @e[tag=l52stone] run data get entity @s Health
+> execute as @e[tag=l52hay] run data get entity @s Health
+> execute as @e[tag=l52honey] run data get entity @s Health
+> execute as @e[tag=l52feather] run data get entity @s Health
+> execute as @e[tag=l52slime] run data get entity @s Health
+> execute as @e[tag=l52snow] run data get entity @s Health
+> execute as @e[tag=l52web] run data get entity @s Health
+> execute as @e[tag=l52water] run data get entity @s Health
+shell python3 -I "$INST/tools/scratch_query/batches/r1229_tips/ltp_check.py" LTP-44 'following entity data: ([\d.]+)f' 'len(v)==8 and v[0]<=86 and all(94<=n<=98 for n in v[1:3]) and all(n>=99 for n in v[3:])'
+look a pig in powder snow may lose 1 to freezing; the list v is stone, hay, honey, feather, slime, snow, web, water
+> kill @e[type=!minecraft:player,x=311024,y=-64,z=42000,dx=31,dy=40,dz=31]
+> fill 311024 -60 42000 311055 -39 42031 minecraft:air
+> fill 311024 -63 42000 311055 -62 42031 minecraft:dirt
+> fill 311024 -61 42000 311055 -61 42031 minecraft:grass_block
+reject (\[cdevtest\] .*(done=0|error=|placed=false)|Unknown (item|block|block type|entity|or incomplete command)|Incorrect argument for command|That position is not loaded|No player was found|no such bot|no such item)
+
+## LTP-45 | Feather Falling stops trampling
+@group A
+@commands a bot falls 5 blocks onto farmland, first without boots, then on a second bed with Feather Falling IV boots
+@pass the first bed is dirt, the second still farmland
+@fails the Feather Falling trample rule; the first bed whole too: bots do not trample (setup)
+@from interface #46; tips OT-047
+@family server/player/gameplay
+pace 0.4
+> forceload add 311072 42000 311103 42031
+sleep 2
+> say LTP-45 begin
+> pbot spawn l85 311076.5 -60 42004.5 minecraft:overworld survival
+waitlog \[starter-kit\] .* kit given to l85 30
+> clear l85
+> effect clear l85
+> pbot pickup l85 off
+> fill 311080 -61 42008 311082 -61 42010 minecraft:farmland[moisture=7]
+> fill 311088 -61 42008 311090 -61 42010 minecraft:farmland[moisture=7]
+> tp l85 311081.5 -54 42009.5
+sleep 3
+> item replace entity l85 armor.feet with minecraft:iron_boots{Enchantments:[{id:"minecraft:feather_falling",lvl:4s}]} 1
+> tp l85 311089.5 -54 42009.5
+sleep 3
+> cdevtest state 311081 -61 42009
+> cdevtest state 311089 -61 42009
+expect verb=state pos=311081,-61,42009 state="?minecraft:dirt
+expect verb=state pos=311089,-61,42009 state="?minecraft:farmland
+> pbot remove l85
+> kill @e[type=!minecraft:player,x=311072,y=-64,z=42000,dx=31,dy=40,dz=31]
+> fill 311072 -60 42000 311103 -50 42031 minecraft:air
+> fill 311072 -63 42000 311103 -62 42031 minecraft:dirt
+> fill 311072 -61 42000 311103 -61 42031 minecraft:grass_block
+reject (\[cdevtest\] .*(done=0|error=|placed=false)|Unknown (item|block|block type|entity|or incomplete command)|Incorrect argument for command|That position is not loaded|No player was found|no such bot|no such item)
+
+## LTP-46 | A sponge takes up to 256 water blocks; a water cauldron wipes a map
+@group A
+@commands a stone tank of 9 x 9 x 5 sources, a sponge set in the middle of the top; a filled map used on a cauldron of water
+@pass more than 64 and at most 256 blocks of water are gone at once; the map is an empty map and the cauldron lost a level
+@fails quark Sponges Better limits; the cauldron interaction of the map
+@from interface #46; tips OT-072 OT-064
+pace 0.4
+> forceload add 311120 42000 311151 42031
+sleep 2
+> say LTP-46 begin
+> fill 311124 -60 42004 311134 -55 42014 minecraft:stone
+> fill 311125 -59 42005 311133 -55 42013 minecraft:water
+sleep 2
+pace 0
+> cdevtest count 311125 -59 42005 311133 -55 42013 minecraft:water
+> setblock 311129 -55 42009 minecraft:sponge
+> cdevtest count 311125 -59 42005 311133 -55 42013 minecraft:water
+sleep 1
+pace 0.4
+> cdevtest state 311129 -55 42009
+expect verb=state pos=311129,-55,42009 state="?minecraft:wet_sponge
+shell python3 -I "$INST/tools/scratch_query/batches/r1229_tips/ltp_check.py" LTP-46 'verb=count block=minecraft:water n=(\d+)' 'v[0]==405 and 64<v[0]-v[1]<=257'
+> setblock 311142 -60 42006 minecraft:water_cauldron[level=3]
+> cdevtest use 311142 -60 42006 held=minecraft:filled_map{map:0}
+> cdevtest state 311142 -60 42006
+expect verb=use main=minecraft:map\b
+expect verb=state pos=311142,-60,42006 state="minecraft:water_cauldron\[level=2
+> kill @e[type=!minecraft:player,x=311120,y=-64,z=42000,dx=31,dy=40,dz=31]
+> fill 311120 -60 42000 311151 -50 42031 minecraft:air
+reject (\[cdevtest\] .*(done=0|error=|placed=false)|Unknown (item|block|block type|entity|or incomplete command)|Incorrect argument for command|That position is not loaded|No player was found|no such bot|no such item)
+
+## LTP-47 | A sticky piston slows only with its sticky face up
+@group A
+@commands walk speed of a bot standing on stone, on a sticky piston facing up and on one facing north
+@pass the speed on the up face is lower than on the side; the side is the same as another hard block or close to it
+@fails Creative Elements surface rules for minecraft:sticky_piston
+@from interface #46; tips creativeatmosphere:a_sticky_piston_only_slows_you_when_its
+@family server/player/gameplay
+pace 0.4
+> forceload add 311168 42000 311199 42031
+sleep 2
+> say LTP-47 begin
+> setblock 311173 -61 42005 minecraft:stone
+> setblock 311178 -61 42005 minecraft:sticky_piston[facing=up]
+> setblock 311183 -61 42005 minecraft:sticky_piston[facing=north]
+> pbot spawn l7 311173.5 -60 42005.5 minecraft:overworld survival
+waitlog \[starter-kit\] .* kit given to l7 30
+> clear l7
+> effect clear l7
+> pbot pickup l7 off
+sleep 2
+> attribute l7 minecraft:generic.movement_speed get
+> tp l7 311178.5 -60 42005.5
+sleep 2
+> attribute l7 minecraft:generic.movement_speed get
+> tp l7 311183.5 -60 42005.5
+sleep 2
+> attribute l7 minecraft:generic.movement_speed get
+shell python3 -I "$INST/tools/scratch_query/batches/r1229_tips/ltp_check.py" LTP-47 'for entity l7 is ([\d.]+)' 'len(v)==3 and v[1]<v[2] and v[1]<v[0]'
+> pbot remove l7
+> kill @e[type=!minecraft:player,x=311168,y=-64,z=42000,dx=31,dy=40,dz=31]
+> fill 311168 -60 42000 311199 -50 42031 minecraft:air
+> fill 311168 -63 42000 311199 -62 42031 minecraft:dirt
+> fill 311168 -61 42000 311199 -61 42031 minecraft:grass_block
+reject (\[cdevtest\] .*(done=0|error=|placed=false)|Unknown (item|block|block type|entity|or incomplete command)|Incorrect argument for command|That position is not loaded|No player was found|no such bot|no such item)
+
+## LTP-48 | Armor stands have arms and hold an item in each hand; a totem works from the charm slot
+@group A
+@commands an armor stand placed from the item, a bot gives it a sword and a shield; a bot with a totem in the charm slot takes deadly magic damage
+@pass `ShowArms` 1 and an item in both `HandItems`; the bot lives, its charm slot is empty and it has Regeneration
+@fails quark or supplementaries armor stand arms; the charm slot rule of Creative Compat; HandItems empty: pbot interact has no hit height, then look at it on a client
+@from interface #46; tips OT-131 OT-168
+@family server/player/gameplay
+pace 0.4
+> forceload add 311216 42000 311247 42031
+sleep 2
+> say LTP-48 begin
+> pbot spawn l171 311221.5 -60 42005.5 minecraft:overworld survival
+waitlog \[starter-kit\] .* kit given to l171 30
+> clear l171
+> effect clear l171
+> pbot pickup l171 off
+> cdevtest use 311224 -61 42008 held=minecraft:armor_stand face=up
+> data get entity @e[type=minecraft:armor_stand,x=311224,y=-61,z=42008,distance=..3,limit=1] ShowArms
+expect following entity data: 1b
+> pbot inv l171 select 0
+> tp l171 311224.5 -60 42010.5
+> pbot inv l171 set 0 minecraft:iron_sword 1
+> pbot interact l171 @e[type=minecraft:armor_stand,x=311224,y=-61,z=42008,distance=..3,limit=1]
+> pbot inv l171 set 0 minecraft:shield 1
+> pbot interact l171 @e[type=minecraft:armor_stand,x=311224,y=-61,z=42008,distance=..3,limit=1]
+> data get entity @e[type=minecraft:armor_stand,x=311224,y=-61,z=42008,distance=..3,limit=1] HandItems
+look the HandItems line names the sword and the shield
+> clear l171
+> tp l171 311236.5 -60 42020.5
+> curios replace charm 0 l171 with minecraft:totem_of_undying
+sleep 1
+> pbot vulnerable l171 on
+> effect give l171 minecraft:instant_damage 1 5
+sleep 2
+> cdevtest player l171
+expect verb=player name=l171 effects=\S*minecraft:regeneration
+reject l171 (was killed|died|was slain)
+> pbot remove l171
+> kill @e[type=!minecraft:player,x=311216,y=-64,z=42000,dx=31,dy=40,dz=31]
+> fill 311216 -60 42000 311247 -50 42031 minecraft:air
+reject (\[cdevtest\] .*(done=0|error=|placed=false)|Unknown (item|block|block type|entity|or incomplete command)|Incorrect argument for command|That position is not loaded|No player was found|no such bot|no such item)
+
+## LTP-49 | Composters take straw, tree bark and sawdust
+@group A
+@commands each item used up to 20 times on its own composter
+@pass every composter has a level above 0
+@fails the compostable list of Creative Common / Farmer's Delight / Creative Engineering
+@from interface #46; tips OT-024
+@odds 0.3 20
+pace 0.4
+> forceload add 311264 42000 311295 42031
+sleep 2
+> say LTP-49 begin
+> setblock 311268 -60 42004 minecraft:composter
+> setblock 311272 -60 42004 minecraft:composter
+> setblock 311276 -60 42004 minecraft:composter
+repeat 20
+> cdevtest use 311268 -60 42004 held=farmersdelight:straw
+> cdevtest use 311272 -60 42004 held=farmersdelight:tree_bark
+> cdevtest use 311276 -60 42004 held=immersiveengineering:dust_wood
+end
+> cdevtest state 311268 -60 42004
+> cdevtest state 311272 -60 42004
+> cdevtest state 311276 -60 42004
+shell python3 -I "$INST/tools/scratch_query/batches/r1229_tips/ltp_check.py" LTP-49 'verb=state pos=\S+ state="minecraft:composter\[level=(\d)' 'len(v)==3 and min(v)>0'
+> kill @e[type=!minecraft:player,x=311264,y=-64,z=42000,dx=31,dy=40,dz=31]
+> fill 311264 -60 42000 311295 -50 42031 minecraft:air
+reject (\[cdevtest\] .*(done=0|error=|placed=false)|Unknown (item|block|block type|entity|or incomplete command)|Incorrect argument for command|That position is not loaded|No player was found|no such bot|no such item)
+
+## LTP-50 | Soul fire on crying obsidian, a gunpowder fuse, soap
+@group A
+@commands flint and steel on crying obsidian and 60 s; gunpowder laid by hand over 6 blocks to TNT and lit at the far end; soap used on red wool, waxed oxidized copper and a red sheep
+@pass soul fire still burns; the TNT is gone; the wool is white, the copper has no wax, the sheep is white
+@fails supplementaries gunpowder and soap config; the crying obsidian fire rule
+@from interface #46; tips creativecompat:light_crying_obsidian_for_a_soul_fire_that creativecompat:lay_gunpowder_as_a_fuse_trail_to_set_off_tnt creativecompat:soap_washes_dye_wax_rust_and_oxidation_off
+pace 0.4
+> forceload add 311312 42000 311343 42031
+sleep 2
+> say LTP-50 begin
+> setblock 311316 -60 42004 minecraft:crying_obsidian
+> cdevtest use 311316 -60 42004 held=minecraft:flint_and_steel face=up
+> cdevtest use 311320 -61 42004 held=minecraft:gunpowder face=up
+> cdevtest use 311321 -61 42004 held=minecraft:gunpowder face=up
+> cdevtest use 311322 -61 42004 held=minecraft:gunpowder face=up
+> cdevtest use 311323 -61 42004 held=minecraft:gunpowder face=up
+> cdevtest use 311324 -61 42004 held=minecraft:gunpowder face=up
+> cdevtest use 311325 -61 42004 held=minecraft:gunpowder face=up
+> setblock 311326 -60 42004 minecraft:tnt
+> cdevtest use 311320 -60 42004 held=minecraft:flint_and_steel face=up
+sleep 12
+> cdevtest state 311326 -60 42004
+reject verb=state pos=311326,-60,42004 state="?minecraft:tnt
+> pbot spawn l303 311320.5 -60 42020.5 minecraft:overworld survival
+waitlog \[starter-kit\] .* kit given to l303 30
+> clear l303
+> effect clear l303
+> pbot pickup l303 off
+> setblock 311320 -60 42022 minecraft:red_wool
+> setblock 311321 -60 42022 minecraft:waxed_oxidized_copper
+> summon minecraft:sheep 311318.5 -60 42020.5 {NoAI:1b,PersistenceRequired:1b,Color:14b,Tags:["l303"]}
+> pbot inv l303 select 0
+> pbot inv l303 set 0 supplementaries:soap 8
+> pbot use l303 311320 -60 42022 north
+> pbot use l303 311321 -60 42022 north
+> pbot interact l303 @e[tag=l303,limit=1]
+> cdevtest state 311320 -60 42022
+> cdevtest state 311321 -60 42022
+> data get entity @e[tag=l303,limit=1] Color
+expect verb=state pos=311320,-60,42022 state="?minecraft:white_wool
+reject verb=state pos=311321,-60,42022 state="?minecraft:waxed
+expect following entity data: 0b
+sleep 40
+> cdevtest state 311316 -59 42004
+expect verb=state pos=311316,-59,42004 state="?minecraft:soul_fire
+> pbot remove l303
+> kill @e[type=!minecraft:player,x=311312,y=-64,z=42000,dx=31,dy=40,dz=31]
+> fill 311312 -60 42000 311343 -50 42031 minecraft:air
+> fill 311312 -63 42000 311343 -62 42031 minecraft:dirt
+> fill 311312 -61 42000 311343 -61 42031 minecraft:grass_block
+reject (\[cdevtest\] .*(done=0|error=|placed=false)|Unknown (item|block|block type|entity|or incomplete command)|Incorrect argument for command|That position is not loaded|No player was found|no such bot|no such item)
+
+## LTP-51 | A head on a fence keeps hostile mobs 5 blocks away
+@group A
+@commands night; two villagers without AI in open ground, one beside a fence with a skeleton skull a bot put there, one without; a zombie 11 blocks from each, 30 s
+@pass the zombie of the bare villager reaches it (within 3 blocks), the other stays at least 4 blocks from the head
+@fails quark Skull Pikes, Pike Range 5; both zombies stay away: they had no target (setup)
+@from interface #46; tips creativecompat:put_a_creeper_skeleton_or_zombie_head_on_a
+@family server/entities/mobs
+pace 0.4
+> forceload add 311360 42000 311391 42031
+sleep 2
+> say LTP-51 begin
+> time set midnight
+> pbot spawn l270 311376.5 -60 42002.5 minecraft:overworld survival
+waitlog \[starter-kit\] .* kit given to l270 30
+> clear l270
+> effect clear l270
+> pbot pickup l270 off
+> setblock 311366 -60 42006 minecraft:oak_fence
+> tp l270 311366.5 -60 42004.5
+> pbot inv l270 select 0
+> pbot inv l270 set 0 minecraft:skeleton_skull 1
+> pbot use l270 311366 -60 42006 up
+> tp l270 311376.5 -60 42030.5
+> cdevtest state 311366 -59 42006
+expect verb=state pos=311366,-59,42006 state="?minecraft:skeleton_skull
+> summon mca:male_villager 311367.5 -60 42006.5 {NoAI:1b,Age:0,Invulnerable:1b,PersistenceRequired:1b}
+> summon mca:male_villager 311386.5 -60 42006.5 {NoAI:1b,Age:0,Invulnerable:1b,PersistenceRequired:1b}
+> summon minecraft:zombie 311366.5 -60 42017.5 {PersistenceRequired:1b,Tags:["l270p"]}
+> summon minecraft:zombie 311386.5 -60 42017.5 {PersistenceRequired:1b,Tags:["l270b"]}
+repeat 6
+sleep 5
+> execute positioned 311366.5 -60 42006.5 if entity @e[tag=l270p,distance=..3.9] run say LTP-51 inside the pike range
+> execute positioned 311386.5 -60 42006.5 if entity @e[tag=l270b,distance=..3] run say LTP-51 bare villager reached
+end
+expect LTP-51 bare villager reached
+reject LTP-51 inside the pike range
+> time set noon
+> pbot remove l270
+> kill @e[type=!minecraft:player,x=311360,y=-64,z=42000,dx=31,dy=40,dz=31]
+> fill 311360 -60 42000 311391 -50 42031 minecraft:air
+reject (\[cdevtest\] .*(done=0|error=|placed=false)|Unknown (item|block|block type|entity|or incomplete command)|Incorrect argument for command|That position is not loaded|No player was found|no such bot|no such item)
+
+## LTP-52 | A sleeping bag does not move the spawn point
+@group A
+@commands a bot with a set spawn point sleeps in a sleeping bag 12 blocks away at midnight
+@pass it sleeps, and SpawnX and SpawnZ stay the old ones
+@fails comforts sleeping bag; the spawn event canceled no more
+@from interface #46; tips creativecompat:a_sleeping_bag_skips_the_night_without
+@family server/player/gameplay
+pace 0.4
+> forceload add 311408 42000 311439 42031
+sleep 2
+> say LTP-52 begin
+> pbot spawn l272 311412.5 -60 42004.5 minecraft:overworld survival
+waitlog \[starter-kit\] .* kit given to l272 30
+> clear l272
+> effect clear l272
+> pbot pickup l272 off
+> time set midnight
+> spawnpoint l272 311412 -60 42004
+> setblock 311424 -60 42016 comforts:sleeping_bag_red[facing=north,part=foot]
+> setblock 311424 -60 42015 comforts:sleeping_bag_red[facing=north,part=head]
+> tp l272 311425.5 -60 42015.5
+> cdevtest sleep @a[name=l272] 311424 -60 42015
+sleep 2
+> cdevtest wake @a[name=l272]
+> data get entity l272 SpawnX
+> data get entity l272 SpawnZ
+expect verb=sleep type=minecraft:player \S+ sleeping=true
+expect following entity data: 311412$
+expect following entity data: 42004$
+> time set noon
+> pbot remove l272
+> kill @e[type=!minecraft:player,x=311408,y=-64,z=42000,dx=31,dy=40,dz=31]
+> fill 311408 -60 42000 311439 -50 42031 minecraft:air
+reject (\[cdevtest\] .*(done=0|error=|placed=false)|Unknown (item|block|block type|entity|or incomplete command)|Incorrect argument for command|That position is not loaded|No player was found|no such bot|no such item)
+
+## LTP-53 | Cask poured out by hand, Dread Nog raises Bad Omen, Chorus Wine moves you
+@group A
+@commands a sneaking bot with an empty hand clicks a cask with juice; it drinks two Dread Nogs and one Chorus Wine
+@pass the cask holds no juice; Bad Omen after each nog, the second a level higher; the bot stands elsewhere after the wine
+@fails vinery cask use rule; brewinandchewin dread nog and vinery chorus wine effects
+@from interface #46; tips creativebrewing:a_cask_takes_one_kind_of_juice_at_a_time creativebrewing:dread_nog_raises_your_bad_omen_level_so creativebrewing:chorus_wine_takes_you_somewhere_unexpected
+@family server/player/gameplay
+pace 0.4
+> forceload add 311456 42000 311487 42031
+sleep 2
+> say LTP-53 begin
+> pbot spawn l30 311464.5 -60 42008.5 minecraft:overworld survival
+waitlog \[starter-kit\] .* kit given to l30 30
+> clear l30
+> effect clear l30
+> pbot pickup l30 off
+> setblock 311464 -60 42010 vinery:fermentation_barrel{FluidLevel:25,JuiceType:"red_general"}
+> cdevtest be 311464 -60 42010
+> pbot sneak l30 on
+> cdevtest use 311464 -60 42010 as=l30 face=north
+> pbot sneak l30 off
+> cdevtest be 311464 -60 42010
+shell python3 -I "$INST/tools/scratch_query/batches/r1229_tips/ltp_check.py" LTP-53 'FluidLevel: ?(\d+)' 'v[0]==25 and (len(v)==1 or v[-1]==0)'
+> pbot inv l30 select 0
+> pbot inv l30 set 0 brewinandchewin:dread_nog 1
+> pbot eat l30 main
+sleep 3
+> cdevtest player l30
+> pbot inv l30 set 0 brewinandchewin:dread_nog 1
+> pbot eat l30 main
+sleep 3
+> cdevtest player l30
+shell python3 -I "$INST/tools/scratch_query/batches/r1229_tips/ltp_check.py" LTP-53 'minecraft:bad_omen:(\d+)' 'len(v)==2 and v[1]>v[0]'
+> effect clear l30
+> tp l30 311472.5 -60 42016.5
+> pbot inv l30 set 0 vinery:chorus_wine 1
+> pbot eat l30 main
+sleep 5
+> execute positioned 311472.5 -60 42016.5 if entity @a[name=l30,distance=..1] run say LTP-53 did not move
+reject LTP-53 did not move
+> cdevtest player l30
+look the position in the last player line
+> pbot remove l30
+> kill @e[type=!minecraft:player,x=311456,y=-64,z=42000,dx=31,dy=40,dz=31]
+> fill 311456 -60 42000 311487 -50 42031 minecraft:air
+reject (\[cdevtest\] .*(done=0|error=|placed=false)|Unknown (item|block|block type|entity|or incomplete command)|Incorrect argument for command|That position is not loaded|No player was found|no such bot|no such item)
+
+## LTP-54 | Growth: mushroom colony on rich soil, white strawberries above y 192, up to four fruits on a stem
+@group A
+@commands random ticks on a brown mushroom on rich soil, on strawberry bushes at y 195 and y -60, and on a ripe melon and a pumpkin stem with farmland on four sides
+@pass a mushroom colony; the high bush is white, the low one red; two to four fruits on each stem, never more
+@fails Creative Delight stem rule (maxFruits 4) and rich soil; neapolitan white strawberry height 192; fewer fruits: later fruits take longer, raise the ticks
+@from interface #46; tips creativedelight:place_a_mushroom_on_rich_soil_and_it_slowly creativedelight:strawberries_grown_above_y_192_turn_white creativedelight:melon_pumpkin_and_cantaloupe_stems_can_carry
+pace 0.4
+> forceload add 311504 42000 311535 42031
+sleep 2
+> say LTP-54 begin
+> setblock 311508 -60 42004 farmersdelight:rich_soil
+> setblock 311508 -59 42004 minecraft:brown_mushroom
+> cdevtest randomtick 311508 -60 42004 311508 -59 42004 2000
+> cdevtest state 311508 -59 42004
+expect verb=state pos=311508,-59,42004 state="?farmersdelight:brown_mushroom_colony
+> fill 311514 194 42004 311516 194 42006 minecraft:farmland[moisture=7]
+> setblock 311515 195 42005 neapolitan:strawberry_bush[age=3]
+> setblock 311515 -61 42005 minecraft:farmland[moisture=7]
+> setblock 311515 -60 42005 neapolitan:strawberry_bush[age=3]
+> cdevtest randomtick 311515 195 42005 311515 195 42005 3000
+> cdevtest randomtick 311515 -60 42005 311515 -60 42005 3000
+> cdevtest state 311515 195 42005
+> cdevtest state 311515 -60 42005
+expect verb=state pos=311515,195,42005 state="[^"]*type=white
+expect verb=state pos=311515,-60,42005 state="[^"]*type=red
+> fill 311514 194 42004 311516 195 42006 minecraft:air
+> fill 311523 -61 42019 311525 -61 42021 minecraft:farmland[moisture=7]
+> fill 311529 -61 42019 311531 -61 42021 minecraft:farmland[moisture=7]
+> setblock 311524 -60 42020 minecraft:melon_stem[age=7]
+> setblock 311530 -60 42020 minecraft:pumpkin_stem[age=7]
+repeat 4
+> cdevtest randomtick 311524 -60 42020 311524 -60 42020 4000
+> cdevtest randomtick 311530 -60 42020 311530 -60 42020 4000
+sleep 1
+end
+> cdevtest count 311522 -60 42018 311526 -60 42022 minecraft:melon
+> cdevtest count 311528 -60 42018 311532 -60 42022 minecraft:pumpkin
+shell python3 -I "$INST/tools/scratch_query/batches/r1229_tips/ltp_check.py" LTP-54 'verb=count block=minecraft:(?:melon|pumpkin) n=(\d+)' 'len(v)==2 and min(v)>=2 and max(v)<=4'
+> kill @e[type=!minecraft:player,x=311504,y=-64,z=42000,dx=31,dy=40,dz=31]
+> fill 311504 -60 42000 311535 -50 42031 minecraft:air
+> fill 311504 -63 42000 311535 -62 42031 minecraft:dirt
+> fill 311504 -61 42000 311535 -61 42031 minecraft:grass_block
+reject (\[cdevtest\] .*(done=0|error=|placed=false)|Unknown (item|block|block type|entity|or incomplete command)|Incorrect argument for command|That position is not loaded|No player was found|no such bot|no such item)
+
+## LTP-55 | Sideways basket, endless kitchen sink, chicken plucked once in 30 s
+@group A
+@commands five carrots dropped before a basket that opens east; a bucket used twice on a sink; a sneaking bot with an empty hand clicks a chicken twice, again after 31 s
+@pass the basket holds the carrots; two water buckets; one feather after two clicks, one more after the wait
+@fails farmersdelight basket; cookingforblockheads sink; AnimalEvents.pluck (600 ticks)
+@from interface #46; tips creativedelight:a_basket_picks_up_items_dropped_in_front_of creativedelight:a_kitchen_sink_is_an_endless_water_source creativedelight:sneak_and_right_click_a_chicken_to_pluck_a
+pace 0.4
+> forceload add 311552 42000 311583 42031
+sleep 2
+> say LTP-55 begin
+> setblock 311556 -60 42004 farmersdelight:basket[facing=east]
+> summon minecraft:item 311557.3 -59.8 42004.5 {Item:{id:"minecraft:carrot",Count:5b},Motion:[0.0d,0.0d,0.0d]}
+sleep 4
+> cdevtest inv 311556 -60 42004
+expect verb=inv slot=0 item=minecraft:carrot\*5
+> setblock 311562 -60 42004 cookingforblockheads:sink
+> cdevtest use 311562 -60 42004 held=minecraft:bucket
+> cdevtest use 311562 -60 42004 held=minecraft:bucket
+count verb=use main=minecraft:water_bucket == 2
+> pbot spawn l372 311560.5 -60 42016.5 minecraft:overworld survival
+waitlog \[starter-kit\] .* kit given to l372 30
+> clear l372
+> effect clear l372
+> pbot pickup l372 off
+> summon minecraft:chicken 311560.5 -60 42018.5 {NoAI:1b,PersistenceRequired:1b,Tags:["l372"],Attributes:[{Name:"minecraft:generic.max_health",Base:40.0d}],Health:40.0f}
+> pbot sneak l372 on
+> pbot interact l372 @e[tag=l372,limit=1]
+> pbot interact l372 @e[tag=l372,limit=1]
+> cdevtest items 311560 -60 42018 4
+sleep 31
+> pbot interact l372 @e[tag=l372,limit=1]
+> cdevtest items 311560 -60 42018 4
+shell python3 -I "$INST/tools/scratch_query/batches/r1229_tips/ltp_check.py" LTP-55 'verb=items items=\S*minecraft:feather:(\d+)' 'v==[1,1]'
+> pbot remove l372
+> kill @e[type=!minecraft:player,x=311552,y=-64,z=42000,dx=31,dy=40,dz=31]
+> fill 311552 -60 42000 311583 -50 42031 minecraft:air
+reject (\[cdevtest\] .*(done=0|error=|placed=false)|Unknown (item|block|block type|entity|or incomplete command)|Incorrect argument for command|That position is not loaded|No player was found|no such bot|no such item)
+
+## LTP-56 | Campfires: torch, fire charge and burning arrow light one, a torch fails in rain, soul fire burns on; Comfort within 3 blocks
+@group A
+@commands unlit campfires at y -60 and on a roofless platform at y 71; a bot uses a torch and a fire charge, a burning arrow is dropped on a third; rain; then a torch on the wet one; two bots 2 and 7 blocks from a lit campfire
+@pass the three dry campfires are lit; the wet one stays unlit, the soul campfire in the rain stays lit; the near bot has Comfort, the far one not
+@fails Creative Delight campfire rules, torchLighting and rain; comfortDistance 3
+@from interface #46; tips creativedelight:light_a_campfire_with_flint_and_steel_a_fire creativedelight:rest_within_3_blocks_of_a_lit_campfire_to creativedelight:soul_campfires_keep_burning_in_the_rain
+pace 0.4
+> forceload add 311600 42000 311631 42031
+sleep 2
+> say LTP-56 begin
+> weather clear 100000
+> setblock 311604 -60 42004 minecraft:campfire[lit=false]
+> setblock 311607 -60 42004 minecraft:campfire[lit=false]
+> setblock 311610 -60 42004 minecraft:campfire[lit=false]
+> cdevtest use 311604 -60 42004 held=minecraft:torch
+> cdevtest use 311607 -60 42004 held=minecraft:fire_charge
+> summon minecraft:arrow 311610.5 -57 42004.5 {Fire:400s,Motion:[0.0d,-1.0d,0.0d]}
+sleep 2
+> cdevtest state 311604 -60 42004
+> cdevtest state 311607 -60 42004
+> cdevtest state 311610 -60 42004
+expect verb=state pos=311604,-60,42004 state="[^"]*lit=true
+expect verb=state pos=311607,-60,42004 state="[^"]*lit=true
+expect verb=state pos=311610,-60,42004 state="[^"]*lit=true
+> fill 311614 70 42014 311618 70 42018 minecraft:stone
+> setblock 311615 71 42015 minecraft:campfire[lit=false]
+> setblock 311617 71 42017 minecraft:soul_campfire[lit=true]
+> weather rain 100000
+sleep 15
+> cdevtest use 311615 71 42015 held=minecraft:torch
+> cdevtest randomtick 311614 70 42014 311618 71 42018 100
+sleep 5
+> cdevtest state 311615 71 42015
+> cdevtest state 311617 71 42017
+expect verb=state pos=311615,71,42015 state="[^"]*lit=false
+expect verb=state pos=311617,71,42017 state="[^"]*lit=true
+> weather clear 1000000
+> fill 311614 70 42014 311618 71 42018 minecraft:air
+> setblock 311624 -60 42024 minecraft:campfire[lit=true]
+> pbot spawn l360n 311622.5 -60 42024.5 minecraft:overworld survival
+waitlog \[starter-kit\] .* kit given to l360n 30
+> clear l360n
+> effect clear l360n
+> pbot pickup l360n off
+> pbot spawn l360f 311617.5 -60 42024.5 minecraft:overworld survival
+waitlog \[starter-kit\] .* kit given to l360f 30
+> clear l360f
+> effect clear l360f
+> pbot pickup l360f off
+> effect clear l360n
+> effect clear l360f
+sleep 12
+> cdevtest player l360n
+> cdevtest player l360f
+expect verb=player name=l360n effects=\S*comfort
+reject verb=player name=l360f effects=\S*comfort
+> pbot remove l360n
+> pbot remove l360f
+> kill @e[type=!minecraft:player,x=311600,y=-64,z=42000,dx=31,dy=40,dz=31]
+> fill 311600 -60 42000 311631 -50 42031 minecraft:air
+reject (\[cdevtest\] .*(done=0|error=|placed=false)|Unknown (item|block|block type|entity|or incomplete command)|Incorrect argument for command|That position is not loaded|No player was found|no such bot|no such item)
+
+## LTP-57 | Arrows: torch, rope, drill, teleportation and a renamed message arrow; vine ball
+@group A
+@commands a bot shoots each arrow with a bow at a stone wall 8 blocks away, then throws a vine ball at it
+@pass a torch and rope blocks at the wall, one stone less from the drill arrow, the bot stands near the wall after the teleportation arrow; the entity or block line of the message arrow shows the name; vines on the wall
+@fails nock_enough_arrows and supplementaries arrow classes; no arrow at all: the bow use time (setup)
+@from interface #46; tips creativeequipment:torch_arrows_light_dark_spots_from_afar creativeequipment:seeker_arrows_home_in_drill_arrows_break_a creativeequipment:rename_a_message_arrow_and_fire_it_your creativemagic:throw_a_vine_ball_at_a_wall_to_cover_it_in
+@family server/player/gameplay
+pace 0.4
+> forceload add 311648 42000 311679 42031
+sleep 2
+> say LTP-57 begin
+> pbot spawn l412 311656.5 -60 42006.5 minecraft:overworld survival
+waitlog \[starter-kit\] .* kit given to l412 30
+> clear l412
+> effect clear l412
+> pbot pickup l412 off
+> fill 311652 -60 42014 311661 -55 42014 minecraft:stone
+> tp l412 311656.5 -60 42006.5 0 0
+> pbot inv l412 set 0 minecraft:bow 1
+> pbot inv l412 select 0
+> say LTP-57 shot torch
+> item replace entity l412 container.9 with nock_enough_arrows:torch_arrow 1
+sleep 1
+> pbot useitem l412 main 25
+sleep 4
+> cdevtest count 311652 -60 42012 311661 -55 42013 minecraft:wall_torch
+expect verb=count block=minecraft:wall_torch n=[1-9]
+> kill @e[type=!minecraft:player,x=311648,y=-62,z=42000,dx=31,dy=12,dz=31]
+> fill 311652 -60 42013 311661 -55 42013 minecraft:air
+> fill 311652 -60 42014 311661 -55 42014 minecraft:stone
+> tp l412 311656.5 -60 42006.5 0 0
+> say LTP-57 shot rope
+> item replace entity l412 container.9 with supplementaries:rope_arrow 1
+sleep 1
+> pbot useitem l412 main 25
+sleep 4
+> cdevtest count 311652 -60 42012 311661 -55 42013 supplementaries:rope
+expect verb=count block=supplementaries:rope n=[1-9]
+> kill @e[type=!minecraft:player,x=311648,y=-62,z=42000,dx=31,dy=12,dz=31]
+> fill 311652 -60 42013 311661 -55 42013 minecraft:air
+> fill 311652 -60 42014 311661 -55 42014 minecraft:stone
+> tp l412 311656.5 -60 42006.5 0 0
+> say LTP-57 shot drill
+> item replace entity l412 container.9 with nock_enough_arrows:drill_arrow 1
+sleep 1
+> pbot useitem l412 main 25
+sleep 4
+> cdevtest count 311652 -60 42014 311661 -55 42014 minecraft:stone
+expect verb=count block=minecraft:stone n=[1-5]\d\b
+> kill @e[type=!minecraft:player,x=311648,y=-62,z=42000,dx=31,dy=12,dz=31]
+> fill 311652 -60 42013 311661 -55 42013 minecraft:air
+> fill 311652 -60 42014 311661 -55 42014 minecraft:stone
+> tp l412 311656.5 -60 42006.5 0 0
+> say LTP-57 shot teleport
+> item replace entity l412 container.9 with nock_enough_arrows:teleportation_arrow 1
+sleep 1
+> pbot useitem l412 main 25
+sleep 4
+> execute positioned 311656.5 -60 42013.5 if entity @a[name=l412,distance=..4] run say LTP-57 teleported
+expect LTP-57 teleported
+> kill @e[type=!minecraft:player,x=311648,y=-62,z=42000,dx=31,dy=12,dz=31]
+> fill 311652 -60 42013 311661 -55 42013 minecraft:air
+> fill 311652 -60 42014 311661 -55 42014 minecraft:stone
+> tp l412 311656.5 -60 42006.5 0 0
+> say LTP-57 shot message
+> item replace entity l412 container.9 with nock_enough_arrows:message_arrow{display:{Name:'{"text":"hello ltp"}'}} 1
+sleep 1
+> pbot useitem l412 main 25
+sleep 4
+> cdevtest entities 311656 -59 42013 4 nbt
+expect verb=entities type=\S+ .*hello ltp
+> kill @e[type=!minecraft:player,x=311648,y=-62,z=42000,dx=31,dy=12,dz=31]
+> fill 311652 -60 42013 311661 -55 42013 minecraft:air
+> fill 311652 -60 42014 311661 -55 42014 minecraft:stone
+> tp l412 311656.5 -60 42006.5 0 0
+> pbot inv l412 set 0 botania:vine_ball 1
+> pbot useitem l412 main 1
+sleep 4
+> cdevtest count 311652 -60 42013 311661 -55 42013 #minecraft:climbable
+expect verb=count block=#minecraft:climbable n=[2-9]
+> pbot remove l412
+> kill @e[type=!minecraft:player,x=311648,y=-64,z=42000,dx=31,dy=40,dz=31]
+> fill 311648 -60 42000 311679 -50 42031 minecraft:air
+reject (\[cdevtest\] .*(done=0|error=|placed=false)|Unknown (item|block|block type|entity|or incomplete command)|Incorrect argument for command|That position is not loaded|No player was found|no such bot|no such item)
+
+## LTP-58 | A cart off a spectral rail passes a wall; a photograph frame hangs on floor and ceiling and glows
+@group A
+@commands two carts pushed east over rails: one track ends in a spectral rail before a wall, the other has a dreamwood block behind the rail; frames placed on a floor and under a ceiling, a glow ink sac used on the first
+@pass the first cart lies behind the wall, the second before it; two frame entities, one with its glowing flag on
+@fails botania ghost_rail; exposure photograph frame
+@from interface #46; tips creativemagic:minecarts_launched_off_a_spectral_rail exposure:photograph_frames_come_in_three_sizes_go
+@family server/entities/mobs
+pace 0.4
+> forceload add 311696 42000 311727 42031
+sleep 2
+> say LTP-58 begin
+> fill 311698 -60 42004 311704 -60 42004 minecraft:rail[shape=east_west]
+> setblock 311705 -60 42004 botania:ghost_rail[shape=east_west]
+> fill 311707 -60 42003 311708 -58 42005 minecraft:stone
+> fill 311709 -60 42004 311714 -60 42004 minecraft:rail[shape=east_west]
+> fill 311698 -60 42012 311704 -60 42012 minecraft:rail[shape=east_west]
+> setblock 311705 -60 42012 botania:ghost_rail[shape=east_west]
+> fill 311707 -60 42011 311708 -58 42013 botania:dreamwood
+> summon minecraft:minecart 311702.5 -59.9 42004.5 {Tags:["l433a"],Motion:[1.2d,0.0d,0.0d]}
+> summon minecraft:minecart 311702.5 -59.9 42012.5 {Tags:["l433b"],Motion:[1.2d,0.0d,0.0d]}
+sleep 6
+> data get entity @e[tag=l433a,limit=1] Pos[0]
+> data get entity @e[tag=l433b,limit=1] Pos[0]
+shell python3 -I "$INST/tools/scratch_query/batches/r1229_tips/ltp_check.py" LTP-58 'following entity data: (\d+\.\d+)d' 'len(v)==2 and v[0]>311708 and v[1]<311708'
+> pbot spawn l442 311716.5 -60 42018.5 minecraft:overworld survival
+waitlog \[starter-kit\] .* kit given to l442 30
+> clear l442
+> effect clear l442
+> pbot pickup l442 off
+> setblock 311716 -58 42024 minecraft:stone
+> pbot inv l442 select 0
+> pbot inv l442 set 0 exposure:photograph_frame 2
+> pbot use l442 311716 -61 42020 up
+> pbot use l442 311716 -58 42024 down
+> pbot inv l442 set 0 minecraft:glow_ink_sac 1
+> pbot interact l442 @e[type=!minecraft:player,x=311715,y=-61,z=42019,dx=2,dy=1,dz=2,limit=1]
+> cdevtest entities 311716 -59 42022 5 nbt
+count verb=entities type=exposure:\S+ == 2
+expect verb=entities type=exposure:\S+ .*(?i:glow\w*): ?1b
+> pbot remove l442
+> kill @e[type=!minecraft:player,x=311696,y=-64,z=42000,dx=31,dy=40,dz=31]
+> fill 311696 -60 42000 311727 -50 42031 minecraft:air
+reject (\[cdevtest\] .*(done=0|error=|placed=false)|Unknown (item|block|block type|entity|or incomplete command)|Incorrect argument for command|That position is not loaded|No player was found|no such bot|no such item)
+
+## LTP-59 | A cow fed the right flower can turn into a moobloom; sheared bare it is a cow again; grass grows the flowers back
+@group A
+@commands a bot feeds one cow up to 60 dandelions, reads its type, shears a summoned moobloom until it stops giving flowers; a second sheared one eats grass
+@pass a moobloom stands where the cow was; shears give flowers and at last leave a cow
+@fails moremooblooms conversion chance and shear rule (feature_writeup/mooblooms.md); the flower of the biome's variant (setup)
+@from interface #46; tips creativeworldgen:feed_a_cow_the_right_flower_for_a_small creativeworldgen:shear_a_moobloom_for_its_flowers_it_grows
+@family server/entities/mobs
+@odds 0.1 60
+pace 0.4
+> forceload add 311744 42000 311775 42031
+sleep 2
+> say LTP-59 begin
+> pbot spawn l436 311752.5 -60 42008.5 minecraft:overworld survival
+waitlog \[starter-kit\] .* kit given to l436 30
+> clear l436
+> effect clear l436
+> pbot pickup l436 off
+> summon minecraft:cow 311752.5 -60 42010.5 {NoAI:1b,PersistenceRequired:1b,Tags:["l436"]}
+> pbot inv l436 select 0
+> item replace entity l436 weapon.mainhand with minecraft:dandelion 60
+repeat 60
+> pbot interact l436 @e[x=311752,y=-61,z=42010,dx=1,dy=2,dz=1,type=!minecraft:item,type=!minecraft:player,limit=1]
+end
+> cdevtest entities 311752 -60 42010 2
+expect verb=entities type=moremooblooms:moobloom
+> item replace entity l436 weapon.mainhand with minecraft:shears
+repeat 6
+> pbot interact l436 @e[x=311752,y=-61,z=42010,dx=1,dy=2,dz=1,type=!minecraft:item,type=!minecraft:player,limit=1]
+end
+> cdevtest items 311752 -60 42010 4
+> cdevtest entities 311752 -60 42010 2
+expect verb=items items=\S*dandelion
+expect verb=entities type=minecraft:cow
+look number of feeds and shears it took (held counts of the interact lines); the grass half is MB-69 and MB-68 of the moobloom list
+> pbot remove l436
+> kill @e[type=!minecraft:player,x=311744,y=-64,z=42000,dx=31,dy=40,dz=31]
+> fill 311744 -60 42000 311775 -50 42031 minecraft:air
+reject (\[cdevtest\] .*(done=0|error=|placed=false)|Unknown (item|block|block type|entity|or incomplete command)|Incorrect argument for command|That position is not loaded|No player was found|no such bot|no such item)

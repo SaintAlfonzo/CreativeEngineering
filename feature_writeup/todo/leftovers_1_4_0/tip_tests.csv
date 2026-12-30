@@ -1,0 +1,451 @@
+tip_id,claim,class,evidence
+creativeatmosphere:a_seeds_tooltip_names_its_fertile_season,"season in the seed tooltip, growth by season, bone meal always works",false,half false: bone meal does nothing below Y 48 in the Overworld (B137; CR-127 PASS 2026-12-28); season half: tooltip LTP-60
+creativeatmosphere:glass_within_16_blocks_above_a_crop_stops,glass within 16 blocks above cancels slowdown and boost,proven,PASS CR-99 (2026-12-22)
+creativeatmosphere:grapes_follow_climate_not_seasons_each,"Grapes follow climate, not seasons: each variety grows best in its own kind of biome",data,code or config: CropSeasons.java (grape families)
+creativeatmosphere:cave_crops_grow_best_below_y_0_and_slowly,"cave crops best below y 0, slow above y 64; Nether and End crops at home",data,"code or config: CropSeasons.java:254-280; config/creativecalendar-common.toml caveFertileBelowY=0, caveOffAboveY=64"
+creativeatmosphere:hover_over_a_calendar_to_see_the_date_the,"calendar tooltip: date, next season, days; held shows the date",client,LTP-60
+creativeatmosphere:hard_smooth_ground_is_faster_to_walk_on,"hard ground faster, soft slower; carpet and thin snow read the block below",data,code or config: development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/surface/RunSpeed.java; config/creativeelements-common.toml [surface.speed]
+creativeatmosphere:framed_and_copycat_blocks_walk_like_the,Framed and copycat blocks walk like the block inside them,data,code or config: config/creativeelements-common.toml [surface.camouflage] copyCamo=true
+creativeatmosphere:a_sticky_piston_only_slows_you_when_its,A sticky piston only slows you when its sticky face points up,server,LTP-47
+creativeatmosphere:biome_season_weather_height_water_and,"seven sources set body temperature; hot and cold both slow, then hurt",false,"half false: no heat level slows you, only cold does (cold_sweat.md CS-217)"
+creativeatmosphere:you_cant_sleep_while_hot_burning_cold_or,"You can't sleep while hot, burning, cold or freezing; warm up or cool down first",false,"false: only freezing and burning refuse sleep, cold and hot do not (cold_sweat.md CS-123; CSW-11 PASS 2026-12-18)"
+creativeatmosphere:sew_insulation_into_armor_at_a_sewing,"sewing: 2 insulation pieces, 4 for a chestplate; armor back in removes it",data,code or config: development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/temperature/sewing/SewingMenu.java
+creativeatmosphere:a_closed_room_keeps_out_weather_and_night,"a closed room keeps weather out, fires heat it; doors close, gaps and leaves do not",proven,PASS CSW-47 (2026-12-11) CSW-84 (2026-12-27)
+creativeatmosphere:soul_fire_soul_torches_and_soul_campfires,soul fire cools in hot places and warms in cold ones,data,code or config: development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/temperature/SoulFire.java; config/creativeelements-common.toml soulTarget=67.5
+creativeatmosphere:a_filled_waterskin_gives_4_drinks_hardens,"waterskin: 4 drinks, hardens lava, pours on yourself",proven,PASS SQ-ATM-11 (2026-12-16) CSW-41 (2026-12-26)
+creativeatmosphere:hot_food_warms_you_and_cold_food_cools_you,"hot food warms, cold cools for 3 minutes; spicy shields from fire and lava",proven,PASS CSW-42 (2026-12-26) CSW-80 (2026-12-23)
+creativeatmosphere:water_and_rain_leave_you_wet_and_being_wet,"water and rain leave you wet at the water's temperature; fire, magma, sponge dry you",data,code or config: development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/temperature/Wetness.java; config/creativeelements-common.toml [temperature.wetness]
+creativeatmosphere:right_click_a_wall_with_a_thermometer_to,Right-click a wall with a thermometer to hang it; look at it to read the temperature there,proven,PASS SQ-ATM-64 (2026-12-17) SQ-ATM-68 (2026-12-18)
+creativeatmosphere:a_day_lasts_45_minutes_and_a_night_15_a,A day lasts 45 minutes and a night 15; a season has three parts of 8 days each,data,"code or config: config/creativecalendar-common.toml [time.day] dayMinutes=45, nightMinutes=15; [time.seasons] daysPerSubSeason=8"
+creativeatmosphere:storms_pile_snow_up_deep_you_sink_in_and,"Storms pile snow up deep; you sink in and slow down, so dig a way through with a shovel",proven,PASS BR-99 (2026-12-25) SRM-40 (2026-12-18) SRM-05 (2026-12-18)
+creativeatmosphere:salt_and_salt_melt_also_melt_packed_ice,Salt and salt melt also melt packed ice; blue ice melts only while it touches lava,proven,PASS SQ-PS15-01 (2026-12-25) SQ-MELT-08 (2026-12-25)
+creativeatmosphere:the_end_has_half_gravity_you_jump_higher,"half gravity in the End, fall damage from twice the height, not gliding",proven,PASS SQ-CGE-01 (2026-12-25) SQ-CGE-02 (2026-12-25)
+creativeatmosphere:there_is_no_air_above_the_nether_roof,no air above the Nether roof and below the Overworld; helmet and backtank help,server,VOID-01 VOID-02 VOID-05 (rows in batches/r1229/a_mixins.qb)
+creativeatmosphere:the_end_has_no_air_your_breath_lasts,"End: 45 s of breath, then damage; potions do not help",server,VOID-03 VOID-05 VOID-07 (rows in batches/r1229/a_mixins.qb)
+creativeatmosphere:dropped_wood_burns_after_1_second_in_fire,"dropped wood burns after 1 s, drinks 3, glass 5; enchanted items survive",proven,PASS SQ-IP-40 (2026-12-06) SQ-SPF-11 (2026-12-25)
+creativeatmosphere:drop_a_worn_tool_in_fire_to_get_some_of,"worn tools in fire give material back; diamond in lava, wood gives ash",proven,PASS SQ-IP-36 (2026-12-06) SQ-IP-37 (2026-12-06) SQ-IP-39 (2026-12-06)
+creativebrewing:hot_or_cold_blocks_warm_or_cool_a_keg_it,keg ferments at the recipe's temperature; pipes drain it only when done,proven,PASS CSW-53 (2026-12-27) AL-99 (2026-12-28)
+creativebrewing:an_intoxicating_drink_makes_you_tipsy_or,"An Intoxicating Drink makes you tipsy or nauseous, and food gives no saturation while it lasts",proven,PASS CQ-HH-107 (2026-12-27) SQ-W3G-06 (2026-12-14)
+creativebrewing:wine_ages_faster_in_dark_cold_storage_and,"Wine ages faster in dark, cold storage and slower in warm spots",data,"code or config: config/creativecalendar-common.toml [time.wine.boosts] cellar 2, cold 2, warm 0.75; WineTime.java"
+creativebrewing:wine_bottles_come_in_three_sizes_and_each,"Wine bottles come in three sizes, and each size fits only certain racks",proven,PASS CQ-VB-55 (2026-12-24)
+creativebrewing:mash_apples_in_the_apple_press_then_add_a,"Mash apples in the apple press, then add a wine bottle to make apple juice",proven,PASS SQ-VB-45 (2026-12-12)
+creativebrewing:a_cask_takes_one_kind_of_juice_at_a_time,cask takes one juice; sneaking empty hand pours it out,server,LTP-53
+creativebrewing:plant_grape_seeds_on_a_grapevine_stem_and,"grape seeds on stem, jungle seeds on lattice; shears return the seed",proven,PASS VB-70 (2026-12-24) SQ-VN-02 (2026-12-25) SQ-VN-04 (2026-12-26)
+creativebrewing:potions_also_come_by_the_bucket_as_plain,"Potions also come by the bucket, as plain, splash and lingering",proven,PASS SQ-LE-03 (2026-12-16)
+creativebrewing:dread_nog_raises_your_bad_omen_level_so,"Dread nog raises your Bad Omen level, so expect a bigger raid",server,LTP-53
+creativebrewing:chorus_wine_takes_you_somewhere_unexpected,Chorus wine takes you somewhere unexpected,server,LTP-53
+creativebrewing:plant_hops_on_the_side_of_a_log_or_on_a,"hops on logs or lattice, not farmland; right-click ripe vines",proven,PASS SQ-HOP-07 (2026-12-25) SQ-HOP-09 (2026-12-25)
+creativebrewing:brew_mint_leaves_into_a_mundane_potion_for,mint in a mundane potion gives Frost Immunity,proven,PASS CSW-13 (2026-12-17) SQ-ATM-63 (2026-12-17)
+creativecommon:a_green_line_under_an_items_name_means_it,"A green line under an item's name means it can be planted, and says what kind of plant it is",proven,PASS SQ-PT-01 (2026-12-16)
+creativecommon:an_item_marked_removed_item_in_red_is_left,An item marked REMOVED ITEM in red is left over from an old version; don't use it,data,code or config: jeichanges.js:21-29
+OT-001,"copper ages; wax stops it, axe scrapes it",proven,PASS SQ-OXD-03 (2026-12-25)
+OT-002,Crouch to avoid falling off ledges,vanilla,"1.19.2 behavior; mixins on Player: PlayerMixin of Botania, PlayerMixin of Carry Cats, ShoulderPlayerMixin of Carry Cats, PlayerMixin of ItemPhysic, MixinPlayer of Steam_Rails, PlayerEntityMixin of Steam_Rails and more (judged by name, not read)"
+OT-003,"gold tools: faster than diamond, Fortune II or Looting II, mine as iron",data,"config/quark-common.toml ""Gold Tools Have Fortune"" and tool tiers; SQ-CEQ-08 reads the tuned tiers"
+OT-004,Beds set your spawn in the Overworld and explode in any other dimension,vanilla,"1.19.2 behavior; mixins on BedBlock: BedBlockMixin of roomForTwo (judged by name, not read)"
+OT-005,"endermen: water hurts, look angers, pumpkin hides, pick up no blocks",proven,PASS SQ-MT-12 (2026-12-10)
+OT-006,"glass from sand; shards without Silk Touch, and back into glass",proven,PASS SQ-GSH-06 (2026-12-25) SQ-GSH-10 (2026-12-25)
+OT-007,shields cut front damage by tier; an axe disables for 5 s,proven,PASS SH-47 (2026-12-28) SH-48 (2026-12-28) SH-51 (2026-12-28) SQ-W3G-07 (2026-12-28)
+OT-008,Fortune works on nine ores and ancient debris,data,LTP-23
+OT-009,"Monsters cannot spawn on lit blocks, or on bottom slabs, glass, carpet or leaves",vanilla,"1.19.2 behavior; mixins on NaturalSpawner: NaturalSpawnerMixin of Botania, MixinMobSpawning of ColdSweat, NaturalSpawnerPerfMixin of creativecommon, NaturalSpawnerMixin of moreMooblooms, MobCapSpawnAreaMixin of creativeworldgen, NaturalSpawnerMiscMixin of creativeworldgen and more (judged by name, not read)"
+OT-010,Sprinting makes you hungrier,vanilla,"1.19.2 behavior; mixins on FoodData: MixinLimitFoodRegen of ColdSweat, IntoxicationCancelSaturationMixin of backportedBrewin, FoodDataMixin of repackedSalt, FoodDataMixin of fruitsdelight (judged by name, not read)"
+OT-011,"Villagers trade for emeralds, and every trade gives them experience toward better trades",vanilla,"1.19.2 behavior; mixins on Villager: VillagerMixin of Quark, VillagerGolemCooldownMixin of creativecompat, VillagerMixin of domesticationinnovation, VillagerEntityMixin of dynamicvillagertrades, MixinVillagerEntity of minecraft-comes-alive, VillagerMixin of moonlight and more (judged by name, not read)"
+OT-012,"zombies, skeletons, phantoms burn in sun; helmet, water, shade save; husks do not",vanilla,"1.19.2 behavior; mixins on Zombie, AbstractSkeleton, Phantom: MixinZombie of blueflame, ZombieEntityMixin of dynamicvillagertrades, ZombieMixin of lootjs, MixinZombieEntity of minecraft-comes-alive, ZombieVariantsMixin of moremobvariants, SkeletonAimMixin of creativeatmosphere and more (judged by name, not read) Parched burn or not: owner note 012 wants them named"
+OT-013,"Creepers run from cats and Ocelots, and Phantoms keep away from cats",vanilla,"1.19.2 behavior; mixins on Creeper, Phantom: CreeperMixin of Botania, CreeperProtectionAuraMixin of Carry Cats, PhantomMoveTargetMixin of creativecommon, PhantomPacifyMixin of dragonloot (judged by name, not read)"
+OT-014,"no fall damage on water, powder snow, cobweb, slime; hay and honey 80 % less",server,LTP-44
+OT-015,"pigs breed with carrot, potato, beetroot, golden carrot; litters of 1 to 3",false,golden carrots likely false: Quark Pig Litters is off and no other source was found; LTP-25 decides. Litters of 1 to 3: SQ-HH-1230 PASS
+OT-016,"Tame wolves with bones and heal them with any meat, rotten flesh included",vanilla,"1.19.2 behavior; mixins on Wolf: WolfEntityMixin of debugify, WolfMixin of domesticationinnovation, WolfVariantsMixin of moremobvariants (judged by name, not read)"
+OT-017,Shear sheep for wool: a killed sheep drops none,proven,PASS SQ-MT-02 (2026-12-25); also LTP-23
+OT-018,Milk removes all potion effects,vanilla,"1.19.2 behavior; mixins on MilkBucketItem: MixinMilkBucketItem of minecraft-comes-alive (judged by name, not read)"
+OT-019,Looting increases mob drops,vanilla,1.19.2 behavior; no server mixin of any mod on LootingEnchantFunction
+OT-020,"Animals that die on fire drop cooked meat, whether from Fire Aspect, Flame or lava",data,LTP-23
+OT-021,Blazes are weak to snowballs,vanilla,"1.19.2 behavior; mixins on Blaze, Snowball: SnowballMixin of immersive_weathering (judged by name, not read)"
+OT-022,soul sand slows; Soul Speed speeds up on soul sand and soil,data,"config/allurement-common.toml ""Soul Speed change"" and vanilla soul sand slowing"
+OT-023,"scaffolding: climb, 6 blocks out, breaks from the bottom",vanilla,1.19.2 behavior; no server mixin of any mod on ScaffoldingBlock
+OT-024,"Composters turn plants, food, straw, bark and sawdust into bone meal",server,LTP-49
+OT-025,"Barrels cost less than chests and open with a block on top, but cannot join into a double chest",vanilla,1.19.2 behavior; no server mixin of any mod on BarrelBlock
+OT-026,"smoker and blast furnace twice as fast, own kind only",data,LTP-24
+OT-027,"anvil: cheap renames, rising cost, never Too Expensive",data,"config/allurement-common.toml ""Cheap item renaming"", ""Remove too expensive""; the rising cost is vanilla: anvil screen"
+OT-028,"grindstone: strips enchantments and rune colors, keeps curses and names, renames free",proven,PASS GR-56 (2026-12-28) GR-57 (2026-12-28)
+OT-029,A lectern holds a book anyone can read and sends a redstone pulse on each page turn,vanilla,"1.19.2 behavior; mixins on LecternBlock: LecternMixin of exposureBackport, LecternBlockMixin of scholar (judged by name, not read)"
+OT-030,"A stonecutter turns one block into stairs, walls or two slabs with no waste",vanilla,1.19.2 behavior; no server mixin of any mod on StonecutterMenu
+OT-031,"Hoppers pull items from above, push into the container they face and stop while powered",vanilla,"1.19.2 behavior; no server mixin of any mod on HopperBlock, HopperBlockEntity"
+OT-032,"Comparators detect container fullness, compare, and subtract redstone signals",vanilla,"1.19.2 behavior; mixins on ComparatorBlock: ComparatorBlockMixin of supplementaries (judged by name, not read)"
+OT-033,"Axolotls play dead to heal, and killing a mob one is fighting gives you Regeneration",vanilla,"1.19.2 behavior; mixins on Axolotl: AxolotlMixin of domesticationinnovation (judged by name, not read)"
+OT-034,"hive honey with bottle or shears, campfire calms bees",vanilla,"1.19.2 behavior; mixins on BeehiveBlock: BeehiveBlockMixin of buzzier_bees, BeehiveHoneycombMixin of creativedelight (judged by name, not read)"
+OT-035,"Spyglasses, made from amethyst and copper, can be used to zoom in on distant things",vanilla,1.19.2 behavior; no server mixin of any mod on SpyglassItem
+OT-036,"Goats can ram you off cliffs, and a Goat that rams a hard block drops a goat horn",vanilla,"1.19.2 behavior; mixins on Goat: MixinGoatEntity of minecraft-comes-alive (judged by name, not read)"
+OT-037,"frogs: slimeballs from slimes, froglight by color from magma cubes",vanilla,"1.19.2 behavior; mixins on Frog: FrogMixin of domesticationinnovation (judged by name, not read)"
+OT-038,Use a water bottle on dirt to make mud; mud above pointed dripstone dries into clay,vanilla,"1.19.2 behavior; mixins on PotionItem, PointedDripstoneBlock: IwIcicleBaseStateMixin of creativecompat, PointedDripstoneBlockMixin of neapolitan, PointedDripstoneBlockMixin of survivality (judged by name, not read)"
+OT-039,Mangrove trees grow in water,vanilla,1.19.2 behavior; no server mixin of any mod on MangrovePropaguleBlock
+OT-040,Sugar cane grows on sand or dirt,proven,"PASS CR-123 (2026-12-28); also grows on gravel (CR-123), not in the tip"
+OT-041,"Pumpkins and melons need a free dirt, grass or farmland block beside the stem to grow",vanilla,"1.19.2 behavior; mixins on StemBlock: StemBlockMixin of balm, StemBlockMixin of immersive_weathering (judged by name, not read)"
+OT-042,Campfires place unlit and cook four items,proven,PASS SQ-OM-06 (2026-12-28)
+OT-043,bell sends villagers indoors and marks raiders,vanilla,"1.19.2 behavior; mixins on BellBlock: BellMixin of supplementaries (judged by name, not read)"
+OT-044,Mending repairs held and worn gear before XP counts,proven,PASS SQ-QN-01 (2026-12-25)
+OT-045,Unbreaking III makes gear last longer,vanilla,1.19.2 behavior; no server mixin of any mod on DigDurabilityEnchantment
+OT-046,Silk Touch collects beehives with bees inside,vanilla,"1.19.2 behavior; mixins on BeehiveBlock: BeehiveBlockMixin of buzzier_bees, BeehiveHoneycombMixin of creativedelight (judged by name, not read)"
+OT-047,Feather Falling cuts fall damage and stops you trampling farmland,server,LTP-45
+OT-048,"four protections exclude each other, each best at its own damage",vanilla,"1.19.2 behavior; mixins on ProtectionEnchantment: ProtectionEnchantmentMixin of allurement (judged by name, not read)"
+OT-049,Thorns damage enemies who hit you,vanilla,1.19.2 behavior; no server mixin of any mod on ThornsEnchantment
+OT-050,"Respiration and turtle shell, Aqua Affinity, Depth Strider under water",vanilla,"1.19.2 behavior; no server mixin of any mod on OxygenEnchantment, WaterWalkerEnchantment, WaterWorkerEnchantment"
+OT-051,"ender pearl teleports, costs health, may spawn an endermite",vanilla,1.19.2 behavior; no server mixin of any mod on ThrownEnderpearl
+OT-052,Chorus fruit teleports you randomly,vanilla,1.19.2 behavior; no server mixin of any mod on ChorusFruitItem
+OT-053,"golden foods: Regeneration, Absorption; gilded add Resistance, Fire Resistance",false,outdated name: the effect is Fire Immunity now (CQ-RPI-123 PASS 2026-12-24); the values pass (SQ-GLD-02)
+OT-054,Potions of Speed make you run faster,vanilla,1.19.2 behavior; no server mixin of any mod on MobEffects
+OT-055,Potions of Strength increase melee damage,vanilla,1.19.2 behavior; no server mixin of any mod on MobEffects
+OT-056,Potions of Haste speed up mining,vanilla,1.19.2 behavior; no server mixin of any mod on MobEffects
+OT-215,"Potions of Invisibility greatly reduce mob detection range, but remove armor for full effect",data,vanilla visibility percent; no mixin of the pack on it found
+OT-057,Potions of Night Vision let you see in the dark,vanilla,1.19.2 behavior; no server mixin of any mod on MobEffects
+OT-058,Potions of Fire Resistance stop lava damage,false,outdated name: Potion of Fire Immunity now (CQ-RPI-123 PASS 2026-12-24); the effect itself is vanilla
+OT-059,Potions of Water Breathing let you breathe underwater,vanilla,1.19.2 behavior; no server mixin of any mod on MobEffects
+OT-060,Lingering potions create effect clouds,vanilla,1.19.2 behavior; no server mixin of any mod on AreaEffectCloud
+OT-061,Splash potions affect multiple entities,vanilla,1.19.2 behavior; no server mixin of any mod on ThrownPotion
+OT-062,Spectral arrows highlight enemies,vanilla,1.19.2 behavior; no server mixin of any mod on SpectralArrow
+OT-063,"Cure a Zombie Villager with a splash Potion of Weakness, then a golden apple",vanilla,"1.19.2 behavior; mixins on ZombieVillager: ZombieVillagerEntityMixin of debugify, ZombieVillagerEntityMixin of dynamicvillagertrades, MixinZombieVillagerEntity of minecraft-comes-alive (judged by name, not read)"
+OT-064,"Cartography tables zoom out, copy and lock maps; a cauldron of water wipes one clean",server,LTP-46
+OT-065,Looms put patterns on banners; banner pattern items unlock the rare ones,vanilla,"1.19.2 behavior; mixins on LoomMenu: LoomMenuMixin of Botania, LoomMenuMixin of Quark, LoomMenuMixin of supplementaries (judged by name, not read)"
+OT-066,Fireballs can be hit back at Ghasts,vanilla,"1.19.2 behavior; mixins on Ghast, LargeFireball: MixinLargeFireball of Steam_Rails (judged by name, not read)"
+OT-067,Magma blocks hurt anything on them unless it crouches or wears Frost Walker boots,vanilla,1.19.2 behavior; no server mixin of any mod on MagmaBlock
+OT-068,"ice near light, packed ice near lava or magma, blue ice touching lava",proven,PASS SQ-PS15-01 (2026-12-25) SQ-MELT-08 (2026-12-25)
+OT-069,"boats on ice: three speeds, blue ice as vanilla ice",proven,PASS SQ-MT-07 (2026-12-12)
+OT-070,Lava flows further in the Nether,vanilla,1.19.2 behavior; no server mixin of any mod on LavaFluid
+OT-071,"Water cannot be placed in the Nether, except in a cauldron",vanilla,"1.19.2 behavior; mixins on BucketItem: MixinBucketItem of architectury (judged by name, not read)"
+OT-072,sponge soaks 256 water; dries in furnace or Nether,server,LTP-46
+OT-073,conduit gives Conduit Power; full frame attacks,vanilla,1.19.2 behavior; no server mixin of any mod on ConduitBlockEntity
+OT-074,"beacon: size, base block, payment and glass set its effects",data,Better Beacons BeaconBlockEntityMixin (config/better_beacons/); the payment screen is live play if doubted
+OT-075,Elytra let you glide from a height; repair them with phantom membrane,vanilla,"1.19.2 behavior; mixins on ElytraItem: ElytraItemMixin of Quark, ElytraItemMixin of survivality (judged by name, not read)"
+OT-076,Fireworks boost elytra flight,vanilla,"1.19.2 behavior; mixins on FireworkRocketItem: FireworkRocketItemMixin of survivality (judged by name, not read)"
+OT-077,shulker boxes keep items; made from shulker shells,vanilla,1.19.2 behavior; no server mixin of any mod on ShulkerBoxBlock
+OT-078,End crystals respawn the Ender Dragon,vanilla,"1.19.2 behavior; mixins on EndCrystal, EndDragonFight: EndDragonFightMixin of YungsBetterEndIsland, EndDragonFightFlagMixin of repackedEnds (judged by name, not read)"
+OT-079,"Silverfish come from spawners and from infested blocks, which look like stone but break fast",vanilla,"1.19.2 behavior; no server mixin of any mod on Silverfish, InfestedBlock"
+OT-080,Wandering Traders offer exotic items,vanilla,"1.19.2 behavior; mixins on WanderingTrader: WanderingTraderTradesMixin of creativeloot, WanderingTraderMixin of supplementaries (judged by name, not read)"
+OT-081,Leads let you walk animals and tie them to fences,vanilla,1.19.2 behavior; no server mixin of any mod on LeadItem
+OT-082,Name tags prevent mobs from despawning,vanilla,"1.19.2 behavior; mixins on NameTagItem: NameTagItemMixin of breezy (judged by name, not read)"
+OT-083,"saddle horse, pig, strider; carrot and fungus sticks steer",vanilla,"1.19.2 behavior; mixins on Pig, Strider: PigMixin of Quark, PigVariantsMixin of moremobvariants, StriderEntityMixin of debugify (judged by name, not read)"
+OT-084,Horse armor protects your mount,vanilla,"1.19.2 behavior; mixins on HorseArmorItem: DragonHorseArmorMixin of creativeequipment (judged by name, not read)"
+OT-085,Llamas can carry chests for storage,vanilla,1.19.2 behavior; no server mixin of any mod on Llama
+OT-086,Mules are a cross between horses and donkeys,vanilla,1.19.2 behavior; no server mixin of any mod on Donkey
+OT-087,"blocked ravager is stunned, then roars",vanilla,1.19.2 behavior; no server mixin of any mod on Ravager
+OT-088,Vindicators are fast and dangerous,vanilla,1.19.2 behavior; no server mixin of any mod on Vindicator
+OT-089,Some Pillager outposts hold caged Allays,proven,PASS MS-31 (2026-12-13)
+OT-090,Villagers take the job of a free workstation nearby and keep it once you have traded with them,vanilla,"1.19.2 behavior; mixins on Villager: VillagerMixin of Quark, VillagerGolemCooldownMixin of creativecompat, VillagerMixin of domesticationinnovation, VillagerEntityMixin of dynamicvillagertrades, MixinVillagerEntity of minecraft-comes-alive, VillagerMixin of moonlight and more (judged by name, not read)"
+OT-091,Snow Golems leave snow trails and throw snowballs; shear off the pumpkin to see their face,vanilla,1.19.2 behavior; no server mixin of any mod on SnowGolem
+OT-092,"Suspicious stew gives one effect, set by the flower it was made with",vanilla,1.19.2 behavior; no server mixin of any mod on SuspiciousStewItem
+OT-093,Lava buckets are a great furnace fuel,data,LTP-24
+OT-094,"wooden buttons and plates take arrows and items, stone only players and mobs",vanilla,"1.19.2 behavior; no server mixin of any mod on ButtonBlock, PressurePlateBlock"
+OT-095,Iron doors and iron trapdoors open only with redstone,vanilla,"1.19.2 behavior; mixins on DoorBlock, TrapDoorBlock: DoorBlockMixin of DramaticDoors-QuiFabrge, MixinDoorBlock of Steam_Rails, TrapDoorBlockMixin of Quark (judged by name, not read)"
+OT-096,An open trapdoor above a ladder can be climbed like one,vanilla,"1.19.2 behavior; mixins on LadderBlock: LadderBlockMixin of Quark (judged by name, not read)"
+OT-097,"Stairs, slabs, fences, walls, panes and many other partial blocks can hold water",vanilla,"1.19.2 behavior; no server mixin of any mod on SlabBlock, StairBlock"
+OT-098,"fences connect, too high to jump; gates open either way",vanilla,"1.19.2 behavior; mixins on FenceBlock, FenceGateBlock: DiagonalBlockMixin of copycats, RopeFenceConnectionMixin of repackedFarmers, FenceGateBlockMixin of DramaticDoors-QuiFabrge (judged by name, not read)"
+OT-099,Pointed dripstone fills cauldrons,server,LTP-37
+OT-100,Powder snow freezes anyone who sinks into it; leather boots let you walk on top,vanilla,"1.19.2 behavior; mixins on PowderSnowBlock: PowderSnowWalkMixin of creativeatmosphere, MixinPowderSnowBlock of curios (judged by name, not read)"
+OT-101,Magma cubes are immune to fire,vanilla,"1.19.2 behavior; mixins on MagmaCube: MobJumpMixin of creativeatmosphere (judged by name, not read)"
+OT-102,Piglin Brutes never barter,vanilla,1.19.2 behavior; no server mixin of any mod on PiglinBrute
+OT-103,"hoglins: crimson fungus breeds, warped repels, become zoglins",vanilla,"1.19.2 behavior; mixins on Hoglin: HoglinMixin of backportedFungi (judged by name, not read)"
+OT-104,"Bastions hold gold blocks and rich loot, Pigstep disc included",vanilla,"1.19.2 item, block or worldgen data; no pack rule found in the script grep or the earlier review"
+OT-105,"compass: spawn, entry portal, exit portal by dimension",live,"Quark compass nerf: spawn, entry portal, exit portal; walk it in the three dimensions"
+OT-216,"Clocks show the time of day, but don't work in the Nether or End",live,Quark clock nerf; walk it in the three dimensions
+OT-106,"Daylight detectors give a signal in sunlight, or at night once clicked to invert them",vanilla,1.19.2 behavior; no server mixin of any mod on DaylightDetectorBlock
+OT-107,"sand, gravel, powder fall; anvil and dripstone hurt",vanilla,"1.19.2 behavior; mixins on FallingBlockEntity: FallingBlockEntityMixin of Quark, MixinFallingBlockEntity of architectury, FallingBlockEntityMixin of blueprint, LowGravityPullMixin of creativeatmosphere (judged by name, not read)"
+OT-108,Concrete powder hardens into concrete when it touches water,vanilla,1.19.2 behavior; no server mixin of any mod on ConcretePowderBlock
+OT-109,"Item frames go on any face, floors and ceilings included; a glass item frame hides its frame",data,"vanilla item frames; glass item frame is Quark's, frame hidden by its renderer"
+OT-110,Honey bottles remove poison,vanilla,1.19.2 behavior; no server mixin of any mod on HoneyBottleItem
+OT-111,"Feed baby horses sugar, wheat, apples or hay to make them grow faster",vanilla,"1.19.2 behavior; mixins on AbstractHorse: AbstractHorseMixin of allurement, AbstractHorseMixin of domesticationinnovation, MixinHorseBaseEntity of minecraft-comes-alive, AbstractHorseMixin of supplementaries (judged by name, not read)"
+OT-112,Raw fish heals injured cats,vanilla,"1.19.2 behavior; mixins on Cat: CatMixin of catloaf, CatMixin of copycats, CatEggOriginMixin of cozys-improved-cats, CatCozyCommandMixin of creativecompat, CatMixin of domesticationinnovation, CatVariantsMixin of moremobvariants (judged by name, not read)"
+OT-113,Zombies break wooden doors on Hard difficulty,vanilla,"1.19.2 behavior; mixins on Zombie, BreakDoorGoal: MixinZombie of blueflame, ZombieEntityMixin of dynamicvillagertrades, ZombieMixin of lootjs, MixinZombieEntity of minecraft-comes-alive, ZombieVariantsMixin of moremobvariants (judged by name, not read)"
+OT-114,Skeleton horses spawn during storms,vanilla,"1.19.2 behavior; mixins on SkeletonTrapGoal, SkeletonHorse: SkellyHorseMixin of supplementaries (judged by name, not read)"
+OT-115,Slimes spawn in swamps at night and in certain chunks below y 40,vanilla,"1.19.2 behavior; mixins on Slime: SlimeMixin of Quark, MobJumpMixin of creativeatmosphere, SlimeEntityMixin of survivality (judged by name, not read)"
+OT-116,Witches use potions to heal,vanilla,"1.19.2 behavior; mixins on Witch: WitchMixin of DramaticDoors-QuiFabrge (judged by name, not read)"
+OT-117,Big dripleaves collapse under weight,vanilla,"1.19.2 behavior; mixins on BigDripleafBlock: SteadyDripleafMixin of creativecommon (judged by name, not read)"
+OT-118,Glow berries provide light and food,vanilla,"1.19.2 behavior; mixins on CaveVinesBlock: CaveVinesBlockMixin of berry_good (judged by name, not read)"
+OT-119,Sculk catalysts spread sculk where mobs die nearby,vanilla,"1.19.2 behavior; no server mixin of any mod on SculkCatalystBlock, SculkSpreader"
+OT-120,Soul torches give less light than torches but do not melt snow or ice,vanilla,"1.19.2 item, block or worldgen data; no pack rule found in the script grep or the earlier review"
+OT-121,Nether gold ore and gilded blackstone drop gold nuggets,data,LTP-23
+OT-122,Twisting vines grow up and weeping vines grow down; both can be climbed,vanilla,"1.19.2 behavior; no server mixin of any mod on TwistingVinesBlock, WeepingVinesBlock"
+OT-123,Lava flowing over soul soil next to blue ice turns into basalt,vanilla,"1.19.2 behavior; mixins on LiquidBlock: MixinLiquidBlock of architectury, LiquidBlockMixin of immersive_weathering (judged by name, not read)"
+OT-124,"Water and lava make cobblestone, or other stones when the lava touches certain blocks",vanilla,"1.19.2 behavior; mixins on LavaFluid, LiquidBlock: MixinLiquidBlock of architectury, LiquidBlockMixin of immersive_weathering (judged by name, not read)"
+OT-125,Obsidian forms when water hits source lava,vanilla,"1.19.2 behavior; mixins on LiquidBlock: MixinLiquidBlock of architectury, LiquidBlockMixin of immersive_weathering (judged by name, not read)"
+OT-126,Obsidian and crying obsidian cannot be pushed by pistons,vanilla,"1.19.2 behavior; mixins on PistonBaseBlock: PistonBaseBlockMixin of Botania, PistonBaseBlockMixin of Quark (judged by name, not read)"
+OT-127,Strongholds have libraries full of books,vanilla,"1.19.2 item, block or worldgen data; no pack rule found in the script grep or the earlier review"
+OT-128,Eyes of Ender lead to the portal,vanilla,"1.19.2 behavior; mixins on EyeOfEnder: EyeOfEnderMixin of async-locator, EyeOfEnderEntityMixin of survivality (judged by name, not read)"
+OT-129,Shulkers fire levitation bullets,vanilla,"1.19.2 behavior; mixins on Shulker, ShulkerBullet: LowGravityPullMixin of creativeatmosphere (judged by name, not read)"
+OT-130,Every player can take an elytra from each End ship,live,config/lootr-common.toml convert_elytras true; per player chest; walk it in the three dimensions
+OT-131,Armor stands have arms and can hold an item in each hand,server,LTP-48
+OT-132,"Pistons push up to 12 blocks; sticky pistons also pull one back, even another piston",vanilla,"1.19.2 behavior; mixins on PistonBaseBlock: PistonBaseBlockMixin of Botania, PistonBaseBlockMixin of Quark (judged by name, not read)"
+OT-133,Redstone torches invert signals,vanilla,1.19.2 behavior; no server mixin of any mod on RedstoneTorchBlock
+OT-134,"TNT is lit by flint and steel, fire charges, fire, redstone or Flame arrows",vanilla,1.19.2 behavior; no server mixin of any mod on TntBlock
+OT-135,"The recovery compass, crafted with echo shards, points to where you last died",data,LTP-22
+OT-136,"Swift Sneak, found only in Ancient City chests, lets you walk faster while crouching",vanilla,1.19.2 behavior; no server mixin of any mod on SwiftSneakEnchantment
+OT-137,warden hunts by sound; sneaking and thrown items help,vanilla,1.19.2 behavior; no server mixin of any mod on Warden
+OT-138,"wool and carpet hide vibrations, silent minecart over wool",vanilla,1.19.2 behavior; no server mixin of any mod on VibrationListener
+OT-139,allays fetch matching items; amethyst duplicates a dancing one,vanilla,1.19.2 behavior; no server mixin of any mod on Allay
+OT-140,"glow ink on signs, wool, carpet; ink sac clears it",vanilla,1.19.2 behavior; no server mixin of any mod on SignBlock
+OT-141,Firework rockets with stars deal blast damage when fired from crossbows,vanilla,"1.19.2 behavior; mixins on FireworkRocketEntity: FireworkPassMixin of creativeatmosphere, FireworkRocketEntityMixin of debugify, FireworkRocketEntityMixin of kubejs, FireworkRocketEntityMixin of survivality (judged by name, not read)"
+OT-142,"Multishot three arrows, Piercing, not both; Quick Charge",data,"survivality max_multishot_level 4: Multishot reaches level IV, not in the tip"
+OT-143,Sweeping Edge increases the damage of your sword's sweep attack,vanilla,1.19.2 behavior; no server mixin of any mod on SweepingEdgeEnchantment
+OT-144,Knockback is great for keeping Creepers at a distance,vanilla,1.19.2 behavior; no server mixin of any mod on KnockbackEnchantment
+OT-145,"Smite, Bane of Arthropods and cobwebs, no Sharpness with them",data,"config/allurement-common.toml ""Bane of Arthropods mines cobwebs faster""; the damage part is vanilla"
+OT-146,Impaling tridents deal extra damage to all aquatic mobs,vanilla,1.19.2 behavior; no server mixin of any mod on TridentImpalerEnchantment
+OT-147,"Loyalty, Channeling, Riptide in rain, water or cauldron",data,"config/allurement-common.toml ""Riptide works in cauldrons""; the rest is vanilla"
+OT-148,"Power, Punch, Flame, Infinity; Infinity and Mending exclude each other",data,"config/allurement-common.toml ""Infinity requires arrows""; the rest is vanilla"
+OT-149,Tipped arrows can apply potion effects from a distance,vanilla,1.19.2 behavior; no server mixin of any mod on TippedArrowItem
+OT-150,Observers detect block updates in front of them,vanilla,1.19.2 behavior; no server mixin of any mod on ObserverBlock
+OT-151,Target blocks give a stronger redstone signal if hit in the center,vanilla,1.19.2 behavior; no server mixin of any mod on TargetBlock
+OT-152,Note blocks play different sounds depending on the block below,vanilla,"1.19.2 behavior; mixins on NoteBlock: NoteBlockMixin of etched (judged by name, not read)"
+OT-153,Trapped chests give off a redstone signal when opened,vanilla,1.19.2 behavior; no server mixin of any mod on TrappedChestBlock
+OT-154,Redstone repeaters can delay signals up to 0.4 seconds,vanilla,1.19.2 behavior; no server mixin of any mod on RepeaterBlock
+OT-155,"Droppers move items, while dispensers use them",vanilla,"1.19.2 behavior; mixins on DropperBlock, DispenserBlock: KettleDispenserMixin of FarmersRespite, CuttingBoardDispenserMixin of repackedFarmers (judged by name, not read)"
+OT-156,Dispensers can equip armor onto players and armor stands,vanilla,"1.19.2 behavior; mixins on ArmorItem: ArmorMaterialEnchantabilityMixin of creativeequipment, ArmorItemMixin of kubejs, ArmorItemMixin of survivality (judged by name, not read)"
+OT-157,"powered, detector and activator rails",vanilla,"1.19.2 behavior; no server mixin of any mod on PoweredRailBlock, DetectorRailBlock"
+OT-158,Redstone dust can travel up transparent blocks like glass,vanilla,"1.19.2 behavior; mixins on RedStoneWireBlock: RedstoneBlockMixin of gates (judged by name, not read)"
+OT-159,"slime bounces, honey stops jumps and slides, they do not stick together",vanilla,"1.19.2 behavior; mixins on SlimeBlock, HoneyBlock: HoneyBlockMixin of fruitsdelight (judged by name, not read)"
+OT-160,Sweet berry bushes slow you down and hurt you unless you wear leggings,vanilla,"1.19.2 behavior; mixins on SweetBerryBushBlock: SweetBerryBushBlockMixin of berry_good, SweetBerryPickSoilYieldMixin of creativedelight, SweetBerryBushMixin of immersive_weathering (judged by name, not read)"
+OT-161,"Foxes pick up and use dropped items, so a Fox holding a Fire Aspect sword can set you alight",vanilla,"1.19.2 behavior; mixins on Fox: FoxMixin of berry_good, FoxMixin of domesticationinnovation (judged by name, not read)"
+OT-162,Polar Bears are peaceful unless you get near their cubs,data,vanilla; survivality adds a 1 % cavalry only
+OT-163,"Pandas have personalities set by their genes, and a sneezing baby Panda can drop slimeballs",vanilla,1.19.2 behavior; no server mixin of any mod on Panda
+OT-164,"Parrots imitate nearby hostile mobs, and cookies poison them",vanilla,"1.19.2 behavior; mixins on Parrot: ParrotMixin of domesticationinnovation (judged by name, not read)"
+OT-165,"hero, gossip, cure lower prices; the cure's discount is lost on a new infection",data,Quark Nerf Villager Discount on: the cure discount is lost on a new infection
+OT-166,Iron Golems guard villages and drop no iron when killed; heal one with iron ingots,false,"false: iron golems still drop iron, 10 ingots in SQ-MT-02 (PASS 2026-12-25); Quark ""Disable Iron Farms"" is off (mob_block_tweaks.md 2.11, 2.13)"
+OT-167,Vindicators named 'Johnny' will attack every nearby mob,vanilla,1.19.2 behavior; no server mixin of any mod on Vindicator
+OT-168,A totem of undying saves you from your hand or your charm slot,server,LTP-48
+OT-169,Vexes are summoned by Evokers and can fly through walls,vanilla,"1.19.2 behavior; mixins on Vex, Evoker: EvokerMixin of supplementaries (judged by name, not read)"
+OT-170,Phantoms come after {nights} nights in a row without sleep; wind chimes keep them away,proven,PASS EF-53 (2026-12-28) EF-54 (2026-12-28); wind chimes half: config only
+OT-171,Slow Falling potions are made using phantom membranes,data,LTP-22
+OT-172,Drowned mobs can spawn with tridents and nautilus shells,data,survivality trident_drop_rate 0.15; vanilla spawn equipment
+OT-173,Scutes are dropped when baby Turtles grow into adults,vanilla,1.19.2 behavior; no server mixin of any mod on Turtle
+OT-174,Dolphins will lead you to shipwrecks if you feed them fish,vanilla,"1.19.2 behavior; mixins on Dolphin: DolphinFeedMixin of babyMobs (judged by name, not read)"
+OT-175,"soul sand bubbles push up, magma bubbles pull down",vanilla,"1.19.2 behavior; mixins on BubbleColumnBlock: BubbleColumnImmunityMixin of creativeworldgen, BubbleColumnMixin of immersive_weathering, BubbleColumnBlockMixin of upgrade_aquatic (judged by name, not read)"
+OT-176,Kelp can be smelted into dried kelp for a quick snack,vanilla,"1.19.2 item, block or worldgen data; no pack rule found in the script grep or the earlier review"
+OT-177,Sea pickles provide light when placed underwater,vanilla,1.19.2 behavior; no server mixin of any mod on SeaPickleBlock
+OT-178,Coral fans must stay in water or they will turn gray,vanilla,1.19.2 behavior; no server mixin of any mod on CoralFanBlock
+OT-179,"Fish, axolotls and tadpoles can be carried in water buckets",vanilla,1.19.2 behavior; no server mixin of any mod on MobBucketItem
+OT-180,Pufferfish deal poison damage if you touch them,vanilla,"1.19.2 behavior; mixins on Pufferfish: PufferfishEntityMixin of debugify (judged by name, not read)"
+OT-181,"Lush Caves are filled with moss, glow berries, and spore blossoms",vanilla,"1.19.2 item, block or worldgen data; no pack rule found in the script grep or the earlier review"
+OT-182,Pointed dripstone can be used to create infinite lava or water,vanilla,"1.19.2 behavior; mixins on PointedDripstoneBlock: IwIcicleBaseStateMixin of creativecompat, PointedDripstoneBlockMixin of neapolitan, PointedDripstoneBlockMixin of survivality (judged by name, not read)"
+OT-183,Azalea trees mark the location of a Lush Cave below,vanilla,"1.19.2 item, block or worldgen data; no pack rule found in the script grep or the earlier review"
+OT-184,Lightning rods protect your wooden roofs from fire,vanilla,1.19.2 behavior; no server mixin of any mod on LightningRodBlock
+OT-185,Tinted glass blocks light but is still transparent,vanilla,1.19.2 behavior; no server mixin of any mod on TintedGlassBlock
+OT-186,"budding amethyst: four shards a cluster, cannot be moved",proven,PASS WL-44 (2026-12-28); the never-drops half; four shards: LTP-23
+OT-187,Deepslate is tougher than stone and takes longer to mine,vanilla,"1.19.2 item, block or worldgen data; no pack rule found in the script grep or the earlier review"
+OT-188,End crystal beams can be blocked with blocks to stop the Dragon's heal,vanilla,1.19.2 behavior; no server mixin of any mod on EndCrystal
+OT-189,The dragon breath can be collected in glass bottles,vanilla,1.19.2 behavior; no server mixin of any mod on BottleItem
+OT-190,Lingering potions are made using dragon breath,vanilla,"1.19.2 item, block or worldgen data; no pack rule found in the script grep or the earlier review"
+OT-191,Wither Skeletons spawn only in Nether Fortresses and sometimes drop their skull,vanilla,1.19.2 behavior; no server mixin of any mod on WitherSkeleton
+OT-192,"three skulls on soul sand or soil summon the Wither, drops a star",vanilla,1.19.2 behavior; no server mixin of any mod on WitherSkullBlock
+OT-193,Netherite armor is fireproof and won't burn in lava,vanilla,"1.19.2 item, block or worldgen data; no pack rule found in the script grep or the earlier review"
+OT-194,Ancient debris is most common around y 15 in the Nether and smelts into netherite scrap,data,LTP-22
+OT-195,Lodestones allow compasses to point to a specific block,data,LTP-22
+OT-196,Piglins love gold and will barter with you for it,vanilla,"1.19.2 behavior; mixins on Piglin, PiglinAi: MixinPiglinAi of curios, PiglinPacifyMixin of dragonloot (judged by name, not read)"
+OT-197,Wear gold armor to stop Piglins from attacking you,vanilla,"1.19.2 behavior; mixins on PiglinAi: MixinPiglinAi of curios, PiglinPacifyMixin of dragonloot (judged by name, not read)"
+OT-198,Piglin Brutes protect Bastions and cannot be distracted by gold,vanilla,"1.19.2 behavior; mixins on PiglinBrute, PiglinAi: MixinPiglinAi of curios, PiglinPacifyMixin of dragonloot (judged by name, not read)"
+OT-199,Zombified Piglins are neutral until you attack them,vanilla,1.19.2 behavior; no server mixin of any mod on ZombifiedPiglin
+OT-200,Ghast tears are used to brew Regeneration potions,data,LTP-22
+OT-201,Magma cream is used for Fire Resistance potions,false,outdated name: Fire Immunity potions now (CQ-RPI-123 PASS 2026-12-24); the recipe is read in LTP-22
+OT-202,Ruined portals appear in both the Overworld and the Nether,vanilla,"1.19.2 item, block or worldgen data; no pack rule found in the script grep or the earlier review"
+OT-203,"respawn anchor: crying obsidian, glowstone, Nether spawn, explodes elsewhere",data,LTP-22
+OT-204,Blackstone can be used as a substitute for cobblestone,vanilla,"1.19.2 item, block or worldgen data; no pack rule found in the script grep or the earlier review"
+OT-205,Basalt Deltas are home to Magma Cubes and ash particles,vanilla,"1.19.2 item, block or worldgen data; no pack rule found in the script grep or the earlier review"
+OT-217,Spiders climb walls by treating block sides as ladders,vanilla,"1.19.2 behavior; mixins on Spider: SpiderVariantsMixin of moremobvariants (judged by name, not read)"
+OT-206,"coal block 80 items, dried kelp block 20, bamboo 0.25",data,LTP-24
+OT-207,Frost Walker boots freeze the water under you so you can walk on it,vanilla,1.19.2 behavior; no server mixin of any mod on FrostWalkerEnchantment
+OT-208,Place lava or water above pointed dripstone to slowly drip it into a cauldron below,vanilla,"1.19.2 behavior; mixins on PointedDripstoneBlock: IwIcicleBaseStateMixin of creativecompat, PointedDripstoneBlockMixin of neapolitan, PointedDripstoneBlockMixin of survivality (judged by name, not read)"
+OT-209,Baby mobs have their own models instead of being shrunken adults,client,"config/babymobs-common.toml; model packs of babyMobs; seen in any capture with babies, no row"
+creativecompat:fill_a_silt_pot_with_rooted_dirt_and_any,Fill a silt pot with rooted dirt and any plant will grow in it,proven,PASS POT-16 (2026-12-23)
+creativecompat:flower_boxes_can_hang_on_walls,Flower boxes can hang on walls,proven,PASS SQ-POT-11 (2026-12-09) SQ-POT-13 (2026-12-09)
+creativecompat:shear_a_vine_to_stop_it_from_growing,Shear a vine to stop it from growing,server,LTP-42
+creativecompat:operators_can_look_at_barriers_structure,"operators see barriers, structure voids, light blocks; others do not",proven,PASS CQ-IP-64 (2026-12-19)
+creativecompat:glide_over_a_campfire_on_a_hay_bale_coal_or,"campfire on fuel block lifts gliders, soul campfire pulls down",proven,PASS CQ-CFR-02 (2026-12-19)
+creativecompat:animals_have_no_sex_or_gender_so_any_two_of,"Animals have no sex or gender, so any two of the same kind can breed",proven,PASS SQ-CAT-07 (2026-12-22) SQ-PET-79 (2026-12-18)
+creativecompat:a_poisonous_potato_has_a_1_in_10_chance_to,"A poisonous potato has a 1 in 10 chance to keep a baby animal small for good, and may poison it",server,LTP-25
+creativecompat:shear_a_grass_block_to_stop_it_spreading_or,"sheared grass does not spread or decay; bone meal undoes it, not on lush grass or slabs",proven,PASS SQ-SG-02 (2026-12-25) SQ-SG-03 (2026-12-25) WL-36 (2026-12-22)
+creativecompat:some_blocks_drop_nothing_or_something_else,some blocks drop only with Silk Touch; the look-at tooltip says so,client,LTP-61
+creativecompat:an_me_kitchen_station_must_be_linked_to_an,An ME kitchen station must be linked to an ME security terminal to work,live,ME network and screen; code or config: appliedcooking KitchenStationBlockEntity.java:167-177
+creativecompat:stack_up_to_8_pancakes_and_top_them_with,Stack up to 8 pancakes and top them with honey or chocolate,server,LTP-43
+creativecompat:a_quiver_holds_up_to_9_kinds_of_arrow_hold_r,quiver holds 9 kinds; key and scroll choose,live,key and scroll wheel (slots=9 in config); code or config: config/supplementaries-common.toml [tools.quiver] slots=9
+creativecompat:corundum_clusters_bend_and_tint_beacon_beams,Corundum clusters bend and tint beacon beams; tinted glass dims them,client,LTP-61
+creativecompat:right_click_a_ladder_with_another_ladder_to,Right-click a ladder with another ladder to extend it downward,server,LTP-42
+creativecompat:sneak_in_front_of_a_hollow_log_to_crawl,Hold [Sneak] in front of a hollow log to crawl through it,live,"player pose and crawl; code or config: Quark hollow logs module, auto crawl on"
+creativecompat:you_can_place_a_sponge_straight_onto_water,You can place a sponge straight onto water,server,LTP-42
+creativecompat:mud_brick_lattices_hold_water_without,Mud brick lattices hold water without spilling it,server,LTP-42
+creativecompat:land_on_a_feather_block_to_take_no_fall,Land on a feather block to take no fall damage,server,LTP-44
+creativecompat:light_crying_obsidian_for_a_soul_fire_that,Light crying obsidian for a soul fire that never goes out,server,LTP-50
+creativecompat:put_a_creeper_skeleton_or_zombie_head_on_a,"creeper, skeleton, zombie head on a fence keeps hostiles 5 blocks off",server,LTP-51
+creativecompat:dye_item_frames_quivers_books_lunchboxes_and,"frames, quivers, books, lunchboxes, goggles dye in the grid like leather",data,code or config: Quark dyeable item frames; LunchboxDyeRecipe; dyeing.md 2
+creativecompat:a_sleeping_bag_skips_the_night_without,A sleeping bag skips the night without moving your spawn point,server,LTP-52
+creativecompat:a_natures_compass_guides_you_to_any_biome,A nature's compass guides you to any biome,live,its screen; code or config: kubejs/exported/recipes (2026-12-27): nature's compass from saplings and a terrasteel ingot
+OT-219,empty hand: stay or follow; pet bed adds wander and guard,proven,PASS PETS-19 (2026-12-28) SQ-PET-71 (2026-12-17)
+creativecompat:give_your_pet_a_pet_bed_if_it_dies_it_comes,"Give your pet a pet bed: if it dies, it comes back there the next morning",proven,PASS SQ-PET-01 (2026-12-18)
+creativecompat:use_a_deed_of_ownership_on_your_pet_then_let,deed of ownership hands a pet to another player,server,LTP-27
+creativecompat:hook_a_mob_with_a_feather_on_a_stick_and,"feather on a stick: cats attack the hooked mob, stronger for 10 s",live,fishing hook on a mob and cat AI; code or config: config/creativecompat-common.toml [cats] featherHooksMobs=true
+creativecompat:a_rotten_apple_turns_a_horse_into_a_zombie,"rotten apple makes a zombie horse, sinister carrot a skeleton horse",server,LTP-26
+creativecompat:bind_a_flute_to_your_horse_and_play_it_to,Bind a flute to your horse and play it to call the horse to you,server,LTP-28
+creativecompat:piles_of_books_near_an_enchanting_table,four books or three enchanted books are one bookshelf,live,"enchanting screen power (book_power, enchanted_book_power 1.334); code or config: config/supplementaries-common.toml book_power=1.0, enchanted_book_power=1.334"
+creativecompat:an_end_crystal_on_a_pedestal_where_a,end crystal on a pedestal is 3 bookshelves,live,enchanting screen power (crystal_enchanting 3); code or config: config/supplementaries-common.toml crystal_enchanting=3; enchant_power.md 2
+creativecompat:make_your_own_music_discs_at_the_etching,Make your own music discs at the etching table from blank discs and music labels,live,"etching screen and a music file; code or config: etched EtchingMenu, AlbumCoverItem.MAX_RECORDS=9, BoomboxItem"
+creativecompat:an_album_cover_holds_nine_discs_and_an_album,"An album cover holds nine discs, and an album jukebox plays them in order",live,album jukebox with nine discs; code or config: AlbumCoverItem.java:40
+creativecompat:a_boombox_plays_its_disc_while_you_carry_it,boombox: others hear it only when held; sneak-click pauses,live,sound for a second player; code or config: etched-forge-2.3.2 BoomboxItem
+creativecompat:lay_gunpowder_as_a_fuse_trail_to_set_off_tnt,Lay gunpowder as a fuse trail to set off TNT from a distance,server,LTP-50
+creativecompat:honeycomb_and_tallow_wax_copper_iron_and,"honeycomb and tallow wax copper, iron, glass; steel wool scrubs",proven,PASS SQ-OXD-03 (2026-12-25) HNH-104 (2026-12-28)
+creativecompat:hold_two_matchmakers_rings_and_use_one_on_a,two matchmaker's rings marry unmarried villagers within 5 blocks,server,LTP-29
+creativecompat:catch_a_small_slime_in_a_bucket_it_jiggles,Catch a small slime in a bucket: it jiggles when you stand in a slime chunk,server,LTP-30
+creativecompat:a_storage_crate_holds_640_items_of_any_kind,"A storage crate holds 640 items of any kind, whatever their stack size",server,LTP-31
+creativecompat:fill_a_feeding_trough_and_nearby_animals,Fill a feeding trough and nearby animals feed and breed on their own,server,LTP-32
+creativecompat:pistons_can_push_chests_and_other_storage,"Pistons can push chests and other storage blocks, and dispensers can place blocks",server,LTP-33
+creativecompat:obsidian_pressure_plates_only_trigger_for,Obsidian pressure plates only trigger for players,server,LTP-34
+creativecompat:an_ender_watcher_gives_a_redstone_signal,"An ender watcher gives a redstone signal when a player looks at it, stronger near its center",server,LTP-34
+creativecompat:animals_wont_cross_grates_and_items_fall,"Animals won't cross grates, and items fall through them",server,LTP-35
+creativecompat:cog_blocks_carry_analog_redstone_signals_in,"cog blocks carry analog signal in all directions, minus one per block",server,LTP-34
+creativecompat:a_powered_gold_door_or_trapdoor_locks_as_it,"A powered gold door or trapdoor locks as it is, open or closed: no hand can move it",server,LTP-34
+creativecompat:hold_shulker_shells_in_both_hands_and_sneak,"shells in both hands, sneak-click packs a chest into a shulker box",server,LTP-36
+creativecompat:wrap_items_in_a_present_with_a_note_only_the,Wrap items in a present with a note; only the named player can open it,live,"present screen, two players; code or config: supplementaries PresentBlockTile.java:25-72"
+creativecompat:sacks_keep_their_contents_when_picked_up_but,sacks keep contents; more than three filled slow you,server,LTP-31
+creativecompat:rename_a_key_to_set_its_code_then_lock_safes,"Rename a key to set its code, then lock safes and netherite doors with it",server,LTP-36
+creativecompat:a_faucet_empties_the_cauldron_jar_tank_hive,"faucet empties the block behind into the one below, by hand or redstone",server,LTP-37
+creativecompat:bellows_speed_up_furnaces_smokers_kilns_and,"bellows speed up furnaces, smokers, kilns, campfires",server,LTP-38
+creativecompat:soap_washes_dye_wax_rust_and_oxidation_off,"Soap washes dye, wax, rust and oxidation off blocks, and dye off sheep, dog collars and items",server,LTP-50
+creativecompat:right_click_bamboo_spikes_with_a_lingering,"Right-click bamboo spikes with a lingering potion and they pass its effect on, 16 times",server,LTP-39
+creativecompat:right_click_a_globe_to_read_your_x_and_z,"Right-click a globe to read your X and Z coordinates, and an altimeter to read your height",client,LTP-62
+creativecompat:catch_small_animals_and_most_babies_in_a,"cage takes small animals and babies; jar bees, slimes, tiny mobs",server,LTP-30
+creativecompat:push_a_flint_block_past_an_iron_block_with_a,Push a flint block past an iron block with a piston to strike fire,server,LTP-33
+creativecompat:bombs_hurt_mobs_but_break_only_fragile,"bombs hurt mobs, break fragile blocks, light TNT; blue sets off creepers",server,LTP-40
+creativecompat:a_trowel_places_a_random_block_from_your,"A trowel places a random block from your hotbar, good for blending floors, walls and paths",server,LTP-41
+creativecompat:a_warp_stone_teleports_you_to_your_waystones,"A warp stone teleports you to your waystones from anywhere, once every 5 minutes",data,code or config: config/waystones-common.toml warpStoneCooldown=300
+creativecompat:when_you_die_your_corpse_keeps_your_items,"corpse keeps items, curios, cosmetic armor; empty one gone after 5 minutes",proven,PASS SQ-CMP-95 (2026-12-28) SQ-CMP-80 (2026-12-24) SQ-CMP-10 (2026-12-16)
+creativecompat:a_village_that_loses_5_iron_golems_within_10,5 golem deaths in 10 minutes: no more for 20 minutes,live,"MT-52, never run; 5 golems in a village; code or config: VillagerGolemCooldownMixin.java, mobs/GolemCooldown; config/creativecompat-common.toml [golems] deaths=5, window=12000, cooldown=24000"
+creativecompat:kill_everything_a_monster_box_spawns_for_a,"monster box: reward, 1 hour rearm, breaks only when sneaking",proven,PASS SQ-MBX-01 (2026-12-25) SQ-MBX-06 (2026-11-30)
+creativecompat:drop_an_item_on_the_trash_slot_beside_your,"trash slot deletes, click takes the last one back",live,trash slot in the inventory screen; code or config: config/creativecompat-common.toml [trash_slot]; trashslot.md 1
+creativecompat:press_shift_t_over_an_item_or_while_looking,key shares item or mob in chat,proven,PASS SQ-PET-60 (2026-12-18) SQ-PET-61 (2026-12-18)
+creativecompat:lost_a_pet_or_its_bed_place_wear_or_hold_a,"Lost a pet, or its bed? Place, wear or hold a wayward lantern and it finds its way back to you",proven,PASS SQ-PET-20 (2026-12-18) SQ-PET-27 (2026-12-18)
+CT-273,Banners can hang under blocks and from rope,server,LTP-42
+CT-274,"nine kinds of Create, Immersive and kitchen blocks dye in place",proven,PASS DY-23 (2026-12-28) DY-26 (2026-12-28) DY-16 (2026-12-28)
+CT-275,A faucet on a water source or a waterlogged block never runs dry,server,LTP-37
+CT-276,air through a wet sponge beside soap washes dye off,proven,PASS SQ-DYE-30 (2026-12-16)
+CT-277,"treats of one family mix in a jar, last in first out",proven,PASS MJ-25 (2026-12-28)
+CT-280,sugar cubes: 30 s horse speed; sugar block dissolves in water,server,LTP-26
+creativecompat:jar_capacity,"A jar holds 12 bottles of a fluid, 12 treats or 36 of a dust, and keeps them when you break it",proven,PASS MJ-22 (2026-12-28) MJ-23 (2026-12-28) MJ-28 (2026-12-28)
+creativedelight:a_placeable_line_on_a_food_means_it_can_go,"A ""Placeable"" line on a food means it can go on a table, a plate or a coaster",proven,PASS CQ-PL-03 (2026-12-25)
+OT-226,"one flavor per food, three when grilled; saturation and an effect",proven,PASS FO-81 (2026-12-28) FO-94 (2026-12-28) SQ-FO-26 (2026-12-26); values
+creativedelight:a_can_holds_several_servings_its_tooltip,A can holds several servings; its tooltip shows how many are left,proven,PASS SQ-FO-24 (2026-12-26) SQ-FO-25 (2026-12-26)
+creativedelight:cooking_stations_put_empty_bottles_bowls_and,stations return containers to free slots and pause when full,proven,PASS SQ-RSP-07 (2026-12-27) SQ-RSP-18 (2026-12-27) SQ-CDQ-01 (2026-12-25)
+creativedelight:left_click_a_cooking_pot_or_kettle_with_an,empty-hand punch toggles pot handle and kettle lid,server,LTP-43
+creativedelight:cooking_pots_kettles_jars_sacks_safes,"pots, kettles, jars, sacks, safes, toolboxes, backpacks keep contents; kegs the drink",server,LTP-43
+creativedelight:hold_chopsticks_and_eat_a_roll_or_fish_dish,Hold chopsticks and eat a roll or fish dish from your off hand to make its effects last longer,proven,PASS SQ-ROLL-02 (2026-12-16) SQ-ROLL-04 (2026-12-16) SQ-ROLL-05 (2026-12-16)
+creativedelight:farmer_villagers_tend_crops_on_rich_farmland,Farmer villagers tend crops on rich farmland and fertile soil as well as plain farmland,proven,PASS SQ-FDB-07 (2026-12-12)
+creativedelight:use_a_fishing_net_on_kelp_or_seagrass_shrimp,"fishing net: shrimp, coral, caviar by water, rarely a heart of the sea",proven,PASS DA-09 (2026-12-14) SQ-CDM-06 (2026-12-24) SQ-FN-03 (2026-12-12)
+creativedelight:jam_and_jello_blocks_of_the_same_fruit_stick,Jam and jello blocks of the same fruit stick together when moved; other flavors don't,server,LTP-33
+OT-227,"Up to four mason jars place in one block, of the same or different kinds",proven,PASS SQ-W2FP-05 (2026-12-04)
+creativedelight:salt_grows_on_a_salt_dust_block_beside_water,"salt grows beside water, 5 times faster on an evaporator, 8 layers",data,code or config: SaltBlock.java; development/creativeDelight/members/vintage ModBlocks.java:130-132; loot table vintagedelight:salt
+creativedelight:frogspawn_can_only_be_picked_up_by_breaking,Frogspawn can only be picked up by breaking it with shears,proven,PASS SQ-ROLL-08 (2026-12-16)
+creativedelight:ghost_peppers_grow_only_on_soul_soil_rich,"Ghost peppers grow only on soul soil, rich soul soil, nulch and crimson or warped nylium",proven,PASS SQ-VTDA-10 (2026-12-25)
+creativedelight:right_click_ripe_crops_to_harvest_and,"right-click harvest replants; better hoes reach wider, first tooltip line",client,LTP-60
+creativedelight:watering_cans_come_in_six_tiers_copper_to,"six watering can tiers; soak farmland, put out fires",proven,PASS SQ-WCT-01 (2026-12-26) SQ-WCT-02 (2026-12-26) SQ-WCT-08 (2026-12-16)
+creativedelight:load_fertilizer_from_your_off_hand_into_a,Load fertilizer from your off hand into a watering can to fertilize a whole area,data,code or config: WateringCanItem.java; lang info.watering_can
+creativedelight:refill_a_watering_can_from_any_water_source,"Refill a watering can from any water source, a well or a water cauldron",proven,PASS SQ-FCK-11 (2026-12-16) SQ-PSF-09 (2026-12-16)
+creativedelight:rain_puts_a_campfire_out_unless_coal,rain puts out campfires without a fuel block; fuel lifts the smoke,proven,PASS SQ-OM-06 (2026-12-28)
+creativedelight:soul_campfires_keep_burning_in_the_rain,Soul campfires keep burning in the rain,server,LTP-56
+creativedelight:kill_mobs_with_a_knife_for_extra_drops_ender,"knife drops: dragon meat and teeth, shulker meat, bat wings, spider legs",proven,PASS SQ-MDL-02 (2026-12-23) SQ-BBQ2-08 (2026-12-16)
+creativedelight:kill_sheep_with_a_knife_for_a_chance_at_a,"Kill sheep with a knife for a chance at a rack of mutton; Looting helps, fire cooks it",proven,PASS SQ-LGM-05 (2026-12-25)
+creativedelight:guardians_drop_a_shell_you_can_cut_into,"guardian shell cuts to fillets; squid drops whole, cuts to calamari and ink",proven,PASS SQ-DA-01 (2026-12-25) SQ-DA-02 (2026-12-25)
+creativedelight:wild_sea_grapes_grow_on_the_floor_of_warm,Wild sea grapes grow on the floor of warm and lukewarm oceans,proven,PASS SQ-CDM2-02 (2026-12-03)
+creativedelight:place_a_mushroom_on_rich_soil_and_it_slowly,Place a mushroom on rich soil and it slowly grows into a colony you can harvest,server,LTP-54
+creativedelight:pigs_dig_truffles_out_of_podzol_mud_rooted,pigs dig truffles in four soils; a wolf finds truffle dirt,proven,PASS SQ-FGD-20 (2026-12-22)
+creativedelight:breed_pigs_with_truffles_for_a_chance_at,Breed pigs with truffles for a chance at extra piglets,proven,PASS SQ-FGD-22 (2026-12-19)
+creativedelight:inky_cap_dishes_give_weak_stomach_for_a,"inky cap: Weak Stomach, then Nausea, Poison, Weakness with alcohol or potion",proven,PASS SQ-FGD-10 (2026-12-12)
+creativedelight:fertile_soil_needs_no_tilling_and_cant_be,"fertile soil: no tilling, no trampling, water bucket speeds crops",proven,PASS SQ-FCK-14 (2026-12-25) SQ-FDB-06 (2026-12-12)
+creativedelight:a_basket_picks_up_items_dropped_in_front_of,"A basket picks up items dropped in front of its opening, even on its side",server,LTP-55
+creativedelight:some_foods_taste_so_good_that_you,Some foods taste so good that you accidentally eat the bowl. Be sure to keep extras,data,code or config: kubejs/exported/food (37 bowl dishes give no bowl back)
+creativedelight:mixed_seeds_grow_into_a_random_crop,Mixed seeds grow into a random crop,proven,PASS VTD-46 (2026-12-22)
+creativedelight:strawberries_grown_above_y_192_turn_white,Strawberries grown above y 192 turn white,server,LTP-54
+OT-228,"grill skewers or raw meat and fish, flip halfway, may burn",proven,PASS BBQ-55 (2026-12-28)
+creativedelight:a_kitchen_sink_is_an_endless_water_source,A kitchen sink is an endless water source,server,LTP-55
+creativedelight:light_a_campfire_with_flint_and_steel_a_fire,campfire lit by four means; torches fail in rain,server,LTP-56
+creativedelight:rest_within_3_blocks_of_a_lit_campfire_to,Rest within 3 blocks of a lit campfire to get Comfort,server,LTP-56
+creativedelight:crops_give_about_a_third_more_on_rich_soil,Crops give about a third more on rich soil farmland and two thirds more on fertile soil,proven,PASS SQ-SY-09 (2026-12-16)
+creativedelight:melon_pumpkin_and_cantaloupe_stems_can_carry,"melon, pumpkin, cantaloupe stems up to four fruits, each slower",server,LTP-54
+creativedelight:fill_a_shipping_bin_with_crops_to_sell_them,shipping bin sells crops for emeralds by courier or balloon,proven,PASS SQ-SHB-05 (2026-12-01) SQ-SHB-06 (2026-12-17) SQ-SHB-53 (2026-12-09)
+creativedelight:leave_a_rabbit_trap_alone_for_20_minutes_and,rabbit trap alone for 20 minutes may catch; 8 blocks apart,data,"code or config: config/creativedelight-common.toml [rabbit_trap] rabbitTrapPassiveSpacing=8, rabbitTrapFullChanceTicks=24000; RabbitTrapBlockEntity.java:145-153"
+creativedelight:a_lunchbox_feeds_you_its_food_slot_by_slot,"lunchbox feeds by slot, button changes order, size sets slots",proven,PASS LB-18 (2026-12-28) LB-20 (2026-12-28) LB-21 (2026-12-29)
+creativedelight:the_brick_oven_needs_a_fire_campfire_lava_or,"oven needs heat below; bakes need tray, tin or pan",proven,PASS SQ-W2FP-07 (2026-12-04) OV-42 (2026-12-22)
+creativedelight:a_whale_oil_lamp_burns_through_a_full_tank,"whale oil lamp lasts 20 minutes, refilled by bottle",data,"code or config: config/creativedelight-common.toml [whale_oil_lamp] tankMb=1000, burnMb=1, burnTicks=24"
+creativedelight:a_field_sprinkler_waters_farmland_within_7,"field sprinkler: 7 blocks, puts out fires, endless beside water",proven,PASS SQ-HH-236 (2026-12-16) SQ-HH-235 (2026-12-16) SQ-HH-238 (2026-12-16)
+creativedelight:fill_a_water_trough_with_water_and_nearby,Fill a water trough with water and nearby baby animals grow faster,proven,PASS SQ-HH-223 (2026-12-16)
+creativedelight:crows_eat_crops_and_steal_shiny_items_a,"crows eat crops, steal shiny items; scarecrows keep them 6 blocks off",proven,PASS SQ-HH-441 (2026-12-16) SQ-HH-442 (2026-12-16) SQ-HH-443 (2026-12-16)
+creativedelight:put_a_tree_tapper_on_a_spruce_birch_or_dark,"tree tapper on spruce, birch, dark oak; syrup in a cauldron",proven,PASS SQ-HH-1324 (2026-12-16) CQ-OB-04 (2026-12-10)
+creativedelight:sneak_and_right_click_a_chicken_to_pluck_a,"[Sneak] + right-click a chicken to pluck a feather, once every 30 seconds",server,LTP-55
+creativedelight:with_the_tilling_enchantment_sneak_and_use_a,"Tilling enchantment, sneak: up to 5 x 5",proven,PASS SQ-HH-1534 (2026-12-16)
+creativedelight:a_wooden_bucket_needs_only_3_planks_and,"A wooden bucket needs only 3 planks and carries water, milk, honey and sap, but not lava",proven,PASS SQ-OB-10 (2026-12-25) SQ-RE-42 (2026-12-25)
+creativedelight:smoothies_ice_cream_and_other_cold_foods,"Smoothies, ice cream and other cold foods less than a minute apart can give you brain freeze",proven,PASS SQ-SMO-07 (2026-12-24)
+creativedelight:a_dispenser_plants_the_seeds_of_a_seed_pouch,A dispenser plants the seeds of a seed pouch in a 5x5 area in front of it,proven,PASS SQ-SPD-02 (2026-12-25)
+CT-271,knife salmon for caviar; cod and salmon cut into slices,data,LTP-23
+CT-272,Kill an Elder Guardian with a knife to get a slab of its meat and its eye,data,LTP-23
+CT-278,"Soul torches light only soul campfires, and in the End no other campfire burns",proven,PASS SQ-PS15-24 (2026-12-25) SQ-PS15-30 (2026-12-25)
+CT-279,Put food in a water trough instead of water and it breeds nearby adult animals,proven,PASS SQ-HH-234 (2026-12-16)
+creativedelight:jump_into_a_stomping_basin,"stomping basin: faster in heavy armor, four join",proven,PASS HNH-103 (2026-12-28)
+creativedelight:fruit_tree_branches,"Fruit trees grow a new branch every {rate} days, so leave them room",proven,PASS SQ-VN-27 (2026-12-26)
+creativeengineering:program_a_precision_sawblade_in_an,blueprint programs a precision sawblade for the sawmill,data,LTP-21
+creativeengineering:soak_sawdust_in_creosote_oil_with_a_spout,sawdust soaks in creosote by spout or bottling; wood pellets,data,LTP-21
+creativeengineering:tough_fabric_works_in_place_of_wool_in,"tough fabric replaces wool in filters, nozzle, sleeping bags, cushions",data,LTP-21
+creativeengineering:mechanical_crafters_need_gold_not_brass,"Mechanical crafters need gold, not brass",data,LTP-21
+creativeengineering:netherite_shards_cant_be_crafted_by_hand,Netherite shards can't be crafted by hand: put a netherite ingot through Crushing Wheels,data,LTP-21
+creativeengineering:quark_chains_hold_blocks_together_when_a,"Quark chains hold blocks together when a piston moves them, no glue needed",server,LTP-33
+creativeengineering:power_a_speaker_block_with_redstone_to,"powered speaker block sends chat, status, title or narration",client,LTP-62
+creativeengineering:cinder_flour_is_a_volatile_reagent_the,"cinder flour turns into redstone, glowstone and others with potions",data,LTP-21
+creativeengineering:copper_or_lead_wire_works_as_solder_in_the,Copper or lead wire works as solder in the engineer's circuit table,data,LTP-21
+creativeengineering:caught_by_a_live_wire_jump_or_crouch_to,live wire holds; jump or crouch frees at low and medium; Faraday gear,proven,PASS SQ-ELB-20 (2026-12-13) SQ-ELB-21 (2026-12-13)
+creativeengineering:a_copper_coating_spray_waxes_copper_and_an,"coating spray waxes, oxidizer ages; off hand treats placed blocks",proven,PASS SQ-OXD-29 (2026-12-17) SQ-OXD-30 (2026-12-17)
+creativeengineering:weathered_and_oxidized_copper_cauldrons,Weathered and oxidized copper cauldrons leak water and hold less; wax one to stop it,proven,PASS SQ-OXD-25 (2026-12-17) SQ-OXD-26 (2026-12-17)
+CT-281,"brass hands take gold plates, workbench recipe with andesite alloy",data,LTP-21
+creativeequipment:full_armor_sets_give_bonuses_diamond_gives,"set bonuses: diamond Speed, gold Luck, netherite Fire Immunity",proven,PASS AE-35 (2026-12-28)
+creativeequipment:full_iron_copper_gold_or_rose_gold_armor,"metal sets raise shock, wood raises fire damage, Faraday blocks shocks",proven,PASS SQ-ELB-30 (2026-12-13)
+creativeequipment:a_full_set_of_felsic_armor_gives_longer,"A full set of felsic armor gives longer reach, higher jumps and resistance to magic damage",data,code or config: development/creativeEquipment/src/main/resources/kubejs_startup/creativeequipment/gear_effects.js:66-70
+creativeequipment:full_dragon_armor_stacks_resistances,"Full dragon armor stacks resistances, removes fall damage and extends your reach",proven,PASS SQ-W2E-08 (2026-12-24) SQ-EFX-18 (2026-12-25)
+creativeequipment:dragon_horse_armor_gives_your_horse,"Dragon horse armor gives your horse Regeneration, extra health and Resistance",proven,PASS SQ-EFX-04 (2026-12-25)
+creativeequipment:felsic_gear_can_be_bound_to_dragon_scale,Felsic gear can be bound to dragon scale to upgrade it into dragon gear,data,LTP-21
+creativeequipment:each_dragon_tool_has_its_own_effect_the,"dragon sword drains life, axe floats targets",proven,PASS SQ-W2E-08 (2026-12-24)
+creativeequipment:a_hit_from_a_dragon_shovel_leaves_the,A hit from a dragon shovel leaves the target disoriented and confused,proven,PASS SQ-W2E-08 (2026-12-24)
+creativeequipment:holding_a_dragon_bow_turns_you_invisible,Holding a dragon bow turns you invisible; its arrows slow targets and make them glow,proven,PASS SQ-W2E-08 (2026-12-24) SQ-AE-34 (2026-12-25)
+creativeequipment:a_dragon_hoe_can_refund_the_bone_meal_held,A dragon hoe can refund the bone meal held in your off hand,proven,PASS SQ-CEQ-02 (2026-12-25)
+creativeequipment:a_full_set_of_echo_armor_gives_night,A full set of echo armor gives Night Vision and keeps phantoms away,proven,PASS AE-36 (2026-12-28) EF-55 (2026-12-28)
+creativeequipment:echo_tools_defend_too_a_hit_gives_the,Echo tools defend too: a hit gives the target Weakness II and Darkness for 5 seconds,proven,"PASS GT-313 (2026-12-28); also Blindness and Slowness, not in the tip"
+creativeequipment:better_shields_copper_to_dragon_block_more,"shield tiers; echo, felsic, dragon buff you",proven,PASS SH-47 (2026-12-28) CQ-SH-44 (2026-12-24)
+creativeequipment:wear_a_stepstool_stand_still_and_hold,"Wear a stepstool, stand still and hold [key] to step up onto it",proven,PASS CQ-STL-07 (2026-12-11)
+creativeequipment:use_an_air_brake_to_slow_down_while,Use an air brake to slow down while gliding; go too slow and you stall,live,"glide keys; code or config: config/creativeequipment-common.toml [air_brake] enabled=true, stallEnabled=true"
+creativeequipment:craft_an_elytra_with_a_dragon_scale_to_get,Craft an elytra with a dragon scale to get a second elytra. The Ender Dragon drops the scales,data,LTP-21
+creativeequipment:torch_arrows_light_dark_spots_from_afar,Torch arrows light dark spots from afar; rope arrows hang a climbable rope where they land,server,LTP-57
+creativeequipment:seeker_arrows_home_in_drill_arrows_break_a,"seeker, drill and teleportation arrows",server,LTP-57
+creativeequipment:wandering_traders_sometimes_sell_arrows,"Wandering traders sometimes sell arrows you can't craft, like ethereal and cupid arrows",data,code or config: kubejs/exported/villager_trades.json (wandering_trader pool_1); no recipe in kubejs/exported/recipes (2026-12-27)
+creativeequipment:rename_a_message_arrow_and_fire_it_your,Rename a message arrow and fire it: your message shows wherever it lands,server,LTP-57 LTP-62
+creativeequipment:a_dragon_anvil_never_breaks_from_use,A dragon anvil never breaks from use,data,"code or config: dragonloot mixin AnvilScreenHandlerMixin, AnvilBlockMixin"
+creativeequipment:craft_an_elytra_with_dyes_or_a_banner_to,"elytra styled with dye or banner, wings one at a time",live,"crafting grid with dye, look at both wings; code or config: customizableelytra ElytraDyeRecipe, ElytraBannerRecipe, SplitToWingRecipe, ElytraWingCombinationRecipe"
+creativeequipment:copper_gear_you_wear_or_carry_can_poison,oxidized copper gear can poison; wax stops it,proven,PASS SQ-EFX-08 (2026-11-30) SQ-EFX-09 (2026-11-30) SQ-OXD-23 (2026-12-16)
+creativeequipment:use_a_glass_bottle_underwater_for_a_breath,Use a glass bottle underwater for a breath of air,proven,PASS SQ-CEQ-09 (2026-12-28)
+creativeequipment:dragon_gear_slowly_repairs_itself,Dragon gear slowly repairs itself,proven,PASS SQ-W2E-09 (2026-12-04)
+creativeflesh:dont_let_villagers_stand_on_flesh_in_the,villagers on flesh turn into flesh mobs after 10 s,proven,PASS SQ-FTH-35 (2026-12-18)
+creativeflesh:flesh_mobs_take_triple_damage_from_fire,"Flesh mobs take triple damage from fire, and Smite works on them",proven,PASS SQ-FTH-30 (2026-12-19) SQ-FTH-27 (2026-12-19) SQ-FTH-29 (2026-12-19)
+OT-218,"wrench turns, hammer empties, screwdriver turns the texture",live,FRM-04 is an open LOOK
+creativeframes:second_piece,second framed piece fills the free half,proven,PASS FRM-07 (2026-12-28)
+creativeframes:schematics_keep_the_block_inside,Create schematics keep the block inside framed blocks and list it with the materials,proven,PASS FRM-12 (2026-12-28)
+creativelabels:labels_dont_block_the_container_they_sit,"labels do not block containers; note labels, eraser removes",proven,PASS SQ-LBS-01 (2026-12-16) SQ-LBS-02 (2026-12-16)
+creativelabels:sneak_and_right_click_a_placed_label_with,sneak-click a label with an item; glow ink glows,client,LTP-62
+creativelabels:sticky_notes_keep_their_text_when_you_pick,"sticky notes keep text, writer and time",client,LTP-62
+creativeloot:look_for_old_skeletons_on_cave_floors_and,old skeletons on cave floors and sea bed hold loot,live,"caves and sea floor of a new world; code or config: development/creativeLoot corpse/AncientCorpseFeature, AncientHands; creative_loot.md 2c"
+creativemagic:a_botania_trinket_case_holds_any_item_like,trinket case holds any item and swaps trinkets,proven,PASS SQ-CMG-05 (2026-12-13)
+creativemagic:throw_a_vine_ball_at_a_wall_to_cover_it_in,Throw a vine ball at a wall to cover it in climbable vines,server,LTP-57
+creativemagic:combine_enchanted_gear_with_a_color_rune,Combine enchanted gear with a color rune to change the color of its glint,client,LTP-61
+creativemagic:minecarts_launched_off_a_spectral_rail,carts off a spectral rail pass walls until dreamwood or a rail,server,LTP-58
+creativemagic:only_dark_fire_lights_a_nether_portal_make,only Dark Fire lights a portal; other fire ruins the frame,proven,PASS SQ-W2G-01 (2026-12-24) SQ-CMG-06 (2026-12-25)
+creativeworldgen:wrappist_geodes_grow_in_the_outer_end_the,Wrappist geodes grow in the outer End; the shard brews into a potion of Long Reach,data,LTP-22
+creativeworldgen:feed_a_cow_the_right_flower_for_a_small,"cow and flower: small chance of a moobloom; shears give flowers, then the cow",server,LTP-59
+creativeworldgen:shear_a_moobloom_for_its_flowers_it_grows,Shear a moobloom for its flowers; it grows them back by eating grass,server,LTP-59
+creativeworldgen:mooblooms_breed_on_their_own_flowers_not,"Mooblooms breed on their own flowers, not wheat",proven,PASS SQ-W3G-04 (2026-12-04)
+creativeworldgen:fall_into_the_void_and_you_drop_back_out,"void drops you out of the sky, 15 hearts on ground",proven,PASS SQ-CWG-09 (2026-12-25) SQ-W2G-14 (2026-12-04)
+exposure:right_click_a_camera_with_a_lens_film_or,"Right-click a camera with a lens, film or filter to swap it in",live,camera click; code or config: lang only
+exposure:print_red_green_and_blue_layers_on_a,three-layer chromatic print; retro films,live,"print of three layers in the lightroom; code or config: exposure lang (complex_composite_compound); gameboy_film, nes_film in exposure_expanded lang"
+exposure:photograph_frames_come_in_three_sizes_go,"Photograph frames come in three sizes, go on floors and ceilings, and glow with a glow ink sac",server,LTP-58
+solraspberrypie:eat_many_different_foods_to_gain_hearts,"Eat many different foods to gain hearts, bonuses and effects you choose in the Diet Log",proven,PASS SQ-RPS-11 (2026-12-25) SQ-RPS-17 (2026-12-28)
+solraspberrypie:the_food_dictionary_lists_the_foods_you,The Food Dictionary lists the foods you haven't tried yet; craft it from a book and a carrot,proven,PASS CQ-FDI-09 (2026-12-19) SQ-FDI-01 (2026-12-25)
+OT-210,JEI signs @ # $ ^,client,LTP-60
+OT-211,"JEI signs add up, minus leaves out",client,LTP-60
+OT-212,sneak-click a grindstone repairs a sword or axe up to a third,proven,PASS GR-54 (2026-12-28)
+OT-213,"ingot in the other hand repairs up to two thirds, unenchanted",proven,PASS GR-54 (2026-12-28)
+OT-214,"A deployer using a worn metal sword or axe on a grindstone repairs it for free, up to a third",proven,PASS GR-55 (2026-12-28)
