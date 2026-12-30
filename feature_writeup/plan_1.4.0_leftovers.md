@@ -61,6 +61,9 @@ docs; nothing was run. Check each premise again before editing.
 | L38 | `potions/potions #7` | "water walker needs a new blue fluid"; Magnet from a Thick Potion and the rock salt tray rule stay | 2026-12-29 | owner, relayed by session "Coordinator" |
 | L39 | `items/storage-and-item-loss #5` | A hung Crafting Blueprint crafts what its icon shows: "Keep" | 2026-12-29 | owner, relayed by session "Coordinator" |
 | L40 | `ui/tooltips #2` | Draft texts: "review later when all tooltips are reviewed" (`tooltips #43`) | 2026-12-29 | owner, relayed by session "Coordinator" |
+| L41 | `dishes/jams #3`, bread cans | "all canned bread merged into 1 can, follows vanilla bread". On hold: which cans are included (golden and effect breads) is being asked | 2026-12-29 | owner, relayed by session "Coordinator" |
+| L42 | `ports/fungiport #2` | "Keep mod values": the six Fungi foods outside their bands stay | 2026-12-29 | owner, relayed by session "Coordinator" |
+| L43 | `food-tuning #91` | "Hide it there too": removed foods leave the eaten list as well. Read as: the display and its count; the saved record stays | 2026-12-29 | owner, relayed by session "Coordinator" |
 
 ## Premise results for the build rows
 
