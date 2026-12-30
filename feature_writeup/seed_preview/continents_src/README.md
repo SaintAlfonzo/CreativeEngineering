@@ -22,6 +22,7 @@ Not a maintained tool; they ran in a scratch folder, and the paths in `lib.py` n
 | `coast.py`, `apart.py` | How much of the rivers runs along the coast, and how far they are from each other |
 | `bigger.py`, `merge.py` | Larger landmasses in the same places, and the check that none join |
 | `grounds.py`, `routebig.py` | The four new seeds (`../rivers_seed_*.png`) |
+| `routewide.py`, `contours.py` | The wide maps (`../wide_seed_*.png`), one landmass at a time; the lines of the mountain chains |
 | `oceans.py` | Ocean biome shares of the 16 seeds, new and today |
 | `feat.py` | The feature mode trial (`../feature_mode_trial.png`) |
 

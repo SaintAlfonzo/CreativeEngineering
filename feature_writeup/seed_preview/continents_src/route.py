@@ -13,20 +13,20 @@ def coastal(d,kd,k):                           # runs along the coast instead of
 KN=dict(lake_cell=1500,lake_p=.62,lake_r=(70,260),isle=(.3,12),isle_cell=900,isle_p=1.1,pond_high=((85,120,170),(1,3.5,6)),region=6000,few=.25,many=1.9,pond_cell=450,pond_p=.26,pond_gap=(650,1000),mouth=1450,far=3000,min_land=9,fail=9,give_up=.2,early=550,arm_every=100,arm_p=1,arm=(900,2000),fork=850,apart=500,arm_budget=200,clear=600,arm2_p=1,arm_lake=.25,arm_dry=.27,broken=.36,broken_dry=.6,mountain=1.9,mouth_p=1,crowd=800,lake_cost=.15,river_cost=.35,shore=300)
 WET=[(('ocean','beach','shore'),0),(('desert','badlands','canyon','sands','mesa','volcan','caldera','yellowstone','ashen','steppe','oasis'),.06),(('savanna','shrub','arid','spires'),.3),(('peaks','cliffs','mountain','slopes','crags','scarlet'),.35),(('swamp','marsh','bog','mangrove'),1.6),(('taiga','siberian','cold','snowy','frozen','ice','glacier','winter'),1.25)]
 def ground_maps(s,p2):                             # ground with mountains, coasts and hills but no rivers; 640 x 640 at 50 blocks
-    f=f'{D}rt_{s}'+(f'_{p2}' if p2 else '')+'.npz'      # p2: larger landmasses (bigger.py)
+    f=f'{D}rt_{s}'+('' if WB==32000 else f'_w{WB}')+(f'_{p2}' if p2 else '')+'.npz'      # p2: larger landmasses (bigger.py)
     if os.path.exists(f): z=np.load(f); return z['y'],z['b']
     if p2: from bigger import shape_big
-    n=640; a=shape_big(s,p2)[0] if p2 else shape(s); g=f'{D}rr{s}'; run([f"{g} {s} -10 1,1,2,2,1,1,0,0 {SET['D']['z']} 0 0 0 0 {WB} {n} raw"]); a=np.fromfile(g,'<f4').reshape(n,n)+a; os.remove(g)
+    n=WB//STEP; a=shape_big(s,p2)[0] if p2 else shape(s); g=f'{D}rr{s}'; run([f"{g} {s} -10 1,1,2,2,1,1,0,0 {SET['D']['z']} 0 0 0 0 {WB} {n} raw"]); a=np.fromfile(g,'<f4').reshape(n,n)+a; os.remove(g)
     t=level(SET['D']['p']); U=np.array(Q_ALL); F=np.searchsorted(U,a)/len(U); p=SET['D']['p']; lo=1-p; rk=np.where(a>=t,1-(1-F)/p*.568,F/lo*.432); rk=np.where(F<.0053,F,rk); c=np.interp(rk,np.linspace(0,1,len(U)),U).astype(np.float32)
     where=f'0 0 {WB} {n}'; e0=K.Ev(s,where,f'rt{s}{p2}').fetch(['minecraft:ridge']); r=e0('tectonic:overworld/ridges'); r=np.where(r<0,-1,1)*np.maximum(abs(r),.22)          # today's river valleys taken out
     ev=K.Ev(s,where,f'ru{s}{p2}',given={'minecraft:overworld/continents':c.ravel(),'tectonic:overworld/ridges':r.astype(np.float32)}).fetch([k for k in NAMES if k!='minecraft:ridge']); T,y=K.params(ev); b=K.biomes_fast(np.trunc(T*1e4).astype(np.float32),K.table(),n)
-    y=np.broadcast_to(y,n*n).reshape(n,n).astype(np.float32); np.savez(f,y=y,b=b.reshape(n,n).astype(np.uint8)); return y,b.reshape(n,n).astype(np.uint8)
+    y=np.broadcast_to(y,n*n).reshape(n,n).astype(np.float32); np.savez(f,e=np.broadcast_to(ev('tectonic:overworld/erosion'),n*n).reshape(n,n).astype(np.float32),y=y,b=b.reshape(n,n).astype(np.uint8)); return y,b.reshape(n,n).astype(np.uint8)
 def base_maps(s,p2): y,b=ground_maps(s,p2); return newsea(y,b,s)[:2]
 def smooth_noise(rng,n,cells):                # soft random hills, -1 to 1
     a=Image.fromarray(rng.normal(size=(cells+3,cells+3)).astype(np.float32)).resize((n,n),Image.BICUBIC); a=np.asarray(a); return a/abs(a).max()
 def reach(m,r): return morph(m.astype(np.float32),r,np.maximum)>.5
-def plan(s,kn=KN,p2=.68):
-    y,b=base_maps(s,p2); n=len(y); rng=np.random.default_rng(abs(s)%2**63); N=np.array(K.table()[3]); oc=np.char.find(N[b],'ocean')>=0; low=oc|(y<60); L=label(low); A=np.bincount(L.ravel()); sea=low&(A[L]>=400); old=low&~sea; land=~sea
+def plan(s,kn=KN,p2=.68,maps=None):          # maps: ground and biomes of one landmass (routewide.py)
+    y,b=maps or base_maps(s,p2); n=len(y); WB=n*STEP; rng=np.random.default_rng(abs(s)%2**63); N=np.array(K.table()[3]); oc=np.char.find(N[b],'ocean')>=0; low=oc|(y<60); L=label(low); A=np.bincount(L.ravel()); sea=low&(A[L]>=400); old=low&~sea; land=~sea
     w=np.ones(len(N)); 
     for i,q in enumerate(N):
         for ks,v in WET:

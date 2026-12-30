@@ -3,7 +3,7 @@ import sys,os; H=os.path.dirname(os.path.abspath(__file__)); sys.path[:0]=[H,os.
 from islsheet import *; import climate as K; from colors import COL; import secrets,time,json
 DEEP=os.environ.get('DEEP')=='1'; TAG='d16' if DEEP else 's16'     # DEEP=1: the first look, where the swell also pushes the open sea down
 NAMES=json.load(open(D+'names.json')) if os.path.exists(D+'names.json') else []
-MG=6000; WB=20000+2*MG; NF=640; FP=20000/NF     # border square plus margin for the shape steps; blocks per point of the picture
+MG=6000; WB=int(os.environ.get('WB',20000+2*MG)); NF=640; FP=20000/NF     # border square plus margin for the shape steps; blocks per point of the picture
 def blur(a):
     for ax in (0,1): a=(np.roll(a,1,ax)+2*a+np.roll(a,-1,ax))/4
     return a

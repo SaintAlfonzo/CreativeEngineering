@@ -8,11 +8,10 @@ def ground(y,sea,M,win):                      # height colors with relief for a 
     g=g*(1-se)+(np.array((150,190,222))*(1-dp)+np.array((84,124,176))*dp)*se; return Image.fromarray(np.clip(g,0,255).astype('uint8'))
 def water(im,r,win,minw=2.2,Q=3):             # rivers with their real width where it can be seen; drawn large and scaled down for soft edges
     M=im.width; x0,z0,w=win; k=M*Q/w; big=im.resize((M*Q,M*Q),Image.BICUBIC); d=ImageDraw.Draw(big); lk=Image.fromarray((np.clip(blur(r['lake'].astype(np.float32)),0,1)*255).astype('uint8')).transform((M*Q,M*Q),Image.AFFINE,(1/k/STEP,0,x0/STEP,0,1/k/STEP,z0/STEP),Image.BICUBIC).point(lambda v: 255 if v>118 else 0)
-    met=[p[-1] for p,kd in r['rivers']]
     for (path,kd),cv in zip(r['rivers'],r['curves']):
         c=(cv-np.array((z0,x0)))*k; n=len(c); wd=np.interp(np.linspace(0,1,n),(0,.12,1),(24,20,16) if kd.startswith('arm') else (52,36,26) if kd!='sea' else (52,34,34)); 
         if kd=='sea': wd=np.maximum(wd,np.interp(np.linspace(0,1,n),(.88,1),(30,52)))
-        i=np.clip((cv/STEP).astype(int),0,639); h=np.where(r['lake'][i[:,0],i[:,1]],0,r['y'][i[:,0],i[:,1]]); e=np.ones(25)/25; h=np.convolve(np.pad(h,12,'edge'),e,'valid') if n>25 else h; un=h>TUNNEL; tp=np.clip((1-np.linspace(0,1,n))/.4,0,1)**.7 if kd.endswith('dry') else np.ones(n)
+        i=np.clip((cv/STEP).astype(int),0,len(r['y'])-1); h=np.where(r['lake'][i[:,0],i[:,1]],0,r['y'][i[:,0],i[:,1]]); e=np.ones(25)/25; h=np.convolve(np.pad(h,12,'edge'),e,'valid') if n>25 else h; un=h>TUNNEL; tp=np.clip((1-np.linspace(0,1,n))/.4,0,1)**.7 if kd.endswith('dry') else np.ones(n)
         for g,(a,b,v) in enumerate(zip(c[:-1],c[1:],wd)):
             if un[g] and g%16>8: continue      # underground: dashed
             v=max(v*k,minw*Q)*max(tp[g],.22); d.line((a[1],a[0],b[1],b[0]),fill=RC,width=int(round(v))); d.ellipse((b[1]-v/2,b[0]-v/2,b[1]+v/2,b[0]+v/2),fill=RC)

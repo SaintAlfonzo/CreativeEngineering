@@ -230,6 +230,22 @@ Today the floor drops in one step: about y 50 near land, about y 8 beyond, and t
 - Warm ocean has no deep kind, so its innermost part stays warm ocean. Ocean monuments need a deep ocean biome: fewer places for them.
 - In the game: the continents number of the sea is set from the distance in the same step as the links, and the sea part of Tectonic's height curve gets an even slope.
 
+### 2.9 Wide maps with mountain and river lines
+
+64,000 x 64,000 blocks of the four new seeds (asked for by the owner, 2026-12-30), all rules of 2.7, 2.8 and section 7, the border of 10,000 marked:
+[17](seed_preview/wide_seed_17.png), [18](seed_preview/wide_seed_18.png), [19](seed_preview/wide_seed_19.png), [20](seed_preview/wide_seed_20.png).
+
+| Seed | Land | Landmasses from 20 square kilometers | Largest | Rivers per square kilometer of land |
+|---|---|---|---|---|
+| 17 | 51 % | 34 | 350 | 0.38 km |
+| 18 | 50 % | 36 | 157 | 0.43 km |
+| 19 | 53 % | 35 | 382 | 0.42 km |
+| 20 | 53 % | 39 | 162 | 0.40 km |
+
+- The red lines are the middle of today's mountain chains (CNT-16): where Tectonic's erosion noise is zero and the smoothed ground is above 112.
+- Rivers and lakes are worked out landmass by landmass, as planned for the game (`routewide.py`), so inside the border they differ from the single pictures of section 7.
+- Landmasses and largest are counted on the 72,000 x 72,000 blocks worked out; a landmass at the edge is counted with the part inside.
+
 ## 3. Changing it
 
 In Creative Worldgen, as one step between Minecraft's continent function and Tectonic's curve, so that all users of the number (Tectonic, Terralith's arches and
