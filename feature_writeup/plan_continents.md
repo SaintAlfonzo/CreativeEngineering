@@ -268,6 +268,7 @@ Seed 21 (-6862878977486248364) replaces it, found by a short scan (`scan.py`).
 |---|---|
 | [seed_21_continent_sizes.png](seed_preview/seed_21_continent_sizes.png) | Every landmass from 20 square kilometers in its own color, with its whole size and the part inside the border |
 | [seed_21_biomes.png](seed_preview/seed_21_biomes.png) | Biome colors with relief |
+| [seed_21_biomes_features.png](seed_preview/seed_21_biomes_features.png) | Biome colors with only mountain chains, the 60 highest peaks, rivers, lakes, ponds and plateaus |
 | [seed_21_detailed.png](seed_preview/seed_21_detailed.png) | Heights, mountain chains, highest points, rivers, lakes, ponds, valleys and plateaus |
 
 - The continent at 0, 0 has 55 square kilometers, all inside the border, with sea on every side. Two more (31 and 27) lie inside as good as whole. Parts of seven others

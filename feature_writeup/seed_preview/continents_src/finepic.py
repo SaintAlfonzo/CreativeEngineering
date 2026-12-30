@@ -17,7 +17,8 @@ def frame(im,title,l1,l2,legend,name,tail='Border of 10,000'):      # title, leg
 		elif kind=='hatch' or kind=='hatch2':
 			d.rectangle((X,150,X+34,178),outline=q,width=2)
 			for k in (0,11,22): d.line((X+k,178,X+k+11,150) if kind=='hatch' else (X+k,150,X+k+11,178),fill=q,width=3)
-		elif kind=='open': d.rectangle((X,150,X+34,178),outline=q,width=4)
+		elif kind=='open': d.rectangle((X,150,X+34,178),outline=q,width=4); d.rectangle((X-1,149,X+35,179),outline=(60,60,60))
+		elif kind=='peak': d.polygon((X+5,176,X+29,176,X+17,152),fill=q)
 		else: d.rounded_rectangle((X,150,X+34,178),5,fill=q,outline=(110,110,110))
 		d.text((X+43,149),t,font=F(24),fill=INK); X+=66+int(d.textlength(t,font=F(24)))
 	d.rectangle((X,150,X+34,178),outline=(20,20,20),width=4); d.text((X+43,149),tail,font=F(24),fill=INK)
@@ -59,8 +60,8 @@ def land_colors(yf,bf,sf):                     # land cells that carry an ocean 
 		for a,z in ((0,1),(0,-1),(1,0),(-1,0)): q=np.where(left&(q<0),np.roll(q,(a,z),(0,1)),q)
 		left=~sf&(q<0)
 	return np.where(q>=0,q,N.index('minecraft:beach') if 'minecraft:beach' in N else 0)
-def biome(no,A_):
-	s,y,b,sea,x,yf,bf,sf=A_; M=3000; N=K.table()[3]; col=np.array([COL[q][1] for q in N],np.float32); oc=np.array([q.endswith('ocean') for q in N]); b=b.astype(int); q=np.where(sea&oc[b],b,-1)
+def biome(no,A_,M=3000,only=False):            # only: just the picture, for the map with features
+	s,y,b,sea,x,yf,bf,sf=A_; N=K.table()[3]; col=np.array([COL[q][1] for q in N],np.float32); oc=np.array([q.endswith('ocean') for q in N]); b=b.astype(int); q=np.where(sea&oc[b],b,-1)
 	for _ in range(200):
 		if not (sea&(q<0)).any(): break
 		for a,z in ((0,1),(0,-1),(1,0),(-1,0)): q=np.where(sea&(q<0),np.roll(q,(a,z),(0,1)),q)
@@ -71,18 +72,22 @@ def biome(no,A_):
 	fill=np.where(sea[...,None],se,0)
 	for _ in range(3): fill=np.stack([blur(fill[...,i]) for i in range(3)],-1); ws=blur(ws)
 	sm=np.where(sea[...,None],se,fill/np.maximum(ws,.02)[...,None]); sm=np.stack([up(blur(sm[...,i])[C0,C0],M) for i in range(3)],-1)
-	lb=land_colors(yf,bf,sf); gy,gx=np.gradient(yf,FS); la=col[lb]*(np.clip(1-(gx+gy)*.6,.62,1.25)*(.93+np.clip((yf-63)/500,0,.25)))[...,None]; w=sf[...,None]; im=np.where(w[CF,CF],sm,la[CF,CF]); im=Image.fromarray(np.clip(im,0,255).astype('uint8')); m=len(y)//2; c=slice(NF_//2-1000,NF_//2+1000); lnd=~sf[c,c]; cnt=np.bincount(lb[c,c][lnd],minlength=len(N)); sb=b[m-200:m+200,m-200:m+200]; sb=sb[sea[m-200:m+200,m-200:m+200]&oc[sb]]; dn=np.array(['deep_' in v for v in N])
+	lb=land_colors(yf,bf,sf); gy,gx=np.gradient(yf,FS); la=col[lb]*(np.clip(1-(gx+gy)*.6,.62,1.25)*(.93+np.clip((yf-63)/500,0,.25)))[...,None]; w=sf[...,None]; im=np.where(w[CF,CF],sm,la[CF,CF]) if M==NN else np.where(np.asarray(Image.fromarray(sf[CF,CF].astype('uint8')*255).resize((M,M),Image.BICUBIC))[...,None]>127,sm,np.asarray(Image.fromarray(np.clip(la[CF,CF],0,255).astype('uint8')).resize((M,M),Image.LANCZOS),np.float32)); im=Image.fromarray(np.clip(im,0,255).astype('uint8'))
+	if only: return im
+	m=len(y)//2; c=slice(NF_//2-1000,NF_//2+1000); lnd=~sf[c,c]; cnt=np.bincount(lb[c,c][lnd],minlength=len(N)); sb=b[m-200:m+200,m-200:m+200]; sb=sb[sea[m-200:m+200,m-200:m+200]&oc[sb]]; dn=np.array(['deep_' in v for v in N])
 	return frame(im,f'Seed {no}: biome colors',f'{s}. {W:,} x {W:,} blocks around 0, 0 (cross), one point per {FS} blocks. Light and shade come from the height; the sea gets darker with its depth.',f'Inside the border: {lnd.mean()*100:.0f} % land, {(cnt>=100).sum()} land biomes from 0.01 km², {dn[sb].mean()*100:.0f} % of the ocean biomes are deep. Worked out outside the game, before any new balancing of the biomes.',[(t,tuple(int(v) for v in COL['minecraft:'+q][1]),'') for t,q in LEG],f'seed_{no}_biomes.png'),[(N[i],round(cnt[i]/lnd.sum()*100,1)) for i in np.argsort(-cnt)[:8]]
-CO=dict(chain=(186,30,34),plat=(168,40,160),val=(10,104,44),low=(214,104,0),steep=(150,60,0),cliff=(112,88,76))
-def detail(no,A_):
+PLB=(255,226,64); CO=dict(chain=(186,30,34),plat=(168,40,160),val=(10,104,44),low=(214,104,0),steep=(150,60,0),cliff=(112,88,76))
+def features(no,A_): return detail(no,A_,True)
+def detail(no,A_,bio=False):                   # bio: on biome colors, only chains, peaks, rivers, lakes, ponds and plateaus
 	s,y,b,sea,x,yf,bf,sf=A_; M=4000; V=M/NN; r=rivers(s,y); N=np.array(K.table()[3]); o=(E0-MA)//STEP; n=WF//STEP; lk=np.kron(r['lake'][o:o+n,o:o+n],np.ones((5,5),bool)); pool=(yf<62)&~sf; Lp=label(pool); pool&=np.bincount(Lp.ravel())[Lp]>=20; wat=sf|lk|pool; crop=lambda a: a[CF,CF]; big=lambda a: up(crop(a),M)
 	soft=lambda m,k=3: np.clip((big(blur(blur(np.asarray(m,np.float32))))-.5)*k+.5,0,1); mm=lambda m,k,f: morph(np.asarray(m,np.float32),k*STEP//5*1,f)       # k points of 10 blocks
 	yy=big(yf); base=np.stack([np.interp(yy,[h for h,_ in HC],[q[k] for _,q in HC]) for k in range(3)],-1).astype(np.float32); gy,gx=np.gradient(big(blur(yf)),W/M); base*=np.clip(1-(gx+gy)*.6,.68,1.22)[...,None]; ws=soft(sf)[...,None]; dp=np.clip((62-yy)/54,0,1)[...,None]; base=base*(1-ws)+(np.array((160,198,226),np.float32)*(1-dp)+np.array((70,108,164),np.float32)*dp)*ws
 	def put(a,col,k=1.): a=(a*k)[...,None].astype(np.float32); base[:]=base*(1-a)+np.array(col,np.float32)*a
 	def zero(f,w): a,c=np.gradient(f); return np.clip(w/2+.5-abs(f)/np.maximum(np.hypot(a,c),1e-9),0,1)
 	dry=1-soft(wat); ys=big(blur(blur(blur(yf)))); gg=np.hypot(*np.gradient(ys))
-	for st,k,w in ((50,.38,1.1),(100,.5,1.5)): lv=np.round(ys/st)*st; put(zero(ys-lv,w)*dry*(abs(ys-lv)<st*.4)*(gg>.02),(60,48,40),k)
-	gy,gx=np.gradient(yf,FS); cliff=(np.hypot(gx,gy)>1.3)&~wat; put(soft(cliff)*dry,CO['cliff'],.55); s3=yf
+	if bio: base=np.asarray(biome(no,A_,M,True),np.float32).copy()
+	for st,k,w in () if bio else ((50,.38,1.1),(100,.5,1.5)): lv=np.round(ys/st)*st; put(zero(ys-lv,w)*dry*(abs(ys-lv)<st*.4)*(gg>.02),(60,48,40),k)
+	gy,gx=np.gradient(yf,FS); cliff=(np.hypot(gx,gy)>1.3)&~wat; put(soft(cliff)*dry,CO['cliff'],0 if bio else .55); s3=yf
 	for _ in range(5): s3=blur(s3)
 	s5=s3
 	for _ in range(20): s5=blur(s5)
@@ -96,12 +101,15 @@ def detail(no,A_):
 		return a
 	flat=((np.hypot(*np.gradient(s5,FS))<.17)&(s3>95)&~wat); flat=mor(mor(flat,4,np.maximum),4,np.minimum); flat=mor(mor(flat,9,np.minimum),9,np.maximum)>.5; L=label(flat); plat=flat&(np.bincount(L.ravel())[L]>=2500); npl=len(np.unique(L[CF,CF][crop(plat)])); p=plat.astype(np.float32)
 	for _ in range(40): p=blur(p)
-	p=big(p)-.5; put(np.clip(p*3+.5,0,1)*dry,CO['plat'],.10); put(zero(p,2.6)*dry,CO['plat'],.9)
+	p=big(p)-.5
+	if bio: put(zero(p,8)*dry,DK,.85); put(zero(p,4)*dry,PLB)
+	else: put(np.clip(p*3+.5,0,1)*dry,CO['plat'],.10); put(zero(p,2.6)*dry,CO['plat'],.9)
 	nd=[]; ii,jj=np.mgrid[:M,:M]
 	for q,cl,sg in (('minecraft:desert',CO['low'],1),('terralith:ancient_sands',CO['steep'],-1)):
 		m=(N[bf]==q)&~wat; L=label(m); m&=np.bincount(L.ravel())[L]>=2500; nd.append((q,round(crop(m).sum()*1e-4,1))); f=m.astype(np.float32)
 		for _ in range(4): f=blur(f)
-		f=big(f)-.5; put((((ii+sg*jj)%18)<3)*np.clip(f*4+.5,0,1)*dry,cl,.8); put(zero(f,2.2)*dry,cl)
+		f=big(f)-.5; put((((ii+sg*jj)%18)<3)*np.clip(f*4+.5,0,1)*dry,cl,0 if bio else .8); put(zero(f,2.2)*dry,cl,0 if bio else 1)
+	if bio: nd=[]
 	del ii,jj
 	K9=9; n3=-s3; lo=lambda k,a: np.minimum(n3-np.roll(n3,k,a),n3-np.roll(n3,-k,a)); dg=lambda k,q: np.minimum(n3-np.roll(np.roll(n3,k,0),q*k,1),n3-np.roll(np.roll(n3,-k,0),-q*k,1)); rv=np.zeros((NF_,NF_),bool)
 	for v in r['curves']: q=((v-(E0-MA))/FS).astype(int); q=q[((q>=0)&(q<NF_)).all(1)]; rv[q[:,0],q[:,1]]=True
@@ -110,10 +118,11 @@ def detail(no,A_):
 	gy,gx=np.gradient(h); hyy,hyx=np.gradient(gy); hxy,hxx=np.gradient(gx); hxy=(hxy+hyx)/2; lam=(hxx+hyy)/2-np.sqrt(((hxx-hyy)/2)**2+hxy**2); nx,ny=hxy,lam-hxx; k=abs(lam-hyy)>abs(lam-hxx); nx=np.where(k,lam-hyy,nx); ny=np.where(k,hxy,ny); g=[big(v) for v in (gx,gy,nx,ny,lam)]; gx,gy,nx,ny,lam=g; a=np.clip(2.2-abs(gx*nx+gy*ny)/np.maximum(np.hypot(nx,ny),1e-9)/np.maximum(-lam,1e-6)*V,0,1)*(lam<-.12)*soft(mor(sink,3,np.maximum)); q=M//1000; lw=mor(a.reshape(1000,q,1000,q).max((1,3))>.4,1,np.maximum)>.5; L=label(lw); keep=np.zeros(L.max()+1,bool); nv=0
 	i,j=np.nonzero(L); l=L[i,j]; mn=[np.full(len(keep),9999) for _ in 'ab']; mx=[np.zeros(len(keep),int) for _ in 'ab']
 	for q_,v in enumerate((i,j)): np.minimum.at(mn[q_],l,v); np.maximum.at(mx[q_],l,v)
-	keep=np.hypot(np.maximum(mx[0]-mn[0],0),np.maximum(mx[1]-mn[1],0))*W/1000>=600; keep[0]=False; nv=int(keep.sum()); put(a*np.kron(keep[L],np.ones((q,q),np.float32)),CO['val'])
-	put(soft(pool),LC); im=Image.fromarray(np.clip(base,0,255).astype('uint8')); del base; ch=chains(s,y,sea); Q=2; k=M*Q/W; bg=im.resize((M*Q,M*Q),Image.BICUBIC); d=ImageDraw.Draw(bg)
-	for v in ch: d.line([((b_-E0)*k,(a-E0)*k) for a,b_ in v],fill=CO['chain'],width=9,joint='curve')
-	im=water(bg.resize((M,M),Image.LANCZOS),r,WIN,3.4,Q=2); d=ImageDraw.Draw(im); z=crop(s3).copy(); real=crop(yf); tops=[]
+	keep=np.hypot(np.maximum(mx[0]-mn[0],0),np.maximum(mx[1]-mn[1],0))*W/1000>=600; keep[0]=False; nv=int(keep.sum()); put(a*np.kron(keep[L],np.ones((q,q),np.float32)),CO['val'],0 if bio else 1)
+	put(soft(pool),BR[2] if bio else LC); im=Image.fromarray(np.clip(base,0,255).astype('uint8')); del base; ch=chains(s,y,sea); Q=2; k=M*Q/W; bg=im.resize((M*Q,M*Q),Image.BICUBIC); d=ImageDraw.Draw(bg)
+	for wd,co in ((17,DK),(9,BR[0])) if bio else ((9,CO['chain']),):
+		for v in ch: d.line([((b_-E0)*k,(a-E0)*k) for a,b_ in v],fill=co,width=wd,joint='curve')
+	im=water(bg.resize((M,M),Image.LANCZOS),r,WIN,3.4,Q=2,cols=BR[1:] if bio else None,case=DK if bio else None); d=ImageDraw.Draw(im); z=crop(s3).copy(); real=crop(yf); tops=[]
 	while len(tops)<60:                          # highest points, at least 1,500 blocks apart
 		i,j=np.unravel_index(z.argmax(),z.shape)
 		if z[i,j]<170: break
@@ -122,6 +131,8 @@ def detail(no,A_):
 		X,Y=(j+.5)*V,(i+.5)*V; d.polygon((X-10,Y+8,X+10,Y+8,X,Y-11),fill=(20,20,20),outline=(255,255,255)); t=f'{h_:.0f}'; tw=d.textlength(t,font=F(24,True)); X=X+14 if X+18+tw<M else X-16-tw; d.text((X,min(max(Y-15,2),M-34)),t,font=F(24,True),fill=(20,20,20),stroke_width=3,stroke_fill=(255,255,255))
 	inn=lambda v: ((v>=E0)&(v<E0+W)).all(1); km=lambda X: sum((np.hypot(*np.diff(v,axis=0).T)*inn(v[:-1])).sum() for v in X if len(v)>1)/1e3; Lk=label(r['lake'][C0,C0]); nl=int((np.bincount(Lk.ravel())[1:]>=8).sum()); np_=sum(E0<=(v[0]+.5)*STEP<E0+W and E0<=(v[1]+.5)*STEP<E0+W for v in r['ponds']); la=(~crop(sf)).sum()*1e-4
 	info=dict(land=la,plateaus=npl,plat_share=crop(plat).sum()*1e-4/la,valleys=nv,dunes=nd,chains=km(ch),rivers=km(r['curves']),lakes=nl,ponds=np_,pools=crop(pool).sum()*1e-4,tops=[round(float(v[2])) for v in tops[:5]])
+	if bio: return frame(im,f'Seed {no}: biome colors with features',f'{s}. {W:,} x {W:,} blocks around 0, 0 (cross), one point per {FS} blocks. Light and shade come from the height; the numbers are the heights of the highest points.',f"{km(ch):,.0f} km of mountain chains, {km(r['curves']):,.0f} km of rivers (dashed: underground), {nl} lakes from 0.02 km², {np_:,} ponds, {npl} plateaus; the {len(tops)} highest peaks are marked. Worked out outside the game, before any new balancing of the biomes.",
+		[('Mountain chain',BR[0],'line'),('Peak',(20,20,20),'peak'),('River',BR[1],'line'),('Lake',BR[2],''),('Pond',BR[3],''),('Plateau',PLB,'open')]+[(t,tuple(int(v) for v in COL['minecraft:'+q][1]),'') for t,q in LEG],f'seed_{no}_biomes_features.png'),info
 	return frame(im,f'Seed {no}: detailed map',f'{s}. {W:,} x {W:,} blocks around 0, 0 (cross), one point per {FS} blocks. Land and sea floor colored by height, thin lines every 50 blocks of height, brown where it is steep, numbers: height of the highest points.',f"{km(ch):,.0f} km of mountain chains, {km(r['curves']):,.0f} km of rivers (dashed: underground), {nl} lakes from 0.02 km², {np_:,} ponds, {npl} plateaus. {'Dune areas show where the two dune biomes lie; the dunes themselves are not in the heights' if any(v for _,v in nd) else 'No area of the two dune biomes reaches 0.25 km² here'}. Worked out outside the game.",
 		[('Mountain chain',CO['chain'],'line'),('River',RC,'line'),('Lake',LC,''),('Pond',PC,''),('Valley floor without a river',CO['val'],'line'),('Plateau',CO['plat'],'open')]+[l for l,(_,v) in zip((('Low dunes: minecraft:desert',CO['low'],'hatch'),('Steep dunes: terralith:ancient_sands',CO['steep'],'hatch2')),nd) if v]+[(f'{h_}',HC[k][1],'') for k,h_ in ((1,64),(3,120),(5,200))]+[('240 and over',HC[6][1],'')],f'seed_{no}_detailed.png'),info
 def job(q): t=time.time(); r=globals()[q[0]](q[1],load(q[1])); return r,'%.0f s'%(time.time()-t)
