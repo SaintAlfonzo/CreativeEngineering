@@ -109,6 +109,10 @@ public class CreativeCompat {
 		// golem farm cooldown (plan_small_fixes_1116.md R2)
 		MinecraftForge.EVENT_BUS.addListener(com.SaintAlfonzo.creativecompat.mobs.GolemCooldown::onDeath);
 		MinecraftForge.EVENT_BUS.addListener(net.minecraftforge.eventbus.api.EventPriority.LOW, com.SaintAlfonzo.creativecompat.mobs.ChickenFeathers::onDrops);
+		// items work on zombie horses (LTP-26)
+		if (ModList.get().isLoaded("survivality")) {
+			MinecraftForge.EVENT_BUS.addListener(com.SaintAlfonzo.creativecompat.mobs.ZombieHorseItems::onInteract);
+		}
 		// crows rest on wires (new-blocks #3)
 		if (ModList.get().isLoaded("alexsmobs") && ModList.get().isLoaded("immersiveengineering")) {
 			MinecraftForge.EVENT_BUS.addListener(com.SaintAlfonzo.creativecompat.mobs.CrowWires::onJoin);
