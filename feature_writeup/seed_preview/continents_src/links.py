@@ -3,7 +3,7 @@ import sys,os; sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
 from lib import *
 STEP=50                                   # blocks per point
 def raw(seed,W,name='',amps='1,1,2,2,1,1,0,0',o=-10,size=1,noise='minecraft:continentalness',cx=0,cz=0):
-	n=W//STEP; f=f'{D}r_{seed}_{W}_{name}'; run([f'{f} {seed} {o} {amps} {size} 0 0 {cx} {cz} {W} {n} raw {noise}']); return np.fromfile(f,'<f4').reshape(n,n)
+	n=W//STEP; f=f'{D}r_{os.getpid()}_{seed}_{W}_{name}'; run([f'{f} {seed} {o} {amps} {size} 0 0 {cx} {cz} {W} {n} raw {noise}']); return np.fromfile(f,'<f4').reshape(n,n)
 def sh(a,dy,dx,fill):
 	b=np.full_like(a,fill); H,W=a.shape; b[max(0,-dy):H-max(0,dy),max(0,-dx):W-max(0,dx)]=a[max(0,dy):H-max(0,-dy),max(0,dx):W-max(0,-dx)]; return b
 def disc(r):                              # points of a disc of r blocks: rim and half-way ring are enough for a smooth field

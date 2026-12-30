@@ -28,8 +28,11 @@ Not a maintained tool; they ran in a scratch folder, and the paths in `lib.py` n
 | `waterpic.py` | Biome colors with only rivers, lakes and the ponds at the end of a river (`../seed_22_biomes_water.png`); run `fine.py` for the seed first |
 | `colors.py`, `tops.py` | The biome colors (`COL`); `seeds16.py` looks for them in a folder `viz` next to the programs' folder |
 | `bounds.py` | The clustered world (`BOUNDS=1`, off by default): pull on land near the border, climate from north to south, deep sea along the border, river weights by biome group |
-| `pangea.py`, `pangeapic.py`, `pangeastat.py` | Works out one seed that way, draws it (`../seed_22_clustered_world.png`; its text lines are in `data/pangea_22.txt`), measures it |
-| `rtest.py`, `walltest.py`, `offcheck.py` | Choice of the river weights; how far mountains move the climate; with `BOUNDS` off rivers, lakes and ponds come out as before |
+| `pangea.py`, `pangeapic.py`, `pangeastat.py` | Works out one seed that way, draws it (`../seed_*_clustered_*.png`; `seed_22_clustered_world.png` is from the version of commit dca7b3252), measures it |
+| `wetter.py` | More side rivers with ponds and short links in wet land, after `route.py` |
+| `scan8.py`, `pick8.py`, `landtest.py` | Looks for seeds with large separate continents; the sheet of eight (`../clustered_seeds_31_38.png`); compares continent sizes |
+| `rtest.py`, `bandtest.py`, `offcheck.py` | Choice of the river weights; share of the land per climate band; with `BOUNDS` off rivers, lakes and ponds come out as before |
+| `seeds_named.txt` | The seeds by number, from 17 (goes into `data/`) |
 | `oceans.py` | Ocean biome shares of the 16 seeds, new and today |
 | `feat.py` | The feature mode trial (`../feature_mode_trial.png`) |
 

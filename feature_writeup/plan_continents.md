@@ -41,6 +41,13 @@ Rows: `biomes #34` to `#36`. Open decisions: [plan_continents_decisions.md](plan
 | CNT-30 | "climate should get colder north and warmer south"; "keep climate bands bendy, and allow mountain ranges to draw/affect these curves" | Section 2.12, climate | 2026-12-30 | chat 2026-12-30 |
 | CNT-31 | "deep sea should be the entire edge of the skirt, with a lowered chance in the center mass (25%)" | In the clustered world only; elsewhere CNT-27 stands | 2026-12-30 | chat 2026-12-30 |
 | CNT-32 | "this new pangea style generation (1 clustered land mass, floating in vast ocean, similar to legacy console generation) should be disabled by default and enabled for the server seed picking" | A setting, off by default | 2026-12-30 | chat 2026-12-30 |
+| CNT-33 | "turn down the deep ocean tuning; the outward deep oecan should start later (shallower oceans extend further out toward borders and outward from islands), and inner deep oceans should be clumpped closer together as blobs in the points furthest from land" | Section 2.13; replaces the 25 % of CNT-31, the deep edge stays | 2026-12-30 | chat 2026-12-30 |
+| CNT-34 | "boost rivers in wetlands more, including more pond failures and shorted links added between rivers afterwards" | Section 2.13 | 2026-12-30 | chat 2026-12-30 |
+| CNT-35 | "mark frozen biomes as a blue ice color. the center temperate band should be larger"; "a biome/river/lake/mountain_ranges render with the climate bands outlined too" | Section 2.13 | 2026-12-30 | chat 2026-12-30 |
+| CNT-36 | "land size % needs to increased, i still like the seperation but and want increased continent size so less continents are spawned" | Section 2.13; in the clustered world only | 2026-12-30 | chat 2026-12-30 |
+| CNT-37 | "use 33, 37, 38, 32 for biome color and detailed" | The four seeds drawn, from a sheet of eight | 2026-12-30 | chat 2026-12-30 |
+| CNT-38 | "temp bands should be flatter and smooth/sinelike, hot and frozen should get minimum band sizes on land as well" | Section 2.13, climate; replaces the way mountains bend the bands in 2.12 (CNT-30): they now only draw the lines a little | 2026-12-30 | chat 2026-12-30 |
+| CNT-39 | "frozen biomes should be blue ice color, colder biomes always with snowy are white like snow, to show the temp contrast better" | Section 2.13, colors | 2026-12-30 | chat 2026-12-30 |
 
 ## 1. What makes the continents
 
@@ -313,6 +320,30 @@ Off by default; with it off the preview gives the same land, rivers, lakes and p
 - The river draw depends on the number of the landmass, so any change to the land redraws them: two draws gave 89 and 100 km. In the game the number has to come from a fixed place of the landmass.
 - 0, 0 lies in the sea on this seed. The offset (section 4) moves land, not the climate or the border.
 
+### 2.13 The clustered world, second round (CNT-33 to CNT-39)
+
+[Sheet of eight](seed_preview/clustered_seeds_31_38.png), picked from 24 random seeds (`scan8.py`: at least 45 % land, two or more large separate landmasses). Drawn in detail:
+
+| Seed | Biome colors | With mountain chains and climate bands | Land | Landmasses from 20 square kilometers | Rivers |
+|---|---|---|---|---|---|
+| 33 (-4820532877448188927) | [picture](seed_preview/seed_33_clustered_world.png) | [picture](seed_preview/seed_33_clustered_bands.png) | 52 % | 148, 91, 43, 27 | 177 km |
+| 37 (-3547588448145190194) | [picture](seed_preview/seed_37_clustered_world.png) | [picture](seed_preview/seed_37_clustered_bands.png) | 50 % | 134, 80, 65 | 174 km |
+| 38 (7814605165438117413) | [picture](seed_preview/seed_38_clustered_world.png) | [picture](seed_preview/seed_38_clustered_bands.png) | 45 % | 81, 80, 64, 26 | 190 km |
+| 32 (6998026078186806635) | [picture](seed_preview/seed_32_clustered_world.png) | [picture](seed_preview/seed_32_clustered_bands.png) | 46 % | 114, 74, 48, 20 | 151 km |
+
+Seed 33 with the old generation: [seed_33_biomes_water.png](seed_preview/seed_33_biomes_water.png). Places do not match between the two, because the size of the continents changed.
+The numbers of 2.12 are the first round; this table replaces them (`bounds.py`):
+
+| Part | Now | Measured on the four seeds |
+|---|---|---|
+| Continents | Size 1.4 (was 0.85), 58 % land before the pull, growth to 70 %, 1,100 blocks of sea between landmasses, necks up to 1,500 blocks cut. Only landmasses keep apart; the rings around islands and between parts of one landmass are out, they looked like moats | 45 to 52 % land; three or four large landmasses. 10 of 24 random seeds passed the scan |
+| Coast along the border | Never within 500 blocks; a second limit in bends of about 350 more, so no coast is cut straight | Closest land 575 blocks |
+| Deep sea, border | A belt of about 430 blocks with bends, always the last 250 | 100 % of the last 250 |
+| Deep sea, center | Round pools where the smoothed distance to land is over 880 blocks, at least 0.5 square kilometers | 12 to 18 % of the ocean biomes there |
+| Climate | Four lines from west to east like sine waves (650 blocks high, 6,500 to 17,000 long), drawn up to about 700 blocks to nearby mountain chains and smoothed. Frozen and hot: aim for at least 14 % of the land each and at least 4,200 blocks of depth from the first land. Cold and warm: 5,200 blocks deep. Temperate: all between | Frozen 14 to 17 % of the land, cold 8 to 16, temperate 40 to 46, warm 13 to 17, hot 13 to 18. A line moves by 1,000 to 1,900 blocks from one side to the other |
+| Colors | Ice blue: biomes of which at least three quarters of the climate entries are in the frozen climate (17). Snow white: the other biomes with snow all year, like peaks and slopes (9) | |
+| Rivers | Arid, dry, neither, wet, wetland: step 5, 1.6, 0.8, 0.2, 0.15; start 0.1, 0.65, 1.3, 7, 9. Then `wetter.py`: in wet land short side rivers, mostly to a pond, then links between rivers | km per square kilometer: arid 0 to 0.20, dry 0.35 to 0.60, neither 0.58 to 0.63, wet 0.95 to 1.69, wetland 1.13 to 2.04 |
+
 ## 3. Changing it
 
 In Creative Worldgen, as one step between Minecraft's continent function and Tectonic's curve, so that all users of the number (Tectonic, Terralith's arches and
@@ -491,3 +522,4 @@ Land and sea of an 80,000 x 80,000 map take 0.15 seconds outside the game, so st
 - 2026-12-30: one seed in detail, seed 21 (2.10). CNT-27: 47 % of the ocean biomes deep (2.8).
 - 2026-12-30: seed 22, an unpicked random seed, drawn as the baseline for the world bounds (2.11).
 - 2026-12-30: CNT-28 to CNT-32: the clustered world, drawn on seed 22 (2.12).
+- 2026-12-30: CNT-33 to CNT-39: larger continents, wide temperate band, deep pools, wet land with more rivers; four seeds in detail (2.13).

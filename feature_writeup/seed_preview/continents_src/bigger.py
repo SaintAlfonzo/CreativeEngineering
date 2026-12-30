@@ -11,9 +11,10 @@ def shape_big(seed,p2,reach_=2500):            # setting D with larger landmasse
 		return L
 	core=label(morph(big.astype(np.float32),500,np.minimum)>.5); P0=grow(core,big,60); rest=label(big&(P0==0)); P0=np.where(rest>0,rest+core.max(),P0)      # a landmass falls into its broad parts, so straits between two of its parts stay open too
 	L=grow(P0,can,int(reach_/STEP)); isl=bodies(old&~big,.1)[0]; whole=bodies(m&(w==0),20)[0]; own_=np.zeros(P0.max()+1,int); own_[P0[big]]=whole[big]; q=lambda v: np.unique(v,return_inverse=True)[1].reshape(v.shape)
-	for Z,g in ((own_[L],SET['D']['gap']/2),(L,300),(np.where(isl>0,isl+L.max(),L),200)):      # sea between landmasses, between parts of one, and around islands from 0.1 square kilometers
+	for Z,g in ((own_[L],SET['D']['gap']/2),(L,300),(np.where(isl>0,isl+L.max(),L),200))[:1 if bounds.ON else 3]:      # sea between landmasses, between parts of one, and around islands from 0.1 square kilometers
 		zc,_,_=contest(q(Z),g); L=np.where(~big&(morph(zc.astype(np.float32),g,np.maximum)>.5),0,L); L=np.where(isl>0,0,L); land=old|(L>0); B_=(L>0).astype(np.float32); near=np.zeros(m.shape,np.float32)
 	for q in range(4): near+=.25*(morph(B_,100+q*200,np.maximum)>.5)
+	if bounds.ON: land&=bounds.limit(seed,len(land)); L=np.where(land,L,0)
 	h=f+np.maximum(sw,0)*(L==0)+dl*near*np.clip(1-np.maximum(f,0)/(2*dl),0,1);      # deep inland the ground stays as it is
 	tgt=np.where(land,np.maximum(h,.02),np.where(h>=0,-.02-.3*far(land)/1500,h)); return blur(tgt-f)+bounds.PB,land,L>0
 def land_now(seed):

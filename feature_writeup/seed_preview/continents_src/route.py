@@ -204,7 +204,7 @@ def plan(s,kn=KN,p2=.68,maps=None,wet=bounds.ON):          # maps: ground and bi
 		c=curves[k]
 		if not kd.endswith('dry') or not len(c): continue
 		o=np.concatenate([lp]+[q for g,q in enumerate(curves) if g!=k and len(q)]); z=len(c)
-		while z>len(c)*.5 and np.hypot(*(o-c[z-1]).T).min()<350: z-=5
+		while z>len(c)*.5 and len(o) and np.hypot(*(o-c[z-1]).T).min()<350: z-=5
 		if z>len(c)*.5 and z*12>450: curves[k]=c[:z]
 		else: rivers[k]=(path,kd.replace('dry','pond')); ponds.append((path[-1][0],path[-1][1],rng.uniform(40,80),1))
 	for k,(path,kd) in enumerate(rivers):      # end ponds sit at the end of the drawn line
