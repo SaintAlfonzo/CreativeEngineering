@@ -650,7 +650,7 @@ Drafted rows, linted and dry-run only; none has run. Boot groups, setup and rigs
 
 Rows of scratch run r1229 ([README](../tools/scratch_query/batches/r1229/README.md): boots and setup). Each line names its batch.
 
-- [ ] **RC-208:** ([b_server.qb](../tools/scratch_query/batches/r1229/b_server.qb)) Upgrade Aquatic's Mulberry Bread is merged into Bread with Jam: no recipe makes the old one. Expected: no recipe gives the old bread; bread and a jam jar give Bread with Jam.
+- [x] **RC-208:** ([b_server.qb](../tools/scratch_query/batches/r1229/b_server.qb)) Upgrade Aquatic's Mulberry Bread is merged into Bread with Jam: no recipe makes the old one. Expected: no recipe gives the old bread; bread and a jam jar give Bread with Jam. *2026-12-29 scratch server PASSED (r1229).*
 - [ ] **RC-209:** ([k_client.qb](../tools/scratch_query/batches/r1229/k_client.qb)) Lab furnace with Bricks: the recipe choice button. Expected: LOOK: the choice button is there.
 
 ## 8. History

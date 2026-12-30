@@ -1259,11 +1259,11 @@ Drafted rows, linted and dry-run only; none has run. Boot groups, setup and rigs
 
 Rows of scratch run r1229 ([README](../tools/scratch_query/batches/r1229/README.md): boots and setup). Each line names its batch.
 
-- [ ] **FO-95:** ([b_server.qb](../tools/scratch_query/batches/r1229/b_server.qb)) Fermented spider eye feeds 2 and is no poison; Canned Bayberry Juice holds 4 servings, an old can with 7 left opens with 4 at most. Expected: 12 hunger, no effect; Leaf Piercing 10 s; 3 servings left after the first bite of either can.
-- [ ] **FO-96:** ([b_server.qb](../tools/scratch_query/batches/r1229/b_server.qb)) Cooked cod takes Ghost Pepper, Barbeque, Chorus, Glowing, Blazing and Relish; bread and mulberry jam make Bread with Jam. Expected: the cod carries each flavor; the bread is Bread with Jam.
-- [ ] **FO-97:** ([b_server.qb](../tools/scratch_query/batches/r1229/b_server.qb)) A tamed mantis shrimp takes cooked rice and fried rice and fries both on a furnace. Expected: the rice leaves the hand; one Shrimp Fried Rice in each pen, in its claws or on the ground.
-- [ ] **FO-98:** ([b_server.qb](../tools/scratch_query/batches/r1229/b_server.qb)) Wooden bucket on a goat by hand: Wooden Goat Milk Bucket; a kid gives nothing. Expected: one Wooden Goat Milk Bucket from the adult; the bucket stays empty at the kid.
-- [ ] **FO-99:** ([b_server.qb](../tools/scratch_query/batches/r1229/b_server.qb)) Deployer with Wooden Buckets: one bucket filled per use over a goat, none over a kid. Expected: the first holds Wooden Goat Milk Buckets, 2 buckets in all, empty and full together; the second still its 2 empty ones.
+- [x] **FO-95:** ([b_server.qb](../tools/scratch_query/batches/r1229/b_server.qb)) Fermented spider eye feeds 2 and is no poison; Canned Bayberry Juice holds 4 servings, an old can with 7 left opens with 4 at most. Expected: 12 hunger, no effect; Leaf Piercing 10 s; 3 servings left after the first bite of either can. *2026-12-29 scratch server PASSED (r1229).*
+- [x] **FO-96:** ([b_server.qb](../tools/scratch_query/batches/r1229/b_server.qb)) Cooked cod takes Ghost Pepper, Barbeque, Chorus, Glowing, Blazing and Relish; bread and mulberry jam make Bread with Jam. Expected: the cod carries each flavor; the bread is Bread with Jam. *2026-12-29 scratch server PASSED (r1229).*
+- [x] **FO-97:** ([b_server.qb](../tools/scratch_query/batches/r1229/b_server.qb)) A tamed mantis shrimp takes cooked rice and fried rice and fries both on a furnace. Expected: the rice leaves the hand; one Shrimp Fried Rice in each pen, in its claws or on the ground. *2026-12-29 scratch server PASSED (r1229).*
+- [x] **FO-98:** ([b_server.qb](../tools/scratch_query/batches/r1229/b_server.qb)) Wooden bucket on a goat by hand: Wooden Goat Milk Bucket; a kid gives nothing. Expected: one Wooden Goat Milk Bucket from the adult; the bucket stays empty at the kid. *2026-12-29 scratch server PASSED (r1229).*
+- [x] **FO-99:** ([b_server.qb](../tools/scratch_query/batches/r1229/b_server.qb)) Deployer with Wooden Buckets: one bucket filled per use over a goat, none over a kid. Expected: the first holds Wooden Goat Milk Buckets, 2 buckets in all, empty and full together; the second still its 2 empty ones. *2026-12-29 scratch server PASSED (r1229).*
 
 ## 8. History
 

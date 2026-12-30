@@ -128,7 +128,7 @@ Use a flat test area, armor off, a few zombies or armor stands around.
 
 Rows of scratch run r1229 ([README](../tools/scratch_query/batches/r1229/README.md): boots and setup). Each line names its batch.
 
-- [ ] **TN-15:** ([a_mixins.qb](../tools/scratch_query/batches/r1229/a_mixins.qb)) Shrapnel cap 64: five TNT going off together fly more than 32 pieces and never more than 64. Expected: every count 64 or fewer, at least one over 32.
+- [x] **TN-15:** ([a_mixins.qb](../tools/scratch_query/batches/r1229/a_mixins.qb)) Shrapnel cap 64: five TNT going off together fly more than 32 pieces and never more than 64. Expected: every count 64 or fewer, at least one over 32. *2026-12-29 scratch server PASSED (r1229).*
 
 ## 8. History
 

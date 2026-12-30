@@ -56,6 +56,18 @@ K2      run_captures.py serve --game GAME --dh --xmx 6G --option renderDistance=
 K3-K6   run_captures.py serve --game GAME --keep local/creativecompat/title_panorama.json
 ```
 
+## Rerun after the pause of 2026-12-29 23:16
+
+First install Creative Atmosphere, Brewing, Delight and Compat (product fixes, none tried in game yet). New superflat, `spawn-npcs=true`:
+
+1. `a_mixins`: EDL-33 (first), VOID-02, VOID-03, VOID-04
+2. `b_server`: RD-49, PO-46, EF-66, CP-13, CP-35, LB-29, JW-37
+3. `c_book_cans`: ATM-85
+4. `r1229_tips/a_data`: LTP-23
+5. `r1229_tips/a_live`: LTP-25, LTP-26, LTP-29, LTP-32, LTP-33, LTP-35, then LTP-36 to LTP-59 (first run)
+
+Everything else of boots A1 to A3 passed. Then boots P to Z of the table.
+
 ## The refusal beside Create: Gravity (boot Z, by hand)
 
 Expected line in `logs/latest.log`: `Unsupported installed optional dependencies: Mod ID: 'create_gravity', Requested by:

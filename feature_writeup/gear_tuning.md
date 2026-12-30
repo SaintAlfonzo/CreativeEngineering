@@ -458,7 +458,7 @@ Drafted rows, linted and dry-run only; none has run. Boot groups, setup and rigs
 
 Rows of scratch run r1229 ([README](../tools/scratch_query/batches/r1229/README.md): boots and setup). Each line names its batch.
 
-- [ ] **GR-60:** ([b_server.qb](../tools/scratch_query/batches/r1229/b_server.qb)) Echo sword hit: Darkness I. Expected: the zombie has Darkness, amplifier 0, up to 100 ticks.
+- [x] **GR-60:** ([b_server.qb](../tools/scratch_query/batches/r1229/b_server.qb)) Echo sword hit: Darkness I. Expected: the zombie has Darkness, amplifier 0, up to 100 ticks. *2026-12-29 scratch server PASSED (r1229).*
 
 ## 8. History
 

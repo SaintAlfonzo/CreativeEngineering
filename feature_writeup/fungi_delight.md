@@ -591,7 +591,7 @@ filter value against the live cave biomes, and the starting rates above (FGD-28)
 
 Rows of scratch run r1229 ([README](../tools/scratch_query/batches/r1229/README.md): boots and setup). Each line names its batch.
 
-- [ ] **FGD-41:** ([b_server.qb](../tools/scratch_query/batches/r1229/b_server.qb)) Mushroom stems and the inky cap edge walk like the caps. Expected: all six speeds within 4% of each other.
+- [x] **FGD-41:** ([b_server.qb](../tools/scratch_query/batches/r1229/b_server.qb)) Mushroom stems and the inky cap edge walk like the caps. Expected: all six speeds within 4% of each other. *2026-12-29 scratch server PASSED (r1229).*
 
 ## 9. History
 

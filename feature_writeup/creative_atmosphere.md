@@ -187,8 +187,8 @@ slots will apply temperature effects like clothing; code to follow. Tests: CMP-7
 
 Rows of scratch run r1229 ([README](../tools/scratch_query/batches/r1229/README.md): boots and setup). Each line names its batch.
 
-- [ ] **ATM-83:** ([c_book_cans.qb](../tools/scratch_query/batches/r1229/c_book_cans.qb)) The server starts without Create: Gravity: no mixin error, no trace of the mod. Expected: no Create: Gravity jar, no refusal line, no mixin error of the End gravity.
-- [ ] **ATM-84:** ([c_book_cans.qb](../tools/scratch_query/batches/r1229/c_book_cans.qb)) Nine kinds of falling things take half the pull in the End, all of it in the Overworld, without Create: Gravity. Expected: `end = 0.5`; 9 entities each; every type 0.45 to 0.55 of its Overworld drop.
+- [x] **ATM-83:** ([c_book_cans.qb](../tools/scratch_query/batches/r1229/c_book_cans.qb)) The server starts without Create: Gravity: no mixin error, no trace of the mod. Expected: no Create: Gravity jar, no refusal line, no mixin error of the End gravity. *2026-12-29 scratch server PASSED (r1229).*
+- [x] **ATM-84:** ([c_book_cans.qb](../tools/scratch_query/batches/r1229/c_book_cans.qb)) Nine kinds of falling things take half the pull in the End, all of it in the Overworld, without Create: Gravity. Expected: `end = 0.5`; 9 entities each; every type 0.45 to 0.55 of its Overworld drop. *2026-12-29 scratch server PASSED (r1229).*
 - [ ] **ATM-85:** ([c_book_cans.qb](../tools/scratch_query/batches/r1229/c_book_cans.qb)) Falls in the End count half for husks and a horse; diving boots keep Overworld falls, without Create: Gravity. Expected: attribute 0.04 on husk and horse, 0.08 with the boots; damage: husks 0, 1 and 4 (half the height counts: ceil(distance / 2 - 3)), the horse 1 (its own rule, ceil(6.75 / 2 - 3)), the husk with boots 4 (an Overworld fall: vanilla leaves out the landing tick, so 6.57 of the 7.5 blocks count); no mixin error naming EndFallMixin or CreateGravityFallMixin (CA-35, 2026-12-18: Create: Gravity's own End cut is off, so only the 50% rule counts).
 
 ## 5. History
