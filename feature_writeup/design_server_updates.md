@@ -226,3 +226,8 @@ On the test server and the `Test` client, with the throwaway key. The agent publ
 | 3 Update | After a new version is published: `/serverpack update now`, stay online | You are disconnected; joining is refused for about 2 minutes; then your game downloads the new version |
 | 4 Rollback | After a broken version is published: `/serverpack update now` | The server comes back by itself on the version before, with the world, and says so in chat |
 | 5 By itself | Set `update.check` and `restart.at` in `updater/settings.properties` a few minutes ahead, restart the launcher | Warnings appear in chat; the update and the restart happen |
+| 6 Foreign key | Start the server as set up, run `/automodpack invite <address>`, put what it prints into Edit Server, join | The game shows "Server identity mismatch" and downloads nothing: the server made its own key, the pack is signed by ours |
+| 7 AutoModpack's own invite | Stop the server, copy `~/ce_publish_test/out/invite_test/signing-key` to `automodpack/credentials/signing-key`, start, run the command again, put the result into Edit Server, join | The command prints the same line as `publish_pack.py invite`; the pack syncs |
+
+Tests 6 and 7 are for the throwaway key only (R82). The real key never goes on the server: whoever takes over the server could
+then sign code for every player.

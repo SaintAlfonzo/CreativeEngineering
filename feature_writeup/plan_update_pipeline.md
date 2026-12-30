@@ -514,6 +514,7 @@ whose proxy may drop login messages.
 | R79 | D48 "rec" | Update backups: the newest 5 and everything under 30 days, in their own folder | 2026-12-29 | chat 2026-12-29 |
 | R80 | D50 "use the version folders, keep newest 3 versions on the site" | One GitHub site with a folder per version; the server names the folder it runs. Players keep our patched AutoModpack jar until it can do this itself (narrows R56) | 2026-12-29 | chat 2026-12-29 |
 | R81 | D51 "use the version folders, keep newest 3 versions on the site" | Publishing keeps the newest 3 versions and removes older ones with the files only they used | 2026-12-29 | chat 2026-12-29 |
+| R82 | "id like to test amps defaul secure invite this test as well" | `/automodpack invite` on the test server joins the in-game tests, with the throwaway key only (design_server_updates.md section 8, tests 6 and 7); the real key stays off the server | 2026-12-29 | chat 2026-12-29 |
 
 ## Order
 
