@@ -17,6 +17,9 @@ Row: `biomes #34`. Open decisions: [plan_continents_decisions.md](plan_continent
 | CNT-6 | "id like closeness to be slightly pushed out and id really like to stop sprawling small connections between large bodies of land (overall look more jigsaw than web)" | Section 2.2; strength open in CNT-D1 | 2026-12-30 | chat 2026-12-30 |
 | CNT-7 | "i like c on the first seed, generate me several seeds at a wider range than the 4 per seed, and give me a render for a slightly smaller continent size and a larger seperation distance" | C is the base; section 2.3 with setting D | 2026-12-30 | chat 2026-12-30 |
 | CNT-8 | "id like islands to tend to be clumped closer together into larger islands, small and medium size islands should still exist" | Section 2.5 | 2026-12-30 | chat 2026-12-30 |
+| CNT-9 | "use strong, use d" | Setting D (2.3) with strongly clumped islands (2.5) (answers CNT-D1, CNT-D2) | 2026-12-30 | chat 2026-12-30 |
+| CNT-10 | "generate me a grid of 10k seeds (new, random) with biome colors" | Section 2.6: 16 random seeds, each inside a border of 10,000 | 2026-12-30 | chat 2026-12-30 |
+| CNT-11 | "i dont like the seas in that" (a version with deeper seas and many more rare islands) | Seas keep their present depth; section 3, step 3 | 2026-12-30 | chat 2026-12-30 |
 
 ## 1. What makes the continents
 
@@ -161,6 +164,16 @@ Averages of the six seeds, per 80,000 x 80,000 map:
 The number of large islands hardly rises because the largest ones pass 20 square kilometers and count as landmasses: about 5 more per map in C, 9 in D. Tried and dropped: letting strips
 of land between islands stay when links are cut. Islands then joined the landmasses together again.
 
+### 2.6 The chosen setting on 16 new seeds, in biome colors (CNT-9, CNT-10)
+
+[seeds_16.png](seed_preview/seeds_16.png): 16 random seeds, each the whole world inside a border of 10,000 (20,000 x 20,000 blocks), one point per 31 blocks.
+
+![16 new seeds](seed_preview/seeds_16.png)
+
+- Biomes and rough heights are worked out from the seed without the game, from the pack's own files. Against the 20,000 measured points of the world dump, 98.6 %
+  of the biomes are the same; the rest lie mostly at coasts and rivers. The new continents themselves have not run in the game yet.
+- Land 38 to 53 %, largest landmass 28 to 87 square kilometers, 0.1 to 1.1 % of the map in the range of the rare ocean islands (1.0 % in the dump).
+
 ## 3. Changing it
 
 In Creative Worldgen, as one step between Minecraft's continent function and Tectonic's curve, so that all users of the number (Tectonic, Terralith's arches and
@@ -169,7 +182,8 @@ islands, biomes) see the same coasts:
 1. A small constant lowers the number: 57 -> 53 % land in C, 50 % in D, which also reads the noise at 85 % size. This alone would need only a data file.
 2. The links need code, because a single place cannot know that it lies on one. The land is worked out on a coarse grid of 50 blocks per region, the links are
    found in it, and there the number is lowered smoothly to shallow sea. The result per region is kept in memory.
-3. The islands (2.5) are worked out in the same regions, after the links.
+3. The islands (2.5) are worked out in the same regions, after the links. The swell may raise the sea floor and sink small islands, but never lowers
+   open sea: a trial that did had 1 to 6 % of the map in the range of the rare islands and far more deep sea (CNT-11).
 
 - Each region must come out the same, whichever chunk asks first. Test: the same area generated in two orders.
 - The cost is not known yet; it is measured before anything else, chunk generation with and without.
@@ -203,7 +217,7 @@ nothing differs any more.
 
 | Step | What | Who | Built | Run state | Blocker |
 |---|---|---|---|---|---|
-| 1 | Choose the strength from the sheets of 2.2 | owner | no | not run | CNT-D1 |
+| 1 | Choose the strength: D, strong (CNT-9) | owner | nothing to build | done | |
 | 2 | The link step in code, its speed, and the same result in any order; a loaded game against the preview | agent | no | not run | step 1; Creative Worldgen free (other session); free test machine |
 | 3 | Offset list, stored per world; a listed, an unlisted and an old world | agent | no | not run | step 2 |
 | 4 | New `/dumpclimate`, biome balancing | agent | no | not run | step 2 |
@@ -218,3 +232,4 @@ Land and sea of an 80,000 x 80,000 map take 0.15 seconds outside the game, so st
 - 2026-12-30: CNT-4 to CNT-6: size and coast shape stay, links are cut, offset as a config list. Second round of sheets (2.2).
 - 2026-12-30: CNT-7: C is the base; six seeds at a wider range, setting D, and the source of the links (2.3, 2.4).
 - 2026-12-30: CNT-8: clumped islands (2.5). The programs behind the pictures: [continents_src](seed_preview/continents_src/README.md).
+- 2026-12-30: CNT-9 to CNT-11: D and strong chosen; 16 new seeds in biome colors (2.6).

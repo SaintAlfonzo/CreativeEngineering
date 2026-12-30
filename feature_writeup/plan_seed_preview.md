@@ -19,6 +19,7 @@ Row: `performance-and-server #68`. Open decisions: [plan_seed_preview_decisions.
 | SPV-8 | "could world coordinates also be shifted for a world seed if needed?" | Section 4.3: planned as a config list | 2026-12-30 | chat 2026-12-30 |
 | SPV-9 | "villages, strongholds, major dungeons and structures should be marked in a future version" | Not in the first version (answers SPV-D2); section 6 | 2026-12-30 | chat 2026-12-30 |
 | SPV-10 | "build me the new visualisations without making any tool changes yet" | Pictures and this plan only | 2026-12-30 | chat 2026-12-30 |
+| SPV-11 | "what additional worldgen features can be drawn on the map, like mountain ridges, rivers/lakes/ponds, in a 'feature' mode" | Section 2.2: trial picture and list; which marks go in is SPV-D3 | 2026-12-30 | chat 2026-12-30 |
 
 ## 1. What it will look like
 
@@ -55,6 +56,27 @@ One color per biome, made by rule from the pack's data; the first match counts. 
 
 Green, sand, snow and water, nothing else. The groups are those of the table above: ocean and river are water (frozen ones too), frozen land is snow, arid land
 with sandy ground is sand, and all other land is green, rock included. It shows coasts and climate at a glance, and the continent score reads the same groups.
+
+### 2.2 Feature mode (SPV-11)
+
+A third view: land colored by height, with the features drawn on top. Trial: [feature_mode_trial.png](seed_preview/feature_mode_trial.png), seed 9 of
+[seeds_16.png](seed_preview/seeds_16.png), 10,000 x 10,000 blocks, one point per 10 blocks.
+
+![Feature mode, trial](seed_preview/feature_mode_trial.png)
+
+| Feature | Where it comes from | State |
+|---|---|---|
+| Mountain ridges, summits with height, height lines, cliffs | rough height | in the trial |
+| Rivers | river biome, and the ridge noise near zero with ground under the water line | in the trial |
+| Underground rivers | Tectonic's own rule: a river line under ground above 76 | in the trial; the zone, not the exact tunnel |
+| Lakes and ponds | enclosed ground under the water line | in the trial; only those that come from the terrain |
+| Craters and calderas | the biomes; Terralith digs them by the same noises | in the trial |
+| Plateaus, valleys, dunes, arches, floating islands, lava rivers near bedrock | noises and biomes in the pack's files | possible the same way, not tried |
+| Cave biomes, large caves | needs the full terrain at many depths | possible, slow; for a chosen seed only |
+| Small lakes, waterfalls, springs, ravines | rolled per chunk while it generates | not from noises; needs the game to generate the chunks |
+| Structures | section 6 | later version (SPV-9) |
+
+The heights are the rough ones; sharp peaks get higher in the game.
 
 ## 3. How it works
 
@@ -169,3 +191,4 @@ and all dimensions. How much faster the rough height is, only a run can tell. If
 - 2026-12-30: plan and pictures made from the dump of 2026-12-01 (seed 7379340783510277000).
 - 2026-12-30: SPV-4 to SPV-10 recorded: larger radius, four-color view, continent score, moving spawn, coordinate shift. Three pictures added.
 - 2026-12-30: 4.3 rewritten: the shift is planned. Continent sheets and their plan: [plan_continents.md](plan_continents.md).
+- 2026-12-30: SPV-11: feature mode (2.2). Biomes and rough heights can be worked out without the game at 98.6 % ([plan_continents.md](plan_continents.md) 2.6).
