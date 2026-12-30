@@ -7,14 +7,10 @@
 	"flag": "tip_on_creativedelight:a_whale_oil_lamp_burns_through_a_full_tank",
 	"pages": [
 		{
-			"type": "patchouli:empty",
-			"flag": "!mod:patchouli"
-		},
-		{
-			"type": "patchouli:text",
+			"type": "creativecompat:tip",
 			"flag": "tip_on_creativedelight:a_whale_oil_lamp_burns_through_a_full_tank",
 			"title": "Creative Delight",
-			"text": "A whale oil lamp burns through a full tank in 20 minutes, so refill it with a bottle of whale oil"
+			"text": "$(li)A whale oil lamp burns through a full tank in 20 minutes, so refill it with a bottle of whale oil"
 		}
 	]
 }

@@ -7,26 +7,22 @@
 	"flag": "|tip_on_creativecompat:bind_a_flute_to_your_horse_and_play_it_to,tip_on_creativecompat:catch_small_animals_and_most_babies_in_a,tip_on_creativecompat:feed_a_horse_sugar_cubes_for_30_seconds_of",
 	"pages": [
 		{
-			"type": "patchouli:empty",
-			"flag": "!mod:patchouli"
-		},
-		{
-			"type": "patchouli:text",
+			"type": "creativecompat:tip",
 			"flag": "tip_on_creativecompat:bind_a_flute_to_your_horse_and_play_it_to",
 			"title": "Supplementaries",
-			"text": "Bind a flute to your horse and play it to call the horse to you"
+			"text": "$(li)Bind a flute to your horse and play it to call the horse to you"
 		},
 		{
-			"type": "patchouli:text",
+			"type": "creativecompat:tip",
 			"flag": "tip_on_creativecompat:catch_small_animals_and_most_babies_in_a",
 			"title": "Supplementaries",
-			"text": "Catch small animals and most babies in a cage; bees, slimes and other tiny mobs also fit in a jar"
+			"text": "$(li)Catch small animals and most babies in a cage; bees, slimes and other tiny mobs also fit in a jar"
 		},
 		{
-			"type": "patchouli:text",
+			"type": "creativecompat:tip",
 			"flag": "tip_on_creativecompat:feed_a_horse_sugar_cubes_for_30_seconds_of",
 			"title": "Supplementaries",
-			"text": "Feed a horse sugar cubes for 30 seconds of extra speed; a block of sugar cubes dissolves in water"
+			"text": "$(li)Feed a horse sugar cubes for 30 seconds of extra speed; a block of sugar cubes dissolves in water"
 		}
 	]
 }

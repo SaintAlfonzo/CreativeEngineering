@@ -7,14 +7,10 @@
 	"flag": "tip_off_creativemagic:a_botania_trinket_case_holds_any_item_like",
 	"pages": [
 		{
-			"type": "patchouli:empty",
-			"flag": "!mod:patchouli"
-		},
-		{
-			"type": "patchouli:text",
+			"type": "creativecompat:tip",
 			"flag": "tip_off_creativemagic:a_botania_trinket_case_holds_any_item_like",
 			"title": "Switched off",
-			"text": "$(#a00)Off:$() A Botania trinket case holds any item like a small chest, and lets you swap your worn trinkets quickly$(br2)Its switch: $(o)[botania] trinketCaseAnyItem$() in creativemagic-common.toml"
+			"text": "$(li)$(#a00)Off:$() A Botania trinket case holds any item like a small chest, and lets you swap your worn trinkets quickly$(br)Its switch: $(o)[botania] trinketCaseAnyItem$() in creativemagic-common.toml"
 		}
 	]
 }

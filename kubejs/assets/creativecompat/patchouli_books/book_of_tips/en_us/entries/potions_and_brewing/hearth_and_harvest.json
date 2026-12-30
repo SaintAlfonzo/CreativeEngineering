@@ -7,14 +7,10 @@
 	"flag": "tip_on_creativedelight:jump_into_a_stomping_basin",
 	"pages": [
 		{
-			"type": "patchouli:empty",
-			"flag": "!mod:patchouli"
-		},
-		{
-			"type": "patchouli:text",
+			"type": "creativecompat:tip",
 			"flag": "tip_on_creativedelight:jump_into_a_stomping_basin",
 			"title": "Hearth and Harvest",
-			"text": "Jump into a stomping basin to press the fruit inside, faster in heavy armor; four basins in a square join into one"
+			"text": "$(li)Jump into a stomping basin to press the fruit inside, faster in heavy armor; four basins in a square join into one"
 		}
 	]
 }

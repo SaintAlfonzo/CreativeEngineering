@@ -4,35 +4,35 @@
 	"category": "creativecompat:tips_by_mod",
 	"sortnum": 1,
 	"read_by_default": true,
-	"flag": "|tip_on_creativedelight:up_to_four_mason_jars_of_the_same_kind_place,tip_on_creativedelight:salt_grows_on_a_salt_dust_block_beside_water,tip_on_creativedelight:ghost_peppers_grow_only_on_soul_soil_rich,tip_on_creativedelight:mixed_seeds_grow_into_a_random_crop",
+	"flag": "|tip_on_creativedelight:mixed_seeds_grow_into_a_random_crop,tip_on_creativedelight:salt_grows_on_a_salt_dust_block_beside_water,tip_on_creativedelight:up_to_four_mason_jars_of_the_same_kind_place,tip_on_creativedelight:ghost_peppers_grow_only_on_soul_soil_rich",
 	"pages": [
 		{
-			"type": "patchouli:empty",
-			"flag": "!mod:patchouli"
-		},
-		{
-			"type": "patchouli:text",
-			"flag": "tip_on_creativedelight:up_to_four_mason_jars_of_the_same_kind_place",
-			"title": "Storage and Labels",
-			"text": "Up to four mason jars place in one block, of the same or different kinds"
-		},
-		{
-			"type": "patchouli:text",
-			"flag": "tip_on_creativedelight:salt_grows_on_a_salt_dust_block_beside_water",
-			"title": "Cooking and Food",
-			"text": "Salt grows on a salt dust block beside water, 5 times faster on an evaporator; each of its 8 layers gives one salt dust"
-		},
-		{
-			"type": "patchouli:text",
-			"flag": "tip_on_creativedelight:ghost_peppers_grow_only_on_soul_soil_rich",
-			"title": "The Nether",
-			"text": "Ghost peppers grow only on soul soil, rich soul soil, nulch and crimson or warped nylium"
-		},
-		{
-			"type": "patchouli:text",
+			"type": "creativecompat:tip",
 			"flag": "tip_on_creativedelight:mixed_seeds_grow_into_a_random_crop",
-			"title": "Farming and Plants",
-			"text": "Mixed seeds grow into a random crop"
+			"title": "Vintage Delight",
+			"topic": "Farming and Plants",
+			"text": "$(li)Mixed seeds grow into a random crop"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_creativedelight:salt_grows_on_a_salt_dust_block_beside_water",
+			"title": "Vintage Delight",
+			"topic": "Cooking and Food",
+			"text": "$(li)Salt grows on a salt dust block beside water, 5 times faster on an evaporator; each of its 8 layers gives one salt dust"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_creativedelight:up_to_four_mason_jars_of_the_same_kind_place",
+			"title": "Vintage Delight",
+			"topic": "Storage and Labels",
+			"text": "$(li)Up to four mason jars place in one block, of the same or different kinds"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_creativedelight:ghost_peppers_grow_only_on_soul_soil_rich",
+			"title": "Vintage Delight",
+			"topic": "The Nether",
+			"text": "$(li)Ghost peppers grow only on soul soil, rich soul soil, nulch and crimson or warped nylium"
 		}
 	]
 }

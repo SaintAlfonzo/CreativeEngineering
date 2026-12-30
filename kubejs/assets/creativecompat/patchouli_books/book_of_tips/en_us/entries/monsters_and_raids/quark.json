@@ -7,20 +7,16 @@
 	"flag": "|tip_on_creativecompat:put_a_creeper_skeleton_or_zombie_head_on_a,tip_on_creativecompat:kill_everything_a_monster_box_spawns_for_a",
 	"pages": [
 		{
-			"type": "patchouli:empty",
-			"flag": "!mod:patchouli"
-		},
-		{
-			"type": "patchouli:text",
+			"type": "creativecompat:tip",
 			"flag": "tip_on_creativecompat:put_a_creeper_skeleton_or_zombie_head_on_a",
 			"title": "Quark",
-			"text": "Put a Creeper, Skeleton or Zombie head on a fence: hostile mobs keep 5 blocks away, except raiders on patrol and bosses"
+			"text": "$(li)Put a Creeper, Skeleton or Zombie head on a fence: hostile mobs keep 5 blocks away, except raiders on patrol and bosses"
 		},
 		{
-			"type": "patchouli:text",
+			"type": "creativecompat:tip",
 			"flag": "tip_on_creativecompat:kill_everything_a_monster_box_spawns_for_a",
 			"title": "Quark",
-			"text": "Kill everything a monster box spawns for a reward; it arms again after an hour, and breaks only while you hold [$(k:key.sneak)]"
+			"text": "$(li)Kill everything a monster box spawns for a reward; it arms again after an hour, and breaks only while you hold [$(k:key.sneak)]"
 		}
 	]
 }

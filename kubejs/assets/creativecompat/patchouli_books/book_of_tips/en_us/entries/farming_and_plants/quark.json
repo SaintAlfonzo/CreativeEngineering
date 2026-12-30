@@ -7,14 +7,10 @@
 	"flag": "tip_on_creativedelight:a_dispenser_plants_the_seeds_of_a_seed_pouch",
 	"pages": [
 		{
-			"type": "patchouli:empty",
-			"flag": "!mod:patchouli"
-		},
-		{
-			"type": "patchouli:text",
+			"type": "creativecompat:tip",
 			"flag": "tip_on_creativedelight:a_dispenser_plants_the_seeds_of_a_seed_pouch",
 			"title": "Quark",
-			"text": "A dispenser plants the seeds of a seed pouch in a 5x5 area in front of it"
+			"text": "$(li)A dispenser plants the seeds of a seed pouch in a 5x5 area in front of it"
 		}
 	]
 }

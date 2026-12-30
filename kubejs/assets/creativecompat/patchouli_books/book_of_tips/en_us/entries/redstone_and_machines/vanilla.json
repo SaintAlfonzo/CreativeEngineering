@@ -7,140 +7,136 @@
 	"flag": "|tip_on_loading_tips:smokers_cook_food_twice_as_fast,tip_on_loading_tips:lecterns_hold_books_for_reading,tip_on_loading_tips:hoppers_move_items_between_containers,tip_on_loading_tips:comparators_detect_container_fullness_compare,tip_on_loading_tips:lava_buckets_are_the_best_furnace_fuel,tip_on_loading_tips:wooden_buttons_have_a_longer_signal,tip_on_loading_tips:iron_doors_require_a_redstone_signal,tip_on_loading_tips:daylight_detectors_activate_when_exposed_to,tip_on_loading_tips:crying_obsidian_cannot_be_moved_by_pistons,tip_on_loading_tips:pistons_can_push_up_to_12_blocks,tip_on_loading_tips:redstone_torches_invert_signals,tip_on_loading_tips:tnt_can_be_lit_with_fire_charges,tip_on_loading_tips:observers_detect_block_updates_in_front_of_them,tip_on_loading_tips:target_blocks_give_a_stronger_redstone_signal_if,tip_on_loading_tips:trapped_chests_give_off_a_redstone_signal_when,tip_on_loading_tips:redstone_repeaters_can_delay_signals_up_to_0_4,tip_on_loading_tips:droppers_move_items_while_dispensers_use_them,tip_on_loading_tips:dispensers_can_equip_armor_onto_players_and,tip_on_loading_tips:powered_rails_can_be_used_to_launch_minecarts_up,tip_on_loading_tips:redstone_dust_can_travel_up_transparent_blocks,tip_on_loading_tips:slime_blocks_bounce_entities_high_into_the_air,tip_on_loading_tips:crafting_coal_into_a_block_of_coal_gives_you_8",
 	"pages": [
 		{
-			"type": "patchouli:empty",
-			"flag": "!mod:patchouli"
-		},
-		{
-			"type": "patchouli:text",
+			"type": "creativecompat:tip",
 			"flag": "tip_on_loading_tips:smokers_cook_food_twice_as_fast",
 			"title": "Vanilla",
-			"text": "Smokers cook food and blast furnaces smelt ores and raw metal twice as fast as a furnace, but take only their own kind"
+			"text": "$(li)Smokers cook food and blast furnaces smelt ores and raw metal twice as fast as a furnace, but take only their own kind"
 		},
 		{
-			"type": "patchouli:text",
+			"type": "creativecompat:tip",
 			"flag": "tip_on_loading_tips:lecterns_hold_books_for_reading",
 			"title": "Vanilla",
-			"text": "A lectern holds a book anyone can read and sends a redstone pulse on each page turn"
+			"text": "$(li)A lectern holds a book anyone can read and sends a redstone pulse on each page turn"
 		},
 		{
-			"type": "patchouli:text",
+			"type": "creativecompat:tip",
 			"flag": "tip_on_loading_tips:hoppers_move_items_between_containers",
 			"title": "Vanilla",
-			"text": "Hoppers pull items from above, push into the container they face and stop while powered"
+			"text": "$(li)Hoppers pull items from above, push into the container they face and stop while powered"
 		},
 		{
-			"type": "patchouli:text",
+			"type": "creativecompat:tip",
 			"flag": "tip_on_loading_tips:comparators_detect_container_fullness_compare",
 			"title": "Vanilla",
-			"text": "Comparators detect container fullness, compare, and subtract redstone signals!"
+			"text": "$(li)Comparators detect container fullness, compare, and subtract redstone signals!"
 		},
 		{
-			"type": "patchouli:text",
+			"type": "creativecompat:tip",
 			"flag": "tip_on_loading_tips:lava_buckets_are_the_best_furnace_fuel",
 			"title": "Vanilla",
-			"text": "Lava buckets are a great furnace fuel"
+			"text": "$(li)Lava buckets are a great furnace fuel"
 		},
 		{
-			"type": "patchouli:text",
+			"type": "creativecompat:tip",
 			"flag": "tip_on_loading_tips:wooden_buttons_have_a_longer_signal",
 			"title": "Vanilla",
-			"text": "Wooden buttons and pressure plates react to arrows and items, stone ones only to players and mobs"
+			"text": "$(li)Wooden buttons and pressure plates react to arrows and items, stone ones only to players and mobs"
 		},
 		{
-			"type": "patchouli:text",
+			"type": "creativecompat:tip",
 			"flag": "tip_on_loading_tips:iron_doors_require_a_redstone_signal",
 			"title": "Vanilla",
-			"text": "Iron doors and iron trapdoors open only with redstone"
+			"text": "$(li)Iron doors and iron trapdoors open only with redstone"
 		},
 		{
-			"type": "patchouli:text",
+			"type": "creativecompat:tip",
 			"flag": "tip_on_loading_tips:daylight_detectors_activate_when_exposed_to",
 			"title": "Vanilla",
-			"text": "Daylight detectors give a signal in sunlight, or at night once clicked to invert them"
+			"text": "$(li)Daylight detectors give a signal in sunlight, or at night once clicked to invert them"
 		},
 		{
-			"type": "patchouli:text",
+			"type": "creativecompat:tip",
 			"flag": "tip_on_loading_tips:crying_obsidian_cannot_be_moved_by_pistons",
 			"title": "Vanilla",
-			"text": "Obsidian and crying obsidian cannot be pushed by pistons"
+			"text": "$(li)Obsidian and crying obsidian cannot be pushed by pistons"
 		},
 		{
-			"type": "patchouli:text",
+			"type": "creativecompat:tip",
 			"flag": "tip_on_loading_tips:pistons_can_push_up_to_12_blocks",
 			"title": "Vanilla",
-			"text": "Pistons push up to 12 blocks; sticky pistons also pull one back, even another piston"
+			"text": "$(li)Pistons push up to 12 blocks; sticky pistons also pull one back, even another piston"
 		},
 		{
-			"type": "patchouli:text",
+			"type": "creativecompat:tip",
 			"flag": "tip_on_loading_tips:redstone_torches_invert_signals",
 			"title": "Vanilla",
-			"text": "Redstone torches invert signals"
+			"text": "$(li)Redstone torches invert signals"
 		},
 		{
-			"type": "patchouli:text",
+			"type": "creativecompat:tip",
 			"flag": "tip_on_loading_tips:tnt_can_be_lit_with_fire_charges",
 			"title": "Vanilla",
-			"text": "TNT is lit by flint and steel, fire charges, fire, redstone or Flame arrows"
+			"text": "$(li)TNT is lit by flint and steel, fire charges, fire, redstone or Flame arrows"
 		},
 		{
-			"type": "patchouli:text",
+			"type": "creativecompat:tip",
 			"flag": "tip_on_loading_tips:observers_detect_block_updates_in_front_of_them",
 			"title": "Vanilla",
-			"text": "Observers detect block updates in front of them"
+			"text": "$(li)Observers detect block updates in front of them"
 		},
 		{
-			"type": "patchouli:text",
+			"type": "creativecompat:tip",
 			"flag": "tip_on_loading_tips:target_blocks_give_a_stronger_redstone_signal_if",
 			"title": "Vanilla",
-			"text": "Target blocks give a stronger redstone signal if hit in the center"
+			"text": "$(li)Target blocks give a stronger redstone signal if hit in the center"
 		},
 		{
-			"type": "patchouli:text",
+			"type": "creativecompat:tip",
 			"flag": "tip_on_loading_tips:trapped_chests_give_off_a_redstone_signal_when",
 			"title": "Vanilla",
-			"text": "Trapped chests give off a redstone signal when opened"
+			"text": "$(li)Trapped chests give off a redstone signal when opened"
 		},
 		{
-			"type": "patchouli:text",
+			"type": "creativecompat:tip",
 			"flag": "tip_on_loading_tips:redstone_repeaters_can_delay_signals_up_to_0_4",
 			"title": "Vanilla",
-			"text": "Redstone repeaters can delay signals up to 0.4 seconds"
+			"text": "$(li)Redstone repeaters can delay signals up to 0.4 seconds"
 		},
 		{
-			"type": "patchouli:text",
+			"type": "creativecompat:tip",
 			"flag": "tip_on_loading_tips:droppers_move_items_while_dispensers_use_them",
 			"title": "Vanilla",
-			"text": "Droppers move items, while dispensers use them"
+			"text": "$(li)Droppers move items, while dispensers use them"
 		},
 		{
-			"type": "patchouli:text",
+			"type": "creativecompat:tip",
 			"flag": "tip_on_loading_tips:dispensers_can_equip_armor_onto_players_and",
 			"title": "Vanilla",
-			"text": "Dispensers can equip armor onto players and armor stands"
+			"text": "$(li)Dispensers can equip armor onto players and armor stands"
 		},
 		{
-			"type": "patchouli:text",
+			"type": "creativecompat:tip",
 			"flag": "tip_on_loading_tips:powered_rails_can_be_used_to_launch_minecarts_up",
 			"title": "Vanilla",
-			"text": "Powered rails speed carts up slopes, detector rails signal when a cart passes and activator rails eject riders"
+			"text": "$(li)Powered rails speed carts up slopes, detector rails signal when a cart passes and activator rails eject riders"
 		},
 		{
-			"type": "patchouli:text",
+			"type": "creativecompat:tip",
 			"flag": "tip_on_loading_tips:redstone_dust_can_travel_up_transparent_blocks",
 			"title": "Vanilla",
-			"text": "Redstone dust can travel up transparent blocks like glass"
+			"text": "$(li)Redstone dust can travel up transparent blocks like glass"
 		},
 		{
-			"type": "patchouli:text",
+			"type": "creativecompat:tip",
 			"flag": "tip_on_loading_tips:slime_blocks_bounce_entities_high_into_the_air",
 			"title": "Vanilla",
-			"text": "Slime blocks bounce you, honey blocks stop jumps and let you slide down walls, and the two never stick together"
+			"text": "$(li)Slime blocks bounce you, honey blocks stop jumps and let you slide down walls, and the two never stick together"
 		},
 		{
-			"type": "patchouli:text",
+			"type": "creativecompat:tip",
 			"flag": "tip_on_loading_tips:crafting_coal_into_a_block_of_coal_gives_you_8",
 			"title": "Vanilla",
-			"text": "A coal block smelts 80 items, 8 more than its nine coal; a dried kelp block smelts 20 and bamboo only 0.25"
+			"text": "$(li)A coal block smelts 80 items, 8 more than its nine coal; a dried kelp block smelts 20 and bamboo only 0.25"
 		}
 	]
 }

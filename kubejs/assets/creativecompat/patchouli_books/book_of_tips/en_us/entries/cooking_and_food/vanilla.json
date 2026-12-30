@@ -7,26 +7,22 @@
 	"flag": "|tip_on_loading_tips:fire_aspect_cooks_meat_instantly,tip_on_loading_tips:campfires_can_cook_four_items,tip_on_loading_tips:gold_apples_give_extra_health_hearts",
 	"pages": [
 		{
-			"type": "patchouli:empty",
-			"flag": "!mod:patchouli"
-		},
-		{
-			"type": "patchouli:text",
+			"type": "creativecompat:tip",
 			"flag": "tip_on_loading_tips:fire_aspect_cooks_meat_instantly",
 			"title": "Vanilla",
-			"text": "Animals that die on fire drop cooked meat, whether from Fire Aspect, Flame or lava"
+			"text": "$(li)Animals that die on fire drop cooked meat, whether from Fire Aspect, Flame or lava"
 		},
 		{
-			"type": "patchouli:text",
+			"type": "creativecompat:tip",
 			"flag": "tip_on_loading_tips:campfires_can_cook_four_items",
 			"title": "Vanilla",
-			"text": "Campfires place unlit and cook four items"
+			"text": "$(li)Campfires place unlit and cook four items"
 		},
 		{
-			"type": "patchouli:text",
+			"type": "creativecompat:tip",
 			"flag": "tip_on_loading_tips:gold_apples_give_extra_health_hearts",
 			"title": "Vanilla",
-			"text": "Golden foods give Regeneration and Absorption; gilded foods give more of both plus Resistance and Fire Resistance"
+			"text": "$(li)Golden foods give Regeneration and Absorption; gilded foods give more of both plus Resistance and Fire Resistance"
 		}
 	]
 }

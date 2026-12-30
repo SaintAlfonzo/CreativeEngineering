@@ -7,14 +7,10 @@
 	"flag": "tip_on_creativecompat:a_warp_stone_teleports_you_to_your_waystones",
 	"pages": [
 		{
-			"type": "patchouli:empty",
-			"flag": "!mod:patchouli"
-		},
-		{
-			"type": "patchouli:text",
+			"type": "creativecompat:tip",
 			"flag": "tip_on_creativecompat:a_warp_stone_teleports_you_to_your_waystones",
 			"title": "Waystones",
-			"text": "A warp stone teleports you to your waystones from anywhere, once every 5 minutes"
+			"text": "$(li)A warp stone teleports you to your waystones from anywhere, once every 5 minutes"
 		}
 	]
 }

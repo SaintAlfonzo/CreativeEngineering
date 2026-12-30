@@ -7,20 +7,16 @@
 	"flag": "|tip_on_creativeatmosphere:the_end_has_half_gravity_you_jump_higher,tip_on_creativeatmosphere:the_end_has_no_air_your_breath_lasts",
 	"pages": [
 		{
-			"type": "patchouli:empty",
-			"flag": "!mod:patchouli"
-		},
-		{
-			"type": "patchouli:text",
+			"type": "creativecompat:tip",
 			"flag": "tip_on_creativeatmosphere:the_end_has_half_gravity_you_jump_higher",
 			"title": "Creative Atmosphere",
-			"text": "The End has half gravity: you jump higher and fall damage starts at twice the height, but not while gliding"
+			"text": "$(li)The End has half gravity: you jump higher and fall damage starts at twice the height, but not while gliding"
 		},
 		{
-			"type": "patchouli:text",
+			"type": "creativecompat:tip",
 			"flag": "tip_on_creativeatmosphere:the_end_has_no_air_your_breath_lasts",
 			"title": "Creative Atmosphere",
-			"text": "The End has no air: your breath lasts 45 seconds, then it hurts. Bring a diving helmet and a filled backtank; potions do not help"
+			"text": "$(li)The End has no air: your breath lasts 45 seconds, then it hurts. Bring a diving helmet and a filled backtank; potions do not help"
 		}
 	]
 }

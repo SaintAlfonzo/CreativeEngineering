@@ -7,134 +7,130 @@
 	"flag": "|tip_off_creativeatmosphere:a_seeds_tooltip_names_its_fertile_season,tip_off_creativeatmosphere:glass_within_16_blocks_above_a_crop_stops,tip_off_creativeatmosphere:grapes_follow_climate_not_seasons_each,tip_off_creativeatmosphere:cave_crops_grow_best_below_y_0_and_slowly,tip_off_creativeatmosphere:framed_and_copycat_blocks_walk_like_the,tip_off_creativeatmosphere:biome_season_weather_height_water_and,tip_off_creativeatmosphere:you_cant_sleep_while_hot_burning_cold_or,tip_off_creativeatmosphere:sew_insulation_into_armor_at_a_sewing,tip_off_creativeatmosphere:a_closed_room_keeps_out_weather_and_night,tip_off_creativeatmosphere:soul_fire_soul_torches_and_soul_campfires,tip_off_creativeatmosphere:a_filled_waterskin_gives_4_drinks_hardens,tip_off_creativeatmosphere:hot_food_warms_you_and_cold_food_cools_you,tip_off_creativeatmosphere:water_and_rain_leave_you_wet_and_being_wet,tip_off_creativeatmosphere:right_click_a_wall_with_a_thermometer_to,tip_off_creativeatmosphere:a_day_lasts_45_minutes_and_a_night_15_a,tip_off_creativeatmosphere:storms_pile_snow_up_deep_you_sink_in_and,tip_off_creativeatmosphere:salt_and_salt_melt_also_melt_packed_ice,tip_off_creativeatmosphere:there_is_no_air_above_the_nether_roof,tip_off_creativeatmosphere:the_end_has_no_air_your_breath_lasts,tip_off_creativeatmosphere:dropped_wood_burns_after_1_second_in_fire,tip_off_creativeatmosphere:drop_a_worn_tool_in_fire_to_get_some_of",
 	"pages": [
 		{
-			"type": "patchouli:empty",
-			"flag": "!mod:patchouli"
-		},
-		{
-			"type": "patchouli:text",
+			"type": "creativecompat:tip",
 			"flag": "tip_off_creativeatmosphere:a_seeds_tooltip_names_its_fertile_season",
 			"title": "Switched off",
-			"text": "$(#a00)Off:$() A seed's tooltip names its fertile season; crops grow faster in season and slower out of it, and bone meal always works$(br2)Its switch: $(o)[crop_seasons] enabled$() in creativeatmosphere-common.toml"
+			"text": "$(li)$(#a00)Off:$() A seed's tooltip names its fertile season; crops grow faster in season and slower out of it, and bone meal always works$(br)Its switch: $(o)[crop_seasons] enabled$() in creativeatmosphere-common.toml"
 		},
 		{
-			"type": "patchouli:text",
+			"type": "creativecompat:tip",
 			"flag": "tip_off_creativeatmosphere:glass_within_16_blocks_above_a_crop_stops",
 			"title": "Switched off",
-			"text": "$(#a00)Off:$() Glass within 16 blocks above a crop stops its out-of-season slowdown, but also its in-season boost; cover every crop$(br2)Needs all of these on:$(br)$(o)[crop_seasons] enabled$() in creativeatmosphere-common.toml$(br)$(o)[crop_seasons] greenhouse$() in creativeatmosphere-common.toml"
+			"text": "$(li)$(#a00)Off:$() Glass within 16 blocks above a crop stops its out-of-season slowdown, but also its in-season boost; cover every crop$(br)Needs all of these on:$(br)$(o)[crop_seasons] enabled$() in creativeatmosphere-common.toml$(br)$(o)[crop_seasons] greenhouse$() in creativeatmosphere-common.toml"
 		},
 		{
-			"type": "patchouli:text",
+			"type": "creativecompat:tip",
 			"flag": "tip_off_creativeatmosphere:grapes_follow_climate_not_seasons_each",
 			"title": "Switched off",
-			"text": "$(#a00)Off:$() Grapes follow climate, not seasons: each variety grows best in its own kind of biome$(br2)Its switch: $(o)[crop_seasons] enabled$() in creativeatmosphere-common.toml"
+			"text": "$(li)$(#a00)Off:$() Grapes follow climate, not seasons: each variety grows best in its own kind of biome$(br)Its switch: $(o)[crop_seasons] enabled$() in creativeatmosphere-common.toml"
 		},
 		{
-			"type": "patchouli:text",
+			"type": "creativecompat:tip",
 			"flag": "tip_off_creativeatmosphere:cave_crops_grow_best_below_y_0_and_slowly",
 			"title": "Switched off",
-			"text": "$(#a00)Off:$() Cave crops grow best below y 0 and slowly above y 64; Nether and End crops grow best in their own dimension and slowly elsewhere$(br2)Its switch: $(o)[crop_seasons] enabled$() in creativeatmosphere-common.toml"
+			"text": "$(li)$(#a00)Off:$() Cave crops grow best below y 0 and slowly above y 64; Nether and End crops grow best in their own dimension and slowly elsewhere$(br)Its switch: $(o)[crop_seasons] enabled$() in creativeatmosphere-common.toml"
 		},
 		{
-			"type": "patchouli:text",
+			"type": "creativecompat:tip",
 			"flag": "tip_off_creativeatmosphere:framed_and_copycat_blocks_walk_like_the",
 			"title": "Switched off",
-			"text": "$(#a00)Off:$() Framed and copycat blocks walk like the block inside them$(br2)Its switch: $(o)[surface.camouflage] copyCamo$() in creativeatmosphere-common.toml"
+			"text": "$(li)$(#a00)Off:$() Framed and copycat blocks walk like the block inside them$(br)Its switch: $(o)[surface.camouflage] copyCamo$() in creativeatmosphere-common.toml"
 		},
 		{
-			"type": "patchouli:text",
+			"type": "creativecompat:tip",
 			"flag": "tip_off_creativeatmosphere:biome_season_weather_height_water_and",
 			"title": "Switched off",
-			"text": "$(#a00)Off:$() Biome, season, weather, height, water and nearby heat affect your body temperature; too hot or too cold slows and then hurts you$(br2)Its switch: $(o)[temperature] enabled$() in creativeatmosphere-common.toml"
+			"text": "$(li)$(#a00)Off:$() Biome, season, weather, height, water and nearby heat affect your body temperature; too hot or too cold slows and then hurts you$(br)Its switch: $(o)[temperature] enabled$() in creativeatmosphere-common.toml"
 		},
 		{
-			"type": "patchouli:text",
+			"type": "creativecompat:tip",
 			"flag": "tip_off_creativeatmosphere:you_cant_sleep_while_hot_burning_cold_or",
 			"title": "Switched off",
-			"text": "$(#a00)Off:$() You can't sleep while hot, burning, cold or freezing; warm up or cool down first$(br2)Needs all of these on:$(br)$(o)[temperature] enabled$() in creativeatmosphere-common.toml$(br)$(o)[temperature.effects] enabled$() in creativeatmosphere-common.toml"
+			"text": "$(li)$(#a00)Off:$() You can't sleep while hot, burning, cold or freezing; warm up or cool down first$(br)Needs all of these on:$(br)$(o)[temperature] enabled$() in creativeatmosphere-common.toml$(br)$(o)[temperature.effects] enabled$() in creativeatmosphere-common.toml"
 		},
 		{
-			"type": "patchouli:text",
+			"type": "creativecompat:tip",
 			"flag": "tip_off_creativeatmosphere:sew_insulation_into_armor_at_a_sewing",
 			"title": "Switched off",
-			"text": "$(#a00)Off:$() Sew insulation into armor at a sewing table: 2 pieces, 4 for a chestplate; put the armor back in to take it out again$(br2)Its switch: $(o)[temperature] enabled$() in creativeatmosphere-common.toml"
+			"text": "$(li)$(#a00)Off:$() Sew insulation into armor at a sewing table: 2 pieces, 4 for a chestplate; put the armor back in to take it out again$(br)Its switch: $(o)[temperature] enabled$() in creativeatmosphere-common.toml"
 		},
 		{
-			"type": "patchouli:text",
+			"type": "creativecompat:tip",
 			"flag": "tip_off_creativeatmosphere:a_closed_room_keeps_out_weather_and_night",
 			"title": "Switched off",
-			"text": "$(#a00)Off:$() A closed room keeps out weather and night chill, and a campfire or furnace heats it; leaves and gaps don't close a room, doors do$(br2)Needs all of these on:$(br)$(o)[temperature] enabled$() in creativeatmosphere-common.toml$(br)$(o)[temperature.sources] enabled$() in creativeatmosphere-common.toml"
+			"text": "$(li)$(#a00)Off:$() A closed room keeps out weather and night chill, and a campfire or furnace heats it; leaves and gaps don't close a room, doors do$(br)Needs all of these on:$(br)$(o)[temperature] enabled$() in creativeatmosphere-common.toml$(br)$(o)[temperature.sources] enabled$() in creativeatmosphere-common.toml"
 		},
 		{
-			"type": "patchouli:text",
+			"type": "creativecompat:tip",
 			"flag": "tip_off_creativeatmosphere:soul_fire_soul_torches_and_soul_campfires",
 			"title": "Switched off",
-			"text": "$(#a00)Off:$() Soul fire, soul torches and soul campfires burn strangely; they cool you down in hot places and warm you in cold ones$(br2)Needs all of these on:$(br)$(o)[temperature] enabled$() in creativeatmosphere-common.toml$(br)$(o)[temperature.sources] enabled$() in creativeatmosphere-common.toml"
+			"text": "$(li)$(#a00)Off:$() Soul fire, soul torches and soul campfires burn strangely; they cool you down in hot places and warm you in cold ones$(br)Needs all of these on:$(br)$(o)[temperature] enabled$() in creativeatmosphere-common.toml$(br)$(o)[temperature.sources] enabled$() in creativeatmosphere-common.toml"
 		},
 		{
-			"type": "patchouli:text",
+			"type": "creativecompat:tip",
 			"flag": "tip_off_creativeatmosphere:a_filled_waterskin_gives_4_drinks_hardens",
 			"title": "Switched off",
-			"text": "$(#a00)Off:$() A filled waterskin gives 4 drinks, hardens lava you use it on, and can be poured on yourself to change body temperature$(br2)Its switch: $(o)[temperature] enabled$() in creativeatmosphere-common.toml"
+			"text": "$(li)$(#a00)Off:$() A filled waterskin gives 4 drinks, hardens lava you use it on, and can be poured on yourself to change body temperature$(br)Its switch: $(o)[temperature] enabled$() in creativeatmosphere-common.toml"
 		},
 		{
-			"type": "patchouli:text",
+			"type": "creativecompat:tip",
 			"flag": "tip_off_creativeatmosphere:hot_food_warms_you_and_cold_food_cools_you",
 			"title": "Switched off",
-			"text": "$(#a00)Off:$() Hot food warms you and cold food cools you for 3 minutes; spicy food burns you a little but shields you from fire and lava$(br2)Its switch: $(o)[temperature] enabled$() in creativeatmosphere-common.toml"
+			"text": "$(li)$(#a00)Off:$() Hot food warms you and cold food cools you for 3 minutes; spicy food burns you a little but shields you from fire and lava$(br)Its switch: $(o)[temperature] enabled$() in creativeatmosphere-common.toml"
 		},
 		{
-			"type": "patchouli:text",
+			"type": "creativecompat:tip",
 			"flag": "tip_off_creativeatmosphere:water_and_rain_leave_you_wet_and_being_wet",
 			"title": "Switched off",
-			"text": "$(#a00)Off:$() Water and rain leave you wet, and getting wet holds on to the water's temperature; fire, magma or a dry sponge dries you at once$(br2)Needs all of these on:$(br)$(o)[temperature] enabled$() in creativeatmosphere-common.toml$(br)$(o)[temperature.wetness] enabled$() in creativeatmosphere-common.toml"
+			"text": "$(li)$(#a00)Off:$() Water and rain leave you wet, and getting wet holds on to the water's temperature; fire, magma or a dry sponge dries you at once$(br)Needs all of these on:$(br)$(o)[temperature] enabled$() in creativeatmosphere-common.toml$(br)$(o)[temperature.wetness] enabled$() in creativeatmosphere-common.toml"
 		},
 		{
-			"type": "patchouli:text",
+			"type": "creativecompat:tip",
 			"flag": "tip_off_creativeatmosphere:right_click_a_wall_with_a_thermometer_to",
 			"title": "Switched off",
-			"text": "$(#a00)Off:$() Right-click a wall with a thermometer to hang it; look at it to read the temperature there$(br2)Its switch: $(o)[temperature] enabled$() in creativeatmosphere-common.toml"
+			"text": "$(li)$(#a00)Off:$() Right-click a wall with a thermometer to hang it; look at it to read the temperature there$(br)Its switch: $(o)[temperature] enabled$() in creativeatmosphere-common.toml"
 		},
 		{
-			"type": "patchouli:text",
+			"type": "creativecompat:tip",
 			"flag": "tip_off_creativeatmosphere:a_day_lasts_45_minutes_and_a_night_15_a",
 			"title": "Switched off",
-			"text": "$(#a00)Off:$() A day lasts 45 minutes and a night 15; a season has three parts of 8 days each$(br2)Its switch: $(o)[time] enabled$() in creativeatmosphere-common.toml"
+			"text": "$(li)$(#a00)Off:$() A day lasts 45 minutes and a night 15; a season has three parts of 8 days each$(br)Its switch: $(o)[time] enabled$() in creativeatmosphere-common.toml"
 		},
 		{
-			"type": "patchouli:text",
+			"type": "creativecompat:tip",
 			"flag": "tip_off_creativeatmosphere:storms_pile_snow_up_deep_you_sink_in_and",
 			"title": "Switched off",
-			"text": "$(#a00)Off:$() Storms pile snow up deep; you sink in and slow down, so dig a way through with a shovel$(br2)Its switch: $(o)[snow] ownSnowfall$() in creativeatmosphere-common.toml"
+			"text": "$(li)$(#a00)Off:$() Storms pile snow up deep; you sink in and slow down, so dig a way through with a shovel$(br)Its switch: $(o)[snow] ownSnowfall$() in creativeatmosphere-common.toml"
 		},
 		{
-			"type": "patchouli:text",
+			"type": "creativecompat:tip",
 			"flag": "tip_off_creativeatmosphere:salt_and_salt_melt_also_melt_packed_ice",
 			"title": "Switched off",
-			"text": "$(#a00)Off:$() Salt and salt melt also melt packed ice; blue ice melts only while it touches lava$(br2)Its switch: $(o)[melting] enabled$() in creativeatmosphere-common.toml"
+			"text": "$(li)$(#a00)Off:$() Salt and salt melt also melt packed ice; blue ice melts only while it touches lava$(br)Its switch: $(o)[melting] enabled$() in creativeatmosphere-common.toml"
 		},
 		{
-			"type": "patchouli:text",
+			"type": "creativecompat:tip",
 			"flag": "tip_off_creativeatmosphere:there_is_no_air_above_the_nether_roof",
 			"title": "Switched off",
-			"text": "$(#a00)Off:$() There is no air above the Nether roof or below the Overworld; a diving helmet and a filled backtank let you breathe$(br2)Its switch: $(o)[void_air] enabled$() in creativeatmosphere-common.toml"
+			"text": "$(li)$(#a00)Off:$() There is no air above the Nether roof or below the Overworld; a diving helmet and a filled backtank let you breathe$(br)Its switch: $(o)[void_air] enabled$() in creativeatmosphere-common.toml"
 		},
 		{
-			"type": "patchouli:text",
+			"type": "creativecompat:tip",
 			"flag": "tip_off_creativeatmosphere:the_end_has_no_air_your_breath_lasts",
 			"title": "Switched off",
-			"text": "$(#a00)Off:$() The End has no air: your breath lasts 45 seconds, then it hurts. Bring a diving helmet and a filled backtank; potions do not help$(br2)Its switch: $(o)[void_air] enabled$() in creativeatmosphere-common.toml"
+			"text": "$(li)$(#a00)Off:$() The End has no air: your breath lasts 45 seconds, then it hurts. Bring a diving helmet and a filled backtank; potions do not help$(br)Its switch: $(o)[void_air] enabled$() in creativeatmosphere-common.toml"
 		},
 		{
-			"type": "patchouli:text",
+			"type": "creativecompat:tip",
 			"flag": "tip_off_creativeatmosphere:dropped_wood_burns_after_1_second_in_fire",
 			"title": "Switched off",
-			"text": "$(#a00)Off:$() Dropped wood burns after 1 second in fire, drinks after 3 and glass after 5; enchanted items survive fire and lava$(br2)Its switch: $(o)[item_physics] timedBurn$() in creativeatmosphere-common.toml"
+			"text": "$(li)$(#a00)Off:$() Dropped wood burns after 1 second in fire, drinks after 3 and glass after 5; enchanted items survive fire and lava$(br)Its switch: $(o)[item_physics] timedBurn$() in creativeatmosphere-common.toml"
 		},
 		{
-			"type": "patchouli:text",
+			"type": "creativecompat:tip",
 			"flag": "tip_off_creativeatmosphere:drop_a_worn_tool_in_fire_to_get_some_of",
 			"title": "Switched off",
-			"text": "$(#a00)Off:$() Drop a worn tool in fire to get some of its material back; diamond tools need lava, wooden ones leave ash$(br2)Its switch: $(o)[item_physics] toolSalvage$() in creativeatmosphere-common.toml"
+			"text": "$(li)$(#a00)Off:$() Drop a worn tool in fire to get some of its material back; diamond tools need lava, wooden ones leave ash$(br)Its switch: $(o)[item_physics] toolSalvage$() in creativeatmosphere-common.toml"
 		}
 	]
 }

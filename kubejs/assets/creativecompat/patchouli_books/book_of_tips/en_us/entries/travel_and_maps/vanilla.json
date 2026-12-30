@@ -7,86 +7,82 @@
 	"flag": "|tip_on_loading_tips:spyglasses_zoom_in_on_the_horizon,tip_on_loading_tips:ender_pearls_teleport_you_instantly,tip_on_loading_tips:cartography_tables_zoom_out_your_maps,tip_on_loading_tips:blue_ice_is_the_slipperiest_block,tip_on_loading_tips:pillager_outposts_hold_trapped_allays,tip_on_loading_tips:compasses_point_to_world_spawn,tip_on_loading_tips:clocks_show_the_time_of_day_but_dont_work_in_the,tip_on_loading_tips:strongholds_have_libraries_full_of_books,tip_on_loading_tips:eyes_of_ender_lead_to_the_portal,tip_on_loading_tips:the_recovery_compass_points_to_where_you_last,tip_on_loading_tips:lodestones_allow_compasses_to_point_to_a,tip_on_loading_tips:ruined_portals_appear_in_both_the_overworld_and,tip_on_loading_tips:frost_walker_boots_let_you_walk_on_water_and",
 	"pages": [
 		{
-			"type": "patchouli:empty",
-			"flag": "!mod:patchouli"
-		},
-		{
-			"type": "patchouli:text",
+			"type": "creativecompat:tip",
 			"flag": "tip_on_loading_tips:spyglasses_zoom_in_on_the_horizon",
 			"title": "Vanilla",
-			"text": "Spyglasses, made from amethyst and copper, can be used to zoom in on distant things"
+			"text": "$(li)Spyglasses, made from amethyst and copper, can be used to zoom in on distant things"
 		},
 		{
-			"type": "patchouli:text",
+			"type": "creativecompat:tip",
 			"flag": "tip_on_loading_tips:ender_pearls_teleport_you_instantly",
 			"title": "Vanilla",
-			"text": "A thrown ender pearl teleports you where it lands, costs a little health and sometimes spawns an Endermite"
+			"text": "$(li)A thrown ender pearl teleports you where it lands, costs a little health and sometimes spawns an Endermite"
 		},
 		{
-			"type": "patchouli:text",
+			"type": "creativecompat:tip",
 			"flag": "tip_on_loading_tips:cartography_tables_zoom_out_your_maps",
 			"title": "Vanilla",
-			"text": "Cartography tables zoom out, copy and lock maps; a cauldron of water wipes one clean"
+			"text": "$(li)Cartography tables zoom out, copy and lock maps; a cauldron of water wipes one clean"
 		},
 		{
-			"type": "patchouli:text",
+			"type": "creativecompat:tip",
 			"flag": "tip_on_loading_tips:blue_ice_is_the_slipperiest_block",
 			"title": "Vanilla",
-			"text": "Blue ice is the slipperiest block to walk on. Boats have 3 speeds on ice, each slower than in vanilla: blue ice is fastest (as fast as vanilla ice), then packed ice, then plain ice"
+			"text": "$(li)Blue ice is the slipperiest block to walk on. Boats have 3 speeds on ice, each slower than in vanilla: blue ice is fastest (as fast as vanilla ice), then packed ice, then plain ice"
 		},
 		{
-			"type": "patchouli:text",
+			"type": "creativecompat:tip",
 			"flag": "tip_on_loading_tips:pillager_outposts_hold_trapped_allays",
 			"title": "Vanilla",
-			"text": "Some Pillager outposts hold caged Allays"
+			"text": "$(li)Some Pillager outposts hold caged Allays"
 		},
 		{
-			"type": "patchouli:text",
+			"type": "creativecompat:tip",
 			"flag": "tip_on_loading_tips:compasses_point_to_world_spawn",
 			"title": "Vanilla",
-			"text": "Compasses point to spawn in the Overworld, to your entry portal in the Nether and to the exit portal in the End"
+			"text": "$(li)Compasses point to spawn in the Overworld, to your entry portal in the Nether and to the exit portal in the End"
 		},
 		{
-			"type": "patchouli:text",
+			"type": "creativecompat:tip",
 			"flag": "tip_on_loading_tips:clocks_show_the_time_of_day_but_dont_work_in_the",
 			"title": "Vanilla",
-			"text": "Clocks show the time of day, but don't work in the Nether or End!"
+			"text": "$(li)Clocks show the time of day, but don't work in the Nether or End!"
 		},
 		{
-			"type": "patchouli:text",
+			"type": "creativecompat:tip",
 			"flag": "tip_on_loading_tips:strongholds_have_libraries_full_of_books",
 			"title": "Vanilla",
-			"text": "Strongholds have libraries full of books"
+			"text": "$(li)Strongholds have libraries full of books"
 		},
 		{
-			"type": "patchouli:text",
+			"type": "creativecompat:tip",
 			"flag": "tip_on_loading_tips:eyes_of_ender_lead_to_the_portal",
 			"title": "Vanilla",
-			"text": "Eyes of Ender lead to the portal"
+			"text": "$(li)Eyes of Ender lead to the portal"
 		},
 		{
-			"type": "patchouli:text",
+			"type": "creativecompat:tip",
 			"flag": "tip_on_loading_tips:the_recovery_compass_points_to_where_you_last",
 			"title": "Vanilla",
-			"text": "The recovery compass, crafted with echo shards, points to where you last died"
+			"text": "$(li)The recovery compass, crafted with echo shards, points to where you last died"
 		},
 		{
-			"type": "patchouli:text",
+			"type": "creativecompat:tip",
 			"flag": "tip_on_loading_tips:lodestones_allow_compasses_to_point_to_a",
 			"title": "Vanilla",
-			"text": "Lodestones allow compasses to point to a specific block"
+			"text": "$(li)Lodestones allow compasses to point to a specific block"
 		},
 		{
-			"type": "patchouli:text",
+			"type": "creativecompat:tip",
 			"flag": "tip_on_loading_tips:ruined_portals_appear_in_both_the_overworld_and",
 			"title": "Vanilla",
-			"text": "Ruined portals appear in both the Overworld and the Nether"
+			"text": "$(li)Ruined portals appear in both the Overworld and the Nether"
 		},
 		{
-			"type": "patchouli:text",
+			"type": "creativecompat:tip",
 			"flag": "tip_on_loading_tips:frost_walker_boots_let_you_walk_on_water_and",
 			"title": "Vanilla",
-			"text": "Frost Walker boots freeze the water under you so you can walk on it"
+			"text": "$(li)Frost Walker boots freeze the water under you so you can walk on it"
 		}
 	]
 }

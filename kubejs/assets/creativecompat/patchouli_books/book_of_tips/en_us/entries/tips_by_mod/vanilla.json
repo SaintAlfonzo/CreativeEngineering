@@ -4,1283 +4,1491 @@
 	"category": "creativecompat:tips_by_mod",
 	"sortnum": 0,
 	"read_by_default": true,
-	"flag": "|tip_on_loading_tips:you_can_use_an_axe_to_scrape_oxidation_off,tip_on_loading_tips:crouch_to_avoid_falling_off_ledges,tip_on_loading_tips:gold_tools_are_faster_but_break_easily,tip_on_loading_tips:beds_explode_in_the_nether,tip_on_loading_tips:endermen_hate_water,tip_on_loading_tips:use_a_silk_touch_pickaxe_for_glass,tip_on_loading_tips:axes_disable_shields,tip_on_loading_tips:fortune_works_on_coal_diamonds_lapis_copper_and,tip_on_loading_tips:torches_prevent_monster_spawns,tip_on_loading_tips:sprinting_makes_you_hungrier,tip_on_loading_tips:villagers_love_emeralds,tip_on_loading_tips:zombies_burn_in_sunlight,tip_on_loading_tips:creepers_are_afraid_of_cats,tip_on_loading_tips:water_buckets_negate_fall_damage,tip_on_loading_tips:pigs_love_carrots,tip_on_loading_tips:wolves_love_bones_to_tame_and_meat_to_heal,tip_on_loading_tips:shear_sheep_for_more_wool,tip_on_loading_tips:milk_removes_all_potion_effects,tip_on_loading_tips:looting_increases_mob_drops,tip_on_loading_tips:fire_aspect_cooks_meat_instantly,tip_on_loading_tips:blazes_are_weak_to_snowballs,tip_on_loading_tips:soul_sand_slows_you_down,tip_on_loading_tips:scaffolding_is_great_for_building,tip_on_loading_tips:composters_turn_food_into_bone_meal,tip_on_loading_tips:barrels_are_cheaper_than_chests,tip_on_loading_tips:smokers_cook_food_twice_as_fast,tip_on_loading_tips:anvils_can_rename_your_items,tip_on_loading_tips:grindstones_remove_enchantments,tip_on_loading_tips:lecterns_hold_books_for_reading,tip_on_loading_tips:stonecutters_save_stairs_and_slabs,tip_on_loading_tips:hoppers_move_items_between_containers,tip_on_loading_tips:comparators_detect_container_fullness_compare,tip_on_loading_tips:axolotls_help_fight_guardians_and_grant,tip_on_loading_tips:bees_produce_honey_and_wax,tip_on_loading_tips:spyglasses_zoom_in_on_the_horizon,tip_on_loading_tips:goats_can_ram_you_off_cliffs,tip_on_loading_tips:frogs_eat_small_slimes_and_magma_cubes,tip_on_loading_tips:mud_is_made_from_dirt_and_water,tip_on_loading_tips:mangrove_trees_grow_in_water,tip_on_loading_tips:sugar_cane_grows_on_sand_or_dirt,tip_on_loading_tips:pumpkins_need_space_to_grow,tip_on_loading_tips:campfires_can_cook_four_items,tip_on_loading_tips:bells_alert_villagers_to_raids,tip_on_loading_tips:mending_repairs_gear_using_xp_orbs,tip_on_loading_tips:unbreaking_iii_makes_gear_last_longer,tip_on_loading_tips:silk_touch_collects_beehives_with_bees_inside,tip_on_loading_tips:feather_falling_iv_reduces_fall_damage,tip_on_loading_tips:blast_protection_reduces_explosion_damage_and,tip_on_loading_tips:thorns_damage_enemies_who_hit_you,tip_on_loading_tips:respiration_iii_lets_you_breathe_longer,tip_on_loading_tips:ender_pearls_teleport_you_instantly,tip_on_loading_tips:chorus_fruit_teleports_you_randomly,tip_on_loading_tips:gold_apples_give_extra_health_hearts,tip_on_loading_tips:potions_of_speed_make_you_run_faster,tip_on_loading_tips:potions_of_strength_increase_melee_damage,tip_on_loading_tips:potions_of_haste_speed_up_mining,tip_on_loading_tips:potions_of_invisibility_greatly_reduce_mob,tip_on_loading_tips:potions_of_night_vision_see_in_the_dark,tip_on_loading_tips:potions_of_fire_resistance_stop_lava_damage,tip_on_loading_tips:potions_of_water_breathing_are_for_diving,tip_on_loading_tips:lingering_potions_create_effect_clouds,tip_on_loading_tips:splash_potions_affect_multiple_entities,tip_on_loading_tips:spectral_arrows_highlight_enemies,tip_on_loading_tips:weakness_potions_help_cure_zombie_villagers,tip_on_loading_tips:cartography_tables_zoom_out_your_maps,tip_on_loading_tips:loom_tables_make_custom_banner_designs,tip_on_loading_tips:fireballs_can_be_hit_back_at_ghasts,tip_on_loading_tips:magma_blocks_deal_damage_when_stepped_on,tip_on_loading_tips:ice_blocks_melt_near_light_sources,tip_on_loading_tips:blue_ice_is_the_slipperiest_block,tip_on_loading_tips:lava_flows_further_in_the_nether,tip_on_loading_tips:water_cannot_be_placed_in_the_nether,tip_on_loading_tips:sponge_blocks_soak_up_nearby_water,tip_on_loading_tips:conduits_require_a_prismarine_frame,tip_on_loading_tips:beacons_require_a_pyramid_base,tip_on_loading_tips:elytra_let_you_glide_through_the_sky,tip_on_loading_tips:fireworks_boost_your_elytra_flight,tip_on_loading_tips:shulker_boxes_are_portable_chests,tip_on_loading_tips:end_crystals_respawn_the_ender_dragon,tip_on_loading_tips:silverfish_spawn_from_infested_blocks_and,tip_on_loading_tips:wandering_traders_offer_exotic_items,tip_on_loading_tips:lead_animals_to_move_them_easily,tip_on_loading_tips:name_tags_prevent_mobs_from_despawning,tip_on_loading_tips:saddles_let_you_ride_horses_and_pigs,tip_on_loading_tips:horse_armor_protects_your_mount,tip_on_loading_tips:llamas_can_carry_chests_for_storage,tip_on_loading_tips:mules_are_a_cross_between_horses_and_donkeys,tip_on_loading_tips:ravagers_can_be_stunned_by_shields,tip_on_loading_tips:vindicators_are_fast_and_dangerous,tip_on_loading_tips:pillager_outposts_hold_trapped_allays,tip_on_loading_tips:villagers_change_jobs_based_on_blocks,tip_on_loading_tips:snow_golems_leave_a_trail_of_snow,tip_on_loading_tips:suspicious_stew_gives_random_effects,tip_on_loading_tips:lava_buckets_are_the_best_furnace_fuel,tip_on_loading_tips:wooden_buttons_have_a_longer_signal,tip_on_loading_tips:iron_doors_require_a_redstone_signal,tip_on_loading_tips:trapdoors_can_be_used_as_ladders,tip_on_loading_tips:stairs_can_be_waterlogged,tip_on_loading_tips:fences_connect_to_most_solid_blocks,tip_on_loading_tips:pointed_dripstone_fills_cauldrons,tip_on_loading_tips:leather_boots_let_you_walk_on_snow,tip_on_loading_tips:magma_cubes_are_immune_to_fire,tip_on_loading_tips:piglin_brutes_never_barter,tip_on_loading_tips:hoglins_are_afraid_of_warped_fungus_nether,tip_on_loading_tips:bastions_are_full_of_gold_blocks,tip_on_loading_tips:compasses_point_to_world_spawn,tip_on_loading_tips:clocks_show_the_time_of_day_but_dont_work_in_the,tip_on_loading_tips:daylight_detectors_activate_when_exposed_to,tip_on_loading_tips:sand_falls_if_there_is_no_block_below,tip_on_loading_tips:concrete_is_made_by_wetting_powder,tip_on_loading_tips:item_frames_can_be_placed_on_floors,tip_on_loading_tips:honey_bottles_remove_poison,tip_on_loading_tips:sugar_speeds_up_baby_horses,tip_on_loading_tips:raw_fish_heals_injured_cats,tip_on_loading_tips:zombies_can_break_wooden_doors,tip_on_loading_tips:skeleton_horses_spawn_during_storms,tip_on_loading_tips:slimes_only_spawn_in_certain_chunks,tip_on_loading_tips:witches_use_potions_to_heal,tip_on_loading_tips:big_dripleaves_collapse_under_weight,tip_on_loading_tips:glow_berries_provide_light_and_food,tip_on_loading_tips:sculk_catalysts_create_sculk_blocks,tip_on_loading_tips:soul_torches_give_off_low_light,tip_on_loading_tips:nether_gold_ore_drops_nuggets,tip_on_loading_tips:twisting_vines_grow_upward,tip_on_loading_tips:basalt_forms_from_blue_ice_and_lava,tip_on_loading_tips:cobblestone_forms_from_water_and_lava,tip_on_loading_tips:obsidian_forms_when_water_hits_source_lava,tip_on_loading_tips:crying_obsidian_cannot_be_moved_by_pistons,tip_on_loading_tips:strongholds_have_libraries_full_of_books,tip_on_loading_tips:eyes_of_ender_lead_to_the_portal,tip_on_loading_tips:shulkers_fire_levitation_bullets,tip_on_loading_tips:end_ships_hold_the_elytra,tip_on_loading_tips:armor_stands_can_hold_any_item,tip_on_loading_tips:pistons_can_push_up_to_12_blocks,tip_on_loading_tips:redstone_torches_invert_signals,tip_on_loading_tips:tnt_can_be_lit_with_fire_charges,tip_on_loading_tips:the_recovery_compass_points_to_where_you_last,tip_on_loading_tips:ancient_cities_are_the_only_place_to_find_swift,tip_on_loading_tips:the_warden_is_completely_blind_but_has,tip_on_loading_tips:wool_blocks_dampen_vibrations_making_you,tip_on_loading_tips:allay_mobs_will_collect_items_for_you_if_you,tip_on_loading_tips:glow_ink_sacs_make_sign_text_glow_in_the_dark,tip_on_loading_tips:firework_rockets_with_stars_deal_blast_damage,tip_on_loading_tips:multishot_crossbows_fire_three_arrows_for_the,tip_on_loading_tips:sweeping_edge_increases_the_damage_of_your,tip_on_loading_tips:knockback_is_great_for_keeping_creepers_at_a,tip_on_loading_tips:smite_deals_massive_damage_to_undead_mobs_like,tip_on_loading_tips:impaling_tridents_deal_extra_damage_to_all,tip_on_loading_tips:loyalty_tridents_fly_back_to_your_hand_after,tip_on_loading_tips:infinity_bows_never_run_out_of_arrows_as_long_as,tip_on_loading_tips:tipped_arrows_can_apply_potion_effects_from_a,tip_on_loading_tips:observers_detect_block_updates_in_front_of_them,tip_on_loading_tips:target_blocks_give_a_stronger_redstone_signal_if,tip_on_loading_tips:note_blocks_play_different_sounds_depending_on,tip_on_loading_tips:trapped_chests_give_off_a_redstone_signal_when,tip_on_loading_tips:redstone_repeaters_can_delay_signals_up_to_0_4,tip_on_loading_tips:droppers_move_items_while_dispensers_use_them,tip_on_loading_tips:dispensers_can_equip_armor_onto_players_and,tip_on_loading_tips:powered_rails_can_be_used_to_launch_minecarts_up,tip_on_loading_tips:redstone_dust_can_travel_up_transparent_blocks,tip_on_loading_tips:slime_blocks_bounce_entities_high_into_the_air,tip_on_loading_tips:sweet_berry_bushes_slow_you_down_and_deal_damage,tip_on_loading_tips:foxes_will_pick_up_and_use_any_item_you_drop,tip_on_loading_tips:polar_bears_are_peaceful_unless_you_get_near,tip_on_loading_tips:pandas_have_different_personalities_based_on,tip_on_loading_tips:parrots_mimic_the_sounds_of_nearby_hostile_mobs,tip_on_loading_tips:curing_a_zombie_villager_gives_you_massive_trade,tip_on_loading_tips:iron_golems_spawn_in_villages_to_protect_against,tip_on_loading_tips:vindicators_named_johnny_will_attack_every,tip_on_loading_tips:totems_of_undying_must_be_held_to_save_you_from,tip_on_loading_tips:vexes_are_summoned_by_evokers_and_can_fly,tip_on_loading_tips:phantoms_spawn_if_you_havent_slept_for_three,tip_on_loading_tips:slow_falling_potions_are_made_using_phantom,tip_on_loading_tips:drowned_mobs_can_spawn_with_tridents_and,tip_on_loading_tips:scutes_are_dropped_when_baby_turtles_grow_into,tip_on_loading_tips:dolphins_will_lead_you_to_shipwrecks_if_you_feed,tip_on_loading_tips:soul_sand_underwater_creates_bubble_columns_that,tip_on_loading_tips:kelp_can_be_smelted_into_dried_kelp_for_a_quick,tip_on_loading_tips:sea_pickles_provide_light_when_placed_underwater,tip_on_loading_tips:coral_fans_must_stay_in_water_or_they_will_turn,tip_on_loading_tips:tropical_fish_can_be_carried_in_buckets,tip_on_loading_tips:pufferfish_deal_poison_damage_if_you_touch_them,tip_on_loading_tips:lush_caves_are_filled_with_moss_glow_berries_and,tip_on_loading_tips:pointed_dripstone_can_be_used_to_create_infinite,tip_on_loading_tips:azalea_trees_mark_the_location_of_a_lush_cave,tip_on_loading_tips:lightning_rods_protect_your_wooden_roofs_from,tip_on_loading_tips:tinted_glass_blocks_light_but_is_still,tip_on_loading_tips:amethyst_geodes_are_found_deep_underground_in,tip_on_loading_tips:deepslate_is_tougher_than_stone_and_takes_longer,tip_on_loading_tips:end_crystal_beams_can_be_blocked_with_blocks_to,tip_on_loading_tips:the_dragon_breath_can_be_collected_in_glass,tip_on_loading_tips:lingering_potions_are_made_using_dragon_breath,tip_on_loading_tips:wither_skeletons_only_spawn_in_nether_fortresses,tip_on_loading_tips:wither_skulls_are_needed_to_summon_the_wither,tip_on_loading_tips:netherite_armor_is_fireproof_and_wont_burn_in,tip_on_loading_tips:ancient_debris_is_most_common_at_y_level_15_in,tip_on_loading_tips:lodestones_allow_compasses_to_point_to_a,tip_on_loading_tips:piglins_love_gold_and_will_barter_with_you_for,tip_on_loading_tips:wear_gold_armor_to_stop_piglins_from_attacking,tip_on_loading_tips:piglin_brutes_protect_bastions_and_cannot_be,tip_on_loading_tips:zombified_piglins_are_neutral_until_you_attack,tip_on_loading_tips:ghast_tears_are_used_to_brew_regeneration,tip_on_loading_tips:magma_cream_is_used_for_fire_resistance_potions,tip_on_loading_tips:ruined_portals_appear_in_both_the_overworld_and,tip_on_loading_tips:respawn_anchors_allow_you_to_set_your_spawn_in,tip_on_loading_tips:blackstone_can_be_used_as_a_substitute_for,tip_on_loading_tips:basalt_deltas_are_home_to_magma_cubes_and_ash,tip_on_loading_tips:spiders_climb_walls_by_treating_block_sides_as,tip_on_loading_tips:crafting_coal_into_a_block_of_coal_gives_you_8,tip_on_loading_tips:frost_walker_boots_let_you_walk_on_water_and,tip_on_loading_tips:place_lava_or_water_above_pointed_dripstone_to,tip_on_loading_tips:babymobs_now_have_unique_models_instead_of",
+	"flag": "|tip_on_loading_tips:crouch_to_avoid_falling_off_ledges,tip_on_loading_tips:beds_explode_in_the_nether,tip_on_loading_tips:torches_prevent_monster_spawns,tip_on_loading_tips:sprinting_makes_you_hungrier,tip_on_loading_tips:water_buckets_negate_fall_damage,tip_on_loading_tips:magma_blocks_deal_damage_when_stepped_on,tip_on_loading_tips:spyglasses_zoom_in_on_the_horizon,tip_on_loading_tips:ender_pearls_teleport_you_instantly,tip_on_loading_tips:cartography_tables_zoom_out_your_maps,tip_on_loading_tips:blue_ice_is_the_slipperiest_block,tip_on_loading_tips:pillager_outposts_hold_trapped_allays,tip_on_loading_tips:compasses_point_to_world_spawn,tip_on_loading_tips:clocks_show_the_time_of_day_but_dont_work_in_the,tip_on_loading_tips:strongholds_have_libraries_full_of_books,tip_on_loading_tips:eyes_of_ender_lead_to_the_portal,tip_on_loading_tips:the_recovery_compass_points_to_where_you_last,tip_on_loading_tips:lodestones_allow_compasses_to_point_to_a,tip_on_loading_tips:ruined_portals_appear_in_both_the_overworld_and,tip_on_loading_tips:frost_walker_boots_let_you_walk_on_water_and,tip_on_loading_tips:ice_blocks_melt_near_light_sources,tip_on_loading_tips:leather_boots_let_you_walk_on_snow,tip_on_loading_tips:lightning_rods_protect_your_wooden_roofs_from,tip_on_loading_tips:mud_is_made_from_dirt_and_water,tip_on_loading_tips:respiration_iii_lets_you_breathe_longer,tip_on_loading_tips:sponge_blocks_soak_up_nearby_water,tip_on_loading_tips:conduits_require_a_prismarine_frame,tip_on_loading_tips:pointed_dripstone_fills_cauldrons,tip_on_loading_tips:sculk_catalysts_create_sculk_blocks,tip_on_loading_tips:cobblestone_forms_from_water_and_lava,tip_on_loading_tips:obsidian_forms_when_water_hits_source_lava,tip_on_loading_tips:drowned_mobs_can_spawn_with_tridents_and,tip_on_loading_tips:dolphins_will_lead_you_to_shipwrecks_if_you_feed,tip_on_loading_tips:soul_sand_underwater_creates_bubble_columns_that,tip_on_loading_tips:kelp_can_be_smelted_into_dried_kelp_for_a_quick,tip_on_loading_tips:sea_pickles_provide_light_when_placed_underwater,tip_on_loading_tips:coral_fans_must_stay_in_water_or_they_will_turn,tip_on_loading_tips:tropical_fish_can_be_carried_in_buckets,tip_on_loading_tips:pufferfish_deal_poison_damage_if_you_touch_them,tip_on_loading_tips:lush_caves_are_filled_with_moss_glow_berries_and,tip_on_loading_tips:pointed_dripstone_can_be_used_to_create_infinite,tip_on_loading_tips:azalea_trees_mark_the_location_of_a_lush_cave,tip_on_loading_tips:amethyst_geodes_are_found_deep_underground_in,tip_on_loading_tips:deepslate_is_tougher_than_stone_and_takes_longer,tip_on_loading_tips:place_lava_or_water_above_pointed_dripstone_to,tip_on_loading_tips:composters_turn_food_into_bone_meal,tip_on_loading_tips:mangrove_trees_grow_in_water,tip_on_loading_tips:sugar_cane_grows_on_sand_or_dirt,tip_on_loading_tips:pumpkins_need_space_to_grow,tip_on_loading_tips:big_dripleaves_collapse_under_weight,tip_on_loading_tips:glow_berries_provide_light_and_food,tip_on_loading_tips:sweet_berry_bushes_slow_you_down_and_deal_damage,tip_on_loading_tips:fire_aspect_cooks_meat_instantly,tip_on_loading_tips:campfires_can_cook_four_items,tip_on_loading_tips:gold_apples_give_extra_health_hearts,tip_on_loading_tips:milk_removes_all_potion_effects,tip_on_loading_tips:potions_of_speed_make_you_run_faster,tip_on_loading_tips:potions_of_strength_increase_melee_damage,tip_on_loading_tips:potions_of_haste_speed_up_mining,tip_on_loading_tips:potions_of_invisibility_greatly_reduce_mob,tip_on_loading_tips:potions_of_night_vision_see_in_the_dark,tip_on_loading_tips:potions_of_fire_resistance_stop_lava_damage,tip_on_loading_tips:potions_of_water_breathing_are_for_diving,tip_on_loading_tips:lingering_potions_create_effect_clouds,tip_on_loading_tips:splash_potions_affect_multiple_entities,tip_on_loading_tips:beacons_require_a_pyramid_base,tip_on_loading_tips:suspicious_stew_gives_random_effects,tip_on_loading_tips:honey_bottles_remove_poison,tip_on_loading_tips:slow_falling_potions_are_made_using_phantom,tip_on_loading_tips:pigs_love_carrots,tip_on_loading_tips:wolves_love_bones_to_tame_and_meat_to_heal,tip_on_loading_tips:shear_sheep_for_more_wool,tip_on_loading_tips:axolotls_help_fight_guardians_and_grant,tip_on_loading_tips:bees_produce_honey_and_wax,tip_on_loading_tips:goats_can_ram_you_off_cliffs,tip_on_loading_tips:frogs_eat_small_slimes_and_magma_cubes,tip_on_loading_tips:lead_animals_to_move_them_easily,tip_on_loading_tips:name_tags_prevent_mobs_from_despawning,tip_on_loading_tips:saddles_let_you_ride_horses_and_pigs,tip_on_loading_tips:horse_armor_protects_your_mount,tip_on_loading_tips:llamas_can_carry_chests_for_storage,tip_on_loading_tips:mules_are_a_cross_between_horses_and_donkeys,tip_on_loading_tips:snow_golems_leave_a_trail_of_snow,tip_on_loading_tips:sugar_speeds_up_baby_horses,tip_on_loading_tips:raw_fish_heals_injured_cats,tip_on_loading_tips:allay_mobs_will_collect_items_for_you_if_you,tip_on_loading_tips:foxes_will_pick_up_and_use_any_item_you_drop,tip_on_loading_tips:polar_bears_are_peaceful_unless_you_get_near,tip_on_loading_tips:pandas_have_different_personalities_based_on,tip_on_loading_tips:parrots_mimic_the_sounds_of_nearby_hostile_mobs,tip_on_loading_tips:scutes_are_dropped_when_baby_turtles_grow_into,tip_on_loading_tips:babymobs_now_have_unique_models_instead_of,tip_on_loading_tips:endermen_hate_water,tip_on_loading_tips:zombies_burn_in_sunlight,tip_on_loading_tips:creepers_are_afraid_of_cats,tip_on_loading_tips:silverfish_spawn_from_infested_blocks_and,tip_on_loading_tips:ravagers_can_be_stunned_by_shields,tip_on_loading_tips:vindicators_are_fast_and_dangerous,tip_on_loading_tips:zombies_can_break_wooden_doors,tip_on_loading_tips:skeleton_horses_spawn_during_storms,tip_on_loading_tips:slimes_only_spawn_in_certain_chunks,tip_on_loading_tips:witches_use_potions_to_heal,tip_on_loading_tips:the_warden_is_completely_blind_but_has,tip_on_loading_tips:wool_blocks_dampen_vibrations_making_you,tip_on_loading_tips:vindicators_named_johnny_will_attack_every,tip_on_loading_tips:vexes_are_summoned_by_evokers_and_can_fly,tip_on_loading_tips:phantoms_spawn_if_you_havent_slept_for_three,tip_on_loading_tips:spiders_climb_walls_by_treating_block_sides_as,tip_on_loading_tips:villagers_love_emeralds,tip_on_loading_tips:bells_alert_villagers_to_raids,tip_on_loading_tips:weakness_potions_help_cure_zombie_villagers,tip_on_loading_tips:wandering_traders_offer_exotic_items,tip_on_loading_tips:villagers_change_jobs_based_on_blocks,tip_on_loading_tips:curing_a_zombie_villager_gives_you_massive_trade,tip_on_loading_tips:iron_golems_spawn_in_villages_to_protect_against,tip_on_loading_tips:axes_disable_shields,tip_on_loading_tips:blast_protection_reduces_explosion_damage_and,tip_on_loading_tips:thorns_damage_enemies_who_hit_you,tip_on_loading_tips:spectral_arrows_highlight_enemies,tip_on_loading_tips:firework_rockets_with_stars_deal_blast_damage,tip_on_loading_tips:multishot_crossbows_fire_three_arrows_for_the,tip_on_loading_tips:sweeping_edge_increases_the_damage_of_your,tip_on_loading_tips:knockback_is_great_for_keeping_creepers_at_a,tip_on_loading_tips:smite_deals_massive_damage_to_undead_mobs_like,tip_on_loading_tips:impaling_tridents_deal_extra_damage_to_all,tip_on_loading_tips:loyalty_tridents_fly_back_to_your_hand_after,tip_on_loading_tips:infinity_bows_never_run_out_of_arrows_as_long_as,tip_on_loading_tips:tipped_arrows_can_apply_potion_effects_from_a,tip_on_loading_tips:totems_of_undying_must_be_held_to_save_you_from,tip_on_loading_tips:gold_tools_are_faster_but_break_easily,tip_on_loading_tips:use_a_silk_touch_pickaxe_for_glass,tip_on_loading_tips:fortune_works_on_coal_diamonds_lapis_copper_and,tip_on_loading_tips:looting_increases_mob_drops,tip_on_loading_tips:anvils_can_rename_your_items,tip_on_loading_tips:grindstones_remove_enchantments,tip_on_loading_tips:mending_repairs_gear_using_xp_orbs,tip_on_loading_tips:unbreaking_iii_makes_gear_last_longer,tip_on_loading_tips:silk_touch_collects_beehives_with_bees_inside,tip_on_loading_tips:feather_falling_iv_reduces_fall_damage,tip_on_loading_tips:ancient_cities_are_the_only_place_to_find_swift,tip_on_loading_tips:barrels_are_cheaper_than_chests,tip_on_loading_tips:smokers_cook_food_twice_as_fast,tip_on_loading_tips:lecterns_hold_books_for_reading,tip_on_loading_tips:hoppers_move_items_between_containers,tip_on_loading_tips:comparators_detect_container_fullness_compare,tip_on_loading_tips:lava_buckets_are_the_best_furnace_fuel,tip_on_loading_tips:wooden_buttons_have_a_longer_signal,tip_on_loading_tips:iron_doors_require_a_redstone_signal,tip_on_loading_tips:daylight_detectors_activate_when_exposed_to,tip_on_loading_tips:crying_obsidian_cannot_be_moved_by_pistons,tip_on_loading_tips:pistons_can_push_up_to_12_blocks,tip_on_loading_tips:redstone_torches_invert_signals,tip_on_loading_tips:tnt_can_be_lit_with_fire_charges,tip_on_loading_tips:observers_detect_block_updates_in_front_of_them,tip_on_loading_tips:target_blocks_give_a_stronger_redstone_signal_if,tip_on_loading_tips:trapped_chests_give_off_a_redstone_signal_when,tip_on_loading_tips:redstone_repeaters_can_delay_signals_up_to_0_4,tip_on_loading_tips:droppers_move_items_while_dispensers_use_them,tip_on_loading_tips:dispensers_can_equip_armor_onto_players_and,tip_on_loading_tips:powered_rails_can_be_used_to_launch_minecarts_up,tip_on_loading_tips:redstone_dust_can_travel_up_transparent_blocks,tip_on_loading_tips:slime_blocks_bounce_entities_high_into_the_air,tip_on_loading_tips:crafting_coal_into_a_block_of_coal_gives_you_8,tip_on_loading_tips:you_can_use_an_axe_to_scrape_oxidation_off,tip_on_loading_tips:scaffolding_is_great_for_building,tip_on_loading_tips:stonecutters_save_stairs_and_slabs,tip_on_loading_tips:loom_tables_make_custom_banner_designs,tip_on_loading_tips:trapdoors_can_be_used_as_ladders,tip_on_loading_tips:stairs_can_be_waterlogged,tip_on_loading_tips:fences_connect_to_most_solid_blocks,tip_on_loading_tips:sand_falls_if_there_is_no_block_below,tip_on_loading_tips:concrete_is_made_by_wetting_powder,tip_on_loading_tips:item_frames_can_be_placed_on_floors,tip_on_loading_tips:soul_torches_give_off_low_light,tip_on_loading_tips:armor_stands_can_hold_any_item,tip_on_loading_tips:glow_ink_sacs_make_sign_text_glow_in_the_dark,tip_on_loading_tips:note_blocks_play_different_sounds_depending_on,tip_on_loading_tips:tinted_glass_blocks_light_but_is_still,tip_on_loading_tips:blazes_are_weak_to_snowballs,tip_on_loading_tips:soul_sand_slows_you_down,tip_on_loading_tips:fireballs_can_be_hit_back_at_ghasts,tip_on_loading_tips:lava_flows_further_in_the_nether,tip_on_loading_tips:water_cannot_be_placed_in_the_nether,tip_on_loading_tips:magma_cubes_are_immune_to_fire,tip_on_loading_tips:piglin_brutes_never_barter,tip_on_loading_tips:hoglins_are_afraid_of_warped_fungus_nether,tip_on_loading_tips:bastions_are_full_of_gold_blocks,tip_on_loading_tips:nether_gold_ore_drops_nuggets,tip_on_loading_tips:twisting_vines_grow_upward,tip_on_loading_tips:basalt_forms_from_blue_ice_and_lava,tip_on_loading_tips:wither_skeletons_only_spawn_in_nether_fortresses,tip_on_loading_tips:wither_skulls_are_needed_to_summon_the_wither,tip_on_loading_tips:netherite_armor_is_fireproof_and_wont_burn_in,tip_on_loading_tips:ancient_debris_is_most_common_at_y_level_15_in,tip_on_loading_tips:piglins_love_gold_and_will_barter_with_you_for,tip_on_loading_tips:wear_gold_armor_to_stop_piglins_from_attacking,tip_on_loading_tips:piglin_brutes_protect_bastions_and_cannot_be,tip_on_loading_tips:zombified_piglins_are_neutral_until_you_attack,tip_on_loading_tips:ghast_tears_are_used_to_brew_regeneration,tip_on_loading_tips:magma_cream_is_used_for_fire_resistance_potions,tip_on_loading_tips:respawn_anchors_allow_you_to_set_your_spawn_in,tip_on_loading_tips:blackstone_can_be_used_as_a_substitute_for,tip_on_loading_tips:basalt_deltas_are_home_to_magma_cubes_and_ash,tip_on_loading_tips:chorus_fruit_teleports_you_randomly,tip_on_loading_tips:elytra_let_you_glide_through_the_sky,tip_on_loading_tips:fireworks_boost_your_elytra_flight,tip_on_loading_tips:shulker_boxes_are_portable_chests,tip_on_loading_tips:end_crystals_respawn_the_ender_dragon,tip_on_loading_tips:shulkers_fire_levitation_bullets,tip_on_loading_tips:end_ships_hold_the_elytra,tip_on_loading_tips:end_crystal_beams_can_be_blocked_with_blocks_to,tip_on_loading_tips:the_dragon_breath_can_be_collected_in_glass,tip_on_loading_tips:lingering_potions_are_made_using_dragon_breath",
 	"pages": [
 		{
-			"type": "patchouli:empty",
-			"flag": "!mod:patchouli"
-		},
-		{
-			"type": "patchouli:text",
-			"flag": "tip_on_loading_tips:you_can_use_an_axe_to_scrape_oxidation_off",
-			"title": "Building and Music",
-			"text": "Copper turns green over time; honeycomb wax stops it, and an axe scrapes off the wax or one stage of rust"
-		},
-		{
-			"type": "patchouli:text",
+			"type": "creativecompat:tip",
 			"flag": "tip_on_loading_tips:crouch_to_avoid_falling_off_ledges",
-			"title": "Basics and Interface",
-			"text": "Crouch to avoid falling off ledges"
+			"title": "Vanilla",
+			"topic": "Basics and Interface",
+			"text": "$(li)Crouch to avoid falling off ledges"
 		},
 		{
-			"type": "patchouli:text",
-			"flag": "tip_on_loading_tips:gold_tools_are_faster_but_break_easily",
-			"title": "Tools and Magic",
-			"text": "Gold tools mine faster than diamond, enchant well and carry Fortune II or Looting II, but wear fast and mine only what iron can"
-		},
-		{
-			"type": "patchouli:text",
+			"type": "creativecompat:tip",
 			"flag": "tip_on_loading_tips:beds_explode_in_the_nether",
-			"title": "Basics and Interface",
-			"text": "Beds set your spawn in the Overworld and explode in any other dimension"
+			"title": "Vanilla",
+			"topic": "Basics and Interface",
+			"text": "$(li)Beds set your spawn in the Overworld and explode in any other dimension"
 		},
 		{
-			"type": "patchouli:text",
-			"flag": "tip_on_loading_tips:endermen_hate_water",
-			"title": "Monsters and Raids",
-			"text": "Endermen are hurt by water, anger when looked at, ignore you behind a carved pumpkin and never pick up blocks"
-		},
-		{
-			"type": "patchouli:text",
-			"flag": "tip_on_loading_tips:use_a_silk_touch_pickaxe_for_glass",
-			"title": "Tools and Magic",
-			"text": "Smelt sand into glass; glass breaks into shards unless mined with Silk Touch, and shards craft back into glass"
-		},
-		{
-			"type": "patchouli:text",
-			"flag": "tip_on_loading_tips:axes_disable_shields",
-			"title": "Combat and Armor",
-			"text": "Shields cut damage from the front, Creeper blasts included, and better shields cut more; an axe hit disables one for 5 seconds"
-		},
-		{
-			"type": "patchouli:text",
-			"flag": "tip_on_loading_tips:fortune_works_on_coal_diamonds_lapis_copper_and",
-			"title": "Tools and Magic",
-			"text": "Fortune works on coal, copper, iron, gold, redstone, lapis, diamond, emerald and quartz ores, and on ancient debris"
-		},
-		{
-			"type": "patchouli:text",
+			"type": "creativecompat:tip",
 			"flag": "tip_on_loading_tips:torches_prevent_monster_spawns",
-			"title": "Basics and Interface",
-			"text": "Monsters cannot spawn on lit blocks, or on bottom slabs, glass, carpet or leaves"
+			"title": "Vanilla",
+			"topic": "Basics and Interface",
+			"text": "$(li)Monsters cannot spawn on lit blocks, or on bottom slabs, glass, carpet or leaves"
 		},
 		{
-			"type": "patchouli:text",
+			"type": "creativecompat:tip",
 			"flag": "tip_on_loading_tips:sprinting_makes_you_hungrier",
-			"title": "Basics and Interface",
-			"text": "Sprinting makes you hungrier"
+			"title": "Vanilla",
+			"topic": "Basics and Interface",
+			"text": "$(li)Sprinting makes you hungrier"
 		},
 		{
-			"type": "patchouli:text",
-			"flag": "tip_on_loading_tips:villagers_love_emeralds",
-			"title": "Villages and Trading",
-			"text": "Villagers trade for emeralds, and every trade gives them experience toward better trades"
-		},
-		{
-			"type": "patchouli:text",
-			"flag": "tip_on_loading_tips:zombies_burn_in_sunlight",
-			"title": "Monsters and Raids",
-			"text": "Zombies, Skeletons and Phantoms burn in sunlight; a helmet, water or shade saves them, and Husks never burn"
-		},
-		{
-			"type": "patchouli:text",
-			"flag": "tip_on_loading_tips:creepers_are_afraid_of_cats",
-			"title": "Monsters and Raids",
-			"text": "Creepers run from cats and Ocelots, and Phantoms keep away from cats"
-		},
-		{
-			"type": "patchouli:text",
+			"type": "creativecompat:tip",
 			"flag": "tip_on_loading_tips:water_buckets_negate_fall_damage",
-			"title": "Basics and Interface",
-			"text": "Land in water, powder snow, cobwebs or on a slime block to take no fall damage; hay bales and honey blocks cut it by 80%"
+			"title": "Vanilla",
+			"topic": "Basics and Interface",
+			"text": "$(li)Land in water, powder snow, cobwebs or on a slime block to take no fall damage; hay bales and honey blocks cut it by 80%"
 		},
 		{
-			"type": "patchouli:text",
-			"flag": "tip_on_loading_tips:pigs_love_carrots",
-			"title": "Animals and Pets",
-			"text": "Pigs breed with carrots, potatoes, beetroot or golden carrots, and have litters of 1 to 3 piglets"
-		},
-		{
-			"type": "patchouli:text",
-			"flag": "tip_on_loading_tips:wolves_love_bones_to_tame_and_meat_to_heal",
-			"title": "Animals and Pets",
-			"text": "Tame wolves with bones and heal them with any meat, rotten flesh included"
-		},
-		{
-			"type": "patchouli:text",
-			"flag": "tip_on_loading_tips:shear_sheep_for_more_wool",
-			"title": "Animals and Pets",
-			"text": "Shear sheep for wool: a killed sheep drops none"
-		},
-		{
-			"type": "patchouli:text",
-			"flag": "tip_on_loading_tips:milk_removes_all_potion_effects",
-			"title": "Potions and Brewing",
-			"text": "Milk removes all potion effects"
-		},
-		{
-			"type": "patchouli:text",
-			"flag": "tip_on_loading_tips:looting_increases_mob_drops",
-			"title": "Tools and Magic",
-			"text": "Looting increases mob drops"
-		},
-		{
-			"type": "patchouli:text",
-			"flag": "tip_on_loading_tips:fire_aspect_cooks_meat_instantly",
-			"title": "Cooking and Food",
-			"text": "Animals that die on fire drop cooked meat, whether from Fire Aspect, Flame or lava"
-		},
-		{
-			"type": "patchouli:text",
-			"flag": "tip_on_loading_tips:blazes_are_weak_to_snowballs",
-			"title": "The Nether",
-			"text": "Blazes are weak to snowballs"
-		},
-		{
-			"type": "patchouli:text",
-			"flag": "tip_on_loading_tips:soul_sand_slows_you_down",
-			"title": "The Nether",
-			"text": "Soul sand slows you down unless your boots have Soul Speed, which makes you faster on soul sand and soul soil"
-		},
-		{
-			"type": "patchouli:text",
-			"flag": "tip_on_loading_tips:scaffolding_is_great_for_building",
-			"title": "Building and Music",
-			"text": "Scaffolding can be climbed, reaches 6 blocks out from a support, and breaks all at once from the bottom"
-		},
-		{
-			"type": "patchouli:text",
-			"flag": "tip_on_loading_tips:composters_turn_food_into_bone_meal",
-			"title": "Farming and Plants",
-			"text": "Composters turn plants, food, straw, bark and sawdust into bone meal"
-		},
-		{
-			"type": "patchouli:text",
-			"flag": "tip_on_loading_tips:barrels_are_cheaper_than_chests",
-			"title": "Storage and Labels",
-			"text": "Barrels cost less than chests and open with a block on top, but cannot join into a double chest"
-		},
-		{
-			"type": "patchouli:text",
-			"flag": "tip_on_loading_tips:smokers_cook_food_twice_as_fast",
-			"title": "Redstone and Machines",
-			"text": "Smokers cook food and blast furnaces smelt ores and raw metal twice as fast as a furnace, but take only their own kind"
-		},
-		{
-			"type": "patchouli:text",
-			"flag": "tip_on_loading_tips:anvils_can_rename_your_items",
-			"title": "Tools and Magic",
-			"text": "Anvils rename items cheaply and repair or combine them; costs rise with each use but never become 'Too Expensive'"
-		},
-		{
-			"type": "patchouli:text",
-			"flag": "tip_on_loading_tips:grindstones_remove_enchantments",
-			"title": "Tools and Magic",
-			"text": "Grindstones remove enchantments and rune colors for some XP, keep curses and names, and can rename any item for free"
-		},
-		{
-			"type": "patchouli:text",
-			"flag": "tip_on_loading_tips:lecterns_hold_books_for_reading",
-			"title": "Redstone and Machines",
-			"text": "A lectern holds a book anyone can read and sends a redstone pulse on each page turn"
-		},
-		{
-			"type": "patchouli:text",
-			"flag": "tip_on_loading_tips:stonecutters_save_stairs_and_slabs",
-			"title": "Building and Music",
-			"text": "A stonecutter turns one block into stairs, walls or two slabs with no waste"
-		},
-		{
-			"type": "patchouli:text",
-			"flag": "tip_on_loading_tips:hoppers_move_items_between_containers",
-			"title": "Redstone and Machines",
-			"text": "Hoppers pull items from above, push into the container they face and stop while powered"
-		},
-		{
-			"type": "patchouli:text",
-			"flag": "tip_on_loading_tips:comparators_detect_container_fullness_compare",
-			"title": "Redstone and Machines",
-			"text": "Comparators detect container fullness, compare, and subtract redstone signals!"
-		},
-		{
-			"type": "patchouli:text",
-			"flag": "tip_on_loading_tips:axolotls_help_fight_guardians_and_grant",
-			"title": "Animals and Pets",
-			"text": "Axolotls play dead to heal, and killing a mob one is fighting gives you Regeneration"
-		},
-		{
-			"type": "patchouli:text",
-			"flag": "tip_on_loading_tips:bees_produce_honey_and_wax",
-			"title": "Animals and Pets",
-			"text": "Bees fill hives with honey; take it with a bottle, or honeycomb with shears, and keep a campfire below to calm them"
-		},
-		{
-			"type": "patchouli:text",
-			"flag": "tip_on_loading_tips:spyglasses_zoom_in_on_the_horizon",
-			"title": "Travel and Maps",
-			"text": "Spyglasses, made from amethyst and copper, can be used to zoom in on distant things"
-		},
-		{
-			"type": "patchouli:text",
-			"flag": "tip_on_loading_tips:goats_can_ram_you_off_cliffs",
-			"title": "Animals and Pets",
-			"text": "Goats can ram you off cliffs, and a Goat that rams a hard block drops a goat horn"
-		},
-		{
-			"type": "patchouli:text",
-			"flag": "tip_on_loading_tips:frogs_eat_small_slimes_and_magma_cubes",
-			"title": "Animals and Pets",
-			"text": "Frogs eat small Slimes for slimeballs and small Magma Cubes for froglight in the Frog's color, set by its biome"
-		},
-		{
-			"type": "patchouli:text",
-			"flag": "tip_on_loading_tips:mud_is_made_from_dirt_and_water",
-			"title": "Caves and Oceans",
-			"text": "Use a water bottle on dirt to make mud; mud above pointed dripstone dries into clay"
-		},
-		{
-			"type": "patchouli:text",
-			"flag": "tip_on_loading_tips:mangrove_trees_grow_in_water",
-			"title": "Farming and Plants",
-			"text": "Mangrove trees grow in water"
-		},
-		{
-			"type": "patchouli:text",
-			"flag": "tip_on_loading_tips:sugar_cane_grows_on_sand_or_dirt",
-			"title": "Farming and Plants",
-			"text": "Sugar cane grows on sand or dirt"
-		},
-		{
-			"type": "patchouli:text",
-			"flag": "tip_on_loading_tips:pumpkins_need_space_to_grow",
-			"title": "Farming and Plants",
-			"text": "Pumpkins and melons need a free dirt, grass or farmland block beside the stem to grow"
-		},
-		{
-			"type": "patchouli:text",
-			"flag": "tip_on_loading_tips:campfires_can_cook_four_items",
-			"title": "Cooking and Food",
-			"text": "Campfires place unlit and cook four items"
-		},
-		{
-			"type": "patchouli:text",
-			"flag": "tip_on_loading_tips:bells_alert_villagers_to_raids",
-			"title": "Villages and Trading",
-			"text": "Ring a bell, by hand or with a projectile, to send villagers indoors and make nearby raiders glow"
-		},
-		{
-			"type": "patchouli:text",
-			"flag": "tip_on_loading_tips:mending_repairs_gear_using_xp_orbs",
-			"title": "Tools and Magic",
-			"text": "Mending repairs held and worn gear with the XP orbs you collect, before the XP reaches your level"
-		},
-		{
-			"type": "patchouli:text",
-			"flag": "tip_on_loading_tips:unbreaking_iii_makes_gear_last_longer",
-			"title": "Tools and Magic",
-			"text": "Unbreaking III makes gear last longer"
-		},
-		{
-			"type": "patchouli:text",
-			"flag": "tip_on_loading_tips:silk_touch_collects_beehives_with_bees_inside",
-			"title": "Tools and Magic",
-			"text": "Silk Touch collects beehives with bees inside"
-		},
-		{
-			"type": "patchouli:text",
-			"flag": "tip_on_loading_tips:feather_falling_iv_reduces_fall_damage",
-			"title": "Tools and Magic",
-			"text": "Feather Falling cuts fall damage and stops you trampling farmland"
-		},
-		{
-			"type": "patchouli:text",
-			"flag": "tip_on_loading_tips:blast_protection_reduces_explosion_damage_and",
-			"title": "Combat and Armor",
-			"text": "Protection, Fire, Blast and Projectile Protection exclude each other; each specific one guards best against its own damage"
-		},
-		{
-			"type": "patchouli:text",
-			"flag": "tip_on_loading_tips:thorns_damage_enemies_who_hit_you",
-			"title": "Combat and Armor",
-			"text": "Thorns damage enemies who hit you"
-		},
-		{
-			"type": "patchouli:text",
-			"flag": "tip_on_loading_tips:respiration_iii_lets_you_breathe_longer",
-			"title": "Caves and Oceans",
-			"text": "Underwater, Respiration and turtle shells add breath, Aqua Affinity restores mining speed and Depth Strider speeds you up"
-		},
-		{
-			"type": "patchouli:text",
-			"flag": "tip_on_loading_tips:ender_pearls_teleport_you_instantly",
-			"title": "Travel and Maps",
-			"text": "A thrown ender pearl teleports you where it lands, costs a little health and sometimes spawns an Endermite"
-		},
-		{
-			"type": "patchouli:text",
-			"flag": "tip_on_loading_tips:chorus_fruit_teleports_you_randomly",
-			"title": "The End",
-			"text": "Chorus fruit teleports you randomly"
-		},
-		{
-			"type": "patchouli:text",
-			"flag": "tip_on_loading_tips:gold_apples_give_extra_health_hearts",
-			"title": "Cooking and Food",
-			"text": "Golden foods give Regeneration and Absorption; gilded foods give more of both plus Resistance and Fire Resistance"
-		},
-		{
-			"type": "patchouli:text",
-			"flag": "tip_on_loading_tips:potions_of_speed_make_you_run_faster",
-			"title": "Potions and Brewing",
-			"text": "Potions of Speed make you run faster"
-		},
-		{
-			"type": "patchouli:text",
-			"flag": "tip_on_loading_tips:potions_of_strength_increase_melee_damage",
-			"title": "Potions and Brewing",
-			"text": "Potions of Strength increase melee damage"
-		},
-		{
-			"type": "patchouli:text",
-			"flag": "tip_on_loading_tips:potions_of_haste_speed_up_mining",
-			"title": "Potions and Brewing",
-			"text": "Potions of Haste speed up mining"
-		},
-		{
-			"type": "patchouli:text",
-			"flag": "tip_on_loading_tips:potions_of_invisibility_greatly_reduce_mob",
-			"title": "Potions and Brewing",
-			"text": "Potions of Invisibility greatly reduce mob detection range, but remove armor for full effect!"
-		},
-		{
-			"type": "patchouli:text",
-			"flag": "tip_on_loading_tips:potions_of_night_vision_see_in_the_dark",
-			"title": "Potions and Brewing",
-			"text": "Potions of Night Vision let you see in the dark"
-		},
-		{
-			"type": "patchouli:text",
-			"flag": "tip_on_loading_tips:potions_of_fire_resistance_stop_lava_damage",
-			"title": "Potions and Brewing",
-			"text": "Potions of Fire Resistance stop lava damage"
-		},
-		{
-			"type": "patchouli:text",
-			"flag": "tip_on_loading_tips:potions_of_water_breathing_are_for_diving",
-			"title": "Potions and Brewing",
-			"text": "Potions of Water Breathing let you breathe underwater"
-		},
-		{
-			"type": "patchouli:text",
-			"flag": "tip_on_loading_tips:lingering_potions_create_effect_clouds",
-			"title": "Potions and Brewing",
-			"text": "Lingering potions create effect clouds"
-		},
-		{
-			"type": "patchouli:text",
-			"flag": "tip_on_loading_tips:splash_potions_affect_multiple_entities",
-			"title": "Potions and Brewing",
-			"text": "Splash potions affect multiple entities"
-		},
-		{
-			"type": "patchouli:text",
-			"flag": "tip_on_loading_tips:spectral_arrows_highlight_enemies",
-			"title": "Combat and Armor",
-			"text": "Spectral arrows highlight enemies"
-		},
-		{
-			"type": "patchouli:text",
-			"flag": "tip_on_loading_tips:weakness_potions_help_cure_zombie_villagers",
-			"title": "Villages and Trading",
-			"text": "Cure a Zombie Villager with a splash Potion of Weakness, then a golden apple"
-		},
-		{
-			"type": "patchouli:text",
-			"flag": "tip_on_loading_tips:cartography_tables_zoom_out_your_maps",
-			"title": "Travel and Maps",
-			"text": "Cartography tables zoom out, copy and lock maps; a cauldron of water wipes one clean"
-		},
-		{
-			"type": "patchouli:text",
-			"flag": "tip_on_loading_tips:loom_tables_make_custom_banner_designs",
-			"title": "Building and Music",
-			"text": "Looms put patterns on banners; banner pattern items unlock the rare ones"
-		},
-		{
-			"type": "patchouli:text",
-			"flag": "tip_on_loading_tips:fireballs_can_be_hit_back_at_ghasts",
-			"title": "The Nether",
-			"text": "Fireballs can be hit back at Ghasts"
-		},
-		{
-			"type": "patchouli:text",
+			"type": "creativecompat:tip",
 			"flag": "tip_on_loading_tips:magma_blocks_deal_damage_when_stepped_on",
-			"title": "Basics and Interface",
-			"text": "Magma blocks hurt anything on them unless it crouches or wears Frost Walker boots"
+			"title": "Vanilla",
+			"topic": "Basics and Interface",
+			"text": "$(li)Magma blocks hurt anything on them unless it crouches or wears Frost Walker boots"
 		},
 		{
-			"type": "patchouli:text",
-			"flag": "tip_on_loading_tips:ice_blocks_melt_near_light_sources",
-			"title": "Seasons and Weather",
-			"text": "Ice melts near bright light, packed ice near lava or magma, and blue ice only where lava touches it"
+			"type": "creativecompat:tip",
+			"flag": "tip_on_loading_tips:spyglasses_zoom_in_on_the_horizon",
+			"title": "Vanilla",
+			"topic": "Travel and Maps",
+			"text": "$(li)Spyglasses, made from amethyst and copper, can be used to zoom in on distant things"
 		},
 		{
-			"type": "patchouli:text",
+			"type": "creativecompat:tip",
+			"flag": "tip_on_loading_tips:ender_pearls_teleport_you_instantly",
+			"title": "Vanilla",
+			"topic": "Travel and Maps",
+			"text": "$(li)A thrown ender pearl teleports you where it lands, costs a little health and sometimes spawns an Endermite"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_loading_tips:cartography_tables_zoom_out_your_maps",
+			"title": "Vanilla",
+			"topic": "Travel and Maps",
+			"text": "$(li)Cartography tables zoom out, copy and lock maps; a cauldron of water wipes one clean"
+		},
+		{
+			"type": "creativecompat:tip",
 			"flag": "tip_on_loading_tips:blue_ice_is_the_slipperiest_block",
-			"title": "Travel and Maps",
-			"text": "Blue ice is the slipperiest block to walk on. Boats have 3 speeds on ice, each slower than in vanilla: blue ice is fastest (as fast as vanilla ice), then packed ice, then plain ice"
+			"title": "Vanilla",
+			"topic": "Travel and Maps",
+			"text": "$(li)Blue ice is the slipperiest block to walk on. Boats have 3 speeds on ice, each slower than in vanilla: blue ice is fastest (as fast as vanilla ice), then packed ice, then plain ice"
 		},
 		{
-			"type": "patchouli:text",
-			"flag": "tip_on_loading_tips:lava_flows_further_in_the_nether",
-			"title": "The Nether",
-			"text": "Lava flows further in the Nether"
-		},
-		{
-			"type": "patchouli:text",
-			"flag": "tip_on_loading_tips:water_cannot_be_placed_in_the_nether",
-			"title": "The Nether",
-			"text": "Water cannot be placed in the Nether, except in a cauldron"
-		},
-		{
-			"type": "patchouli:text",
-			"flag": "tip_on_loading_tips:sponge_blocks_soak_up_nearby_water",
-			"title": "Caves and Oceans",
-			"text": "A sponge soaks up to 256 water blocks; dry a wet one in a furnace or by placing it in the Nether"
-		},
-		{
-			"type": "patchouli:text",
-			"flag": "tip_on_loading_tips:conduits_require_a_prismarine_frame",
-			"title": "Caves and Oceans",
-			"text": "A conduit in a prismarine frame gives Conduit Power underwater, and a full frame makes it attack hostile mobs"
-		},
-		{
-			"type": "patchouli:text",
-			"flag": "tip_on_loading_tips:beacons_require_a_pyramid_base",
-			"title": "Potions and Brewing",
-			"text": "A beacon's pyramid size unlocks effects, a richer base block strengthens them, payment sets the range, glass colors the beam"
-		},
-		{
-			"type": "patchouli:text",
-			"flag": "tip_on_loading_tips:elytra_let_you_glide_through_the_sky",
-			"title": "The End",
-			"text": "Elytra let you glide from a height; repair them with phantom membrane"
-		},
-		{
-			"type": "patchouli:text",
-			"flag": "tip_on_loading_tips:fireworks_boost_your_elytra_flight",
-			"title": "The End",
-			"text": "Fireworks boost elytra flight"
-		},
-		{
-			"type": "patchouli:text",
-			"flag": "tip_on_loading_tips:shulker_boxes_are_portable_chests",
-			"title": "The End",
-			"text": "Shulker boxes keep their items when broken; craft them from shulker shells, dropped by Shulkers in End Cities"
-		},
-		{
-			"type": "patchouli:text",
-			"flag": "tip_on_loading_tips:end_crystals_respawn_the_ender_dragon",
-			"title": "The End",
-			"text": "End crystals respawn the Ender Dragon"
-		},
-		{
-			"type": "patchouli:text",
-			"flag": "tip_on_loading_tips:silverfish_spawn_from_infested_blocks_and",
-			"title": "Monsters and Raids",
-			"text": "Silverfish come from spawners and from infested blocks, which look like stone but break fast"
-		},
-		{
-			"type": "patchouli:text",
-			"flag": "tip_on_loading_tips:wandering_traders_offer_exotic_items",
-			"title": "Villages and Trading",
-			"text": "Wandering Traders offer exotic items"
-		},
-		{
-			"type": "patchouli:text",
-			"flag": "tip_on_loading_tips:lead_animals_to_move_them_easily",
-			"title": "Animals and Pets",
-			"text": "Leads let you walk animals and tie them to fences"
-		},
-		{
-			"type": "patchouli:text",
-			"flag": "tip_on_loading_tips:name_tags_prevent_mobs_from_despawning",
-			"title": "Animals and Pets",
-			"text": "Name tags prevent mobs from despawning"
-		},
-		{
-			"type": "patchouli:text",
-			"flag": "tip_on_loading_tips:saddles_let_you_ride_horses_and_pigs",
-			"title": "Animals and Pets",
-			"text": "Saddle a horse, pig or lava-walking Strider to ride it; steer pigs with a carrot on a stick, Striders with a warped fungus on one"
-		},
-		{
-			"type": "patchouli:text",
-			"flag": "tip_on_loading_tips:horse_armor_protects_your_mount",
-			"title": "Animals and Pets",
-			"text": "Horse armor protects your mount"
-		},
-		{
-			"type": "patchouli:text",
-			"flag": "tip_on_loading_tips:llamas_can_carry_chests_for_storage",
-			"title": "Animals and Pets",
-			"text": "Llamas can carry chests for storage"
-		},
-		{
-			"type": "patchouli:text",
-			"flag": "tip_on_loading_tips:mules_are_a_cross_between_horses_and_donkeys",
-			"title": "Animals and Pets",
-			"text": "Mules are a cross between horses and donkeys"
-		},
-		{
-			"type": "patchouli:text",
-			"flag": "tip_on_loading_tips:ravagers_can_be_stunned_by_shields",
-			"title": "Monsters and Raids",
-			"text": "Blocking a Ravager's bite with a shield stuns it, and it roars to knock you back when it recovers"
-		},
-		{
-			"type": "patchouli:text",
-			"flag": "tip_on_loading_tips:vindicators_are_fast_and_dangerous",
-			"title": "Monsters and Raids",
-			"text": "Vindicators are fast and dangerous"
-		},
-		{
-			"type": "patchouli:text",
+			"type": "creativecompat:tip",
 			"flag": "tip_on_loading_tips:pillager_outposts_hold_trapped_allays",
-			"title": "Travel and Maps",
-			"text": "Some Pillager outposts hold caged Allays"
+			"title": "Vanilla",
+			"topic": "Travel and Maps",
+			"text": "$(li)Some Pillager outposts hold caged Allays"
 		},
 		{
-			"type": "patchouli:text",
-			"flag": "tip_on_loading_tips:villagers_change_jobs_based_on_blocks",
-			"title": "Villages and Trading",
-			"text": "Villagers take the job of a free workstation nearby and keep it once you have traded with them"
-		},
-		{
-			"type": "patchouli:text",
-			"flag": "tip_on_loading_tips:snow_golems_leave_a_trail_of_snow",
-			"title": "Animals and Pets",
-			"text": "Snow Golems leave snow trails and throw snowballs; shear off the pumpkin to see their face"
-		},
-		{
-			"type": "patchouli:text",
-			"flag": "tip_on_loading_tips:suspicious_stew_gives_random_effects",
-			"title": "Potions and Brewing",
-			"text": "Suspicious stew gives one effect, set by the flower it was made with"
-		},
-		{
-			"type": "patchouli:text",
-			"flag": "tip_on_loading_tips:lava_buckets_are_the_best_furnace_fuel",
-			"title": "Redstone and Machines",
-			"text": "Lava buckets are a great furnace fuel"
-		},
-		{
-			"type": "patchouli:text",
-			"flag": "tip_on_loading_tips:wooden_buttons_have_a_longer_signal",
-			"title": "Redstone and Machines",
-			"text": "Wooden buttons and pressure plates react to arrows and items, stone ones only to players and mobs"
-		},
-		{
-			"type": "patchouli:text",
-			"flag": "tip_on_loading_tips:iron_doors_require_a_redstone_signal",
-			"title": "Redstone and Machines",
-			"text": "Iron doors and iron trapdoors open only with redstone"
-		},
-		{
-			"type": "patchouli:text",
-			"flag": "tip_on_loading_tips:trapdoors_can_be_used_as_ladders",
-			"title": "Building and Music",
-			"text": "An open trapdoor above a ladder can be climbed like one"
-		},
-		{
-			"type": "patchouli:text",
-			"flag": "tip_on_loading_tips:stairs_can_be_waterlogged",
-			"title": "Building and Music",
-			"text": "Stairs, slabs, fences, walls, panes and many other partial blocks can hold water"
-		},
-		{
-			"type": "patchouli:text",
-			"flag": "tip_on_loading_tips:fences_connect_to_most_solid_blocks",
-			"title": "Building and Music",
-			"text": "Fences connect to solid blocks and are too high to jump, and fence gates in them open either way"
-		},
-		{
-			"type": "patchouli:text",
-			"flag": "tip_on_loading_tips:pointed_dripstone_fills_cauldrons",
-			"title": "Caves and Oceans",
-			"text": "Pointed dripstone fills cauldrons"
-		},
-		{
-			"type": "patchouli:text",
-			"flag": "tip_on_loading_tips:leather_boots_let_you_walk_on_snow",
-			"title": "Seasons and Weather",
-			"text": "Powder snow freezes anyone who sinks into it; leather boots let you walk on top"
-		},
-		{
-			"type": "patchouli:text",
-			"flag": "tip_on_loading_tips:magma_cubes_are_immune_to_fire",
-			"title": "The Nether",
-			"text": "Magma cubes are immune to fire"
-		},
-		{
-			"type": "patchouli:text",
-			"flag": "tip_on_loading_tips:piglin_brutes_never_barter",
-			"title": "The Nether",
-			"text": "Piglin Brutes never barter"
-		},
-		{
-			"type": "patchouli:text",
-			"flag": "tip_on_loading_tips:hoglins_are_afraid_of_warped_fungus_nether",
-			"title": "The Nether",
-			"text": "Hoglins breed with crimson fungus and flee warped fungus, portals and respawn anchors; out of the Nether they become Zoglins"
-		},
-		{
-			"type": "patchouli:text",
-			"flag": "tip_on_loading_tips:bastions_are_full_of_gold_blocks",
-			"title": "The Nether",
-			"text": "Bastions hold gold blocks and rich loot, Pigstep disc included"
-		},
-		{
-			"type": "patchouli:text",
+			"type": "creativecompat:tip",
 			"flag": "tip_on_loading_tips:compasses_point_to_world_spawn",
-			"title": "Travel and Maps",
-			"text": "Compasses point to spawn in the Overworld, to your entry portal in the Nether and to the exit portal in the End"
+			"title": "Vanilla",
+			"topic": "Travel and Maps",
+			"text": "$(li)Compasses point to spawn in the Overworld, to your entry portal in the Nether and to the exit portal in the End"
 		},
 		{
-			"type": "patchouli:text",
+			"type": "creativecompat:tip",
 			"flag": "tip_on_loading_tips:clocks_show_the_time_of_day_but_dont_work_in_the",
-			"title": "Travel and Maps",
-			"text": "Clocks show the time of day, but don't work in the Nether or End!"
+			"title": "Vanilla",
+			"topic": "Travel and Maps",
+			"text": "$(li)Clocks show the time of day, but don't work in the Nether or End!"
 		},
 		{
-			"type": "patchouli:text",
-			"flag": "tip_on_loading_tips:daylight_detectors_activate_when_exposed_to",
-			"title": "Redstone and Machines",
-			"text": "Daylight detectors give a signal in sunlight, or at night once clicked to invert them"
-		},
-		{
-			"type": "patchouli:text",
-			"flag": "tip_on_loading_tips:sand_falls_if_there_is_no_block_below",
-			"title": "Building and Music",
-			"text": "Sand, gravel and concrete powder fall with nothing below; a falling anvil or pointed dripstone hurts what it hits"
-		},
-		{
-			"type": "patchouli:text",
-			"flag": "tip_on_loading_tips:concrete_is_made_by_wetting_powder",
-			"title": "Building and Music",
-			"text": "Concrete powder hardens into concrete when it touches water"
-		},
-		{
-			"type": "patchouli:text",
-			"flag": "tip_on_loading_tips:item_frames_can_be_placed_on_floors",
-			"title": "Building and Music",
-			"text": "Item frames go on any face, floors and ceilings included; a glass item frame hides its frame"
-		},
-		{
-			"type": "patchouli:text",
-			"flag": "tip_on_loading_tips:honey_bottles_remove_poison",
-			"title": "Potions and Brewing",
-			"text": "Honey bottles remove poison"
-		},
-		{
-			"type": "patchouli:text",
-			"flag": "tip_on_loading_tips:sugar_speeds_up_baby_horses",
-			"title": "Animals and Pets",
-			"text": "Feed baby horses sugar, wheat, apples or hay to make them grow faster"
-		},
-		{
-			"type": "patchouli:text",
-			"flag": "tip_on_loading_tips:raw_fish_heals_injured_cats",
-			"title": "Animals and Pets",
-			"text": "Raw fish heals injured cats"
-		},
-		{
-			"type": "patchouli:text",
-			"flag": "tip_on_loading_tips:zombies_can_break_wooden_doors",
-			"title": "Monsters and Raids",
-			"text": "Zombies break wooden doors on Hard difficulty"
-		},
-		{
-			"type": "patchouli:text",
-			"flag": "tip_on_loading_tips:skeleton_horses_spawn_during_storms",
-			"title": "Monsters and Raids",
-			"text": "Skeleton horses spawn during storms"
-		},
-		{
-			"type": "patchouli:text",
-			"flag": "tip_on_loading_tips:slimes_only_spawn_in_certain_chunks",
-			"title": "Monsters and Raids",
-			"text": "Slimes spawn in swamps at night and in certain chunks below y 40"
-		},
-		{
-			"type": "patchouli:text",
-			"flag": "tip_on_loading_tips:witches_use_potions_to_heal",
-			"title": "Monsters and Raids",
-			"text": "Witches use potions to heal"
-		},
-		{
-			"type": "patchouli:text",
-			"flag": "tip_on_loading_tips:big_dripleaves_collapse_under_weight",
-			"title": "Farming and Plants",
-			"text": "Big dripleaves collapse under weight"
-		},
-		{
-			"type": "patchouli:text",
-			"flag": "tip_on_loading_tips:glow_berries_provide_light_and_food",
-			"title": "Farming and Plants",
-			"text": "Glow berries provide light and food"
-		},
-		{
-			"type": "patchouli:text",
-			"flag": "tip_on_loading_tips:sculk_catalysts_create_sculk_blocks",
-			"title": "Caves and Oceans",
-			"text": "Sculk catalysts spread sculk where mobs die nearby"
-		},
-		{
-			"type": "patchouli:text",
-			"flag": "tip_on_loading_tips:soul_torches_give_off_low_light",
-			"title": "Building and Music",
-			"text": "Soul torches give less light than torches but do not melt snow or ice"
-		},
-		{
-			"type": "patchouli:text",
-			"flag": "tip_on_loading_tips:nether_gold_ore_drops_nuggets",
-			"title": "The Nether",
-			"text": "Nether gold ore and gilded blackstone drop gold nuggets"
-		},
-		{
-			"type": "patchouli:text",
-			"flag": "tip_on_loading_tips:twisting_vines_grow_upward",
-			"title": "The Nether",
-			"text": "Twisting vines grow up and weeping vines grow down; both can be climbed"
-		},
-		{
-			"type": "patchouli:text",
-			"flag": "tip_on_loading_tips:basalt_forms_from_blue_ice_and_lava",
-			"title": "The Nether",
-			"text": "Lava flowing over soul soil next to blue ice turns into basalt"
-		},
-		{
-			"type": "patchouli:text",
-			"flag": "tip_on_loading_tips:cobblestone_forms_from_water_and_lava",
-			"title": "Caves and Oceans",
-			"text": "Water and lava make cobblestone, or other stones when the lava touches certain blocks"
-		},
-		{
-			"type": "patchouli:text",
-			"flag": "tip_on_loading_tips:obsidian_forms_when_water_hits_source_lava",
-			"title": "Caves and Oceans",
-			"text": "Obsidian forms when water hits source lava"
-		},
-		{
-			"type": "patchouli:text",
-			"flag": "tip_on_loading_tips:crying_obsidian_cannot_be_moved_by_pistons",
-			"title": "Redstone and Machines",
-			"text": "Obsidian and crying obsidian cannot be pushed by pistons"
-		},
-		{
-			"type": "patchouli:text",
+			"type": "creativecompat:tip",
 			"flag": "tip_on_loading_tips:strongholds_have_libraries_full_of_books",
-			"title": "Travel and Maps",
-			"text": "Strongholds have libraries full of books"
+			"title": "Vanilla",
+			"topic": "Travel and Maps",
+			"text": "$(li)Strongholds have libraries full of books"
 		},
 		{
-			"type": "patchouli:text",
+			"type": "creativecompat:tip",
 			"flag": "tip_on_loading_tips:eyes_of_ender_lead_to_the_portal",
-			"title": "Travel and Maps",
-			"text": "Eyes of Ender lead to the portal"
+			"title": "Vanilla",
+			"topic": "Travel and Maps",
+			"text": "$(li)Eyes of Ender lead to the portal"
 		},
 		{
-			"type": "patchouli:text",
-			"flag": "tip_on_loading_tips:shulkers_fire_levitation_bullets",
-			"title": "The End",
-			"text": "Shulkers fire levitation bullets"
-		},
-		{
-			"type": "patchouli:text",
-			"flag": "tip_on_loading_tips:end_ships_hold_the_elytra",
-			"title": "The End",
-			"text": "Every player can take an elytra from each End ship"
-		},
-		{
-			"type": "patchouli:text",
-			"flag": "tip_on_loading_tips:armor_stands_can_hold_any_item",
-			"title": "Building and Music",
-			"text": "Armor stands have arms and can hold an item in each hand"
-		},
-		{
-			"type": "patchouli:text",
-			"flag": "tip_on_loading_tips:pistons_can_push_up_to_12_blocks",
-			"title": "Redstone and Machines",
-			"text": "Pistons push up to 12 blocks; sticky pistons also pull one back, even another piston"
-		},
-		{
-			"type": "patchouli:text",
-			"flag": "tip_on_loading_tips:redstone_torches_invert_signals",
-			"title": "Redstone and Machines",
-			"text": "Redstone torches invert signals"
-		},
-		{
-			"type": "patchouli:text",
-			"flag": "tip_on_loading_tips:tnt_can_be_lit_with_fire_charges",
-			"title": "Redstone and Machines",
-			"text": "TNT is lit by flint and steel, fire charges, fire, redstone or Flame arrows"
-		},
-		{
-			"type": "patchouli:text",
+			"type": "creativecompat:tip",
 			"flag": "tip_on_loading_tips:the_recovery_compass_points_to_where_you_last",
-			"title": "Travel and Maps",
-			"text": "The recovery compass, crafted with echo shards, points to where you last died"
+			"title": "Vanilla",
+			"topic": "Travel and Maps",
+			"text": "$(li)The recovery compass, crafted with echo shards, points to where you last died"
 		},
 		{
-			"type": "patchouli:text",
-			"flag": "tip_on_loading_tips:ancient_cities_are_the_only_place_to_find_swift",
-			"title": "Tools and Magic",
-			"text": "Swift Sneak, found only in Ancient City chests, lets you walk faster while crouching"
-		},
-		{
-			"type": "patchouli:text",
-			"flag": "tip_on_loading_tips:the_warden_is_completely_blind_but_has",
-			"title": "Monsters and Raids",
-			"text": "The blind Warden, summoned by sculk shriekers, hunts by sound; sneak to stay quiet and throw items to lure it away"
-		},
-		{
-			"type": "patchouli:text",
-			"flag": "tip_on_loading_tips:wool_blocks_dampen_vibrations_making_you",
-			"title": "Monsters and Raids",
-			"text": "Wool and carpet hide vibrations from sculk, steps on them included, and a minecart over wool runs silently"
-		},
-		{
-			"type": "patchouli:text",
-			"flag": "tip_on_loading_tips:allay_mobs_will_collect_items_for_you_if_you",
-			"title": "Animals and Pets",
-			"text": "Allays fetch items matching the one you give them, and one dancing to a jukebox duplicates when given an amethyst shard"
-		},
-		{
-			"type": "patchouli:text",
-			"flag": "tip_on_loading_tips:glow_ink_sacs_make_sign_text_glow_in_the_dark",
-			"title": "Building and Music",
-			"text": "Glow ink sacs from Glow Squids make sign text glow and craft glowing wool and carpet; an ink sac clears sign glow"
-		},
-		{
-			"type": "patchouli:text",
-			"flag": "tip_on_loading_tips:firework_rockets_with_stars_deal_blast_damage",
-			"title": "Combat and Armor",
-			"text": "Firework rockets with stars deal blast damage when fired from crossbows"
-		},
-		{
-			"type": "patchouli:text",
-			"flag": "tip_on_loading_tips:multishot_crossbows_fire_three_arrows_for_the",
-			"title": "Combat and Armor",
-			"text": "Multishot fires three arrows and Piercing goes through mobs, but not both; Quick Charge reloads faster"
-		},
-		{
-			"type": "patchouli:text",
-			"flag": "tip_on_loading_tips:sweeping_edge_increases_the_damage_of_your",
-			"title": "Combat and Armor",
-			"text": "Sweeping Edge increases the damage of your sword's sweep attack"
-		},
-		{
-			"type": "patchouli:text",
-			"flag": "tip_on_loading_tips:knockback_is_great_for_keeping_creepers_at_a",
-			"title": "Combat and Armor",
-			"text": "Knockback is great for keeping Creepers at a distance"
-		},
-		{
-			"type": "patchouli:text",
-			"flag": "tip_on_loading_tips:smite_deals_massive_damage_to_undead_mobs_like",
-			"title": "Combat and Armor",
-			"text": "Smite hits undead harder, Bane of Arthropods hits spiders harder and cuts cobwebs fast; neither combines with Sharpness"
-		},
-		{
-			"type": "patchouli:text",
-			"flag": "tip_on_loading_tips:impaling_tridents_deal_extra_damage_to_all",
-			"title": "Combat and Armor",
-			"text": "Impaling tridents deal extra damage to all aquatic mobs"
-		},
-		{
-			"type": "patchouli:text",
-			"flag": "tip_on_loading_tips:loyalty_tridents_fly_back_to_your_hand_after",
-			"title": "Combat and Armor",
-			"text": "Tridents: Loyalty returns them, Channeling calls lightning, Riptide launches you in rain, water or a cauldron but excludes both"
-		},
-		{
-			"type": "patchouli:text",
-			"flag": "tip_on_loading_tips:infinity_bows_never_run_out_of_arrows_as_long_as",
-			"title": "Combat and Armor",
-			"text": "On bows, Power adds damage, Punch knockback, Flame fire, and Infinity spares arrows; Infinity and Mending exclude each other"
-		},
-		{
-			"type": "patchouli:text",
-			"flag": "tip_on_loading_tips:tipped_arrows_can_apply_potion_effects_from_a",
-			"title": "Combat and Armor",
-			"text": "Tipped arrows can apply potion effects from a distance"
-		},
-		{
-			"type": "patchouli:text",
-			"flag": "tip_on_loading_tips:observers_detect_block_updates_in_front_of_them",
-			"title": "Redstone and Machines",
-			"text": "Observers detect block updates in front of them"
-		},
-		{
-			"type": "patchouli:text",
-			"flag": "tip_on_loading_tips:target_blocks_give_a_stronger_redstone_signal_if",
-			"title": "Redstone and Machines",
-			"text": "Target blocks give a stronger redstone signal if hit in the center"
-		},
-		{
-			"type": "patchouli:text",
-			"flag": "tip_on_loading_tips:note_blocks_play_different_sounds_depending_on",
-			"title": "Building and Music",
-			"text": "Note blocks play different sounds depending on the block below"
-		},
-		{
-			"type": "patchouli:text",
-			"flag": "tip_on_loading_tips:trapped_chests_give_off_a_redstone_signal_when",
-			"title": "Redstone and Machines",
-			"text": "Trapped chests give off a redstone signal when opened"
-		},
-		{
-			"type": "patchouli:text",
-			"flag": "tip_on_loading_tips:redstone_repeaters_can_delay_signals_up_to_0_4",
-			"title": "Redstone and Machines",
-			"text": "Redstone repeaters can delay signals up to 0.4 seconds"
-		},
-		{
-			"type": "patchouli:text",
-			"flag": "tip_on_loading_tips:droppers_move_items_while_dispensers_use_them",
-			"title": "Redstone and Machines",
-			"text": "Droppers move items, while dispensers use them"
-		},
-		{
-			"type": "patchouli:text",
-			"flag": "tip_on_loading_tips:dispensers_can_equip_armor_onto_players_and",
-			"title": "Redstone and Machines",
-			"text": "Dispensers can equip armor onto players and armor stands"
-		},
-		{
-			"type": "patchouli:text",
-			"flag": "tip_on_loading_tips:powered_rails_can_be_used_to_launch_minecarts_up",
-			"title": "Redstone and Machines",
-			"text": "Powered rails speed carts up slopes, detector rails signal when a cart passes and activator rails eject riders"
-		},
-		{
-			"type": "patchouli:text",
-			"flag": "tip_on_loading_tips:redstone_dust_can_travel_up_transparent_blocks",
-			"title": "Redstone and Machines",
-			"text": "Redstone dust can travel up transparent blocks like glass"
-		},
-		{
-			"type": "patchouli:text",
-			"flag": "tip_on_loading_tips:slime_blocks_bounce_entities_high_into_the_air",
-			"title": "Redstone and Machines",
-			"text": "Slime blocks bounce you, honey blocks stop jumps and let you slide down walls, and the two never stick together"
-		},
-		{
-			"type": "patchouli:text",
-			"flag": "tip_on_loading_tips:sweet_berry_bushes_slow_you_down_and_deal_damage",
-			"title": "Farming and Plants",
-			"text": "Sweet berry bushes slow you down and hurt you unless you wear leggings"
-		},
-		{
-			"type": "patchouli:text",
-			"flag": "tip_on_loading_tips:foxes_will_pick_up_and_use_any_item_you_drop",
-			"title": "Animals and Pets",
-			"text": "Foxes pick up and use dropped items, so a Fox holding a Fire Aspect sword can set you alight"
-		},
-		{
-			"type": "patchouli:text",
-			"flag": "tip_on_loading_tips:polar_bears_are_peaceful_unless_you_get_near",
-			"title": "Animals and Pets",
-			"text": "Polar Bears are peaceful unless you get near their cubs"
-		},
-		{
-			"type": "patchouli:text",
-			"flag": "tip_on_loading_tips:pandas_have_different_personalities_based_on",
-			"title": "Animals and Pets",
-			"text": "Pandas have personalities set by their genes, and a sneezing baby Panda can drop slimeballs"
-		},
-		{
-			"type": "patchouli:text",
-			"flag": "tip_on_loading_tips:parrots_mimic_the_sounds_of_nearby_hostile_mobs",
-			"title": "Animals and Pets",
-			"text": "Parrots imitate nearby hostile mobs, and cookies poison them"
-		},
-		{
-			"type": "patchouli:text",
-			"flag": "tip_on_loading_tips:curing_a_zombie_villager_gives_you_massive_trade",
-			"title": "Villages and Trading",
-			"text": "Hero of the Village, good gossip and curing a Zombie Villager lower prices; a cure's discount is lost if it turns again"
-		},
-		{
-			"type": "patchouli:text",
-			"flag": "tip_on_loading_tips:iron_golems_spawn_in_villages_to_protect_against",
-			"title": "Villages and Trading",
-			"text": "Iron Golems guard villages and drop no iron when killed; heal one with iron ingots"
-		},
-		{
-			"type": "patchouli:text",
-			"flag": "tip_on_loading_tips:vindicators_named_johnny_will_attack_every",
-			"title": "Monsters and Raids",
-			"text": "Vindicators named 'Johnny' will attack every nearby mob"
-		},
-		{
-			"type": "patchouli:text",
-			"flag": "tip_on_loading_tips:totems_of_undying_must_be_held_to_save_you_from",
-			"title": "Combat and Armor",
-			"text": "A totem of undying saves you from your hand or your charm slot"
-		},
-		{
-			"type": "patchouli:text",
-			"flag": "tip_on_loading_tips:vexes_are_summoned_by_evokers_and_can_fly",
-			"title": "Monsters and Raids",
-			"text": "Vexes are summoned by Evokers and can fly through walls"
-		},
-		{
-			"type": "patchouli:text",
-			"flag": "tip_on_loading_tips:phantoms_spawn_if_you_havent_slept_for_three",
-			"title": "Monsters and Raids",
-			"text": "Phantoms come after several nights in a row without sleep; wind chimes keep them away"
-		},
-		{
-			"type": "patchouli:text",
-			"flag": "tip_on_loading_tips:slow_falling_potions_are_made_using_phantom",
-			"title": "Potions and Brewing",
-			"text": "Slow Falling potions are made using phantom membranes"
-		},
-		{
-			"type": "patchouli:text",
-			"flag": "tip_on_loading_tips:drowned_mobs_can_spawn_with_tridents_and",
-			"title": "Caves and Oceans",
-			"text": "Drowned mobs can spawn with tridents and nautilus shells"
-		},
-		{
-			"type": "patchouli:text",
-			"flag": "tip_on_loading_tips:scutes_are_dropped_when_baby_turtles_grow_into",
-			"title": "Animals and Pets",
-			"text": "Scutes are dropped when baby Turtles grow into adults"
-		},
-		{
-			"type": "patchouli:text",
-			"flag": "tip_on_loading_tips:dolphins_will_lead_you_to_shipwrecks_if_you_feed",
-			"title": "Caves and Oceans",
-			"text": "Dolphins will lead you to shipwrecks if you feed them fish"
-		},
-		{
-			"type": "patchouli:text",
-			"flag": "tip_on_loading_tips:soul_sand_underwater_creates_bubble_columns_that",
-			"title": "Caves and Oceans",
-			"text": "Underwater, soul sand makes bubble columns that push up and magma blocks make ones that pull down"
-		},
-		{
-			"type": "patchouli:text",
-			"flag": "tip_on_loading_tips:kelp_can_be_smelted_into_dried_kelp_for_a_quick",
-			"title": "Caves and Oceans",
-			"text": "Kelp can be smelted into dried kelp for a quick snack"
-		},
-		{
-			"type": "patchouli:text",
-			"flag": "tip_on_loading_tips:sea_pickles_provide_light_when_placed_underwater",
-			"title": "Caves and Oceans",
-			"text": "Sea pickles provide light when placed underwater"
-		},
-		{
-			"type": "patchouli:text",
-			"flag": "tip_on_loading_tips:coral_fans_must_stay_in_water_or_they_will_turn",
-			"title": "Caves and Oceans",
-			"text": "Coral fans must stay in water or they will turn gray"
-		},
-		{
-			"type": "patchouli:text",
-			"flag": "tip_on_loading_tips:tropical_fish_can_be_carried_in_buckets",
-			"title": "Caves and Oceans",
-			"text": "Fish, axolotls and tadpoles can be carried in water buckets"
-		},
-		{
-			"type": "patchouli:text",
-			"flag": "tip_on_loading_tips:pufferfish_deal_poison_damage_if_you_touch_them",
-			"title": "Caves and Oceans",
-			"text": "Pufferfish deal poison damage if you touch them"
-		},
-		{
-			"type": "patchouli:text",
-			"flag": "tip_on_loading_tips:lush_caves_are_filled_with_moss_glow_berries_and",
-			"title": "Caves and Oceans",
-			"text": "Lush Caves are filled with moss, glow berries, and spore blossoms"
-		},
-		{
-			"type": "patchouli:text",
-			"flag": "tip_on_loading_tips:pointed_dripstone_can_be_used_to_create_infinite",
-			"title": "Caves and Oceans",
-			"text": "Pointed dripstone can be used to create infinite lava or water"
-		},
-		{
-			"type": "patchouli:text",
-			"flag": "tip_on_loading_tips:azalea_trees_mark_the_location_of_a_lush_cave",
-			"title": "Caves and Oceans",
-			"text": "Azalea trees mark the location of a Lush Cave below"
-		},
-		{
-			"type": "patchouli:text",
-			"flag": "tip_on_loading_tips:lightning_rods_protect_your_wooden_roofs_from",
-			"title": "Seasons and Weather",
-			"text": "Lightning rods protect your wooden roofs from fire"
-		},
-		{
-			"type": "patchouli:text",
-			"flag": "tip_on_loading_tips:tinted_glass_blocks_light_but_is_still",
-			"title": "Building and Music",
-			"text": "Tinted glass blocks light but is still transparent"
-		},
-		{
-			"type": "patchouli:text",
-			"flag": "tip_on_loading_tips:amethyst_geodes_are_found_deep_underground_in",
-			"title": "Caves and Oceans",
-			"text": "Budding amethyst in underground geodes grows clusters that drop four shards; it cannot be moved, even with Silk Touch"
-		},
-		{
-			"type": "patchouli:text",
-			"flag": "tip_on_loading_tips:deepslate_is_tougher_than_stone_and_takes_longer",
-			"title": "Caves and Oceans",
-			"text": "Deepslate is tougher than stone and takes longer to mine"
-		},
-		{
-			"type": "patchouli:text",
-			"flag": "tip_on_loading_tips:end_crystal_beams_can_be_blocked_with_blocks_to",
-			"title": "The End",
-			"text": "End crystal beams can be blocked with blocks to stop the Dragon's heal"
-		},
-		{
-			"type": "patchouli:text",
-			"flag": "tip_on_loading_tips:the_dragon_breath_can_be_collected_in_glass",
-			"title": "The End",
-			"text": "The dragon breath can be collected in glass bottles"
-		},
-		{
-			"type": "patchouli:text",
-			"flag": "tip_on_loading_tips:lingering_potions_are_made_using_dragon_breath",
-			"title": "The End",
-			"text": "Lingering potions are made using dragon breath"
-		},
-		{
-			"type": "patchouli:text",
-			"flag": "tip_on_loading_tips:wither_skeletons_only_spawn_in_nether_fortresses",
-			"title": "The Nether",
-			"text": "Wither Skeletons spawn only in Nether Fortresses and sometimes drop their skull"
-		},
-		{
-			"type": "patchouli:text",
-			"flag": "tip_on_loading_tips:wither_skulls_are_needed_to_summon_the_wither",
-			"title": "The Nether",
-			"text": "Three Wither Skeleton skulls on a T of soul sand or soul soil summon the Wither, which drops a Nether star"
-		},
-		{
-			"type": "patchouli:text",
-			"flag": "tip_on_loading_tips:netherite_armor_is_fireproof_and_wont_burn_in",
-			"title": "The Nether",
-			"text": "Netherite armor is fireproof and won't burn in lava"
-		},
-		{
-			"type": "patchouli:text",
-			"flag": "tip_on_loading_tips:ancient_debris_is_most_common_at_y_level_15_in",
-			"title": "The Nether",
-			"text": "Ancient debris is most common around y 15 in the Nether and smelts into netherite scrap"
-		},
-		{
-			"type": "patchouli:text",
+			"type": "creativecompat:tip",
 			"flag": "tip_on_loading_tips:lodestones_allow_compasses_to_point_to_a",
-			"title": "Travel and Maps",
-			"text": "Lodestones allow compasses to point to a specific block"
+			"title": "Vanilla",
+			"topic": "Travel and Maps",
+			"text": "$(li)Lodestones allow compasses to point to a specific block"
 		},
 		{
-			"type": "patchouli:text",
-			"flag": "tip_on_loading_tips:piglins_love_gold_and_will_barter_with_you_for",
-			"title": "The Nether",
-			"text": "Piglins love gold and will barter with you for it"
-		},
-		{
-			"type": "patchouli:text",
-			"flag": "tip_on_loading_tips:wear_gold_armor_to_stop_piglins_from_attacking",
-			"title": "The Nether",
-			"text": "Wear gold armor to stop Piglins from attacking you"
-		},
-		{
-			"type": "patchouli:text",
-			"flag": "tip_on_loading_tips:piglin_brutes_protect_bastions_and_cannot_be",
-			"title": "The Nether",
-			"text": "Piglin Brutes protect Bastions and cannot be distracted by gold"
-		},
-		{
-			"type": "patchouli:text",
-			"flag": "tip_on_loading_tips:zombified_piglins_are_neutral_until_you_attack",
-			"title": "The Nether",
-			"text": "Zombified Piglins are neutral until you attack them"
-		},
-		{
-			"type": "patchouli:text",
-			"flag": "tip_on_loading_tips:ghast_tears_are_used_to_brew_regeneration",
-			"title": "The Nether",
-			"text": "Ghast tears are used to brew Regeneration potions"
-		},
-		{
-			"type": "patchouli:text",
-			"flag": "tip_on_loading_tips:magma_cream_is_used_for_fire_resistance_potions",
-			"title": "The Nether",
-			"text": "Magma cream is used for Fire Resistance potions"
-		},
-		{
-			"type": "patchouli:text",
+			"type": "creativecompat:tip",
 			"flag": "tip_on_loading_tips:ruined_portals_appear_in_both_the_overworld_and",
-			"title": "Travel and Maps",
-			"text": "Ruined portals appear in both the Overworld and the Nether"
+			"title": "Vanilla",
+			"topic": "Travel and Maps",
+			"text": "$(li)Ruined portals appear in both the Overworld and the Nether"
 		},
 		{
-			"type": "patchouli:text",
-			"flag": "tip_on_loading_tips:respawn_anchors_allow_you_to_set_your_spawn_in",
-			"title": "The Nether",
-			"text": "Respawn anchors, made from crying obsidian and charged with glowstone, set your spawn in the Nether and explode elsewhere"
-		},
-		{
-			"type": "patchouli:text",
-			"flag": "tip_on_loading_tips:blackstone_can_be_used_as_a_substitute_for",
-			"title": "The Nether",
-			"text": "Blackstone can be used as a substitute for cobblestone"
-		},
-		{
-			"type": "patchouli:text",
-			"flag": "tip_on_loading_tips:basalt_deltas_are_home_to_magma_cubes_and_ash",
-			"title": "The Nether",
-			"text": "Basalt Deltas are home to Magma Cubes and ash particles"
-		},
-		{
-			"type": "patchouli:text",
-			"flag": "tip_on_loading_tips:spiders_climb_walls_by_treating_block_sides_as",
-			"title": "Monsters and Raids",
-			"text": "Spiders climb walls by treating block sides as ladders!"
-		},
-		{
-			"type": "patchouli:text",
-			"flag": "tip_on_loading_tips:crafting_coal_into_a_block_of_coal_gives_you_8",
-			"title": "Redstone and Machines",
-			"text": "A coal block smelts 80 items, 8 more than its nine coal; a dried kelp block smelts 20 and bamboo only 0.25"
-		},
-		{
-			"type": "patchouli:text",
+			"type": "creativecompat:tip",
 			"flag": "tip_on_loading_tips:frost_walker_boots_let_you_walk_on_water_and",
-			"title": "Travel and Maps",
-			"text": "Frost Walker boots freeze the water under you so you can walk on it"
+			"title": "Vanilla",
+			"topic": "Travel and Maps",
+			"text": "$(li)Frost Walker boots freeze the water under you so you can walk on it"
 		},
 		{
-			"type": "patchouli:text",
+			"type": "creativecompat:tip",
+			"flag": "tip_on_loading_tips:ice_blocks_melt_near_light_sources",
+			"title": "Vanilla",
+			"topic": "Seasons and Weather",
+			"text": "$(li)Ice melts near bright light, packed ice near lava or magma, and blue ice only where lava touches it"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_loading_tips:leather_boots_let_you_walk_on_snow",
+			"title": "Vanilla",
+			"topic": "Seasons and Weather",
+			"text": "$(li)Powder snow freezes anyone who sinks into it; leather boots let you walk on top"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_loading_tips:lightning_rods_protect_your_wooden_roofs_from",
+			"title": "Vanilla",
+			"topic": "Seasons and Weather",
+			"text": "$(li)Lightning rods protect your wooden roofs from fire"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_loading_tips:mud_is_made_from_dirt_and_water",
+			"title": "Vanilla",
+			"topic": "Caves and Oceans",
+			"text": "$(li)Use a water bottle on dirt to make mud; mud above pointed dripstone dries into clay"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_loading_tips:respiration_iii_lets_you_breathe_longer",
+			"title": "Vanilla",
+			"topic": "Caves and Oceans",
+			"text": "$(li)Underwater, Respiration and turtle shells add breath, Aqua Affinity restores mining speed and Depth Strider speeds you up"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_loading_tips:sponge_blocks_soak_up_nearby_water",
+			"title": "Vanilla",
+			"topic": "Caves and Oceans",
+			"text": "$(li)A sponge soaks up to 256 water blocks; dry a wet one in a furnace or by placing it in the Nether"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_loading_tips:conduits_require_a_prismarine_frame",
+			"title": "Vanilla",
+			"topic": "Caves and Oceans",
+			"text": "$(li)A conduit in a prismarine frame gives Conduit Power underwater, and a full frame makes it attack hostile mobs"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_loading_tips:pointed_dripstone_fills_cauldrons",
+			"title": "Vanilla",
+			"topic": "Caves and Oceans",
+			"text": "$(li)Pointed dripstone fills cauldrons"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_loading_tips:sculk_catalysts_create_sculk_blocks",
+			"title": "Vanilla",
+			"topic": "Caves and Oceans",
+			"text": "$(li)Sculk catalysts spread sculk where mobs die nearby"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_loading_tips:cobblestone_forms_from_water_and_lava",
+			"title": "Vanilla",
+			"topic": "Caves and Oceans",
+			"text": "$(li)Water and lava make cobblestone, or other stones when the lava touches certain blocks"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_loading_tips:obsidian_forms_when_water_hits_source_lava",
+			"title": "Vanilla",
+			"topic": "Caves and Oceans",
+			"text": "$(li)Obsidian forms when water hits source lava"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_loading_tips:drowned_mobs_can_spawn_with_tridents_and",
+			"title": "Vanilla",
+			"topic": "Caves and Oceans",
+			"text": "$(li)Drowned mobs can spawn with tridents and nautilus shells"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_loading_tips:dolphins_will_lead_you_to_shipwrecks_if_you_feed",
+			"title": "Vanilla",
+			"topic": "Caves and Oceans",
+			"text": "$(li)Dolphins will lead you to shipwrecks if you feed them fish"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_loading_tips:soul_sand_underwater_creates_bubble_columns_that",
+			"title": "Vanilla",
+			"topic": "Caves and Oceans",
+			"text": "$(li)Underwater, soul sand makes bubble columns that push up and magma blocks make ones that pull down"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_loading_tips:kelp_can_be_smelted_into_dried_kelp_for_a_quick",
+			"title": "Vanilla",
+			"topic": "Caves and Oceans",
+			"text": "$(li)Kelp can be smelted into dried kelp for a quick snack"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_loading_tips:sea_pickles_provide_light_when_placed_underwater",
+			"title": "Vanilla",
+			"topic": "Caves and Oceans",
+			"text": "$(li)Sea pickles provide light when placed underwater"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_loading_tips:coral_fans_must_stay_in_water_or_they_will_turn",
+			"title": "Vanilla",
+			"topic": "Caves and Oceans",
+			"text": "$(li)Coral fans must stay in water or they will turn gray"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_loading_tips:tropical_fish_can_be_carried_in_buckets",
+			"title": "Vanilla",
+			"topic": "Caves and Oceans",
+			"text": "$(li)Fish, axolotls and tadpoles can be carried in water buckets"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_loading_tips:pufferfish_deal_poison_damage_if_you_touch_them",
+			"title": "Vanilla",
+			"topic": "Caves and Oceans",
+			"text": "$(li)Pufferfish deal poison damage if you touch them"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_loading_tips:lush_caves_are_filled_with_moss_glow_berries_and",
+			"title": "Vanilla",
+			"topic": "Caves and Oceans",
+			"text": "$(li)Lush Caves are filled with moss, glow berries, and spore blossoms"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_loading_tips:pointed_dripstone_can_be_used_to_create_infinite",
+			"title": "Vanilla",
+			"topic": "Caves and Oceans",
+			"text": "$(li)Pointed dripstone can be used to create infinite lava or water"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_loading_tips:azalea_trees_mark_the_location_of_a_lush_cave",
+			"title": "Vanilla",
+			"topic": "Caves and Oceans",
+			"text": "$(li)Azalea trees mark the location of a Lush Cave below"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_loading_tips:amethyst_geodes_are_found_deep_underground_in",
+			"title": "Vanilla",
+			"topic": "Caves and Oceans",
+			"text": "$(li)Budding amethyst in underground geodes grows clusters that drop four shards; it cannot be moved, even with Silk Touch"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_loading_tips:deepslate_is_tougher_than_stone_and_takes_longer",
+			"title": "Vanilla",
+			"topic": "Caves and Oceans",
+			"text": "$(li)Deepslate is tougher than stone and takes longer to mine"
+		},
+		{
+			"type": "creativecompat:tip",
 			"flag": "tip_on_loading_tips:place_lava_or_water_above_pointed_dripstone_to",
-			"title": "Caves and Oceans",
-			"text": "Place lava or water above pointed dripstone to slowly drip it into a cauldron below!"
+			"title": "Vanilla",
+			"topic": "Caves and Oceans",
+			"text": "$(li)Place lava or water above pointed dripstone to slowly drip it into a cauldron below!"
 		},
 		{
-			"type": "patchouli:text",
+			"type": "creativecompat:tip",
+			"flag": "tip_on_loading_tips:composters_turn_food_into_bone_meal",
+			"title": "Vanilla",
+			"topic": "Farming and Plants",
+			"text": "$(li)Composters turn plants, food, straw, bark and sawdust into bone meal"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_loading_tips:mangrove_trees_grow_in_water",
+			"title": "Vanilla",
+			"topic": "Farming and Plants",
+			"text": "$(li)Mangrove trees grow in water"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_loading_tips:sugar_cane_grows_on_sand_or_dirt",
+			"title": "Vanilla",
+			"topic": "Farming and Plants",
+			"text": "$(li)Sugar cane grows on sand or dirt"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_loading_tips:pumpkins_need_space_to_grow",
+			"title": "Vanilla",
+			"topic": "Farming and Plants",
+			"text": "$(li)Pumpkins and melons need a free dirt, grass or farmland block beside the stem to grow"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_loading_tips:big_dripleaves_collapse_under_weight",
+			"title": "Vanilla",
+			"topic": "Farming and Plants",
+			"text": "$(li)Big dripleaves collapse under weight"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_loading_tips:glow_berries_provide_light_and_food",
+			"title": "Vanilla",
+			"topic": "Farming and Plants",
+			"text": "$(li)Glow berries provide light and food"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_loading_tips:sweet_berry_bushes_slow_you_down_and_deal_damage",
+			"title": "Vanilla",
+			"topic": "Farming and Plants",
+			"text": "$(li)Sweet berry bushes slow you down and hurt you unless you wear leggings"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_loading_tips:fire_aspect_cooks_meat_instantly",
+			"title": "Vanilla",
+			"topic": "Cooking and Food",
+			"text": "$(li)Animals that die on fire drop cooked meat, whether from Fire Aspect, Flame or lava"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_loading_tips:campfires_can_cook_four_items",
+			"title": "Vanilla",
+			"topic": "Cooking and Food",
+			"text": "$(li)Campfires place unlit and cook four items"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_loading_tips:gold_apples_give_extra_health_hearts",
+			"title": "Vanilla",
+			"topic": "Cooking and Food",
+			"text": "$(li)Golden foods give Regeneration and Absorption; gilded foods give more of both plus Resistance and Fire Resistance"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_loading_tips:milk_removes_all_potion_effects",
+			"title": "Vanilla",
+			"topic": "Potions and Brewing",
+			"text": "$(li)Milk removes all potion effects"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_loading_tips:potions_of_speed_make_you_run_faster",
+			"title": "Vanilla",
+			"topic": "Potions and Brewing",
+			"text": "$(li)Potions of Speed make you run faster"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_loading_tips:potions_of_strength_increase_melee_damage",
+			"title": "Vanilla",
+			"topic": "Potions and Brewing",
+			"text": "$(li)Potions of Strength increase melee damage"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_loading_tips:potions_of_haste_speed_up_mining",
+			"title": "Vanilla",
+			"topic": "Potions and Brewing",
+			"text": "$(li)Potions of Haste speed up mining"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_loading_tips:potions_of_invisibility_greatly_reduce_mob",
+			"title": "Vanilla",
+			"topic": "Potions and Brewing",
+			"text": "$(li)Potions of Invisibility greatly reduce mob detection range, but remove armor for full effect!"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_loading_tips:potions_of_night_vision_see_in_the_dark",
+			"title": "Vanilla",
+			"topic": "Potions and Brewing",
+			"text": "$(li)Potions of Night Vision let you see in the dark"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_loading_tips:potions_of_fire_resistance_stop_lava_damage",
+			"title": "Vanilla",
+			"topic": "Potions and Brewing",
+			"text": "$(li)Potions of Fire Resistance stop lava damage"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_loading_tips:potions_of_water_breathing_are_for_diving",
+			"title": "Vanilla",
+			"topic": "Potions and Brewing",
+			"text": "$(li)Potions of Water Breathing let you breathe underwater"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_loading_tips:lingering_potions_create_effect_clouds",
+			"title": "Vanilla",
+			"topic": "Potions and Brewing",
+			"text": "$(li)Lingering potions create effect clouds"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_loading_tips:splash_potions_affect_multiple_entities",
+			"title": "Vanilla",
+			"topic": "Potions and Brewing",
+			"text": "$(li)Splash potions affect multiple entities"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_loading_tips:beacons_require_a_pyramid_base",
+			"title": "Vanilla",
+			"topic": "Potions and Brewing",
+			"text": "$(li)A beacon's pyramid size unlocks effects, a richer base block strengthens them, payment sets the range, glass colors the beam"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_loading_tips:suspicious_stew_gives_random_effects",
+			"title": "Vanilla",
+			"topic": "Potions and Brewing",
+			"text": "$(li)Suspicious stew gives one effect, set by the flower it was made with"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_loading_tips:honey_bottles_remove_poison",
+			"title": "Vanilla",
+			"topic": "Potions and Brewing",
+			"text": "$(li)Honey bottles remove poison"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_loading_tips:slow_falling_potions_are_made_using_phantom",
+			"title": "Vanilla",
+			"topic": "Potions and Brewing",
+			"text": "$(li)Slow Falling potions are made using phantom membranes"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_loading_tips:pigs_love_carrots",
+			"title": "Vanilla",
+			"topic": "Animals and Pets",
+			"text": "$(li)Pigs breed with carrots, potatoes, beetroot or golden carrots, and have litters of 1 to 3 piglets"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_loading_tips:wolves_love_bones_to_tame_and_meat_to_heal",
+			"title": "Vanilla",
+			"topic": "Animals and Pets",
+			"text": "$(li)Tame wolves with bones and heal them with any meat, rotten flesh included"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_loading_tips:shear_sheep_for_more_wool",
+			"title": "Vanilla",
+			"topic": "Animals and Pets",
+			"text": "$(li)Shear sheep for wool: a killed sheep drops none"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_loading_tips:axolotls_help_fight_guardians_and_grant",
+			"title": "Vanilla",
+			"topic": "Animals and Pets",
+			"text": "$(li)Axolotls play dead to heal, and killing a mob one is fighting gives you Regeneration"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_loading_tips:bees_produce_honey_and_wax",
+			"title": "Vanilla",
+			"topic": "Animals and Pets",
+			"text": "$(li)Bees fill hives with honey; take it with a bottle, or honeycomb with shears, and keep a campfire below to calm them"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_loading_tips:goats_can_ram_you_off_cliffs",
+			"title": "Vanilla",
+			"topic": "Animals and Pets",
+			"text": "$(li)Goats can ram you off cliffs, and a Goat that rams a hard block drops a goat horn"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_loading_tips:frogs_eat_small_slimes_and_magma_cubes",
+			"title": "Vanilla",
+			"topic": "Animals and Pets",
+			"text": "$(li)Frogs eat small Slimes for slimeballs and small Magma Cubes for froglight in the Frog's color, set by its biome"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_loading_tips:lead_animals_to_move_them_easily",
+			"title": "Vanilla",
+			"topic": "Animals and Pets",
+			"text": "$(li)Leads let you walk animals and tie them to fences"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_loading_tips:name_tags_prevent_mobs_from_despawning",
+			"title": "Vanilla",
+			"topic": "Animals and Pets",
+			"text": "$(li)Name tags prevent mobs from despawning"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_loading_tips:saddles_let_you_ride_horses_and_pigs",
+			"title": "Vanilla",
+			"topic": "Animals and Pets",
+			"text": "$(li)Saddle a horse, pig or lava-walking Strider to ride it; steer pigs with a carrot on a stick, Striders with a warped fungus on one"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_loading_tips:horse_armor_protects_your_mount",
+			"title": "Vanilla",
+			"topic": "Animals and Pets",
+			"text": "$(li)Horse armor protects your mount"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_loading_tips:llamas_can_carry_chests_for_storage",
+			"title": "Vanilla",
+			"topic": "Animals and Pets",
+			"text": "$(li)Llamas can carry chests for storage"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_loading_tips:mules_are_a_cross_between_horses_and_donkeys",
+			"title": "Vanilla",
+			"topic": "Animals and Pets",
+			"text": "$(li)Mules are a cross between horses and donkeys"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_loading_tips:snow_golems_leave_a_trail_of_snow",
+			"title": "Vanilla",
+			"topic": "Animals and Pets",
+			"text": "$(li)Snow Golems leave snow trails and throw snowballs; shear off the pumpkin to see their face"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_loading_tips:sugar_speeds_up_baby_horses",
+			"title": "Vanilla",
+			"topic": "Animals and Pets",
+			"text": "$(li)Feed baby horses sugar, wheat, apples or hay to make them grow faster"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_loading_tips:raw_fish_heals_injured_cats",
+			"title": "Vanilla",
+			"topic": "Animals and Pets",
+			"text": "$(li)Raw fish heals injured cats"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_loading_tips:allay_mobs_will_collect_items_for_you_if_you",
+			"title": "Vanilla",
+			"topic": "Animals and Pets",
+			"text": "$(li)Allays fetch items matching the one you give them, and one dancing to a jukebox duplicates when given an amethyst shard"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_loading_tips:foxes_will_pick_up_and_use_any_item_you_drop",
+			"title": "Vanilla",
+			"topic": "Animals and Pets",
+			"text": "$(li)Foxes pick up and use dropped items, so a Fox holding a Fire Aspect sword can set you alight"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_loading_tips:polar_bears_are_peaceful_unless_you_get_near",
+			"title": "Vanilla",
+			"topic": "Animals and Pets",
+			"text": "$(li)Polar Bears are peaceful unless you get near their cubs"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_loading_tips:pandas_have_different_personalities_based_on",
+			"title": "Vanilla",
+			"topic": "Animals and Pets",
+			"text": "$(li)Pandas have personalities set by their genes, and a sneezing baby Panda can drop slimeballs"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_loading_tips:parrots_mimic_the_sounds_of_nearby_hostile_mobs",
+			"title": "Vanilla",
+			"topic": "Animals and Pets",
+			"text": "$(li)Parrots imitate nearby hostile mobs, and cookies poison them"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_loading_tips:scutes_are_dropped_when_baby_turtles_grow_into",
+			"title": "Vanilla",
+			"topic": "Animals and Pets",
+			"text": "$(li)Scutes are dropped when baby Turtles grow into adults"
+		},
+		{
+			"type": "creativecompat:tip",
 			"flag": "tip_on_loading_tips:babymobs_now_have_unique_models_instead_of",
-			"title": "Animals and Pets",
-			"text": "Baby mobs have their own models instead of being shrunken adults"
+			"title": "Vanilla",
+			"topic": "Animals and Pets",
+			"text": "$(li)Baby mobs have their own models instead of being shrunken adults"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_loading_tips:endermen_hate_water",
+			"title": "Vanilla",
+			"topic": "Monsters and Raids",
+			"text": "$(li)Endermen are hurt by water, anger when looked at, ignore you behind a carved pumpkin and never pick up blocks"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_loading_tips:zombies_burn_in_sunlight",
+			"title": "Vanilla",
+			"topic": "Monsters and Raids",
+			"text": "$(li)Zombies, Skeletons and Phantoms burn in sunlight; a helmet, water or shade saves them, and Husks never burn"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_loading_tips:creepers_are_afraid_of_cats",
+			"title": "Vanilla",
+			"topic": "Monsters and Raids",
+			"text": "$(li)Creepers run from cats and Ocelots, and Phantoms keep away from cats"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_loading_tips:silverfish_spawn_from_infested_blocks_and",
+			"title": "Vanilla",
+			"topic": "Monsters and Raids",
+			"text": "$(li)Silverfish come from spawners and from infested blocks, which look like stone but break fast"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_loading_tips:ravagers_can_be_stunned_by_shields",
+			"title": "Vanilla",
+			"topic": "Monsters and Raids",
+			"text": "$(li)Blocking a Ravager's bite with a shield stuns it, and it roars to knock you back when it recovers"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_loading_tips:vindicators_are_fast_and_dangerous",
+			"title": "Vanilla",
+			"topic": "Monsters and Raids",
+			"text": "$(li)Vindicators are fast and dangerous"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_loading_tips:zombies_can_break_wooden_doors",
+			"title": "Vanilla",
+			"topic": "Monsters and Raids",
+			"text": "$(li)Zombies break wooden doors on Hard difficulty"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_loading_tips:skeleton_horses_spawn_during_storms",
+			"title": "Vanilla",
+			"topic": "Monsters and Raids",
+			"text": "$(li)Skeleton horses spawn during storms"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_loading_tips:slimes_only_spawn_in_certain_chunks",
+			"title": "Vanilla",
+			"topic": "Monsters and Raids",
+			"text": "$(li)Slimes spawn in swamps at night and in certain chunks below y 40"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_loading_tips:witches_use_potions_to_heal",
+			"title": "Vanilla",
+			"topic": "Monsters and Raids",
+			"text": "$(li)Witches use potions to heal"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_loading_tips:the_warden_is_completely_blind_but_has",
+			"title": "Vanilla",
+			"topic": "Monsters and Raids",
+			"text": "$(li)The blind Warden, summoned by sculk shriekers, hunts by sound; sneak to stay quiet and throw items to lure it away"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_loading_tips:wool_blocks_dampen_vibrations_making_you",
+			"title": "Vanilla",
+			"topic": "Monsters and Raids",
+			"text": "$(li)Wool and carpet hide vibrations from sculk, steps on them included, and a minecart over wool runs silently"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_loading_tips:vindicators_named_johnny_will_attack_every",
+			"title": "Vanilla",
+			"topic": "Monsters and Raids",
+			"text": "$(li)Vindicators named 'Johnny' will attack every nearby mob"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_loading_tips:vexes_are_summoned_by_evokers_and_can_fly",
+			"title": "Vanilla",
+			"topic": "Monsters and Raids",
+			"text": "$(li)Vexes are summoned by Evokers and can fly through walls"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_loading_tips:phantoms_spawn_if_you_havent_slept_for_three",
+			"title": "Vanilla",
+			"topic": "Monsters and Raids",
+			"text": "$(li)Phantoms come after several nights in a row without sleep; wind chimes keep them away"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_loading_tips:spiders_climb_walls_by_treating_block_sides_as",
+			"title": "Vanilla",
+			"topic": "Monsters and Raids",
+			"text": "$(li)Spiders climb walls by treating block sides as ladders!"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_loading_tips:villagers_love_emeralds",
+			"title": "Vanilla",
+			"topic": "Villages and Trading",
+			"text": "$(li)Villagers trade for emeralds, and every trade gives them experience toward better trades"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_loading_tips:bells_alert_villagers_to_raids",
+			"title": "Vanilla",
+			"topic": "Villages and Trading",
+			"text": "$(li)Ring a bell, by hand or with a projectile, to send villagers indoors and make nearby raiders glow"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_loading_tips:weakness_potions_help_cure_zombie_villagers",
+			"title": "Vanilla",
+			"topic": "Villages and Trading",
+			"text": "$(li)Cure a Zombie Villager with a splash Potion of Weakness, then a golden apple"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_loading_tips:wandering_traders_offer_exotic_items",
+			"title": "Vanilla",
+			"topic": "Villages and Trading",
+			"text": "$(li)Wandering Traders offer exotic items"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_loading_tips:villagers_change_jobs_based_on_blocks",
+			"title": "Vanilla",
+			"topic": "Villages and Trading",
+			"text": "$(li)Villagers take the job of a free workstation nearby and keep it once you have traded with them"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_loading_tips:curing_a_zombie_villager_gives_you_massive_trade",
+			"title": "Vanilla",
+			"topic": "Villages and Trading",
+			"text": "$(li)Hero of the Village, good gossip and curing a Zombie Villager lower prices; a cure's discount is lost if it turns again"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_loading_tips:iron_golems_spawn_in_villages_to_protect_against",
+			"title": "Vanilla",
+			"topic": "Villages and Trading",
+			"text": "$(li)Iron Golems guard villages and drop no iron when killed; heal one with iron ingots"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_loading_tips:axes_disable_shields",
+			"title": "Vanilla",
+			"topic": "Combat and Armor",
+			"text": "$(li)Shields cut damage from the front, Creeper blasts included, and better shields cut more; an axe hit disables one for 5 seconds"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_loading_tips:blast_protection_reduces_explosion_damage_and",
+			"title": "Vanilla",
+			"topic": "Combat and Armor",
+			"text": "$(li)Protection, Fire, Blast and Projectile Protection exclude each other; each specific one guards best against its own damage"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_loading_tips:thorns_damage_enemies_who_hit_you",
+			"title": "Vanilla",
+			"topic": "Combat and Armor",
+			"text": "$(li)Thorns damage enemies who hit you"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_loading_tips:spectral_arrows_highlight_enemies",
+			"title": "Vanilla",
+			"topic": "Combat and Armor",
+			"text": "$(li)Spectral arrows highlight enemies"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_loading_tips:firework_rockets_with_stars_deal_blast_damage",
+			"title": "Vanilla",
+			"topic": "Combat and Armor",
+			"text": "$(li)Firework rockets with stars deal blast damage when fired from crossbows"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_loading_tips:multishot_crossbows_fire_three_arrows_for_the",
+			"title": "Vanilla",
+			"topic": "Combat and Armor",
+			"text": "$(li)Multishot fires three arrows and Piercing goes through mobs, but not both; Quick Charge reloads faster"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_loading_tips:sweeping_edge_increases_the_damage_of_your",
+			"title": "Vanilla",
+			"topic": "Combat and Armor",
+			"text": "$(li)Sweeping Edge increases the damage of your sword's sweep attack"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_loading_tips:knockback_is_great_for_keeping_creepers_at_a",
+			"title": "Vanilla",
+			"topic": "Combat and Armor",
+			"text": "$(li)Knockback is great for keeping Creepers at a distance"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_loading_tips:smite_deals_massive_damage_to_undead_mobs_like",
+			"title": "Vanilla",
+			"topic": "Combat and Armor",
+			"text": "$(li)Smite hits undead harder, Bane of Arthropods hits spiders harder and cuts cobwebs fast; neither combines with Sharpness"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_loading_tips:impaling_tridents_deal_extra_damage_to_all",
+			"title": "Vanilla",
+			"topic": "Combat and Armor",
+			"text": "$(li)Impaling tridents deal extra damage to all aquatic mobs"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_loading_tips:loyalty_tridents_fly_back_to_your_hand_after",
+			"title": "Vanilla",
+			"topic": "Combat and Armor",
+			"text": "$(li)Tridents: Loyalty returns them, Channeling calls lightning, Riptide launches you in rain, water or a cauldron but excludes both"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_loading_tips:infinity_bows_never_run_out_of_arrows_as_long_as",
+			"title": "Vanilla",
+			"topic": "Combat and Armor",
+			"text": "$(li)On bows, Power adds damage, Punch knockback, Flame fire, and Infinity spares arrows; Infinity and Mending exclude each other"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_loading_tips:tipped_arrows_can_apply_potion_effects_from_a",
+			"title": "Vanilla",
+			"topic": "Combat and Armor",
+			"text": "$(li)Tipped arrows can apply potion effects from a distance"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_loading_tips:totems_of_undying_must_be_held_to_save_you_from",
+			"title": "Vanilla",
+			"topic": "Combat and Armor",
+			"text": "$(li)A totem of undying saves you from your hand or your charm slot"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_loading_tips:gold_tools_are_faster_but_break_easily",
+			"title": "Vanilla",
+			"topic": "Tools and Magic",
+			"text": "$(li)Gold tools mine faster than diamond, enchant well and carry Fortune II or Looting II, but wear fast and mine only what iron can"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_loading_tips:use_a_silk_touch_pickaxe_for_glass",
+			"title": "Vanilla",
+			"topic": "Tools and Magic",
+			"text": "$(li)Smelt sand into glass; glass breaks into shards unless mined with Silk Touch, and shards craft back into glass"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_loading_tips:fortune_works_on_coal_diamonds_lapis_copper_and",
+			"title": "Vanilla",
+			"topic": "Tools and Magic",
+			"text": "$(li)Fortune works on coal, copper, iron, gold, redstone, lapis, diamond, emerald and quartz ores, and on ancient debris"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_loading_tips:looting_increases_mob_drops",
+			"title": "Vanilla",
+			"topic": "Tools and Magic",
+			"text": "$(li)Looting increases mob drops"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_loading_tips:anvils_can_rename_your_items",
+			"title": "Vanilla",
+			"topic": "Tools and Magic",
+			"text": "$(li)Anvils rename items cheaply and repair or combine them; costs rise with each use but never become 'Too Expensive'"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_loading_tips:grindstones_remove_enchantments",
+			"title": "Vanilla",
+			"topic": "Tools and Magic",
+			"text": "$(li)Grindstones remove enchantments and rune colors for some XP, keep curses and names, and can rename any item for free"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_loading_tips:mending_repairs_gear_using_xp_orbs",
+			"title": "Vanilla",
+			"topic": "Tools and Magic",
+			"text": "$(li)Mending repairs held and worn gear with the XP orbs you collect, before the XP reaches your level"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_loading_tips:unbreaking_iii_makes_gear_last_longer",
+			"title": "Vanilla",
+			"topic": "Tools and Magic",
+			"text": "$(li)Unbreaking III makes gear last longer"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_loading_tips:silk_touch_collects_beehives_with_bees_inside",
+			"title": "Vanilla",
+			"topic": "Tools and Magic",
+			"text": "$(li)Silk Touch collects beehives with bees inside"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_loading_tips:feather_falling_iv_reduces_fall_damage",
+			"title": "Vanilla",
+			"topic": "Tools and Magic",
+			"text": "$(li)Feather Falling cuts fall damage and stops you trampling farmland"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_loading_tips:ancient_cities_are_the_only_place_to_find_swift",
+			"title": "Vanilla",
+			"topic": "Tools and Magic",
+			"text": "$(li)Swift Sneak, found only in Ancient City chests, lets you walk faster while crouching"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_loading_tips:barrels_are_cheaper_than_chests",
+			"title": "Vanilla",
+			"topic": "Storage and Labels",
+			"text": "$(li)Barrels cost less than chests and open with a block on top, but cannot join into a double chest"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_loading_tips:smokers_cook_food_twice_as_fast",
+			"title": "Vanilla",
+			"topic": "Redstone and Machines",
+			"text": "$(li)Smokers cook food and blast furnaces smelt ores and raw metal twice as fast as a furnace, but take only their own kind"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_loading_tips:lecterns_hold_books_for_reading",
+			"title": "Vanilla",
+			"topic": "Redstone and Machines",
+			"text": "$(li)A lectern holds a book anyone can read and sends a redstone pulse on each page turn"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_loading_tips:hoppers_move_items_between_containers",
+			"title": "Vanilla",
+			"topic": "Redstone and Machines",
+			"text": "$(li)Hoppers pull items from above, push into the container they face and stop while powered"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_loading_tips:comparators_detect_container_fullness_compare",
+			"title": "Vanilla",
+			"topic": "Redstone and Machines",
+			"text": "$(li)Comparators detect container fullness, compare, and subtract redstone signals!"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_loading_tips:lava_buckets_are_the_best_furnace_fuel",
+			"title": "Vanilla",
+			"topic": "Redstone and Machines",
+			"text": "$(li)Lava buckets are a great furnace fuel"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_loading_tips:wooden_buttons_have_a_longer_signal",
+			"title": "Vanilla",
+			"topic": "Redstone and Machines",
+			"text": "$(li)Wooden buttons and pressure plates react to arrows and items, stone ones only to players and mobs"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_loading_tips:iron_doors_require_a_redstone_signal",
+			"title": "Vanilla",
+			"topic": "Redstone and Machines",
+			"text": "$(li)Iron doors and iron trapdoors open only with redstone"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_loading_tips:daylight_detectors_activate_when_exposed_to",
+			"title": "Vanilla",
+			"topic": "Redstone and Machines",
+			"text": "$(li)Daylight detectors give a signal in sunlight, or at night once clicked to invert them"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_loading_tips:crying_obsidian_cannot_be_moved_by_pistons",
+			"title": "Vanilla",
+			"topic": "Redstone and Machines",
+			"text": "$(li)Obsidian and crying obsidian cannot be pushed by pistons"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_loading_tips:pistons_can_push_up_to_12_blocks",
+			"title": "Vanilla",
+			"topic": "Redstone and Machines",
+			"text": "$(li)Pistons push up to 12 blocks; sticky pistons also pull one back, even another piston"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_loading_tips:redstone_torches_invert_signals",
+			"title": "Vanilla",
+			"topic": "Redstone and Machines",
+			"text": "$(li)Redstone torches invert signals"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_loading_tips:tnt_can_be_lit_with_fire_charges",
+			"title": "Vanilla",
+			"topic": "Redstone and Machines",
+			"text": "$(li)TNT is lit by flint and steel, fire charges, fire, redstone or Flame arrows"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_loading_tips:observers_detect_block_updates_in_front_of_them",
+			"title": "Vanilla",
+			"topic": "Redstone and Machines",
+			"text": "$(li)Observers detect block updates in front of them"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_loading_tips:target_blocks_give_a_stronger_redstone_signal_if",
+			"title": "Vanilla",
+			"topic": "Redstone and Machines",
+			"text": "$(li)Target blocks give a stronger redstone signal if hit in the center"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_loading_tips:trapped_chests_give_off_a_redstone_signal_when",
+			"title": "Vanilla",
+			"topic": "Redstone and Machines",
+			"text": "$(li)Trapped chests give off a redstone signal when opened"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_loading_tips:redstone_repeaters_can_delay_signals_up_to_0_4",
+			"title": "Vanilla",
+			"topic": "Redstone and Machines",
+			"text": "$(li)Redstone repeaters can delay signals up to 0.4 seconds"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_loading_tips:droppers_move_items_while_dispensers_use_them",
+			"title": "Vanilla",
+			"topic": "Redstone and Machines",
+			"text": "$(li)Droppers move items, while dispensers use them"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_loading_tips:dispensers_can_equip_armor_onto_players_and",
+			"title": "Vanilla",
+			"topic": "Redstone and Machines",
+			"text": "$(li)Dispensers can equip armor onto players and armor stands"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_loading_tips:powered_rails_can_be_used_to_launch_minecarts_up",
+			"title": "Vanilla",
+			"topic": "Redstone and Machines",
+			"text": "$(li)Powered rails speed carts up slopes, detector rails signal when a cart passes and activator rails eject riders"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_loading_tips:redstone_dust_can_travel_up_transparent_blocks",
+			"title": "Vanilla",
+			"topic": "Redstone and Machines",
+			"text": "$(li)Redstone dust can travel up transparent blocks like glass"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_loading_tips:slime_blocks_bounce_entities_high_into_the_air",
+			"title": "Vanilla",
+			"topic": "Redstone and Machines",
+			"text": "$(li)Slime blocks bounce you, honey blocks stop jumps and let you slide down walls, and the two never stick together"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_loading_tips:crafting_coal_into_a_block_of_coal_gives_you_8",
+			"title": "Vanilla",
+			"topic": "Redstone and Machines",
+			"text": "$(li)A coal block smelts 80 items, 8 more than its nine coal; a dried kelp block smelts 20 and bamboo only 0.25"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_loading_tips:you_can_use_an_axe_to_scrape_oxidation_off",
+			"title": "Vanilla",
+			"topic": "Building and Music",
+			"text": "$(li)Copper turns green over time; honeycomb wax stops it, and an axe scrapes off the wax or one stage of rust"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_loading_tips:scaffolding_is_great_for_building",
+			"title": "Vanilla",
+			"topic": "Building and Music",
+			"text": "$(li)Scaffolding can be climbed, reaches 6 blocks out from a support, and breaks all at once from the bottom"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_loading_tips:stonecutters_save_stairs_and_slabs",
+			"title": "Vanilla",
+			"topic": "Building and Music",
+			"text": "$(li)A stonecutter turns one block into stairs, walls or two slabs with no waste"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_loading_tips:loom_tables_make_custom_banner_designs",
+			"title": "Vanilla",
+			"topic": "Building and Music",
+			"text": "$(li)Looms put patterns on banners; banner pattern items unlock the rare ones"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_loading_tips:trapdoors_can_be_used_as_ladders",
+			"title": "Vanilla",
+			"topic": "Building and Music",
+			"text": "$(li)An open trapdoor above a ladder can be climbed like one"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_loading_tips:stairs_can_be_waterlogged",
+			"title": "Vanilla",
+			"topic": "Building and Music",
+			"text": "$(li)Stairs, slabs, fences, walls, panes and many other partial blocks can hold water"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_loading_tips:fences_connect_to_most_solid_blocks",
+			"title": "Vanilla",
+			"topic": "Building and Music",
+			"text": "$(li)Fences connect to solid blocks and are too high to jump, and fence gates in them open either way"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_loading_tips:sand_falls_if_there_is_no_block_below",
+			"title": "Vanilla",
+			"topic": "Building and Music",
+			"text": "$(li)Sand, gravel and concrete powder fall with nothing below; a falling anvil or pointed dripstone hurts what it hits"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_loading_tips:concrete_is_made_by_wetting_powder",
+			"title": "Vanilla",
+			"topic": "Building and Music",
+			"text": "$(li)Concrete powder hardens into concrete when it touches water"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_loading_tips:item_frames_can_be_placed_on_floors",
+			"title": "Vanilla",
+			"topic": "Building and Music",
+			"text": "$(li)Item frames go on any face, floors and ceilings included; a glass item frame hides its frame"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_loading_tips:soul_torches_give_off_low_light",
+			"title": "Vanilla",
+			"topic": "Building and Music",
+			"text": "$(li)Soul torches give less light than torches but do not melt snow or ice"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_loading_tips:armor_stands_can_hold_any_item",
+			"title": "Vanilla",
+			"topic": "Building and Music",
+			"text": "$(li)Armor stands have arms and can hold an item in each hand"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_loading_tips:glow_ink_sacs_make_sign_text_glow_in_the_dark",
+			"title": "Vanilla",
+			"topic": "Building and Music",
+			"text": "$(li)Glow ink sacs from Glow Squids make sign text glow and craft glowing wool and carpet; an ink sac clears sign glow"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_loading_tips:note_blocks_play_different_sounds_depending_on",
+			"title": "Vanilla",
+			"topic": "Building and Music",
+			"text": "$(li)Note blocks play different sounds depending on the block below"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_loading_tips:tinted_glass_blocks_light_but_is_still",
+			"title": "Vanilla",
+			"topic": "Building and Music",
+			"text": "$(li)Tinted glass blocks light but is still transparent"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_loading_tips:blazes_are_weak_to_snowballs",
+			"title": "Vanilla",
+			"topic": "The Nether",
+			"text": "$(li)Blazes are weak to snowballs"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_loading_tips:soul_sand_slows_you_down",
+			"title": "Vanilla",
+			"topic": "The Nether",
+			"text": "$(li)Soul sand slows you down unless your boots have Soul Speed, which makes you faster on soul sand and soul soil"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_loading_tips:fireballs_can_be_hit_back_at_ghasts",
+			"title": "Vanilla",
+			"topic": "The Nether",
+			"text": "$(li)Fireballs can be hit back at Ghasts"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_loading_tips:lava_flows_further_in_the_nether",
+			"title": "Vanilla",
+			"topic": "The Nether",
+			"text": "$(li)Lava flows further in the Nether"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_loading_tips:water_cannot_be_placed_in_the_nether",
+			"title": "Vanilla",
+			"topic": "The Nether",
+			"text": "$(li)Water cannot be placed in the Nether, except in a cauldron"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_loading_tips:magma_cubes_are_immune_to_fire",
+			"title": "Vanilla",
+			"topic": "The Nether",
+			"text": "$(li)Magma cubes are immune to fire"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_loading_tips:piglin_brutes_never_barter",
+			"title": "Vanilla",
+			"topic": "The Nether",
+			"text": "$(li)Piglin Brutes never barter"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_loading_tips:hoglins_are_afraid_of_warped_fungus_nether",
+			"title": "Vanilla",
+			"topic": "The Nether",
+			"text": "$(li)Hoglins breed with crimson fungus and flee warped fungus, portals and respawn anchors; out of the Nether they become Zoglins"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_loading_tips:bastions_are_full_of_gold_blocks",
+			"title": "Vanilla",
+			"topic": "The Nether",
+			"text": "$(li)Bastions hold gold blocks and rich loot, Pigstep disc included"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_loading_tips:nether_gold_ore_drops_nuggets",
+			"title": "Vanilla",
+			"topic": "The Nether",
+			"text": "$(li)Nether gold ore and gilded blackstone drop gold nuggets"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_loading_tips:twisting_vines_grow_upward",
+			"title": "Vanilla",
+			"topic": "The Nether",
+			"text": "$(li)Twisting vines grow up and weeping vines grow down; both can be climbed"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_loading_tips:basalt_forms_from_blue_ice_and_lava",
+			"title": "Vanilla",
+			"topic": "The Nether",
+			"text": "$(li)Lava flowing over soul soil next to blue ice turns into basalt"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_loading_tips:wither_skeletons_only_spawn_in_nether_fortresses",
+			"title": "Vanilla",
+			"topic": "The Nether",
+			"text": "$(li)Wither Skeletons spawn only in Nether Fortresses and sometimes drop their skull"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_loading_tips:wither_skulls_are_needed_to_summon_the_wither",
+			"title": "Vanilla",
+			"topic": "The Nether",
+			"text": "$(li)Three Wither Skeleton skulls on a T of soul sand or soul soil summon the Wither, which drops a Nether star"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_loading_tips:netherite_armor_is_fireproof_and_wont_burn_in",
+			"title": "Vanilla",
+			"topic": "The Nether",
+			"text": "$(li)Netherite armor is fireproof and won't burn in lava"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_loading_tips:ancient_debris_is_most_common_at_y_level_15_in",
+			"title": "Vanilla",
+			"topic": "The Nether",
+			"text": "$(li)Ancient debris is most common around y 15 in the Nether and smelts into netherite scrap"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_loading_tips:piglins_love_gold_and_will_barter_with_you_for",
+			"title": "Vanilla",
+			"topic": "The Nether",
+			"text": "$(li)Piglins love gold and will barter with you for it"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_loading_tips:wear_gold_armor_to_stop_piglins_from_attacking",
+			"title": "Vanilla",
+			"topic": "The Nether",
+			"text": "$(li)Wear gold armor to stop Piglins from attacking you"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_loading_tips:piglin_brutes_protect_bastions_and_cannot_be",
+			"title": "Vanilla",
+			"topic": "The Nether",
+			"text": "$(li)Piglin Brutes protect Bastions and cannot be distracted by gold"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_loading_tips:zombified_piglins_are_neutral_until_you_attack",
+			"title": "Vanilla",
+			"topic": "The Nether",
+			"text": "$(li)Zombified Piglins are neutral until you attack them"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_loading_tips:ghast_tears_are_used_to_brew_regeneration",
+			"title": "Vanilla",
+			"topic": "The Nether",
+			"text": "$(li)Ghast tears are used to brew Regeneration potions"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_loading_tips:magma_cream_is_used_for_fire_resistance_potions",
+			"title": "Vanilla",
+			"topic": "The Nether",
+			"text": "$(li)Magma cream is used for Fire Resistance potions"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_loading_tips:respawn_anchors_allow_you_to_set_your_spawn_in",
+			"title": "Vanilla",
+			"topic": "The Nether",
+			"text": "$(li)Respawn anchors, made from crying obsidian and charged with glowstone, set your spawn in the Nether and explode elsewhere"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_loading_tips:blackstone_can_be_used_as_a_substitute_for",
+			"title": "Vanilla",
+			"topic": "The Nether",
+			"text": "$(li)Blackstone can be used as a substitute for cobblestone"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_loading_tips:basalt_deltas_are_home_to_magma_cubes_and_ash",
+			"title": "Vanilla",
+			"topic": "The Nether",
+			"text": "$(li)Basalt Deltas are home to Magma Cubes and ash particles"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_loading_tips:chorus_fruit_teleports_you_randomly",
+			"title": "Vanilla",
+			"topic": "The End",
+			"text": "$(li)Chorus fruit teleports you randomly"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_loading_tips:elytra_let_you_glide_through_the_sky",
+			"title": "Vanilla",
+			"topic": "The End",
+			"text": "$(li)Elytra let you glide from a height; repair them with phantom membrane"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_loading_tips:fireworks_boost_your_elytra_flight",
+			"title": "Vanilla",
+			"topic": "The End",
+			"text": "$(li)Fireworks boost elytra flight"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_loading_tips:shulker_boxes_are_portable_chests",
+			"title": "Vanilla",
+			"topic": "The End",
+			"text": "$(li)Shulker boxes keep their items when broken; craft them from shulker shells, dropped by Shulkers in End Cities"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_loading_tips:end_crystals_respawn_the_ender_dragon",
+			"title": "Vanilla",
+			"topic": "The End",
+			"text": "$(li)End crystals respawn the Ender Dragon"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_loading_tips:shulkers_fire_levitation_bullets",
+			"title": "Vanilla",
+			"topic": "The End",
+			"text": "$(li)Shulkers fire levitation bullets"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_loading_tips:end_ships_hold_the_elytra",
+			"title": "Vanilla",
+			"topic": "The End",
+			"text": "$(li)Every player can take an elytra from each End ship"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_loading_tips:end_crystal_beams_can_be_blocked_with_blocks_to",
+			"title": "Vanilla",
+			"topic": "The End",
+			"text": "$(li)End crystal beams can be blocked with blocks to stop the Dragon's heal"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_loading_tips:the_dragon_breath_can_be_collected_in_glass",
+			"title": "Vanilla",
+			"topic": "The End",
+			"text": "$(li)The dragon breath can be collected in glass bottles"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_loading_tips:lingering_potions_are_made_using_dragon_breath",
+			"title": "Vanilla",
+			"topic": "The End",
+			"text": "$(li)Lingering potions are made using dragon breath"
 		}
 	]
 }

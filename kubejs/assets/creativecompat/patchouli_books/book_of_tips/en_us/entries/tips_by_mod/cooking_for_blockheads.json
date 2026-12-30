@@ -7,14 +7,11 @@
 	"flag": "tip_on_creativedelight:a_kitchen_sink_is_an_endless_water_source",
 	"pages": [
 		{
-			"type": "patchouli:empty",
-			"flag": "!mod:patchouli"
-		},
-		{
-			"type": "patchouli:text",
+			"type": "creativecompat:tip",
 			"flag": "tip_on_creativedelight:a_kitchen_sink_is_an_endless_water_source",
-			"title": "Cooking and Food",
-			"text": "A kitchen sink is an endless water source"
+			"title": "Cooking for Blockheads",
+			"topic": "Cooking and Food",
+			"text": "$(li)A kitchen sink is an endless water source"
 		}
 	]
 }

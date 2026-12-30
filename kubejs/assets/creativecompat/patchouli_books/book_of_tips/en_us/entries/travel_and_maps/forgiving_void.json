@@ -7,14 +7,10 @@
 	"flag": "tip_on_creativeworldgen:fall_into_the_void_and_you_drop_back_out",
 	"pages": [
 		{
-			"type": "patchouli:empty",
-			"flag": "!mod:patchouli"
-		},
-		{
-			"type": "patchouli:text",
+			"type": "creativecompat:tip",
 			"flag": "tip_on_creativeworldgen:fall_into_the_void_and_you_drop_back_out",
 			"title": "Forgiving Void",
-			"text": "Fall into the void and you drop back out of the sky; try to land in water, because the ground takes 15 hearts"
+			"text": "$(li)Fall into the void and you drop back out of the sky; try to land in water, because the ground takes 15 hearts"
 		}
 	]
 }

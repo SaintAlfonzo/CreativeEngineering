@@ -7,14 +7,11 @@
 	"flag": "tip_on_creativecompat:flower_boxes_can_hang_on_walls",
 	"pages": [
 		{
-			"type": "patchouli:empty",
-			"flag": "!mod:patchouli"
-		},
-		{
-			"type": "patchouli:text",
+			"type": "creativecompat:tip",
 			"flag": "tip_on_creativecompat:flower_boxes_can_hang_on_walls",
-			"title": "Building and Music",
-			"text": "Flower boxes can hang on walls"
+			"title": "Another Furniture",
+			"topic": "Building and Music",
+			"text": "$(li)Flower boxes can hang on walls"
 		}
 	]
 }

@@ -7,14 +7,10 @@
 	"flag": "tip_off_creativecompat:hook_a_mob_with_a_feather_on_a_stick_and",
 	"pages": [
 		{
-			"type": "patchouli:empty",
-			"flag": "!mod:patchouli"
-		},
-		{
-			"type": "patchouli:text",
+			"type": "creativecompat:tip",
 			"flag": "tip_off_creativecompat:hook_a_mob_with_a_feather_on_a_stick_and",
 			"title": "Switched off",
-			"text": "$(#a00)Off:$() Hook a mob with a feather on a stick and your cats nearby attack it, stronger and tougher for 10 seconds$(br2)Its switch: $(o)[cats] featherHooksMobs$() in creativecompat-common.toml"
+			"text": "$(li)$(#a00)Off:$() Hook a mob with a feather on a stick and your cats nearby attack it, stronger and tougher for 10 seconds$(br)Its switch: $(o)[cats] featherHooksMobs$() in creativecompat-common.toml"
 		}
 	]
 }

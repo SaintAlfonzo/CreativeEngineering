@@ -7,38 +7,34 @@
 	"flag": "|tip_on_creativeengineering:soak_sawdust_in_creosote_oil_with_a_spout,tip_on_creativeengineering:tough_fabric_works_in_place_of_wool_in,tip_on_creativeengineering:copper_or_lead_wire_works_as_solder_in_the,tip_on_creativeengineering:caught_by_a_live_wire_jump_or_crouch_to,tip_on_creativeengineering:brass_hands_take_gold_plates_not_brass",
 	"pages": [
 		{
-			"type": "patchouli:empty",
-			"flag": "!mod:patchouli"
-		},
-		{
-			"type": "patchouli:text",
+			"type": "creativecompat:tip",
 			"flag": "tip_on_creativeengineering:soak_sawdust_in_creosote_oil_with_a_spout",
 			"title": "Creative Engineering",
-			"text": "Soak sawdust in creosote oil with a spout or bottling machine, then craft it with plain sawdust into wood pellets"
+			"text": "$(li)Soak sawdust in creosote oil with a spout or bottling machine, then craft it with plain sawdust into wood pellets"
 		},
 		{
-			"type": "patchouli:text",
+			"type": "creativecompat:tip",
 			"flag": "tip_on_creativeengineering:tough_fabric_works_in_place_of_wool_in",
 			"title": "Creative Engineering",
-			"text": "Tough fabric works in place of wool in Create's filters and nozzle, in sleeping bags and in many cushions and curtains"
+			"text": "$(li)Tough fabric works in place of wool in Create's filters and nozzle, in sleeping bags and in many cushions and curtains"
 		},
 		{
-			"type": "patchouli:text",
+			"type": "creativecompat:tip",
 			"flag": "tip_on_creativeengineering:copper_or_lead_wire_works_as_solder_in_the",
 			"title": "Creative Engineering",
-			"text": "Copper or lead wire works as solder in the engineer's circuit table"
+			"text": "$(li)Copper or lead wire works as solder in the engineer's circuit table"
 		},
 		{
-			"type": "patchouli:text",
+			"type": "creativecompat:tip",
 			"flag": "tip_on_creativeengineering:caught_by_a_live_wire_jump_or_crouch_to",
 			"title": "Creative Engineering",
-			"text": "Caught by a live wire? Jump or crouch to break free at low and medium voltage; Faraday boots and leggings prevent it"
+			"text": "$(li)Caught by a live wire? Jump or crouch to break free at low and medium voltage; Faraday boots and leggings prevent it"
 		},
 		{
-			"type": "patchouli:text",
+			"type": "creativecompat:tip",
 			"flag": "tip_on_creativeengineering:brass_hands_take_gold_plates_not_brass",
 			"title": "Creative Engineering",
-			"text": "Brass hands take gold plates, not brass: make one with andesite alloy at the engineer's workbench"
+			"text": "$(li)Brass hands take gold plates, not brass: make one with andesite alloy at the engineer's workbench"
 		}
 	]
 }

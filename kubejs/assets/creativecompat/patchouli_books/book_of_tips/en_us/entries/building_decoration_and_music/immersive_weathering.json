@@ -7,20 +7,16 @@
 	"flag": "|tip_on_creativecompat:light_crying_obsidian_for_a_soul_fire_that,tip_on_creativecompat:honeycomb_and_tallow_wax_copper_iron_and",
 	"pages": [
 		{
-			"type": "patchouli:empty",
-			"flag": "!mod:patchouli"
-		},
-		{
-			"type": "patchouli:text",
+			"type": "creativecompat:tip",
 			"flag": "tip_on_creativecompat:light_crying_obsidian_for_a_soul_fire_that",
 			"title": "Immersive Weathering",
-			"text": "Light crying obsidian for a soul fire that never goes out"
+			"text": "$(li)Light crying obsidian for a soul fire that never goes out"
 		},
 		{
-			"type": "patchouli:text",
+			"type": "creativecompat:tip",
 			"flag": "tip_on_creativecompat:honeycomb_and_tallow_wax_copper_iron_and",
 			"title": "Immersive Weathering",
-			"text": "Honeycomb and tallow wax copper, iron and glass; steel wool scrubs rust, oxidation and wax off metal"
+			"text": "$(li)Honeycomb and tallow wax copper, iron and glass; steel wool scrubs rust, oxidation and wax off metal"
 		}
 	]
 }

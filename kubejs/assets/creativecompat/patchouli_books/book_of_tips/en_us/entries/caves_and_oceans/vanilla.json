@@ -7,140 +7,136 @@
 	"flag": "|tip_on_loading_tips:mud_is_made_from_dirt_and_water,tip_on_loading_tips:respiration_iii_lets_you_breathe_longer,tip_on_loading_tips:sponge_blocks_soak_up_nearby_water,tip_on_loading_tips:conduits_require_a_prismarine_frame,tip_on_loading_tips:pointed_dripstone_fills_cauldrons,tip_on_loading_tips:sculk_catalysts_create_sculk_blocks,tip_on_loading_tips:cobblestone_forms_from_water_and_lava,tip_on_loading_tips:obsidian_forms_when_water_hits_source_lava,tip_on_loading_tips:drowned_mobs_can_spawn_with_tridents_and,tip_on_loading_tips:dolphins_will_lead_you_to_shipwrecks_if_you_feed,tip_on_loading_tips:soul_sand_underwater_creates_bubble_columns_that,tip_on_loading_tips:kelp_can_be_smelted_into_dried_kelp_for_a_quick,tip_on_loading_tips:sea_pickles_provide_light_when_placed_underwater,tip_on_loading_tips:coral_fans_must_stay_in_water_or_they_will_turn,tip_on_loading_tips:tropical_fish_can_be_carried_in_buckets,tip_on_loading_tips:pufferfish_deal_poison_damage_if_you_touch_them,tip_on_loading_tips:lush_caves_are_filled_with_moss_glow_berries_and,tip_on_loading_tips:pointed_dripstone_can_be_used_to_create_infinite,tip_on_loading_tips:azalea_trees_mark_the_location_of_a_lush_cave,tip_on_loading_tips:amethyst_geodes_are_found_deep_underground_in,tip_on_loading_tips:deepslate_is_tougher_than_stone_and_takes_longer,tip_on_loading_tips:place_lava_or_water_above_pointed_dripstone_to",
 	"pages": [
 		{
-			"type": "patchouli:empty",
-			"flag": "!mod:patchouli"
-		},
-		{
-			"type": "patchouli:text",
+			"type": "creativecompat:tip",
 			"flag": "tip_on_loading_tips:mud_is_made_from_dirt_and_water",
 			"title": "Vanilla",
-			"text": "Use a water bottle on dirt to make mud; mud above pointed dripstone dries into clay"
+			"text": "$(li)Use a water bottle on dirt to make mud; mud above pointed dripstone dries into clay"
 		},
 		{
-			"type": "patchouli:text",
+			"type": "creativecompat:tip",
 			"flag": "tip_on_loading_tips:respiration_iii_lets_you_breathe_longer",
 			"title": "Vanilla",
-			"text": "Underwater, Respiration and turtle shells add breath, Aqua Affinity restores mining speed and Depth Strider speeds you up"
+			"text": "$(li)Underwater, Respiration and turtle shells add breath, Aqua Affinity restores mining speed and Depth Strider speeds you up"
 		},
 		{
-			"type": "patchouli:text",
+			"type": "creativecompat:tip",
 			"flag": "tip_on_loading_tips:sponge_blocks_soak_up_nearby_water",
 			"title": "Vanilla",
-			"text": "A sponge soaks up to 256 water blocks; dry a wet one in a furnace or by placing it in the Nether"
+			"text": "$(li)A sponge soaks up to 256 water blocks; dry a wet one in a furnace or by placing it in the Nether"
 		},
 		{
-			"type": "patchouli:text",
+			"type": "creativecompat:tip",
 			"flag": "tip_on_loading_tips:conduits_require_a_prismarine_frame",
 			"title": "Vanilla",
-			"text": "A conduit in a prismarine frame gives Conduit Power underwater, and a full frame makes it attack hostile mobs"
+			"text": "$(li)A conduit in a prismarine frame gives Conduit Power underwater, and a full frame makes it attack hostile mobs"
 		},
 		{
-			"type": "patchouli:text",
+			"type": "creativecompat:tip",
 			"flag": "tip_on_loading_tips:pointed_dripstone_fills_cauldrons",
 			"title": "Vanilla",
-			"text": "Pointed dripstone fills cauldrons"
+			"text": "$(li)Pointed dripstone fills cauldrons"
 		},
 		{
-			"type": "patchouli:text",
+			"type": "creativecompat:tip",
 			"flag": "tip_on_loading_tips:sculk_catalysts_create_sculk_blocks",
 			"title": "Vanilla",
-			"text": "Sculk catalysts spread sculk where mobs die nearby"
+			"text": "$(li)Sculk catalysts spread sculk where mobs die nearby"
 		},
 		{
-			"type": "patchouli:text",
+			"type": "creativecompat:tip",
 			"flag": "tip_on_loading_tips:cobblestone_forms_from_water_and_lava",
 			"title": "Vanilla",
-			"text": "Water and lava make cobblestone, or other stones when the lava touches certain blocks"
+			"text": "$(li)Water and lava make cobblestone, or other stones when the lava touches certain blocks"
 		},
 		{
-			"type": "patchouli:text",
+			"type": "creativecompat:tip",
 			"flag": "tip_on_loading_tips:obsidian_forms_when_water_hits_source_lava",
 			"title": "Vanilla",
-			"text": "Obsidian forms when water hits source lava"
+			"text": "$(li)Obsidian forms when water hits source lava"
 		},
 		{
-			"type": "patchouli:text",
+			"type": "creativecompat:tip",
 			"flag": "tip_on_loading_tips:drowned_mobs_can_spawn_with_tridents_and",
 			"title": "Vanilla",
-			"text": "Drowned mobs can spawn with tridents and nautilus shells"
+			"text": "$(li)Drowned mobs can spawn with tridents and nautilus shells"
 		},
 		{
-			"type": "patchouli:text",
+			"type": "creativecompat:tip",
 			"flag": "tip_on_loading_tips:dolphins_will_lead_you_to_shipwrecks_if_you_feed",
 			"title": "Vanilla",
-			"text": "Dolphins will lead you to shipwrecks if you feed them fish"
+			"text": "$(li)Dolphins will lead you to shipwrecks if you feed them fish"
 		},
 		{
-			"type": "patchouli:text",
+			"type": "creativecompat:tip",
 			"flag": "tip_on_loading_tips:soul_sand_underwater_creates_bubble_columns_that",
 			"title": "Vanilla",
-			"text": "Underwater, soul sand makes bubble columns that push up and magma blocks make ones that pull down"
+			"text": "$(li)Underwater, soul sand makes bubble columns that push up and magma blocks make ones that pull down"
 		},
 		{
-			"type": "patchouli:text",
+			"type": "creativecompat:tip",
 			"flag": "tip_on_loading_tips:kelp_can_be_smelted_into_dried_kelp_for_a_quick",
 			"title": "Vanilla",
-			"text": "Kelp can be smelted into dried kelp for a quick snack"
+			"text": "$(li)Kelp can be smelted into dried kelp for a quick snack"
 		},
 		{
-			"type": "patchouli:text",
+			"type": "creativecompat:tip",
 			"flag": "tip_on_loading_tips:sea_pickles_provide_light_when_placed_underwater",
 			"title": "Vanilla",
-			"text": "Sea pickles provide light when placed underwater"
+			"text": "$(li)Sea pickles provide light when placed underwater"
 		},
 		{
-			"type": "patchouli:text",
+			"type": "creativecompat:tip",
 			"flag": "tip_on_loading_tips:coral_fans_must_stay_in_water_or_they_will_turn",
 			"title": "Vanilla",
-			"text": "Coral fans must stay in water or they will turn gray"
+			"text": "$(li)Coral fans must stay in water or they will turn gray"
 		},
 		{
-			"type": "patchouli:text",
+			"type": "creativecompat:tip",
 			"flag": "tip_on_loading_tips:tropical_fish_can_be_carried_in_buckets",
 			"title": "Vanilla",
-			"text": "Fish, axolotls and tadpoles can be carried in water buckets"
+			"text": "$(li)Fish, axolotls and tadpoles can be carried in water buckets"
 		},
 		{
-			"type": "patchouli:text",
+			"type": "creativecompat:tip",
 			"flag": "tip_on_loading_tips:pufferfish_deal_poison_damage_if_you_touch_them",
 			"title": "Vanilla",
-			"text": "Pufferfish deal poison damage if you touch them"
+			"text": "$(li)Pufferfish deal poison damage if you touch them"
 		},
 		{
-			"type": "patchouli:text",
+			"type": "creativecompat:tip",
 			"flag": "tip_on_loading_tips:lush_caves_are_filled_with_moss_glow_berries_and",
 			"title": "Vanilla",
-			"text": "Lush Caves are filled with moss, glow berries, and spore blossoms"
+			"text": "$(li)Lush Caves are filled with moss, glow berries, and spore blossoms"
 		},
 		{
-			"type": "patchouli:text",
+			"type": "creativecompat:tip",
 			"flag": "tip_on_loading_tips:pointed_dripstone_can_be_used_to_create_infinite",
 			"title": "Vanilla",
-			"text": "Pointed dripstone can be used to create infinite lava or water"
+			"text": "$(li)Pointed dripstone can be used to create infinite lava or water"
 		},
 		{
-			"type": "patchouli:text",
+			"type": "creativecompat:tip",
 			"flag": "tip_on_loading_tips:azalea_trees_mark_the_location_of_a_lush_cave",
 			"title": "Vanilla",
-			"text": "Azalea trees mark the location of a Lush Cave below"
+			"text": "$(li)Azalea trees mark the location of a Lush Cave below"
 		},
 		{
-			"type": "patchouli:text",
+			"type": "creativecompat:tip",
 			"flag": "tip_on_loading_tips:amethyst_geodes_are_found_deep_underground_in",
 			"title": "Vanilla",
-			"text": "Budding amethyst in underground geodes grows clusters that drop four shards; it cannot be moved, even with Silk Touch"
+			"text": "$(li)Budding amethyst in underground geodes grows clusters that drop four shards; it cannot be moved, even with Silk Touch"
 		},
 		{
-			"type": "patchouli:text",
+			"type": "creativecompat:tip",
 			"flag": "tip_on_loading_tips:deepslate_is_tougher_than_stone_and_takes_longer",
 			"title": "Vanilla",
-			"text": "Deepslate is tougher than stone and takes longer to mine"
+			"text": "$(li)Deepslate is tougher than stone and takes longer to mine"
 		},
 		{
-			"type": "patchouli:text",
+			"type": "creativecompat:tip",
 			"flag": "tip_on_loading_tips:place_lava_or_water_above_pointed_dripstone_to",
 			"title": "Vanilla",
-			"text": "Place lava or water above pointed dripstone to slowly drip it into a cauldron below!"
+			"text": "$(li)Place lava or water above pointed dripstone to slowly drip it into a cauldron below!"
 		}
 	]
 }

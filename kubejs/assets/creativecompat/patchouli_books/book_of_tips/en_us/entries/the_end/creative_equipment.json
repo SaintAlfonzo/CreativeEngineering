@@ -7,68 +7,64 @@
 	"flag": "|tip_on_creativeequipment:full_dragon_armor_stacks_resistances,tip_on_creativeequipment:dragon_horse_armor_gives_your_horse,tip_on_creativeequipment:felsic_gear_can_be_bound_to_dragon_scale,tip_on_creativeequipment:each_dragon_tool_has_its_own_effect_the,tip_on_creativeequipment:a_hit_from_a_dragon_shovel_leaves_the,tip_on_creativeequipment:holding_a_dragon_bow_turns_you_invisible,tip_on_creativeequipment:a_dragon_hoe_can_refund_the_bone_meal_held,tip_on_creativeequipment:craft_an_elytra_with_a_dragon_scale_to_get,tip_on_creativeequipment:a_dragon_anvil_never_breaks_from_use,tip_on_creativeequipment:dragon_gear_slowly_repairs_itself",
 	"pages": [
 		{
-			"type": "patchouli:empty",
-			"flag": "!mod:patchouli"
-		},
-		{
-			"type": "patchouli:text",
+			"type": "creativecompat:tip",
 			"flag": "tip_on_creativeequipment:full_dragon_armor_stacks_resistances",
 			"title": "Creative Equipment",
-			"text": "Full dragon armor stacks resistances, removes fall damage and extends your reach"
+			"text": "$(li)Full dragon armor stacks resistances, removes fall damage and extends your reach"
 		},
 		{
-			"type": "patchouli:text",
+			"type": "creativecompat:tip",
 			"flag": "tip_on_creativeequipment:dragon_horse_armor_gives_your_horse",
 			"title": "Creative Equipment",
-			"text": "Dragon horse armor gives your horse Regeneration, extra health and Resistance"
+			"text": "$(li)Dragon horse armor gives your horse Regeneration, extra health and Resistance"
 		},
 		{
-			"type": "patchouli:text",
+			"type": "creativecompat:tip",
 			"flag": "tip_on_creativeequipment:felsic_gear_can_be_bound_to_dragon_scale",
 			"title": "Creative Equipment",
-			"text": "Felsic gear can be bound to dragon scale to upgrade it into dragon gear"
+			"text": "$(li)Felsic gear can be bound to dragon scale to upgrade it into dragon gear"
 		},
 		{
-			"type": "patchouli:text",
+			"type": "creativecompat:tip",
 			"flag": "tip_on_creativeequipment:each_dragon_tool_has_its_own_effect_the",
 			"title": "Creative Equipment",
-			"text": "Each dragon tool has its own effect: the sword drains life from kills and the axe makes targets float"
+			"text": "$(li)Each dragon tool has its own effect: the sword drains life from kills and the axe makes targets float"
 		},
 		{
-			"type": "patchouli:text",
+			"type": "creativecompat:tip",
 			"flag": "tip_on_creativeequipment:a_hit_from_a_dragon_shovel_leaves_the",
 			"title": "Creative Equipment",
-			"text": "A hit from a dragon shovel leaves the target disoriented and confused"
+			"text": "$(li)A hit from a dragon shovel leaves the target disoriented and confused"
 		},
 		{
-			"type": "patchouli:text",
+			"type": "creativecompat:tip",
 			"flag": "tip_on_creativeequipment:holding_a_dragon_bow_turns_you_invisible",
 			"title": "Creative Equipment",
-			"text": "Holding a dragon bow turns you invisible; its arrows slow targets and make them glow"
+			"text": "$(li)Holding a dragon bow turns you invisible; its arrows slow targets and make them glow"
 		},
 		{
-			"type": "patchouli:text",
+			"type": "creativecompat:tip",
 			"flag": "tip_on_creativeequipment:a_dragon_hoe_can_refund_the_bone_meal_held",
 			"title": "Creative Equipment",
-			"text": "A dragon hoe can refund the bone meal held in your off hand"
+			"text": "$(li)A dragon hoe can refund the bone meal held in your off hand"
 		},
 		{
-			"type": "patchouli:text",
+			"type": "creativecompat:tip",
 			"flag": "tip_on_creativeequipment:craft_an_elytra_with_a_dragon_scale_to_get",
 			"title": "Creative Equipment",
-			"text": "Craft an elytra with a dragon scale to get a second elytra. The Ender Dragon drops the scales"
+			"text": "$(li)Craft an elytra with a dragon scale to get a second elytra. The Ender Dragon drops the scales"
 		},
 		{
-			"type": "patchouli:text",
+			"type": "creativecompat:tip",
 			"flag": "tip_on_creativeequipment:a_dragon_anvil_never_breaks_from_use",
 			"title": "Creative Equipment",
-			"text": "A dragon anvil never breaks from use"
+			"text": "$(li)A dragon anvil never breaks from use"
 		},
 		{
-			"type": "patchouli:text",
+			"type": "creativecompat:tip",
 			"flag": "tip_on_creativeequipment:dragon_gear_slowly_repairs_itself",
 			"title": "Creative Equipment",
-			"text": "Dragon gear slowly repairs itself"
+			"text": "$(li)Dragon gear slowly repairs itself"
 		}
 	]
 }

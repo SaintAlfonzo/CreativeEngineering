@@ -7,26 +7,22 @@
 	"flag": "|tip_on_creativecompat:corundum_clusters_bend_and_tint_beacon_beams,tip_on_creativecompat:mud_brick_lattices_hold_water_without,tip_on_creativecompat:a_trowel_places_a_random_block_from_your",
 	"pages": [
 		{
-			"type": "patchouli:empty",
-			"flag": "!mod:patchouli"
-		},
-		{
-			"type": "patchouli:text",
+			"type": "creativecompat:tip",
 			"flag": "tip_on_creativecompat:corundum_clusters_bend_and_tint_beacon_beams",
 			"title": "Quark",
-			"text": "Corundum clusters bend and tint beacon beams; tinted glass dims them"
+			"text": "$(li)Corundum clusters bend and tint beacon beams; tinted glass dims them"
 		},
 		{
-			"type": "patchouli:text",
+			"type": "creativecompat:tip",
 			"flag": "tip_on_creativecompat:mud_brick_lattices_hold_water_without",
 			"title": "Quark",
-			"text": "Mud brick lattices hold water without spilling it"
+			"text": "$(li)Mud brick lattices hold water without spilling it"
 		},
 		{
-			"type": "patchouli:text",
+			"type": "creativecompat:tip",
 			"flag": "tip_on_creativecompat:a_trowel_places_a_random_block_from_your",
 			"title": "Quark",
-			"text": "A trowel places a random block from your hotbar, good for blending floors, walls and paths"
+			"text": "$(li)A trowel places a random block from your hotbar, good for blending floors, walls and paths"
 		}
 	]
 }

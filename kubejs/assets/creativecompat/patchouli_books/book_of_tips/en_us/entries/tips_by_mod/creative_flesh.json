@@ -7,20 +7,18 @@
 	"flag": "|tip_on_creativeflesh:dont_let_villagers_stand_on_flesh_in_the,tip_on_creativeflesh:flesh_mobs_take_triple_damage_from_fire",
 	"pages": [
 		{
-			"type": "patchouli:empty",
-			"flag": "!mod:patchouli"
-		},
-		{
-			"type": "patchouli:text",
+			"type": "creativecompat:tip",
 			"flag": "tip_on_creativeflesh:dont_let_villagers_stand_on_flesh_in_the",
-			"title": "Monsters and Raids",
-			"text": "Don't let villagers stand on flesh in the Visceral Heap: after 10 seconds they turn into flesh mobs"
+			"title": "Creative Flesh",
+			"topic": "Monsters and Raids",
+			"text": "$(li)Don't let villagers stand on flesh in the Visceral Heap: after 10 seconds they turn into flesh mobs"
 		},
 		{
-			"type": "patchouli:text",
+			"type": "creativecompat:tip",
 			"flag": "tip_on_creativeflesh:flesh_mobs_take_triple_damage_from_fire",
-			"title": "Monsters and Raids",
-			"text": "Flesh mobs take triple damage from fire, and Smite works on them"
+			"title": "Creative Flesh",
+			"topic": "Monsters and Raids",
+			"text": "$(li)Flesh mobs take triple damage from fire, and Smite works on them"
 		}
 	]
 }

@@ -4,53 +4,56 @@
 	"category": "creativecompat:tips_by_mod",
 	"sortnum": 1,
 	"read_by_default": true,
-	"flag": "|tip_on_creativeengineering:soak_sawdust_in_creosote_oil_with_a_spout,tip_on_creativeengineering:tough_fabric_works_in_place_of_wool_in,tip_on_creativeengineering:netherite_shards_cant_be_crafted_by_hand,tip_on_creativeengineering:cinder_flour_is_a_volatile_reagent_the,tip_on_creativeengineering:copper_or_lead_wire_works_as_solder_in_the,tip_on_creativeengineering:caught_by_a_live_wire_jump_or_crouch_to,tip_on_creativeengineering:brass_hands_take_gold_plates_not_brass",
+	"flag": "|tip_on_creativeengineering:soak_sawdust_in_creosote_oil_with_a_spout,tip_on_creativeengineering:tough_fabric_works_in_place_of_wool_in,tip_on_creativeengineering:copper_or_lead_wire_works_as_solder_in_the,tip_on_creativeengineering:caught_by_a_live_wire_jump_or_crouch_to,tip_on_creativeengineering:brass_hands_take_gold_plates_not_brass,tip_on_creativeengineering:netherite_shards_cant_be_crafted_by_hand,tip_on_creativeengineering:cinder_flour_is_a_volatile_reagent_the",
 	"pages": [
 		{
-			"type": "patchouli:empty",
-			"flag": "!mod:patchouli"
-		},
-		{
-			"type": "patchouli:text",
+			"type": "creativecompat:tip",
 			"flag": "tip_on_creativeengineering:soak_sawdust_in_creosote_oil_with_a_spout",
-			"title": "Redstone and Machines",
-			"text": "Soak sawdust in creosote oil with a spout or bottling machine, then craft it with plain sawdust into wood pellets"
+			"title": "Creative Engineering",
+			"topic": "Redstone and Machines",
+			"text": "$(li)Soak sawdust in creosote oil with a spout or bottling machine, then craft it with plain sawdust into wood pellets"
 		},
 		{
-			"type": "patchouli:text",
+			"type": "creativecompat:tip",
 			"flag": "tip_on_creativeengineering:tough_fabric_works_in_place_of_wool_in",
-			"title": "Redstone and Machines",
-			"text": "Tough fabric works in place of wool in Create's filters and nozzle, in sleeping bags and in many cushions and curtains"
+			"title": "Creative Engineering",
+			"topic": "Redstone and Machines",
+			"text": "$(li)Tough fabric works in place of wool in Create's filters and nozzle, in sleeping bags and in many cushions and curtains"
 		},
 		{
-			"type": "patchouli:text",
-			"flag": "tip_on_creativeengineering:netherite_shards_cant_be_crafted_by_hand",
-			"title": "The Nether",
-			"text": "Netherite shards can't be crafted by hand: put a netherite ingot through Crushing Wheels"
-		},
-		{
-			"type": "patchouli:text",
-			"flag": "tip_on_creativeengineering:cinder_flour_is_a_volatile_reagent_the",
-			"title": "The Nether",
-			"text": "Cinder flour is a volatile reagent: the right potion turns it into something new, such as redstone or glowstone"
-		},
-		{
-			"type": "patchouli:text",
+			"type": "creativecompat:tip",
 			"flag": "tip_on_creativeengineering:copper_or_lead_wire_works_as_solder_in_the",
-			"title": "Redstone and Machines",
-			"text": "Copper or lead wire works as solder in the engineer's circuit table"
+			"title": "Creative Engineering",
+			"topic": "Redstone and Machines",
+			"text": "$(li)Copper or lead wire works as solder in the engineer's circuit table"
 		},
 		{
-			"type": "patchouli:text",
+			"type": "creativecompat:tip",
 			"flag": "tip_on_creativeengineering:caught_by_a_live_wire_jump_or_crouch_to",
-			"title": "Redstone and Machines",
-			"text": "Caught by a live wire? Jump or crouch to break free at low and medium voltage; Faraday boots and leggings prevent it"
+			"title": "Creative Engineering",
+			"topic": "Redstone and Machines",
+			"text": "$(li)Caught by a live wire? Jump or crouch to break free at low and medium voltage; Faraday boots and leggings prevent it"
 		},
 		{
-			"type": "patchouli:text",
+			"type": "creativecompat:tip",
 			"flag": "tip_on_creativeengineering:brass_hands_take_gold_plates_not_brass",
-			"title": "Redstone and Machines",
-			"text": "Brass hands take gold plates, not brass: make one with andesite alloy at the engineer's workbench"
+			"title": "Creative Engineering",
+			"topic": "Redstone and Machines",
+			"text": "$(li)Brass hands take gold plates, not brass: make one with andesite alloy at the engineer's workbench"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_creativeengineering:netherite_shards_cant_be_crafted_by_hand",
+			"title": "Creative Engineering",
+			"topic": "The Nether",
+			"text": "$(li)Netherite shards can't be crafted by hand: put a netherite ingot through Crushing Wheels"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_creativeengineering:cinder_flour_is_a_volatile_reagent_the",
+			"title": "Creative Engineering",
+			"topic": "The Nether",
+			"text": "$(li)Cinder flour is a volatile reagent: the right potion turns it into something new, such as redstone or glowstone"
 		}
 	]
 }

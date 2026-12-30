@@ -7,14 +7,10 @@
 	"flag": "tip_on_creativemagic:combine_enchanted_gear_with_a_color_rune",
 	"pages": [
 		{
-			"type": "patchouli:empty",
-			"flag": "!mod:patchouli"
-		},
-		{
-			"type": "patchouli:text",
+			"type": "creativecompat:tip",
 			"flag": "tip_on_creativemagic:combine_enchanted_gear_with_a_color_rune",
 			"title": "Quark",
-			"text": "Combine enchanted gear with a color rune to change the color of its glint"
+			"text": "$(li)Combine enchanted gear with a color rune to change the color of its glint"
 		}
 	]
 }

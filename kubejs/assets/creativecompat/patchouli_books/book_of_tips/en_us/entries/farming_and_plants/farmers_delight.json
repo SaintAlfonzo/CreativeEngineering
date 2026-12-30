@@ -7,14 +7,10 @@
 	"flag": "tip_on_creativedelight:place_a_mushroom_on_rich_soil_and_it_slowly",
 	"pages": [
 		{
-			"type": "patchouli:empty",
-			"flag": "!mod:patchouli"
-		},
-		{
-			"type": "patchouli:text",
+			"type": "creativecompat:tip",
 			"flag": "tip_on_creativedelight:place_a_mushroom_on_rich_soil_and_it_slowly",
 			"title": "Farmer's Delight",
-			"text": "Place a mushroom on rich soil and it slowly grows into a colony you can harvest"
+			"text": "$(li)Place a mushroom on rich soil and it slowly grows into a colony you can harvest"
 		}
 	]
 }

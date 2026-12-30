@@ -7,14 +7,11 @@
 	"flag": "tip_on_creativedelight:kill_sheep_with_a_knife_for_a_chance_at_a",
 	"pages": [
 		{
-			"type": "patchouli:empty",
-			"flag": "!mod:patchouli"
-		},
-		{
-			"type": "patchouli:text",
+			"type": "creativecompat:tip",
 			"flag": "tip_on_creativedelight:kill_sheep_with_a_knife_for_a_chance_at_a",
-			"title": "Cooking and Food",
-			"text": "Kill sheep with a knife for a chance at a rack of mutton; Looting helps, fire cooks it"
+			"title": "Large Meals",
+			"topic": "Cooking and Food",
+			"text": "$(li)Kill sheep with a knife for a chance at a rack of mutton; Looting helps, fire cooks it"
 		}
 	]
 }

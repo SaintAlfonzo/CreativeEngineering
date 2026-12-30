@@ -7,32 +7,28 @@
 	"flag": "|tip_on_creativecompat:a_poisonous_potato_has_a_1_in_10_chance_to,tip_on_creativecompat:catch_a_small_slime_in_a_bucket_it_jiggles,tip_on_creativecompat:fill_a_feeding_trough_and_nearby_animals,tip_on_creativecompat:animals_wont_cross_grates_and_items_fall",
 	"pages": [
 		{
-			"type": "patchouli:empty",
-			"flag": "!mod:patchouli"
-		},
-		{
-			"type": "patchouli:text",
+			"type": "creativecompat:tip",
 			"flag": "tip_on_creativecompat:a_poisonous_potato_has_a_1_in_10_chance_to",
 			"title": "Quark",
-			"text": "A poisonous potato has a 1 in 10 chance to keep a baby animal small for good, and may poison it"
+			"text": "$(li)A poisonous potato has a 1 in 10 chance to keep a baby animal small for good, and may poison it"
 		},
 		{
-			"type": "patchouli:text",
+			"type": "creativecompat:tip",
 			"flag": "tip_on_creativecompat:catch_a_small_slime_in_a_bucket_it_jiggles",
 			"title": "Quark",
-			"text": "Catch a small slime in a bucket: it jiggles when you stand in a slime chunk"
+			"text": "$(li)Catch a small slime in a bucket: it jiggles when you stand in a slime chunk"
 		},
 		{
-			"type": "patchouli:text",
+			"type": "creativecompat:tip",
 			"flag": "tip_on_creativecompat:fill_a_feeding_trough_and_nearby_animals",
 			"title": "Quark",
-			"text": "Fill a feeding trough and nearby animals feed and breed on their own"
+			"text": "$(li)Fill a feeding trough and nearby animals feed and breed on their own"
 		},
 		{
-			"type": "patchouli:text",
+			"type": "creativecompat:tip",
 			"flag": "tip_on_creativecompat:animals_wont_cross_grates_and_items_fall",
 			"title": "Quark",
-			"text": "Animals won't cross grates, and items fall through them"
+			"text": "$(li)Animals won't cross grates, and items fall through them"
 		}
 	]
 }

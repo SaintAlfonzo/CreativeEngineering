@@ -7,62 +7,58 @@
 	"flag": "|tip_on_creativedelight:farmer_villagers_tend_crops_on_rich_farmland,tip_on_creativedelight:right_click_ripe_crops_to_harvest_and,tip_on_creativedelight:watering_cans_come_in_six_tiers_copper_to,tip_on_creativedelight:load_fertilizer_from_your_off_hand_into_a,tip_on_creativedelight:refill_a_watering_can_from_any_water_source,tip_on_creativedelight:crops_give_about_a_third_more_on_rich_soil,tip_on_creativedelight:melon_pumpkin_and_cantaloupe_stems_can_carry,tip_on_creativedelight:with_the_tilling_enchantment_sneak_and_use_a,tip_on_creativedelight:fruit_tree_branches",
 	"pages": [
 		{
-			"type": "patchouli:empty",
-			"flag": "!mod:patchouli"
-		},
-		{
-			"type": "patchouli:text",
+			"type": "creativecompat:tip",
 			"flag": "tip_on_creativedelight:farmer_villagers_tend_crops_on_rich_farmland",
 			"title": "Creative Delight",
-			"text": "Farmer villagers tend crops on rich farmland and fertile soil as well as plain farmland"
+			"text": "$(li)Farmer villagers tend crops on rich farmland and fertile soil as well as plain farmland"
 		},
 		{
-			"type": "patchouli:text",
+			"type": "creativecompat:tip",
 			"flag": "tip_on_creativedelight:right_click_ripe_crops_to_harvest_and",
 			"title": "Creative Delight",
-			"text": "Right-click ripe crops to harvest and replant them; a better hoe harvests a wider area, shown first in its tooltip"
+			"text": "$(li)Right-click ripe crops to harvest and replant them; a better hoe harvests a wider area, shown first in its tooltip"
 		},
 		{
-			"type": "patchouli:text",
+			"type": "creativecompat:tip",
 			"flag": "tip_on_creativedelight:watering_cans_come_in_six_tiers_copper_to",
 			"title": "Creative Delight",
-			"text": "Watering cans come in six tiers, copper to dragon; bigger tiers hold and cover more; cans also soak farmland and put out fires"
+			"text": "$(li)Watering cans come in six tiers, copper to dragon; bigger tiers hold and cover more; cans also soak farmland and put out fires"
 		},
 		{
-			"type": "patchouli:text",
+			"type": "creativecompat:tip",
 			"flag": "tip_on_creativedelight:load_fertilizer_from_your_off_hand_into_a",
 			"title": "Creative Delight",
-			"text": "Load fertilizer from your off hand into a watering can to fertilize a whole area"
+			"text": "$(li)Load fertilizer from your off hand into a watering can to fertilize a whole area"
 		},
 		{
-			"type": "patchouli:text",
+			"type": "creativecompat:tip",
 			"flag": "tip_on_creativedelight:refill_a_watering_can_from_any_water_source",
 			"title": "Creative Delight",
-			"text": "Refill a watering can from any water source, a well or a water cauldron"
+			"text": "$(li)Refill a watering can from any water source, a well or a water cauldron"
 		},
 		{
-			"type": "patchouli:text",
+			"type": "creativecompat:tip",
 			"flag": "tip_on_creativedelight:crops_give_about_a_third_more_on_rich_soil",
 			"title": "Creative Delight",
-			"text": "Crops give about a third more on rich soil farmland and two thirds more on fertile soil"
+			"text": "$(li)Crops give about a third more on rich soil farmland and two thirds more on fertile soil"
 		},
 		{
-			"type": "patchouli:text",
+			"type": "creativecompat:tip",
 			"flag": "tip_on_creativedelight:melon_pumpkin_and_cantaloupe_stems_can_carry",
 			"title": "Creative Delight",
-			"text": "Melon, pumpkin and cantaloupe stems can carry up to four fruits, one on each side; each one takes longer than the last"
+			"text": "$(li)Melon, pumpkin and cantaloupe stems can carry up to four fruits, one on each side; each one takes longer than the last"
 		},
 		{
-			"type": "patchouli:text",
+			"type": "creativecompat:tip",
 			"flag": "tip_on_creativedelight:with_the_tilling_enchantment_sneak_and_use_a",
 			"title": "Creative Delight",
-			"text": "With the Tilling enchantment, hold [$(k:key.sneak)] and use a hoe to till an area up to 5x5 at once"
+			"text": "$(li)With the Tilling enchantment, hold [$(k:key.sneak)] and use a hoe to till an area up to 5x5 at once"
 		},
 		{
-			"type": "patchouli:text",
+			"type": "creativecompat:tip",
 			"flag": "tip_on_creativedelight:fruit_tree_branches",
 			"title": "Creative Delight",
-			"text": "Fruit trees slowly grow new branches, so leave them room"
+			"text": "$(li)Fruit trees slowly grow new branches, so leave them room"
 		}
 	]
 }

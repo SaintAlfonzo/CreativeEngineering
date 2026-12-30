@@ -7,14 +7,11 @@
 	"flag": "tip_on_creativedelight:a_lunchbox_feeds_you_its_food_slot_by_slot",
 	"pages": [
 		{
-			"type": "patchouli:empty",
-			"flag": "!mod:patchouli"
-		},
-		{
-			"type": "patchouli:text",
+			"type": "creativecompat:tip",
 			"flag": "tip_on_creativedelight:a_lunchbox_feeds_you_its_food_slot_by_slot",
-			"title": "Cooking and Food",
-			"text": "A lunchbox feeds you its food slot by slot, and a button on it sets another order; bigger ones have more slots"
+			"title": "Spice of Life: Apple Pie",
+			"topic": "Cooking and Food",
+			"text": "$(li)A lunchbox feeds you its food slot by slot, and a button on it sets another order; bigger ones have more slots"
 		}
 	]
 }

@@ -7,14 +7,10 @@
 	"flag": "tip_on_creativecompat:an_end_crystal_on_a_pedestal_where_a",
 	"pages": [
 		{
-			"type": "patchouli:empty",
-			"flag": "!mod:patchouli"
-		},
-		{
-			"type": "patchouli:text",
+			"type": "creativecompat:tip",
 			"flag": "tip_on_creativecompat:an_end_crystal_on_a_pedestal_where_a",
 			"title": "Supplementaries",
-			"text": "An end crystal on a pedestal where a bookshelf would stand gives an enchanting table 3 bookshelves of power"
+			"text": "$(li)An end crystal on a pedestal where a bookshelf would stand gives an enchanting table 3 bookshelves of power"
 		}
 	]
 }

@@ -7,38 +7,34 @@
 	"flag": "|tip_on_creativedelight:pigs_dig_truffles_out_of_podzol_mud_rooted,tip_on_creativedelight:breed_pigs_with_truffles_for_a_chance_at,tip_on_creativedelight:fill_a_water_trough_with_water_and_nearby,tip_on_creativedelight:sneak_and_right_click_a_chicken_to_pluck_a,tip_on_creativedelight:put_food_in_a_water_trough_instead_of_water",
 	"pages": [
 		{
-			"type": "patchouli:empty",
-			"flag": "!mod:patchouli"
-		},
-		{
-			"type": "patchouli:text",
+			"type": "creativecompat:tip",
 			"flag": "tip_on_creativedelight:pigs_dig_truffles_out_of_podzol_mud_rooted",
 			"title": "Hearth and Harvest",
-			"text": "Pigs dig truffles out of podzol, mud, rooted dirt and truffle dirt; show a truffle to a tamed wolf and it finds truffle dirt"
+			"text": "$(li)Pigs dig truffles out of podzol, mud, rooted dirt and truffle dirt; show a truffle to a tamed wolf and it finds truffle dirt"
 		},
 		{
-			"type": "patchouli:text",
+			"type": "creativecompat:tip",
 			"flag": "tip_on_creativedelight:breed_pigs_with_truffles_for_a_chance_at",
 			"title": "Hearth and Harvest",
-			"text": "Breed pigs with truffles for a chance at extra piglets"
+			"text": "$(li)Breed pigs with truffles for a chance at extra piglets"
 		},
 		{
-			"type": "patchouli:text",
+			"type": "creativecompat:tip",
 			"flag": "tip_on_creativedelight:fill_a_water_trough_with_water_and_nearby",
 			"title": "Hearth and Harvest",
-			"text": "Fill a water trough with water and nearby baby animals grow faster"
+			"text": "$(li)Fill a water trough with water and nearby baby animals grow faster"
 		},
 		{
-			"type": "patchouli:text",
+			"type": "creativecompat:tip",
 			"flag": "tip_on_creativedelight:sneak_and_right_click_a_chicken_to_pluck_a",
 			"title": "Hearth and Harvest",
-			"text": "[$(k:key.sneak)] + right-click a chicken to pluck a feather, once every 30 seconds"
+			"text": "$(li)[$(k:key.sneak)] + right-click a chicken to pluck a feather, once every 30 seconds"
 		},
 		{
-			"type": "patchouli:text",
+			"type": "creativecompat:tip",
 			"flag": "tip_on_creativedelight:put_food_in_a_water_trough_instead_of_water",
 			"title": "Hearth and Harvest",
-			"text": "Put food in a water trough instead of water and it breeds nearby adult animals"
+			"text": "$(li)Put food in a water trough instead of water and it breeds nearby adult animals"
 		}
 	]
 }

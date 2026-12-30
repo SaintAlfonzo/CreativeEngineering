@@ -7,14 +7,10 @@
 	"flag": "tip_on_creativedelight:jam_and_jello_blocks_of_the_same_fruit_stick",
 	"pages": [
 		{
-			"type": "patchouli:empty",
-			"flag": "!mod:patchouli"
-		},
-		{
-			"type": "patchouli:text",
+			"type": "creativecompat:tip",
 			"flag": "tip_on_creativedelight:jam_and_jello_blocks_of_the_same_fruit_stick",
 			"title": "Creative Delight",
-			"text": "Jam and jello blocks of the same fruit stick together when moved; other flavors don't"
+			"text": "$(li)Jam and jello blocks of the same fruit stick together when moved; other flavors don't"
 		}
 	]
 }

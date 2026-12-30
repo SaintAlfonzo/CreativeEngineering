@@ -7,32 +7,28 @@
 	"flag": "|tip_on_creativeatmosphere:hard_smooth_ground_is_faster_to_walk_on,tip_on_creativeatmosphere:framed_and_copycat_blocks_walk_like_the,tip_on_creativeatmosphere:a_sticky_piston_only_slows_you_when_its,tip_on_creativeatmosphere:there_is_no_air_above_the_nether_roof",
 	"pages": [
 		{
-			"type": "patchouli:empty",
-			"flag": "!mod:patchouli"
-		},
-		{
-			"type": "patchouli:text",
+			"type": "creativecompat:tip",
 			"flag": "tip_on_creativeatmosphere:hard_smooth_ground_is_faster_to_walk_on",
 			"title": "Creative Atmosphere",
-			"text": "Hard, smooth ground is faster to walk on, soft, dusty or sticky ground slower; carpet and thin snow count as the block below"
+			"text": "$(li)Hard, smooth ground is faster to walk on, soft, dusty or sticky ground slower; carpet and thin snow count as the block below"
 		},
 		{
-			"type": "patchouli:text",
+			"type": "creativecompat:tip",
 			"flag": "tip_on_creativeatmosphere:framed_and_copycat_blocks_walk_like_the",
 			"title": "Creative Atmosphere",
-			"text": "Framed and copycat blocks walk like the block inside them"
+			"text": "$(li)Framed and copycat blocks walk like the block inside them"
 		},
 		{
-			"type": "patchouli:text",
+			"type": "creativecompat:tip",
 			"flag": "tip_on_creativeatmosphere:a_sticky_piston_only_slows_you_when_its",
 			"title": "Creative Atmosphere",
-			"text": "A sticky piston only slows you when its sticky face points up"
+			"text": "$(li)A sticky piston only slows you when its sticky face points up"
 		},
 		{
-			"type": "patchouli:text",
+			"type": "creativecompat:tip",
 			"flag": "tip_on_creativeatmosphere:there_is_no_air_above_the_nether_roof",
 			"title": "Creative Atmosphere",
-			"text": "There is no air above the Nether roof or below the Overworld; a diving helmet and a filled backtank let you breathe"
+			"text": "$(li)There is no air above the Nether roof or below the Overworld; a diving helmet and a filled backtank let you breathe"
 		}
 	]
 }

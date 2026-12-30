@@ -7,14 +7,10 @@
 	"flag": "tip_on_creativecompat:a_sleeping_bag_skips_the_night_without",
 	"pages": [
 		{
-			"type": "patchouli:empty",
-			"flag": "!mod:patchouli"
-		},
-		{
-			"type": "patchouli:text",
+			"type": "creativecompat:tip",
 			"flag": "tip_on_creativecompat:a_sleeping_bag_skips_the_night_without",
 			"title": "Comforts",
-			"text": "A sleeping bag skips the night without moving your spawn point"
+			"text": "$(li)A sleeping bag skips the night without moving your spawn point"
 		}
 	]
 }

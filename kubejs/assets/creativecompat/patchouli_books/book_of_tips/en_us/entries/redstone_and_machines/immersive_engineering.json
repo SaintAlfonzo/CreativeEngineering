@@ -7,14 +7,10 @@
 	"flag": "tip_on_creativeengineering:program_a_precision_sawblade_in_an",
 	"pages": [
 		{
-			"type": "patchouli:empty",
-			"flag": "!mod:patchouli"
-		},
-		{
-			"type": "patchouli:text",
+			"type": "creativecompat:tip",
 			"flag": "tip_on_creativeengineering:program_a_precision_sawblade_in_an",
 			"title": "Immersive Engineering",
-			"text": "Program a precision sawblade in an engineer's workbench with a blueprint to cut a specific shape in the sawmill"
+			"text": "$(li)Program a precision sawblade in an engineer's workbench with a blueprint to cut a specific shape in the sawmill"
 		}
 	]
 }

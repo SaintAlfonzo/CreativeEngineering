@@ -4,65 +4,70 @@
 	"category": "creativecompat:tips_by_mod",
 	"sortnum": 1,
 	"read_by_default": true,
-	"flag": "|tip_on_creativedelight:pigs_dig_truffles_out_of_podzol_mud_rooted,tip_on_creativedelight:breed_pigs_with_truffles_for_a_chance_at,tip_on_creativedelight:a_field_sprinkler_waters_farmland_within_7,tip_on_creativedelight:fill_a_water_trough_with_water_and_nearby,tip_on_creativedelight:crows_eat_crops_and_steal_shiny_items_a,tip_on_creativedelight:put_a_tree_tapper_on_a_spruce_birch_or_dark,tip_on_creativedelight:sneak_and_right_click_a_chicken_to_pluck_a,tip_on_creativedelight:put_food_in_a_water_trough_instead_of_water,tip_on_creativedelight:jump_into_a_stomping_basin",
+	"flag": "|tip_on_creativedelight:a_field_sprinkler_waters_farmland_within_7,tip_on_creativedelight:crows_eat_crops_and_steal_shiny_items_a,tip_on_creativedelight:put_a_tree_tapper_on_a_spruce_birch_or_dark,tip_on_creativedelight:jump_into_a_stomping_basin,tip_on_creativedelight:pigs_dig_truffles_out_of_podzol_mud_rooted,tip_on_creativedelight:breed_pigs_with_truffles_for_a_chance_at,tip_on_creativedelight:fill_a_water_trough_with_water_and_nearby,tip_on_creativedelight:sneak_and_right_click_a_chicken_to_pluck_a,tip_on_creativedelight:put_food_in_a_water_trough_instead_of_water",
 	"pages": [
 		{
-			"type": "patchouli:empty",
-			"flag": "!mod:patchouli"
-		},
-		{
-			"type": "patchouli:text",
-			"flag": "tip_on_creativedelight:pigs_dig_truffles_out_of_podzol_mud_rooted",
-			"title": "Animals and Pets",
-			"text": "Pigs dig truffles out of podzol, mud, rooted dirt and truffle dirt; show a truffle to a tamed wolf and it finds truffle dirt"
-		},
-		{
-			"type": "patchouli:text",
-			"flag": "tip_on_creativedelight:breed_pigs_with_truffles_for_a_chance_at",
-			"title": "Animals and Pets",
-			"text": "Breed pigs with truffles for a chance at extra piglets"
-		},
-		{
-			"type": "patchouli:text",
+			"type": "creativecompat:tip",
 			"flag": "tip_on_creativedelight:a_field_sprinkler_waters_farmland_within_7",
-			"title": "Farming and Plants",
-			"text": "A field sprinkler waters farmland within 7 blocks and puts out fires; next to a water source it never runs dry"
+			"title": "Hearth and Harvest",
+			"topic": "Farming and Plants",
+			"text": "$(li)A field sprinkler waters farmland within 7 blocks and puts out fires; next to a water source it never runs dry"
 		},
 		{
-			"type": "patchouli:text",
-			"flag": "tip_on_creativedelight:fill_a_water_trough_with_water_and_nearby",
-			"title": "Animals and Pets",
-			"text": "Fill a water trough with water and nearby baby animals grow faster"
-		},
-		{
-			"type": "patchouli:text",
+			"type": "creativecompat:tip",
 			"flag": "tip_on_creativedelight:crows_eat_crops_and_steal_shiny_items_a",
-			"title": "Farming and Plants",
-			"text": "Crows eat crops and steal shiny items; a scarecrow, carved pumpkin or jack o'lantern keeps them 6 blocks away"
+			"title": "Hearth and Harvest",
+			"topic": "Farming and Plants",
+			"text": "$(li)Crows eat crops and steal shiny items; a scarecrow, carved pumpkin or jack o'lantern keeps them 6 blocks away"
 		},
 		{
-			"type": "patchouli:text",
+			"type": "creativecompat:tip",
 			"flag": "tip_on_creativedelight:put_a_tree_tapper_on_a_spruce_birch_or_dark",
-			"title": "Farming and Plants",
-			"text": "Put a tree tapper on a spruce, birch or dark oak log to collect sap, and boil it into syrup in a cauldron"
+			"title": "Hearth and Harvest",
+			"topic": "Farming and Plants",
+			"text": "$(li)Put a tree tapper on a spruce, birch or dark oak log to collect sap, and boil it into syrup in a cauldron"
 		},
 		{
-			"type": "patchouli:text",
-			"flag": "tip_on_creativedelight:sneak_and_right_click_a_chicken_to_pluck_a",
-			"title": "Animals and Pets",
-			"text": "[$(k:key.sneak)] + right-click a chicken to pluck a feather, once every 30 seconds"
-		},
-		{
-			"type": "patchouli:text",
-			"flag": "tip_on_creativedelight:put_food_in_a_water_trough_instead_of_water",
-			"title": "Animals and Pets",
-			"text": "Put food in a water trough instead of water and it breeds nearby adult animals"
-		},
-		{
-			"type": "patchouli:text",
+			"type": "creativecompat:tip",
 			"flag": "tip_on_creativedelight:jump_into_a_stomping_basin",
-			"title": "Potions and Brewing",
-			"text": "Jump into a stomping basin to press the fruit inside, faster in heavy armor; four basins in a square join into one"
+			"title": "Hearth and Harvest",
+			"topic": "Potions and Brewing",
+			"text": "$(li)Jump into a stomping basin to press the fruit inside, faster in heavy armor; four basins in a square join into one"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_creativedelight:pigs_dig_truffles_out_of_podzol_mud_rooted",
+			"title": "Hearth and Harvest",
+			"topic": "Animals and Pets",
+			"text": "$(li)Pigs dig truffles out of podzol, mud, rooted dirt and truffle dirt; show a truffle to a tamed wolf and it finds truffle dirt"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_creativedelight:breed_pigs_with_truffles_for_a_chance_at",
+			"title": "Hearth and Harvest",
+			"topic": "Animals and Pets",
+			"text": "$(li)Breed pigs with truffles for a chance at extra piglets"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_creativedelight:fill_a_water_trough_with_water_and_nearby",
+			"title": "Hearth and Harvest",
+			"topic": "Animals and Pets",
+			"text": "$(li)Fill a water trough with water and nearby baby animals grow faster"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_creativedelight:sneak_and_right_click_a_chicken_to_pluck_a",
+			"title": "Hearth and Harvest",
+			"topic": "Animals and Pets",
+			"text": "$(li)[$(k:key.sneak)] + right-click a chicken to pluck a feather, once every 30 seconds"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_creativedelight:put_food_in_a_water_trough_instead_of_water",
+			"title": "Hearth and Harvest",
+			"topic": "Animals and Pets",
+			"text": "$(li)Put food in a water trough instead of water and it breeds nearby adult animals"
 		}
 	]
 }

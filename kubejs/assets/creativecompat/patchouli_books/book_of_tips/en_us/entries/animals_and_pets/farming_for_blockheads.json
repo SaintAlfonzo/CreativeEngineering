@@ -7,14 +7,10 @@
 	"flag": "tip_on_creativedelight:leave_a_rabbit_trap_alone_for_20_minutes_and",
 	"pages": [
 		{
-			"type": "patchouli:empty",
-			"flag": "!mod:patchouli"
-		},
-		{
-			"type": "patchouli:text",
+			"type": "creativecompat:tip",
 			"flag": "tip_on_creativedelight:leave_a_rabbit_trap_alone_for_20_minutes_and",
 			"title": "Farming for Blockheads",
-			"text": "Leave a rabbit trap alone for 20 minutes and it may catch a small animal; keep traps more than 8 blocks apart"
+			"text": "$(li)Leave a rabbit trap alone for 20 minutes and it may catch a small animal; keep traps more than 8 blocks apart"
 		}
 	]
 }

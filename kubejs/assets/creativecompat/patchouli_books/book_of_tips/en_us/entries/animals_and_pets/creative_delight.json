@@ -7,14 +7,10 @@
 	"flag": "tip_on_creativedelight:frogspawn_can_only_be_picked_up_by_breaking",
 	"pages": [
 		{
-			"type": "patchouli:empty",
-			"flag": "!mod:patchouli"
-		},
-		{
-			"type": "patchouli:text",
+			"type": "creativecompat:tip",
 			"flag": "tip_on_creativedelight:frogspawn_can_only_be_picked_up_by_breaking",
 			"title": "Creative Delight",
-			"text": "Frogspawn can only be picked up by breaking it with shears"
+			"text": "$(li)Frogspawn can only be picked up by breaking it with shears"
 		}
 	]
 }

@@ -7,14 +7,10 @@
 	"flag": "tip_on_creativedelight:salt_grows_on_a_salt_dust_block_beside_water",
 	"pages": [
 		{
-			"type": "patchouli:empty",
-			"flag": "!mod:patchouli"
-		},
-		{
-			"type": "patchouli:text",
+			"type": "creativecompat:tip",
 			"flag": "tip_on_creativedelight:salt_grows_on_a_salt_dust_block_beside_water",
 			"title": "Vintage Delight",
-			"text": "Salt grows on a salt dust block beside water, 5 times faster on an evaporator; each of its 8 layers gives one salt dust"
+			"text": "$(li)Salt grows on a salt dust block beside water, 5 times faster on an evaporator; each of its 8 layers gives one salt dust"
 		}
 	]
 }

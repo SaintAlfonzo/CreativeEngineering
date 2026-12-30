@@ -7,14 +7,10 @@
 	"flag": "tip_on_creativecompat:an_me_kitchen_station_must_be_linked_to_an",
 	"pages": [
 		{
-			"type": "patchouli:empty",
-			"flag": "!mod:patchouli"
-		},
-		{
-			"type": "patchouli:text",
+			"type": "creativecompat:tip",
 			"flag": "tip_on_creativecompat:an_me_kitchen_station_must_be_linked_to_an",
 			"title": "Applied Cooking",
-			"text": "An ME kitchen station must be linked to an ME security terminal to work"
+			"text": "$(li)An ME kitchen station must be linked to an ME security terminal to work"
 		}
 	]
 }

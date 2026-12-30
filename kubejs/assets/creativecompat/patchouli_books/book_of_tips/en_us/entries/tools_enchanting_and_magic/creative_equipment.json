@@ -7,26 +7,22 @@
 	"flag": "|tip_on_creativetips:grindstone_repair,tip_on_creativetips:grindstone_repair_material,tip_on_creativetips:grindstone_repair_deployer",
 	"pages": [
 		{
-			"type": "patchouli:empty",
-			"flag": "!mod:patchouli"
-		},
-		{
-			"type": "patchouli:text",
+			"type": "creativecompat:tip",
 			"flag": "tip_on_creativetips:grindstone_repair",
 			"title": "Creative Equipment",
-			"text": "Sneak and right-click a grindstone with a worn metal sword or axe to repair it for free, up to a third"
+			"text": "$(li)Sneak and right-click a grindstone with a worn metal sword or axe to repair it for free, up to a third"
 		},
 		{
-			"type": "patchouli:text",
+			"type": "creativecompat:tip",
 			"flag": "tip_on_creativetips:grindstone_repair_material",
 			"title": "Creative Equipment",
-			"text": "With its ingot in the other hand, a grindstone repairs a metal sword or axe up to two thirds; grind enchantments off first"
+			"text": "$(li)With its ingot in the other hand, a grindstone repairs a metal sword or axe up to two thirds; grind enchantments off first"
 		},
 		{
-			"type": "patchouli:text",
+			"type": "creativecompat:tip",
 			"flag": "tip_on_creativetips:grindstone_repair_deployer",
 			"title": "Creative Equipment",
-			"text": "A deployer using a worn metal sword or axe on a grindstone repairs it for free, up to a third"
+			"text": "$(li)A deployer using a worn metal sword or axe on a grindstone repairs it for free, up to a third"
 		}
 	]
 }

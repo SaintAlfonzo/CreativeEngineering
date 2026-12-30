@@ -7,26 +7,22 @@
 	"flag": "|tip_on_creativeworldgen:feed_a_cow_the_right_flower_for_a_small,tip_on_creativeworldgen:shear_a_moobloom_for_its_flowers_it_grows,tip_on_creativeworldgen:mooblooms_breed_on_their_own_flowers_not",
 	"pages": [
 		{
-			"type": "patchouli:empty",
-			"flag": "!mod:patchouli"
-		},
-		{
-			"type": "patchouli:text",
+			"type": "creativecompat:tip",
 			"flag": "tip_on_creativeworldgen:feed_a_cow_the_right_flower_for_a_small",
 			"title": "More Mooblooms",
-			"text": "Feed a cow the right flower for a small chance of a moobloom; shear it for flowers, or bare to get the cow back"
+			"text": "$(li)Feed a cow the right flower for a small chance of a moobloom; shear it for flowers, or bare to get the cow back"
 		},
 		{
-			"type": "patchouli:text",
+			"type": "creativecompat:tip",
 			"flag": "tip_on_creativeworldgen:shear_a_moobloom_for_its_flowers_it_grows",
 			"title": "More Mooblooms",
-			"text": "Shear a moobloom for its flowers; it grows them back by eating grass"
+			"text": "$(li)Shear a moobloom for its flowers; it grows them back by eating grass"
 		},
 		{
-			"type": "patchouli:text",
+			"type": "creativecompat:tip",
 			"flag": "tip_on_creativeworldgen:mooblooms_breed_on_their_own_flowers_not",
 			"title": "More Mooblooms",
-			"text": "Mooblooms breed on their own flowers, not wheat"
+			"text": "$(li)Mooblooms breed on their own flowers, not wheat"
 		}
 	]
 }

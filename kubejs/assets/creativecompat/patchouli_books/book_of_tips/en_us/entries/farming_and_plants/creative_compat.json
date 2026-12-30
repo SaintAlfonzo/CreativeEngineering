@@ -7,14 +7,10 @@
 	"flag": "tip_on_creativecompat:shear_a_vine_to_stop_it_from_growing",
 	"pages": [
 		{
-			"type": "patchouli:empty",
-			"flag": "!mod:patchouli"
-		},
-		{
-			"type": "patchouli:text",
+			"type": "creativecompat:tip",
 			"flag": "tip_on_creativecompat:shear_a_vine_to_stop_it_from_growing",
 			"title": "Creative Compat",
-			"text": "Shear a vine to stop it from growing"
+			"text": "$(li)Shear a vine to stop it from growing"
 		}
 	]
 }

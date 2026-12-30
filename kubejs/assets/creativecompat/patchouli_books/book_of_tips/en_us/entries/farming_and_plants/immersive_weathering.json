@@ -7,20 +7,16 @@
 	"flag": "|tip_on_creativecompat:shear_a_grass_block_to_stop_it_spreading_or,tip_on_creativedelight:fertile_soil_needs_no_tilling_and_cant_be",
 	"pages": [
 		{
-			"type": "patchouli:empty",
-			"flag": "!mod:patchouli"
-		},
-		{
-			"type": "patchouli:text",
+			"type": "creativecompat:tip",
 			"flag": "tip_on_creativecompat:shear_a_grass_block_to_stop_it_spreading_or",
 			"title": "Immersive Weathering",
-			"text": "Shear a grass block to stop it spreading or turning to dirt; bone meal undoes it, but not on lush grass or grass slabs"
+			"text": "$(li)Shear a grass block to stop it spreading or turning to dirt; bone meal undoes it, but not on lush grass or grass slabs"
 		},
 		{
-			"type": "patchouli:text",
+			"type": "creativecompat:tip",
 			"flag": "tip_on_creativedelight:fertile_soil_needs_no_tilling_and_cant_be",
 			"title": "Immersive Weathering",
-			"text": "Fertile soil needs no tilling and can't be trampled; soak it with a water bucket to make its crops grow faster"
+			"text": "$(li)Fertile soil needs no tilling and can't be trampled; soak it with a water bucket to make its crops grow faster"
 		}
 	]
 }

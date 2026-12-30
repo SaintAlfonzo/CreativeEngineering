@@ -7,14 +7,10 @@
 	"flag": "tip_on_creativeequipment:use_a_glass_bottle_underwater_for_a_breath",
 	"pages": [
 		{
-			"type": "patchouli:empty",
-			"flag": "!mod:patchouli"
-		},
-		{
-			"type": "patchouli:text",
+			"type": "creativecompat:tip",
 			"flag": "tip_on_creativeequipment:use_a_glass_bottle_underwater_for_a_breath",
 			"title": "Creative Equipment",
-			"text": "Use a glass bottle underwater for a breath of air"
+			"text": "$(li)Use a glass bottle underwater for a breath of air"
 		}
 	]
 }

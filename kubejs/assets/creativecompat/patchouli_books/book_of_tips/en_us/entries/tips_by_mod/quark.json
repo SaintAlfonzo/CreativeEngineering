@@ -4,137 +4,154 @@
 	"category": "creativecompat:tips_by_mod",
 	"sortnum": 1,
 	"read_by_default": true,
-	"flag": "|tip_on_creativecompat:glide_over_a_campfire_on_a_hay_bale_coal_or,tip_on_creativecompat:a_poisonous_potato_has_a_1_in_10_chance_to,tip_on_creativecompat:corundum_clusters_bend_and_tint_beacon_beams,tip_on_creativecompat:right_click_a_ladder_with_another_ladder_to,tip_on_creativecompat:sneak_in_front_of_a_hollow_log_to_crawl,tip_on_creativecompat:you_can_place_a_sponge_straight_onto_water,tip_on_creativecompat:mud_brick_lattices_hold_water_without,tip_on_creativecompat:put_a_creeper_skeleton_or_zombie_head_on_a,tip_on_creativecompat:catch_a_small_slime_in_a_bucket_it_jiggles,tip_on_creativecompat:a_storage_crate_holds_640_items_of_any_kind,tip_on_creativecompat:fill_a_feeding_trough_and_nearby_animals,tip_on_creativecompat:pistons_can_push_chests_and_other_storage,tip_on_creativecompat:obsidian_pressure_plates_only_trigger_for,tip_on_creativecompat:an_ender_watcher_gives_a_redstone_signal,tip_on_creativecompat:animals_wont_cross_grates_and_items_fall,tip_on_creativecompat:hold_shulker_shells_in_both_hands_and_sneak,tip_on_creativecompat:a_trowel_places_a_random_block_from_your,tip_on_creativecompat:kill_everything_a_monster_box_spawns_for_a,tip_on_creativedelight:a_dispenser_plants_the_seeds_of_a_seed_pouch,tip_on_creativeengineering:quark_chains_hold_blocks_together_when_a,tip_on_creativemagic:combine_enchanted_gear_with_a_color_rune",
+	"flag": "|tip_on_creativecompat:right_click_a_ladder_with_another_ladder_to,tip_on_creativecompat:sneak_in_front_of_a_hollow_log_to_crawl,tip_on_creativecompat:you_can_place_a_sponge_straight_onto_water,tip_on_creativedelight:a_dispenser_plants_the_seeds_of_a_seed_pouch,tip_on_creativecompat:a_poisonous_potato_has_a_1_in_10_chance_to,tip_on_creativecompat:catch_a_small_slime_in_a_bucket_it_jiggles,tip_on_creativecompat:fill_a_feeding_trough_and_nearby_animals,tip_on_creativecompat:animals_wont_cross_grates_and_items_fall,tip_on_creativecompat:put_a_creeper_skeleton_or_zombie_head_on_a,tip_on_creativecompat:kill_everything_a_monster_box_spawns_for_a,tip_on_creativemagic:combine_enchanted_gear_with_a_color_rune,tip_on_creativecompat:a_storage_crate_holds_640_items_of_any_kind,tip_on_creativecompat:pistons_can_push_chests_and_other_storage,tip_on_creativecompat:obsidian_pressure_plates_only_trigger_for,tip_on_creativecompat:an_ender_watcher_gives_a_redstone_signal,tip_on_creativeengineering:quark_chains_hold_blocks_together_when_a,tip_on_creativecompat:corundum_clusters_bend_and_tint_beacon_beams,tip_on_creativecompat:mud_brick_lattices_hold_water_without,tip_on_creativecompat:a_trowel_places_a_random_block_from_your,tip_on_creativecompat:glide_over_a_campfire_on_a_hay_bale_coal_or,tip_on_creativecompat:hold_shulker_shells_in_both_hands_and_sneak",
 	"pages": [
 		{
-			"type": "patchouli:empty",
-			"flag": "!mod:patchouli"
-		},
-		{
-			"type": "patchouli:text",
-			"flag": "tip_on_creativecompat:glide_over_a_campfire_on_a_hay_bale_coal_or",
-			"title": "The End",
-			"text": "Glide over a campfire on a hay bale, coal or charcoal block for a lift; a soul campfire on one pulls you down"
-		},
-		{
-			"type": "patchouli:text",
-			"flag": "tip_on_creativecompat:a_poisonous_potato_has_a_1_in_10_chance_to",
-			"title": "Animals and Pets",
-			"text": "A poisonous potato has a 1 in 10 chance to keep a baby animal small for good, and may poison it"
-		},
-		{
-			"type": "patchouli:text",
-			"flag": "tip_on_creativecompat:corundum_clusters_bend_and_tint_beacon_beams",
-			"title": "Building and Music",
-			"text": "Corundum clusters bend and tint beacon beams; tinted glass dims them"
-		},
-		{
-			"type": "patchouli:text",
+			"type": "creativecompat:tip",
 			"flag": "tip_on_creativecompat:right_click_a_ladder_with_another_ladder_to",
-			"title": "Travel and Maps",
-			"text": "Right-click a ladder with another ladder to extend it downward"
+			"title": "Quark",
+			"topic": "Travel and Maps",
+			"text": "$(li)Right-click a ladder with another ladder to extend it downward"
 		},
 		{
-			"type": "patchouli:text",
+			"type": "creativecompat:tip",
 			"flag": "tip_on_creativecompat:sneak_in_front_of_a_hollow_log_to_crawl",
-			"title": "Travel and Maps",
-			"text": "Hold [$(k:key.sneak)] in front of a hollow log to crawl through it"
+			"title": "Quark",
+			"topic": "Travel and Maps",
+			"text": "$(li)Hold [$(k:key.sneak)] in front of a hollow log to crawl through it"
 		},
 		{
-			"type": "patchouli:text",
+			"type": "creativecompat:tip",
 			"flag": "tip_on_creativecompat:you_can_place_a_sponge_straight_onto_water",
-			"title": "Caves and Oceans",
-			"text": "You can place a sponge straight onto water"
+			"title": "Quark",
+			"topic": "Caves and Oceans",
+			"text": "$(li)You can place a sponge straight onto water"
 		},
 		{
-			"type": "patchouli:text",
-			"flag": "tip_on_creativecompat:mud_brick_lattices_hold_water_without",
-			"title": "Building and Music",
-			"text": "Mud brick lattices hold water without spilling it"
-		},
-		{
-			"type": "patchouli:text",
-			"flag": "tip_on_creativecompat:put_a_creeper_skeleton_or_zombie_head_on_a",
-			"title": "Monsters and Raids",
-			"text": "Put a Creeper, Skeleton or Zombie head on a fence: hostile mobs keep 5 blocks away, except raiders on patrol and bosses"
-		},
-		{
-			"type": "patchouli:text",
-			"flag": "tip_on_creativecompat:catch_a_small_slime_in_a_bucket_it_jiggles",
-			"title": "Animals and Pets",
-			"text": "Catch a small slime in a bucket: it jiggles when you stand in a slime chunk"
-		},
-		{
-			"type": "patchouli:text",
-			"flag": "tip_on_creativecompat:a_storage_crate_holds_640_items_of_any_kind",
-			"title": "Storage and Labels",
-			"text": "A storage crate holds 640 items of any kind, whatever their stack size"
-		},
-		{
-			"type": "patchouli:text",
-			"flag": "tip_on_creativecompat:fill_a_feeding_trough_and_nearby_animals",
-			"title": "Animals and Pets",
-			"text": "Fill a feeding trough and nearby animals feed and breed on their own"
-		},
-		{
-			"type": "patchouli:text",
-			"flag": "tip_on_creativecompat:pistons_can_push_chests_and_other_storage",
-			"title": "Redstone and Machines",
-			"text": "Pistons can push chests and other storage blocks, and dispensers can place blocks"
-		},
-		{
-			"type": "patchouli:text",
-			"flag": "tip_on_creativecompat:obsidian_pressure_plates_only_trigger_for",
-			"title": "Redstone and Machines",
-			"text": "Obsidian pressure plates only trigger for players"
-		},
-		{
-			"type": "patchouli:text",
-			"flag": "tip_on_creativecompat:an_ender_watcher_gives_a_redstone_signal",
-			"title": "Redstone and Machines",
-			"text": "An ender watcher gives a redstone signal when a player looks at it, stronger near its center"
-		},
-		{
-			"type": "patchouli:text",
-			"flag": "tip_on_creativecompat:animals_wont_cross_grates_and_items_fall",
-			"title": "Animals and Pets",
-			"text": "Animals won't cross grates, and items fall through them"
-		},
-		{
-			"type": "patchouli:text",
-			"flag": "tip_on_creativecompat:hold_shulker_shells_in_both_hands_and_sneak",
-			"title": "The End",
-			"text": "Hold shulker shells in both hands and [$(k:key.sneak)] + right-click a chest to pack it, items and all, into a shulker box"
-		},
-		{
-			"type": "patchouli:text",
-			"flag": "tip_on_creativecompat:a_trowel_places_a_random_block_from_your",
-			"title": "Building and Music",
-			"text": "A trowel places a random block from your hotbar, good for blending floors, walls and paths"
-		},
-		{
-			"type": "patchouli:text",
-			"flag": "tip_on_creativecompat:kill_everything_a_monster_box_spawns_for_a",
-			"title": "Monsters and Raids",
-			"text": "Kill everything a monster box spawns for a reward; it arms again after an hour, and breaks only while you hold [$(k:key.sneak)]"
-		},
-		{
-			"type": "patchouli:text",
+			"type": "creativecompat:tip",
 			"flag": "tip_on_creativedelight:a_dispenser_plants_the_seeds_of_a_seed_pouch",
-			"title": "Farming and Plants",
-			"text": "A dispenser plants the seeds of a seed pouch in a 5x5 area in front of it"
+			"title": "Quark",
+			"topic": "Farming and Plants",
+			"text": "$(li)A dispenser plants the seeds of a seed pouch in a 5x5 area in front of it"
 		},
 		{
-			"type": "patchouli:text",
-			"flag": "tip_on_creativeengineering:quark_chains_hold_blocks_together_when_a",
-			"title": "Redstone and Machines",
-			"text": "Quark chains hold blocks together when a piston moves them, no glue needed"
+			"type": "creativecompat:tip",
+			"flag": "tip_on_creativecompat:a_poisonous_potato_has_a_1_in_10_chance_to",
+			"title": "Quark",
+			"topic": "Animals and Pets",
+			"text": "$(li)A poisonous potato has a 1 in 10 chance to keep a baby animal small for good, and may poison it"
 		},
 		{
-			"type": "patchouli:text",
+			"type": "creativecompat:tip",
+			"flag": "tip_on_creativecompat:catch_a_small_slime_in_a_bucket_it_jiggles",
+			"title": "Quark",
+			"topic": "Animals and Pets",
+			"text": "$(li)Catch a small slime in a bucket: it jiggles when you stand in a slime chunk"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_creativecompat:fill_a_feeding_trough_and_nearby_animals",
+			"title": "Quark",
+			"topic": "Animals and Pets",
+			"text": "$(li)Fill a feeding trough and nearby animals feed and breed on their own"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_creativecompat:animals_wont_cross_grates_and_items_fall",
+			"title": "Quark",
+			"topic": "Animals and Pets",
+			"text": "$(li)Animals won't cross grates, and items fall through them"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_creativecompat:put_a_creeper_skeleton_or_zombie_head_on_a",
+			"title": "Quark",
+			"topic": "Monsters and Raids",
+			"text": "$(li)Put a Creeper, Skeleton or Zombie head on a fence: hostile mobs keep 5 blocks away, except raiders on patrol and bosses"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_creativecompat:kill_everything_a_monster_box_spawns_for_a",
+			"title": "Quark",
+			"topic": "Monsters and Raids",
+			"text": "$(li)Kill everything a monster box spawns for a reward; it arms again after an hour, and breaks only while you hold [$(k:key.sneak)]"
+		},
+		{
+			"type": "creativecompat:tip",
 			"flag": "tip_on_creativemagic:combine_enchanted_gear_with_a_color_rune",
-			"title": "Tools and Magic",
-			"text": "Combine enchanted gear with a color rune to change the color of its glint"
+			"title": "Quark",
+			"topic": "Tools and Magic",
+			"text": "$(li)Combine enchanted gear with a color rune to change the color of its glint"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_creativecompat:a_storage_crate_holds_640_items_of_any_kind",
+			"title": "Quark",
+			"topic": "Storage and Labels",
+			"text": "$(li)A storage crate holds 640 items of any kind, whatever their stack size"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_creativecompat:pistons_can_push_chests_and_other_storage",
+			"title": "Quark",
+			"topic": "Redstone and Machines",
+			"text": "$(li)Pistons can push chests and other storage blocks, and dispensers can place blocks"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_creativecompat:obsidian_pressure_plates_only_trigger_for",
+			"title": "Quark",
+			"topic": "Redstone and Machines",
+			"text": "$(li)Obsidian pressure plates only trigger for players"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_creativecompat:an_ender_watcher_gives_a_redstone_signal",
+			"title": "Quark",
+			"topic": "Redstone and Machines",
+			"text": "$(li)An ender watcher gives a redstone signal when a player looks at it, stronger near its center"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_creativeengineering:quark_chains_hold_blocks_together_when_a",
+			"title": "Quark",
+			"topic": "Redstone and Machines",
+			"text": "$(li)Quark chains hold blocks together when a piston moves them, no glue needed"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_creativecompat:corundum_clusters_bend_and_tint_beacon_beams",
+			"title": "Quark",
+			"topic": "Building and Music",
+			"text": "$(li)Corundum clusters bend and tint beacon beams; tinted glass dims them"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_creativecompat:mud_brick_lattices_hold_water_without",
+			"title": "Quark",
+			"topic": "Building and Music",
+			"text": "$(li)Mud brick lattices hold water without spilling it"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_creativecompat:a_trowel_places_a_random_block_from_your",
+			"title": "Quark",
+			"topic": "Building and Music",
+			"text": "$(li)A trowel places a random block from your hotbar, good for blending floors, walls and paths"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_creativecompat:glide_over_a_campfire_on_a_hay_bale_coal_or",
+			"title": "Quark",
+			"topic": "The End",
+			"text": "$(li)Glide over a campfire on a hay bale, coal or charcoal block for a lift; a soul campfire on one pulls you down"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_creativecompat:hold_shulker_shells_in_both_hands_and_sneak",
+			"title": "Quark",
+			"topic": "The End",
+			"text": "$(li)Hold shulker shells in both hands and [$(k:key.sneak)] + right-click a chest to pack it, items and all, into a shulker box"
 		}
 	]
 }

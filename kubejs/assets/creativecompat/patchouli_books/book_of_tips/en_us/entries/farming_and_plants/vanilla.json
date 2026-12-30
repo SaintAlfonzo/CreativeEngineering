@@ -7,50 +7,46 @@
 	"flag": "|tip_on_loading_tips:composters_turn_food_into_bone_meal,tip_on_loading_tips:mangrove_trees_grow_in_water,tip_on_loading_tips:sugar_cane_grows_on_sand_or_dirt,tip_on_loading_tips:pumpkins_need_space_to_grow,tip_on_loading_tips:big_dripleaves_collapse_under_weight,tip_on_loading_tips:glow_berries_provide_light_and_food,tip_on_loading_tips:sweet_berry_bushes_slow_you_down_and_deal_damage",
 	"pages": [
 		{
-			"type": "patchouli:empty",
-			"flag": "!mod:patchouli"
-		},
-		{
-			"type": "patchouli:text",
+			"type": "creativecompat:tip",
 			"flag": "tip_on_loading_tips:composters_turn_food_into_bone_meal",
 			"title": "Vanilla",
-			"text": "Composters turn plants, food, straw, bark and sawdust into bone meal"
+			"text": "$(li)Composters turn plants, food, straw, bark and sawdust into bone meal"
 		},
 		{
-			"type": "patchouli:text",
+			"type": "creativecompat:tip",
 			"flag": "tip_on_loading_tips:mangrove_trees_grow_in_water",
 			"title": "Vanilla",
-			"text": "Mangrove trees grow in water"
+			"text": "$(li)Mangrove trees grow in water"
 		},
 		{
-			"type": "patchouli:text",
+			"type": "creativecompat:tip",
 			"flag": "tip_on_loading_tips:sugar_cane_grows_on_sand_or_dirt",
 			"title": "Vanilla",
-			"text": "Sugar cane grows on sand or dirt"
+			"text": "$(li)Sugar cane grows on sand or dirt"
 		},
 		{
-			"type": "patchouli:text",
+			"type": "creativecompat:tip",
 			"flag": "tip_on_loading_tips:pumpkins_need_space_to_grow",
 			"title": "Vanilla",
-			"text": "Pumpkins and melons need a free dirt, grass or farmland block beside the stem to grow"
+			"text": "$(li)Pumpkins and melons need a free dirt, grass or farmland block beside the stem to grow"
 		},
 		{
-			"type": "patchouli:text",
+			"type": "creativecompat:tip",
 			"flag": "tip_on_loading_tips:big_dripleaves_collapse_under_weight",
 			"title": "Vanilla",
-			"text": "Big dripleaves collapse under weight"
+			"text": "$(li)Big dripleaves collapse under weight"
 		},
 		{
-			"type": "patchouli:text",
+			"type": "creativecompat:tip",
 			"flag": "tip_on_loading_tips:glow_berries_provide_light_and_food",
 			"title": "Vanilla",
-			"text": "Glow berries provide light and food"
+			"text": "$(li)Glow berries provide light and food"
 		},
 		{
-			"type": "patchouli:text",
+			"type": "creativecompat:tip",
 			"flag": "tip_on_loading_tips:sweet_berry_bushes_slow_you_down_and_deal_damage",
 			"title": "Vanilla",
-			"text": "Sweet berry bushes slow you down and hurt you unless you wear leggings"
+			"text": "$(li)Sweet berry bushes slow you down and hurt you unless you wear leggings"
 		}
 	]
 }

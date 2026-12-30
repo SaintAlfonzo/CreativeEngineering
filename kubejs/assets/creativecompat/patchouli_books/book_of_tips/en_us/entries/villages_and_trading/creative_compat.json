@@ -7,14 +7,10 @@
 	"flag": "tip_on_creativecompat:a_village_that_loses_5_iron_golems_within_10",
 	"pages": [
 		{
-			"type": "patchouli:empty",
-			"flag": "!mod:patchouli"
-		},
-		{
-			"type": "patchouli:text",
+			"type": "creativecompat:tip",
 			"flag": "tip_on_creativecompat:a_village_that_loses_5_iron_golems_within_10",
 			"title": "Creative Compat",
-			"text": "A village that loses 5 Iron Golems within 10 minutes summons no more for 20 minutes; golems you build don't count"
+			"text": "$(li)A village that loses 5 Iron Golems within 10 minutes summons no more for 20 minutes; golems you build don't count"
 		}
 	]
 }

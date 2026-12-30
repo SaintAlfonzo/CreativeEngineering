@@ -7,14 +7,10 @@
 	"flag": "tip_off_creativecompat:kill_everything_a_monster_box_spawns_for_a",
 	"pages": [
 		{
-			"type": "patchouli:empty",
-			"flag": "!mod:patchouli"
-		},
-		{
-			"type": "patchouli:text",
+			"type": "creativecompat:tip",
 			"flag": "tip_off_creativecompat:kill_everything_a_monster_box_spawns_for_a",
 			"title": "Switched off",
-			"text": "$(#a00)Off:$() Kill everything a monster box spawns for a reward; it arms again after an hour, and breaks only while you hold [$(k:key.sneak)]$(br2)Its switch: $(o)[monster_box] vaultMode$() in creativecompat-common.toml"
+			"text": "$(li)$(#a00)Off:$() Kill everything a monster box spawns for a reward; it arms again after an hour, and breaks only while you hold [$(k:key.sneak)]$(br)Its switch: $(o)[monster_box] vaultMode$() in creativecompat-common.toml"
 		}
 	]
 }

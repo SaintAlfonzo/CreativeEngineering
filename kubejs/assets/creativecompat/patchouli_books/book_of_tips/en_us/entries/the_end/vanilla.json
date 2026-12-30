@@ -7,68 +7,64 @@
 	"flag": "|tip_on_loading_tips:chorus_fruit_teleports_you_randomly,tip_on_loading_tips:elytra_let_you_glide_through_the_sky,tip_on_loading_tips:fireworks_boost_your_elytra_flight,tip_on_loading_tips:shulker_boxes_are_portable_chests,tip_on_loading_tips:end_crystals_respawn_the_ender_dragon,tip_on_loading_tips:shulkers_fire_levitation_bullets,tip_on_loading_tips:end_ships_hold_the_elytra,tip_on_loading_tips:end_crystal_beams_can_be_blocked_with_blocks_to,tip_on_loading_tips:the_dragon_breath_can_be_collected_in_glass,tip_on_loading_tips:lingering_potions_are_made_using_dragon_breath",
 	"pages": [
 		{
-			"type": "patchouli:empty",
-			"flag": "!mod:patchouli"
-		},
-		{
-			"type": "patchouli:text",
+			"type": "creativecompat:tip",
 			"flag": "tip_on_loading_tips:chorus_fruit_teleports_you_randomly",
 			"title": "Vanilla",
-			"text": "Chorus fruit teleports you randomly"
+			"text": "$(li)Chorus fruit teleports you randomly"
 		},
 		{
-			"type": "patchouli:text",
+			"type": "creativecompat:tip",
 			"flag": "tip_on_loading_tips:elytra_let_you_glide_through_the_sky",
 			"title": "Vanilla",
-			"text": "Elytra let you glide from a height; repair them with phantom membrane"
+			"text": "$(li)Elytra let you glide from a height; repair them with phantom membrane"
 		},
 		{
-			"type": "patchouli:text",
+			"type": "creativecompat:tip",
 			"flag": "tip_on_loading_tips:fireworks_boost_your_elytra_flight",
 			"title": "Vanilla",
-			"text": "Fireworks boost elytra flight"
+			"text": "$(li)Fireworks boost elytra flight"
 		},
 		{
-			"type": "patchouli:text",
+			"type": "creativecompat:tip",
 			"flag": "tip_on_loading_tips:shulker_boxes_are_portable_chests",
 			"title": "Vanilla",
-			"text": "Shulker boxes keep their items when broken; craft them from shulker shells, dropped by Shulkers in End Cities"
+			"text": "$(li)Shulker boxes keep their items when broken; craft them from shulker shells, dropped by Shulkers in End Cities"
 		},
 		{
-			"type": "patchouli:text",
+			"type": "creativecompat:tip",
 			"flag": "tip_on_loading_tips:end_crystals_respawn_the_ender_dragon",
 			"title": "Vanilla",
-			"text": "End crystals respawn the Ender Dragon"
+			"text": "$(li)End crystals respawn the Ender Dragon"
 		},
 		{
-			"type": "patchouli:text",
+			"type": "creativecompat:tip",
 			"flag": "tip_on_loading_tips:shulkers_fire_levitation_bullets",
 			"title": "Vanilla",
-			"text": "Shulkers fire levitation bullets"
+			"text": "$(li)Shulkers fire levitation bullets"
 		},
 		{
-			"type": "patchouli:text",
+			"type": "creativecompat:tip",
 			"flag": "tip_on_loading_tips:end_ships_hold_the_elytra",
 			"title": "Vanilla",
-			"text": "Every player can take an elytra from each End ship"
+			"text": "$(li)Every player can take an elytra from each End ship"
 		},
 		{
-			"type": "patchouli:text",
+			"type": "creativecompat:tip",
 			"flag": "tip_on_loading_tips:end_crystal_beams_can_be_blocked_with_blocks_to",
 			"title": "Vanilla",
-			"text": "End crystal beams can be blocked with blocks to stop the Dragon's heal"
+			"text": "$(li)End crystal beams can be blocked with blocks to stop the Dragon's heal"
 		},
 		{
-			"type": "patchouli:text",
+			"type": "creativecompat:tip",
 			"flag": "tip_on_loading_tips:the_dragon_breath_can_be_collected_in_glass",
 			"title": "Vanilla",
-			"text": "The dragon breath can be collected in glass bottles"
+			"text": "$(li)The dragon breath can be collected in glass bottles"
 		},
 		{
-			"type": "patchouli:text",
+			"type": "creativecompat:tip",
 			"flag": "tip_on_loading_tips:lingering_potions_are_made_using_dragon_breath",
 			"title": "Vanilla",
-			"text": "Lingering potions are made using dragon breath"
+			"text": "$(li)Lingering potions are made using dragon breath"
 		}
 	]
 }

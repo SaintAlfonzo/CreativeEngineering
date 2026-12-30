@@ -7,14 +7,10 @@
 	"flag": "tip_on_creativecompat:piles_of_books_near_an_enchanting_table",
 	"pages": [
 		{
-			"type": "patchouli:empty",
-			"flag": "!mod:patchouli"
-		},
-		{
-			"type": "patchouli:text",
+			"type": "creativecompat:tip",
 			"flag": "tip_on_creativecompat:piles_of_books_near_an_enchanting_table",
 			"title": "Supplementaries",
-			"text": "Piles of books near an enchanting table count: four books, or three enchanted books, are worth one bookshelf"
+			"text": "$(li)Piles of books near an enchanting table count: four books, or three enchanted books, are worth one bookshelf"
 		}
 	]
 }

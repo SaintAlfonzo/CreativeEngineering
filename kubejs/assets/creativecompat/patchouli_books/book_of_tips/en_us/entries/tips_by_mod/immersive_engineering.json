@@ -7,14 +7,11 @@
 	"flag": "tip_on_creativeengineering:program_a_precision_sawblade_in_an",
 	"pages": [
 		{
-			"type": "patchouli:empty",
-			"flag": "!mod:patchouli"
-		},
-		{
-			"type": "patchouli:text",
+			"type": "creativecompat:tip",
 			"flag": "tip_on_creativeengineering:program_a_precision_sawblade_in_an",
-			"title": "Redstone and Machines",
-			"text": "Program a precision sawblade in an engineer's workbench with a blueprint to cut a specific shape in the sawmill"
+			"title": "Immersive Engineering",
+			"topic": "Redstone and Machines",
+			"text": "$(li)Program a precision sawblade in an engineer's workbench with a blueprint to cut a specific shape in the sawmill"
 		}
 	]
 }

@@ -7,14 +7,10 @@
 	"flag": "tip_on_creativedelight:a_wooden_bucket_needs_only_3_planks_and",
 	"pages": [
 		{
-			"type": "patchouli:empty",
-			"flag": "!mod:patchouli"
-		},
-		{
-			"type": "patchouli:text",
+			"type": "creativecompat:tip",
 			"flag": "tip_on_creativedelight:a_wooden_bucket_needs_only_3_planks_and",
 			"title": "Creative Delight",
-			"text": "A wooden bucket needs only 3 planks and carries water, milk, honey and sap, but not lava"
+			"text": "$(li)A wooden bucket needs only 3 planks and carries water, milk, honey and sap, but not lava"
 		}
 	]
 }

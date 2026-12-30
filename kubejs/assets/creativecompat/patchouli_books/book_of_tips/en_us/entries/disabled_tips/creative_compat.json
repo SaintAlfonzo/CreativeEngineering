@@ -7,38 +7,34 @@
 	"flag": "|tip_off_creativecompat:shear_a_vine_to_stop_it_from_growing,tip_off_creativecompat:operators_can_look_at_barriers_structure,tip_off_creativecompat:some_blocks_drop_nothing_or_something_else,tip_off_creativecompat:when_you_die_your_corpse_keeps_your_items,tip_off_creativecompat:a_village_that_loses_5_iron_golems_within_10",
 	"pages": [
 		{
-			"type": "patchouli:empty",
-			"flag": "!mod:patchouli"
-		},
-		{
-			"type": "patchouli:text",
+			"type": "creativecompat:tip",
 			"flag": "tip_off_creativecompat:shear_a_vine_to_stop_it_from_growing",
 			"title": "Switched off",
-			"text": "$(#a00)Off:$() Shear a vine to stop it from growing$(br2)Its switch: $(o)[vine_shearing] enabled$() in creativecompat-common.toml"
+			"text": "$(li)$(#a00)Off:$() Shear a vine to stop it from growing$(br)Its switch: $(o)[vine_shearing] enabled$() in creativecompat-common.toml"
 		},
 		{
-			"type": "patchouli:text",
+			"type": "creativecompat:tip",
 			"flag": "tip_off_creativecompat:operators_can_look_at_barriers_structure",
 			"title": "Switched off",
-			"text": "$(#a00)Off:$() Operators can look at barriers, structure voids and light blocks; other players see through them$(br2)Its switch: $(o)[wthit] operatorBlocks$() in creativecompat-common.toml"
+			"text": "$(li)$(#a00)Off:$() Operators can look at barriers, structure voids and light blocks; other players see through them$(br)Its switch: $(o)[wthit] operatorBlocks$() in creativecompat-common.toml"
 		},
 		{
-			"type": "patchouli:text",
+			"type": "creativecompat:tip",
 			"flag": "tip_off_creativecompat:some_blocks_drop_nothing_or_something_else",
 			"title": "Switched off",
-			"text": "$(#a00)Off:$() Some blocks drop nothing, or something else, unless mined with Silk Touch; look at a block to check$(br2)Its switch: $(o)[wthit] silkTouch$() in creativecompat-common.toml"
+			"text": "$(li)$(#a00)Off:$() Some blocks drop nothing, or something else, unless mined with Silk Touch; look at a block to check$(br)Its switch: $(o)[wthit] silkTouch$() in creativecompat-common.toml"
 		},
 		{
-			"type": "patchouli:text",
+			"type": "creativecompat:tip",
 			"flag": "tip_off_creativecompat:when_you_die_your_corpse_keeps_your_items",
 			"title": "Switched off",
-			"text": "$(#a00)Off:$() When you die, your corpse keeps your items, curios and cosmetic armor; an emptied corpse disappears after 5 minutes$(br2)Its switch: $(o)[corpses] enabled$() in creativecompat-common.toml"
+			"text": "$(li)$(#a00)Off:$() When you die, your corpse keeps your items, curios and cosmetic armor; an emptied corpse disappears after 5 minutes$(br)Its switch: $(o)[corpses] enabled$() in creativecompat-common.toml"
 		},
 		{
-			"type": "patchouli:text",
+			"type": "creativecompat:tip",
 			"flag": "tip_off_creativecompat:a_village_that_loses_5_iron_golems_within_10",
 			"title": "Switched off",
-			"text": "$(#a00)Off:$() A village that loses 5 Iron Golems within 10 minutes summons no more for 20 minutes; golems you build don't count$(br2)Its switch: $(o)[golems] enabled$() in creativecompat-common.toml"
+			"text": "$(li)$(#a00)Off:$() A village that loses 5 Iron Golems within 10 minutes summons no more for 20 minutes; golems you build don't count$(br)Its switch: $(o)[golems] enabled$() in creativecompat-common.toml"
 		}
 	]
 }

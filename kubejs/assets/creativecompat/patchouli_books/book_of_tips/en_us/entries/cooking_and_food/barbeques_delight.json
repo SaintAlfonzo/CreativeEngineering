@@ -7,14 +7,10 @@
 	"flag": "tip_on_creativedelight:cook_skewers_of_meat_fish_or_vegetables_on_a",
 	"pages": [
 		{
-			"type": "patchouli:empty",
-			"flag": "!mod:patchouli"
-		},
-		{
-			"type": "patchouli:text",
+			"type": "creativecompat:tip",
 			"flag": "tip_on_creativedelight:cook_skewers_of_meat_fish_or_vegetables_on_a",
 			"title": "Barbeque's Delight",
-			"text": "Cook skewers or any raw meat or fish on a grill; flip them halfway and take them off before they burn"
+			"text": "$(li)Cook skewers or any raw meat or fish on a grill; flip them halfway and take them off before they burn"
 		}
 	]
 }

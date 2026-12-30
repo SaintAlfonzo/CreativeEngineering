@@ -7,20 +7,16 @@
 	"flag": "|tip_on_creativeengineering:netherite_shards_cant_be_crafted_by_hand,tip_on_creativeengineering:cinder_flour_is_a_volatile_reagent_the",
 	"pages": [
 		{
-			"type": "patchouli:empty",
-			"flag": "!mod:patchouli"
-		},
-		{
-			"type": "patchouli:text",
+			"type": "creativecompat:tip",
 			"flag": "tip_on_creativeengineering:netherite_shards_cant_be_crafted_by_hand",
 			"title": "Creative Engineering",
-			"text": "Netherite shards can't be crafted by hand: put a netherite ingot through Crushing Wheels"
+			"text": "$(li)Netherite shards can't be crafted by hand: put a netherite ingot through Crushing Wheels"
 		},
 		{
-			"type": "patchouli:text",
+			"type": "creativecompat:tip",
 			"flag": "tip_on_creativeengineering:cinder_flour_is_a_volatile_reagent_the",
 			"title": "Creative Engineering",
-			"text": "Cinder flour is a volatile reagent: the right potion turns it into something new, such as redstone or glowstone"
+			"text": "$(li)Cinder flour is a volatile reagent: the right potion turns it into something new, such as redstone or glowstone"
 		}
 	]
 }

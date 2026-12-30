@@ -4,209 +4,238 @@
 	"category": "creativecompat:tips_by_mod",
 	"sortnum": 1,
 	"read_by_default": true,
-	"flag": "|tip_on_creativedelight:a_placeable_line_on_a_food_means_it_can_go,tip_on_creativedelight:a_food_takes_up_to_two_flavors_seasonings_or,tip_on_creativedelight:a_can_holds_several_servings_its_tooltip,tip_on_creativedelight:cooking_stations_put_empty_bottles_bowls_and,tip_on_creativedelight:left_click_a_cooking_pot_or_kettle_with_an,tip_on_creativedelight:cooking_pots_kettles_jars_sacks_safes,tip_on_creativedelight:farmer_villagers_tend_crops_on_rich_farmland,tip_on_creativedelight:jam_and_jello_blocks_of_the_same_fruit_stick,tip_on_creativedelight:frogspawn_can_only_be_picked_up_by_breaking,tip_on_creativedelight:right_click_ripe_crops_to_harvest_and,tip_on_creativedelight:watering_cans_come_in_six_tiers_copper_to,tip_on_creativedelight:load_fertilizer_from_your_off_hand_into_a,tip_on_creativedelight:refill_a_watering_can_from_any_water_source,tip_on_creativedelight:rain_puts_a_campfire_out_unless_coal,tip_on_creativedelight:soul_campfires_keep_burning_in_the_rain,tip_on_creativedelight:kill_mobs_with_a_knife_for_extra_drops_ender,tip_on_creativedelight:guardians_drop_a_shell_you_can_cut_into,tip_on_creativedelight:wild_sea_grapes_grow_on_the_floor_of_warm,tip_on_creativedelight:inky_cap_dishes_give_weak_stomach_for_a,tip_on_creativedelight:some_foods_taste_so_good_that_you,tip_on_creativedelight:light_a_campfire_with_flint_and_steel_a_fire,tip_on_creativedelight:rest_within_3_blocks_of_a_lit_campfire_to,tip_on_creativedelight:crops_give_about_a_third_more_on_rich_soil,tip_on_creativedelight:melon_pumpkin_and_cantaloupe_stems_can_carry,tip_on_creativedelight:the_brick_oven_needs_a_fire_campfire_lava_or,tip_on_creativedelight:a_whale_oil_lamp_burns_through_a_full_tank,tip_on_creativedelight:with_the_tilling_enchantment_sneak_and_use_a,tip_on_creativedelight:a_wooden_bucket_needs_only_3_planks_and,tip_on_creativedelight:smoothies_ice_cream_and_other_cold_foods,tip_on_creativedelight:kill_salmon_with_a_knife_for_a_chance_at,tip_on_creativedelight:kill_an_elder_guardian_with_a_knife_to_get_a,tip_on_creativedelight:soul_torches_light_only_soul_campfires_and,tip_on_creativedelight:fruit_tree_branches",
+	"flag": "|tip_on_creativedelight:guardians_drop_a_shell_you_can_cut_into,tip_on_creativedelight:wild_sea_grapes_grow_on_the_floor_of_warm,tip_on_creativedelight:kill_salmon_with_a_knife_for_a_chance_at,tip_on_creativedelight:kill_an_elder_guardian_with_a_knife_to_get_a,tip_on_creativedelight:farmer_villagers_tend_crops_on_rich_farmland,tip_on_creativedelight:right_click_ripe_crops_to_harvest_and,tip_on_creativedelight:watering_cans_come_in_six_tiers_copper_to,tip_on_creativedelight:load_fertilizer_from_your_off_hand_into_a,tip_on_creativedelight:refill_a_watering_can_from_any_water_source,tip_on_creativedelight:crops_give_about_a_third_more_on_rich_soil,tip_on_creativedelight:melon_pumpkin_and_cantaloupe_stems_can_carry,tip_on_creativedelight:with_the_tilling_enchantment_sneak_and_use_a,tip_on_creativedelight:fruit_tree_branches,tip_on_creativedelight:a_placeable_line_on_a_food_means_it_can_go,tip_on_creativedelight:a_food_takes_up_to_two_flavors_seasonings_or,tip_on_creativedelight:a_can_holds_several_servings_its_tooltip,tip_on_creativedelight:cooking_stations_put_empty_bottles_bowls_and,tip_on_creativedelight:left_click_a_cooking_pot_or_kettle_with_an,tip_on_creativedelight:cooking_pots_kettles_jars_sacks_safes,tip_on_creativedelight:rain_puts_a_campfire_out_unless_coal,tip_on_creativedelight:soul_campfires_keep_burning_in_the_rain,tip_on_creativedelight:inky_cap_dishes_give_weak_stomach_for_a,tip_on_creativedelight:some_foods_taste_so_good_that_you,tip_on_creativedelight:light_a_campfire_with_flint_and_steel_a_fire,tip_on_creativedelight:rest_within_3_blocks_of_a_lit_campfire_to,tip_on_creativedelight:the_brick_oven_needs_a_fire_campfire_lava_or,tip_on_creativedelight:smoothies_ice_cream_and_other_cold_foods,tip_on_creativedelight:frogspawn_can_only_be_picked_up_by_breaking,tip_on_creativedelight:a_wooden_bucket_needs_only_3_planks_and,tip_on_creativedelight:jam_and_jello_blocks_of_the_same_fruit_stick,tip_on_creativedelight:a_whale_oil_lamp_burns_through_a_full_tank,tip_on_creativedelight:kill_mobs_with_a_knife_for_extra_drops_ender,tip_on_creativedelight:soul_torches_light_only_soul_campfires_and",
 	"pages": [
 		{
-			"type": "patchouli:empty",
-			"flag": "!mod:patchouli"
-		},
-		{
-			"type": "patchouli:text",
-			"flag": "tip_on_creativedelight:a_placeable_line_on_a_food_means_it_can_go",
-			"title": "Cooking and Food",
-			"text": "A \"Placeable\" line on a food means it can go on a table, a plate or a coaster"
-		},
-		{
-			"type": "patchouli:text",
-			"flag": "tip_on_creativedelight:a_food_takes_up_to_two_flavors_seasonings_or",
-			"title": "Cooking and Food",
-			"text": "A food holds one flavor (a seasoning, a sauce or salt) and grilled food three; each adds saturation, and most an effect"
-		},
-		{
-			"type": "patchouli:text",
-			"flag": "tip_on_creativedelight:a_can_holds_several_servings_its_tooltip",
-			"title": "Cooking and Food",
-			"text": "A can holds several servings; its tooltip shows how many are left"
-		},
-		{
-			"type": "patchouli:text",
-			"flag": "tip_on_creativedelight:cooking_stations_put_empty_bottles_bowls_and",
-			"title": "Cooking and Food",
-			"text": "Cooking stations put empty bottles, bowls and buckets in leftover slots, and cooking pauses while those are full"
-		},
-		{
-			"type": "patchouli:text",
-			"flag": "tip_on_creativedelight:left_click_a_cooking_pot_or_kettle_with_an",
-			"title": "Cooking and Food",
-			"text": "Press [$(k:key.attack)] on a cooking pot or kettle with an empty hand to toggle its handle or lid instead of breaking it"
-		},
-		{
-			"type": "patchouli:text",
-			"flag": "tip_on_creativedelight:cooking_pots_kettles_jars_sacks_safes",
-			"title": "Cooking and Food",
-			"text": "Cooking pots, kettles, jars, sacks, safes, toolboxes and backpacks keep their contents when broken; kegs keep only the drink"
-		},
-		{
-			"type": "patchouli:text",
-			"flag": "tip_on_creativedelight:farmer_villagers_tend_crops_on_rich_farmland",
-			"title": "Farming and Plants",
-			"text": "Farmer villagers tend crops on rich farmland and fertile soil as well as plain farmland"
-		},
-		{
-			"type": "patchouli:text",
-			"flag": "tip_on_creativedelight:jam_and_jello_blocks_of_the_same_fruit_stick",
-			"title": "Redstone and Machines",
-			"text": "Jam and jello blocks of the same fruit stick together when moved; other flavors don't"
-		},
-		{
-			"type": "patchouli:text",
-			"flag": "tip_on_creativedelight:frogspawn_can_only_be_picked_up_by_breaking",
-			"title": "Animals and Pets",
-			"text": "Frogspawn can only be picked up by breaking it with shears"
-		},
-		{
-			"type": "patchouli:text",
-			"flag": "tip_on_creativedelight:right_click_ripe_crops_to_harvest_and",
-			"title": "Farming and Plants",
-			"text": "Right-click ripe crops to harvest and replant them; a better hoe harvests a wider area, shown first in its tooltip"
-		},
-		{
-			"type": "patchouli:text",
-			"flag": "tip_on_creativedelight:watering_cans_come_in_six_tiers_copper_to",
-			"title": "Farming and Plants",
-			"text": "Watering cans come in six tiers, copper to dragon; bigger tiers hold and cover more; cans also soak farmland and put out fires"
-		},
-		{
-			"type": "patchouli:text",
-			"flag": "tip_on_creativedelight:load_fertilizer_from_your_off_hand_into_a",
-			"title": "Farming and Plants",
-			"text": "Load fertilizer from your off hand into a watering can to fertilize a whole area"
-		},
-		{
-			"type": "patchouli:text",
-			"flag": "tip_on_creativedelight:refill_a_watering_can_from_any_water_source",
-			"title": "Farming and Plants",
-			"text": "Refill a watering can from any water source, a well or a water cauldron"
-		},
-		{
-			"type": "patchouli:text",
-			"flag": "tip_on_creativedelight:rain_puts_a_campfire_out_unless_coal",
-			"title": "Cooking and Food",
-			"text": "Rain puts a campfire out unless coal, charcoal, a hay bale or another fuel block is under it; that fuel also sends smoke up high"
-		},
-		{
-			"type": "patchouli:text",
-			"flag": "tip_on_creativedelight:soul_campfires_keep_burning_in_the_rain",
-			"title": "Cooking and Food",
-			"text": "Soul campfires keep burning in the rain"
-		},
-		{
-			"type": "patchouli:text",
-			"flag": "tip_on_creativedelight:kill_mobs_with_a_knife_for_extra_drops_ender",
-			"title": "The End",
-			"text": "Kill mobs with a knife for extra drops: Ender Dragon meat and teeth, Shulker meat, bat wings and spider legs"
-		},
-		{
-			"type": "patchouli:text",
+			"type": "creativecompat:tip",
 			"flag": "tip_on_creativedelight:guardians_drop_a_shell_you_can_cut_into",
-			"title": "Caves and Oceans",
-			"text": "Guardians drop a shell you can cut into fillets; squid drop whole, and a cutting board turns them into calamari and ink"
+			"title": "Creative Delight",
+			"topic": "Caves and Oceans",
+			"text": "$(li)Guardians drop a shell you can cut into fillets; squid drop whole, and a cutting board turns them into calamari and ink"
 		},
 		{
-			"type": "patchouli:text",
+			"type": "creativecompat:tip",
 			"flag": "tip_on_creativedelight:wild_sea_grapes_grow_on_the_floor_of_warm",
-			"title": "Caves and Oceans",
-			"text": "Wild sea grapes grow on the floor of warm and lukewarm oceans"
+			"title": "Creative Delight",
+			"topic": "Caves and Oceans",
+			"text": "$(li)Wild sea grapes grow on the floor of warm and lukewarm oceans"
 		},
 		{
-			"type": "patchouli:text",
-			"flag": "tip_on_creativedelight:inky_cap_dishes_give_weak_stomach_for_a",
-			"title": "Cooking and Food",
-			"text": "Inky cap dishes give Weak Stomach for a minute: alcohol or a potion then brings Nausea, Poison and Weakness"
-		},
-		{
-			"type": "patchouli:text",
-			"flag": "tip_on_creativedelight:some_foods_taste_so_good_that_you",
-			"title": "Cooking and Food",
-			"text": "Some foods taste so good that you accidentally eat the bowl. Be sure to keep extras"
-		},
-		{
-			"type": "patchouli:text",
-			"flag": "tip_on_creativedelight:light_a_campfire_with_flint_and_steel_a_fire",
-			"title": "Cooking and Food",
-			"text": "Light a campfire with flint and steel, a fire charge, a burning arrow or a torch; torches fail in the rain"
-		},
-		{
-			"type": "patchouli:text",
-			"flag": "tip_on_creativedelight:rest_within_3_blocks_of_a_lit_campfire_to",
-			"title": "Cooking and Food",
-			"text": "Rest within 3 blocks of a lit campfire to get Comfort"
-		},
-		{
-			"type": "patchouli:text",
-			"flag": "tip_on_creativedelight:crops_give_about_a_third_more_on_rich_soil",
-			"title": "Farming and Plants",
-			"text": "Crops give about a third more on rich soil farmland and two thirds more on fertile soil"
-		},
-		{
-			"type": "patchouli:text",
-			"flag": "tip_on_creativedelight:melon_pumpkin_and_cantaloupe_stems_can_carry",
-			"title": "Farming and Plants",
-			"text": "Melon, pumpkin and cantaloupe stems can carry up to four fruits, one on each side; each one takes longer than the last"
-		},
-		{
-			"type": "patchouli:text",
-			"flag": "tip_on_creativedelight:the_brick_oven_needs_a_fire_campfire_lava_or",
-			"title": "Cooking and Food",
-			"text": "The Oven needs a fire, campfire, lava or magma block below it, and most bakes need a tray, tin or pan"
-		},
-		{
-			"type": "patchouli:text",
-			"flag": "tip_on_creativedelight:a_whale_oil_lamp_burns_through_a_full_tank",
-			"title": "Building and Music",
-			"text": "A whale oil lamp burns through a full tank in 20 minutes, so refill it with a bottle of whale oil"
-		},
-		{
-			"type": "patchouli:text",
-			"flag": "tip_on_creativedelight:with_the_tilling_enchantment_sneak_and_use_a",
-			"title": "Farming and Plants",
-			"text": "With the Tilling enchantment, hold [$(k:key.sneak)] and use a hoe to till an area up to 5x5 at once"
-		},
-		{
-			"type": "patchouli:text",
-			"flag": "tip_on_creativedelight:a_wooden_bucket_needs_only_3_planks_and",
-			"title": "Storage and Labels",
-			"text": "A wooden bucket needs only 3 planks and carries water, milk, honey and sap, but not lava"
-		},
-		{
-			"type": "patchouli:text",
-			"flag": "tip_on_creativedelight:smoothies_ice_cream_and_other_cold_foods",
-			"title": "Cooking and Food",
-			"text": "Smoothies, ice cream and other cold foods less than a minute apart can give you brain freeze"
-		},
-		{
-			"type": "patchouli:text",
+			"type": "creativecompat:tip",
 			"flag": "tip_on_creativedelight:kill_salmon_with_a_knife_for_a_chance_at",
-			"title": "Caves and Oceans",
-			"text": "Kill salmon with a knife for a chance at caviar; cut cod and salmon into slices on a cutting board"
+			"title": "Creative Delight",
+			"topic": "Caves and Oceans",
+			"text": "$(li)Kill salmon with a knife for a chance at caviar; cut cod and salmon into slices on a cutting board"
 		},
 		{
-			"type": "patchouli:text",
+			"type": "creativecompat:tip",
 			"flag": "tip_on_creativedelight:kill_an_elder_guardian_with_a_knife_to_get_a",
-			"title": "Caves and Oceans",
-			"text": "Kill an Elder Guardian with a knife to get a slab of its meat and its eye"
+			"title": "Creative Delight",
+			"topic": "Caves and Oceans",
+			"text": "$(li)Kill an Elder Guardian with a knife to get a slab of its meat and its eye"
 		},
 		{
-			"type": "patchouli:text",
-			"flag": "tip_on_creativedelight:soul_torches_light_only_soul_campfires_and",
-			"title": "The End",
-			"text": "Soul torches light only soul campfires, and in the End no other campfire burns"
+			"type": "creativecompat:tip",
+			"flag": "tip_on_creativedelight:farmer_villagers_tend_crops_on_rich_farmland",
+			"title": "Creative Delight",
+			"topic": "Farming and Plants",
+			"text": "$(li)Farmer villagers tend crops on rich farmland and fertile soil as well as plain farmland"
 		},
 		{
-			"type": "patchouli:text",
+			"type": "creativecompat:tip",
+			"flag": "tip_on_creativedelight:right_click_ripe_crops_to_harvest_and",
+			"title": "Creative Delight",
+			"topic": "Farming and Plants",
+			"text": "$(li)Right-click ripe crops to harvest and replant them; a better hoe harvests a wider area, shown first in its tooltip"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_creativedelight:watering_cans_come_in_six_tiers_copper_to",
+			"title": "Creative Delight",
+			"topic": "Farming and Plants",
+			"text": "$(li)Watering cans come in six tiers, copper to dragon; bigger tiers hold and cover more; cans also soak farmland and put out fires"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_creativedelight:load_fertilizer_from_your_off_hand_into_a",
+			"title": "Creative Delight",
+			"topic": "Farming and Plants",
+			"text": "$(li)Load fertilizer from your off hand into a watering can to fertilize a whole area"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_creativedelight:refill_a_watering_can_from_any_water_source",
+			"title": "Creative Delight",
+			"topic": "Farming and Plants",
+			"text": "$(li)Refill a watering can from any water source, a well or a water cauldron"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_creativedelight:crops_give_about_a_third_more_on_rich_soil",
+			"title": "Creative Delight",
+			"topic": "Farming and Plants",
+			"text": "$(li)Crops give about a third more on rich soil farmland and two thirds more on fertile soil"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_creativedelight:melon_pumpkin_and_cantaloupe_stems_can_carry",
+			"title": "Creative Delight",
+			"topic": "Farming and Plants",
+			"text": "$(li)Melon, pumpkin and cantaloupe stems can carry up to four fruits, one on each side; each one takes longer than the last"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_creativedelight:with_the_tilling_enchantment_sneak_and_use_a",
+			"title": "Creative Delight",
+			"topic": "Farming and Plants",
+			"text": "$(li)With the Tilling enchantment, hold [$(k:key.sneak)] and use a hoe to till an area up to 5x5 at once"
+		},
+		{
+			"type": "creativecompat:tip",
 			"flag": "tip_on_creativedelight:fruit_tree_branches",
-			"title": "Farming and Plants",
-			"text": "Fruit trees slowly grow new branches, so leave them room"
+			"title": "Creative Delight",
+			"topic": "Farming and Plants",
+			"text": "$(li)Fruit trees slowly grow new branches, so leave them room"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_creativedelight:a_placeable_line_on_a_food_means_it_can_go",
+			"title": "Creative Delight",
+			"topic": "Cooking and Food",
+			"text": "$(li)A \"Placeable\" line on a food means it can go on a table, a plate or a coaster"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_creativedelight:a_food_takes_up_to_two_flavors_seasonings_or",
+			"title": "Creative Delight",
+			"topic": "Cooking and Food",
+			"text": "$(li)A food holds one flavor (a seasoning, a sauce or salt) and grilled food three; each adds saturation, and most an effect"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_creativedelight:a_can_holds_several_servings_its_tooltip",
+			"title": "Creative Delight",
+			"topic": "Cooking and Food",
+			"text": "$(li)A can holds several servings; its tooltip shows how many are left"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_creativedelight:cooking_stations_put_empty_bottles_bowls_and",
+			"title": "Creative Delight",
+			"topic": "Cooking and Food",
+			"text": "$(li)Cooking stations put empty bottles, bowls and buckets in leftover slots, and cooking pauses while those are full"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_creativedelight:left_click_a_cooking_pot_or_kettle_with_an",
+			"title": "Creative Delight",
+			"topic": "Cooking and Food",
+			"text": "$(li)Press [$(k:key.attack)] on a cooking pot or kettle with an empty hand to toggle its handle or lid instead of breaking it"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_creativedelight:cooking_pots_kettles_jars_sacks_safes",
+			"title": "Creative Delight",
+			"topic": "Cooking and Food",
+			"text": "$(li)Cooking pots, kettles, jars, sacks, safes, toolboxes and backpacks keep their contents when broken; kegs keep only the drink"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_creativedelight:rain_puts_a_campfire_out_unless_coal",
+			"title": "Creative Delight",
+			"topic": "Cooking and Food",
+			"text": "$(li)Rain puts a campfire out unless coal, charcoal, a hay bale or another fuel block is under it; that fuel also sends smoke up high"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_creativedelight:soul_campfires_keep_burning_in_the_rain",
+			"title": "Creative Delight",
+			"topic": "Cooking and Food",
+			"text": "$(li)Soul campfires keep burning in the rain"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_creativedelight:inky_cap_dishes_give_weak_stomach_for_a",
+			"title": "Creative Delight",
+			"topic": "Cooking and Food",
+			"text": "$(li)Inky cap dishes give Weak Stomach for a minute: alcohol or a potion then brings Nausea, Poison and Weakness"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_creativedelight:some_foods_taste_so_good_that_you",
+			"title": "Creative Delight",
+			"topic": "Cooking and Food",
+			"text": "$(li)Some foods taste so good that you accidentally eat the bowl. Be sure to keep extras"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_creativedelight:light_a_campfire_with_flint_and_steel_a_fire",
+			"title": "Creative Delight",
+			"topic": "Cooking and Food",
+			"text": "$(li)Light a campfire with flint and steel, a fire charge, a burning arrow or a torch; torches fail in the rain"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_creativedelight:rest_within_3_blocks_of_a_lit_campfire_to",
+			"title": "Creative Delight",
+			"topic": "Cooking and Food",
+			"text": "$(li)Rest within 3 blocks of a lit campfire to get Comfort"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_creativedelight:the_brick_oven_needs_a_fire_campfire_lava_or",
+			"title": "Creative Delight",
+			"topic": "Cooking and Food",
+			"text": "$(li)The Oven needs a fire, campfire, lava or magma block below it, and most bakes need a tray, tin or pan"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_creativedelight:smoothies_ice_cream_and_other_cold_foods",
+			"title": "Creative Delight",
+			"topic": "Cooking and Food",
+			"text": "$(li)Smoothies, ice cream and other cold foods less than a minute apart can give you brain freeze"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_creativedelight:frogspawn_can_only_be_picked_up_by_breaking",
+			"title": "Creative Delight",
+			"topic": "Animals and Pets",
+			"text": "$(li)Frogspawn can only be picked up by breaking it with shears"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_creativedelight:a_wooden_bucket_needs_only_3_planks_and",
+			"title": "Creative Delight",
+			"topic": "Storage and Labels",
+			"text": "$(li)A wooden bucket needs only 3 planks and carries water, milk, honey and sap, but not lava"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_creativedelight:jam_and_jello_blocks_of_the_same_fruit_stick",
+			"title": "Creative Delight",
+			"topic": "Redstone and Machines",
+			"text": "$(li)Jam and jello blocks of the same fruit stick together when moved; other flavors don't"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_creativedelight:a_whale_oil_lamp_burns_through_a_full_tank",
+			"title": "Creative Delight",
+			"topic": "Building and Music",
+			"text": "$(li)A whale oil lamp burns through a full tank in 20 minutes, so refill it with a bottle of whale oil"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_creativedelight:kill_mobs_with_a_knife_for_extra_drops_ender",
+			"title": "Creative Delight",
+			"topic": "The End",
+			"text": "$(li)Kill mobs with a knife for extra drops: Ender Dragon meat and teeth, Shulker meat, bat wings and spider legs"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_creativedelight:soul_torches_light_only_soul_campfires_and",
+			"title": "Creative Delight",
+			"topic": "The End",
+			"text": "$(li)Soul torches light only soul campfires, and in the End no other campfire burns"
 		}
 	]
 }

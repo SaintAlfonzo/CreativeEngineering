@@ -7,20 +7,18 @@
 	"flag": "|tip_on_creativeengineering:a_copper_coating_spray_waxes_copper_and_an,tip_on_creativeengineering:weathered_and_oxidized_copper_cauldrons",
 	"pages": [
 		{
-			"type": "patchouli:empty",
-			"flag": "!mod:patchouli"
-		},
-		{
-			"type": "patchouli:text",
+			"type": "creativecompat:tip",
 			"flag": "tip_on_creativeengineering:a_copper_coating_spray_waxes_copper_and_an",
-			"title": "Building and Music",
-			"text": "A copper coating spray waxes copper and an oxidizer spray ages it; hold one in your off hand to treat blocks as you place them"
+			"title": "Creative Oxidation",
+			"topic": "Building and Music",
+			"text": "$(li)A copper coating spray waxes copper and an oxidizer spray ages it; hold one in your off hand to treat blocks as you place them"
 		},
 		{
-			"type": "patchouli:text",
+			"type": "creativecompat:tip",
 			"flag": "tip_on_creativeengineering:weathered_and_oxidized_copper_cauldrons",
-			"title": "Building and Music",
-			"text": "Weathered and oxidized copper cauldrons leak water and hold less; wax one to stop it"
+			"title": "Creative Oxidation",
+			"topic": "Building and Music",
+			"text": "$(li)Weathered and oxidized copper cauldrons leak water and hold less; wax one to stop it"
 		}
 	]
 }

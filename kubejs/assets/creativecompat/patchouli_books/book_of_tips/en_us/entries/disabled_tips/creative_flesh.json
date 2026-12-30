@@ -7,14 +7,10 @@
 	"flag": "tip_off_creativeflesh:dont_let_villagers_stand_on_flesh_in_the",
 	"pages": [
 		{
-			"type": "patchouli:empty",
-			"flag": "!mod:patchouli"
-		},
-		{
-			"type": "patchouli:text",
+			"type": "creativecompat:tip",
 			"flag": "tip_off_creativeflesh:dont_let_villagers_stand_on_flesh_in_the",
 			"title": "Switched off",
-			"text": "$(#a00)Off:$() Don't let villagers stand on flesh in the Visceral Heap: after 10 seconds they turn into flesh mobs$(br2)Its switch: $(o)[conversion] standingConversion$() in creativeflesh-common.toml"
+			"text": "$(li)$(#a00)Off:$() Don't let villagers stand on flesh in the Visceral Heap: after 10 seconds they turn into flesh mobs$(br)Its switch: $(o)[conversion] standingConversion$() in creativeflesh-common.toml"
 		}
 	]
 }

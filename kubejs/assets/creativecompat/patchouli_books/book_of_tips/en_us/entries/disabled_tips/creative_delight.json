@@ -7,68 +7,64 @@
 	"flag": "|tip_off_creativedelight:a_placeable_line_on_a_food_means_it_can_go,tip_off_creativedelight:a_can_holds_several_servings_its_tooltip,tip_off_creativedelight:cooking_stations_put_empty_bottles_bowls_and,tip_off_creativedelight:cooking_pots_kettles_jars_sacks_safes,tip_off_creativedelight:rain_puts_a_campfire_out_unless_coal,tip_off_creativedelight:light_a_campfire_with_flint_and_steel_a_fire,tip_off_creativedelight:rest_within_3_blocks_of_a_lit_campfire_to,tip_off_creativedelight:melon_pumpkin_and_cantaloupe_stems_can_carry,tip_off_creativedelight:smoothies_ice_cream_and_other_cold_foods,tip_off_creativedelight:soul_torches_light_only_soul_campfires_and",
 	"pages": [
 		{
-			"type": "patchouli:empty",
-			"flag": "!mod:patchouli"
-		},
-		{
-			"type": "patchouli:text",
+			"type": "creativecompat:tip",
 			"flag": "tip_off_creativedelight:a_placeable_line_on_a_food_means_it_can_go",
 			"title": "Switched off",
-			"text": "$(#a00)Off:$() A \"Placeable\" line on a food means it can go on a table, a plate or a coaster$(br2)Its switch: $(o)[qol] placeableTooltips$() in creativedelight-common.toml"
+			"text": "$(li)$(#a00)Off:$() A \"Placeable\" line on a food means it can go on a table, a plate or a coaster$(br)Its switch: $(o)[qol] placeableTooltips$() in creativedelight-common.toml"
 		},
 		{
-			"type": "patchouli:text",
+			"type": "creativecompat:tip",
 			"flag": "tip_off_creativedelight:a_can_holds_several_servings_its_tooltip",
 			"title": "Switched off",
-			"text": "$(#a00)Off:$() A can holds several servings; its tooltip shows how many are left$(br2)Its switch: $(o)[canning] enabled$() in creativedelight-common.toml"
+			"text": "$(li)$(#a00)Off:$() A can holds several servings; its tooltip shows how many are left$(br)Its switch: $(o)[canning] enabled$() in creativedelight-common.toml"
 		},
 		{
-			"type": "patchouli:text",
+			"type": "creativecompat:tip",
 			"flag": "tip_off_creativedelight:cooking_stations_put_empty_bottles_bowls_and",
 			"title": "Switched off",
-			"text": "$(#a00)Off:$() Cooking stations put empty bottles, bowls and buckets in leftover slots, and cooking pauses while those are full$(br2)Needs all of these on:$(br)$(o)[cooking] stallWhenFull$() in creativedelight-common.toml$(br)$(o)[cooking] remainderBuffer$() in creativedelight-common.toml"
+			"text": "$(li)$(#a00)Off:$() Cooking stations put empty bottles, bowls and buckets in leftover slots, and cooking pauses while those are full$(br)Needs all of these on:$(br)$(o)[cooking] stallWhenFull$() in creativedelight-common.toml$(br)$(o)[cooking] remainderBuffer$() in creativedelight-common.toml"
 		},
 		{
-			"type": "patchouli:text",
+			"type": "creativecompat:tip",
 			"flag": "tip_off_creativedelight:cooking_pots_kettles_jars_sacks_safes",
 			"title": "Switched off",
-			"text": "$(#a00)Off:$() Cooking pots, kettles, jars, sacks, safes, toolboxes and backpacks keep their contents when broken; kegs keep only the drink$(br2)Its switch: $(o)[qol] cookwareKeepContents$() in creativedelight-common.toml"
+			"text": "$(li)$(#a00)Off:$() Cooking pots, kettles, jars, sacks, safes, toolboxes and backpacks keep their contents when broken; kegs keep only the drink$(br)Its switch: $(o)[qol] cookwareKeepContents$() in creativedelight-common.toml"
 		},
 		{
-			"type": "patchouli:text",
+			"type": "creativecompat:tip",
 			"flag": "tip_off_creativedelight:rain_puts_a_campfire_out_unless_coal",
 			"title": "Switched off",
-			"text": "$(#a00)Off:$() Rain puts a campfire out unless coal, charcoal, a hay bale or another fuel block is under it; that fuel also sends smoke up high$(br2)Its switch: $(o)[campfire] rainDouses$() in creativedelight-common.toml"
+			"text": "$(li)$(#a00)Off:$() Rain puts a campfire out unless coal, charcoal, a hay bale or another fuel block is under it; that fuel also sends smoke up high$(br)Its switch: $(o)[campfire] rainDouses$() in creativedelight-common.toml"
 		},
 		{
-			"type": "patchouli:text",
+			"type": "creativecompat:tip",
 			"flag": "tip_off_creativedelight:light_a_campfire_with_flint_and_steel_a_fire",
 			"title": "Switched off",
-			"text": "$(#a00)Off:$() Light a campfire with flint and steel, a fire charge, a burning arrow or a torch; torches fail in the rain$(br2)Its switch: $(o)[campfire] torchLights$() in creativedelight-common.toml"
+			"text": "$(li)$(#a00)Off:$() Light a campfire with flint and steel, a fire charge, a burning arrow or a torch; torches fail in the rain$(br)Its switch: $(o)[campfire] torchLights$() in creativedelight-common.toml"
 		},
 		{
-			"type": "patchouli:text",
+			"type": "creativecompat:tip",
 			"flag": "tip_off_creativedelight:rest_within_3_blocks_of_a_lit_campfire_to",
 			"title": "Switched off",
-			"text": "$(#a00)Off:$() Rest within 3 blocks of a lit campfire to get Comfort$(br2)Its switch: $(o)[campfire] comfort$() in creativedelight-common.toml"
+			"text": "$(li)$(#a00)Off:$() Rest within 3 blocks of a lit campfire to get Comfort$(br)Its switch: $(o)[campfire] comfort$() in creativedelight-common.toml"
 		},
 		{
-			"type": "patchouli:text",
+			"type": "creativecompat:tip",
 			"flag": "tip_off_creativedelight:melon_pumpkin_and_cantaloupe_stems_can_carry",
 			"title": "Switched off",
-			"text": "$(#a00)Off:$() Melon, pumpkin and cantaloupe stems can carry up to four fruits, one on each side; each one takes longer than the last$(br2)Its switch: $(o)[stem_fruit] enabled$() in creativedelight-common.toml"
+			"text": "$(li)$(#a00)Off:$() Melon, pumpkin and cantaloupe stems can carry up to four fruits, one on each side; each one takes longer than the last$(br)Its switch: $(o)[stem_fruit] enabled$() in creativedelight-common.toml"
 		},
 		{
-			"type": "patchouli:text",
+			"type": "creativecompat:tip",
 			"flag": "tip_off_creativedelight:smoothies_ice_cream_and_other_cold_foods",
 			"title": "Switched off",
-			"text": "$(#a00)Off:$() Smoothies, ice cream and other cold foods less than a minute apart can give you brain freeze$(br2)Its switch: $(o)[brain_freeze] enabled$() in creativecommon-common.toml"
+			"text": "$(li)$(#a00)Off:$() Smoothies, ice cream and other cold foods less than a minute apart can give you brain freeze$(br)Its switch: $(o)[brain_freeze] enabled$() in creativecommon-common.toml"
 		},
 		{
-			"type": "patchouli:text",
+			"type": "creativecompat:tip",
 			"flag": "tip_off_creativedelight:soul_torches_light_only_soul_campfires_and",
 			"title": "Switched off",
-			"text": "$(#a00)Off:$() Soul torches light only soul campfires, and in the End no other campfire burns$(br2)Needs all of these on:$(br)$(o)[campfire] soulflameRule$() in creativedelight-common.toml$(br)$(o)[campfire] endUnlightable$() in creativedelight-common.toml"
+			"text": "$(li)$(#a00)Off:$() Soul torches light only soul campfires, and in the End no other campfire burns$(br)Needs all of these on:$(br)$(o)[campfire] soulflameRule$() in creativedelight-common.toml$(br)$(o)[campfire] endUnlightable$() in creativedelight-common.toml"
 		}
 	]
 }

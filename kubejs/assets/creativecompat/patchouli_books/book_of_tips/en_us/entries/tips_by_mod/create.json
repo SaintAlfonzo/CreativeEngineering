@@ -7,14 +7,11 @@
 	"flag": "tip_on_creativeengineering:mechanical_crafters_need_gold_not_brass",
 	"pages": [
 		{
-			"type": "patchouli:empty",
-			"flag": "!mod:patchouli"
-		},
-		{
-			"type": "patchouli:text",
+			"type": "creativecompat:tip",
 			"flag": "tip_on_creativeengineering:mechanical_crafters_need_gold_not_brass",
-			"title": "Redstone and Machines",
-			"text": "Mechanical crafters need gold, not brass"
+			"title": "Create",
+			"topic": "Redstone and Machines",
+			"text": "$(li)Mechanical crafters need gold, not brass"
 		}
 	]
 }

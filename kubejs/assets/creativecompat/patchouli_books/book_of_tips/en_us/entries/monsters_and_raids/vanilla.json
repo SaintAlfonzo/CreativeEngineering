@@ -7,104 +7,100 @@
 	"flag": "|tip_on_loading_tips:endermen_hate_water,tip_on_loading_tips:zombies_burn_in_sunlight,tip_on_loading_tips:creepers_are_afraid_of_cats,tip_on_loading_tips:silverfish_spawn_from_infested_blocks_and,tip_on_loading_tips:ravagers_can_be_stunned_by_shields,tip_on_loading_tips:vindicators_are_fast_and_dangerous,tip_on_loading_tips:zombies_can_break_wooden_doors,tip_on_loading_tips:skeleton_horses_spawn_during_storms,tip_on_loading_tips:slimes_only_spawn_in_certain_chunks,tip_on_loading_tips:witches_use_potions_to_heal,tip_on_loading_tips:the_warden_is_completely_blind_but_has,tip_on_loading_tips:wool_blocks_dampen_vibrations_making_you,tip_on_loading_tips:vindicators_named_johnny_will_attack_every,tip_on_loading_tips:vexes_are_summoned_by_evokers_and_can_fly,tip_on_loading_tips:phantoms_spawn_if_you_havent_slept_for_three,tip_on_loading_tips:spiders_climb_walls_by_treating_block_sides_as",
 	"pages": [
 		{
-			"type": "patchouli:empty",
-			"flag": "!mod:patchouli"
-		},
-		{
-			"type": "patchouli:text",
+			"type": "creativecompat:tip",
 			"flag": "tip_on_loading_tips:endermen_hate_water",
 			"title": "Vanilla",
-			"text": "Endermen are hurt by water, anger when looked at, ignore you behind a carved pumpkin and never pick up blocks"
+			"text": "$(li)Endermen are hurt by water, anger when looked at, ignore you behind a carved pumpkin and never pick up blocks"
 		},
 		{
-			"type": "patchouli:text",
+			"type": "creativecompat:tip",
 			"flag": "tip_on_loading_tips:zombies_burn_in_sunlight",
 			"title": "Vanilla",
-			"text": "Zombies, Skeletons and Phantoms burn in sunlight; a helmet, water or shade saves them, and Husks never burn"
+			"text": "$(li)Zombies, Skeletons and Phantoms burn in sunlight; a helmet, water or shade saves them, and Husks never burn"
 		},
 		{
-			"type": "patchouli:text",
+			"type": "creativecompat:tip",
 			"flag": "tip_on_loading_tips:creepers_are_afraid_of_cats",
 			"title": "Vanilla",
-			"text": "Creepers run from cats and Ocelots, and Phantoms keep away from cats"
+			"text": "$(li)Creepers run from cats and Ocelots, and Phantoms keep away from cats"
 		},
 		{
-			"type": "patchouli:text",
+			"type": "creativecompat:tip",
 			"flag": "tip_on_loading_tips:silverfish_spawn_from_infested_blocks_and",
 			"title": "Vanilla",
-			"text": "Silverfish come from spawners and from infested blocks, which look like stone but break fast"
+			"text": "$(li)Silverfish come from spawners and from infested blocks, which look like stone but break fast"
 		},
 		{
-			"type": "patchouli:text",
+			"type": "creativecompat:tip",
 			"flag": "tip_on_loading_tips:ravagers_can_be_stunned_by_shields",
 			"title": "Vanilla",
-			"text": "Blocking a Ravager's bite with a shield stuns it, and it roars to knock you back when it recovers"
+			"text": "$(li)Blocking a Ravager's bite with a shield stuns it, and it roars to knock you back when it recovers"
 		},
 		{
-			"type": "patchouli:text",
+			"type": "creativecompat:tip",
 			"flag": "tip_on_loading_tips:vindicators_are_fast_and_dangerous",
 			"title": "Vanilla",
-			"text": "Vindicators are fast and dangerous"
+			"text": "$(li)Vindicators are fast and dangerous"
 		},
 		{
-			"type": "patchouli:text",
+			"type": "creativecompat:tip",
 			"flag": "tip_on_loading_tips:zombies_can_break_wooden_doors",
 			"title": "Vanilla",
-			"text": "Zombies break wooden doors on Hard difficulty"
+			"text": "$(li)Zombies break wooden doors on Hard difficulty"
 		},
 		{
-			"type": "patchouli:text",
+			"type": "creativecompat:tip",
 			"flag": "tip_on_loading_tips:skeleton_horses_spawn_during_storms",
 			"title": "Vanilla",
-			"text": "Skeleton horses spawn during storms"
+			"text": "$(li)Skeleton horses spawn during storms"
 		},
 		{
-			"type": "patchouli:text",
+			"type": "creativecompat:tip",
 			"flag": "tip_on_loading_tips:slimes_only_spawn_in_certain_chunks",
 			"title": "Vanilla",
-			"text": "Slimes spawn in swamps at night and in certain chunks below y 40"
+			"text": "$(li)Slimes spawn in swamps at night and in certain chunks below y 40"
 		},
 		{
-			"type": "patchouli:text",
+			"type": "creativecompat:tip",
 			"flag": "tip_on_loading_tips:witches_use_potions_to_heal",
 			"title": "Vanilla",
-			"text": "Witches use potions to heal"
+			"text": "$(li)Witches use potions to heal"
 		},
 		{
-			"type": "patchouli:text",
+			"type": "creativecompat:tip",
 			"flag": "tip_on_loading_tips:the_warden_is_completely_blind_but_has",
 			"title": "Vanilla",
-			"text": "The blind Warden, summoned by sculk shriekers, hunts by sound; sneak to stay quiet and throw items to lure it away"
+			"text": "$(li)The blind Warden, summoned by sculk shriekers, hunts by sound; sneak to stay quiet and throw items to lure it away"
 		},
 		{
-			"type": "patchouli:text",
+			"type": "creativecompat:tip",
 			"flag": "tip_on_loading_tips:wool_blocks_dampen_vibrations_making_you",
 			"title": "Vanilla",
-			"text": "Wool and carpet hide vibrations from sculk, steps on them included, and a minecart over wool runs silently"
+			"text": "$(li)Wool and carpet hide vibrations from sculk, steps on them included, and a minecart over wool runs silently"
 		},
 		{
-			"type": "patchouli:text",
+			"type": "creativecompat:tip",
 			"flag": "tip_on_loading_tips:vindicators_named_johnny_will_attack_every",
 			"title": "Vanilla",
-			"text": "Vindicators named 'Johnny' will attack every nearby mob"
+			"text": "$(li)Vindicators named 'Johnny' will attack every nearby mob"
 		},
 		{
-			"type": "patchouli:text",
+			"type": "creativecompat:tip",
 			"flag": "tip_on_loading_tips:vexes_are_summoned_by_evokers_and_can_fly",
 			"title": "Vanilla",
-			"text": "Vexes are summoned by Evokers and can fly through walls"
+			"text": "$(li)Vexes are summoned by Evokers and can fly through walls"
 		},
 		{
-			"type": "patchouli:text",
+			"type": "creativecompat:tip",
 			"flag": "tip_on_loading_tips:phantoms_spawn_if_you_havent_slept_for_three",
 			"title": "Vanilla",
-			"text": "Phantoms come after several nights in a row without sleep; wind chimes keep them away"
+			"text": "$(li)Phantoms come after several nights in a row without sleep; wind chimes keep them away"
 		},
 		{
-			"type": "patchouli:text",
+			"type": "creativecompat:tip",
 			"flag": "tip_on_loading_tips:spiders_climb_walls_by_treating_block_sides_as",
 			"title": "Vanilla",
-			"text": "Spiders climb walls by treating block sides as ladders!"
+			"text": "$(li)Spiders climb walls by treating block sides as ladders!"
 		}
 	]
 }

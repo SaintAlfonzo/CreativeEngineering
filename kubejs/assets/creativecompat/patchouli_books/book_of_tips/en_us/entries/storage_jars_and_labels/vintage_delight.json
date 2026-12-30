@@ -7,14 +7,10 @@
 	"flag": "tip_on_creativedelight:up_to_four_mason_jars_of_the_same_kind_place",
 	"pages": [
 		{
-			"type": "patchouli:empty",
-			"flag": "!mod:patchouli"
-		},
-		{
-			"type": "patchouli:text",
+			"type": "creativecompat:tip",
 			"flag": "tip_on_creativedelight:up_to_four_mason_jars_of_the_same_kind_place",
 			"title": "Vintage Delight",
-			"text": "Up to four mason jars place in one block, of the same or different kinds"
+			"text": "$(li)Up to four mason jars place in one block, of the same or different kinds"
 		}
 	]
 }

@@ -7,14 +7,10 @@
 	"flag": "tip_on_creativeloot:look_for_old_skeletons_on_cave_floors_and",
 	"pages": [
 		{
-			"type": "patchouli:empty",
-			"flag": "!mod:patchouli"
-		},
-		{
-			"type": "patchouli:text",
+			"type": "creativecompat:tip",
 			"flag": "tip_on_creativeloot:look_for_old_skeletons_on_cave_floors_and",
 			"title": "Creative Loot",
-			"text": "Look for old skeletons on cave floors and the sea bed: they may hold armor, tools and other loot"
+			"text": "$(li)Look for old skeletons on cave floors and the sea bed: they may hold armor, tools and other loot"
 		}
 	]
 }

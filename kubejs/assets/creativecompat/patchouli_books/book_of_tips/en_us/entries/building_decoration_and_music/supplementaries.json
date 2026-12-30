@@ -7,26 +7,22 @@
 	"flag": "|tip_on_creativecompat:soap_washes_dye_wax_rust_and_oxidation_off,tip_on_creativecompat:right_click_a_globe_to_read_your_x_and_z,tip_on_creativecompat:banners_can_hang_under_blocks_and_from_rope",
 	"pages": [
 		{
-			"type": "patchouli:empty",
-			"flag": "!mod:patchouli"
-		},
-		{
-			"type": "patchouli:text",
+			"type": "creativecompat:tip",
 			"flag": "tip_on_creativecompat:soap_washes_dye_wax_rust_and_oxidation_off",
 			"title": "Supplementaries",
-			"text": "Soap washes dye, wax, rust and oxidation off blocks, and dye off sheep, dog collars and items"
+			"text": "$(li)Soap washes dye, wax, rust and oxidation off blocks, and dye off sheep, dog collars and items"
 		},
 		{
-			"type": "patchouli:text",
+			"type": "creativecompat:tip",
 			"flag": "tip_on_creativecompat:right_click_a_globe_to_read_your_x_and_z",
 			"title": "Supplementaries",
-			"text": "Right-click a globe to read your X and Z coordinates, and an altimeter to read your height"
+			"text": "$(li)Right-click a globe to read your X and Z coordinates, and an altimeter to read your height"
 		},
 		{
-			"type": "patchouli:text",
+			"type": "creativecompat:tip",
 			"flag": "tip_on_creativecompat:banners_can_hang_under_blocks_and_from_rope",
 			"title": "Supplementaries",
-			"text": "Banners can hang under blocks and from rope"
+			"text": "$(li)Banners can hang under blocks and from rope"
 		}
 	]
 }

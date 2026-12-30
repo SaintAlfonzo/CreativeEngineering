@@ -7,74 +7,70 @@
 	"flag": "|tip_on_loading_tips:gold_tools_are_faster_but_break_easily,tip_on_loading_tips:use_a_silk_touch_pickaxe_for_glass,tip_on_loading_tips:fortune_works_on_coal_diamonds_lapis_copper_and,tip_on_loading_tips:looting_increases_mob_drops,tip_on_loading_tips:anvils_can_rename_your_items,tip_on_loading_tips:grindstones_remove_enchantments,tip_on_loading_tips:mending_repairs_gear_using_xp_orbs,tip_on_loading_tips:unbreaking_iii_makes_gear_last_longer,tip_on_loading_tips:silk_touch_collects_beehives_with_bees_inside,tip_on_loading_tips:feather_falling_iv_reduces_fall_damage,tip_on_loading_tips:ancient_cities_are_the_only_place_to_find_swift",
 	"pages": [
 		{
-			"type": "patchouli:empty",
-			"flag": "!mod:patchouli"
-		},
-		{
-			"type": "patchouli:text",
+			"type": "creativecompat:tip",
 			"flag": "tip_on_loading_tips:gold_tools_are_faster_but_break_easily",
 			"title": "Vanilla",
-			"text": "Gold tools mine faster than diamond, enchant well and carry Fortune II or Looting II, but wear fast and mine only what iron can"
+			"text": "$(li)Gold tools mine faster than diamond, enchant well and carry Fortune II or Looting II, but wear fast and mine only what iron can"
 		},
 		{
-			"type": "patchouli:text",
+			"type": "creativecompat:tip",
 			"flag": "tip_on_loading_tips:use_a_silk_touch_pickaxe_for_glass",
 			"title": "Vanilla",
-			"text": "Smelt sand into glass; glass breaks into shards unless mined with Silk Touch, and shards craft back into glass"
+			"text": "$(li)Smelt sand into glass; glass breaks into shards unless mined with Silk Touch, and shards craft back into glass"
 		},
 		{
-			"type": "patchouli:text",
+			"type": "creativecompat:tip",
 			"flag": "tip_on_loading_tips:fortune_works_on_coal_diamonds_lapis_copper_and",
 			"title": "Vanilla",
-			"text": "Fortune works on coal, copper, iron, gold, redstone, lapis, diamond, emerald and quartz ores, and on ancient debris"
+			"text": "$(li)Fortune works on coal, copper, iron, gold, redstone, lapis, diamond, emerald and quartz ores, and on ancient debris"
 		},
 		{
-			"type": "patchouli:text",
+			"type": "creativecompat:tip",
 			"flag": "tip_on_loading_tips:looting_increases_mob_drops",
 			"title": "Vanilla",
-			"text": "Looting increases mob drops"
+			"text": "$(li)Looting increases mob drops"
 		},
 		{
-			"type": "patchouli:text",
+			"type": "creativecompat:tip",
 			"flag": "tip_on_loading_tips:anvils_can_rename_your_items",
 			"title": "Vanilla",
-			"text": "Anvils rename items cheaply and repair or combine them; costs rise with each use but never become 'Too Expensive'"
+			"text": "$(li)Anvils rename items cheaply and repair or combine them; costs rise with each use but never become 'Too Expensive'"
 		},
 		{
-			"type": "patchouli:text",
+			"type": "creativecompat:tip",
 			"flag": "tip_on_loading_tips:grindstones_remove_enchantments",
 			"title": "Vanilla",
-			"text": "Grindstones remove enchantments and rune colors for some XP, keep curses and names, and can rename any item for free"
+			"text": "$(li)Grindstones remove enchantments and rune colors for some XP, keep curses and names, and can rename any item for free"
 		},
 		{
-			"type": "patchouli:text",
+			"type": "creativecompat:tip",
 			"flag": "tip_on_loading_tips:mending_repairs_gear_using_xp_orbs",
 			"title": "Vanilla",
-			"text": "Mending repairs held and worn gear with the XP orbs you collect, before the XP reaches your level"
+			"text": "$(li)Mending repairs held and worn gear with the XP orbs you collect, before the XP reaches your level"
 		},
 		{
-			"type": "patchouli:text",
+			"type": "creativecompat:tip",
 			"flag": "tip_on_loading_tips:unbreaking_iii_makes_gear_last_longer",
 			"title": "Vanilla",
-			"text": "Unbreaking III makes gear last longer"
+			"text": "$(li)Unbreaking III makes gear last longer"
 		},
 		{
-			"type": "patchouli:text",
+			"type": "creativecompat:tip",
 			"flag": "tip_on_loading_tips:silk_touch_collects_beehives_with_bees_inside",
 			"title": "Vanilla",
-			"text": "Silk Touch collects beehives with bees inside"
+			"text": "$(li)Silk Touch collects beehives with bees inside"
 		},
 		{
-			"type": "patchouli:text",
+			"type": "creativecompat:tip",
 			"flag": "tip_on_loading_tips:feather_falling_iv_reduces_fall_damage",
 			"title": "Vanilla",
-			"text": "Feather Falling cuts fall damage and stops you trampling farmland"
+			"text": "$(li)Feather Falling cuts fall damage and stops you trampling farmland"
 		},
 		{
-			"type": "patchouli:text",
+			"type": "creativecompat:tip",
 			"flag": "tip_on_loading_tips:ancient_cities_are_the_only_place_to_find_swift",
 			"title": "Vanilla",
-			"text": "Swift Sneak, found only in Ancient City chests, lets you walk faster while crouching"
+			"text": "$(li)Swift Sneak, found only in Ancient City chests, lets you walk faster while crouching"
 		}
 	]
 }

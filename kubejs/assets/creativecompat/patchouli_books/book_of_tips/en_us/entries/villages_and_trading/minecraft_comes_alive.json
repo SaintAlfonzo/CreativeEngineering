@@ -7,14 +7,10 @@
 	"flag": "tip_on_creativecompat:hold_two_matchmakers_rings_and_use_one_on_a",
 	"pages": [
 		{
-			"type": "patchouli:empty",
-			"flag": "!mod:patchouli"
-		},
-		{
-			"type": "patchouli:text",
+			"type": "creativecompat:tip",
 			"flag": "tip_on_creativecompat:hold_two_matchmakers_rings_and_use_one_on_a",
 			"title": "Minecraft Comes Alive",
-			"text": "Hold two matchmaker's rings and use one on a villager to marry it to another unmarried villager within 5 blocks"
+			"text": "$(li)Hold two matchmaker's rings and use one on a villager to marry it to another unmarried villager within 5 blocks"
 		}
 	]
 }

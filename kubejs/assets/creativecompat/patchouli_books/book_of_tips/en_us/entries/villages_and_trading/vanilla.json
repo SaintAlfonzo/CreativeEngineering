@@ -7,50 +7,46 @@
 	"flag": "|tip_on_loading_tips:villagers_love_emeralds,tip_on_loading_tips:bells_alert_villagers_to_raids,tip_on_loading_tips:weakness_potions_help_cure_zombie_villagers,tip_on_loading_tips:wandering_traders_offer_exotic_items,tip_on_loading_tips:villagers_change_jobs_based_on_blocks,tip_on_loading_tips:curing_a_zombie_villager_gives_you_massive_trade,tip_on_loading_tips:iron_golems_spawn_in_villages_to_protect_against",
 	"pages": [
 		{
-			"type": "patchouli:empty",
-			"flag": "!mod:patchouli"
-		},
-		{
-			"type": "patchouli:text",
+			"type": "creativecompat:tip",
 			"flag": "tip_on_loading_tips:villagers_love_emeralds",
 			"title": "Vanilla",
-			"text": "Villagers trade for emeralds, and every trade gives them experience toward better trades"
+			"text": "$(li)Villagers trade for emeralds, and every trade gives them experience toward better trades"
 		},
 		{
-			"type": "patchouli:text",
+			"type": "creativecompat:tip",
 			"flag": "tip_on_loading_tips:bells_alert_villagers_to_raids",
 			"title": "Vanilla",
-			"text": "Ring a bell, by hand or with a projectile, to send villagers indoors and make nearby raiders glow"
+			"text": "$(li)Ring a bell, by hand or with a projectile, to send villagers indoors and make nearby raiders glow"
 		},
 		{
-			"type": "patchouli:text",
+			"type": "creativecompat:tip",
 			"flag": "tip_on_loading_tips:weakness_potions_help_cure_zombie_villagers",
 			"title": "Vanilla",
-			"text": "Cure a Zombie Villager with a splash Potion of Weakness, then a golden apple"
+			"text": "$(li)Cure a Zombie Villager with a splash Potion of Weakness, then a golden apple"
 		},
 		{
-			"type": "patchouli:text",
+			"type": "creativecompat:tip",
 			"flag": "tip_on_loading_tips:wandering_traders_offer_exotic_items",
 			"title": "Vanilla",
-			"text": "Wandering Traders offer exotic items"
+			"text": "$(li)Wandering Traders offer exotic items"
 		},
 		{
-			"type": "patchouli:text",
+			"type": "creativecompat:tip",
 			"flag": "tip_on_loading_tips:villagers_change_jobs_based_on_blocks",
 			"title": "Vanilla",
-			"text": "Villagers take the job of a free workstation nearby and keep it once you have traded with them"
+			"text": "$(li)Villagers take the job of a free workstation nearby and keep it once you have traded with them"
 		},
 		{
-			"type": "patchouli:text",
+			"type": "creativecompat:tip",
 			"flag": "tip_on_loading_tips:curing_a_zombie_villager_gives_you_massive_trade",
 			"title": "Vanilla",
-			"text": "Hero of the Village, good gossip and curing a Zombie Villager lower prices; a cure's discount is lost if it turns again"
+			"text": "$(li)Hero of the Village, good gossip and curing a Zombie Villager lower prices; a cure's discount is lost if it turns again"
 		},
 		{
-			"type": "patchouli:text",
+			"type": "creativecompat:tip",
 			"flag": "tip_on_loading_tips:iron_golems_spawn_in_villages_to_protect_against",
 			"title": "Vanilla",
-			"text": "Iron Golems guard villages and drop no iron when killed; heal one with iron ingots"
+			"text": "$(li)Iron Golems guard villages and drop no iron when killed; heal one with iron ingots"
 		}
 	]
 }

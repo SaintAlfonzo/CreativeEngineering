@@ -7,14 +7,10 @@
 	"flag": "tip_on_creativecompat:a_natures_compass_guides_you_to_any_biome",
 	"pages": [
 		{
-			"type": "patchouli:empty",
-			"flag": "!mod:patchouli"
-		},
-		{
-			"type": "patchouli:text",
+			"type": "creativecompat:tip",
 			"flag": "tip_on_creativecompat:a_natures_compass_guides_you_to_any_biome",
 			"title": "Nature's Compass",
-			"text": "A nature's compass guides you to any biome"
+			"text": "$(li)A nature's compass guides you to any biome"
 		}
 	]
 }

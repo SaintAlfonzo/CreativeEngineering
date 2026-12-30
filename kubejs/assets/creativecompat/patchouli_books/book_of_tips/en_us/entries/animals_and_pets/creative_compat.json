@@ -7,14 +7,10 @@
 	"flag": "tip_on_creativecompat:animals_have_no_sex_or_gender_so_any_two_of",
 	"pages": [
 		{
-			"type": "patchouli:empty",
-			"flag": "!mod:patchouli"
-		},
-		{
-			"type": "patchouli:text",
+			"type": "creativecompat:tip",
 			"flag": "tip_on_creativecompat:animals_have_no_sex_or_gender_so_any_two_of",
 			"title": "Creative Compat",
-			"text": "Animals have no sex or gender, so any two of the same kind can breed"
+			"text": "$(li)Animals have no sex or gender, so any two of the same kind can breed"
 		}
 	]
 }

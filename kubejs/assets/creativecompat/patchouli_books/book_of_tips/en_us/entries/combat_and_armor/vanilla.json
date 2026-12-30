@@ -7,92 +7,88 @@
 	"flag": "|tip_on_loading_tips:axes_disable_shields,tip_on_loading_tips:blast_protection_reduces_explosion_damage_and,tip_on_loading_tips:thorns_damage_enemies_who_hit_you,tip_on_loading_tips:spectral_arrows_highlight_enemies,tip_on_loading_tips:firework_rockets_with_stars_deal_blast_damage,tip_on_loading_tips:multishot_crossbows_fire_three_arrows_for_the,tip_on_loading_tips:sweeping_edge_increases_the_damage_of_your,tip_on_loading_tips:knockback_is_great_for_keeping_creepers_at_a,tip_on_loading_tips:smite_deals_massive_damage_to_undead_mobs_like,tip_on_loading_tips:impaling_tridents_deal_extra_damage_to_all,tip_on_loading_tips:loyalty_tridents_fly_back_to_your_hand_after,tip_on_loading_tips:infinity_bows_never_run_out_of_arrows_as_long_as,tip_on_loading_tips:tipped_arrows_can_apply_potion_effects_from_a,tip_on_loading_tips:totems_of_undying_must_be_held_to_save_you_from",
 	"pages": [
 		{
-			"type": "patchouli:empty",
-			"flag": "!mod:patchouli"
-		},
-		{
-			"type": "patchouli:text",
+			"type": "creativecompat:tip",
 			"flag": "tip_on_loading_tips:axes_disable_shields",
 			"title": "Vanilla",
-			"text": "Shields cut damage from the front, Creeper blasts included, and better shields cut more; an axe hit disables one for 5 seconds"
+			"text": "$(li)Shields cut damage from the front, Creeper blasts included, and better shields cut more; an axe hit disables one for 5 seconds"
 		},
 		{
-			"type": "patchouli:text",
+			"type": "creativecompat:tip",
 			"flag": "tip_on_loading_tips:blast_protection_reduces_explosion_damage_and",
 			"title": "Vanilla",
-			"text": "Protection, Fire, Blast and Projectile Protection exclude each other; each specific one guards best against its own damage"
+			"text": "$(li)Protection, Fire, Blast and Projectile Protection exclude each other; each specific one guards best against its own damage"
 		},
 		{
-			"type": "patchouli:text",
+			"type": "creativecompat:tip",
 			"flag": "tip_on_loading_tips:thorns_damage_enemies_who_hit_you",
 			"title": "Vanilla",
-			"text": "Thorns damage enemies who hit you"
+			"text": "$(li)Thorns damage enemies who hit you"
 		},
 		{
-			"type": "patchouli:text",
+			"type": "creativecompat:tip",
 			"flag": "tip_on_loading_tips:spectral_arrows_highlight_enemies",
 			"title": "Vanilla",
-			"text": "Spectral arrows highlight enemies"
+			"text": "$(li)Spectral arrows highlight enemies"
 		},
 		{
-			"type": "patchouli:text",
+			"type": "creativecompat:tip",
 			"flag": "tip_on_loading_tips:firework_rockets_with_stars_deal_blast_damage",
 			"title": "Vanilla",
-			"text": "Firework rockets with stars deal blast damage when fired from crossbows"
+			"text": "$(li)Firework rockets with stars deal blast damage when fired from crossbows"
 		},
 		{
-			"type": "patchouli:text",
+			"type": "creativecompat:tip",
 			"flag": "tip_on_loading_tips:multishot_crossbows_fire_three_arrows_for_the",
 			"title": "Vanilla",
-			"text": "Multishot fires three arrows and Piercing goes through mobs, but not both; Quick Charge reloads faster"
+			"text": "$(li)Multishot fires three arrows and Piercing goes through mobs, but not both; Quick Charge reloads faster"
 		},
 		{
-			"type": "patchouli:text",
+			"type": "creativecompat:tip",
 			"flag": "tip_on_loading_tips:sweeping_edge_increases_the_damage_of_your",
 			"title": "Vanilla",
-			"text": "Sweeping Edge increases the damage of your sword's sweep attack"
+			"text": "$(li)Sweeping Edge increases the damage of your sword's sweep attack"
 		},
 		{
-			"type": "patchouli:text",
+			"type": "creativecompat:tip",
 			"flag": "tip_on_loading_tips:knockback_is_great_for_keeping_creepers_at_a",
 			"title": "Vanilla",
-			"text": "Knockback is great for keeping Creepers at a distance"
+			"text": "$(li)Knockback is great for keeping Creepers at a distance"
 		},
 		{
-			"type": "patchouli:text",
+			"type": "creativecompat:tip",
 			"flag": "tip_on_loading_tips:smite_deals_massive_damage_to_undead_mobs_like",
 			"title": "Vanilla",
-			"text": "Smite hits undead harder, Bane of Arthropods hits spiders harder and cuts cobwebs fast; neither combines with Sharpness"
+			"text": "$(li)Smite hits undead harder, Bane of Arthropods hits spiders harder and cuts cobwebs fast; neither combines with Sharpness"
 		},
 		{
-			"type": "patchouli:text",
+			"type": "creativecompat:tip",
 			"flag": "tip_on_loading_tips:impaling_tridents_deal_extra_damage_to_all",
 			"title": "Vanilla",
-			"text": "Impaling tridents deal extra damage to all aquatic mobs"
+			"text": "$(li)Impaling tridents deal extra damage to all aquatic mobs"
 		},
 		{
-			"type": "patchouli:text",
+			"type": "creativecompat:tip",
 			"flag": "tip_on_loading_tips:loyalty_tridents_fly_back_to_your_hand_after",
 			"title": "Vanilla",
-			"text": "Tridents: Loyalty returns them, Channeling calls lightning, Riptide launches you in rain, water or a cauldron but excludes both"
+			"text": "$(li)Tridents: Loyalty returns them, Channeling calls lightning, Riptide launches you in rain, water or a cauldron but excludes both"
 		},
 		{
-			"type": "patchouli:text",
+			"type": "creativecompat:tip",
 			"flag": "tip_on_loading_tips:infinity_bows_never_run_out_of_arrows_as_long_as",
 			"title": "Vanilla",
-			"text": "On bows, Power adds damage, Punch knockback, Flame fire, and Infinity spares arrows; Infinity and Mending exclude each other"
+			"text": "$(li)On bows, Power adds damage, Punch knockback, Flame fire, and Infinity spares arrows; Infinity and Mending exclude each other"
 		},
 		{
-			"type": "patchouli:text",
+			"type": "creativecompat:tip",
 			"flag": "tip_on_loading_tips:tipped_arrows_can_apply_potion_effects_from_a",
 			"title": "Vanilla",
-			"text": "Tipped arrows can apply potion effects from a distance"
+			"text": "$(li)Tipped arrows can apply potion effects from a distance"
 		},
 		{
-			"type": "patchouli:text",
+			"type": "creativecompat:tip",
 			"flag": "tip_on_loading_tips:totems_of_undying_must_be_held_to_save_you_from",
 			"title": "Vanilla",
-			"text": "A totem of undying saves you from your hand or your charm slot"
+			"text": "$(li)A totem of undying saves you from your hand or your charm slot"
 		}
 	]
 }

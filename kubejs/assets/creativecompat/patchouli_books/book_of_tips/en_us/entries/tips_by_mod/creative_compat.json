@@ -4,83 +4,91 @@
 	"category": "creativecompat:tips_by_mod",
 	"sortnum": 1,
 	"read_by_default": true,
-	"flag": "|tip_on_creativecompat:shear_a_vine_to_stop_it_from_growing,tip_on_creativecompat:operators_can_look_at_barriers_structure,tip_on_creativecompat:animals_have_no_sex_or_gender_so_any_two_of,tip_on_creativecompat:some_blocks_drop_nothing_or_something_else,tip_on_creativecompat:dye_item_frames_quivers_books_lunchboxes_and,tip_on_creativecompat:when_you_die_your_corpse_keeps_your_items,tip_on_creativecompat:a_village_that_loses_5_iron_golems_within_10,tip_on_creativecompat:drop_an_item_on_the_trash_slot_beside_your,tip_on_creativecompat:press_shift_t_over_an_item_or_while_looking,tip_on_creativecompat:right_click_a_belt_sail_seat_toolbox_fridge,tip_on_creativecompat:blow_air_through_a_wet_sponge_next_to_soap,tip_on_creativecompat:mix_treats_of_one_family_in_a_jar_such_as",
+	"flag": "|tip_on_creativecompat:operators_can_look_at_barriers_structure,tip_on_creativecompat:some_blocks_drop_nothing_or_something_else,tip_on_creativecompat:when_you_die_your_corpse_keeps_your_items,tip_on_creativecompat:drop_an_item_on_the_trash_slot_beside_your,tip_on_creativecompat:press_shift_t_over_an_item_or_while_looking,tip_on_creativecompat:shear_a_vine_to_stop_it_from_growing,tip_on_creativecompat:animals_have_no_sex_or_gender_so_any_two_of,tip_on_creativecompat:a_village_that_loses_5_iron_golems_within_10,tip_on_creativecompat:mix_treats_of_one_family_in_a_jar_such_as,tip_on_creativecompat:dye_item_frames_quivers_books_lunchboxes_and,tip_on_creativecompat:right_click_a_belt_sail_seat_toolbox_fridge,tip_on_creativecompat:blow_air_through_a_wet_sponge_next_to_soap",
 	"pages": [
 		{
-			"type": "patchouli:empty",
-			"flag": "!mod:patchouli"
-		},
-		{
-			"type": "patchouli:text",
-			"flag": "tip_on_creativecompat:shear_a_vine_to_stop_it_from_growing",
-			"title": "Farming and Plants",
-			"text": "Shear a vine to stop it from growing"
-		},
-		{
-			"type": "patchouli:text",
+			"type": "creativecompat:tip",
 			"flag": "tip_on_creativecompat:operators_can_look_at_barriers_structure",
-			"title": "Basics and Interface",
-			"text": "Operators can look at barriers, structure voids and light blocks; other players see through them"
+			"title": "Creative Compat",
+			"topic": "Basics and Interface",
+			"text": "$(li)Operators can look at barriers, structure voids and light blocks; other players see through them"
 		},
 		{
-			"type": "patchouli:text",
-			"flag": "tip_on_creativecompat:animals_have_no_sex_or_gender_so_any_two_of",
-			"title": "Animals and Pets",
-			"text": "Animals have no sex or gender, so any two of the same kind can breed"
-		},
-		{
-			"type": "patchouli:text",
+			"type": "creativecompat:tip",
 			"flag": "tip_on_creativecompat:some_blocks_drop_nothing_or_something_else",
-			"title": "Basics and Interface",
-			"text": "Some blocks drop nothing, or something else, unless mined with Silk Touch; look at a block to check"
+			"title": "Creative Compat",
+			"topic": "Basics and Interface",
+			"text": "$(li)Some blocks drop nothing, or something else, unless mined with Silk Touch; look at a block to check"
 		},
 		{
-			"type": "patchouli:text",
-			"flag": "tip_on_creativecompat:dye_item_frames_quivers_books_lunchboxes_and",
-			"title": "Building and Music",
-			"text": "Dye item frames, quivers, books, lunchboxes and goggles any color in the crafting grid, mixing dyes as for leather"
-		},
-		{
-			"type": "patchouli:text",
+			"type": "creativecompat:tip",
 			"flag": "tip_on_creativecompat:when_you_die_your_corpse_keeps_your_items",
-			"title": "Basics and Interface",
-			"text": "When you die, your corpse keeps your items, curios and cosmetic armor; an emptied corpse disappears after 5 minutes"
+			"title": "Creative Compat",
+			"topic": "Basics and Interface",
+			"text": "$(li)When you die, your corpse keeps your items, curios and cosmetic armor; an emptied corpse disappears after 5 minutes"
 		},
 		{
-			"type": "patchouli:text",
-			"flag": "tip_on_creativecompat:a_village_that_loses_5_iron_golems_within_10",
-			"title": "Villages and Trading",
-			"text": "A village that loses 5 Iron Golems within 10 minutes summons no more for 20 minutes; golems you build don't count"
-		},
-		{
-			"type": "patchouli:text",
+			"type": "creativecompat:tip",
 			"flag": "tip_on_creativecompat:drop_an_item_on_the_trash_slot_beside_your",
-			"title": "Basics and Interface",
-			"text": "Drop an item on the trash slot beside your inventory to delete it; click the empty slot to take the last one back"
+			"title": "Creative Compat",
+			"topic": "Basics and Interface",
+			"text": "$(li)Drop an item on the trash slot beside your inventory to delete it; click the empty slot to take the last one back"
 		},
 		{
-			"type": "patchouli:text",
+			"type": "creativecompat:tip",
 			"flag": "tip_on_creativecompat:press_shift_t_over_an_item_or_while_looking",
-			"title": "Basics and Interface",
-			"text": "Press [$(k:key.creativecompat.share)] over an item, or while looking at a mob, to show it to everyone in chat"
+			"title": "Creative Compat",
+			"topic": "Basics and Interface",
+			"text": "$(li)Press [$(k:key.creativecompat.share)] over an item, or while looking at a mob, to show it to everyone in chat"
 		},
 		{
-			"type": "patchouli:text",
-			"flag": "tip_on_creativecompat:right_click_a_belt_sail_seat_toolbox_fridge",
-			"title": "Building and Music",
-			"text": "Right-click a belt, sail, seat, toolbox, fridge, kitchen counter or smokestack with a dye to color it in place"
+			"type": "creativecompat:tip",
+			"flag": "tip_on_creativecompat:shear_a_vine_to_stop_it_from_growing",
+			"title": "Creative Compat",
+			"topic": "Farming and Plants",
+			"text": "$(li)Shear a vine to stop it from growing"
 		},
 		{
-			"type": "patchouli:text",
-			"flag": "tip_on_creativecompat:blow_air_through_a_wet_sponge_next_to_soap",
-			"title": "Building and Music",
-			"text": "Blow air through a wet sponge next to soap with a bellows or fan to wash dye off items and blocks"
+			"type": "creativecompat:tip",
+			"flag": "tip_on_creativecompat:animals_have_no_sex_or_gender_so_any_two_of",
+			"title": "Creative Compat",
+			"topic": "Animals and Pets",
+			"text": "$(li)Animals have no sex or gender, so any two of the same kind can breed"
 		},
 		{
-			"type": "patchouli:text",
+			"type": "creativecompat:tip",
+			"flag": "tip_on_creativecompat:a_village_that_loses_5_iron_golems_within_10",
+			"title": "Creative Compat",
+			"topic": "Villages and Trading",
+			"text": "$(li)A village that loses 5 Iron Golems within 10 minutes summons no more for 20 minutes; golems you build don't count"
+		},
+		{
+			"type": "creativecompat:tip",
 			"flag": "tip_on_creativecompat:mix_treats_of_one_family_in_a_jar_such_as",
-			"title": "Storage and Labels",
-			"text": "Mix treats of one family in a jar, such as cookies, candies or berries; the top one comes out first"
+			"title": "Creative Compat",
+			"topic": "Storage and Labels",
+			"text": "$(li)Mix treats of one family in a jar, such as cookies, candies or berries; the top one comes out first"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_creativecompat:dye_item_frames_quivers_books_lunchboxes_and",
+			"title": "Creative Compat",
+			"topic": "Building and Music",
+			"text": "$(li)Dye item frames, quivers, books, lunchboxes and goggles any color in the crafting grid, mixing dyes as for leather"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_creativecompat:right_click_a_belt_sail_seat_toolbox_fridge",
+			"title": "Creative Compat",
+			"topic": "Building and Music",
+			"text": "$(li)Right-click a belt, sail, seat, toolbox, fridge, kitchen counter or smokestack with a dye to color it in place"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_creativecompat:blow_air_through_a_wet_sponge_next_to_soap",
+			"title": "Creative Compat",
+			"topic": "Building and Music",
+			"text": "$(li)Blow air through a wet sponge next to soap with a bellows or fan to wash dye off items and blocks"
 		}
 	]
 }

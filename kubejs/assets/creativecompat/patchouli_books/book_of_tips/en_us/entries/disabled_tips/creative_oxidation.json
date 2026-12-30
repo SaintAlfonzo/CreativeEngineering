@@ -7,20 +7,16 @@
 	"flag": "|tip_off_creativeengineering:a_copper_coating_spray_waxes_copper_and_an,tip_off_creativeengineering:weathered_and_oxidized_copper_cauldrons",
 	"pages": [
 		{
-			"type": "patchouli:empty",
-			"flag": "!mod:patchouli"
-		},
-		{
-			"type": "patchouli:text",
+			"type": "creativecompat:tip",
 			"flag": "tip_off_creativeengineering:a_copper_coating_spray_waxes_copper_and_an",
 			"title": "Switched off",
-			"text": "$(#a00)Off:$() A copper coating spray waxes copper and an oxidizer spray ages it; hold one in your off hand to treat blocks as you place them$(br2)Its switch: $(o)[oxidation] enabled$() in creativeoxidation-common.toml"
+			"text": "$(li)$(#a00)Off:$() A copper coating spray waxes copper and an oxidizer spray ages it; hold one in your off hand to treat blocks as you place them$(br)Its switch: $(o)[oxidation] enabled$() in creativeoxidation-common.toml"
 		},
 		{
-			"type": "patchouli:text",
+			"type": "creativecompat:tip",
 			"flag": "tip_off_creativeengineering:weathered_and_oxidized_copper_cauldrons",
 			"title": "Switched off",
-			"text": "$(#a00)Off:$() Weathered and oxidized copper cauldrons leak water and hold less; wax one to stop it$(br2)Its switch: $(o)[oxidation] enabled$() in creativeoxidation-common.toml"
+			"text": "$(li)$(#a00)Off:$() Weathered and oxidized copper cauldrons leak water and hold less; wax one to stop it$(br)Its switch: $(o)[oxidation] enabled$() in creativeoxidation-common.toml"
 		}
 	]
 }

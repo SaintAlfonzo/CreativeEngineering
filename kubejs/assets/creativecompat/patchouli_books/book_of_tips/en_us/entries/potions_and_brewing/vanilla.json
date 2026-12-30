@@ -7,92 +7,88 @@
 	"flag": "|tip_on_loading_tips:milk_removes_all_potion_effects,tip_on_loading_tips:potions_of_speed_make_you_run_faster,tip_on_loading_tips:potions_of_strength_increase_melee_damage,tip_on_loading_tips:potions_of_haste_speed_up_mining,tip_on_loading_tips:potions_of_invisibility_greatly_reduce_mob,tip_on_loading_tips:potions_of_night_vision_see_in_the_dark,tip_on_loading_tips:potions_of_fire_resistance_stop_lava_damage,tip_on_loading_tips:potions_of_water_breathing_are_for_diving,tip_on_loading_tips:lingering_potions_create_effect_clouds,tip_on_loading_tips:splash_potions_affect_multiple_entities,tip_on_loading_tips:beacons_require_a_pyramid_base,tip_on_loading_tips:suspicious_stew_gives_random_effects,tip_on_loading_tips:honey_bottles_remove_poison,tip_on_loading_tips:slow_falling_potions_are_made_using_phantom",
 	"pages": [
 		{
-			"type": "patchouli:empty",
-			"flag": "!mod:patchouli"
-		},
-		{
-			"type": "patchouli:text",
+			"type": "creativecompat:tip",
 			"flag": "tip_on_loading_tips:milk_removes_all_potion_effects",
 			"title": "Vanilla",
-			"text": "Milk removes all potion effects"
+			"text": "$(li)Milk removes all potion effects"
 		},
 		{
-			"type": "patchouli:text",
+			"type": "creativecompat:tip",
 			"flag": "tip_on_loading_tips:potions_of_speed_make_you_run_faster",
 			"title": "Vanilla",
-			"text": "Potions of Speed make you run faster"
+			"text": "$(li)Potions of Speed make you run faster"
 		},
 		{
-			"type": "patchouli:text",
+			"type": "creativecompat:tip",
 			"flag": "tip_on_loading_tips:potions_of_strength_increase_melee_damage",
 			"title": "Vanilla",
-			"text": "Potions of Strength increase melee damage"
+			"text": "$(li)Potions of Strength increase melee damage"
 		},
 		{
-			"type": "patchouli:text",
+			"type": "creativecompat:tip",
 			"flag": "tip_on_loading_tips:potions_of_haste_speed_up_mining",
 			"title": "Vanilla",
-			"text": "Potions of Haste speed up mining"
+			"text": "$(li)Potions of Haste speed up mining"
 		},
 		{
-			"type": "patchouli:text",
+			"type": "creativecompat:tip",
 			"flag": "tip_on_loading_tips:potions_of_invisibility_greatly_reduce_mob",
 			"title": "Vanilla",
-			"text": "Potions of Invisibility greatly reduce mob detection range, but remove armor for full effect!"
+			"text": "$(li)Potions of Invisibility greatly reduce mob detection range, but remove armor for full effect!"
 		},
 		{
-			"type": "patchouli:text",
+			"type": "creativecompat:tip",
 			"flag": "tip_on_loading_tips:potions_of_night_vision_see_in_the_dark",
 			"title": "Vanilla",
-			"text": "Potions of Night Vision let you see in the dark"
+			"text": "$(li)Potions of Night Vision let you see in the dark"
 		},
 		{
-			"type": "patchouli:text",
+			"type": "creativecompat:tip",
 			"flag": "tip_on_loading_tips:potions_of_fire_resistance_stop_lava_damage",
 			"title": "Vanilla",
-			"text": "Potions of Fire Resistance stop lava damage"
+			"text": "$(li)Potions of Fire Resistance stop lava damage"
 		},
 		{
-			"type": "patchouli:text",
+			"type": "creativecompat:tip",
 			"flag": "tip_on_loading_tips:potions_of_water_breathing_are_for_diving",
 			"title": "Vanilla",
-			"text": "Potions of Water Breathing let you breathe underwater"
+			"text": "$(li)Potions of Water Breathing let you breathe underwater"
 		},
 		{
-			"type": "patchouli:text",
+			"type": "creativecompat:tip",
 			"flag": "tip_on_loading_tips:lingering_potions_create_effect_clouds",
 			"title": "Vanilla",
-			"text": "Lingering potions create effect clouds"
+			"text": "$(li)Lingering potions create effect clouds"
 		},
 		{
-			"type": "patchouli:text",
+			"type": "creativecompat:tip",
 			"flag": "tip_on_loading_tips:splash_potions_affect_multiple_entities",
 			"title": "Vanilla",
-			"text": "Splash potions affect multiple entities"
+			"text": "$(li)Splash potions affect multiple entities"
 		},
 		{
-			"type": "patchouli:text",
+			"type": "creativecompat:tip",
 			"flag": "tip_on_loading_tips:beacons_require_a_pyramid_base",
 			"title": "Vanilla",
-			"text": "A beacon's pyramid size unlocks effects, a richer base block strengthens them, payment sets the range, glass colors the beam"
+			"text": "$(li)A beacon's pyramid size unlocks effects, a richer base block strengthens them, payment sets the range, glass colors the beam"
 		},
 		{
-			"type": "patchouli:text",
+			"type": "creativecompat:tip",
 			"flag": "tip_on_loading_tips:suspicious_stew_gives_random_effects",
 			"title": "Vanilla",
-			"text": "Suspicious stew gives one effect, set by the flower it was made with"
+			"text": "$(li)Suspicious stew gives one effect, set by the flower it was made with"
 		},
 		{
-			"type": "patchouli:text",
+			"type": "creativecompat:tip",
 			"flag": "tip_on_loading_tips:honey_bottles_remove_poison",
 			"title": "Vanilla",
-			"text": "Honey bottles remove poison"
+			"text": "$(li)Honey bottles remove poison"
 		},
 		{
-			"type": "patchouli:text",
+			"type": "creativecompat:tip",
 			"flag": "tip_on_loading_tips:slow_falling_potions_are_made_using_phantom",
 			"title": "Vanilla",
-			"text": "Slow Falling potions are made using phantom membranes"
+			"text": "$(li)Slow Falling potions are made using phantom membranes"
 		}
 	]
 }

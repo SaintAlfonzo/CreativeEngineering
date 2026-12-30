@@ -7,14 +7,10 @@
 	"flag": "tip_on_loading_tips:barrels_are_cheaper_than_chests",
 	"pages": [
 		{
-			"type": "patchouli:empty",
-			"flag": "!mod:patchouli"
-		},
-		{
-			"type": "patchouli:text",
+			"type": "creativecompat:tip",
 			"flag": "tip_on_loading_tips:barrels_are_cheaper_than_chests",
 			"title": "Vanilla",
-			"text": "Barrels cost less than chests and open with a block on top, but cannot join into a double chest"
+			"text": "$(li)Barrels cost less than chests and open with a block on top, but cannot join into a double chest"
 		}
 	]
 }

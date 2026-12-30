@@ -7,14 +7,11 @@
 	"flag": "tip_on_creativeworldgen:wrappist_geodes_grow_in_the_outer_end_the",
 	"pages": [
 		{
-			"type": "patchouli:empty",
-			"flag": "!mod:patchouli"
-		},
-		{
-			"type": "patchouli:text",
+			"type": "creativecompat:tip",
 			"flag": "tip_on_creativeworldgen:wrappist_geodes_grow_in_the_outer_end_the",
-			"title": "The End",
-			"text": "Wrappist geodes grow in the outer End; the shard brews into a potion of Long Reach"
+			"title": "Creative Worldgen",
+			"topic": "The End",
+			"text": "$(li)Wrappist geodes grow in the outer End; the shard brews into a potion of Long Reach"
 		}
 	]
 }

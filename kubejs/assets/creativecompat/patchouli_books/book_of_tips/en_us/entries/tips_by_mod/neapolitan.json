@@ -7,14 +7,11 @@
 	"flag": "tip_on_creativedelight:strawberries_grown_above_y_192_turn_white",
 	"pages": [
 		{
-			"type": "patchouli:empty",
-			"flag": "!mod:patchouli"
-		},
-		{
-			"type": "patchouli:text",
+			"type": "creativecompat:tip",
 			"flag": "tip_on_creativedelight:strawberries_grown_above_y_192_turn_white",
-			"title": "Farming and Plants",
-			"text": "Strawberries grown above y 192 turn white"
+			"title": "Neapolitan",
+			"topic": "Farming and Plants",
+			"text": "$(li)Strawberries grown above y 192 turn white"
 		}
 	]
 }

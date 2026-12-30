@@ -7,74 +7,70 @@
 	"flag": "|tip_on_creativeequipment:full_armor_sets_give_bonuses_diamond_gives,tip_on_creativeequipment:full_iron_copper_gold_or_rose_gold_armor,tip_on_creativeequipment:a_full_set_of_felsic_armor_gives_longer,tip_on_creativeequipment:a_full_set_of_echo_armor_gives_night,tip_on_creativeequipment:echo_tools_defend_too_a_hit_gives_the,tip_on_creativeequipment:better_shields_copper_to_dragon_block_more,tip_on_creativeequipment:torch_arrows_light_dark_spots_from_afar,tip_on_creativeequipment:seeker_arrows_home_in_drill_arrows_break_a,tip_on_creativeequipment:wandering_traders_sometimes_sell_arrows,tip_on_creativeequipment:rename_a_message_arrow_and_fire_it_your,tip_on_creativeequipment:copper_gear_you_wear_or_carry_can_poison",
 	"pages": [
 		{
-			"type": "patchouli:empty",
-			"flag": "!mod:patchouli"
-		},
-		{
-			"type": "patchouli:text",
+			"type": "creativecompat:tip",
 			"flag": "tip_on_creativeequipment:full_armor_sets_give_bonuses_diamond_gives",
 			"title": "Creative Equipment",
-			"text": "Full armor sets give bonuses: diamond gives Speed, gold gives Luck, netherite gives Fire Immunity"
+			"text": "$(li)Full armor sets give bonuses: diamond gives Speed, gold gives Luck, netherite gives Fire Immunity"
 		},
 		{
-			"type": "patchouli:text",
+			"type": "creativecompat:tip",
 			"flag": "tip_on_creativeequipment:full_iron_copper_gold_or_rose_gold_armor",
 			"title": "Creative Equipment",
-			"text": "Full iron, copper, gold or rose gold armor makes shocks hurt more, wooden armor makes fire hurt more; full Faraday armor blocks shocks"
+			"text": "$(li)Full iron, copper, gold or rose gold armor makes shocks hurt more, wooden armor makes fire hurt more; full Faraday armor blocks shocks"
 		},
 		{
-			"type": "patchouli:text",
+			"type": "creativecompat:tip",
 			"flag": "tip_on_creativeequipment:a_full_set_of_felsic_armor_gives_longer",
 			"title": "Creative Equipment",
-			"text": "A full set of felsic armor gives longer reach, higher jumps and resistance to magic damage"
+			"text": "$(li)A full set of felsic armor gives longer reach, higher jumps and resistance to magic damage"
 		},
 		{
-			"type": "patchouli:text",
+			"type": "creativecompat:tip",
 			"flag": "tip_on_creativeequipment:a_full_set_of_echo_armor_gives_night",
 			"title": "Creative Equipment",
-			"text": "A full set of echo armor gives Night Vision and keeps phantoms away"
+			"text": "$(li)A full set of echo armor gives Night Vision and keeps phantoms away"
 		},
 		{
-			"type": "patchouli:text",
+			"type": "creativecompat:tip",
 			"flag": "tip_on_creativeequipment:echo_tools_defend_too_a_hit_gives_the",
 			"title": "Creative Equipment",
-			"text": "Echo tools defend too: a hit gives the target Weakness II and Darkness for 5 seconds"
+			"text": "$(li)Echo tools defend too: a hit gives the target Weakness II and Darkness for 5 seconds"
 		},
 		{
-			"type": "patchouli:text",
+			"type": "creativecompat:tip",
 			"flag": "tip_on_creativeequipment:better_shields_copper_to_dragon_block_more",
 			"title": "Creative Equipment",
-			"text": "Better shields, copper to dragon, block more of each hit; echo, felsic and dragon ones also buff you; hold [Shift] for stats"
+			"text": "$(li)Better shields, copper to dragon, block more of each hit; echo, felsic and dragon ones also buff you; hold [Shift] for stats"
 		},
 		{
-			"type": "patchouli:text",
+			"type": "creativecompat:tip",
 			"flag": "tip_on_creativeequipment:torch_arrows_light_dark_spots_from_afar",
 			"title": "Creative Equipment",
-			"text": "Torch arrows light dark spots from afar; rope arrows hang a climbable rope where they land"
+			"text": "$(li)Torch arrows light dark spots from afar; rope arrows hang a climbable rope where they land"
 		},
 		{
-			"type": "patchouli:text",
+			"type": "creativecompat:tip",
 			"flag": "tip_on_creativeequipment:seeker_arrows_home_in_drill_arrows_break_a",
 			"title": "Creative Equipment",
-			"text": "Seeker arrows home in, drill arrows break a block, and teleportation arrows take you where they land"
+			"text": "$(li)Seeker arrows home in, drill arrows break a block, and teleportation arrows take you where they land"
 		},
 		{
-			"type": "patchouli:text",
+			"type": "creativecompat:tip",
 			"flag": "tip_on_creativeequipment:wandering_traders_sometimes_sell_arrows",
 			"title": "Creative Equipment",
-			"text": "Wandering traders sometimes sell arrows you can't craft, like ethereal and cupid arrows"
+			"text": "$(li)Wandering traders sometimes sell arrows you can't craft, like ethereal and cupid arrows"
 		},
 		{
-			"type": "patchouli:text",
+			"type": "creativecompat:tip",
 			"flag": "tip_on_creativeequipment:rename_a_message_arrow_and_fire_it_your",
 			"title": "Creative Equipment",
-			"text": "Rename a message arrow and fire it: your message shows wherever it lands"
+			"text": "$(li)Rename a message arrow and fire it: your message shows wherever it lands"
 		},
 		{
-			"type": "patchouli:text",
+			"type": "creativecompat:tip",
 			"flag": "tip_on_creativeequipment:copper_gear_you_wear_or_carry_can_poison",
 			"title": "Creative Equipment",
-			"text": "Copper gear you wear or carry can poison you once it is fully oxidized; wax it with honeycomb to stop that"
+			"text": "$(li)Copper gear you wear or carry can poison you once it is fully oxidized; wax it with honeycomb to stop that"
 		}
 	]
 }

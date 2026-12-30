@@ -7,44 +7,40 @@
 	"flag": "|tip_on_creativecompat:lay_gunpowder_as_a_fuse_trail_to_set_off_tnt,tip_on_creativecompat:cog_blocks_carry_analog_redstone_signals_in,tip_on_creativecompat:a_powered_gold_door_or_trapdoor_locks_as_it,tip_on_creativecompat:bellows_speed_up_furnaces_smokers_kilns_and,tip_on_creativecompat:push_a_flint_block_past_an_iron_block_with_a,tip_on_creativeengineering:power_a_speaker_block_with_redstone_to",
 	"pages": [
 		{
-			"type": "patchouli:empty",
-			"flag": "!mod:patchouli"
-		},
-		{
-			"type": "patchouli:text",
+			"type": "creativecompat:tip",
 			"flag": "tip_on_creativecompat:lay_gunpowder_as_a_fuse_trail_to_set_off_tnt",
 			"title": "Supplementaries",
-			"text": "Lay gunpowder as a fuse trail to set off TNT from a distance"
+			"text": "$(li)Lay gunpowder as a fuse trail to set off TNT from a distance"
 		},
 		{
-			"type": "patchouli:text",
+			"type": "creativecompat:tip",
 			"flag": "tip_on_creativecompat:cog_blocks_carry_analog_redstone_signals_in",
 			"title": "Supplementaries",
-			"text": "Cog blocks carry analog redstone signals in every direction, up and down too, one level weaker per block"
+			"text": "$(li)Cog blocks carry analog redstone signals in every direction, up and down too, one level weaker per block"
 		},
 		{
-			"type": "patchouli:text",
+			"type": "creativecompat:tip",
 			"flag": "tip_on_creativecompat:a_powered_gold_door_or_trapdoor_locks_as_it",
 			"title": "Supplementaries",
-			"text": "A powered gold door or trapdoor locks as it is, open or closed: no hand can move it"
+			"text": "$(li)A powered gold door or trapdoor locks as it is, open or closed: no hand can move it"
 		},
 		{
-			"type": "patchouli:text",
+			"type": "creativecompat:tip",
 			"flag": "tip_on_creativecompat:bellows_speed_up_furnaces_smokers_kilns_and",
 			"title": "Supplementaries",
-			"text": "Bellows speed up furnaces, smokers, kilns and campfires; press them by hand, by jumping on them or with redstone"
+			"text": "$(li)Bellows speed up furnaces, smokers, kilns and campfires; press them by hand, by jumping on them or with redstone"
 		},
 		{
-			"type": "patchouli:text",
+			"type": "creativecompat:tip",
 			"flag": "tip_on_creativecompat:push_a_flint_block_past_an_iron_block_with_a",
 			"title": "Supplementaries",
-			"text": "Push a flint block past an iron block with a piston to strike fire"
+			"text": "$(li)Push a flint block past an iron block with a piston to strike fire"
 		},
 		{
-			"type": "patchouli:text",
+			"type": "creativecompat:tip",
 			"flag": "tip_on_creativeengineering:power_a_speaker_block_with_redstone_to",
 			"title": "Supplementaries",
-			"text": "Power a speaker block with redstone to send your text as chat, a status or title message, or narration"
+			"text": "$(li)Power a speaker block with redstone to send your text as chat, a status or title message, or narration"
 		}
 	]
 }

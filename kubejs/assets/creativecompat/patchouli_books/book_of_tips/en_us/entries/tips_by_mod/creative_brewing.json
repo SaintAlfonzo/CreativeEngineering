@@ -7,80 +7,88 @@
 	"flag": "|tip_on_creativebrewing:hot_or_cold_blocks_warm_or_cool_a_keg_it,tip_on_creativebrewing:an_intoxicating_drink_makes_you_tipsy_or,tip_on_creativebrewing:wine_ages_faster_in_dark_cold_storage_and,tip_on_creativebrewing:wine_bottles_come_in_three_sizes_and_each,tip_on_creativebrewing:mash_apples_in_the_apple_press_then_add_a,tip_on_creativebrewing:a_cask_takes_one_kind_of_juice_at_a_time,tip_on_creativebrewing:plant_grape_seeds_on_a_grapevine_stem_and,tip_on_creativebrewing:potions_also_come_by_the_bucket_as_plain,tip_on_creativebrewing:dread_nog_raises_your_bad_omen_level_so,tip_on_creativebrewing:chorus_wine_takes_you_somewhere_unexpected,tip_on_creativebrewing:plant_hops_on_the_side_of_a_log_or_on_a,tip_on_creativebrewing:brew_mint_leaves_into_a_mundane_potion_for",
 	"pages": [
 		{
-			"type": "patchouli:empty",
-			"flag": "!mod:patchouli"
-		},
-		{
-			"type": "patchouli:text",
+			"type": "creativecompat:tip",
 			"flag": "tip_on_creativebrewing:hot_or_cold_blocks_warm_or_cool_a_keg_it",
-			"title": "Potions and Brewing",
-			"text": "Hot or cold blocks warm or cool a keg; it ferments only at its recipe's temperature, and pipes drain it only once done"
+			"title": "Creative Brewing",
+			"topic": "Potions and Brewing",
+			"text": "$(li)Hot or cold blocks warm or cool a keg; it ferments only at its recipe's temperature, and pipes drain it only once done"
 		},
 		{
-			"type": "patchouli:text",
+			"type": "creativecompat:tip",
 			"flag": "tip_on_creativebrewing:an_intoxicating_drink_makes_you_tipsy_or",
-			"title": "Potions and Brewing",
-			"text": "An Intoxicating Drink makes you tipsy or nauseous, and food gives no saturation while it lasts"
+			"title": "Creative Brewing",
+			"topic": "Potions and Brewing",
+			"text": "$(li)An Intoxicating Drink makes you tipsy or nauseous, and food gives no saturation while it lasts"
 		},
 		{
-			"type": "patchouli:text",
+			"type": "creativecompat:tip",
 			"flag": "tip_on_creativebrewing:wine_ages_faster_in_dark_cold_storage_and",
-			"title": "Potions and Brewing",
-			"text": "Wine ages faster in dark, cold storage and slower in warm spots"
+			"title": "Creative Brewing",
+			"topic": "Potions and Brewing",
+			"text": "$(li)Wine ages faster in dark, cold storage and slower in warm spots"
 		},
 		{
-			"type": "patchouli:text",
+			"type": "creativecompat:tip",
 			"flag": "tip_on_creativebrewing:wine_bottles_come_in_three_sizes_and_each",
-			"title": "Potions and Brewing",
-			"text": "Wine bottles come in three sizes, and each size fits only certain racks"
+			"title": "Creative Brewing",
+			"topic": "Potions and Brewing",
+			"text": "$(li)Wine bottles come in three sizes, and each size fits only certain racks"
 		},
 		{
-			"type": "patchouli:text",
+			"type": "creativecompat:tip",
 			"flag": "tip_on_creativebrewing:mash_apples_in_the_apple_press_then_add_a",
-			"title": "Potions and Brewing",
-			"text": "Mash apples in the apple press, then add a wine bottle to make apple juice"
+			"title": "Creative Brewing",
+			"topic": "Potions and Brewing",
+			"text": "$(li)Mash apples in the apple press, then add a wine bottle to make apple juice"
 		},
 		{
-			"type": "patchouli:text",
+			"type": "creativecompat:tip",
 			"flag": "tip_on_creativebrewing:a_cask_takes_one_kind_of_juice_at_a_time",
-			"title": "Potions and Brewing",
-			"text": "A cask takes one kind of juice at a time; [$(k:key.sneak)] + right-click it empty-handed to pour the juice out"
+			"title": "Creative Brewing",
+			"topic": "Potions and Brewing",
+			"text": "$(li)A cask takes one kind of juice at a time; [$(k:key.sneak)] + right-click it empty-handed to pour the juice out"
 		},
 		{
-			"type": "patchouli:text",
+			"type": "creativecompat:tip",
 			"flag": "tip_on_creativebrewing:plant_grape_seeds_on_a_grapevine_stem_and",
-			"title": "Potions and Brewing",
-			"text": "Plant grape seeds on a grapevine stem and jungle grape seeds on a lattice; shears give the seed back, breaking the plant loses it"
+			"title": "Creative Brewing",
+			"topic": "Potions and Brewing",
+			"text": "$(li)Plant grape seeds on a grapevine stem and jungle grape seeds on a lattice; shears give the seed back, breaking the plant loses it"
 		},
 		{
-			"type": "patchouli:text",
+			"type": "creativecompat:tip",
 			"flag": "tip_on_creativebrewing:potions_also_come_by_the_bucket_as_plain",
-			"title": "Potions and Brewing",
-			"text": "Potions also come by the bucket, as plain, splash and lingering"
+			"title": "Creative Brewing",
+			"topic": "Potions and Brewing",
+			"text": "$(li)Potions also come by the bucket, as plain, splash and lingering"
 		},
 		{
-			"type": "patchouli:text",
+			"type": "creativecompat:tip",
 			"flag": "tip_on_creativebrewing:dread_nog_raises_your_bad_omen_level_so",
-			"title": "Potions and Brewing",
-			"text": "Dread nog raises your Bad Omen level, so expect a bigger raid"
+			"title": "Creative Brewing",
+			"topic": "Potions and Brewing",
+			"text": "$(li)Dread nog raises your Bad Omen level, so expect a bigger raid"
 		},
 		{
-			"type": "patchouli:text",
+			"type": "creativecompat:tip",
 			"flag": "tip_on_creativebrewing:chorus_wine_takes_you_somewhere_unexpected",
-			"title": "Potions and Brewing",
-			"text": "Chorus wine takes you somewhere unexpected"
+			"title": "Creative Brewing",
+			"topic": "Potions and Brewing",
+			"text": "$(li)Chorus wine takes you somewhere unexpected"
 		},
 		{
-			"type": "patchouli:text",
+			"type": "creativecompat:tip",
 			"flag": "tip_on_creativebrewing:plant_hops_on_the_side_of_a_log_or_on_a",
-			"title": "Potions and Brewing",
-			"text": "Plant hops on the side of a log or on a lattice, not on farmland; pick ripe vines with a right-click"
+			"title": "Creative Brewing",
+			"topic": "Potions and Brewing",
+			"text": "$(li)Plant hops on the side of a log or on a lattice, not on farmland; pick ripe vines with a right-click"
 		},
 		{
-			"type": "patchouli:text",
+			"type": "creativecompat:tip",
 			"flag": "tip_on_creativebrewing:brew_mint_leaves_into_a_mundane_potion_for",
-			"title": "Potions and Brewing",
-			"text": "Brew mint leaves into a mundane potion for Frost Immunity: no freezing and a body that stays warm enough"
+			"title": "Creative Brewing",
+			"topic": "Potions and Brewing",
+			"text": "$(li)Brew mint leaves into a mundane potion for Frost Immunity: no freezing and a body that stays warm enough"
 		}
 	]
 }

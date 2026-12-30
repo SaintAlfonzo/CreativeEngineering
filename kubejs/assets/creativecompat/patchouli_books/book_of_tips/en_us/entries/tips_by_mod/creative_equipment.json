@@ -4,179 +4,203 @@
 	"category": "creativecompat:tips_by_mod",
 	"sortnum": 1,
 	"read_by_default": true,
-	"flag": "|tip_on_creativeequipment:full_armor_sets_give_bonuses_diamond_gives,tip_on_creativeequipment:full_iron_copper_gold_or_rose_gold_armor,tip_on_creativeequipment:a_full_set_of_felsic_armor_gives_longer,tip_on_creativeequipment:full_dragon_armor_stacks_resistances,tip_on_creativeequipment:dragon_horse_armor_gives_your_horse,tip_on_creativeequipment:felsic_gear_can_be_bound_to_dragon_scale,tip_on_creativeequipment:each_dragon_tool_has_its_own_effect_the,tip_on_creativeequipment:a_hit_from_a_dragon_shovel_leaves_the,tip_on_creativeequipment:holding_a_dragon_bow_turns_you_invisible,tip_on_creativeequipment:a_dragon_hoe_can_refund_the_bone_meal_held,tip_on_creativeequipment:a_full_set_of_echo_armor_gives_night,tip_on_creativeequipment:echo_tools_defend_too_a_hit_gives_the,tip_on_creativeequipment:better_shields_copper_to_dragon_block_more,tip_on_creativeequipment:wear_a_stepstool_stand_still_and_hold,tip_on_creativeequipment:use_an_air_brake_to_slow_down_while,tip_on_creativeequipment:craft_an_elytra_with_a_dragon_scale_to_get,tip_on_creativeequipment:torch_arrows_light_dark_spots_from_afar,tip_on_creativeequipment:seeker_arrows_home_in_drill_arrows_break_a,tip_on_creativeequipment:wandering_traders_sometimes_sell_arrows,tip_on_creativeequipment:rename_a_message_arrow_and_fire_it_your,tip_on_creativeequipment:a_dragon_anvil_never_breaks_from_use,tip_on_creativeequipment:craft_an_elytra_with_dyes_or_a_banner_to,tip_on_creativeequipment:copper_gear_you_wear_or_carry_can_poison,tip_on_creativeequipment:use_a_glass_bottle_underwater_for_a_breath,tip_on_creativeequipment:dragon_gear_slowly_repairs_itself,tip_on_creativetips:grindstone_repair,tip_on_creativetips:grindstone_repair_material,tip_on_creativetips:grindstone_repair_deployer",
+	"flag": "|tip_on_creativeequipment:wear_a_stepstool_stand_still_and_hold,tip_on_creativeequipment:use_an_air_brake_to_slow_down_while,tip_on_creativeequipment:craft_an_elytra_with_dyes_or_a_banner_to,tip_on_creativeequipment:use_a_glass_bottle_underwater_for_a_breath,tip_on_creativeequipment:full_armor_sets_give_bonuses_diamond_gives,tip_on_creativeequipment:full_iron_copper_gold_or_rose_gold_armor,tip_on_creativeequipment:a_full_set_of_felsic_armor_gives_longer,tip_on_creativeequipment:a_full_set_of_echo_armor_gives_night,tip_on_creativeequipment:echo_tools_defend_too_a_hit_gives_the,tip_on_creativeequipment:better_shields_copper_to_dragon_block_more,tip_on_creativeequipment:torch_arrows_light_dark_spots_from_afar,tip_on_creativeequipment:seeker_arrows_home_in_drill_arrows_break_a,tip_on_creativeequipment:wandering_traders_sometimes_sell_arrows,tip_on_creativeequipment:rename_a_message_arrow_and_fire_it_your,tip_on_creativeequipment:copper_gear_you_wear_or_carry_can_poison,tip_on_creativetips:grindstone_repair,tip_on_creativetips:grindstone_repair_material,tip_on_creativetips:grindstone_repair_deployer,tip_on_creativeequipment:full_dragon_armor_stacks_resistances,tip_on_creativeequipment:dragon_horse_armor_gives_your_horse,tip_on_creativeequipment:felsic_gear_can_be_bound_to_dragon_scale,tip_on_creativeequipment:each_dragon_tool_has_its_own_effect_the,tip_on_creativeequipment:a_hit_from_a_dragon_shovel_leaves_the,tip_on_creativeequipment:holding_a_dragon_bow_turns_you_invisible,tip_on_creativeequipment:a_dragon_hoe_can_refund_the_bone_meal_held,tip_on_creativeequipment:craft_an_elytra_with_a_dragon_scale_to_get,tip_on_creativeequipment:a_dragon_anvil_never_breaks_from_use,tip_on_creativeequipment:dragon_gear_slowly_repairs_itself",
 	"pages": [
 		{
-			"type": "patchouli:empty",
-			"flag": "!mod:patchouli"
-		},
-		{
-			"type": "patchouli:text",
-			"flag": "tip_on_creativeequipment:full_armor_sets_give_bonuses_diamond_gives",
-			"title": "Combat and Armor",
-			"text": "Full armor sets give bonuses: diamond gives Speed, gold gives Luck, netherite gives Fire Immunity"
-		},
-		{
-			"type": "patchouli:text",
-			"flag": "tip_on_creativeequipment:full_iron_copper_gold_or_rose_gold_armor",
-			"title": "Combat and Armor",
-			"text": "Full iron, copper, gold or rose gold armor makes shocks hurt more, wooden armor makes fire hurt more; full Faraday armor blocks shocks"
-		},
-		{
-			"type": "patchouli:text",
-			"flag": "tip_on_creativeequipment:a_full_set_of_felsic_armor_gives_longer",
-			"title": "Combat and Armor",
-			"text": "A full set of felsic armor gives longer reach, higher jumps and resistance to magic damage"
-		},
-		{
-			"type": "patchouli:text",
-			"flag": "tip_on_creativeequipment:full_dragon_armor_stacks_resistances",
-			"title": "The End",
-			"text": "Full dragon armor stacks resistances, removes fall damage and extends your reach"
-		},
-		{
-			"type": "patchouli:text",
-			"flag": "tip_on_creativeequipment:dragon_horse_armor_gives_your_horse",
-			"title": "The End",
-			"text": "Dragon horse armor gives your horse Regeneration, extra health and Resistance"
-		},
-		{
-			"type": "patchouli:text",
-			"flag": "tip_on_creativeequipment:felsic_gear_can_be_bound_to_dragon_scale",
-			"title": "The End",
-			"text": "Felsic gear can be bound to dragon scale to upgrade it into dragon gear"
-		},
-		{
-			"type": "patchouli:text",
-			"flag": "tip_on_creativeequipment:each_dragon_tool_has_its_own_effect_the",
-			"title": "The End",
-			"text": "Each dragon tool has its own effect: the sword drains life from kills and the axe makes targets float"
-		},
-		{
-			"type": "patchouli:text",
-			"flag": "tip_on_creativeequipment:a_hit_from_a_dragon_shovel_leaves_the",
-			"title": "The End",
-			"text": "A hit from a dragon shovel leaves the target disoriented and confused"
-		},
-		{
-			"type": "patchouli:text",
-			"flag": "tip_on_creativeequipment:holding_a_dragon_bow_turns_you_invisible",
-			"title": "The End",
-			"text": "Holding a dragon bow turns you invisible; its arrows slow targets and make them glow"
-		},
-		{
-			"type": "patchouli:text",
-			"flag": "tip_on_creativeequipment:a_dragon_hoe_can_refund_the_bone_meal_held",
-			"title": "The End",
-			"text": "A dragon hoe can refund the bone meal held in your off hand"
-		},
-		{
-			"type": "patchouli:text",
-			"flag": "tip_on_creativeequipment:a_full_set_of_echo_armor_gives_night",
-			"title": "Combat and Armor",
-			"text": "A full set of echo armor gives Night Vision and keeps phantoms away"
-		},
-		{
-			"type": "patchouli:text",
-			"flag": "tip_on_creativeequipment:echo_tools_defend_too_a_hit_gives_the",
-			"title": "Combat and Armor",
-			"text": "Echo tools defend too: a hit gives the target Weakness II and Darkness for 5 seconds"
-		},
-		{
-			"type": "patchouli:text",
-			"flag": "tip_on_creativeequipment:better_shields_copper_to_dragon_block_more",
-			"title": "Combat and Armor",
-			"text": "Better shields, copper to dragon, block more of each hit; echo, felsic and dragon ones also buff you; hold [Shift] for stats"
-		},
-		{
-			"type": "patchouli:text",
+			"type": "creativecompat:tip",
 			"flag": "tip_on_creativeequipment:wear_a_stepstool_stand_still_and_hold",
-			"title": "Travel and Maps",
-			"text": "Wear a stepstool, stand still and hold [$(k:key.sprint) + $(k:key.jump)] to step up onto it"
+			"title": "Creative Equipment",
+			"topic": "Travel and Maps",
+			"text": "$(li)Wear a stepstool, stand still and hold [$(k:key.sprint) + $(k:key.jump)] to step up onto it"
 		},
 		{
-			"type": "patchouli:text",
+			"type": "creativecompat:tip",
 			"flag": "tip_on_creativeequipment:use_an_air_brake_to_slow_down_while",
-			"title": "Travel and Maps",
-			"text": "Use an air brake to slow down while gliding; go too slow and you stall"
+			"title": "Creative Equipment",
+			"topic": "Travel and Maps",
+			"text": "$(li)Use an air brake to slow down while gliding; go too slow and you stall"
 		},
 		{
-			"type": "patchouli:text",
-			"flag": "tip_on_creativeequipment:craft_an_elytra_with_a_dragon_scale_to_get",
-			"title": "The End",
-			"text": "Craft an elytra with a dragon scale to get a second elytra. The Ender Dragon drops the scales"
-		},
-		{
-			"type": "patchouli:text",
-			"flag": "tip_on_creativeequipment:torch_arrows_light_dark_spots_from_afar",
-			"title": "Combat and Armor",
-			"text": "Torch arrows light dark spots from afar; rope arrows hang a climbable rope where they land"
-		},
-		{
-			"type": "patchouli:text",
-			"flag": "tip_on_creativeequipment:seeker_arrows_home_in_drill_arrows_break_a",
-			"title": "Combat and Armor",
-			"text": "Seeker arrows home in, drill arrows break a block, and teleportation arrows take you where they land"
-		},
-		{
-			"type": "patchouli:text",
-			"flag": "tip_on_creativeequipment:wandering_traders_sometimes_sell_arrows",
-			"title": "Combat and Armor",
-			"text": "Wandering traders sometimes sell arrows you can't craft, like ethereal and cupid arrows"
-		},
-		{
-			"type": "patchouli:text",
-			"flag": "tip_on_creativeequipment:rename_a_message_arrow_and_fire_it_your",
-			"title": "Combat and Armor",
-			"text": "Rename a message arrow and fire it: your message shows wherever it lands"
-		},
-		{
-			"type": "patchouli:text",
-			"flag": "tip_on_creativeequipment:a_dragon_anvil_never_breaks_from_use",
-			"title": "The End",
-			"text": "A dragon anvil never breaks from use"
-		},
-		{
-			"type": "patchouli:text",
+			"type": "creativecompat:tip",
 			"flag": "tip_on_creativeequipment:craft_an_elytra_with_dyes_or_a_banner_to",
-			"title": "Travel and Maps",
-			"text": "Craft an elytra with dyes or a banner to style it; the wings can be split and styled one at a time"
+			"title": "Creative Equipment",
+			"topic": "Travel and Maps",
+			"text": "$(li)Craft an elytra with dyes or a banner to style it; the wings can be split and styled one at a time"
 		},
 		{
-			"type": "patchouli:text",
-			"flag": "tip_on_creativeequipment:copper_gear_you_wear_or_carry_can_poison",
-			"title": "Combat and Armor",
-			"text": "Copper gear you wear or carry can poison you once it is fully oxidized; wax it with honeycomb to stop that"
-		},
-		{
-			"type": "patchouli:text",
+			"type": "creativecompat:tip",
 			"flag": "tip_on_creativeequipment:use_a_glass_bottle_underwater_for_a_breath",
-			"title": "Caves and Oceans",
-			"text": "Use a glass bottle underwater for a breath of air"
+			"title": "Creative Equipment",
+			"topic": "Caves and Oceans",
+			"text": "$(li)Use a glass bottle underwater for a breath of air"
 		},
 		{
-			"type": "patchouli:text",
-			"flag": "tip_on_creativeequipment:dragon_gear_slowly_repairs_itself",
-			"title": "The End",
-			"text": "Dragon gear slowly repairs itself"
+			"type": "creativecompat:tip",
+			"flag": "tip_on_creativeequipment:full_armor_sets_give_bonuses_diamond_gives",
+			"title": "Creative Equipment",
+			"topic": "Combat and Armor",
+			"text": "$(li)Full armor sets give bonuses: diamond gives Speed, gold gives Luck, netherite gives Fire Immunity"
 		},
 		{
-			"type": "patchouli:text",
+			"type": "creativecompat:tip",
+			"flag": "tip_on_creativeequipment:full_iron_copper_gold_or_rose_gold_armor",
+			"title": "Creative Equipment",
+			"topic": "Combat and Armor",
+			"text": "$(li)Full iron, copper, gold or rose gold armor makes shocks hurt more, wooden armor makes fire hurt more; full Faraday armor blocks shocks"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_creativeequipment:a_full_set_of_felsic_armor_gives_longer",
+			"title": "Creative Equipment",
+			"topic": "Combat and Armor",
+			"text": "$(li)A full set of felsic armor gives longer reach, higher jumps and resistance to magic damage"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_creativeequipment:a_full_set_of_echo_armor_gives_night",
+			"title": "Creative Equipment",
+			"topic": "Combat and Armor",
+			"text": "$(li)A full set of echo armor gives Night Vision and keeps phantoms away"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_creativeequipment:echo_tools_defend_too_a_hit_gives_the",
+			"title": "Creative Equipment",
+			"topic": "Combat and Armor",
+			"text": "$(li)Echo tools defend too: a hit gives the target Weakness II and Darkness for 5 seconds"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_creativeequipment:better_shields_copper_to_dragon_block_more",
+			"title": "Creative Equipment",
+			"topic": "Combat and Armor",
+			"text": "$(li)Better shields, copper to dragon, block more of each hit; echo, felsic and dragon ones also buff you; hold [Shift] for stats"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_creativeequipment:torch_arrows_light_dark_spots_from_afar",
+			"title": "Creative Equipment",
+			"topic": "Combat and Armor",
+			"text": "$(li)Torch arrows light dark spots from afar; rope arrows hang a climbable rope where they land"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_creativeequipment:seeker_arrows_home_in_drill_arrows_break_a",
+			"title": "Creative Equipment",
+			"topic": "Combat and Armor",
+			"text": "$(li)Seeker arrows home in, drill arrows break a block, and teleportation arrows take you where they land"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_creativeequipment:wandering_traders_sometimes_sell_arrows",
+			"title": "Creative Equipment",
+			"topic": "Combat and Armor",
+			"text": "$(li)Wandering traders sometimes sell arrows you can't craft, like ethereal and cupid arrows"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_creativeequipment:rename_a_message_arrow_and_fire_it_your",
+			"title": "Creative Equipment",
+			"topic": "Combat and Armor",
+			"text": "$(li)Rename a message arrow and fire it: your message shows wherever it lands"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_creativeequipment:copper_gear_you_wear_or_carry_can_poison",
+			"title": "Creative Equipment",
+			"topic": "Combat and Armor",
+			"text": "$(li)Copper gear you wear or carry can poison you once it is fully oxidized; wax it with honeycomb to stop that"
+		},
+		{
+			"type": "creativecompat:tip",
 			"flag": "tip_on_creativetips:grindstone_repair",
-			"title": "Tools and Magic",
-			"text": "Sneak and right-click a grindstone with a worn metal sword or axe to repair it for free, up to a third"
+			"title": "Creative Equipment",
+			"topic": "Tools and Magic",
+			"text": "$(li)Sneak and right-click a grindstone with a worn metal sword or axe to repair it for free, up to a third"
 		},
 		{
-			"type": "patchouli:text",
+			"type": "creativecompat:tip",
 			"flag": "tip_on_creativetips:grindstone_repair_material",
-			"title": "Tools and Magic",
-			"text": "With its ingot in the other hand, a grindstone repairs a metal sword or axe up to two thirds; grind enchantments off first"
+			"title": "Creative Equipment",
+			"topic": "Tools and Magic",
+			"text": "$(li)With its ingot in the other hand, a grindstone repairs a metal sword or axe up to two thirds; grind enchantments off first"
 		},
 		{
-			"type": "patchouli:text",
+			"type": "creativecompat:tip",
 			"flag": "tip_on_creativetips:grindstone_repair_deployer",
-			"title": "Tools and Magic",
-			"text": "A deployer using a worn metal sword or axe on a grindstone repairs it for free, up to a third"
+			"title": "Creative Equipment",
+			"topic": "Tools and Magic",
+			"text": "$(li)A deployer using a worn metal sword or axe on a grindstone repairs it for free, up to a third"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_creativeequipment:full_dragon_armor_stacks_resistances",
+			"title": "Creative Equipment",
+			"topic": "The End",
+			"text": "$(li)Full dragon armor stacks resistances, removes fall damage and extends your reach"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_creativeequipment:dragon_horse_armor_gives_your_horse",
+			"title": "Creative Equipment",
+			"topic": "The End",
+			"text": "$(li)Dragon horse armor gives your horse Regeneration, extra health and Resistance"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_creativeequipment:felsic_gear_can_be_bound_to_dragon_scale",
+			"title": "Creative Equipment",
+			"topic": "The End",
+			"text": "$(li)Felsic gear can be bound to dragon scale to upgrade it into dragon gear"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_creativeequipment:each_dragon_tool_has_its_own_effect_the",
+			"title": "Creative Equipment",
+			"topic": "The End",
+			"text": "$(li)Each dragon tool has its own effect: the sword drains life from kills and the axe makes targets float"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_creativeequipment:a_hit_from_a_dragon_shovel_leaves_the",
+			"title": "Creative Equipment",
+			"topic": "The End",
+			"text": "$(li)A hit from a dragon shovel leaves the target disoriented and confused"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_creativeequipment:holding_a_dragon_bow_turns_you_invisible",
+			"title": "Creative Equipment",
+			"topic": "The End",
+			"text": "$(li)Holding a dragon bow turns you invisible; its arrows slow targets and make them glow"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_creativeequipment:a_dragon_hoe_can_refund_the_bone_meal_held",
+			"title": "Creative Equipment",
+			"topic": "The End",
+			"text": "$(li)A dragon hoe can refund the bone meal held in your off hand"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_creativeequipment:craft_an_elytra_with_a_dragon_scale_to_get",
+			"title": "Creative Equipment",
+			"topic": "The End",
+			"text": "$(li)Craft an elytra with a dragon scale to get a second elytra. The Ender Dragon drops the scales"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_creativeequipment:a_dragon_anvil_never_breaks_from_use",
+			"title": "Creative Equipment",
+			"topic": "The End",
+			"text": "$(li)A dragon anvil never breaks from use"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_creativeequipment:dragon_gear_slowly_repairs_itself",
+			"title": "Creative Equipment",
+			"topic": "The End",
+			"text": "$(li)Dragon gear slowly repairs itself"
 		}
 	]
 }

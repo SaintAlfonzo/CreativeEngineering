@@ -7,26 +7,25 @@
 	"flag": "|tip_on_creativeframes:tool_guide,tip_on_creativeframes:second_piece,tip_on_creativeframes:schematics_keep_the_block_inside",
 	"pages": [
 		{
-			"type": "patchouli:empty",
-			"flag": "!mod:patchouli"
-		},
-		{
-			"type": "patchouli:text",
+			"type": "creativecompat:tip",
 			"flag": "tip_on_creativeframes:tool_guide",
-			"title": "Building and Music",
-			"text": "Framed blocks: the Create wrench turns them, the Engineer's Hammer empties them, the Engineer's Screwdriver turns the texture"
+			"title": "Creative Frames",
+			"topic": "Building and Music",
+			"text": "$(li)Framed blocks: the Create wrench turns them, the Engineer's Hammer empties them, the Engineer's Screwdriver turns the texture"
 		},
 		{
-			"type": "patchouli:text",
+			"type": "creativecompat:tip",
 			"flag": "tip_on_creativeframes:second_piece",
-			"title": "Building and Music",
-			"text": "Place a second framed slab, step or slope into the free part of the first to keep two different blocks in one space"
+			"title": "Creative Frames",
+			"topic": "Building and Music",
+			"text": "$(li)Place a second framed slab, step or slope into the free part of the first to keep two different blocks in one space"
 		},
 		{
-			"type": "patchouli:text",
+			"type": "creativecompat:tip",
 			"flag": "tip_on_creativeframes:schematics_keep_the_block_inside",
-			"title": "Building and Music",
-			"text": "Create schematics keep the block inside framed blocks and list it with the materials"
+			"title": "Creative Frames",
+			"topic": "Building and Music",
+			"text": "$(li)Create schematics keep the block inside framed blocks and list it with the materials"
 		}
 	]
 }

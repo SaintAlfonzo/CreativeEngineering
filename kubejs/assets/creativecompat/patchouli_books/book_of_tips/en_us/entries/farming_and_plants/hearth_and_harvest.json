@@ -7,26 +7,22 @@
 	"flag": "|tip_on_creativedelight:a_field_sprinkler_waters_farmland_within_7,tip_on_creativedelight:crows_eat_crops_and_steal_shiny_items_a,tip_on_creativedelight:put_a_tree_tapper_on_a_spruce_birch_or_dark",
 	"pages": [
 		{
-			"type": "patchouli:empty",
-			"flag": "!mod:patchouli"
-		},
-		{
-			"type": "patchouli:text",
+			"type": "creativecompat:tip",
 			"flag": "tip_on_creativedelight:a_field_sprinkler_waters_farmland_within_7",
 			"title": "Hearth and Harvest",
-			"text": "A field sprinkler waters farmland within 7 blocks and puts out fires; next to a water source it never runs dry"
+			"text": "$(li)A field sprinkler waters farmland within 7 blocks and puts out fires; next to a water source it never runs dry"
 		},
 		{
-			"type": "patchouli:text",
+			"type": "creativecompat:tip",
 			"flag": "tip_on_creativedelight:crows_eat_crops_and_steal_shiny_items_a",
 			"title": "Hearth and Harvest",
-			"text": "Crows eat crops and steal shiny items; a scarecrow, carved pumpkin or jack o'lantern keeps them 6 blocks away"
+			"text": "$(li)Crows eat crops and steal shiny items; a scarecrow, carved pumpkin or jack o'lantern keeps them 6 blocks away"
 		},
 		{
-			"type": "patchouli:text",
+			"type": "creativecompat:tip",
 			"flag": "tip_on_creativedelight:put_a_tree_tapper_on_a_spruce_birch_or_dark",
 			"title": "Hearth and Harvest",
-			"text": "Put a tree tapper on a spruce, birch or dark oak log to collect sap, and boil it into syrup in a cauldron"
+			"text": "$(li)Put a tree tapper on a spruce, birch or dark oak log to collect sap, and boil it into syrup in a cauldron"
 		}
 	]
 }

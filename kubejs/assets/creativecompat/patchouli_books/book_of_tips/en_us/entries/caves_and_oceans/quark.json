@@ -7,14 +7,10 @@
 	"flag": "tip_on_creativecompat:you_can_place_a_sponge_straight_onto_water",
 	"pages": [
 		{
-			"type": "patchouli:empty",
-			"flag": "!mod:patchouli"
-		},
-		{
-			"type": "patchouli:text",
+			"type": "creativecompat:tip",
 			"flag": "tip_on_creativecompat:you_can_place_a_sponge_straight_onto_water",
 			"title": "Quark",
-			"text": "You can place a sponge straight onto water"
+			"text": "$(li)You can place a sponge straight onto water"
 		}
 	]
 }

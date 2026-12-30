@@ -7,14 +7,10 @@
 	"flag": "tip_on_creativecompat:stack_up_to_8_pancakes_and_top_them_with",
 	"pages": [
 		{
-			"type": "patchouli:empty",
-			"flag": "!mod:patchouli"
-		},
-		{
-			"type": "patchouli:text",
+			"type": "creativecompat:tip",
 			"flag": "tip_on_creativecompat:stack_up_to_8_pancakes_and_top_them_with",
 			"title": "Supplementaries",
-			"text": "Stack up to 8 pancakes and top them with honey or chocolate"
+			"text": "$(li)Stack up to 8 pancakes and top them with honey or chocolate"
 		}
 	]
 }

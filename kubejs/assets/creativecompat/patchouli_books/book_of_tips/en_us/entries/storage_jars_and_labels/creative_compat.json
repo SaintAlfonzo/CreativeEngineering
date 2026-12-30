@@ -7,14 +7,10 @@
 	"flag": "tip_on_creativecompat:mix_treats_of_one_family_in_a_jar_such_as",
 	"pages": [
 		{
-			"type": "patchouli:empty",
-			"flag": "!mod:patchouli"
-		},
-		{
-			"type": "patchouli:text",
+			"type": "creativecompat:tip",
 			"flag": "tip_on_creativecompat:mix_treats_of_one_family_in_a_jar_such_as",
 			"title": "Creative Compat",
-			"text": "Mix treats of one family in a jar, such as cookies, candies or berries; the top one comes out first"
+			"text": "$(li)Mix treats of one family in a jar, such as cookies, candies or berries; the top one comes out first"
 		}
 	]
 }

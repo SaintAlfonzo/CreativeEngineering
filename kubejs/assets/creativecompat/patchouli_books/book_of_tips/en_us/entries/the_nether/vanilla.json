@@ -7,158 +7,154 @@
 	"flag": "|tip_on_loading_tips:blazes_are_weak_to_snowballs,tip_on_loading_tips:soul_sand_slows_you_down,tip_on_loading_tips:fireballs_can_be_hit_back_at_ghasts,tip_on_loading_tips:lava_flows_further_in_the_nether,tip_on_loading_tips:water_cannot_be_placed_in_the_nether,tip_on_loading_tips:magma_cubes_are_immune_to_fire,tip_on_loading_tips:piglin_brutes_never_barter,tip_on_loading_tips:hoglins_are_afraid_of_warped_fungus_nether,tip_on_loading_tips:bastions_are_full_of_gold_blocks,tip_on_loading_tips:nether_gold_ore_drops_nuggets,tip_on_loading_tips:twisting_vines_grow_upward,tip_on_loading_tips:basalt_forms_from_blue_ice_and_lava,tip_on_loading_tips:wither_skeletons_only_spawn_in_nether_fortresses,tip_on_loading_tips:wither_skulls_are_needed_to_summon_the_wither,tip_on_loading_tips:netherite_armor_is_fireproof_and_wont_burn_in,tip_on_loading_tips:ancient_debris_is_most_common_at_y_level_15_in,tip_on_loading_tips:piglins_love_gold_and_will_barter_with_you_for,tip_on_loading_tips:wear_gold_armor_to_stop_piglins_from_attacking,tip_on_loading_tips:piglin_brutes_protect_bastions_and_cannot_be,tip_on_loading_tips:zombified_piglins_are_neutral_until_you_attack,tip_on_loading_tips:ghast_tears_are_used_to_brew_regeneration,tip_on_loading_tips:magma_cream_is_used_for_fire_resistance_potions,tip_on_loading_tips:respawn_anchors_allow_you_to_set_your_spawn_in,tip_on_loading_tips:blackstone_can_be_used_as_a_substitute_for,tip_on_loading_tips:basalt_deltas_are_home_to_magma_cubes_and_ash",
 	"pages": [
 		{
-			"type": "patchouli:empty",
-			"flag": "!mod:patchouli"
-		},
-		{
-			"type": "patchouli:text",
+			"type": "creativecompat:tip",
 			"flag": "tip_on_loading_tips:blazes_are_weak_to_snowballs",
 			"title": "Vanilla",
-			"text": "Blazes are weak to snowballs"
+			"text": "$(li)Blazes are weak to snowballs"
 		},
 		{
-			"type": "patchouli:text",
+			"type": "creativecompat:tip",
 			"flag": "tip_on_loading_tips:soul_sand_slows_you_down",
 			"title": "Vanilla",
-			"text": "Soul sand slows you down unless your boots have Soul Speed, which makes you faster on soul sand and soul soil"
+			"text": "$(li)Soul sand slows you down unless your boots have Soul Speed, which makes you faster on soul sand and soul soil"
 		},
 		{
-			"type": "patchouli:text",
+			"type": "creativecompat:tip",
 			"flag": "tip_on_loading_tips:fireballs_can_be_hit_back_at_ghasts",
 			"title": "Vanilla",
-			"text": "Fireballs can be hit back at Ghasts"
+			"text": "$(li)Fireballs can be hit back at Ghasts"
 		},
 		{
-			"type": "patchouli:text",
+			"type": "creativecompat:tip",
 			"flag": "tip_on_loading_tips:lava_flows_further_in_the_nether",
 			"title": "Vanilla",
-			"text": "Lava flows further in the Nether"
+			"text": "$(li)Lava flows further in the Nether"
 		},
 		{
-			"type": "patchouli:text",
+			"type": "creativecompat:tip",
 			"flag": "tip_on_loading_tips:water_cannot_be_placed_in_the_nether",
 			"title": "Vanilla",
-			"text": "Water cannot be placed in the Nether, except in a cauldron"
+			"text": "$(li)Water cannot be placed in the Nether, except in a cauldron"
 		},
 		{
-			"type": "patchouli:text",
+			"type": "creativecompat:tip",
 			"flag": "tip_on_loading_tips:magma_cubes_are_immune_to_fire",
 			"title": "Vanilla",
-			"text": "Magma cubes are immune to fire"
+			"text": "$(li)Magma cubes are immune to fire"
 		},
 		{
-			"type": "patchouli:text",
+			"type": "creativecompat:tip",
 			"flag": "tip_on_loading_tips:piglin_brutes_never_barter",
 			"title": "Vanilla",
-			"text": "Piglin Brutes never barter"
+			"text": "$(li)Piglin Brutes never barter"
 		},
 		{
-			"type": "patchouli:text",
+			"type": "creativecompat:tip",
 			"flag": "tip_on_loading_tips:hoglins_are_afraid_of_warped_fungus_nether",
 			"title": "Vanilla",
-			"text": "Hoglins breed with crimson fungus and flee warped fungus, portals and respawn anchors; out of the Nether they become Zoglins"
+			"text": "$(li)Hoglins breed with crimson fungus and flee warped fungus, portals and respawn anchors; out of the Nether they become Zoglins"
 		},
 		{
-			"type": "patchouli:text",
+			"type": "creativecompat:tip",
 			"flag": "tip_on_loading_tips:bastions_are_full_of_gold_blocks",
 			"title": "Vanilla",
-			"text": "Bastions hold gold blocks and rich loot, Pigstep disc included"
+			"text": "$(li)Bastions hold gold blocks and rich loot, Pigstep disc included"
 		},
 		{
-			"type": "patchouli:text",
+			"type": "creativecompat:tip",
 			"flag": "tip_on_loading_tips:nether_gold_ore_drops_nuggets",
 			"title": "Vanilla",
-			"text": "Nether gold ore and gilded blackstone drop gold nuggets"
+			"text": "$(li)Nether gold ore and gilded blackstone drop gold nuggets"
 		},
 		{
-			"type": "patchouli:text",
+			"type": "creativecompat:tip",
 			"flag": "tip_on_loading_tips:twisting_vines_grow_upward",
 			"title": "Vanilla",
-			"text": "Twisting vines grow up and weeping vines grow down; both can be climbed"
+			"text": "$(li)Twisting vines grow up and weeping vines grow down; both can be climbed"
 		},
 		{
-			"type": "patchouli:text",
+			"type": "creativecompat:tip",
 			"flag": "tip_on_loading_tips:basalt_forms_from_blue_ice_and_lava",
 			"title": "Vanilla",
-			"text": "Lava flowing over soul soil next to blue ice turns into basalt"
+			"text": "$(li)Lava flowing over soul soil next to blue ice turns into basalt"
 		},
 		{
-			"type": "patchouli:text",
+			"type": "creativecompat:tip",
 			"flag": "tip_on_loading_tips:wither_skeletons_only_spawn_in_nether_fortresses",
 			"title": "Vanilla",
-			"text": "Wither Skeletons spawn only in Nether Fortresses and sometimes drop their skull"
+			"text": "$(li)Wither Skeletons spawn only in Nether Fortresses and sometimes drop their skull"
 		},
 		{
-			"type": "patchouli:text",
+			"type": "creativecompat:tip",
 			"flag": "tip_on_loading_tips:wither_skulls_are_needed_to_summon_the_wither",
 			"title": "Vanilla",
-			"text": "Three Wither Skeleton skulls on a T of soul sand or soul soil summon the Wither, which drops a Nether star"
+			"text": "$(li)Three Wither Skeleton skulls on a T of soul sand or soul soil summon the Wither, which drops a Nether star"
 		},
 		{
-			"type": "patchouli:text",
+			"type": "creativecompat:tip",
 			"flag": "tip_on_loading_tips:netherite_armor_is_fireproof_and_wont_burn_in",
 			"title": "Vanilla",
-			"text": "Netherite armor is fireproof and won't burn in lava"
+			"text": "$(li)Netherite armor is fireproof and won't burn in lava"
 		},
 		{
-			"type": "patchouli:text",
+			"type": "creativecompat:tip",
 			"flag": "tip_on_loading_tips:ancient_debris_is_most_common_at_y_level_15_in",
 			"title": "Vanilla",
-			"text": "Ancient debris is most common around y 15 in the Nether and smelts into netherite scrap"
+			"text": "$(li)Ancient debris is most common around y 15 in the Nether and smelts into netherite scrap"
 		},
 		{
-			"type": "patchouli:text",
+			"type": "creativecompat:tip",
 			"flag": "tip_on_loading_tips:piglins_love_gold_and_will_barter_with_you_for",
 			"title": "Vanilla",
-			"text": "Piglins love gold and will barter with you for it"
+			"text": "$(li)Piglins love gold and will barter with you for it"
 		},
 		{
-			"type": "patchouli:text",
+			"type": "creativecompat:tip",
 			"flag": "tip_on_loading_tips:wear_gold_armor_to_stop_piglins_from_attacking",
 			"title": "Vanilla",
-			"text": "Wear gold armor to stop Piglins from attacking you"
+			"text": "$(li)Wear gold armor to stop Piglins from attacking you"
 		},
 		{
-			"type": "patchouli:text",
+			"type": "creativecompat:tip",
 			"flag": "tip_on_loading_tips:piglin_brutes_protect_bastions_and_cannot_be",
 			"title": "Vanilla",
-			"text": "Piglin Brutes protect Bastions and cannot be distracted by gold"
+			"text": "$(li)Piglin Brutes protect Bastions and cannot be distracted by gold"
 		},
 		{
-			"type": "patchouli:text",
+			"type": "creativecompat:tip",
 			"flag": "tip_on_loading_tips:zombified_piglins_are_neutral_until_you_attack",
 			"title": "Vanilla",
-			"text": "Zombified Piglins are neutral until you attack them"
+			"text": "$(li)Zombified Piglins are neutral until you attack them"
 		},
 		{
-			"type": "patchouli:text",
+			"type": "creativecompat:tip",
 			"flag": "tip_on_loading_tips:ghast_tears_are_used_to_brew_regeneration",
 			"title": "Vanilla",
-			"text": "Ghast tears are used to brew Regeneration potions"
+			"text": "$(li)Ghast tears are used to brew Regeneration potions"
 		},
 		{
-			"type": "patchouli:text",
+			"type": "creativecompat:tip",
 			"flag": "tip_on_loading_tips:magma_cream_is_used_for_fire_resistance_potions",
 			"title": "Vanilla",
-			"text": "Magma cream is used for Fire Resistance potions"
+			"text": "$(li)Magma cream is used for Fire Resistance potions"
 		},
 		{
-			"type": "patchouli:text",
+			"type": "creativecompat:tip",
 			"flag": "tip_on_loading_tips:respawn_anchors_allow_you_to_set_your_spawn_in",
 			"title": "Vanilla",
-			"text": "Respawn anchors, made from crying obsidian and charged with glowstone, set your spawn in the Nether and explode elsewhere"
+			"text": "$(li)Respawn anchors, made from crying obsidian and charged with glowstone, set your spawn in the Nether and explode elsewhere"
 		},
 		{
-			"type": "patchouli:text",
+			"type": "creativecompat:tip",
 			"flag": "tip_on_loading_tips:blackstone_can_be_used_as_a_substitute_for",
 			"title": "Vanilla",
-			"text": "Blackstone can be used as a substitute for cobblestone"
+			"text": "$(li)Blackstone can be used as a substitute for cobblestone"
 		},
 		{
-			"type": "patchouli:text",
+			"type": "creativecompat:tip",
 			"flag": "tip_on_loading_tips:basalt_deltas_are_home_to_magma_cubes_and_ash",
 			"title": "Vanilla",
-			"text": "Basalt Deltas are home to Magma Cubes and ash particles"
+			"text": "$(li)Basalt Deltas are home to Magma Cubes and ash particles"
 		}
 	]
 }

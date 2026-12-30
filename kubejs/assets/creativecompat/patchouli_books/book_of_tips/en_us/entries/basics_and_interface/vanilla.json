@@ -7,44 +7,40 @@
 	"flag": "|tip_on_loading_tips:crouch_to_avoid_falling_off_ledges,tip_on_loading_tips:beds_explode_in_the_nether,tip_on_loading_tips:torches_prevent_monster_spawns,tip_on_loading_tips:sprinting_makes_you_hungrier,tip_on_loading_tips:water_buckets_negate_fall_damage,tip_on_loading_tips:magma_blocks_deal_damage_when_stepped_on",
 	"pages": [
 		{
-			"type": "patchouli:empty",
-			"flag": "!mod:patchouli"
-		},
-		{
-			"type": "patchouli:text",
+			"type": "creativecompat:tip",
 			"flag": "tip_on_loading_tips:crouch_to_avoid_falling_off_ledges",
 			"title": "Vanilla",
-			"text": "Crouch to avoid falling off ledges"
+			"text": "$(li)Crouch to avoid falling off ledges"
 		},
 		{
-			"type": "patchouli:text",
+			"type": "creativecompat:tip",
 			"flag": "tip_on_loading_tips:beds_explode_in_the_nether",
 			"title": "Vanilla",
-			"text": "Beds set your spawn in the Overworld and explode in any other dimension"
+			"text": "$(li)Beds set your spawn in the Overworld and explode in any other dimension"
 		},
 		{
-			"type": "patchouli:text",
+			"type": "creativecompat:tip",
 			"flag": "tip_on_loading_tips:torches_prevent_monster_spawns",
 			"title": "Vanilla",
-			"text": "Monsters cannot spawn on lit blocks, or on bottom slabs, glass, carpet or leaves"
+			"text": "$(li)Monsters cannot spawn on lit blocks, or on bottom slabs, glass, carpet or leaves"
 		},
 		{
-			"type": "patchouli:text",
+			"type": "creativecompat:tip",
 			"flag": "tip_on_loading_tips:sprinting_makes_you_hungrier",
 			"title": "Vanilla",
-			"text": "Sprinting makes you hungrier"
+			"text": "$(li)Sprinting makes you hungrier"
 		},
 		{
-			"type": "patchouli:text",
+			"type": "creativecompat:tip",
 			"flag": "tip_on_loading_tips:water_buckets_negate_fall_damage",
 			"title": "Vanilla",
-			"text": "Land in water, powder snow, cobwebs or on a slime block to take no fall damage; hay bales and honey blocks cut it by 80%"
+			"text": "$(li)Land in water, powder snow, cobwebs or on a slime block to take no fall damage; hay bales and honey blocks cut it by 80%"
 		},
 		{
-			"type": "patchouli:text",
+			"type": "creativecompat:tip",
 			"flag": "tip_on_loading_tips:magma_blocks_deal_damage_when_stepped_on",
 			"title": "Vanilla",
-			"text": "Magma blocks hurt anything on them unless it crouches or wears Frost Walker boots"
+			"text": "$(li)Magma blocks hurt anything on them unless it crouches or wears Frost Walker boots"
 		}
 	]
 }

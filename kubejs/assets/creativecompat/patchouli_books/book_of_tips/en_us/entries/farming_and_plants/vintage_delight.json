@@ -7,14 +7,10 @@
 	"flag": "tip_on_creativedelight:mixed_seeds_grow_into_a_random_crop",
 	"pages": [
 		{
-			"type": "patchouli:empty",
-			"flag": "!mod:patchouli"
-		},
-		{
-			"type": "patchouli:text",
+			"type": "creativecompat:tip",
 			"flag": "tip_on_creativedelight:mixed_seeds_grow_into_a_random_crop",
 			"title": "Vintage Delight",
-			"text": "Mixed seeds grow into a random crop"
+			"text": "$(li)Mixed seeds grow into a random crop"
 		}
 	]
 }

@@ -7,50 +7,46 @@
 	"flag": "|tip_off_creativeequipment:a_dragon_hoe_can_refund_the_bone_meal_held,tip_off_creativeequipment:better_shields_copper_to_dragon_block_more,tip_off_creativeequipment:wear_a_stepstool_stand_still_and_hold,tip_off_creativeequipment:use_an_air_brake_to_slow_down_while,tip_off_creativeequipment:copper_gear_you_wear_or_carry_can_poison,tip_off_creativeequipment:use_a_glass_bottle_underwater_for_a_breath,tip_off_creativeequipment:dragon_gear_slowly_repairs_itself",
 	"pages": [
 		{
-			"type": "patchouli:empty",
-			"flag": "!mod:patchouli"
-		},
-		{
-			"type": "patchouli:text",
+			"type": "creativecompat:tip",
 			"flag": "tip_off_creativeequipment:a_dragon_hoe_can_refund_the_bone_meal_held",
 			"title": "Switched off",
-			"text": "$(#a00)Off:$() A dragon hoe can refund the bone meal held in your off hand$(br2)Its switch: $(o)[bonemeal_charm] enabled$() in creativeequipment-common.toml"
+			"text": "$(li)$(#a00)Off:$() A dragon hoe can refund the bone meal held in your off hand$(br)Its switch: $(o)[bonemeal_charm] enabled$() in creativeequipment-common.toml"
 		},
 		{
-			"type": "patchouli:text",
+			"type": "creativecompat:tip",
 			"flag": "tip_off_creativeequipment:better_shields_copper_to_dragon_block_more",
 			"title": "Switched off",
-			"text": "$(#a00)Off:$() Better shields, copper to dragon, block more of each hit; echo, felsic and dragon ones also buff you; hold [Shift] for stats$(br2)Its switch: $(o)[shields] enabled$() in creativeequipment-common.toml"
+			"text": "$(li)$(#a00)Off:$() Better shields, copper to dragon, block more of each hit; echo, felsic and dragon ones also buff you; hold [Shift] for stats$(br)Its switch: $(o)[shields] enabled$() in creativeequipment-common.toml"
 		},
 		{
-			"type": "patchouli:text",
+			"type": "creativecompat:tip",
 			"flag": "tip_off_creativeequipment:wear_a_stepstool_stand_still_and_hold",
 			"title": "Switched off",
-			"text": "$(#a00)Off:$() Wear a stepstool, stand still and hold [$(k:key.sprint) + $(k:key.jump)] to step up onto it$(br2)Its switch: $(o)[stepstool] enabled$() in creativeequipment-common.toml"
+			"text": "$(li)$(#a00)Off:$() Wear a stepstool, stand still and hold [$(k:key.sprint) + $(k:key.jump)] to step up onto it$(br)Its switch: $(o)[stepstool] enabled$() in creativeequipment-common.toml"
 		},
 		{
-			"type": "patchouli:text",
+			"type": "creativecompat:tip",
 			"flag": "tip_off_creativeequipment:use_an_air_brake_to_slow_down_while",
 			"title": "Switched off",
-			"text": "$(#a00)Off:$() Use an air brake to slow down while gliding; go too slow and you stall$(br2)Its switch: $(o)[air_brake] enabled$() in creativeequipment-common.toml"
+			"text": "$(li)$(#a00)Off:$() Use an air brake to slow down while gliding; go too slow and you stall$(br)Its switch: $(o)[air_brake] enabled$() in creativeequipment-common.toml"
 		},
 		{
-			"type": "patchouli:text",
+			"type": "creativecompat:tip",
 			"flag": "tip_off_creativeequipment:copper_gear_you_wear_or_carry_can_poison",
 			"title": "Switched off",
-			"text": "$(#a00)Off:$() Copper gear you wear or carry can poison you once it is fully oxidized; wax it with honeycomb to stop that$(br2)Its switch: $(o)[copper_poisoning] enabled$() in creativeequipment-common.toml"
+			"text": "$(li)$(#a00)Off:$() Copper gear you wear or carry can poison you once it is fully oxidized; wax it with honeycomb to stop that$(br)Its switch: $(o)[copper_poisoning] enabled$() in creativeequipment-common.toml"
 		},
 		{
-			"type": "patchouli:text",
+			"type": "creativecompat:tip",
 			"flag": "tip_off_creativeequipment:use_a_glass_bottle_underwater_for_a_breath",
 			"title": "Switched off",
-			"text": "$(#a00)Off:$() Use a glass bottle underwater for a breath of air$(br2)Its switch: $(o)[bottled_air] enabled$() in creativeequipment-common.toml"
+			"text": "$(li)$(#a00)Off:$() Use a glass bottle underwater for a breath of air$(br)Its switch: $(o)[bottled_air] enabled$() in creativeequipment-common.toml"
 		},
 		{
-			"type": "patchouli:text",
+			"type": "creativecompat:tip",
 			"flag": "tip_off_creativeequipment:dragon_gear_slowly_repairs_itself",
 			"title": "Switched off",
-			"text": "$(#a00)Off:$() Dragon gear slowly repairs itself$(br2)Its switch: $(o)[dragon_gear.autorepair] enabled$() in creativeequipment-common.toml"
+			"text": "$(li)$(#a00)Off:$() Dragon gear slowly repairs itself$(br)Its switch: $(o)[dragon_gear.autorepair] enabled$() in creativeequipment-common.toml"
 		}
 	]
 }
