@@ -142,7 +142,8 @@ only, without DH's own files:
 |---|---|---|---|
 | 1,000 | 15,600 | 26 min | 0.1 GB |
 | 2,000 | 62,500 | 1.7 h | 0.4 GB |
-| **5,000 (chosen)** | 390,600 | 11 h | 2.4 GB |
+| **5,000 (chosen; SWR-D5 asks again)** | 390,600 | 11 h | 2.4 GB |
+| 8,000 | 1,000,000 | 28 h | 6 GB |
 | 10,000 | 1,562,500 | 43 h | 9.4 GB |
 
 - The first trial dimension gives the real server's own numbers; the table is redone with them.
@@ -152,7 +153,8 @@ only, without DH's own files:
 
 ## 6. Seed preview tool
 
-Own plan: [plan_seed_preview.md](plan_seed_preview.md).
+Own plan: [plan_seed_preview.md](plan_seed_preview.md). When the chosen place is not 0, 0, world spawn, border, Chunky and Distant Horizons all get its
+coordinates as their center, and 0, 0 has to stay inside the border for the End (section 4.2 there). The trial dimensions are pregenerated around that place.
 
 ## Order
 
@@ -171,3 +173,4 @@ Own plan: [plan_seed_preview.md](plan_seed_preview.md).
 
 - 2026-12-30: plan written from the owner's message and a reading of the three mods' code; RUNBOOK section 7 points at SWR-D1.
 - 2026-12-30: SWR-D1 to SWR-D4 answered (SWR-6 to SWR-9); patch designed (1.1); Blueprint's own copy of the seed found (section 4); tool moved to its own plan.
+- 2026-12-30: SWR-D5 asks whether the border grows; a moved spawn moves every center (section 6).
