@@ -89,8 +89,6 @@ public class CommonMixinPlugin extends GatedMixinPlugin {
 			Map.entry("LightmansWoodCutMixin", List.of("lightmanscurrency")),
 			Map.entry("DramaticDoorsBopCutMixin", List.of("dramaticdoors")),
 			Map.entry("TrackMaterialCutMixin", List.of("create")),
-			// [perf] dimension limit (W2-4); low gravity and the server start fix are Creative Compat's
-			Map.entry("CreateGravityDimensionMixin", List.of("create_gravity")),
 			Map.entry("NeaWhistleGoalSkipMixin", List.of("nock_enough_arrows")),
 			// trader elephant check skipped during generation (server-stability #2)
 			Map.entry("AmElephantTraderGenMixin", List.of("alexsmobs")),
@@ -119,7 +117,6 @@ public class CommonMixinPlugin extends GatedMixinPlugin {
 			Map.entry("create", "[0.5.1.i,0.5.2)"),
 			Map.entry("lightmanscurrency", "[1.19.2-2.2.1.3g,1.19.2-2.3)"),
 			Map.entry("dramaticdoors", "[1.19.2-3.2.7,1.19.2-3.3)"),
-			Map.entry("create_gravity", "[1.2.0,1.3)"),
 			Map.entry("nock_enough_arrows", "[1.2.0,1.3)"),
 			Map.entry("alexsmobs", "[1.21.1,1.22)"),
 			Map.entry("better_beacons", "[1.0.2,1.1)"),

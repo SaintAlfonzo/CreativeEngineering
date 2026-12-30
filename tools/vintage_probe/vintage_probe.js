@@ -195,7 +195,7 @@
 		;['canned_baked_sweet_potato', 'canned_roasted_zucchini', 'canned_roasted_cauliflower'].forEach(k => {
 			tally(expectCan(server, k, '')); tally(expectCan(server, k, '_salt'))
 		})
-		;['canned_pasta_with_broccoli', 'canned_potato_noodles', 'canned_cauliflower_bread', 'canned_garlic_bread', 'canned_mhadjeb']
+		;['canned_pasta_with_broccoli', 'canned_potato_noodles', 'canned_bread', 'canned_mhadjeb']
 			.forEach(k => tally(expectCan(server, k, '')))
 		;['canned_broccoli_salad', 'canned_cesar_salad', 'canned_coleslaw', 'canned_turnip_salad'].forEach(k => {
 			tally(expectCan(server, k, '')); tally(expectCan(server, k, '_vinegar', [VT + 'vinegar_bottle']))

@@ -59,6 +59,8 @@ FAST_LIMIT = 15.0
 TIMED_ALONE = {'test_perf_hooks', 'test_texturetools'}
 TEST_EST = {
 	'test_block_cuts': 4,
+	'test_bread_can': 3,
+	'test_gravity_conflict': 3,
 	'test_food_type_labels': 1,
 	'test_lightmans_woods': 12,
 	'test_polymorph': 8,

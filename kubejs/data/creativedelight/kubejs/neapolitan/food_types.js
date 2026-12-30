@@ -80,9 +80,6 @@ if (global.CD) global.CD.genPut('food_types', 'neapolitan', {
   "canned_banana": [
    "neapolitan_banana"
   ],
-  "canned_banana_bread": [
-   "banana_bread"
-  ],
   "canned_dried_banana": [
    "dried_banana"
   ],

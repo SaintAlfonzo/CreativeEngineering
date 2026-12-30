@@ -8,7 +8,6 @@ if (global.CD) global.CD.genPut('can_servings', 'neapolitan', {
   "canned_strawberry": 3,
   "canned_white_strawberry": 3,
   "canned_adzuki_bun": 4,
-  "canned_banana_bread": 4,
   "canned_adzuki_stew": 8,
   "canned_dried_banana": 4,
   "canned_roasted_adzuki_beans": 4

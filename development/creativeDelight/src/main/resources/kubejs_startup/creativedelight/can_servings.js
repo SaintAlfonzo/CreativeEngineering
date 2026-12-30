@@ -3,7 +3,6 @@
 // Servings per can, creativedelight part. Readers merge every part with global.CD.genMerge('can_servings') (creative_delight.md 28.2).
 if (global.CD) global.CD.genPut('can_servings', 'creativedelight', {
  "servings": {
-  "canned_nether_wart_sourdough": 4,
   "canned_red_mushroom_cheese": 4,
   "canned_warped_cheese": 4
  }

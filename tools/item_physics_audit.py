@@ -407,6 +407,12 @@ def removed_ids():
 	return {key_val[k] for k in PP.removed_item_keys() if k in key_val}
 
 
+def known_ids():
+	"""Every item id the item dict names."""
+	import pack_paths as PP
+	return set(PP.parse_item_dict(PP.ITEM_DICT)[1].values())
+
+
 def load(rel, default=None):
 	path = os.path.join(EXP, rel)
 	if not os.path.exists(path):
@@ -734,6 +740,10 @@ def main():
 	# items the pack removes (global.removedItems, kubejs/startup_scripts/removed/removed_items.js) get no family:
 	# not in the family tags, the JSON or the leftovers
 	removed = removed_ids()
+	# items a swap list replaced for good are gone; a dump older than the swap still names them
+	import food_catalog
+	for iid in food_catalog.replaced_ids() - known_ids():
+		items.pop(iid, None)
 	all_ids = set(items)
 	for iid in removed:
 		items.pop(iid, None)

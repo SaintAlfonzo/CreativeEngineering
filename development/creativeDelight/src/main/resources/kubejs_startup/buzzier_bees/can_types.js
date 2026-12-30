@@ -55,57 +55,6 @@ if (global.CD) global.CD.genPut('can_types', 'buzzier_bees', {
     }
    ],
    "texture": "canned_goods:items/canned_beef"
-  },
-  "canned_honey_bread": {
-   "section": "bread",
-   "existing": false,
-   "name": "Canned Honey Bread",
-   "servings": 4,
-   "hunger": 12,
-   "modifier": 0.8,
-   "meat": false,
-   "fast": false,
-   "always": false,
-   "glow": false,
-   "effects": [],
-   "acts": [
-    "cure minecraft:slowness",
-    "cure minecraft:poison"
-   ],
-   "sources": [
-    "honey_bread"
-   ],
-   "recipes": [
-    {
-     "suffix": "",
-     "inputs": [
-      {
-       "any": [
-        "honey_bread"
-       ],
-       "n": 6
-      }
-     ]
-    },
-    {
-     "suffix": "_honey",
-     "inputs": [
-      {
-       "any": [
-        "minecraft_bread"
-       ],
-       "n": 5
-      },
-      {
-       "any": [
-        "honey_bottle"
-       ],
-       "n": 1
-      }
-     ]
-    }
-   ],
-   "texture": "canned_goods:items/canned_bread"
   }
  }
 })

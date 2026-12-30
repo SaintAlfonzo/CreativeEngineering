@@ -22,6 +22,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+import food_catalog  # noqa: E402  (ids the swap lists replaced)
 import food_dict  # noqa: E402  (removed and merged items)
 import pack_paths as P  # noqa: E402
 
@@ -69,7 +70,8 @@ def main():
 	args = ap.parse_args()
 	_, key_val, _ = P.parse_item_dict()
 	edible = {f['id'] for f in json.loads(FOODS.read_text(encoding='utf-8'))['foods']}
-	ids = pick(jei_order(), edible, food_dict.removed_ids(key_val) | P.jar_removed_ids(key_val))
+	gone = food_catalog.replaced_ids() - set(key_val.values())   # a dump older than the swap still names them
+	ids = pick(jei_order(), edible, food_dict.removed_ids(key_val) | P.jar_removed_ids(key_val) | gone)
 	stale = 0
 	for path in FILES:
 		if not path.exists():

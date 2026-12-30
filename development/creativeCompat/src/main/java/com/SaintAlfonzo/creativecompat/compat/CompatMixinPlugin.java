@@ -319,7 +319,6 @@ public class CompatMixinPlugin extends GatedMixinPlugin {
 			Map.entry("ftbteams", "[1902.2.14-build.123,1902.3)"),
 			Map.entry("cozys_improved_cats", "[2.1.0,2.2)"),
 			Map.entry("alexsmobs", "[1.21.1,1.22)"),
-			Map.entry("create_gravity", "[1.2.0,1.3)"),
 			Map.entry("oreexcavation", "[1.11.166,1.12)"),
 			Map.entry("blockrunner", "[4.2.2,4.3)"),
 			Map.entry("botania", "[1.19.2-440.2-FORGE,1.19.2-441)"),

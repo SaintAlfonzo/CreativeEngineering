@@ -82,7 +82,7 @@ public class CanActsTest {
 				"canned_golden_chorus_fruit", "teleport 32; ",
 				"canned_enchanted_golden_chorus_fruit", "teleport 64; ",
 				"canned_honey_bottles", "cure minecraft:poison; ",
-				"canned_honey_bread", "cure minecraft:slowness; cure minecraft:poison; ",
+				"canned_bread", "",
 				"canned_powdered_milk", "cure_all; ",
 				"canned_suspicious_stew", "random_effects 3; ",
 				"canned_strawberry", "heal 2; ",

@@ -14,8 +14,6 @@ if (global.CD) global.CD.genPut('can_servings', 'veggiesdelight', {
   "canned_roasted_cauliflower": 4,
   "canned_pasta_with_broccoli": 4,
   "canned_potato_noodles": 4,
-  "canned_cauliflower_bread": 4,
-  "canned_garlic_bread": 4,
   "canned_broccoli_salad": 8,
   "canned_cesar_salad": 8,
   "canned_coleslaw": 8,

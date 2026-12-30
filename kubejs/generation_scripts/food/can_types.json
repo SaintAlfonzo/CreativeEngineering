@@ -8011,7 +8011,15 @@
    "glow": false,
    "effects": [],
    "sources": [
-    "minecraft_bread"
+    "minecraft_bread",
+    "banana_bread",
+    "cantaloupe_bread",
+    "cauliflower_bread",
+    "cornbread",
+    "garlic_bread",
+    "honey_bread",
+    "nether_sourdough_loaf",
+    "sourdough_bread"
    ],
    "recipes": [
     {
@@ -8019,7 +8027,15 @@
      "inputs": [
       {
        "any": [
-        "minecraft_bread"
+        "minecraft_bread",
+        "banana_bread",
+        "cantaloupe_bread",
+        "cauliflower_bread",
+        "cornbread",
+        "garlic_bread",
+        "honey_bread",
+        "nether_sourdough_loaf",
+        "sourdough_bread"
        ],
        "n": 6
       }
@@ -8049,43 +8065,6 @@
       {
        "any": [
         "sweet_roll"
-       ],
-       "n": 6
-      }
-     ]
-    }
-   ],
-   "texture": "canned_goods:items/canned_bread"
-  },
-  "canned_nether_wart_sourdough": {
-   "section": "bread",
-   "existing": false,
-   "name": "Canned Nether Sourdough Loaf",
-   "servings": 4,
-   "hunger": 8,
-   "modifier": 0.2,
-   "meat": false,
-   "fast": false,
-   "always": false,
-   "glow": false,
-   "effects": [
-    {
-     "effect": "minecraft:weakness",
-     "ticks": 200,
-     "amp": 0,
-     "chance": 0.8
-    }
-   ],
-   "sources": [
-    "nether_sourdough_loaf"
-   ],
-   "recipes": [
-    {
-     "suffix": "",
-     "inputs": [
-      {
-       "any": [
-        "nether_sourdough_loaf"
        ],
        "n": 6
       }
@@ -11401,251 +11380,6 @@
       {
        "any": [
         "adzuki_bun"
-       ],
-       "n": 6
-      }
-     ]
-    }
-   ],
-   "texture": "canned_goods:items/canned_bread"
-  },
-  "canned_banana_bread": {
-   "section": "bread",
-   "existing": false,
-   "name": "Canned Banana Bread",
-   "servings": 4,
-   "hunger": 10,
-   "modifier": 0.6,
-   "meat": false,
-   "fast": false,
-   "always": false,
-   "glow": false,
-   "effects": [
-    {
-     "effect": "vinery:climbing_effect",
-     "ticks": 600,
-     "amp": 0,
-     "chance": 1
-    }
-   ],
-   "sources": [
-    "banana_bread"
-   ],
-   "recipes": [
-    {
-     "suffix": "",
-     "inputs": [
-      {
-       "any": [
-        "banana_bread"
-       ],
-       "n": 6
-      }
-     ]
-    }
-   ],
-   "texture": "canned_goods:items/canned_bread"
-  },
-  "canned_cantaloupe_bread": {
-   "section": "bread",
-   "existing": false,
-   "name": "Canned Cantaloupe Bread",
-   "servings": 4,
-   "hunger": 18,
-   "modifier": 0.35,
-   "meat": false,
-   "fast": false,
-   "always": false,
-   "glow": false,
-   "effects": [
-    {
-     "effect": "minecraft:resistance",
-     "ticks": 300,
-     "amp": 0,
-     "chance": 1
-    }
-   ],
-   "sources": [
-    "cantaloupe_bread"
-   ],
-   "recipes": [
-    {
-     "suffix": "",
-     "inputs": [
-      {
-       "any": [
-        "cantaloupe_bread"
-       ],
-       "n": 6
-      }
-     ]
-    }
-   ],
-   "texture": "canned_goods:items/canned_bread"
-  },
-  "canned_cauliflower_bread": {
-   "section": "bread",
-   "existing": false,
-   "name": "Canned Cauliflower Bread",
-   "servings": 4,
-   "hunger": 12,
-   "modifier": 0.6,
-   "meat": false,
-   "fast": false,
-   "always": false,
-   "glow": false,
-   "effects": [],
-   "sources": [
-    "cauliflower_bread"
-   ],
-   "recipes": [
-    {
-     "suffix": "",
-     "inputs": [
-      {
-       "any": [
-        "cauliflower_bread"
-       ],
-       "n": 6
-      }
-     ]
-    }
-   ],
-   "texture": "canned_goods:items/canned_bread"
-  },
-  "canned_cornbread": {
-   "section": "bread",
-   "existing": false,
-   "name": "Canned Cornbread",
-   "servings": 4,
-   "hunger": 8,
-   "modifier": 0.5,
-   "meat": false,
-   "fast": false,
-   "always": false,
-   "glow": false,
-   "effects": [],
-   "sources": [
-    "cornbread"
-   ],
-   "recipes": [
-    {
-     "suffix": "",
-     "inputs": [
-      {
-       "any": [
-        "cornbread"
-       ],
-       "n": 6
-      }
-     ]
-    }
-   ],
-   "texture": "canned_goods:items/canned_bread"
-  },
-  "canned_garlic_bread": {
-   "section": "bread",
-   "existing": false,
-   "name": "Canned Garlic Bread",
-   "servings": 4,
-   "hunger": 10,
-   "modifier": 0.4,
-   "meat": false,
-   "fast": true,
-   "always": false,
-   "glow": false,
-   "effects": [],
-   "sources": [
-    "garlic_bread"
-   ],
-   "recipes": [
-    {
-     "suffix": "",
-     "inputs": [
-      {
-       "any": [
-        "garlic_bread"
-       ],
-       "n": 6
-      }
-     ]
-    }
-   ],
-   "texture": "canned_goods:items/canned_bread"
-  },
-  "canned_honey_bread": {
-   "section": "bread",
-   "existing": false,
-   "name": "Canned Honey Bread",
-   "servings": 4,
-   "hunger": 12,
-   "modifier": 0.8,
-   "meat": false,
-   "fast": false,
-   "always": false,
-   "glow": false,
-   "effects": [],
-   "acts": [
-    "cure minecraft:slowness",
-    "cure minecraft:poison"
-   ],
-   "sources": [
-    "honey_bread"
-   ],
-   "recipes": [
-    {
-     "suffix": "",
-     "inputs": [
-      {
-       "any": [
-        "honey_bread"
-       ],
-       "n": 6
-      }
-     ]
-    },
-    {
-     "suffix": "_honey",
-     "inputs": [
-      {
-       "any": [
-        "minecraft_bread"
-       ],
-       "n": 5
-      },
-      {
-       "any": [
-        "honey_bottle"
-       ],
-       "n": 1
-      }
-     ]
-    }
-   ],
-   "texture": "canned_goods:items/canned_bread"
-  },
-  "canned_sourdough_bread": {
-   "section": "bread",
-   "existing": false,
-   "name": "Canned Sourdough Bread",
-   "servings": 4,
-   "hunger": 14,
-   "modifier": 1.0,
-   "meat": false,
-   "fast": false,
-   "always": false,
-   "glow": false,
-   "effects": [],
-   "sources": [
-    "sourdough_bread"
-   ],
-   "recipes": [
-    {
-     "suffix": "",
-     "inputs": [
-      {
-       "any": [
-        "sourdough_bread"
        ],
        "n": 6
       }

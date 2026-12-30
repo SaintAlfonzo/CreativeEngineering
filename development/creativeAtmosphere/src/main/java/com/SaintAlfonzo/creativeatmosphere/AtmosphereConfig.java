@@ -109,7 +109,7 @@ public final class AtmosphereConfig {
 			b.comment("Gravity in the End.").push("gravity");
 			end = b.comment("Gravity in the End as a share of the Overworld's (1.0 = the same). Fall acceleration and the highest",
 							"fall speed follow it. Fall damage too: at 0.5 a fall starts to hurt from twice the height and each",
-							"point of damage takes twice the blocks. Replaces Create: Gravity's value there; its oxygen rule: [void_air].")
+							"point of damage takes twice the blocks.")
 					.defineInRange("end", 0.5, 0.05, 1.0);
 			crouchJump = b.comment("A crouching player jumps no higher in the End than elsewhere.").define("crouchJump", true);
 			b.pop();
@@ -125,12 +125,11 @@ public final class AtmosphereConfig {
 		private VoidAir(ForgeConfigSpec.Builder b) {
 			b.comment("No air in the void: survival players run out of air there, then take damage. A diving helmet and a",
 					"backtank with air, or PneumaticCraft's scuba upgrade with pressure, supply air; potions do not.").push("void_air");
-			enabled = b.comment("Off: no void air, the End's void damage where vanilla has it, Create: Gravity's oxygen rule on.")
+			enabled = b.comment("Off: no void air, and the End's void damage where vanilla has it.")
 					.define("enabled", true);
 			rules = b.comment("Where there is no air: \"dimension; where; seconds of air; damage; seconds between damage\".",
 							"where: all, above Y, below Y or below bottom (the lowest block). Damage in half hearts. The first line",
-							"that covers the player counts. Water: 15 seconds of air, then 2 damage a second. Wither: 1 every 2 seconds.",
-							"Create: Gravity's oxygen rule is off in every dimension listed here.")
+							"that covers the player counts. Water: 15 seconds of air, then 2 damage a second. Wither: 1 every 2 seconds.")
 					.defineList("rules", com.SaintAlfonzo.creativeatmosphere.voidair.VoidRules.DEFAULTS,
 							com.SaintAlfonzo.creativeatmosphere.voidair.VoidRules::valid);
 			endVoidY = b.comment("The End: void damage starts below this height (vanilla: -64). -64 or lower = vanilla.")

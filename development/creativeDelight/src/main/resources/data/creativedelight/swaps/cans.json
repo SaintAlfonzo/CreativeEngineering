@@ -1,9 +1,25 @@
 {
-  "_comment": "Cans that gave way to another can (swap lists 'replaces', SwapLists.java). Canned Stuffed Bell Peppers is no longer made (TODO canning #23, owner 2026-11-22): old ones load as Canned Bell Pepper Medley. Canned Mulberry Bread went with Mulberry Bread (dishes/jams #3) and loads as Canned Bread. Never prune.",
+  "_comment": "Cans that gave way to another can (swap lists 'replaces', SwapLists.java). Canned Stuffed Bell Peppers is no longer made (TODO canning #23, owner 2026-11-22): old ones load as Canned Bell Pepper Medley. Canned Mulberry Bread went with Mulberry Bread (dishes/jams #3) and loads as Canned Bread, as do the cans of the eight flavored breads (rulings L41 and L46 of plan_1.4.0_leftovers.md). Never prune.",
   "replaces": {
     "canned_goods:canned_bread": [
       "creativedelight:canned_mulberry_bread",
-      "creativeengineering:canned_mulberry_bread"
+      "creativeengineering:canned_mulberry_bread",
+      "creativedelight:canned_banana_bread",
+      "creativeengineering:canned_banana_bread",
+      "creativedelight:canned_cantaloupe_bread",
+      "creativeengineering:canned_cantaloupe_bread",
+      "creativedelight:canned_cauliflower_bread",
+      "creativeengineering:canned_cauliflower_bread",
+      "creativedelight:canned_cornbread",
+      "creativeengineering:canned_cornbread",
+      "creativedelight:canned_garlic_bread",
+      "creativeengineering:canned_garlic_bread",
+      "creativedelight:canned_honey_bread",
+      "creativeengineering:canned_honey_bread",
+      "creativedelight:canned_nether_wart_sourdough",
+      "creativeengineering:canned_nether_wart_sourdough",
+      "creativedelight:canned_sourdough_bread",
+      "creativeengineering:canned_sourdough_bread"
     ],
     "creativedelight:canned_bell_pepper_medley": [
       "creativedelight:canned_stuffed_bell_peppers",

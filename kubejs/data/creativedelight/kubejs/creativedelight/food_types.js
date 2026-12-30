@@ -109,7 +109,6 @@ if (global.CD) global.CD.genPut('food_types', 'creativedelight', {
    "canned_baked_pear",
    "canned_baked_sweet_potato",
    "canned_banana",
-   "canned_banana_bread",
    "canned_bat_soup",
    "canned_bayberry",
    "canned_bayberry_cookie",
@@ -139,12 +138,10 @@ if (global.CD) global.CD.genPut('food_types', 'creativedelight', {
    "canned_cactus_soup",
    "canned_calamari_soup",
    "canned_cantaloupe",
-   "canned_cantaloupe_bread",
    "canned_caramel_popcorn",
    "canned_carrot",
    "canned_carrot_soup",
    "canned_cauliflower",
-   "canned_cauliflower_bread",
    "canned_cauliflower_soup",
    "canned_cave_soup",
    "canned_caviar",
@@ -176,7 +173,6 @@ if (global.CD) global.CD.genPut('food_types', 'creativedelight', {
    "canned_cooked_rice",
    "canned_corn",
    "canned_corn_soup",
-   "canned_cornbread",
    "canned_cornbread_stuffing",
    "canned_crab_pasta",
    "canned_cranberry",
@@ -226,7 +222,6 @@ if (global.CD) global.CD.genPut('food_types', 'creativedelight', {
    "canned_flaxen_cheese",
    "canned_flying_fish",
    "canned_fruit_salad",
-   "canned_garlic_bread",
    "canned_garlic_chicken_stew",
    "canned_ghost_pepper",
    "canned_ghostly_chili",
@@ -263,7 +258,6 @@ if (global.CD) global.CD.genPut('food_types', 'creativedelight', {
    "canned_hamimelon",
    "canned_hawberry",
    "canned_hoglin_feast",
-   "canned_honey_bread",
    "canned_honey_cookie",
    "canned_honey_glazed_ham",
    "canned_hops_salad",
@@ -299,7 +293,6 @@ if (global.CD) global.CD.genPut('food_types', 'creativedelight', {
    "canned_mushroom_pot_pie",
    "canned_nachos",
    "canned_nether_salad",
-   "canned_nether_wart_sourdough",
    "canned_noodle_soup",
    "canned_oatmeal",
    "canned_oatmeal_cookie",
@@ -367,7 +360,6 @@ if (global.CD) global.CD.genPut('food_types', 'creativedelight', {
    "canned_shulker",
    "canned_sinigang",
    "canned_sopa_de_macaco",
-   "canned_sourdough_bread",
    "canned_squid_ink_pasta",
    "canned_steamed_dragon_egg",
    "canned_strawberry",
@@ -403,9 +395,6 @@ if (global.CD) global.CD.genPut('food_types', 'creativedelight', {
   ]
  },
  "canned": {
-  "canned_nether_wart_sourdough": [
-   "nether_sourdough_loaf"
-  ],
   "canned_red_mushroom_cheese": [
    "red_mushroom_cheese_wedge"
   ],

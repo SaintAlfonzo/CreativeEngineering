@@ -36,7 +36,6 @@ public class AtmosphereMixinPlugin extends GatedMixinPlugin {
 	private static final List<String> QUARK = List.of("quark");
 	private static final List<String> BLOCKRUNNER = List.of("blockrunner");
 	private static final List<String> SRM = List.of("snowrealmagic");
-	private static final List<String> GRAVITY = List.of("create_gravity");
 
 	private static final List<String> SERENE = List.of("sereneseasons");
 
@@ -72,6 +71,9 @@ public class AtmosphereMixinPlugin extends GatedMixinPlugin {
 			Map.entry("CoolRainSeasonMixin", List.of("coolrain")),
 			Map.entry("ItemPhysicServerMixin", List.of("itemphysic")),
 			Map.entry("ItemPhysicDriftMixin", List.of("itemphysic")),
+			// ItemPhysic's own pull on dropped items, by the End's gravity (gravity/LowGravity); the other LowGravity* mixins
+			// target vanilla only and have no row
+			Map.entry("LowGravityItemPhysicMixin", List.of("itemphysic")),
 			// sand winds, balloon wind by the weather, river tint by place (misc-gameplay #12, temperature #154, seasons #3)
 			Map.entry("PrettyRainSandMixin", List.of("particlerain")),
 			Map.entry("BreezyBalloonWindMixin", List.of("breezy")),
@@ -111,17 +113,6 @@ public class AtmosphereMixinPlugin extends GatedMixinPlugin {
 			Map.entry("IwIcicleSnowMixin", List.of("immersive_weathering")),
 			Map.entry("IceCrystalLandMixin", List.of("frostbittenbackport")),
 			Map.entry("SrmIcicleMixin", SRM),
-			// Create: Gravity low gravity and the dedicated server start fix, from Creative Common (wave 2 carve, W2-4);
-			// the ItemPhysic tie needs Create: Gravity too (NEEDS_ALL)
-			Map.entry("CreateGravityServerStartMixin", GRAVITY),
-			Map.entry("CreateGravityFallMixin", GRAVITY),
-			Map.entry("CreateGravityOxygenMixin", GRAVITY),
-			Map.entry("LowGravityPullMixin", GRAVITY),
-			Map.entry("LowGravitySlowPullMixin", GRAVITY),
-			Map.entry("LowGravityArrowMixin", GRAVITY),
-			Map.entry("LowGravityLlamaSpitMixin", GRAVITY),
-			Map.entry("LowGravityBoatMixin", GRAVITY),
-			Map.entry("LowGravityThrowableMixin", GRAVITY),
 			// melting, from Creative Common: Rare Ice's own light melting. No MOD_RANGE row: the jar's mods.toml version
 			// is ${file.jarVersion} with no Implementation-Version, and the redirect is require = 0, so any loaded Rare
 			// Ice keeps it (SQ-MELT-09)
@@ -189,7 +180,6 @@ public class AtmosphereMixinPlugin extends GatedMixinPlugin {
 			Map.entry("immersive_weathering", "[1.19.2-1.2.10,1.19.2-1.3)"),
 			Map.entry("mca", "[7.5.20+1.19.2,7.6)"),
 			Map.entry("quark", "[3.4-418,3.5)"),
-			Map.entry("create_gravity", "[1.2.0,1.3)"),
 			Map.entry("blockrunner", "[4.2.2,4.3)"),
 			Map.entry("botania", "[1.19.2-440.2-FORGE,1.19.2-441)"),
 			Map.entry("copycats", "[2.2.2+mc.1.19.2-forge,2.3)"),
@@ -201,9 +191,7 @@ public class AtmosphereMixinPlugin extends GatedMixinPlugin {
 			// Serene Seasons' melt kept under Snow! Real Magic (snow_real_magic.md R6)
 			Map.entry("SereneSeasonsSrmMeltMixin", List.of("sereneseasons", "snowrealmagic")),
 			// Immersive Weathering's rain melt on Snow! Real Magic's snowy plant keeps the plant (snow_real_magic.md B5)
-			Map.entry("IwSnowMeltSrmMixin", List.of("immersive_weathering", "snowrealmagic")),
-			// Dropped items follow Create: Gravity's low gravity: ItemPhysic's pull, scaled by gravity.LowGravity (wave 2)
-			Map.entry("LowGravityItemPhysicMixin", List.of("itemphysic", "create_gravity")));
+			Map.entry("IwSnowMeltSrmMixin", List.of("immersive_weathering", "snowrealmagic")));
 
 	static final String FILE = "creativeatmosphere-common.toml";
 	/** Where the [mixins] keys were before, newest first: read only while {@link #FILE} is missing. */

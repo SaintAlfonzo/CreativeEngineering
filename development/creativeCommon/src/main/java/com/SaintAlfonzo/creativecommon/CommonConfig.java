@@ -106,8 +106,6 @@ public final class CommonConfig {
 	 * the comments say what is traded away. Read live, no rejoin needed.
 	 */
 	public static final class Perf {
-		public final ForgeConfigSpec.BooleanValue gravityLimitDimensions;
-		public final ForgeConfigSpec.ConfigValue<java.util.List<? extends String>> gravityDimensions;
 		public final ForgeConfigSpec.IntValue mountEffectIntervalTicks;
 		public final ForgeConfigSpec.BooleanValue idleRandomTicks;
 		public final ForgeConfigSpec.ConfigValue<java.util.List<? extends String>> idleRandomTickRules;
@@ -123,18 +121,6 @@ public final class CommonConfig {
 			// mobCapLevels, mobCapForceLevel, mobCapLevel1/2Chunks, mobCapHysteresisChunks, mobCapLevel1/2Monster,
 			// mobCapScaledCategories, spawnChunksLevel1/2, spawnBandLevel1/2, spawnBandCategories:
 			// creativeworldgen-common.toml [perf] (Creative Worldgen)
-
-			gravityLimitDimensions = b.comment(
-					"Create: Gravity runs its biome lookup and gravity-attribute update for every living entity in",
-					"every dimension on every tick. On: only entities in the dimensions below run it (entities that",
-					"still carry the low-gravity modifier from one run it once more to drop it). Off: the mod's own",
-					"behavior."
-			).define("gravityLimitDimensions", true);
-			gravityDimensions = b.comment(
-					"Dimensions Create: Gravity is allowed to run in. The pack's biome_configs lists only",
-					"#minecraft:is_end, so the End is enough. Add a dimension here if you add a gravity biome",
-					"outside the End."
-			).defineList("gravityDimensions", java.util.List.of("minecraft:the_end"), o -> o instanceof String);
 
 			mountEffectIntervalTicks = b.comment(
 					"Ticks between passes that apply a worn horse armor's effects (dragon horse armor: Regeneration).",

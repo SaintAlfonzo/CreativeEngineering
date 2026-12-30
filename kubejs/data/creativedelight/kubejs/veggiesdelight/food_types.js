@@ -115,9 +115,6 @@ if (global.CD) global.CD.genPut('food_types', 'veggiesdelight', {
    "cauliflower",
    "cauliflower_floret"
   ],
-  "canned_cauliflower_bread": [
-   "cauliflower_bread"
-  ],
   "canned_cauliflower_soup": [
    "cauliflower_soup"
   ],
@@ -126,9 +123,6 @@ if (global.CD) global.CD.genPut('food_types', 'veggiesdelight', {
   ],
   "canned_coleslaw": [
    "coleslaw"
-  ],
-  "canned_garlic_bread": [
-   "garlic_bread"
   ],
   "canned_garlic_chicken_stew": [
    "garlic_chicken_stew"

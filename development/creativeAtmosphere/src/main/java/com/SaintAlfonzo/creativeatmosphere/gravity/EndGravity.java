@@ -2,6 +2,7 @@
 package com.SaintAlfonzo.creativeatmosphere.gravity;
 
 import com.SaintAlfonzo.creativeatmosphere.AtmosphereConfig;
+import com.SaintAlfonzo.creativeatmosphere.CreativeAtmosphere;
 import com.SaintAlfonzo.creativecompat.compat.HookFaults;
 import java.util.UUID;
 import net.minecraft.core.Registry;
@@ -32,15 +33,16 @@ import net.minecraftforge.event.entity.living.LivingEvent.LivingTickEvent;
  * <li><b>Jumps:</b> higher by the lower gravity alone; a crouching player jumps at the Overworld height.</li>
  * </ul>
  *
- * Create: Gravity's own biome gravity, with its 7.5% cut of the fall distance a tick, is off everywhere (mixin
- * {@code CreateGravityFallMixin}, CA-35); {@code voidair.VoidAir} replaces its oxygen rule. Whoever wears its anti low gravity boots (Create's diving
- * boots) keeps Overworld gravity and Overworld falls. Gliding on an elytra keeps Overworld gravity.
+ * Whoever wears diving boots ({@code #creativeatmosphere:diving/boots}, Create's two) keeps Overworld gravity and
+ * Overworld falls. Gliding on an elytra keeps Overworld gravity. The Create: Gravity mod has rules of its own for all of
+ * this and for the air there ({@code voidair.VoidAir}), so this mod does not start next to it: mods.toml accepts no
+ * version of it (ruling L45, plan_1.4.0_leftovers.md).
  */
 public final class EndGravity {
 
 	private static final UUID ID = UUID.fromString("0f0f6a0e-6b7c-4a39-9d0c-5b7e3c2a1d31");
 	private static final TagKey<Item> BOOTS = TagKey.create(Registry.ITEM_REGISTRY,
-			new ResourceLocation("create_gravity", "anti_low_gravity_boots"));
+			new ResourceLocation(CreativeAtmosphere.MOD_ID, "diving/boots"));
 	/** Vanilla's gravity: blocks per tick, per tick. */
 	private static final double VANILLA = 0.08;
 

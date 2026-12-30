@@ -20,7 +20,7 @@ grep -q '^ALL [0-9]* OK' "$T/java.txt"
 
 python3 tools/mixin_audit.py creativeAtmosphere > "$T/audit.txt" 2>&1 || true
 want() { [ "$(grep -c "^ok .*/$1.java" "$T/audit.txt")" = "$2" ] || { echo "FAIL mixin target of $1"; grep "$1" "$T/audit.txt"; exit 1; }; }
-want CreateGravityOxygenMixin 2; want CreateAirDisplayMixin 1; want VoidAirRefillMixin 1
+want CreateAirDisplayMixin 1; want VoidAirRefillMixin 1
 python3 - <<'PY'
 import glob, re, sys, zipfile
 bad = 0

@@ -99,7 +99,15 @@ if (global.CD) global.CD.genPut('food_types', 'minecraft', {
    "minecraft_beetroot"
   ],
   "canned_bread": [
-   "minecraft_bread"
+   "minecraft_bread",
+   "banana_bread",
+   "cantaloupe_bread",
+   "cauliflower_bread",
+   "cornbread",
+   "garlic_bread",
+   "honey_bread",
+   "nether_sourdough_loaf",
+   "sourdough_bread"
   ],
   "canned_cake": [
    "cake"

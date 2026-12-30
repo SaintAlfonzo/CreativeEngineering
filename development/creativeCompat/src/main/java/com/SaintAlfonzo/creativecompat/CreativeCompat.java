@@ -91,7 +91,7 @@ public class CreativeCompat {
 
 		// Moved from Creative Common in the wave 2 carve (plan_wave2_publish.md): the Quark glass shard drops
 		// (loot/GlassShardsModifier, feature_writeup/glass_shards.md) and sack sneak pick-up (storage/SneakPickup).
-		// Walking on blocks, pass-through blocks, melting, item physics, Create: Gravity low gravity, TNT shrapnel and the
+		// Walking on blocks, pass-through blocks, melting, item physics, low gravity, TNT shrapnel and the
 		// Fleet-Footed field of view moved on to Creative Atmosphere (creative-split #1).
 		com.SaintAlfonzo.creativecompat.loot.GlassShardsModifier.register(modEventBus);
 		com.SaintAlfonzo.creativecompat.cats.CatGiftCondition.register(modEventBus);

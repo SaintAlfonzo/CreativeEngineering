@@ -357,43 +357,6 @@ if (global.CD) global.CD.genPut('can_types', 'neapolitan', {
    ],
    "texture": "canned_goods:items/canned_bread"
   },
-  "canned_banana_bread": {
-   "section": "bread",
-   "existing": false,
-   "name": "Canned Banana Bread",
-   "servings": 4,
-   "hunger": 10,
-   "modifier": 0.6,
-   "meat": false,
-   "fast": false,
-   "always": false,
-   "glow": false,
-   "effects": [
-    {
-     "effect": global.effect.climbing,
-     "ticks": 600,
-     "amp": 0,
-     "chance": 1
-    }
-   ],
-   "sources": [
-    "banana_bread"
-   ],
-   "recipes": [
-    {
-     "suffix": "",
-     "inputs": [
-      {
-       "any": [
-        "banana_bread"
-       ],
-       "n": 6
-      }
-     ]
-    }
-   ],
-   "texture": "canned_goods:items/canned_bread"
-  },
   "canned_adzuki_stew": {
    "section": "soup",
    "existing": false,

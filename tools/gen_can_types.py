@@ -330,10 +330,12 @@ EXPLICIT = [
 	('soup', 'canned_insect_stew', 'Canned Insect Stew', ['insect_stew'], False),
 	('golden', 'canned_golden_nutritional_bar', 'Canned Golden Nutritional Bar', ['golden_nutritional_bar'], False),
 
-	('bread', 'canned_bread', None, ['minecraft_bread'], True),
+	# every plain and flavored loaf in one can, with vanilla bread's values and no effect (dishes/jams #3, rulings L41 and
+	# L46): the slots take them mixed. CD swaps/cans.json turns the eight cans they had into this one. Golden, Gilded,
+	# Adzuki Bun and Sweet Roll cans stay their own.
+	('bread', 'canned_bread', None, ['minecraft_bread', 'banana_bread', 'cantaloupe_bread', 'cauliflower_bread', 'cornbread',
+	 'garlic_bread', 'honey_bread', 'nether_sourdough_loaf', 'sourdough_bread'], True),
 	('bread', 'canned_sweet_roll', 'Canned Sweet Rolls', ['sweet_roll'], False),
-	# the id is from when Farmer's Respite's nether wart sourdough was the bread; it is the dough now (baked-goods #27)
-	('bread', 'canned_nether_wart_sourdough', 'Canned Nether Sourdough Loaf', ['nether_sourdough_loaf'], False),
 
 	# pastas (duck and vegetable noodles are canned as pasta)
 	('meal', 'canned_bell_pepper_pasta', 'Canned Bell Pepper Pasta', ['bell_pepper_pasta'], False),
@@ -516,6 +518,8 @@ STRIP_NAME = re.compile(r'^(Bowl of|Plate of|Slice of|Bar of)\s+')
 CAN_SPRITE_NOTE = 'canned_goods:items/canned_food'   # fallback sprite (a section without a GROUP_SPRITE entry)
 # Canned Goods cans removed from the pack (removed_items.js): dropped from can_servings.json and the canned type
 REMOVED = ['canned_food', 'hot_hot_hotpot']
+# Canned Goods cans that took over cans of ours: the food types' canned map names every food in them, not only the first
+MERGED = ['canned_bread']
 # Pack items newer than the last /dumpfood: catalog entries from their startup definitions, used only while the
 # catalog lacks them (drop a row once a dump has it). Same fields as catalog.json; saturation = nutrition x mod x 2.
 PENDING_FOODS = []
@@ -577,7 +581,6 @@ CODE_ACTS = {
 	'goldenfood:golden_chorus_fruit': ['teleport 32'],   # the reaches of GoldenItems (GoldenChorusFruitItem)
 	'goldenfood:enchanted_golden_chorus_fruit': ['teleport 64'],
 	'minecraft:honey_bottle': ['cure minecraft:poison'],
-	'buzzier_bees:honey_bread': ['cure minecraft:slowness', 'cure minecraft:poison'],
 	'buzzier_bees:glazed_porkchop': ['cure minecraft:mining_fatigue', 'cure minecraft:poison'],
 	'neapolitan:strawberries': ['heal 2'],
 	'neapolitan:white_strawberries': ['heal 4'],
@@ -819,11 +822,7 @@ def build(foods, names, keymap_all, keymap_base, types):
 	loop('soup', ['soup'], SKIP['soup'])
 	loop('golden', ['golden', 'golden/enchanted'], SKIP['golden'])
 
-	# honey bread from plain bread + honey, golden cans need honey in the can
-	if 'canned_honey_bread' in cans:
-		cans['canned_honey_bread']['recipes'].append(OrderedDict([('suffix', '_honey'), ('inputs', [
-			OrderedDict([('any', ['minecraft_bread']), ('n', 5)]),
-			OrderedDict([('any', ['honey_bottle']), ('n', 1)])])]))
+	# the cake can from slices; golden cans need honey in the can
 	if 'canned_cake' in cans:
 		cans['canned_cake']['recipes'].append(OrderedDict([('suffix', '_slices'), ('inputs', [
 			OrderedDict([('any', ['cake_slice']), ('n', 4)]),
@@ -992,6 +991,8 @@ def main():
 		types_json['canned'].pop(k, None)
 	for k, c in cans.items():
 		if c['existing']:
+			if k in MERGED:
+				types_json['canned'][k] = c['sources']
 			continue
 		if c.get('food') is False:   # an ingredient can is not a food
 			if k in types['canned']:

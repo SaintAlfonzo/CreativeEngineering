@@ -15,12 +15,12 @@ physics tags. "Differs" = the family's behavior is not what the item does now.
 
 | Items | In a physics tag now | Differs from family | Mod default only | Unclassified |
 |---|---|---|---|---|
-| 19959 | 18512 | 705 | 0 | 0 |
+| 19950 | 18503 | 705 | 0 | 0 |
 
 | Rung | Items |
 |---|---|
 | material | 8761 |
-| tag | 3282 |
+| tag | 3273 |
 | name | 2256 |
 | override | 1259 |
 | material+name | 1242 |
@@ -56,7 +56,7 @@ physics tags. "Differs" = the family's behavior is not what the item does now.
 | gem | sink | lavaproof | 84 | gems, their shards, clusters, buds, storage and budding blocks: items skim on lava, blocks dip then rise (P11, P20) |
 | crystal | sink | fireproof | 193 | other crystals, gem tools and decor, nether geode crystals, prismarine (R6, P20) |
 | glass | sink | burn | 596 | burn transform: dirty glass |
-| container | sink | fireproof | 797 | bottles, potions, buckets, jars, cans, bottled drinks, empty ones too (R9) |
+| container | sink | fireproof | 788 | bottles, potions, buckets, jars, cans, bottled drinks, empty ones too (R9) |
 | powder | sink | fireproof | 56 | dense powders: redstone, glowstone, metal dusts (D4) |
 | fuel | sink | burn | 61 | coal, charcoal, torches, campfires, redstone lamps (R10) |
 | heavy_wood | sink | burn | 38 | treated wood (R11, no ash D2), crossbow, wooden shield, armor stand (R7) |
@@ -82,7 +82,7 @@ Sorted by items needing attention (unclassified + mod default + differs).
 
 | Mod | Items | Manual | Unclassified | Mod default | Differs | Top families |
 |---|---|---|---|---|---|---|
-| creativedelight | 521 | 513 | 0 | 0 | 69 | container 356, wood 68, food 46 |
+| creativedelight | 512 | 504 | 0 | 0 | 69 | container 347, wood 68, food 46 |
 | delightful | 139 | 130 | 0 | 0 | 51 | food 43, metal 33, lavaproof 14 |
 | fruitsdelight | 274 | 269 | 0 | 0 | 41 | food 124, metal 67, produce 32 |
 | vinery | 151 | 146 | 0 | 0 | 36 | wood 63, container 35, foliage 14 |

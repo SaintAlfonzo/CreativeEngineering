@@ -56,9 +56,6 @@ if (global.CD) global.CD.genPut('food_types', 'corn_delight', {
   "canned_corn_soup": [
    "corn_soup"
   ],
-  "canned_cornbread": [
-   "cornbread"
-  ],
   "canned_cornbread_stuffing": [
    "cornbread_stuffing"
   ],

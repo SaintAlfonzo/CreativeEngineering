@@ -13626,7 +13626,7 @@ i.salt_melt                     = 'salt:salt_melt';     // 64 uses, melts ice an
 i.any_potato                    = '#forge:vegetables/potato';       // potato, potato slices
 i.any_bell_pepper               = '#forge:crops/bell_pepper';       // green, red, yellow
 // ===== BEGIN GENERATED CANS (tools/gen_can_types.py, do not edit) =====
-// 304 cans: raw veggie/fruit/meat/fish, hazard, special, cookies, cooked, bread, salad, soup, meal, pie, feast, drink, golden, dairy, preserve, dessert (kubejs/generation_scripts/food/can_types.json)
+// 296 cans: raw veggie/fruit/meat/fish, hazard, special, cookies, cooked, bread, salad, soup, meal, pie, feast, drink, golden, dairy, preserve, dessert (kubejs/generation_scripts/food/can_types.json)
 i.canned_beetroot                           = 'creativedelight:canned_beetroot';
 i.canned_cabbage                            = 'creativedelight:canned_cabbage';
 i.canned_carrot                             = 'creativedelight:canned_carrot';
@@ -13747,7 +13747,6 @@ i.canned_cave_soup                          = 'creativedelight:canned_cave_soup'
 i.canned_insect_stew                        = 'creativedelight:canned_insect_stew';
 i.canned_golden_nutritional_bar             = 'creativedelight:canned_golden_nutritional_bar';
 i.canned_sweet_roll                         = 'creativedelight:canned_sweet_roll';
-i.canned_nether_wart_sourdough              = 'creativedelight:canned_nether_wart_sourdough';
 i.canned_bell_pepper_pasta                  = 'creativedelight:canned_bell_pepper_pasta';
 i.canned_cheesy_pasta                       = 'creativedelight:canned_cheesy_pasta';
 i.canned_crab_pasta                         = 'creativedelight:canned_crab_pasta';
@@ -13826,13 +13825,6 @@ i.canned_dough                              = 'creativedelight:canned_dough';
 i.canned_pear_with_rock_sugar               = 'creativedelight:canned_pear_with_rock_sugar';
 i.canned_golden_melon_slice                 = 'creativedelight:canned_golden_melon_slice';
 i.canned_adzuki_bun                         = 'creativedelight:canned_adzuki_bun';
-i.canned_banana_bread                       = 'creativedelight:canned_banana_bread';
-i.canned_cantaloupe_bread                   = 'creativedelight:canned_cantaloupe_bread';
-i.canned_cauliflower_bread                  = 'creativedelight:canned_cauliflower_bread';
-i.canned_cornbread                          = 'creativedelight:canned_cornbread';
-i.canned_garlic_bread                       = 'creativedelight:canned_garlic_bread';
-i.canned_honey_bread                        = 'creativedelight:canned_honey_bread';
-i.canned_sourdough_bread                    = 'creativedelight:canned_sourdough_bread';
 i.canned_bowl_of_exotic_fruits              = 'creativedelight:canned_bowl_of_exotic_fruits';
 i.canned_broccoli_salad                     = 'creativedelight:canned_broccoli_salad';
 i.canned_cesar_salad                        = 'creativedelight:canned_cesar_salad';

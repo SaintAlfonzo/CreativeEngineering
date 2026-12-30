@@ -35,7 +35,6 @@
     "BlockEntityRetypeMixin",
     "TagLoaderBlockCutsMixin",
     "JsonReloadBlockCutsMixin",
-    "CreateGravityDimensionMixin",
     "ServerAdvancementManagerMixin",
     "PlayerAdvancementsNullGuardMixin",
     "RandomizableContainerLootMixin",

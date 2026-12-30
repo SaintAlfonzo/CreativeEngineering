@@ -21,8 +21,9 @@ iw = ["immersive_weathering-*", "moonlight-*"]
 trims = ["armortrims-*"]
 we = ["worldedit-mod-*"]
 quark = ["Quark-3.4-*", "AutoRegLib-*"]
-# Create Gravity needs Create (flywheel and registrate are nested in 0.5.1)
-gravity = ["create_gravity-*", "create-1.19.2-*"]
+# Create alone (flywheel and registrate are nested in 0.5.1). The key is from when Create: Gravity was in this group; that
+# mod left the pack in 1.4.0 (misc-gameplay #20) and stored rows still name @gravity
+gravity = ["create-1.19.2-*"]
 nea = ["nock_enough_arrows-*"]
 beacons = ["CerbonsBetterBeacons-*"]
 # Immersive Portals' core is nested in its jar

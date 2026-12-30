@@ -12,7 +12,7 @@ import org.spongepowered.asm.mixin.injection.Constant;
 import org.spongepowered.asm.mixin.injection.ModifyConstant;
 
 /**
- * Low gravity (Create: Gravity's biome factor) for the entities whose tick adds a fixed -0.04 pull: dropped items,
+ * Low gravity (the End's, gravity.EndGravity) for the entities whose tick adds a fixed -0.04 pull: dropped items,
  * falling blocks, primed TNT, minecarts off rails (on rails the track sets the height) and a Shulker bullet that lost
  * its target. Scales that constant by LowGravity.pullScale, on the server and on the client alike (the client predicts
  * items, falling blocks and TNT itself), so no motion packets are needed. An item in water or lava never reaches the

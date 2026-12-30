@@ -12,9 +12,5 @@ if (global.CD) global.CD.genPut('food_types', 'pneumaticcraft', {
    "salmon_tempura"
   ]
  },
- "canned": {
-  "canned_sourdough_bread": [
-   "sourdough_bread"
-  ]
- }
+ "canned": {}
 })

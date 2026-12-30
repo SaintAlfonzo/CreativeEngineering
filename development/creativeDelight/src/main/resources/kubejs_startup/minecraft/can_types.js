@@ -1824,7 +1824,15 @@ if (global.CD) global.CD.genPut('can_types', 'minecraft', {
    "glow": false,
    "effects": [],
    "sources": [
-    "minecraft_bread"
+    "minecraft_bread",
+    "banana_bread",
+    "cantaloupe_bread",
+    "cauliflower_bread",
+    "cornbread",
+    "garlic_bread",
+    "honey_bread",
+    "nether_sourdough_loaf",
+    "sourdough_bread"
    ],
    "recipes": [
     {
@@ -1832,7 +1840,15 @@ if (global.CD) global.CD.genPut('can_types', 'minecraft', {
      "inputs": [
       {
        "any": [
-        "minecraft_bread"
+        "minecraft_bread",
+        "banana_bread",
+        "cantaloupe_bread",
+        "cauliflower_bread",
+        "cornbread",
+        "garlic_bread",
+        "honey_bread",
+        "nether_sourdough_loaf",
+        "sourdough_bread"
        ],
        "n": 6
       }

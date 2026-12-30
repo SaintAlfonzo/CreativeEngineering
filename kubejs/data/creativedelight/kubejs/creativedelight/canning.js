@@ -86,6 +86,9 @@ global.CD.recipes(() => {
 						ids.forEach((id, slot) => {
 							if (typeof id !== 'string') throw new Error(inp.any[slot] + ' is not in item_dict')
 						})
+						// foods of absent mods are no alternative; with none left NCH skips the recipe as absent
+						var here = ids.filter(id => global.has(id))
+						if (here.length) ids = here
 						// slot by slot: every slot takes any of the alternatives, and Item.of(tag, n) would be the tag's first item
 						for (var n = 0; n < inp.n; n++) input.push(ids.length === 1 ? ids[0] : ids)
 					})
@@ -451,13 +454,13 @@ global.CD.recipes(() => {
 	// Goal
 	// (Bread Type x2) sized meals, 4 Meals/Can
 	// 6 Bread / can
-	// No additives, special honey bread additive recipe, All bread items but scones, bread slice, toast, tortilla
+	// No additives. Every plain or flavored loaf makes the same can (Canned Bread, vanilla bread's values), mixed or not;
+	// sweet rolls, adzuki buns and golden breads have their own. No scones, bread slice, toast, tortilla
 
 	// Food- Hunger Points, Saturation
 
 	// Bread- 5, 6
 	// (10, 12) x4 meals
-	// Canned Honey Bread also has a second recipe: 5 bread + a honey bottle.
 	canSection('bread')
 
 	// ============================================================

@@ -28,6 +28,9 @@ import re
 import statistics
 import sys
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import food_catalog  # noqa: E402  (replaced_ids)
+
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 FOODS = os.path.join(ROOT, 'kubejs/exported/food/foods.json')
 RECIPES = os.path.join(ROOT, 'kubejs/exported/food/recipes.json')
@@ -70,6 +73,9 @@ class Table:
 	def __init__(self):
 		self.rules = json.load(open(RULES, encoding='utf-8'))
 		self.foods = {f['id']: f for f in json.load(open(FOODS, encoding='utf-8'))['foods']}
+		# items a swap list replaced for good, still named by an older dump
+		for fid in food_catalog.replaced_ids() - set(load_dict().values()):
+			self.foods.pop(fid, None)
 		recipes = json.load(open(RECIPES, encoding='utf-8'))['recipes']
 		types = json.load(open(TYPES, encoding='utf-8'))
 		keys = load_dict()
@@ -78,7 +84,8 @@ class Table:
 		for can, srcs in types.get('canned', {}).items():
 			if can in keys:
 				ids = [keys[s] for s in (srcs if isinstance(srcs, list) else [srcs]) if s in keys]
-				self.cans[keys[can]] = ids
+				first = self.rules['canSource'].get(can)
+				self.cans[keys[can]] = [keys[first]] if first else ids
 		# Types: food_types.json first (it is ahead of the dump after an edit), the dump's tags as fallback.
 		self.type = {}
 		for ty, ks in types.get('types', {}).items():

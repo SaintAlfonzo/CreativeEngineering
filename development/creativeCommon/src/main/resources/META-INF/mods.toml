@@ -77,14 +77,6 @@ versionRange="*"
 ordering="NONE"
 side="BOTH"
 
-# per-dimension limit on its entity ticks (1 mixin; low gravity for non-living entities is Creative Compat's)
-[[dependencies.creativecommon]]
-modId="create_gravity"
-mandatory=false
-versionRange="*"
-ordering="NONE"
-side="BOTH"
-
 # whistle arrow goal skip
 [[dependencies.creativecommon]]
 modId="nock_enough_arrows"

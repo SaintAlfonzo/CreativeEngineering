@@ -104,9 +104,6 @@ if (global.CD) global.CD.genPut('food_types', 'delightful', {
   "canned_cantaloupe": [
    "cantaloupe_slice"
   ],
-  "canned_cantaloupe_bread": [
-   "cantaloupe_bread"
-  ],
   "canned_cooked_cactus_steak": [
    "cactus_steak"
   ],

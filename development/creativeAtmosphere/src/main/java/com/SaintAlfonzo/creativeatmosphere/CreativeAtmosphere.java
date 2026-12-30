@@ -37,7 +37,7 @@ import org.slf4j.Logger;
 /**
  * Creative Atmosphere (feature_writeup/plan_cold_sweat.md section 5): temperature and the pack's world physics. Split
  * out of Creative Compat (row creative-split #1): walking on blocks and pass-through blocks (surface/),
- * melting (melting/), dropped item physics and burning (itemphysic/, the JEI Burning rows), Create: Gravity low gravity
+ * melting (melting/), dropped item physics and burning (itemphysic/, the JEI Burning rows), gravity in the End
  * (gravity/), TNT shrapnel (shrapnel/), the Fleet-Footed field of view (mobs/FleetFootedFov) and the Snow! Real Magic
  * fold-in (compat/SnowRealMagic*). Requires Creative Common and Creative Compat. Each hook on another mod applies only
  * when that mod is loaded: mixins through compat/AtmosphereMixinPlugin, listeners through the {@link ModList} checks below.
@@ -78,8 +78,7 @@ public class CreativeAtmosphere {
 		MinecraftForge.EVENT_BUS.register(com.SaintAlfonzo.creativeatmosphere.itemphysic.CampfireOutputs.class);
 		BurnBursts.register(ShrapnelSpawner::burst);
 		// Melting (melting/; [melting], mixins MeltingBlockStateMixin, BiomeMeltMixin, VanillaLightMeltMixin,
-		// RareIceLightMeltMixin, EndFireMixin; the Saltable tooltip is melting/SaltableTooltip). Create: Gravity low
-		// gravity is gravity/LowGravity and the LowGravity* mixins; its dimension limit stays in Common (W2-4).
+		// RareIceLightMeltMixin, EndFireMixin; the Saltable tooltip is melting/SaltableTooltip).
 		MinecraftForge.EVENT_BUS.register(com.SaintAlfonzo.creativeatmosphere.melting.Melting.class);
 		modEventBus.addListener(com.SaintAlfonzo.creativeatmosphere.melting.Melting::onConfig);
 		// Alex's Mobs Fleet-Footed field of view (mobs/FleetFootedFov; the fix itself stays Creative Compat's

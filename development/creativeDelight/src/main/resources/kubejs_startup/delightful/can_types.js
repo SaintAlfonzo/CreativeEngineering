@@ -441,43 +441,6 @@ if (global.CD) global.CD.genPut('can_types', 'delightful', {
    ],
    "recipes": []
   },
-  "canned_cantaloupe_bread": {
-   "section": "bread",
-   "existing": false,
-   "name": "Canned Cantaloupe Bread",
-   "servings": 4,
-   "hunger": 18,
-   "modifier": 0.35,
-   "meat": false,
-   "fast": false,
-   "always": false,
-   "glow": false,
-   "effects": [
-    {
-     "effect": global.effect.resistance,
-     "ticks": 300,
-     "amp": 0,
-     "chance": 1
-    }
-   ],
-   "sources": [
-    "cantaloupe_bread"
-   ],
-   "recipes": [
-    {
-     "suffix": "",
-     "inputs": [
-      {
-       "any": [
-        "cantaloupe_bread"
-       ],
-       "n": 6
-      }
-     ]
-    }
-   ],
-   "texture": "canned_goods:items/canned_bread"
-  },
   "canned_field_salad": {
    "section": "salad",
    "existing": false,

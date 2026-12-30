@@ -18,9 +18,6 @@ if (global.CD) global.CD.genPut('food_types', 'buzzier_bees', {
  "canned": {
   "canned_glazed_porkchop": [
    "glazed_porkchop"
-  ],
-  "canned_honey_bread": [
-   "honey_bread"
   ]
  }
 })

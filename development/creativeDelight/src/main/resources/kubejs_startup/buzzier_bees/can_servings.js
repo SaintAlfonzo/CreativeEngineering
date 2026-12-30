@@ -4,7 +4,6 @@
 // Servings per can, buzzier_bees part. Readers merge every part with global.CD.genMerge('can_servings') (creative_delight.md 28.2).
 if (global.CD) global.CD.genPut('can_servings', 'buzzier_bees', {
  "servings": {
-  "canned_honey_bread": 4,
   "canned_glazed_porkchop": 3
  }
 })

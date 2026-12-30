@@ -12,7 +12,7 @@ import org.spongepowered.asm.mixin.injection.ModifyConstant;
  * with its own -0.04 in ItemPhysicServer.updatePre, so LowGravityPullMixin's constant is never used for items. Scales
  * that constant the same way, on both sides (the method runs on the server and on the client). The -0.02 branch of the
  * same method is an item in a fluid and stays as it is, as vanilla's swimming path does. Applies only when ItemPhysic
- * and Create Gravity are both loaded (CompatMixinPlugin): LowGravity needs Create Gravity's classes.
+ * is loaded (AtmosphereMixinPlugin).
  */
 @Mixin(targets = "team.creative.itemphysic.server.ItemPhysicServer", remap = false)
 public abstract class LowGravityItemPhysicMixin {

@@ -697,66 +697,6 @@ if (global.CD) global.CD.genPut('can_types', 'veggiesdelight', {
    ],
    "texture": "canned_goods:items/canned_food"
   },
-  "canned_cauliflower_bread": {
-   "section": "bread",
-   "existing": false,
-   "name": "Canned Cauliflower Bread",
-   "servings": 4,
-   "hunger": 12,
-   "modifier": 0.6,
-   "meat": false,
-   "fast": false,
-   "always": false,
-   "glow": false,
-   "effects": [],
-   "sources": [
-    "cauliflower_bread"
-   ],
-   "recipes": [
-    {
-     "suffix": "",
-     "inputs": [
-      {
-       "any": [
-        "cauliflower_bread"
-       ],
-       "n": 6
-      }
-     ]
-    }
-   ],
-   "texture": "canned_goods:items/canned_bread"
-  },
-  "canned_garlic_bread": {
-   "section": "bread",
-   "existing": false,
-   "name": "Canned Garlic Bread",
-   "servings": 4,
-   "hunger": 10,
-   "modifier": 0.4,
-   "meat": false,
-   "fast": true,
-   "always": false,
-   "glow": false,
-   "effects": [],
-   "sources": [
-    "garlic_bread"
-   ],
-   "recipes": [
-    {
-     "suffix": "",
-     "inputs": [
-      {
-       "any": [
-        "garlic_bread"
-       ],
-       "n": 6
-      }
-     ]
-    }
-   ],
-   "texture": "canned_goods:items/canned_bread"
-  },
   "canned_broccoli_salad": {
    "section": "salad",
    "existing": false,

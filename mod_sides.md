@@ -11,7 +11,7 @@ Mods are matched by **mod id**, so updating a mod to a new version needs no edit
 | `client` | Rendering, HUD, tooltips, menus, recipe viewers. The server never loads it | No |
 | `dev` | Dev instance only (Creative Devtools). `tools/dump_server_mods.py` and `tools/build_deploy.py` skip it; scratch servers load it | No |
 
-**Current count:** 375 both, 0 server, 43 client, 2 dev (420 rows; recounted 2026-11-14 when Debugify Reforged was added).
+**Current count:** 380 both, 0 server, 43 client, 2 dev (425 rows; recounted 2026-12-29 when Create: Gravity was removed).
 
 ## Keeping this up to date
 
@@ -105,7 +105,6 @@ Mods are matched by **mod id**, so updating a mod to a new version needs no edit
 | both | Create: Dynamic Village | `dynamicvillage` | `dynamicvillage-v0.4-1.19.2.jar` |  |
 | both | Create: Factory | `create_factory` | `create_factory-0.0.2-1.19.2.jar` |  |
 | both | Create: Framed | `createframed` | `createframed-1.19.2-1.4.5.1.jar` |  |
-| both | Create: Gravity | `create_gravity` | `create_gravity-1.19.2-1.2.0-all.jar` |  |
 | both | Create: Interiors | `interiors` | `interiors-0.5.6+forge-mc1.19.2-build.105.jar` |  |
 | both | Create: Netherless | `create_netherless` | `create_netherless-1.19.2-1.3.jar` |  |
 | both | Create: Power Loader | `create_power_loader` | `create_power_loader-1.5.0-mc1.19.2.jar` |  |

@@ -61,6 +61,17 @@ mandatory=false
 versionRange="[0,0.0.1)"
 ordering="NONE"
 side="BOTH"
+# Create: Gravity must not be installed next to this jar: both change gravity, falls and air in the End (ruling L45). Forge
+# checks this while it lists the mods, before any mod code or mixin runs, and stops the start of the client and the server.
+# The range is one version that no jar has, and it is the message: Forge's error screen reads "Mod creativeatmosphere only
+# supports create_gravity <text>", the log prints it as the expected range. No comma or bracket may be in it
+# (tools/test_gravity_conflict.sh).
+[[dependencies.creativeatmosphere]]
+modId="create_gravity"
+mandatory=false
+versionRange="[not being installed: Creative Atmosphere implements these gravity rules itself and is incompatible with Create: Gravity]"
+ordering="NONE"
+side="BOTH"
 # The mods the hooks target: optional, each mixin is gated on its mods (compat/AtmosphereMixinPlugin) and each listener on
 # ModList. No ordering, so the load order stays the default.
 [[dependencies.creativeatmosphere]]
@@ -96,12 +107,6 @@ ordering="NONE"
 side="BOTH"
 [[dependencies.creativeatmosphere]]
 modId="itemphysic"
-mandatory=false
-versionRange="*"
-ordering="NONE"
-side="BOTH"
-[[dependencies.creativeatmosphere]]
-modId="create_gravity"
 mandatory=false
 versionRange="*"
 ordering="NONE"

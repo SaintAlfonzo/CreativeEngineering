@@ -351,36 +351,6 @@ if (global.CD) global.CD.genPut('can_types', 'corn_delight', {
    ],
    "texture": "canned_goods:items/canned_food"
   },
-  "canned_cornbread": {
-   "section": "bread",
-   "existing": false,
-   "name": "Canned Cornbread",
-   "servings": 4,
-   "hunger": 8,
-   "modifier": 0.5,
-   "meat": false,
-   "fast": false,
-   "always": false,
-   "glow": false,
-   "effects": [],
-   "sources": [
-    "cornbread"
-   ],
-   "recipes": [
-    {
-     "suffix": "",
-     "inputs": [
-      {
-       "any": [
-        "cornbread"
-       ],
-       "n": 6
-      }
-     ]
-    }
-   ],
-   "texture": "canned_goods:items/canned_bread"
-  },
   "canned_corn_soup": {
    "section": "soup",
    "existing": false,

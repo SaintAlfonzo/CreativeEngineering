@@ -7,7 +7,7 @@
 		"tierTops: best food of each tier (R2). Tiers low / mid / high are by q (lowMax, midMax) or Nourishment = high;",
 		"their values are capped at the top. dragon, gilded, feast, golden get a multiplier fitted to the top.",
 		"ceilings: after all rules, each tier is scaled so the cumulative columns (none, no dragon, ... low only) peak at the listed targets, one per chain step (plan R15; without targets, evenly spaced from top to low, R14); tierTops are the values before this scale.",
-		"canShare: a can scores this share of its source (R4). nonFood: value of a non-food recipe input (R9);",
+		"canShare: a can scores this share of its best source (R4), or of the one canSource names. nonFood: value of a non-food recipe input (R9);",
 		"containers score 0. families: members share one diet entry and one value (R5, R6)."
 	],
 	"curve": [[0, 0], [2, 1], [5, 3], [12, 6], [30, 9]],
@@ -17,6 +17,7 @@
 	"tierTops": { "dragon": 11, "gilded": 10, "feast": 8, "golden": 7, "high": 6, "mid": 3, "low": 1 },
 	"ceilings": { "top": 100, "low": 20, "targets": [20, 36.7, 53.3, 60, 72, 84, 100], "chain": ["low", "mid", "high", "golden", "feast", "gilded", "dragon"], "memory": 32, "maxRotation": 32 },
 	"canShare": 0.8,
+	"canSource": {"canned_bread": "minecraft_bread"},
 	"fillingCoating": { "item": "create:bar_of_chocolate", "share": 1.5 },
 	"dishFloorStep": 0.1,
 	"vanillaMeats": ["minecraft:cooked_beef", "minecraft:cooked_porkchop", "minecraft:cooked_chicken", "minecraft:cooked_mutton",

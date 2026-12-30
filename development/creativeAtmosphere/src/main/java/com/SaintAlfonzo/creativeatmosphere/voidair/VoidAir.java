@@ -34,8 +34,7 @@ import net.minecraftforge.fml.ModList;
  * drops under half. Water Breathing, Respiration and the like do nothing.</li>
  * <li><b>Falling out of the world.</b> Forgiving Void puts the player back at the top and marks it until it lands. While it
  * falls with that mark a "below" rule still counts, and damage from here gets through the invulnerability the loop gives.</li>
- * <li><b>The End.</b> Void damage starts at {@code endVoidY}, vanilla's amount, down to where vanilla's own begins.
- * Replaces Create: Gravity's oxygen rule (mixin {@code CreateGravityOxygenMixin}).</li>
+ * <li><b>The End.</b> Void damage starts at {@code endVoidY}, vanilla's amount, down to where vanilla's own begins.</li>
  * </ul>
  */
 public final class VoidAir {
@@ -95,11 +94,6 @@ public final class VoidAir {
 			parsedFrom = lines;
 		}
 		return rules.isEmpty() ? List.of() : rules.getOrDefault(level.dimension().location().toString(), List.of());
-	}
-
-	/** Whether this level has a rule of ours: Create: Gravity's oxygen rule is off there. */
-	public static boolean ruled(Level level) {
-		return on() && !rulesOf(level).isEmpty();
 	}
 
 	private static boolean exempt(Player player) {
