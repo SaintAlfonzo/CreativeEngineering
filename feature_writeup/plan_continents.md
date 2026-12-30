@@ -242,6 +242,16 @@ Today the floor drops in one step: about y 50 near land, about y 8 beyond, and t
 | 19 | 53 % | 35 | 382 | 0.42 km |
 | 20 | 53 % | 39 | 162 | 0.40 km |
 
+The same maps in biome colors, without and with the lines (asked for by the owner, 2026-12-30):
+
+| Seed | Height colors, lines | Biome colors | Biome colors, lines |
+|---|---|---|---|
+| 17 | [picture](seed_preview/wide_seed_17.png) | [picture](seed_preview/wide_seed_17_biomes.png) | [picture](seed_preview/wide_seed_17_biomes_lines.png) |
+| 18 | [picture](seed_preview/wide_seed_18.png) | [picture](seed_preview/wide_seed_18_biomes.png) | [picture](seed_preview/wide_seed_18_biomes_lines.png) |
+| 19 | [picture](seed_preview/wide_seed_19.png) | [picture](seed_preview/wide_seed_19_biomes.png) | [picture](seed_preview/wide_seed_19_biomes_lines.png) |
+| 20 | [picture](seed_preview/wide_seed_20.png) | [picture](seed_preview/wide_seed_20_biomes.png) | [picture](seed_preview/wide_seed_20_biomes_lines.png) |
+
+- Biomes come from the pack's own files, as in 2.6, before any new balancing: the two dune biomes (CNT-23) still have today's small share.
 - The red lines are the middle of today's mountain chains (CNT-16): where Tectonic's erosion noise is zero and the smoothed ground is above 112.
 - Rivers and lakes are worked out landmass by landmass, as planned for the game (`routewide.py`), so inside the border they differ from the single pictures of section 7.
 - Landmasses and largest are counted on the 72,000 x 72,000 blocks worked out; a landmass at the edge is counted with the part inside.
