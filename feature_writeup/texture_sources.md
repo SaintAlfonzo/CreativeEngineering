@@ -152,7 +152,6 @@ pixels no recolour explains, or no source found.
 | Barbeque's Delight trays (9 woods) | 9 | recolours | tool? |
 | CD culture blocks (7), dough blocks (5) | 12 | edited / unmatched | tool? (dough blocks 2026-10-25 logs show both the owner's tools and pixel code) |
 | `kubejs/assets/vintagedelight/textures/block` oat stages | 10 | recolours; `oat_stage0` unmatched | tool? |
-| Title panoramas (`kubejs/assets/minecraft/textures/gui/title/background`) | 6 | unmatched | owner's screenshots? |
 | Smaller: Lightman's Currency coins (4), Vintage Improvements springs (4), Creative Brewing potion buckets (6, `potion_bucket_texture.py` layer split of the vanilla water bucket), Hearth salt licks (3, `generate_salt_lick_textures.py` brightness ratio) and tilled end stone (2), Rustic pancakes (6), Creative Magic dark fire (2), Exposure camera bag (2), Solraspberry `liquid_diet_log`, CE `creosote_soaked_sawdust`, `amethyst_lens`, `layered_obsidian`, `felsic_block`, Create crushed aluminium, arrows | about 45 | mixed | per file; the potion bucket split and salt lick ratio are AI-written transforms, so they are `redo` unless the owner counts a layer split as a combine |
 
 ## 7. Derived textures: sources and use

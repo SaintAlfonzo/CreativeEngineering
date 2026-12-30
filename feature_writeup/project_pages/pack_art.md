@@ -233,7 +233,6 @@ Usable with credit and the license notice.
 | Create: Factory | create_factory-0.0.2-1.19.2.jar | MIT License |
 | Create: Fast Schematic Cannon | CreateFastSchematicCannon-2.6.1-0.5.1i-forge-1.19.2.jar | MIT |
 | Create: Framed | createframed-1.19.2-1.4.5.1.jar | MIT |
-| Create: Gravity | create_gravity-1.19.2-1.2.0-all.jar | MIT License |
 | Create: Netherless | create_netherless-1.19.2-1.3.jar | Academic Free License v3.0 |
 | Create: Power Loader | create_power_loader-1.5.0-mc1.19.2.jar | MIT |
 | Create: Steam  | Steam_Rails-1.6.6+forge-mc1.19.2.jar | MIT |

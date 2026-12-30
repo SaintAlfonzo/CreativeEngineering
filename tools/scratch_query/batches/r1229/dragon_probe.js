@@ -19,6 +19,12 @@
 	var waiting = null, slain = null
 	function out(s) { console.info('[zeg] ' + s) }
 	function run(server, command) { server.runCommandSilent(command) }
+	/** Dragons in the End, a dying one included: level.getDragons() leaves it out as soon as its health is 0, 200 ticks before the egg. */
+	function dragons(level) {
+		var n = 0
+		level.getAllEntities().forEach(e => { if (e != null && String(e.getType()) == 'minecraft:ender_dragon') n++ })
+		return n
+	}
 	/** getLevel(ResourceKey) is ambiguous for Rhino, so the End is looked up by name. */
 	function end(server) {
 		var found = null
@@ -64,7 +70,7 @@
 		switch (a[0]) {
 			case 'state': {
 				var p = portal(level), hits = eggs(level, p)
-				out('state ' + a[1] + ' portal=' + (p == null ? 'none' : p.x + ',' + p.y + ',' + p.z) + ' dragons=' + level.getDragons().size()
+				out('state ' + a[1] + ' portal=' + (p == null ? 'none' : p.x + ',' + p.y + ',' + p.z) + ' dragons=' + dragons(level)
 					+ ' previously=' + fightData(level).getBoolean('PreviouslyKilled') + ' eggs=' + hits.length + ' egg_items=' + sums(level).items
 					+ ' at=' + (hits.length ? hits.map(h => h.x + ',' + h.y + ',' + h.z).join(';') : '-'))
 				return
@@ -81,7 +87,7 @@
 				return
 			}
 			case 'slay':
-				if (level.getDragons().size() != 1) throw 'dragons alive: ' + level.getDragons().size()
+				if (dragons(level) != 1) throw 'dragons alive: ' + dragons(level)
 				run(server, 'execute in minecraft:the_end run kill @e[type=minecraft:experience_orb,x=0,y=70,z=0,distance=..400]')
 				run(server, 'data merge entity @e[type=minecraft:ender_dragon,limit=1] {Health:0f}')
 				slain = { label: a[1], left: 1200, gone: 0, xp: 0 }
@@ -99,7 +105,7 @@
 	ServerEvents.tick(event => {
 		if (waiting == null && slain == null) return
 		try {
-			var level = end(event.server), n = level.getDragons().size()
+			var level = end(event.server), n = dragons(level)
 			if (waiting != null && (n > 0 || --waiting <= 0)) { out(n > 0 ? 'dragon alive' : 'dragon late'); waiting = null }
 			if (slain != null) {
 				slain.xp = Math.max(slain.xp, sums(level).xp)

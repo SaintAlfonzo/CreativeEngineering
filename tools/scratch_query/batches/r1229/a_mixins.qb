@@ -150,8 +150,11 @@ sleep 1
 > pbot vulnerable v02 on
 > effect give v02 minecraft:resistance 120 4 true
 sleep 1
+pace 0.1
 > setblock 330016 -61 31016 minecraft:air
-sleep 2
+repeat 20
+> cdevtest player v02
+end
 > fill 330014 -61 31014 330018 -61 31018 minecraft:grass_block
 pace 0.2
 repeat 40
@@ -174,6 +177,7 @@ reject (\[cdevtest\] .*(done=0|error=|placed=false)|\[(c3|zpwg9c|zeg)\] (error|n
 @commands a survival bot on a platform in the End; its air after 10 s, each hit over 65 s; then sent to the Overworld with no air left
 @pass air about 230 after 10 s; hits of 2, 60 ticks apart; no hit and air 300 after the arrival
 @fails VoidAir.java, VoidRules.java, VoidAirRefillMixin. Air stays 300 for every bot: the tag ce_temp_on or `pbot vulnerable` is missing (rig)
+# the End is chilly to cold: the cold trade-off (TempEffects.onHurt) takes 5 or 10 % off, so 1.8 to 2 and 3.6 to 4 count
 @from void_air.md VOID-03, VOID-11 (pearl, gateway and Immersive Portals stay for a player)
 pace 0.4
 > gamerule doMobSpawning false
@@ -194,8 +198,8 @@ sleep 10
 expect verb=player name=v03 .*air=(1[89]\d|2[0-5]\d)\b
 > cdevtest hurts v03 1300
 waitlog verb=hurts end=done 80
-count verb=hurts who=v03 .*source=creativeatmosphere\.void_air amount=2(\.0)?\b >= 4
-reject verb=hurts who=v03 .*source=creativeatmosphere\.void_air amount=(?!2(\.0)?\b)
+count verb=hurts who=v03 .*source=creativeatmosphere\.void_air amount=(2(\.0)?|1\.[89]\d*)\b >= 4
+reject verb=hurts who=v03 .*source=creativeatmosphere\.void_air amount=(?!(2(\.0)?|1\.[89]\d*)\b)
 look the t= values of the void_air hits: 60 ticks apart, the first one 60 ticks after the air is gone
 > forceload add 330000 31000 330031 31031
 sleep 3
@@ -246,7 +250,7 @@ repeat 24
 end
 pace 0.4
 waitlog verb=hurts end=done 20
-expect verb=hurts who=v04 .*source=outOfWorld amount=4(\.0)?\b
+expect verb=hurts who=v04 .*source=outOfWorld amount=(4(\.0)?|3\.[68]\d*)\b
 look the health first drops in a reading with y under 0 (y=-...), never above it
 > execute in minecraft:the_end run tp v04 406.5 71 406.5
 > pbot remove v04

@@ -38,8 +38,10 @@ fixed key (its own name lookup) and stores eaten foods without order.
   (complexity; was `HARDEST`), `CUSTOM` (since 2026-11-20, plan_diet_books_r2.md A8). A config still on a removed value
   resets to the default.
 - **Custom order:** `[foodDictionary] customOrder`, item ids listed first in their order, the rest after (uneaten
-  order; mod and name when that is `CUSTOM` too). Empty (default) = `CUSTOM` hidden: the button skips it and a config
-  on it sorts as the uneaten order. To be filled with the JEI food family order (`food-tuning #15`).
+  order; mod and name when that is `CUSTOM` too). The pack ships it filled with 1631 foods in JEI's order
+  (`food-tuning #15`; [tools/gen_food_dict_order.py](../tools/gen_food_dict_order.py): the food section first, then edible
+  items of other sections, no removed or merged items; rerun after a new food dump). Empty (the mod's default) =
+  `CUSTOM` hidden: the button skips it and a config on it sorts as the uneaten order.
 - **Eaten foods:** a sort button at the top right of the eaten-foods pages (after Sophisticated Backpacks' sort-type
   button, own code: a click steps to the next state, the tooltip names it, an item icon per state): newest unlock
   first (golden carrot), latest eaten first (clock; Apple Pie's meal memory, foods it no longer remembers last),
@@ -48,7 +50,9 @@ fixed key (its own name lookup) and stores eaten foods without order.
   2026-11-19 (NBT `solrp_unlockOrder` on Carrot's list, synced and kept through death); older unlocks sort after the
   ordered ones, in the uneaten order.
 - **Mouse wheel** flips one page per notch.
-- Later: a hand-made type sort mirroring the JEI food family order (`food-tuning #15`).
+- **Removed foods** (1.4.0, `food-tuning #91`): the lists, the total and "foods tasted" leave out
+  `global.removedItems`, the list JEI hiding reads, eaten ones too. The saved record keeps them (`/foodlist size` counts
+  them), so no heart, milestone or diet benefit changes (`CarrotFoodItemsMixin`, `client/TastedCount`).
 - Tests: CQ-FDI-01 to -04 (drafts until the owner's look-check).
 
 ## Tests (prefix FDI)
@@ -133,6 +137,12 @@ and make food eaten out of a lunchbox register as the food.
 - [ ] **FDI-08:** Open both books -> no lunchbox, lunchbag or other lunchbox tier listed
 - [ ] **FDI-09:** Eat a food out of a lunchbox -> the food, not the lunchbox, is tasted in both books; Diet Tracker queue gets one entry
 - [ ] **FDI-10:** Put each food kind into a lunchbox -> the blacklist did not change what the lunchbox accepts
+
+### 1.4.0 leftovers tests (open)
+
+Rows of scratch run r1229 ([README](../tools/scratch_query/batches/r1229/README.md): boots and setup). Each line names its batch.
+
+- [ ] **FDI-11:** ([k_client.qb](../tools/scratch_query/batches/r1229/k_client.qb)) Food Dictionary after eating a removed food: it counts and lists 2 of 3, the saved record keeps 3. Expected: the record says 3; LOOK: 2 foods tasted and no Kippers.
 
 ## History
 

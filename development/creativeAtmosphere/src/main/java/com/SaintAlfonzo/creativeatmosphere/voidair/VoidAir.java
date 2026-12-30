@@ -40,8 +40,9 @@ import net.minecraftforge.fml.ModList;
 public final class VoidAir {
 
 	public static final DamageSource VOID_AIR = new DamageSource(CreativeAtmosphere.MOD_ID + ".void_air").bypassArmor();
-	/** Forgiving Void's mark on a player it sent back to the top, until the landing. */
+	/** Forgiving Void's mark on a player it sent back to the top, until the landing; it sits in Balm's part of the player data. */
 	private static final String LOOPING = "ForgivingVoidIsFalling";
+	private static final String BALM_DATA = "BalmData";
 	/** Vanilla's void damage, and how far below the world it starts. */
 	private static final float VOID_DAMAGE = 4.0F;
 	private static final int VANILLA_VOID = 64;
@@ -100,9 +101,13 @@ public final class VoidAir {
 		return player.isCreative() || player.isSpectator() || player.getAbilities().invulnerable || !player.isAlive() || TestImmunity.immune(player);
 	}
 
+	private static boolean sentBack(Player player) {
+		return player.getPersistentData().getCompound(Player.PERSISTED_NBT_TAG).getCompound(BALM_DATA).getBoolean(LOOPING);
+	}
+
 	/** Falling after Forgiving Void's return to the top; a glide or a ride ends it. */
 	private static boolean looping(Player player) {
-		return player.getPersistentData().getBoolean(LOOPING) && !player.isFallFlying() && !player.isPassenger();
+		return sentBack(player) && !player.isFallFlying() && !player.isPassenger();
 	}
 
 	private static VoidRules.Rule ruleFor(ServerPlayer player) {
@@ -169,7 +174,7 @@ public final class VoidAir {
 	 * lifted for our damage. A real dimension change keeps its protection.
 	 */
 	private static void hurt(ServerPlayer player, DamageSource source, float amount) {
-		boolean lift = player.isChangingDimension() && player.getPersistentData().getBoolean(LOOPING);
+		boolean lift = player.isChangingDimension() && sentBack(player);
 		DimensionFlag flag = (DimensionFlag) player;
 		if (lift) flag.creativeatmosphere$setChangingDimension(false);
 		try {

@@ -646,6 +646,13 @@ Drafted rows, linted and dry-run only; none has run. Boot groups, setup and rigs
 - [ ] **RC-205:** ([h_engineering_server.qb](todo/build_1_4_0/tests_draft/h_engineering_server.qb)) Coke oven with hoppers: 8 Sawdust and a bucket in, 8 soaked and a full bucket out, 1400 mB used. Action: a hopper on top holds 8 Sawdust and 1 bucket, the oven 1400 mB, a hopper below takes the results; 20 s. Expected: the lower hopper holds 8 Creosote Soaked Sawdust and 1 creosote bucket, the upper hopper and the oven are empty, the tank too; no more and no less.
 - [ ] **CQ-RC-206** ([h_client.qb](todo/build_1_4_0/tests_draft/h_client.qb)): Half soaked Sawdust says how much it holds; the coke oven screen shows it in the container slot. Action: the tooltip of Sawdust with 30 mB and of plain Sawdust; the screen of a coke oven with one half soaked Sawdust. Expected: text: "Creosote: 30 / 50 mB" on the first only; LOOK: the item in the container slot.
 
+### 1.4.0 leftovers tests (open)
+
+Rows of scratch run r1229 ([README](../tools/scratch_query/batches/r1229/README.md): boots and setup). Each line names its batch.
+
+- [ ] **RC-208:** ([b_server.qb](../tools/scratch_query/batches/r1229/b_server.qb)) Upgrade Aquatic's Mulberry Bread is merged into Bread with Jam: no recipe makes the old one. Expected: no recipe gives the old bread; bread and a jam jar give Bread with Jam.
+- [ ] **RC-209:** ([k_client.qb](../tools/scratch_query/batches/r1229/k_client.qb)) Lab furnace with Bricks: the recipe choice button. Expected: LOOK: the choice button is there.
+
 ## 8. History
 
 - By 2026-09-27 (initial git commit): the folder, first on `global.CE`, then on `global.NCH`; shipped with 1.0.3.

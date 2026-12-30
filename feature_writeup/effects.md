@@ -207,15 +207,15 @@ Mods are in alphabetical order after vanilla. Numbers are per level unless state
 | Climbing `vinery:climbing_effect` | Vinery (port) | Y (pack) | Y | N | Y | Banana (raw and most foods) | N | I (capped) |  | N |  | Agility: total; Clinging: slight | Walk into a wall to climb it. | Allows climbing Walls. |
 | Explosion `vinery:creeper_effect` | Vinery (port) | N | - | N | Y |  | Y | I | Explosion power 1 per level (a creeper is 3); self damage 50 at every level | N |  | Instant Damage: slight | You explode (power = level) and take 50 damage. | Causes the player to explode after a few seconds. Kaboom! |
 | Double Jump `vinery:double_jump` | Vinery (port) | N | - | N | Y (pack) |  | Y | VI (Clark Wine aged) | +0.1 jump velocity per level (as Jump Boost); fall damage -1 block and the mid-air jump  | Y | Jump Boost (plus a mid-air jump) | Jump Boost: total | Jump Boost's height and less fall damage, plus a second jump in mid-air. | Jump as high as Jump Boost of the same level, take a little less fall damage, and press jump again in mid-air to jump a second time. |
-| Experience `vinery:experience_effect` | Vinery (port) | N | - | N | Y |  | Y | VI (Mojang Noir aged) | +50% XP from orbs per level (rounded down) | N |  |  | +50% XP from orbs. | Increases Experience gained. |
+| Experience `vinery:experience_effect` | Vinery (port) | Y (pack) | Y | N | Y |  | Y | VI (Mojang Noir aged) | +50% XP from orbs per level (rounded down) | N |  |  | +50% XP from orbs. | Increases Experience gained. |
 | Frosty Armor `vinery:frosty_armor` | Vinery (port) | N | - | N | Y (pack) |  | Y | VI (Eiswein aged) | +4 armor; +2 attack damage; -5% speed per level; freezes 1 tick faster per level above I (full freeze 7 s at I; 3.5 s at II) | N |  | Armor (Vinery), Strength, Slowness: slight | +4 armor, +2 attack damage, -5% speed; freezes you (full freeze in 7 s at I). | Gives +4 armor and +2 attack damage per level, but you walk 5% slower per level and start to freeze; higher levels freeze you faster. |
 | Better than Golden Apples! `vinery:jellie` | Vinery (port) | N | - | N | Y |  | - | - | Unregistered (2.7) | Y | Regeneration, Absorption | Regeneration: total; Absorption: total | Regeneration's healing rate plus 4 absorption per level. | Provides the same but greater benefits than Golden Apples. |
-| Lava Walker `vinery:lava_walker` | Vinery (port) | N | - | N | Y |  | N | I (capped) |  | N |  | Fire Resistance: slight | Walk on lava (no fire protection); standing on lava burns like a magma block without Fire Resistance (pack change 2026-11-12, raspberry_pie.md 4). | Allows walking on Lava. |
-| Magnet `vinery:magnet` | Vinery (port) | N | - | N | Y |  | Y | VI (Magnetic Wine aged) | Pull box 5 blocks + 1 per level; with a full inventory pull speed +0.1 per level | N |  |  | Items within 5 blocks (+1 per level) picked up at once, or pulled to you when full; sneak to pause. | Attracts Items within a small radius to the Player. |
+| Lava Walker `vinery:lava_walker` | Vinery (port) | Y (pack) | Y | N | Y |  | N | I (capped) |  | N |  | Fire Resistance: slight | Walk on lava (no fire protection); standing on lava burns like a magma block without Fire Resistance (pack change 2026-11-12, raspberry_pie.md 4). | Allows walking on Lava. |
+| Magnet `vinery:magnet` | Vinery (port) | Y (pack) | Y | N | Y |  | Y | VI (Magnetic Wine aged) | Pull box 5 blocks + 1 per level; with a full inventory pull speed +0.1 per level | N |  |  | Items within 5 blocks (+1 per level) picked up at once, or pulled to you when full; sneak to pause. | Attracts Items within a small radius to the Player. |
 | Partystarter `vinery:party_effect` | Vinery (port) | N | - | N | Y |  | N | I (capped) |  | N |  |  | Each hit sets off a firework at the target. | Triggers Fireworks that deal Damage when hitting Entities. |
 | Teleport `vinery:teleport` | Vinery (port) | N | - | N | Y (pack) | Chorus Fruit | N | I (capped) |  | N |  | Chorus: total | Random teleport to a safe spot up to 8 blocks away. | Teleports you to a random safe spot up to 8 blocks away. |
 | Trippy `vinery:trippy` (no name) | Vinery (port) | N | - | N | Y |  | N | I (capped) |  | N |  | Nausea, Tipsy: slight | Random screen shader; from the echo tools' discombobulate. | Your view keeps switching to a strange screen filter (inverted, pixelated, blurred, wobbling...) until the effect wears off. |
-| Water Walker `vinery:water_walker` | Vinery (port) | N | - | N | Y |  | N | I (capped) |  | N |  | Oiled: total | Walk on water. | Allows Walking on Water. |
+| Water Walker `vinery:water_walker` | Vinery (port) | Y (pack) | Y | N | Y |  | N | I (capped) |  | N |  | Oiled: total | Walk on water. | Allows Walking on Water. |
 | No Cave Maps `xaerominimap:no_cave_maps` | Xaero's Minimap | N | - | N | Y |  | N | I (capped) |  | N |  | No Cave Maps (harmful): total | Server switch: minimap cave mode off. | Disables and hides cave maps on Xaero's Minimap. |
 | No Cave Maps `xaerominimap:no_cave_maps_harmful` | Xaero's Minimap | N | - | N | Y |  | N | I (capped) |  | N |  | No Cave Maps: total | Same, harmful category. | Disables and hides cave maps on Xaero's Minimap. |
 | No Entity Radar `xaerominimap:no_entity_radar` | Xaero's Minimap | N | - | N | Y |  | N | I (capped) |  | N |  | No Entity Radar (harmful): total | Server switch: radar off. | Disables and hides entities on Xaero's Minimap. |
@@ -636,6 +636,12 @@ crystals, 1.5 min) stays. Haste is also given by held Felsic (I) and Dragon (II)
 (Leaping + dried banana; with Jump Boost I for the same time). 3 min, 8 min with redstone, no strong form. Fleet-Footed
 widens the view by 12.5 % (was 25 %).
 
+**Vinery potions** (1.4.0): Water Walker (awkward + lily pad), Lava Walker (Water Walker + fermented spider eye; the long
+one gives the long one), Magnet (thick + iron block, because awkward + iron block is Resistance) and Experience (awkward +
+bottle o' enchanting). 3 min, 8 min with redstone; Magnet and Experience II with glowstone for 1:30, the walkers have no
+strong form. Splash, lingering, arrows, buckets and mixers follow as for any potion. Allure has none. Water Walker's
+effect color is water blue (`0x3296E6`), Lava Walker's orange-red.
+
 **Worn armor effects** run `[effects] armorEffectSeconds` (40) and are given again at `armorEffectRenewSeconds` (10) left
 ([armor_effects.md](armor_effects.md), `effects #23`).
 
@@ -802,7 +808,8 @@ Code: `effect/PhantomRules`, `effect/PhantomFear`.
   `jeed:effect_provider` set from `foods.json` would put them in JEI too.
 - **F12. Unbrewable beneficial effects. Your call** whether any should get a potion: Fleet-Footed, Orca's Might, Oiled,
   Agility/Climbing, Water Walker, Lava Walker, Magnet, Experience, Allure. The 18 Fruits Delight effects, Neapolitan and
-  Vinery are food-only by design. Agility is remapped to Climbing since 2026-10-31 (2.6), so only Climbing is left of
+  Vinery are food-only by design. Water Walker, Lava Walker, Magnet and Experience have potions since 1.4.0 (2.10);
+  Allure gets none. Agility is remapped to Climbing since 2026-10-31 (2.6), so only Climbing is left of
   that pair. Fleet-Footed and Climbing have potions since 1.4.0 (2.10).
 - **F13.** FIXED 2026-10-20: CEConfig `[effects]` makes it BENEFICIAL (blue), with 5 more recolours from the 2.4
   audit. **Rest is filed as harmful.** Create Confectionery registers it `HARMFUL`, so it shows red, although all it does
@@ -896,7 +903,7 @@ as one potion line (2.10).
   - if not, add. caffinated and phantom bane coexist, caffinated is superset of speed and phantom bane
     - implement phantom bane in caffinated same way as beacon/armor phantom bane, if that is better for performance 
     - purge sunny from game (w/o patching the mod itself, license) (done: More Mooblooms `disableSunny`, F7)
-    - include the unbrewable effects in the writeup, but keep the brewing limited to the wine until the effect shuffle
+    - include the unbrewable effects in the writeup, but keep the brewing limited to the wine until the effect shuffle (replaced for Water Walker, Lava Walker, Magnet and Experience: they have potions since 1.4.0, 2.10)
 
 ## 8. In-game test suite
 
@@ -1041,6 +1048,14 @@ Drafted rows, linted and dry-run only; none has run. Boot groups, setup and rigs
 - [ ] **EF-62:** ([e_steady_after_step6.qb](todo/build_1_4_0/tests_draft/e_steady_after_step6.qb)) Steady in razor wire and in a 6 layer leaf pile: the wire hurts but does not slow, a walk is not pricked, a sprint is (fixed in step 6 part 3b). Action: bots with and without Steady walk 14 blocks of razor wire; a vulnerable bot walks 10 times through 22 blocks of 6 layer oak leaves, without and then with Steady, and then sprints through them 10 times with Steady. Expected: in razor wire the Steady bot walks at 0.19 blocks a tick or more and loses health, the other one is far slower; a walker in 6 layers keeps full health with Steady as without it; the sprinter with Steady loses some.
 - [ ] **EF-63:** ([h_engineering_server.qb](todo/build_1_4_0/tests_draft/h_engineering_server.qb)) Builder's Tea spilling from an open pipe gives Haste for 20 s, not 1 s. Action: a Fluid Tank of tea, a Mechanical Pump on a creative motor and one open pipe; a bot stands in the outflow; its effect read. Expected: Haste with 300 to 400 ticks left (20 s, given again while the tea flows); it was 21.
 - [ ] **CQ-EF-64** ([h_client.qb](todo/build_1_4_0/tests_draft/h_client.qb)): Steady: effect page, ladder line, WTHIT without a slowdown, not sunk into mud. Action: the JEED page of Steady; the ladder text in the language file; WTHIT on corn and a third person view on mud, each without and with Steady. Expected: text: the ladder line as built; LOOK: as the look lines say.
+
+### 1.4.0 leftovers tests (open)
+
+Rows of scratch run r1229 ([README](../tools/scratch_query/batches/r1229/README.md): boots and setup). Each line names its batch.
+
+- [ ] **EF-65:** ([b_server.qb](../tools/scratch_query/batches/r1229/b_server.qb)) Magnet reaches 5 blocks, 6 at level II. Expected: level I leaves it, level II brings it into the inventory.
+- [ ] **EF-66:** ([b_server.qb](../tools/scratch_query/batches/r1229/b_server.qb)) Experience effect: a 10-point orb gives 10, 15 and 20 points. Expected: total 10, 25, 45.
+- [ ] **EF-67:** ([k_client.qb](../tools/scratch_query/batches/r1229/k_client.qb)) JEED: the hazard cans are listed under Poison. Expected: LOOK: the can is on the Poison page.
 
 ## 9. History
 

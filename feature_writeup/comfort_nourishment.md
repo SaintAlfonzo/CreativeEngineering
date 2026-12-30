@@ -562,7 +562,7 @@ These are the foods R1 would change.
 | Nourishment | 14 | 0.75 | 21 | 180 | bowl | same | Lasagna Slice | veggiesdelight |
 | Nourishment | 14 | 0.75 | 21 | 300 | bowl | same | Mutton Chops with Truffle | fungidelight |
 | Nourishment | 14 | 0.75 | 21 | 300 | bowl | same | Pasta with Cheese | brewinandchewin |
-| Nourishment | 14 | 0.75 | 21 | 300 | bowl | same | Pork Marsala With Mushrooms | fungidelight |
+| Nourishment | 14 | 0.75 | 21 | 300 | bowl | same | Pork Marsala with Mushrooms | fungidelight |
 | Nourishment | 14 | 0.75 | 21 | 300 | bowl | same | Rabbit with Morels | fungidelight |
 | Nourishment | 14 | 0.75 | 21 | 300 | bowl | same | Rice And Vegetables | veggiesdelight |
 | Nourishment | 14 | 0.75 | 21 | 300 | bowl | same | Stuffed Zucchinis | veggiesdelight |
@@ -574,7 +574,7 @@ These are the foods R1 would change.
 | Nourishment | 12 | 0.8 | 19.2 | 180 | bowl | same | Roasted Vegetables | veggiesdelight |
 | Nourishment | 12 | 0.8 | 19.2 | 180 | bowl | same | Shakshouka | veggiesdelight |
 | Nourishment | 12 | 0.8 | 19.2 | 180 | bowl | same | Steak And Broccoli | veggiesdelight |
-| Nourishment | 12 | 0.8 | 19.2 | 180 | bowl | same | Steak With Mushrooms | fungidelight |
+| Nourishment | 12 | 0.8 | 19.2 | 180 | bowl | same | Steak with Mushrooms | fungidelight |
 | Nourishment | 12 | 0.8 | 19.2 | 180 | bowl | same | Stuffed Morels | fungidelight |
 | Nourishment | 12 | 0.8 | 19.2 | 180 | bowl | same | Truffle Pasta | fungidelight |
 | Nourishment | 12 | 0.8 | 19.2 | 180 | bowl | same | Vegetable Omelet | brewinandchewin |
@@ -633,7 +633,7 @@ total hunger of the inputs, output hunger is what the bowl restores. "Seconds ru
 | Nourishment | Nourishment | 5 | 11 | 14 | 300 | 240 | Bowl of Stuffed Pumpkin | farmersdelight | cooking (feast, 4 servings) |
 | Nourishment | Nourishment | 5 | 11 | 12 | 300 | 240 | Pad Thai | vintagedelight | cooking |
 | Nourishment | Nourishment | 5 | 10 | 12 | 420 | 240 | Scarlet Pierogi | brewinandchewin | cooking |
-| Nourishment | Nourishment | 5 | 8 | 14 | 300 | 240 | Pork Marsala With Mushrooms | fungidelight | cooking |
+| Nourishment | Nourishment | 5 | 8 | 14 | 300 | 240 | Pork Marsala with Mushrooms | fungidelight | cooking |
 | Nourishment | Nourishment | 5 | 8 | 14 | 300 | 240 | Rabbit with Morels | fungidelight | cooking |
 | Nourishment | Nourishment | 5 | 8 | 14 | 300 | 240 | Rice And Vegetables | veggiesdelight | cooking |
 | Nourishment | Nourishment | 4 | 17 | 12 | 180 | 240 | Steak and Potatoes | farmersdelight | crafting_shaped |
@@ -651,7 +651,7 @@ total hunger of the inputs, output hunger is what the bowl restores. "Seconds ru
 | Nourishment | Nourishment | 4 | 9 | 10 | 300 | 240 | Garlic Baked Cod | veggiesdelight | crafting_shapeless |
 | Nourishment | Nourishment | 4 | 8 | 14 | 300 | 240 | Pasta with Cheese | brewinandchewin | cooking |
 | Nourishment | Nourishment | 4 | 8 | 14 | 180 | 240 | Grilled Salmon | farmersdelight | crafting_shapeless |
-| Nourishment | Nourishment | 4 | 8 | 12 | 180 | 240 | Steak With Mushrooms | fungidelight | cooking |
+| Nourishment | Nourishment | 4 | 8 | 12 | 180 | 240 | Steak with Mushrooms | fungidelight | cooking |
 | Nourishment | **Comfort** | 4 | 5 | 14 | 300 | 240 | Glow Ink Pasta | miners_delight | cooking |
 | Nourishment | Nourishment | 4 | 8 | 12 | 180 | 240 | Creamy Pasta with Chicken Cuts | moredelight | cooking |
 | Nourishment | Nourishment | 4 | 8 | 14 | 300 | 240 | Stuffed Zucchinis | veggiesdelight | cooking |

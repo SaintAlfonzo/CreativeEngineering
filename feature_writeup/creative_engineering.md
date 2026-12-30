@@ -107,7 +107,7 @@ scratchpad only). The live `config/` file is left for the first boot to split (S
 - Engineering -> Common: `util/BurnBursts` (its shrapnel burst reaches Compat's burn-explosion rule), the startup
   loader, NCH. Engineering -> Compat: `CompatConfig.LEAF_PILES` (2.2). Nothing calls Engineering.
 - Stays in Common against the sweep tables: `compat/WthitSheetmetalTank` (third-party IE data, 7.6 WTHIT rule),
-  `JetpackItemTooltipMixin` (tooltip fix), `CreateGravityDimensionMixin` (perf), `shield/EffectTickContext` and
+  `JetpackItemTooltipMixin` (tooltip fix), `shield/EffectTickContext` and
   `damage/` (CB's APIs), `campfire/` accessors.
 - Stays in the pack folder: `server_scripts/wood/removed_woods.js` (must run before `other/item_merges.js`, priority
   -100, and script packs of different jars load in no fixed order), `startup_scripts/changes/block_properties.js` (one
@@ -601,48 +601,12 @@ Not changed: `item_dict` WARN `incomplete -> kubejs:incomplete_item` (pack-regis
 loaded` WARNs came from that instance's old config holding the pack's `overrides` list (delete the file to get the empty
 default). Tests SQ-CCB-01, CQ-CCB-01 to -03 (`scratch_queue.md` (removed 2026-12-01)).
 
-### 7.4 Low gravity for every falling entity, End oxygen, startup script phase (2026-11-08; built, NOT installed)
+### 7.4 Low gravity for every falling entity, End air, startup script phase (2026-11-08; gravity replaced since)
 
-Owner request 2026-11-08 after scratch r1108cge: low gravity for falling blocks, items, TNT, arrows and other
-projectiles, boats, minecarts and every mob, with no network cost, the dimension limit on all of it, the End's oxygen
-rule working, a cleaner script load order, and the physics tags named for Compat. Owner answers: client mirror, keep
-low oxygen in the End, per-file header.
-
-- **Since 2026-12-17 the End's gravity is Creative Atmosphere's** ([creative_atmosphere.md](creative_atmosphere.md) 1.1, `[gravity] end`, default 0.5): one number for living things, items, projectiles, boats and fall damage, Create: Gravity's own End value and its 0.925 fall shrinking are off there (`CreateGravityEndMixin`) so the two never stack. Diving boots and elytra gliding keep Overworld gravity. The Mobs and Everything-else bullets below describe Create: Gravity's biome rule, which holds for any other gravity biome.
-- **Since 2026-12-18 Create: Gravity has no falling effect anywhere** (CA-35, `misc-gameplay #18`; Creative Atmosphere
-  `CreateGravityFallMixin`, which replaces `CreateGravityEndMixin`): its gravity handler never gets a biome entry, so no
-  gravity modifier and no fall shrinking in any biome it lists, and `LowGravity.pullScale` is vanilla outside the End
-  (the biome lookups, the client parse and `CreateGravityConfigAccessor` are gone). The Mobs, Everything else, Network and
-  Dimension limit bullets below are history; the End oxygen rule stays. Test: SQ-ATM-70 (batches r1218).
-- **Mobs**: Create: Gravity already lowers the gravity attribute of every living entity in a gravity biome except
-  `#create_gravity:low_gravity_blacklist` (= `#forge:bosses`: Ender Dragon, Wither), elytra flyers, creative and
-  spectator players and anyone in Create diving boots (`#create_gravity:anti_low_gravity_boots`); falling mobs also
-  take less fall damage (fall distance x0.925 a tick). The attribute is synced, so players predict it themselves.
-  Common keeps its dimension limit on that handler (`CreateGravityDimensionMixin`).
-- **Everything else** (`gravity/LowGravity` + `LowGravity*Mixin`, Creative Compat since 2026-11-24; the ItemPhysic tie and the dedicated-server start fix moved with them): these entities add a fixed pull per tick; Compat
-  scales that constant by `1 + factor` (0.2 at -0.8, 0 at -1): items, falling blocks, TNT, minecarts, Shulker bullets
-  (0.04), XP orbs and fishing bobbers (0.03), arrows / tridents (0.05), llama spit (0.06), thrown projectiles via
-  `getGravity()` (snowball, egg, pearl, potions, bottle o' enchanting, modded subclasses), boats out of water (in water
-  that pull balances buoyancy). With ItemPhysic installed, items take their pull from ItemPhysic's own -0.04 in
-  `ItemPhysicServer.updatePre` instead of vanilla's: `LowGravityItemPhysicMixin` scales that one (applies only with
-  ItemPhysic and Create Gravity both loaded; version range `[1.6.7,1.7)`). Modded entities with their own gravity code (Create's potato cannon projectile and
-  so on) are not covered.
-- **Network (client mirror)**: the scaling runs on server and client alike. The client predicts items, blocks, TNT,
-  orbs, arrows and throwables itself and moves a boat its player steers, so both sides compute the same path and only
-  vanilla's normal position updates are sent. The first version (2026-11-08 00:49) set `hurtMarked` and sent one motion
-  packet per airborne entity per tick; it is gone. Server lookup = the mod's `ServerConfig.getBiomeConfig`; client
-  lookup = Common's own parse of the mod's `biome_configs` strings (`CreateGravityConfigAccessor`; Forge syncs SERVER
-  configs at login; the mod's parsed list is always empty on a dedicated client because each entry needs the server).
-- **Dimension limit**: `LowGravity.dimensionAllowed` asks Common's `perf/GravityDimensions` (perf `gravityLimitDimensions` / `gravityDimensions`, default
-  the End only) gates the lookup for every type and the living handler. The client uses its own copy of Common's
-  config (the pack ships the same file to both sides).
-- **End oxygen (kept)**: Create: Gravity's default makes every gravity biome low-oxygen (factor 100): a survival player
-  with no air supply loses about 1 air a second (measured: air out after about 290 s, 4 air at a time; not the 4 s
-  the config comment implies) and then takes 6 damage every 3 s; a backtank with air stops it
-  (`full_set` false: no helmet needed), Respiration slows it. Was effectively off on dedicated servers until a
-  `/reload` (fixed at 00:49). The mod's tags listed only Create's copper and netherite pieces: Compat
-  `tags/misctags.js` adds every `#create:pressurized_air_sources` backtank (Create Goggles' five) to
-  `create_gravity:backtanks` and the two goggle diving helmets to `create_gravity:diving_helmets`.
+- **Create: Gravity is removed from the pack** (2026-12-29, L44 of [plan_1.4.0_leftovers.md](plan_1.4.0_leftovers.md)).
+  The End's half gravity, for living things, items, projectiles, boats and fall damage, is the pack's own and is Creative
+  Atmosphere's ([creative_atmosphere.md](creative_atmosphere.md) 1.1); the End's lack of air is [void_air.md](void_air.md).
+  Nothing of Creative Common or Creative Compat targets the mod anymore.
 - **Startup script phase** (concern 5 of r1108cge): `JarStartupScripts` runs Creative Common's pack first, then from
   each other jar only the files headed `// phase: helpers` (one `<modid>_helpers` pack per jar, own scope), then the
   pack's `startup_scripts/`, then the rest of every jar. Compat's `func/jei_order.js` carries the header. Replaces the

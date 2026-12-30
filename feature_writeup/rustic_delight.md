@@ -372,6 +372,12 @@ PhantomWing confirmed MIT for the Forge builds and welcomed the port. Effects:
   1.19.2 block predicate in the patch features), every `rusticdelight:` model and texture reference resolves. Live: SQ-RDB-01
   to -06, CQ-RDB-01 (queued).
 
+### 1.4.0 leftovers tests (open)
+
+Rows of scratch run r1229 ([README](../tools/scratch_query/batches/r1229/README.md): boots and setup). Each line names its batch.
+
+- [ ] **RD-49:** ([b_server.qb](../tools/scratch_query/batches/r1229/b_server.qb)) Bell pepper seeds: 1% of ancient city, sky village and balloon chests. Expected: 25 to 85 seeds in each (50 expected; 150 at the old share of 3%).
+
 ## History
 
 Lines moved out of code comments (2026-11-17, plan_rules_fixes.md section 17):

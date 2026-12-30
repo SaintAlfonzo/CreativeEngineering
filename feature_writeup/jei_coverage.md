@@ -226,11 +226,13 @@ No crafting recipe has an ingredient that resolves to zero items (empty tag), so
 
 ## 3. Part 2: recipe types with no JEI category
 
-Not started. Input is already exported: `kubejs/exported/recipes/recipe_types.json` (from the same
-`/dumpcraftingaudit` run) lists every RecipeType with its recipe count, classes and serializers. The
-plan: list every JEI category's RecipeType from the plugins (client side), diff against that file, and
-for types that do have a category check whether the category drops some recipes (as JEI does for
-crafting above). Known already: Vinery's types (fixed in Creative Common 1.0.3, see [vinery_jei.md](vinery_jei.md)).
+Built 2026-12-29 (`jei/jei-coverage #2`, not seen in game): every one of the 131 recipe types of the dump has a JEI page or
+a reason, listed in [recipe_type_pages.csv](../tools/jei_world/recipe_type_pages.csv) and checked by
+`tools/test_jei_world.sh`. The types that had no page are on six world tabs ([jei_world_tabs.md](jei_world_tabs.md) 2). Left
+without a page: `controlengineering:component_cost` and `server_font_width`, the nameless types whose recipes have pages,
+ProjectRed fabrication and the Golden Food and Domestication Innovation anvil books (hardcoded), Botania flowers (L7).
+Vinery's types are fixed in Creative Common 1.0.3 ([vinery_jei.md](vinery_jei.md)). Pages that drop some of their recipes
+can only be found with a client dump of JEI.
 
 ## 4. Part 3: world interactions
 
@@ -294,6 +296,8 @@ and DnD fill themselves; IW and Salt add rows from data and tags.
 | Backported Vinery | grape seeds on a stem with a trunk; shears / empty hand on grape bush, vine and stem -> grapes and age reset; dark cherry leaves -> cherries | hardcoded block `use()` |
 | Create | empty blaze burner on a blaze; haunted bell: **partial**, shown as "???" in Mysterious Item Conversion | hardcoded |
 
+Built on tabs: hoe and shovel on soils (Hoe and Shovel Use), rich soil colonies (Rich Soil).
+
 Suggested: one "Item on block" category (held item + clicked block -> new block + dropped items), filled from the
 ToolAction maps at runtime plus hand-written rows. The generic row alone covers several mods.
 
@@ -310,6 +314,9 @@ ToolAction maps at runtime plus hand-written rows. The generic row alone covers 
 | Alex's Mobs | glass bottle on lava -> lava bottle; bottle on skunk spray -> stink bottle **[I trigger]** | hardcoded |
 | Myrtrees | tree tap on rubberwood + bucket -> latex | hardcoded |
 | Well | well slowly fills, bucket out | hardcoded |
+
+Built on the Filling and Pouring tab: Neapolitan cauldrons, map washing (Quark's is off, so only Supplementaries' marker
+washing), kitchen sink, keg and Botany Pot pouring.
 
 Suggested: "Cauldron and container" category (container + block or fluid -> filled item); the Supplementaries soft
 fluids can be generated from their JSON.
@@ -381,6 +388,8 @@ the portal and campfire rows are info pages.
 | Regrowth | mobs change blocks (cows eat grass, pigs replant, bees grow plants, villagers chop) |
 | Rare Ice, Berry Good, Breedable Killer Rabbit | loot frozen in ice; berries no longer plant (pips do); killer bunny from breeding **[I]** |
 
+Built: the Vinery grape tab (Grape Planting), Vinery leaves (Harvesting by Hand).
+
 Suggested: the Vinery grape tab as its own category in the backportedVinery JEI plugin (it already has 6
 categories); a "Nesting" category in Incubation Additions; info pages for the rest.
 
@@ -394,6 +403,11 @@ Entropinnyum...) and functional flowers (Clayconia sand -> clay, Exoflame...); S
 The Dirty Stuff workstation (tobacco drying, no JEI plugin); ProjectRed fabrication; anvil recipes from Golden Food
 (`gf_enchantment` book) and Domestication Innovation (collar enchants **[I]**), which JEI can show through
 `createAnvilRecipe` the way Delightful does; PneumaticCraft `fuel_quality` (7).
+
+Built 2026-12-29 (Fuel, Ammo and Upgrades, Underground Fluids, Filling and Pouring): the Immersive Engineering types but
+`mineral_mix` (on the excavator veins tab), the reservoirs, the sprinkler, the tobacco workstation, `fuel_quality`. Not
+built: Create Liquid Fuel (its files sit where the game does not read; liquid blaze burner fuels have a page), Botania
+flowers, ProjectRed, the anvil books.
 
 ### 4.10 Already covered (not gaps)
 
@@ -757,6 +771,13 @@ The covered/uncovered split comes from bytecode, not a running JEI. A few looks 
 - [ ] **JC-35 special recipe pages (2026-12-18, `jei-coverage #46`):** JEI uses of a Backpack (each tier) -> an information
   page: crafted alone, a skinned backpack loses the skin, contents and upgrades stay. JEI on a String Light Cord -> an
   information page on the dye pattern and on clearing it. Client check, in [user_checks.md](testing/user_checks.md).
+
+### 1.4.0 leftovers tests (open)
+
+Rows of scratch run r1229 ([README](../tools/scratch_query/batches/r1229/README.md): boots and setup). Each line names its batch.
+
+- [ ] **JC-36:** ([k_client.qb](../tools/scratch_query/batches/r1229/k_client.qb)) Creative Energy is in JEI in creative and not in survival. Expected: listed in creative only.
+- [ ] **JC-37:** ([k_client.qb](../tools/scratch_query/batches/r1229/k_client.qb)) JEI: Salt Dust melting rows, Salt Lick note, Shrimp Fried Rice, Bread with Jam, no Mulberry Bread, the huge mushroom blocks. Expected: the old Mulberry Bread is not listed; LOOK: as the look lines say.
 
 ## 8. History
 

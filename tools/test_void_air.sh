@@ -25,6 +25,8 @@ python3 - <<'PY'
 import glob, re, sys, zipfile
 bad = 0
 for jar, cls, text in (('mods/*orgiving*oid*.jar', r'.*ForgivingVoid\.class', b'ForgivingVoidIsFalling'),
+		('mods/balm-forge-*.jar', r'.*/ForgeBalmHooks\.class', b'PlayerPersisted'),
+		('mods/balm-forge-*.jar', r'.*/ForgeBalmHooks\.class', b'BalmData'),
 		('mods/create-1.19.2-*.jar', r'.*/RemainingAirOverlay\.class', b'VisualBacktankAir'),
 		('mods/create-1.19.2-*.jar', r'.*/DivingHelmetItem\.class', b'isWornBy'),
 		('mods/create-1.19.2-*.jar', r'.*/BacktankUtil\.class', b'getAllWithAir')):

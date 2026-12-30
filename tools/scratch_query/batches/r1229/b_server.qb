@@ -15,12 +15,12 @@
 @@sources feature_writeup/todo/leftovers_1_4_0/step2_results.md feature_writeup/todo/leftovers_1_4_0/step3_results.md feature_writeup/todo/leftovers_1_4_0/step4b_results.md
 @@code development/creativeDelight/src/main development/creativeCommon/src/main
 
-## RD-49 | Bell pepper seeds: 1% of ancient city, sky village and balloon chests
+## RD-49 | Bell pepper seeds: 1% of the loot rolls in ancient city, sky village and balloon chests
 @group A
 @family server/data/loot
 @feature rustic_delight
 @commands 5000 rolls each of four chest tables
-@pass 25 to 85 seeds in each (50 expected; 150 at the old share of 3%)
+@pass 230 to 430 seeds in both ancient city tables and the balloon (about 7 rolls a chest), 25 to 85 in the sky village house (1 roll); three times that at the old share of 3%
 @fails rusticdelight/loot.js (share 0.01)
 @from feature_writeup/todo/leftovers_1_4_0/step2_results.md members #14
 @code kubejs/data/creativedelight/kubejs/rusticdelight/loot.js
@@ -30,10 +30,10 @@ pace 1
 > cdevtest lootroll skyvillages:chests/sky_village_normal_house 5000
 > cdevtest lootroll cloudstorage:chests/loot_balloon 5000
 sleep 3
-expect verb=lootroll table=minecraft:chests/ancient_city .*rusticdelight:dark_bell_pepper_seeds:(2[5-9]|[3-7]\d|8[0-5])\b
-expect verb=lootroll table=minecraft:chests/ancient_city_ice_box .*rusticdelight:dark_bell_pepper_seeds:(2[5-9]|[3-7]\d|8[0-5])\b
+expect verb=lootroll table=minecraft:chests/ancient_city .*rusticdelight:dark_bell_pepper_seeds:(2[3-9]\d|3\d\d|4[0-2]\d)\b
+expect verb=lootroll table=minecraft:chests/ancient_city_ice_box .*rusticdelight:dark_bell_pepper_seeds:(2[3-9]\d|3\d\d|4[0-2]\d)\b
 expect verb=lootroll table=skyvillages:chests/sky_village_normal_house .*rusticdelight:pale_bell_pepper_seeds:(2[5-9]|[3-7]\d|8[0-5])\b
-expect verb=lootroll table=cloudstorage:chests/loot_balloon .*rusticdelight:pale_bell_pepper_seeds:(2[5-9]|[3-7]\d|8[0-5])\b
+expect verb=lootroll table=cloudstorage:chests/loot_balloon .*rusticdelight:pale_bell_pepper_seeds:(2[3-9]\d|3\d\d|4[0-2]\d)\b
 reject (\[cdevtest\] .*(done=0|error=|placed=false)|\[(c3|zpwg9c|zeg)\] (error|no player|unknown)|Unknown (item|block|block type|entity|or incomplete command)|Incorrect argument for command|That position is not loaded|No player was found|no such bot|no such item)
 
 ## PO-43 | Water Walker, Lava Walker, Magnet and Experience: every mix, no strong walkers, Resistance keeps its mix
@@ -289,7 +289,7 @@ waitlog verb=tickwarp .*end=done 120
 > cdevtest be 330208 -60 31016
 > cdevtest tank 330208 -60 31016
 expect verb=be .*creativecommon:magnet
-expect verb=tank .*create:potion\*1000/
+expect verb=tank .*create:potion\*1000(\{[^/]*\})?/
 > fill 330192 -60 31000 330223 -52 31031 minecraft:air
 > forceload remove 330192 31000 330223 31031
 reject (\[cdevtest\] .*(done=0|error=|placed=false)|\[(c3|zpwg9c|zeg)\] (error|no player|unknown)|Unknown (item|block|block type|entity|or incomplete command)|Incorrect argument for command|That position is not loaded|No player was found|no such bot|no such item)
@@ -510,6 +510,7 @@ sleep 1
 > effect give cp35a minecraft:poison 300 0 true
 > effect give cp35a minecraft:haste 300 0 true
 > item replace entity cp35a weapon.mainhand with canned_goods:canned_honey_bottles
+> pbot hunger cp35a 10 0
 > pbot eat cp35a main
 waitlog verb=pbot\.useitem bot=cp35a end=finish item=canned_goods:canned_honey_bottles 20
 > cdevtest player cp35a
@@ -524,6 +525,7 @@ sleep 1
 > effect give cp35b minecraft:poison 300 0 true
 > effect give cp35b minecraft:haste 300 0 true
 > item replace entity cp35b weapon.mainhand with creativedelight:canned_powdered_milk
+> pbot hunger cp35b 10 0
 > pbot eat cp35b main
 waitlog verb=pbot\.useitem bot=cp35b end=finish item=creativedelight:canned_powdered_milk 20
 > cdevtest player cp35b
@@ -538,6 +540,7 @@ sleep 1
 > effect give cp35c minecraft:mining_fatigue 300 0 true
 > effect give cp35c minecraft:haste 300 0 true
 > item replace entity cp35c weapon.mainhand with creativedelight:canned_glazed_porkchop
+> pbot hunger cp35c 10 0
 > pbot eat cp35c main
 waitlog verb=pbot\.useitem bot=cp35c end=finish item=creativedelight:canned_glazed_porkchop 20
 > cdevtest player cp35c
@@ -601,6 +604,7 @@ sleep 1
 > effect clear cp36c
 > pbot pickup cp36c off
 > item replace entity cp36c weapon.mainhand with creativedelight:canned_ancient_fruit
+> pbot hunger cp36c 10 0
 > pbot eat cp36c main
 waitlog verb=pbot\.useitem bot=cp36c end=finish item=creativedelight:canned_ancient_fruit 20
 sleep 1
@@ -619,6 +623,7 @@ sleep 1
 > effect clear cp36d
 > pbot pickup cp36d off
 > item replace entity cp36d weapon.mainhand with creativedelight:canned_crab_pasta
+> pbot hunger cp36d 10 0
 > pbot eat cp36d main
 waitlog verb=pbot\.useitem bot=cp36d end=finish item=creativedelight:canned_crab_pasta 20
 > cdevtest player cp36d
@@ -1385,7 +1390,7 @@ pace 0.4
 sleep 3
 > season set MID_SUMMER
 > time set noon
-> setblock 331254 -58 31008 vinery:apple_leaves[can_grow_apples=true,has_apples=true,persistent=true]
+> setblock 331254 -58 31008 vinery:apple_leaves[age=3,can_grow_apples=true,has_apples=true,persistent=true]
 > cdevtest use 331254 -58 31008 held=none hand=main stand=331254,-60,31006
 sleep 1
 > cdevtest items 331254 -59 31008 4 keep
@@ -1396,7 +1401,7 @@ expect verb=state pos=331254,-58,31008 state="?vinery:apple_leaves\[[^\]]*has_ap
 > cdevtest state 331254 -58 31008
 expect verb=state pos=331254,-58,31008 state="?vinery:apple_leaves\[[^\]]*has_apples.true
 > kill @e[type=item,x=331254,y=-60,z=31008,distance=..5]
-> setblock 331264 -58 31008 vinery:cherry_leaves[can_grow_cherries=true,has_cherries=true,persistent=true]
+> setblock 331264 -58 31008 vinery:cherry_leaves[age=3,can_grow_cherries=true,has_cherries=true,persistent=true]
 > cdevtest use 331264 -58 31008 held=none hand=main stand=331264,-60,31006
 sleep 1
 > cdevtest items 331264 -59 31008 4 keep

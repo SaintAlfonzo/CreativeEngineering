@@ -1,6 +1,6 @@
 # Salt and Create: The Salt (Creative Delight members)
 
-> **2026-11-14: block melting moved to Creative Common's melting system ([melting.md](melting.md)).** Salt blocks (The Salt's, Vintage Delight's, the Hearth and Harvest salt lick stages) are sources in `#creativecommon:melting/salt`; the salt member's own block melt (`[salt] SaltBlockMeltingEnabled`) is off.
+> **2026-11-14: block melting moved to Creative Common's melting system ([melting.md](melting.md)).** Salt blocks (The Salt's, Vintage Delight's; not the Hearth and Harvest Salt Lick, B166 of the build plan) are sources in `#creativecommon:melting/salt`; the salt member's own block melt (`[salt] SaltBlockMeltingEnabled`) is off.
 > **2026-11-15 (section 7):** a salt click never melts (it places a salt layer); the salt dispenser melts one stage or places a layer; salt layers may vanish as they melt; salt licks take salt in one way and give up top layers first; new item Salt Melt.
 
 Status: BUILT 2026-11-02, installed, not booted. `repackedSalt-1.2.4.1-ce-19.2-01` and `repackedCreateSalt-1.19.2-1.1.0-ce-19.2-01`
@@ -220,13 +220,14 @@ worn and waxed stages and the placement hooks of 2026-11-17.
 | Recipe | 4 Rock Salt Blocks over 2 Spruce Slabs give 1 | `hearthandharvest/crow_salt_recipes.js` |
 | Block | `layers` 3, 2, 1 (16, 11, 6 px high) on a 2 px wooden tray, and `waxed`. Looks: [renders](renders/art_preview/salt_lick_tray.png), spec [art_7e.md](todo/build_1_4_0/art_7e.md) | hearth `salt/SaltLickBlock`, `textures/block/salt_lick_1.png`, `salt_lick_2.png` |
 | Wear | A lick by an animal (1 in 8) or a player (1 in 20) takes one layer. The last one drops 1 Salt and leaves the tray | `SaltLick.wear`, `StayNearSaltGoal`, `SaltConfig` |
-| Tray | `hearthandharvest:salt_lick_tray`, a block of its own without item, so that it is no salt source (melting) and no lick (POI). Takes no salt back; drops 2 Spruce Slabs | `SaltLickTrayBlock` |
-| Refill | 1 Rock Salt adds a layer, by hand or dispenser, waxed or not | `SaltLick.refill`, `SaltEvents` |
+| Tray | `hearthandharvest:salt_lick_tray`, a block of its own without item, so that it is no lick (POI). Rock Salt does nothing to it, a Rock Salt Block makes it a Salt Lick with 1 layer; drops 2 Spruce Slabs | `SaltLickTrayBlock` |
+| Refill | 1 Rock Salt or 1 Rock Salt Block adds a layer to a worn lick, by hand or dispenser (any of six sides), waxed or not; only the block refills the empty tray. A full lick takes none: a dispenser drops the Rock Salt and keeps the block. Sneaking places the block against the lick | `SaltLick.refilled`, `SaltEvents` |
+| Melting | The lick melts no ice or snow | `melting_tags.js` |
 | Wax | Honeycomb keeps animals and players from licking it; an axe takes it off | `SaltEvents` |
 | Drops | A full lick drops plain; a worn or waxed one keeps layers and wax in `BlockStateTag`, shown in its tooltip | loot table `salt_lick` |
 | Old worlds | The placed twin and all worn and waxed stages load as full, unwaxed Salt Licks, blocks and items | CD `swaps/salt_lick.json` |
 
-Agent defaults: the tray takes no Rock Salt; waxing stays; a worn lick keeps its layers when broken; old licks come back full.
+Agent defaults: the tray takes no Rock Salt (the item); waxing stays; a worn lick keeps its layers when broken; old licks come back full.
 
 Tests: HNH-104, HNH-105 and CQ-HNH-106 in [hearth_and_harvest.md](hearth_and_harvest.md); the old blocks and items,
 SWP-33 and SWP-34, in [item_merges.md](item_merges.md).

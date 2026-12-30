@@ -7,248 +7,249 @@ Every table assumes the pack's placement (`kubejs/data/creativedelight/kubejs/_w
 - **Rate**: patch attempts per chunk. "1 in 30 chunks" means a chunk tries once with probability 1/30.
 - **Share**: the part of the dimension (post-tuning biome areas from `biome_config.json`) covered by the biomes the feature is added to. Ocean biomes (`#minecraft:is_ocean`, about 41% of the overworld) and underground biomes are left out: a surface attempt there lands on water or in another biome. "no area data" means the biomes have no sampled area (skylands, caves).
 - **Per 1000 chunks**: rate x share x 1000. An upper bound: an attempt still fails when the ground, water or space test fails (wild cabbages need sand or dirt at the spot). A feature that also needs another biome nearby (jungle rivers) shows "-" and is not in the totals: that area is not measured.
+- **Inside**: attempts per 1000 chunks of the crop's own biomes, the number the owner set (plan_food_farming.md 4.22). In section 1 all of a crop's features together, weighted by biome area; without area data the plain mean.
 - **Height**: where the attempt is placed. "surface" means the top block of the column (heightmap).
 
 ## 1. Per crop: pack placement against the mods' defaults
 
 Overworld patch attempts per 1000 chunks, all of the crop's features together (cocoa: trees).
 
-| Crop | Biomes now | Per 1000 now | Mod default | Change |
-|---|---|---|---|---|
-| Adzuki Beans | 17 | 1.2 | 0.7 | x1.61 |
-| Amberveils | 5 | 0.0 | 0.0 | - |
-| Apple (Vinery tree) | 7 | 3.3 | 0.7 | x4.77 |
-| Bamboo | 9 | 3.4 | 3.4 | x1.00 |
-| Banana | 9 | 1.0 | 6.3 | x0.16 |
-| Bayberry (tree) | 3 | 0.2 | 1.6 | x0.15 |
-| Beetroot (Sea Beet) | 5 | 0.8 | 0.4 | x1.93 |
-| Bell Pepper | 13 | 4.5 | 0.0 | new |
-| Blueberry | 18 | 1.9 | 3.3 | x0.57 |
-| Broccoli | 23 | 2.3 | 0.0 | new |
-| Brown Mushroom Colony | 146 | 60.0 | 0.6 | x95.68 |
-| Cabbage | 29 | 2.6 | 0.4 | x6.04 |
-| Cactus | 13 | 575.2 | 575.2 | x1.00 |
-| Cantaloupe | 15 | 2.8 | 0.4 | x6.88 |
-| Carrot | 23 | 1.9 | 3.9 | x0.49 |
-| Cauliflower | 23 | 2.3 | 0.0 | new |
-| Cave Carrot | 146 | 3931.9 | 0.0 | new |
-| Cherry (Vinery tree) | 16 | 3.6 | 0.7 | x5.19 |
-| Chorus Fruit | 1 | 0.0 | 0.0 | - |
-| Chorus Succulent | 1 | 0.0 | 0.0 | - |
-| Chorusflame | 5 | 0.0 | 0.0 | - |
-| Cocoa | 11 | 536.5 | 532.3 | x1.01 |
-| Coffee (Farmer's Respite) | 0 | 0.0 | 0.0 | - |
-| Coffee (Rustic Delight) | 12 | 4.5 | 0.0 | new |
-| Corn | 12 | 8.4 | 7.8 | x1.07 |
-| Cotton | 12 | 0.7 | 0.0 | new |
-| Cranberry | 5 | 1.9 | 1.4 | x1.32 |
-| Cucumbers | 49 | 3.7 | 0.0 | new |
-| Durian (tree) | 3 | 0.2 | 0.2 | x1.34 |
-| Ethereal Saffron | 5 | 0.0 | 0.0 | - |
-| Fig (tree) | 11 | 4.1 | 2.0 | x2.07 |
-| Garlic | 23 | 1.2 | 0.0 | new |
-| Giant Bell Peppers | 12 | 1.0 | 0.0 | new |
-| Glow Berries | 2 | 0.0 | 0.0 | - |
-| Grapes: jungle red | 10 | 3.2 | 1.5 | x2.17 |
-| Grapes: jungle white | 10 | 3.2 | 1.5 | x2.17 |
-| Grapes: red | 22 | 4.3 | 3.7 | x1.17 |
-| Grapes: savanna red | 12 | 3.0 | 1.2 | x2.59 |
-| Grapes: savanna white | 12 | 3.0 | 1.2 | x2.59 |
-| Grapes: taiga red | 10 | 4.1 | 1.4 | x2.87 |
-| Grapes: taiga white | 10 | 4.1 | 1.4 | x2.87 |
-| Grapes: white | 22 | 4.3 | 3.7 | x1.17 |
-| Hamimelon | 0 | 0.0 | 0.4 | gone |
-| Hawberry (tree) | 10 | 0.4 | 3.6 | x0.10 |
-| Huge Inky Cap | 2 | 0.6 | 0.0 | new |
-| Huge Morel | 5 | 1.1 | 0.0 | new |
-| Inky Cap | 146 | 61.1 | 0.0 | new |
-| Inky Cap Colony | 146 | 59.8 | 0.0 | new |
-| Kiwi (tree) | 8 | 1.0 | 2.0 | x0.50 |
-| Lemon | 8 | 2.1 | 1.4 | x1.58 |
-| Lychee (tree) | 8 | 0.3 | 4.7 | x0.06 |
-| Mango (tree) | 9 | 2.2 | 4.7 | x0.46 |
-| Mangosteen (tree) | 3 | 0.2 | 0.8 | x0.32 |
-| Melon | 11 | 2.0 | 2.7 | x0.76 |
-| Mini Cantaloupe | 15 | 0.9 | 0.0 | new |
-| Mini Melon | 11 | 0.7 | 1.8 | x0.38 |
-| Mini Pumpkin | 10 | 0.9 | 0.0 | new |
-| Mint | 11 | 13.1 | 4.1 | x3.20 |
-| Morel | 146 | 61.2 | 0.0 | new |
-| Morel Colony | 146 | 59.9 | 0.0 | new |
-| Oats | 40 | 15.1 | 0.0 | new |
-| Onion | 24 | 1.2 | 2.0 | x0.59 |
-| Orange (tree) | 8 | 1.0 | 2.0 | x0.50 |
-| Peach (tree) | 9 | 2.2 | 2.3 | x0.95 |
-| Peanuts | 12 | 0.7 | 0.0 | new |
-| Pear (tree) | 3 | 1.1 | 1.5 | x0.77 |
-| Persimmon (tree) | 12 | 0.3 | 1.3 | x0.24 |
-| Pineapple | 4 | 0.6 | 0.4 | x1.60 |
-| Potato | 16 | 1.2 | 1.2 | x0.95 |
-| Propelplant | 1 | 0.0 | 0.0 | - |
-| Pumpkin | 11 | 2.9 | 1.8 | x1.61 |
-| Raspberry | 41 | 3.0 | 0.0 | new |
-| Red Mushroom Colony | 146 | 60.0 | 0.6 | x95.68 |
-| Rice | 17 | 4.5 | 6.8 | x0.67 |
-| Rooted Dirt (truffle ground) | 14 | 39.2 | 0.0 | new |
-| Rubber tree | 8 | 1.0 | 0.0 | new |
-| Salmonberries | 15 | 3.4 | 1.5 | x2.24 |
-| Sea Grape | 3 | 4.2 | 0.0 | new |
-| Strawberries | 7 | 0.6 | 0.3 | x1.90 |
-| Sugar Cane | 16 | 65.5 | 132.2 | x0.50 |
-| Sweet Berries | 33 | 5.6 | 3.6 | x1.54 |
-| Sweet Potato | 12 | 0.7 | 0.0 | new |
-| Tea | 18 | 4.7 | 8.4 | x0.56 |
-| Tomato | 12 | 0.7 | 1.3 | x0.50 |
-| Truffle Dirt | 14 | 588.2 | 0.0 | new |
-| Turnip | 5 | 0.8 | 0.0 | new |
-| Vanilla | 10 | 0.5 | 0.4 | x1.37 |
-| Void Pepper | 5 | 0.0 | 0.0 | - |
-| Wild Hops | 17 | 0.8 | 0.0 | new |
-| Zucchini | 12 | 0.7 | 0.0 | new |
+| Crop | Biomes now | Inside now | Inside, mod default | Per 1000 now | Mod default | Change |
+|---|---|---|---|---|---|---|
+| Adzuki Beans | 17 | 16 | 16 | 1.2 | 0.7 | x1.61 |
+| Amberveils | 5 | 100 | - | 0.0 | 0.0 | - |
+| Apple (Vinery tree) | 7 | 100 | 10 | 3.3 | 0.7 | x4.77 |
+| Bamboo | 9 | 250 | 250 | 3.4 | 3.4 | x1.00 |
+| Banana | 9 | 45 | 221 | 1.0 | 6.3 | x0.16 |
+| Bayberry (tree) | 3 | 13 | 67 | 0.2 | 1.6 | x0.15 |
+| Beetroot (Sea Beet) | 5 | 33 | 33 | 0.8 | 0.4 | x1.93 |
+| Bell Pepper | 13 | 67 | - | 4.5 | 0.0 | new |
+| Blueberry | 18 | 31 | 31 | 1.9 | 3.3 | x0.57 |
+| Broccoli | 23 | 20 | - | 2.3 | 0.0 | new |
+| Brown Mushroom Colony | 146 | 100 | 67 | 60.0 | 0.6 | x95.68 |
+| Cabbage | 29 | 18 | 33 | 2.6 | 0.4 | x6.04 |
+| Cactus | 13 | 10225 | 10225 | 575.2 | 575.2 | x1.00 |
+| Cantaloupe | 15 | 43 | 18 | 2.8 | 0.4 | x6.88 |
+| Carrot | 23 | 17 | 17 | 1.9 | 3.9 | x0.49 |
+| Cauliflower | 23 | 20 | - | 2.3 | 0.0 | new |
+| Cave Carrot | 146 | 6600 | - | 3931.9 | 0.0 | new |
+| Cherry (Vinery tree) | 16 | 100 | 10 | 3.6 | 0.7 | x5.19 |
+| Chorus Fruit | 1 | - | - | 0.0 | 0.0 | - |
+| Chorus Succulent | 1 | 125 | - | 0.0 | 0.0 | - |
+| Chorusflame | 5 | 67 | - | 0.0 | 0.0 | - |
+| Cocoa | 11 | 16584 | 27087 | 536.5 | 532.3 | x1.01 |
+| Coffee (Farmer's Respite) | 0 | - | 1000 | 0.0 | 0.0 | - |
+| Coffee (Rustic Delight) | 12 | 67 | - | 4.5 | 0.0 | new |
+| Corn | 12 | 125 | 33 | 8.4 | 7.8 | x1.07 |
+| Cotton | 12 | 10 | - | 0.7 | 0.0 | new |
+| Cranberry | 5 | 31 | 31 | 1.9 | 1.4 | x1.32 |
+| Cucumbers | 49 | 13 | - | 3.7 | 0.0 | new |
+| Durian (tree) | 3 | 13 | 5.0 | 0.2 | 0.2 | x1.34 |
+| Ethereal Saffron | 5 | 40 | - | 0.0 | 0.0 | - |
+| Fig (tree) | 11 | 45 | 50 | 4.1 | 2.0 | x2.07 |
+| Garlic | 23 | 10.0 | - | 1.2 | 0.0 | new |
+| Giant Bell Peppers | 12 | 16 | - | 1.0 | 0.0 | new |
+| Glow Berries | 2 | 156500 | 156500 | 0.0 | 0.0 | - |
+| Grapes: jungle red | 10 | 100 | 100 | 3.2 | 1.5 | x2.17 |
+| Grapes: jungle white | 10 | 100 | 100 | 3.2 | 1.5 | x2.17 |
+| Grapes: red | 22 | 45 | 45 | 4.3 | 3.7 | x1.17 |
+| Grapes: savanna red | 12 | 45 | 45 | 3.0 | 1.2 | x2.59 |
+| Grapes: savanna white | 12 | 45 | 45 | 3.0 | 1.2 | x2.59 |
+| Grapes: taiga red | 10 | 45 | 45 | 4.1 | 1.4 | x2.87 |
+| Grapes: taiga white | 10 | 45 | 45 | 4.1 | 1.4 | x2.87 |
+| Grapes: white | 22 | 45 | 45 | 4.3 | 3.7 | x1.17 |
+| Hamimelon | 0 | - | 16 | 0.0 | 0.4 | gone |
+| Hawberry (tree) | 10 | 4.0 | 50 | 0.4 | 3.6 | x0.10 |
+| Huge Inky Cap | 2 | 25 | - | 0.6 | 0.0 | new |
+| Huge Morel | 5 | 25 | - | 1.1 | 0.0 | new |
+| Inky Cap | 146 | 102 | - | 61.1 | 0.0 | new |
+| Inky Cap Colony | 146 | 100 | - | 59.8 | 0.0 | new |
+| Kiwi (tree) | 8 | 45 | 50 | 1.0 | 2.0 | x0.50 |
+| Lemon | 8 | 100 | 31 | 2.1 | 1.4 | x1.58 |
+| Lychee (tree) | 8 | 13 | 250 | 0.3 | 4.7 | x0.06 |
+| Mango (tree) | 9 | 100 | 250 | 2.2 | 4.7 | x0.46 |
+| Mangosteen (tree) | 3 | 13 | 25 | 0.2 | 0.8 | x0.32 |
+| Melon | 11 | 63 | 124 | 2.0 | 2.7 | x0.76 |
+| Mini Cantaloupe | 15 | 14 | - | 0.9 | 0.0 | new |
+| Mini Melon | 11 | 21 | 29 | 0.7 | 1.8 | x0.38 |
+| Mini Pumpkin | 10 | 10.0 | - | 0.9 | 0.0 | new |
+| Mint | 11 | 250 | 250 | 13.1 | 4.1 | x3.20 |
+| Morel | 146 | 102 | - | 61.2 | 0.0 | new |
+| Morel Colony | 146 | 100 | - | 59.9 | 0.0 | new |
+| Oats | 40 | 63 | - | 15.1 | 0.0 | new |
+| Onion | 24 | 10.0 | 8.3 | 1.2 | 2.0 | x0.59 |
+| Orange (tree) | 8 | 45 | 50 | 1.0 | 2.0 | x0.50 |
+| Peach (tree) | 9 | 100 | 125 | 2.2 | 2.3 | x0.95 |
+| Peanuts | 12 | 10 | - | 0.7 | 0.0 | new |
+| Pear (tree) | 3 | 125 | 67 | 1.1 | 1.5 | x0.77 |
+| Persimmon (tree) | 12 | 13 | 20 | 0.3 | 1.3 | x0.24 |
+| Pineapple | 4 | 31 | 31 | 0.6 | 0.4 | x1.60 |
+| Potato | 16 | 10 | 10.0 | 1.2 | 1.2 | x0.95 |
+| Propelplant | 1 | 8000 | 8000 | 0.0 | 0.0 | - |
+| Pumpkin | 11 | 33 | 3.4 | 2.9 | 1.8 | x1.61 |
+| Raspberry | 41 | 16 | - | 3.0 | 0.0 | new |
+| Red Mushroom Colony | 146 | 100 | 67 | 60.0 | 0.6 | x95.68 |
+| Rice | 17 | 113 | 50 | 4.5 | 6.8 | x0.67 |
+| Rooted Dirt (truffle ground) | 14 | 333 | - | 39.2 | 0.0 | new |
+| Rubber tree | 8 | 45 | - | 1.0 | 0.0 | new |
+| Salmonberries | 15 | 29 | 29 | 3.4 | 1.5 | x2.24 |
+| Sea Grape | 3 | 33 | - | 4.2 | 0.0 | new |
+| Strawberries | 7 | 16 | 16 | 0.6 | 0.3 | x1.90 |
+| Sugar Cane | 16 | 728 | 212 | 65.5 | 132.2 | x0.50 |
+| Sweet Berries | 33 | 31 | 30 | 5.6 | 3.6 | x1.54 |
+| Sweet Potato | 12 | 10 | - | 0.7 | 0.0 | new |
+| Tea | 18 | 67 | 1000 | 4.7 | 8.4 | x0.56 |
+| Tomato | 12 | 10 | 10 | 0.7 | 1.3 | x0.50 |
+| Truffle Dirt | 14 | 5000 | - | 588.2 | 0.0 | new |
+| Turnip | 5 | 33 | - | 0.8 | 0.0 | new |
+| Vanilla | 10 | 16 | 16 | 0.5 | 0.4 | x1.37 |
+| Void Pepper | 5 | 67 | - | 0.0 | 0.0 | - |
+| Wild Hops | 17 | 10 | - | 0.8 | 0.0 | new |
+| Zucchini | 12 | 10 | - | 0.7 | 0.0 | new |
 
 ## 2. Summary per feature
 
-| Crop | Feature | Rate | Height | Biomes | Share | Per 1000 chunks |
-|---|---|---|---|---|---|---|
-| Adzuki Beans | `neapolitan:patch_adzuki_sprouts` | 1 in 64 chunks | surface | 17 | overworld 7.5% | 1.2 |
-| Amberveils | `creativedelight:wild/end_amberveil` | 1 in 10 chunks | surface | 5 | the_end 90.1% | 90.1 |
-| Apple (Vinery tree) | `creativedelight:wild/apple_tree` | 1 in 10 chunks | surface or sea floor | 7 | overworld 3.3% | 3.3 |
-| Bamboo | `minecraft:bamboo` | variable | surface (feature finds it) | 1 | overworld 0.2% | - |
-| Bamboo | `minecraft:bamboo_light` | 1 in 4.0 chunks | surface (feature finds it) | 6 | overworld 1.3% | 3.4 |
-| Bamboo | `terralith:cherry/bamboo` | variable | surface (feature finds it) | 2 | overworld 0.6% | - |
-| Banana | `creativedelight:wild/banana_plant` | 1 in 22 chunks | surface | 9 | overworld 2.2% | 1.0 |
-| Bayberry (tree) | `creativedelight:wild/bayberry_tree` | 1 in 77 chunks | surface or sea floor | 3 | overworld 1.9% | 0.2 |
-| Beetroot (Sea Beet) | `creativedelight:wild/beetroots` | 1 in 30 chunks | surface | 5 | overworld 2.5% | 0.8 |
-| Bell Pepper | `rusticdelight:wild_bell_peppers_placed` | 1 in 15 chunks | surface | 13 | overworld 6.7% | 4.5 |
-| Blueberry | `fruitsdelight:blueberry_bush` | 1 in 32 chunks | surface | 18 | overworld 6.1% | 1.9 |
-| Broccoli | `creativedelight:wild/broccoli` | 1 in 50 chunks | surface | 23 | overworld 11.6% | 2.3 |
-| Brown Mushroom Colony | `creativeworldgen:wild/brown_mushroom_colonies` | 1 in 60 chunks | surface | 2 | overworld 2.3% | 0.4 |
-| Brown Mushroom Colony | `creativeworldgen:wild/mushrooms/brown_colonies_cave` | 1 in 60 chunks | Y bottom to 62 | 146 | overworld 59.6% | 9.9 |
-| Brown Mushroom Colony | `creativeworldgen:wild/mushrooms/brown_colonies_lush` | 1 in 5.0 chunks | Y bottom to 62 | 1 | no area data | - |
-| Brown Mushroom Colony | `creativeworldgen:wild/mushrooms/rooted_dirt_cave` | 1 in 12 chunks | Y bottom to 62 | 145 | overworld 59.6% | 49.6 |
-| Cabbage | `creativedelight:wild/cabbages` | 1 in 15 chunks | surface | 5 | overworld 2.5% | 1.7 |
-| Cabbage | `creativedelight:wild/cabbages_sparse` | 1 in 125 chunks | surface | 24 | overworld 11.6% | 0.9 |
-| Cactus | `immersive_weathering:sand_patch` | 16 per chunk | Y bottom+64 to 64 | 6 | overworld 2.7% | 432.0 |
-| Cactus | `minecraft:patch_cactus_decorated` | 1 in 13 chunks | surface (feature finds it) | 6 | overworld 1.9% | 1.5 |
-| Cactus | `minecraft:patch_cactus_desert` | 1 in 6.0 chunks | surface (feature finds it) | 7 | overworld 3.7% | 6.2 |
-| Cactus | `terralith:desert/lush/cacti` | 10 per chunk | surface | 1 | overworld 1.4% | 135.5 |
-| Cantaloupe | `creativedelight:wild/hamimelon` | 1 in 23 chunks | surface | 15 | overworld 6.4% | 2.8 |
-| Carrot | `farmersdelight:patch_wild_carrots` | 1 in 60 chunks | surface | 23 | overworld 11.6% | 1.9 |
-| Cauliflower | `creativedelight:wild/cauliflowers` | 1 in 50 chunks | surface | 23 | overworld 11.6% | 2.3 |
-| Cave Carrot | `creativeworldgen:wild/cave_carrots/core` | 4 per chunk | Y -24 to 24 | 146 | overworld 59.6% | 2383.0 |
-| Cave Carrot | `creativeworldgen:wild/cave_carrots/deep` | 1.6 per chunk | Y -64 to -25 | 146 | overworld 59.6% | 953.2 |
-| Cave Carrot | `creativeworldgen:wild/cave_carrots/high` | 1 per chunk | Y 25 to 44 | 146 | overworld 59.6% | 595.7 |
-| Cave Carrot | `creativeworldgen:wild/cave_carrots/lush` | 6 per chunk | Y bottom to 44 | 1 | no area data | - |
-| Cherry (Vinery tree) | `creativedelight:wild/cherry_tree` | 1 in 10 chunks | surface or sea floor | 16 | overworld 3.6% | 3.6 |
-| Chorus Fruit | `nullscape:chorus_quadratic` | variable | surface (feature finds it) | 1 | the_end 61.1% | - |
-| Chorus Fruit | `nullscape:chorus_variation` | variable | surface (feature finds it) | 1 | the_end 61.1% | - |
-| Chorus Succulent | `creativedelight:wild/chorus_succulent` | 1 in 8.0 chunks | surface | 1 | the_end 61.1% | 76.3 |
-| Chorusflame | `creativedelight:wild/end_chorusflame` | 1 in 15 chunks | surface | 5 | the_end 90.1% | 60.1 |
-| Cocoa | `creativedelight:wild/cocoa_jungle_tree` | 1 in 3.0 chunks (trees) | surface or sea floor | 3 | overworld 1.3% | 4.2 trees |
-| Cocoa | `minecraft:trees_jungle` | 50.1 per chunk (trees) | surface (feature finds it) | 2 | overworld 0.3% | 162.8 trees |
-| Cocoa | `minecraft:trees_jungle_edge` | 2.1 per chunk (trees) | surface (feature finds it) | 1 | overworld 0.6% | 12.6 trees |
-| Cocoa | `terralith:coastal/trees_hawaii` | 15.1 per chunk (trees) | surface (feature finds it) | 1 | overworld 0.1% | 15.1 trees |
-| Cocoa | `terralith:jungle/vanilla/trees_jungle` | 50.1 per chunk (trees) | surface (feature finds it) | 1 | overworld 0.5% | 225.5 trees |
-| Cocoa | `terralith:jungle/violet/trees` | 24.1 per chunk (trees) | surface (feature finds it) | 2 | overworld 0.5% | 113.3 trees |
-| Cocoa | `terralith:skylands/summer/trees` | 15.1 per chunk (trees) | surface (feature finds it) | 1 | overworld 0.0% | 3.0 trees |
-| Coffee (Rustic Delight) | `rusticdelight:wild_coffee_placed` | 1 in 15 chunks | surface | 12 | overworld 6.7% | 4.5 |
-| Corn | `creativedelight:wild/corn` | 1 in 8.0 chunks | surface | 12 | overworld 6.7% | 8.4 |
-| Cotton | `rusticdelight:wild_cotton_placed` | 1 in 96 chunks | surface | 12 | overworld 6.7% | 0.7 |
-| Cranberry | `fruitsdelight:cranberry_bush` | 1 in 32 chunks | surface | 5 | overworld 6.0% | 1.9 |
-| Cucumbers | `vintagedelight:patch_wild_cucumbers` | 1 in 75 chunks | surface | 49 | overworld 27.4% | 3.7 |
-| Durian (tree) | `creativedelight:wild/durian_tree` | 1 in 77 chunks | surface or sea floor | 3 | overworld 1.9% | 0.2 |
-| Ethereal Saffron | `creativedelight:wild/end_saffron` | 1 in 25 chunks | surface | 5 | the_end 90.1% | 36.0 |
-| Fig (tree) | `creativedelight:wild/fig_tree` | 1 in 22 chunks | surface or sea floor | 11 | overworld 9.0% | 4.1 |
-| Garlic | `creativedelight:wild/garlic` | 1 in 100 chunks | surface | 23 | overworld 11.6% | 1.2 |
-| Giant Bell Peppers | `rusticdelight:bell_pepper_block_patch_placed` | 1 in 64 chunks | surface | 12 | overworld 6.7% | 1.0 |
-| Glow Berries | `minecraft:cave_vines` | 188 per chunk | Y bottom to 256 | 1 | no area data | - |
-| Glow Berries | `terralith:cave/jungle/ceiling_moss` | 125 per chunk | Y bottom to 256 | 1 | no area data | - |
-| Grapes: jungle red | `vinery:jungle_red_grape_bush_chance` | 1 in 10 chunks | surface | 10 | overworld 3.2% | 3.2 |
-| Grapes: jungle white | `vinery:jungle_white_grape_bush_chance` | 1 in 10 chunks | surface | 10 | overworld 3.2% | 3.2 |
-| Grapes: red | `vinery:red_grape_bush_chance` | 1 in 22 chunks | surface | 22 | overworld 9.5% | 4.3 |
-| Grapes: savanna red | `vinery:savanna_red_grape_bush_chance` | 1 in 22 chunks | surface | 12 | overworld 6.7% | 3.0 |
-| Grapes: savanna white | `vinery:savanna_white_grape_bush_chance` | 1 in 22 chunks | surface | 12 | overworld 6.7% | 3.0 |
-| Grapes: taiga red | `vinery:taiga_red_grape_bush_chance` | 1 in 22 chunks | surface | 10 | overworld 9.0% | 4.1 |
-| Grapes: taiga white | `vinery:taiga_white_grape_bush_chance` | 1 in 22 chunks | surface | 10 | overworld 9.0% | 4.1 |
-| Grapes: white | `vinery:white_grape_bush_chance` | 1 in 22 chunks | surface | 22 | overworld 9.5% | 4.3 |
-| Hawberry (tree) | `creativedelight:wild/hawberry_tree` | 1 in 250 chunks | surface or sea floor | 10 | overworld 9.0% | 0.4 |
-| Huge Inky Cap | `creativeworldgen:wild/mushrooms/huge_inky_cap_fields` | 1 in 40 chunks | surface | 1 | overworld 0.8% | 0.2 |
-| Huge Inky Cap | `creativeworldgen:wild/mushrooms/huge_inky_cap_sparse` | 1 in 40 chunks | surface | 1 | overworld 1.5% | 0.4 |
-| Huge Morel | `creativeworldgen:wild/mushrooms/huge_morel_fields` | 1 in 40 chunks | surface | 1 | overworld 0.8% | 0.2 |
-| Huge Morel | `creativeworldgen:wild/mushrooms/huge_morel_sparse` | 1 in 40 chunks | surface | 4 | overworld 3.4% | 0.9 |
-| Inky Cap | `creativeworldgen:wild/mushrooms/inky_cap_colonies_cave` | 1 in 60 chunks | Y bottom to 62 | 146 | overworld 59.6% | 9.9 |
-| Inky Cap | `creativeworldgen:wild/mushrooms/inky_cap_colonies_fields` | 1 in 60 chunks | surface | 1 | overworld 0.8% | 0.1 |
-| Inky Cap | `creativeworldgen:wild/mushrooms/inky_cap_colonies_lush` | 1 in 5.0 chunks | Y bottom to 62 | 1 | no area data | - |
-| Inky Cap | `creativeworldgen:wild/mushrooms/inky_cap_colonies_sparse` | 1 in 240 chunks | surface | 1 | overworld 1.5% | 0.1 |
-| Inky Cap | `creativeworldgen:wild/mushrooms/inky_cap_patch_cave` | 1 in 512 chunks | Y bottom to 62 | 146 | overworld 59.6% | 1.2 |
-| Inky Cap | `creativeworldgen:wild/mushrooms/inky_cap_patch_fields` | 1 in 64 chunks | surface | 1 | overworld 0.8% | 0.1 |
-| Inky Cap | `creativeworldgen:wild/mushrooms/inky_cap_patch_sparse` | 1 in 5460 chunks | surface | 1 | overworld 1.5% | 0.0 |
-| Inky Cap | `creativeworldgen:wild/mushrooms/rooted_dirt_cave` | 1 in 12 chunks | Y bottom to 62 | 145 | overworld 59.6% | 49.6 |
-| Inky Cap Colony | `creativeworldgen:wild/mushrooms/inky_cap_colonies_cave` | 1 in 60 chunks | Y bottom to 62 | 146 | overworld 59.6% | 9.9 |
-| Inky Cap Colony | `creativeworldgen:wild/mushrooms/inky_cap_colonies_fields` | 1 in 60 chunks | surface | 1 | overworld 0.8% | 0.1 |
-| Inky Cap Colony | `creativeworldgen:wild/mushrooms/inky_cap_colonies_lush` | 1 in 5.0 chunks | Y bottom to 62 | 1 | no area data | - |
-| Inky Cap Colony | `creativeworldgen:wild/mushrooms/inky_cap_colonies_sparse` | 1 in 240 chunks | surface | 1 | overworld 1.5% | 0.1 |
-| Inky Cap Colony | `creativeworldgen:wild/mushrooms/rooted_dirt_cave` | 1 in 12 chunks | Y bottom to 62 | 145 | overworld 59.6% | 49.6 |
-| Kiwi (tree) | `creativedelight:wild/kiwi_tree` | 1 in 22 chunks | surface or sea floor | 8 | overworld 2.1% | 1.0 |
-| Lemon | `creativedelight:wild/lemon_tree` | 1 in 10 chunks | surface | 8 | overworld 2.1% | 2.1 |
-| Lychee (tree) | `creativedelight:wild/lychee_tree` | 1 in 77 chunks | surface or sea floor | 8 | overworld 2.1% | 0.3 |
-| Mango (tree) | `creativedelight:wild/mango_tree` | 1 in 10 chunks | surface or sea floor | 9 | overworld 2.2% | 2.2 |
-| Mangosteen (tree) | `creativedelight:wild/mangosteen_tree` | 1 in 77 chunks | surface or sea floor | 3 | overworld 1.9% | 0.2 |
-| Melon | `creativedelight:wild/melon` | 1 in 16 chunks | surface or sea floor | 11 | overworld 3.2% | 2.0 |
-| Mini Cantaloupe | `creativedelight:wild/mini_cantaloupe` | 1 in 71 chunks | surface | 15 | overworld 6.4% | 0.9 |
-| Mini Melon | `creativedelight:wild/mini_melon` | 1 in 48 chunks | surface | 11 | overworld 3.2% | 0.7 |
-| Mini Pumpkin | `creativedelight:wild/mini_pumpkin` | 1 in 100 chunks | surface | 10 | overworld 9.0% | 0.9 |
-| Mint | `creativedelight:wild/mint_pond` | 1 in 4.0 chunks | surface | 11 | overworld 5.2% | 13.1 |
-| Morel | `creativeworldgen:wild/mushrooms/morel_colonies_cave` | 1 in 60 chunks | Y bottom to 62 | 146 | overworld 59.6% | 9.9 |
-| Morel | `creativeworldgen:wild/mushrooms/morel_colonies_fields` | 1 in 60 chunks | surface | 1 | overworld 0.8% | 0.1 |
-| Morel | `creativeworldgen:wild/mushrooms/morel_colonies_lush` | 1 in 5.0 chunks | Y bottom to 62 | 1 | no area data | - |
-| Morel | `creativeworldgen:wild/mushrooms/morel_colonies_sparse` | 1 in 240 chunks | surface | 4 | overworld 3.4% | 0.1 |
-| Morel | `creativeworldgen:wild/mushrooms/morel_patch_cave` | 1 in 512 chunks | Y bottom to 62 | 146 | overworld 59.6% | 1.2 |
-| Morel | `creativeworldgen:wild/mushrooms/morel_patch_fields` | 1 in 48 chunks | surface | 1 | overworld 0.8% | 0.2 |
-| Morel | `creativeworldgen:wild/mushrooms/morel_patch_sparse` | 1 in 5460 chunks | surface | 4 | overworld 3.4% | 0.0 |
-| Morel | `creativeworldgen:wild/mushrooms/rooted_dirt_cave` | 1 in 12 chunks | Y bottom to 62 | 145 | overworld 59.6% | 49.6 |
-| Morel Colony | `creativeworldgen:wild/mushrooms/morel_colonies_cave` | 1 in 60 chunks | Y bottom to 62 | 146 | overworld 59.6% | 9.9 |
-| Morel Colony | `creativeworldgen:wild/mushrooms/morel_colonies_fields` | 1 in 60 chunks | surface | 1 | overworld 0.8% | 0.1 |
-| Morel Colony | `creativeworldgen:wild/mushrooms/morel_colonies_lush` | 1 in 5.0 chunks | Y bottom to 62 | 1 | no area data | - |
-| Morel Colony | `creativeworldgen:wild/mushrooms/morel_colonies_sparse` | 1 in 240 chunks | surface | 4 | overworld 3.4% | 0.1 |
-| Morel Colony | `creativeworldgen:wild/mushrooms/rooted_dirt_cave` | 1 in 12 chunks | Y bottom to 62 | 145 | overworld 59.6% | 49.6 |
-| Oats | `creativedelight:wild/oats` | 1 in 16 chunks | surface | 40 | overworld 24.2% | 15.1 |
-| Onion | `creativedelight:wild/onions` | 1 in 100 chunks | surface | 24 | overworld 11.6% | 1.2 |
-| Orange (tree) | `creativedelight:wild/orange_tree` | 1 in 22 chunks | surface or sea floor | 8 | overworld 2.1% | 1.0 |
-| Peach (tree) | `creativedelight:wild/peach_tree` | 1 in 10 chunks | surface or sea floor | 9 | overworld 2.2% | 2.2 |
-| Peanuts | `vintagedelight:patch_wild_peanuts` | 1 in 100 chunks | surface | 12 | overworld 6.7% | 0.7 |
-| Pear (tree) | `creativedelight:wild/pear_tree` | 1 in 8.0 chunks | surface or sea floor | 3 | overworld 0.9% | 1.1 |
-| Persimmon (tree) | `creativedelight:wild/persimmon_tree` | 1 in 77 chunks | surface or sea floor | 12 | overworld 2.5% | 0.3 |
-| Pineapple | `creativedelight:wild/pineapple` | 1 in 32 chunks | surface | 4 | overworld 2.1% | 0.6 |
-| Potato | `farmersdelight:patch_wild_potatoes` | 1 in 100 chunks | surface | 16 | overworld 11.8% | 1.2 |
-| Propelplant | `nethersdelight:patch_propelplant` | 8 per chunk | Y bottom to top | 1 | the_nether 15.0% | 1200.0 |
-| Pumpkin | `creativedelight:wild/pumpkin` | 1 in 31 chunks | surface | 10 | overworld 9.0% | 2.9 |
-| Pumpkin | `terralith:skylands/patch_pumpkin` | 1 in 4.0 chunks | surface | 1 | overworld 0.0% | 0.1 |
-| Raspberry | `creativedelight:wild/raspberry_bush` | 1 in 62 chunks | surface | 41 | overworld 18.5% | 3.0 |
-| Red Mushroom Colony | `creativeworldgen:wild/mushrooms/red_colonies_cave` | 1 in 60 chunks | Y bottom to 62 | 146 | overworld 59.6% | 9.9 |
-| Red Mushroom Colony | `creativeworldgen:wild/mushrooms/red_colonies_lush` | 1 in 5.0 chunks | Y bottom to 62 | 1 | no area data | - |
-| Red Mushroom Colony | `creativeworldgen:wild/mushrooms/rooted_dirt_cave` | 1 in 12 chunks | Y bottom to 62 | 145 | overworld 59.6% | 49.6 |
-| Red Mushroom Colony | `creativeworldgen:wild/red_mushroom_colonies` | 1 in 60 chunks | surface | 2 | overworld 2.3% | 0.4 |
-| Rice | `creativedelight:wild/rice` | 1 in 12 chunks | surface | 15 | overworld 5.4% | 4.5 |
-| Rice | `creativedelight:wild/rice_jungle_river` | 1 in 6.0 chunks | surface | 2 | overworld 3.0% | - |
-| Rooted Dirt (truffle ground) | `creativedelight:wild/rooted_dirt_blob` | 1 in 3.0 chunks | surface | 14 | overworld 11.8% | 39.2 |
-| Rubber tree | `creativedelight:wild/rubber_tree` | 1 in 22 chunks | surface | 8 | overworld 2.1% | 1.0 |
-| Salmonberries | `delightful:patch_wild_salmonberries` | 1 in 35 chunks | surface | 15 | overworld 11.8% | 3.4 |
-| Sea Grape | `creativedelight:wild/sea_grape` | 1 in 30 chunks | surface or sea floor | 3 | overworld 12.5% | 4.2 |
-| Strawberries | `neapolitan:patch_strawberry_bush` | 1 in 64 chunks | surface | 7 | overworld 3.8% | 0.6 |
-| Sugar Cane | `creativedelight:wild/sugar_cane` | 1 per chunk | surface | 14 | overworld 6.3% | 63.0 |
-| Sugar Cane | `creativedelight:wild/sugar_cane_jungle_river` | 1 in 12 chunks | surface | 2 | overworld 3.0% | - |
-| Sugar Cane | `creativedelight:wild/sugar_cane_river` | 1 in 12 chunks | surface | 2 | overworld 3.0% | 2.5 |
-| Sweet Berries | `creativedelight:wild/sweet_berries` | 1 in 32 chunks | surface | 33 | overworld 17.8% | 5.6 |
-| Sweet Potato | `veggiesdelight:patch_wild_sweet_potatoes` | 1 in 100 chunks | surface | 12 | overworld 6.7% | 0.7 |
-| Tea | `creativedelight:wild/tea_bush` | 1 in 15 chunks | surface | 18 | overworld 7.0% | 4.7 |
-| Tomato | `farmersdelight:patch_wild_tomatoes` | 1 in 100 chunks | surface | 12 | overworld 6.7% | 0.7 |
-| Truffle Dirt | `creativedelight:wild/truffle_dirt_ore` | 5 per chunk | surface | 14 | overworld 11.8% | 588.2 |
-| Turnip | `creativedelight:wild/turnips` | 1 in 30 chunks | surface | 5 | overworld 2.5% | 0.8 |
-| Vanilla | `neapolitan:patch_vanilla_vine` | 1 in 64 chunks | surface | 10 | overworld 3.2% | 0.5 |
-| Void Pepper | `creativedelight:wild/end_voidpepper` | 1 in 15 chunks | surface | 5 | the_end 90.1% | 60.1 |
-| Wild Hops | `creativedelight:wild/wild_hops` | 1 in 96 chunks | surface | 17 | overworld 7.5% | 0.8 |
-| Zucchini | `veggiesdelight:patch_wild_zucchinis` | 1 in 100 chunks | surface | 12 | overworld 6.7% | 0.7 |
+| Crop | Feature | Rate | Inside | Height | Biomes | Share | Per 1000 chunks |
+|---|---|---|---|---|---|---|---|
+| Adzuki Beans | `neapolitan:patch_adzuki_sprouts` | 1 in 64 chunks | 16 | surface | 17 | overworld 7.5% | 1.2 |
+| Amberveils | `creativedelight:wild/end_amberveil` | 1 in 10 chunks | 100 | surface | 5 | the_end 90.1% | 90.1 |
+| Apple (Vinery tree) | `creativedelight:wild/apple_tree` | 1 in 10 chunks | 100 | surface or sea floor | 7 | overworld 3.3% | 3.3 |
+| Bamboo | `minecraft:bamboo` | variable | - | surface (feature finds it) | 1 | overworld 0.2% | - |
+| Bamboo | `minecraft:bamboo_light` | 1 in 4.0 chunks | 250 | surface (feature finds it) | 6 | overworld 1.3% | 3.4 |
+| Bamboo | `terralith:cherry/bamboo` | variable | - | surface (feature finds it) | 2 | overworld 0.6% | - |
+| Banana | `creativedelight:wild/banana_plant` | 1 in 22 chunks | 45 | surface | 9 | overworld 2.2% | 1.0 |
+| Bayberry (tree) | `creativedelight:wild/bayberry_tree` | 1 in 77 chunks | 13 | surface or sea floor | 3 | overworld 1.9% | 0.2 |
+| Beetroot (Sea Beet) | `creativedelight:wild/beetroots` | 1 in 30 chunks | 33 | surface | 5 | overworld 2.5% | 0.8 |
+| Bell Pepper | `rusticdelight:wild_bell_peppers_placed` | 1 in 15 chunks | 67 | surface | 13 | overworld 6.7% | 4.5 |
+| Blueberry | `fruitsdelight:blueberry_bush` | 1 in 32 chunks | 31 | surface | 18 | overworld 6.1% | 1.9 |
+| Broccoli | `creativedelight:wild/broccoli` | 1 in 50 chunks | 20 | surface | 23 | overworld 11.6% | 2.3 |
+| Brown Mushroom Colony | `creativeworldgen:wild/brown_mushroom_colonies` | 1 in 60 chunks | 17 | surface | 2 | overworld 2.3% | 0.4 |
+| Brown Mushroom Colony | `creativeworldgen:wild/mushrooms/brown_colonies_cave` | 1 in 60 chunks | 17 | Y bottom to 62 | 146 | overworld 59.6% | 9.9 |
+| Brown Mushroom Colony | `creativeworldgen:wild/mushrooms/brown_colonies_lush` | 1 in 5.0 chunks | 200 | Y bottom to 62 | 1 | no area data | - |
+| Brown Mushroom Colony | `creativeworldgen:wild/mushrooms/rooted_dirt_cave` | 1 in 12 chunks | 83 | Y bottom to 62 | 145 | overworld 59.6% | 49.6 |
+| Cabbage | `creativedelight:wild/cabbages` | 1 in 15 chunks | 67 | surface | 5 | overworld 2.5% | 1.7 |
+| Cabbage | `creativedelight:wild/cabbages_sparse` | 1 in 125 chunks | 8.0 | surface | 24 | overworld 11.6% | 0.9 |
+| Cactus | `immersive_weathering:sand_patch` | 16 per chunk | 16000 | Y bottom+64 to 64 | 6 | overworld 2.7% | 432.0 |
+| Cactus | `minecraft:patch_cactus_decorated` | 1 in 13 chunks | 77 | surface (feature finds it) | 6 | overworld 1.9% | 1.5 |
+| Cactus | `minecraft:patch_cactus_desert` | 1 in 6.0 chunks | 167 | surface (feature finds it) | 7 | overworld 3.7% | 6.2 |
+| Cactus | `terralith:desert/lush/cacti` | 10 per chunk | 10000 | surface | 1 | overworld 1.4% | 135.5 |
+| Cantaloupe | `creativedelight:wild/hamimelon` | 1 in 23 chunks | 43 | surface | 15 | overworld 6.4% | 2.8 |
+| Carrot | `farmersdelight:patch_wild_carrots` | 1 in 60 chunks | 17 | surface | 23 | overworld 11.6% | 1.9 |
+| Cauliflower | `creativedelight:wild/cauliflowers` | 1 in 50 chunks | 20 | surface | 23 | overworld 11.6% | 2.3 |
+| Cave Carrot | `creativeworldgen:wild/cave_carrots/core` | 4 per chunk | 4000 | Y -24 to 24 | 146 | overworld 59.6% | 2383.0 |
+| Cave Carrot | `creativeworldgen:wild/cave_carrots/deep` | 1.6 per chunk | 1600 | Y -64 to -25 | 146 | overworld 59.6% | 953.2 |
+| Cave Carrot | `creativeworldgen:wild/cave_carrots/high` | 1 per chunk | 1000 | Y 25 to 44 | 146 | overworld 59.6% | 595.7 |
+| Cave Carrot | `creativeworldgen:wild/cave_carrots/lush` | 6 per chunk | 6000 | Y bottom to 44 | 1 | no area data | - |
+| Cherry (Vinery tree) | `creativedelight:wild/cherry_tree` | 1 in 10 chunks | 100 | surface or sea floor | 16 | overworld 3.6% | 3.6 |
+| Chorus Fruit | `nullscape:chorus_quadratic` | variable | - | surface (feature finds it) | 1 | the_end 61.1% | - |
+| Chorus Fruit | `nullscape:chorus_variation` | variable | - | surface (feature finds it) | 1 | the_end 61.1% | - |
+| Chorus Succulent | `creativedelight:wild/chorus_succulent` | 1 in 8.0 chunks | 125 | surface | 1 | the_end 61.1% | 76.3 |
+| Chorusflame | `creativedelight:wild/end_chorusflame` | 1 in 15 chunks | 67 | surface | 5 | the_end 90.1% | 60.1 |
+| Cocoa | `creativedelight:wild/cocoa_jungle_tree` | 1 in 3.0 chunks (trees) | 333 | surface or sea floor | 3 | overworld 1.3% | 4.2 trees |
+| Cocoa | `minecraft:trees_jungle` | 50.1 per chunk (trees) | 50100 | surface (feature finds it) | 2 | overworld 0.3% | 162.8 trees |
+| Cocoa | `minecraft:trees_jungle_edge` | 2.1 per chunk (trees) | 2100 | surface (feature finds it) | 1 | overworld 0.6% | 12.6 trees |
+| Cocoa | `terralith:coastal/trees_hawaii` | 15.1 per chunk (trees) | 15100 | surface (feature finds it) | 1 | overworld 0.1% | 15.1 trees |
+| Cocoa | `terralith:jungle/vanilla/trees_jungle` | 50.1 per chunk (trees) | 50100 | surface (feature finds it) | 1 | overworld 0.5% | 225.5 trees |
+| Cocoa | `terralith:jungle/violet/trees` | 24.1 per chunk (trees) | 24100 | surface (feature finds it) | 2 | overworld 0.5% | 113.3 trees |
+| Cocoa | `terralith:skylands/summer/trees` | 15.1 per chunk (trees) | 15100 | surface (feature finds it) | 1 | overworld 0.0% | 3.0 trees |
+| Coffee (Rustic Delight) | `rusticdelight:wild_coffee_placed` | 1 in 15 chunks | 67 | surface | 12 | overworld 6.7% | 4.5 |
+| Corn | `creativedelight:wild/corn` | 1 in 8.0 chunks | 125 | surface | 12 | overworld 6.7% | 8.4 |
+| Cotton | `rusticdelight:wild_cotton_placed` | 1 in 96 chunks | 10 | surface | 12 | overworld 6.7% | 0.7 |
+| Cranberry | `fruitsdelight:cranberry_bush` | 1 in 32 chunks | 31 | surface | 5 | overworld 6.0% | 1.9 |
+| Cucumbers | `vintagedelight:patch_wild_cucumbers` | 1 in 75 chunks | 13 | surface | 49 | overworld 27.4% | 3.7 |
+| Durian (tree) | `creativedelight:wild/durian_tree` | 1 in 77 chunks | 13 | surface or sea floor | 3 | overworld 1.9% | 0.2 |
+| Ethereal Saffron | `creativedelight:wild/end_saffron` | 1 in 25 chunks | 40 | surface | 5 | the_end 90.1% | 36.0 |
+| Fig (tree) | `creativedelight:wild/fig_tree` | 1 in 22 chunks | 45 | surface or sea floor | 11 | overworld 9.0% | 4.1 |
+| Garlic | `creativedelight:wild/garlic` | 1 in 100 chunks | 10 | surface | 23 | overworld 11.6% | 1.2 |
+| Giant Bell Peppers | `rusticdelight:bell_pepper_block_patch_placed` | 1 in 64 chunks | 16 | surface | 12 | overworld 6.7% | 1.0 |
+| Glow Berries | `minecraft:cave_vines` | 188 per chunk | 188000 | Y bottom to 256 | 1 | no area data | - |
+| Glow Berries | `terralith:cave/jungle/ceiling_moss` | 125 per chunk | 125000 | Y bottom to 256 | 1 | no area data | - |
+| Grapes: jungle red | `vinery:jungle_red_grape_bush_chance` | 1 in 10 chunks | 100 | surface | 10 | overworld 3.2% | 3.2 |
+| Grapes: jungle white | `vinery:jungle_white_grape_bush_chance` | 1 in 10 chunks | 100 | surface | 10 | overworld 3.2% | 3.2 |
+| Grapes: red | `vinery:red_grape_bush_chance` | 1 in 22 chunks | 45 | surface | 22 | overworld 9.5% | 4.3 |
+| Grapes: savanna red | `vinery:savanna_red_grape_bush_chance` | 1 in 22 chunks | 45 | surface | 12 | overworld 6.7% | 3.0 |
+| Grapes: savanna white | `vinery:savanna_white_grape_bush_chance` | 1 in 22 chunks | 45 | surface | 12 | overworld 6.7% | 3.0 |
+| Grapes: taiga red | `vinery:taiga_red_grape_bush_chance` | 1 in 22 chunks | 45 | surface | 10 | overworld 9.0% | 4.1 |
+| Grapes: taiga white | `vinery:taiga_white_grape_bush_chance` | 1 in 22 chunks | 45 | surface | 10 | overworld 9.0% | 4.1 |
+| Grapes: white | `vinery:white_grape_bush_chance` | 1 in 22 chunks | 45 | surface | 22 | overworld 9.5% | 4.3 |
+| Hawberry (tree) | `creativedelight:wild/hawberry_tree` | 1 in 250 chunks | 4.0 | surface or sea floor | 10 | overworld 9.0% | 0.4 |
+| Huge Inky Cap | `creativeworldgen:wild/mushrooms/huge_inky_cap_fields` | 1 in 40 chunks | 25 | surface | 1 | overworld 0.8% | 0.2 |
+| Huge Inky Cap | `creativeworldgen:wild/mushrooms/huge_inky_cap_sparse` | 1 in 40 chunks | 25 | surface | 1 | overworld 1.5% | 0.4 |
+| Huge Morel | `creativeworldgen:wild/mushrooms/huge_morel_fields` | 1 in 40 chunks | 25 | surface | 1 | overworld 0.8% | 0.2 |
+| Huge Morel | `creativeworldgen:wild/mushrooms/huge_morel_sparse` | 1 in 40 chunks | 25 | surface | 4 | overworld 3.4% | 0.9 |
+| Inky Cap | `creativeworldgen:wild/mushrooms/inky_cap_colonies_cave` | 1 in 60 chunks | 17 | Y bottom to 62 | 146 | overworld 59.6% | 9.9 |
+| Inky Cap | `creativeworldgen:wild/mushrooms/inky_cap_colonies_fields` | 1 in 60 chunks | 17 | surface | 1 | overworld 0.8% | 0.1 |
+| Inky Cap | `creativeworldgen:wild/mushrooms/inky_cap_colonies_lush` | 1 in 5.0 chunks | 200 | Y bottom to 62 | 1 | no area data | - |
+| Inky Cap | `creativeworldgen:wild/mushrooms/inky_cap_colonies_sparse` | 1 in 240 chunks | 4.2 | surface | 1 | overworld 1.5% | 0.1 |
+| Inky Cap | `creativeworldgen:wild/mushrooms/inky_cap_patch_cave` | 1 in 512 chunks | 1.9 | Y bottom to 62 | 146 | overworld 59.6% | 1.2 |
+| Inky Cap | `creativeworldgen:wild/mushrooms/inky_cap_patch_fields` | 1 in 64 chunks | 16 | surface | 1 | overworld 0.8% | 0.1 |
+| Inky Cap | `creativeworldgen:wild/mushrooms/inky_cap_patch_sparse` | 1 in 5460 chunks | 0.2 | surface | 1 | overworld 1.5% | 0.0 |
+| Inky Cap | `creativeworldgen:wild/mushrooms/rooted_dirt_cave` | 1 in 12 chunks | 83 | Y bottom to 62 | 145 | overworld 59.6% | 49.6 |
+| Inky Cap Colony | `creativeworldgen:wild/mushrooms/inky_cap_colonies_cave` | 1 in 60 chunks | 17 | Y bottom to 62 | 146 | overworld 59.6% | 9.9 |
+| Inky Cap Colony | `creativeworldgen:wild/mushrooms/inky_cap_colonies_fields` | 1 in 60 chunks | 17 | surface | 1 | overworld 0.8% | 0.1 |
+| Inky Cap Colony | `creativeworldgen:wild/mushrooms/inky_cap_colonies_lush` | 1 in 5.0 chunks | 200 | Y bottom to 62 | 1 | no area data | - |
+| Inky Cap Colony | `creativeworldgen:wild/mushrooms/inky_cap_colonies_sparse` | 1 in 240 chunks | 4.2 | surface | 1 | overworld 1.5% | 0.1 |
+| Inky Cap Colony | `creativeworldgen:wild/mushrooms/rooted_dirt_cave` | 1 in 12 chunks | 83 | Y bottom to 62 | 145 | overworld 59.6% | 49.6 |
+| Kiwi (tree) | `creativedelight:wild/kiwi_tree` | 1 in 22 chunks | 45 | surface or sea floor | 8 | overworld 2.1% | 1.0 |
+| Lemon | `creativedelight:wild/lemon_tree` | 1 in 10 chunks | 100 | surface | 8 | overworld 2.1% | 2.1 |
+| Lychee (tree) | `creativedelight:wild/lychee_tree` | 1 in 77 chunks | 13 | surface or sea floor | 8 | overworld 2.1% | 0.3 |
+| Mango (tree) | `creativedelight:wild/mango_tree` | 1 in 10 chunks | 100 | surface or sea floor | 9 | overworld 2.2% | 2.2 |
+| Mangosteen (tree) | `creativedelight:wild/mangosteen_tree` | 1 in 77 chunks | 13 | surface or sea floor | 3 | overworld 1.9% | 0.2 |
+| Melon | `creativedelight:wild/melon` | 1 in 16 chunks | 62 | surface or sea floor | 11 | overworld 3.2% | 2.0 |
+| Mini Cantaloupe | `creativedelight:wild/mini_cantaloupe` | 1 in 71 chunks | 14 | surface | 15 | overworld 6.4% | 0.9 |
+| Mini Melon | `creativedelight:wild/mini_melon` | 1 in 48 chunks | 21 | surface | 11 | overworld 3.2% | 0.7 |
+| Mini Pumpkin | `creativedelight:wild/mini_pumpkin` | 1 in 100 chunks | 10 | surface | 10 | overworld 9.0% | 0.9 |
+| Mint | `creativedelight:wild/mint_pond` | 1 in 4.0 chunks | 250 | surface | 11 | overworld 5.2% | 13.1 |
+| Morel | `creativeworldgen:wild/mushrooms/morel_colonies_cave` | 1 in 60 chunks | 17 | Y bottom to 62 | 146 | overworld 59.6% | 9.9 |
+| Morel | `creativeworldgen:wild/mushrooms/morel_colonies_fields` | 1 in 60 chunks | 17 | surface | 1 | overworld 0.8% | 0.1 |
+| Morel | `creativeworldgen:wild/mushrooms/morel_colonies_lush` | 1 in 5.0 chunks | 200 | Y bottom to 62 | 1 | no area data | - |
+| Morel | `creativeworldgen:wild/mushrooms/morel_colonies_sparse` | 1 in 240 chunks | 4.2 | surface | 4 | overworld 3.4% | 0.1 |
+| Morel | `creativeworldgen:wild/mushrooms/morel_patch_cave` | 1 in 512 chunks | 1.9 | Y bottom to 62 | 146 | overworld 59.6% | 1.2 |
+| Morel | `creativeworldgen:wild/mushrooms/morel_patch_fields` | 1 in 48 chunks | 21 | surface | 1 | overworld 0.8% | 0.2 |
+| Morel | `creativeworldgen:wild/mushrooms/morel_patch_sparse` | 1 in 5460 chunks | 0.2 | surface | 4 | overworld 3.4% | 0.0 |
+| Morel | `creativeworldgen:wild/mushrooms/rooted_dirt_cave` | 1 in 12 chunks | 83 | Y bottom to 62 | 145 | overworld 59.6% | 49.6 |
+| Morel Colony | `creativeworldgen:wild/mushrooms/morel_colonies_cave` | 1 in 60 chunks | 17 | Y bottom to 62 | 146 | overworld 59.6% | 9.9 |
+| Morel Colony | `creativeworldgen:wild/mushrooms/morel_colonies_fields` | 1 in 60 chunks | 17 | surface | 1 | overworld 0.8% | 0.1 |
+| Morel Colony | `creativeworldgen:wild/mushrooms/morel_colonies_lush` | 1 in 5.0 chunks | 200 | Y bottom to 62 | 1 | no area data | - |
+| Morel Colony | `creativeworldgen:wild/mushrooms/morel_colonies_sparse` | 1 in 240 chunks | 4.2 | surface | 4 | overworld 3.4% | 0.1 |
+| Morel Colony | `creativeworldgen:wild/mushrooms/rooted_dirt_cave` | 1 in 12 chunks | 83 | Y bottom to 62 | 145 | overworld 59.6% | 49.6 |
+| Oats | `creativedelight:wild/oats` | 1 in 16 chunks | 62 | surface | 40 | overworld 24.2% | 15.1 |
+| Onion | `creativedelight:wild/onions` | 1 in 100 chunks | 10 | surface | 24 | overworld 11.6% | 1.2 |
+| Orange (tree) | `creativedelight:wild/orange_tree` | 1 in 22 chunks | 45 | surface or sea floor | 8 | overworld 2.1% | 1.0 |
+| Peach (tree) | `creativedelight:wild/peach_tree` | 1 in 10 chunks | 100 | surface or sea floor | 9 | overworld 2.2% | 2.2 |
+| Peanuts | `vintagedelight:patch_wild_peanuts` | 1 in 100 chunks | 10 | surface | 12 | overworld 6.7% | 0.7 |
+| Pear (tree) | `creativedelight:wild/pear_tree` | 1 in 8.0 chunks | 125 | surface or sea floor | 3 | overworld 0.9% | 1.1 |
+| Persimmon (tree) | `creativedelight:wild/persimmon_tree` | 1 in 77 chunks | 13 | surface or sea floor | 12 | overworld 2.5% | 0.3 |
+| Pineapple | `creativedelight:wild/pineapple` | 1 in 32 chunks | 31 | surface | 4 | overworld 2.1% | 0.6 |
+| Potato | `farmersdelight:patch_wild_potatoes` | 1 in 100 chunks | 10 | surface | 16 | overworld 11.8% | 1.2 |
+| Propelplant | `nethersdelight:patch_propelplant` | 8 per chunk | 8000 | Y bottom to top | 1 | the_nether 15.0% | 1200.0 |
+| Pumpkin | `creativedelight:wild/pumpkin` | 1 in 31 chunks | 32 | surface | 10 | overworld 9.0% | 2.9 |
+| Pumpkin | `terralith:skylands/patch_pumpkin` | 1 in 4.0 chunks | 250 | surface | 1 | overworld 0.0% | 0.1 |
+| Raspberry | `creativedelight:wild/raspberry_bush` | 1 in 62 chunks | 16 | surface | 41 | overworld 18.5% | 3.0 |
+| Red Mushroom Colony | `creativeworldgen:wild/mushrooms/red_colonies_cave` | 1 in 60 chunks | 17 | Y bottom to 62 | 146 | overworld 59.6% | 9.9 |
+| Red Mushroom Colony | `creativeworldgen:wild/mushrooms/red_colonies_lush` | 1 in 5.0 chunks | 200 | Y bottom to 62 | 1 | no area data | - |
+| Red Mushroom Colony | `creativeworldgen:wild/mushrooms/rooted_dirt_cave` | 1 in 12 chunks | 83 | Y bottom to 62 | 145 | overworld 59.6% | 49.6 |
+| Red Mushroom Colony | `creativeworldgen:wild/red_mushroom_colonies` | 1 in 60 chunks | 17 | surface | 2 | overworld 2.3% | 0.4 |
+| Rice | `creativedelight:wild/rice` | 1 in 12 chunks | 83 | surface | 15 | overworld 5.4% | 4.5 |
+| Rice | `creativedelight:wild/rice_jungle_river` | 1 in 6.0 chunks | 167 | surface | 2 | overworld 3.0% | - |
+| Rooted Dirt (truffle ground) | `creativedelight:wild/rooted_dirt_blob` | 1 in 3.0 chunks | 333 | surface | 14 | overworld 11.8% | 39.2 |
+| Rubber tree | `creativedelight:wild/rubber_tree` | 1 in 22 chunks | 45 | surface | 8 | overworld 2.1% | 1.0 |
+| Salmonberries | `delightful:patch_wild_salmonberries` | 1 in 35 chunks | 29 | surface | 15 | overworld 11.8% | 3.4 |
+| Sea Grape | `creativedelight:wild/sea_grape` | 1 in 30 chunks | 33 | surface or sea floor | 3 | overworld 12.5% | 4.2 |
+| Strawberries | `neapolitan:patch_strawberry_bush` | 1 in 64 chunks | 16 | surface | 7 | overworld 3.8% | 0.6 |
+| Sugar Cane | `creativedelight:wild/sugar_cane` | 1 per chunk | 1000 | surface | 14 | overworld 6.3% | 63.0 |
+| Sugar Cane | `creativedelight:wild/sugar_cane_jungle_river` | 1 in 12 chunks | 83 | surface | 2 | overworld 3.0% | - |
+| Sugar Cane | `creativedelight:wild/sugar_cane_river` | 1 in 12 chunks | 83 | surface | 2 | overworld 3.0% | 2.5 |
+| Sweet Berries | `creativedelight:wild/sweet_berries` | 1 in 32 chunks | 31 | surface | 33 | overworld 17.8% | 5.6 |
+| Sweet Potato | `veggiesdelight:patch_wild_sweet_potatoes` | 1 in 100 chunks | 10 | surface | 12 | overworld 6.7% | 0.7 |
+| Tea | `creativedelight:wild/tea_bush` | 1 in 15 chunks | 67 | surface | 18 | overworld 7.0% | 4.7 |
+| Tomato | `farmersdelight:patch_wild_tomatoes` | 1 in 100 chunks | 10 | surface | 12 | overworld 6.7% | 0.7 |
+| Truffle Dirt | `creativedelight:wild/truffle_dirt_ore` | 5 per chunk | 5000 | surface | 14 | overworld 11.8% | 588.2 |
+| Turnip | `creativedelight:wild/turnips` | 1 in 30 chunks | 33 | surface | 5 | overworld 2.5% | 0.8 |
+| Vanilla | `neapolitan:patch_vanilla_vine` | 1 in 64 chunks | 16 | surface | 10 | overworld 3.2% | 0.5 |
+| Void Pepper | `creativedelight:wild/end_voidpepper` | 1 in 15 chunks | 67 | surface | 5 | the_end 90.1% | 60.1 |
+| Wild Hops | `creativedelight:wild/wild_hops` | 1 in 96 chunks | 10 | surface | 17 | overworld 7.5% | 0.8 |
+| Zucchini | `veggiesdelight:patch_wild_zucchinis` | 1 in 100 chunks | 10 | surface | 12 | overworld 6.7% | 0.7 |
 
 ## 3. wild_crops.json rules
 

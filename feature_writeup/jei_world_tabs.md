@@ -8,8 +8,9 @@ is the build.
 
 | Part | Status |
 |---|---|
-| Framework: one generic category, rows from resource files, KubeJS and Java providers (Creative Common `compat/jei/world/`) | BUILT 2026-10-22, seen in game. Text pass, arrow, effect and Nothing slots, jar colours: BUILT 2026-10-22 (Creative Common 1.1.01 rebuilt in place), not in `mods/` |
+| Framework: one generic category, rows from resource files, KubeJS and Java providers (Creative Compat `compat/jei/world/`) | BUILT 2026-10-22, seen in game. Text pass, arrow, effect and Nothing slots, jar colours: BUILT 2026-10-22 (Creative Common 1.1.01 rebuilt in place), not in `mods/` |
 | 19 tabs (section 2) | BUILT 2026-10-22, rows generated or hand-written; not seen in game |
+| 6 more tabs for machines without a JEI page and hand interactions (`jei/jei-coverage #2`) | BUILT 2026-12-29 (Creative Compat), not installed, not seen in game; headless `tools/test_jei_world.sh`. Tests JW-29 to JW-38 |
 | `/dumpworldjei` (Creative Common `devtools/WorldJeiDump`, in `/dumpall`) | BUILT; run 2026-10-26 (`tool_pairs.json` and `mob_buckets.json` are real dumps, no `_fixture`), tool tabs regenerated from it the same day |
 | Moobloom Conversion category (More Mooblooms 1.1.0, rebuilt in place) | BUILT 2026-10-22, in `mods/` (`moreMooblooms-1.1.0`, 2026-10-27 22:50), not seen in game |
 | Tab tweaks ([plan_jei_tab_tweaks.md](old_plans_need_execute/plan_jei_tab_tweaks.md)): blocks and mobs drawn in slots, notes as one paragraph, one Jar Storage / Jar Fluids row per potion, jar + faucet icon, regenerated tool tabs, "Cut" wording, Lava Interactions, concrete 30 s | BUILT 2026-10-26, shipped in 1.1.04 (client 2026-10-29; server still 1.1.03), not seen in game. Tests JW-19 to JW-27 |
@@ -20,7 +21,7 @@ the fixture rows are replaced. The generator exits 1 and prints a WARNING while 
 
 ## 1. How it works
 
-- **Tabs:** `WorldTab` (id, icon candidates, catalysts). Title lang key `creativeengineering.jei.world.<id>`. One class,
+- **Tabs:** `WorldTab` (id, icon candidates, catalysts). Title lang key `creativecommon.jei.world.<id>`. One class,
   `WorldInteractionCategory`, draws every tab: up to 3 inputs, an optional action slot over the arrow (tool, held item,
   trigger stand-in such as a lightning rod), Feast Plating's arrow, up to 6 outputs (chance under the slot and in the
   tooltip), 3 note lines. A tab with no rows doesn't show.
@@ -46,7 +47,8 @@ the fixture rows are replaced. The generator exits 1 and prints a WARNING while 
 - **Jars:** filled jar icons carry `CachedColor` in `FluidHolder` (the soft fluid's `color`, -1 for none or
   `no_tint`); Supplementaries' jar item renderer reads the color only from there, and without it the liquid was black.
 - **Row format:** JSON, documented in `WorldRow.java`. Ingredients are items, item tags, blocks, block tags, fluids or
-  entities (shown as spawn eggs, a named name tag when there is none). Rows for missing mods drop out (`requires`, or
+  entities (shown as spawn eggs, a named name tag when there is none); `fluids` is a list that cycles, and `"use": true` on an
+  output marks the machine or tool the inputs go into, found by its uses and never as a recipe. Rows for missing mods drop out (`requires`, or
   ids that don't resolve).
 - **Where rows come from**, merged per tab (`WorldInteractionJEI`):
   1. `kubejs/assets/creativecommon/jei_world/<tab>/generated.json`, written by `tools/gen_jei_world.py` from the
@@ -82,6 +84,15 @@ the fixture rows are replaced. The generator exits 1 and prints a WARNING while 
 | Budding Blocks | amethyst, AE2 certus, Geode Forge, Quark corundum (`tab_budding.py`) | 64 |
 | Moobloom Conversion (More Mooblooms) | variants' feed items and weights, `feedChance` | 1 per variant |
 | Grape Planting (Backported Vinery) | grape types: bush or vine, stem or lattice, soil, yield | 16 |
+| Hoe and Shovel Use | hoes and shovels on soils, paths, ash, snow, Silt Pots (vanilla, Botania, Botany Pots and others) | 26 (2026-12-29) |
+| Rich Soil | mushroom and fungus colonies, Mimicarnation, Mature Dandelion, bone meal effect, extra harvest per soil (bonuses read from `creativedelight-common.toml` when generated); replaces the "Mushroom colonies" info text | 12 |
+| Filling and Pouring | Neapolitan cauldrons and milkshakes, map washing (markers only, the map stays filled), kitchen sink, keg pouring, Botany Pot pouring | 19 |
+| Harvesting by Hand | Vinery apple and cherry leaves, shears on mushroom and fungus colonies | 4 |
+| Fuel, Ammo and Upgrades | Diesel and Thermoelectric Generator, Garden Cloche fertilizer, Windmill biomes, Liquid Compressor fuels, Matter Cannon, Tempad, Slice & Dice sprinkler, tobacco workstation, Balloon Arrow (FE from Immersive Engineering's defaults) | 44 |
+| Underground Fluids | Immersive Petroleum reservoirs: size, share of fields per dimension, trickle | 3 |
+
+Block Dyeing also has one Paint Arrow row. Every recipe type of the dump has a JEI page or a reason in
+[recipe_type_pages.csv](../tools/jei_world/recipe_type_pages.csv).
 
 Left out on purpose: IW frost growths with chance 0; Salt cluster growth and evaporation (Salt's own pages); Create
 pipe-spill collisions; Farmer's Delight bark (cutting board only); candle-skull washing; modded fish buckets in jars
@@ -197,3 +208,17 @@ Tab tweaks (2026-10-26; install the Creative Common jar built 2026-10-26 first):
 - [ ] **JW-28 Vinery pages fit their text:** the Grape Planting, Grape Stomping and Wine Aging pages show all their
   text with no cut-off at the default GUI scale; the Grape Planting page is as tall as its longest page's wrapped text
   (alcohol/vineryport #26; CQ-JW-03).
+
+### 1.4.0 leftovers tests (open)
+
+Rows of scratch run r1229 ([README](../tools/scratch_query/batches/r1229/README.md): boots and setup). Each line names its batch.
+
+- [ ] **JW-29:** ([k_client.qb](../tools/scratch_query/batches/r1229/k_client.qb)) The six new JEI tabs open: titles, icons, rows. Expected: every tab answers with its uid; LOOK: rows complete.
+- [ ] **JW-30:** ([k_client.qb](../tools/scratch_query/batches/r1229/k_client.qb)) Uses of the Diesel Generator, Garden Cloche, Matter Cannon and Sprinkler show the fuel tab; their recipe does not. Expected: the fuel tab in uses only; LOOK: the rows are of that machine.
+- [ ] **JW-31:** ([k_client.qb](../tools/scratch_query/batches/r1229/k_client.qb)) Hoe and Shovel Use from a Netherite Hoe and from Tilled End Stone, Dirt Path Slab and the Ash Pile. Expected: the tab is there each time; LOOK: the right rows.
+- [ ] **JW-32:** ([k_client.qb](../tools/scratch_query/batches/r1229/k_client.qb)) Strawberry Milkshake: ice cream and cauldron rows of one flavor; Brown Mushroom has one Rich Soil row (JW-38). Expected: one page for the mushroom; LOOK: as the look lines say.
+- [ ] **JW-33:** ([b_server.qb](../tools/scratch_query/batches/r1229/b_server.qb)) A marked map used on a water cauldron: one level less, the map stays filled. Expected: level 3 -> 2, still one filled map in the hand. The screen half (marker gone, map drawn) is row CQ-JW-33 of [k_client.qb](../tools/scratch_query/batches/r1229/k_client.qb).
+- [ ] **JW-34:** ([b_server.qb](../tools/scratch_query/batches/r1229/b_server.qb)) Milk cauldron: eight ice creams make their milkshake cauldron, a bottle takes a level, a bucket takes it all. Expected: eight milkshake cauldrons; level 2 and a milk bottle; an empty cauldron and a Milk Bucket.
+- [ ] **JW-35:** ([b_server.qb](../tools/scratch_query/batches/r1229/b_server.qb)) Workstation: 4 Tobacco Leafs make 1 Tobacco, 3 dry into 3 Dried Tobacco Leafs. Expected: Tobacco in the first, 3 dried leaves in the second.
+- [ ] **JW-36:** ([b_server.qb](../tools/scratch_query/batches/r1229/b_server.qb)) A Paint Arrow dyes wool, a Balloon Arrow lifts a cow for 4 to 8 seconds. Expected: the wool is no longer white; the cow is above the ground for some readings and lands again.
+- [ ] **JW-37:** ([b_server.qb](../tools/scratch_query/batches/r1229/b_server.qb)) Ripe apple and cherry leaves: a click gives 1 to 3 fruit, the fruit grows back. Expected: 1 to 3 fruit each (cherries may be rotten), no fruit on the leaves after it, fruit again after the ticks.

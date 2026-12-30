@@ -78,13 +78,18 @@ No haste here: Rustic Delight already has one (2.3).
 ### 2.2 Java-registered potions (`creativeengineering:*`)
 
 KubeJS's potion registry runs before any mod's mob effects exist, so potions for modded effects are a Forge
-`DeferredRegister<Potion>` in Creative Common. All three are 3:00 / 8:00 / 1:30 II, from thick.
+`DeferredRegister<Potion>` in Creative Common. All are 3:00, and 8:00 with redstone; those with levels (the first three, Magnet,
+Experience) add 1:30 II with glowstone. The first three brew from thick.
 
 | Potion | Effect | Reagent | Class |
 |---|---|---|---|
 | Long Reach | `better_beacons:long_reach` | wrappist shard (Geode+) | `CommonPotions` |
 | Phantom Bane | `better_beacons:phantom_bane` | celestite shard (Geode+) | `CommonPotions` (must be Better Beacons' real effect object: its phantom-spawn check compares by identity) |
 | Magic Resistance | `creativeengineering:magic_resistance` | amethyst shard (**placeholder**) | `CommonPotions` ([armor_effects.md](armor_effects.md) 2.5) |
+| Water Walker | `vinery:water_walker` | lily pad, on awkward | `CommonPotions` (no strong form) |
+| Lava Walker | `vinery:lava_walker` | fermented spider eye, on Water Walker (long on long) | `CommonPotions` (no strong form) |
+| Magnet | `vinery:magnet` | iron block, on thick (awkward + iron block stays Resistance) | `CommonPotions` |
+| Experience | `vinery:experience_effect` | bottle o' enchanting, on awkward | `CommonPotions` |
 
 Creative Atmosphere's **Frost Immunity** (`creativeatmosphere:frost_immunity`, `long_frost_immunity`, 3:00 and 6:00;
 registered with Cold Sweat loaded, in place of Cold Sweat's Ice Resistance since 2026-12-17, `temperature #130`) is brewed from
@@ -326,6 +331,17 @@ Drafted rows, linted and dry-run only; none has run. Boot groups, setup and rigs
 - [ ] **PO-40:** ([c_gameplay.qb](todo/build_1_4_0/tests_draft/c_gameplay.qb)) Old Haste bottles of Rustic Delight and Miner's Delight work as the new one. Action: a bot drinks a bottle of `rusticdelight:strong_haste`, then, cleared, one of `miners_delight:haste` and one of `miners_delight:long_haste`. Expected: Haste II for 90 s; Haste I for 3 min; Haste I for 8 min.
 - [ ] **PO-41:** ([h_brewing_server.qb](todo/build_1_4_0/tests_draft/h_brewing_server.qb)) Potions of Fleet-Footed and Climbing: the brewing steps, 3 and 8 minutes, no strong form. Action: `potion` with each ingredient; six brewing stands; a bot drinks all four. Expected: Swiftness II + roadrunner feather, Leaping + dried banana, redstone on both, gunpowder on Climbing; glowstone does nothing; 3600 and 9600 ticks, Climbing with Jump Boost I for the same time.
 - [ ] **CQ-PO-42** ([h_client.qb](todo/build_1_4_0/tests_draft/h_client.qb)): Names and times of the Fleet-Footed and Climbing potions, all four bottle kinds; their JEI brewing pages. Action: tooltip texts of the drinkable, splash and lingering bottle and the arrow, short and long; the JEI uses of the roadrunner feather and the dried banana. Expected: text: eight names without a raw key, 3:00 and 8:00, Climbing lists Jump Boost; LOOK: the brewing pages.
+
+### 1.4.0 leftovers tests (open)
+
+Rows of scratch run r1229 ([README](../tools/scratch_query/batches/r1229/README.md): boots and setup). Each line names its batch.
+
+- [ ] **PO-43:** ([b_server.qb](../tools/scratch_query/batches/r1229/b_server.qb)) Water Walker, Lava Walker, Magnet and Experience: every mix, no strong walkers, Resistance keeps its mix. Expected: each mix gives the potion of the table; Awkward + iron block stays Resistance; glowstone gives nothing on the walkers and no strong walker is registered; no skipped mix in the boot log.
+- [ ] **PO-44:** ([b_server.qb](../tools/scratch_query/batches/r1229/b_server.qb)) Brewing stands: Magnet from a Thick Potion, long Lava Walker from long Water Walker, Splash Magnet, Water Walker. Expected: the four potions of the title.
+- [ ] **PO-45:** ([b_server.qb](../tools/scratch_query/batches/r1229/b_server.qb)) All ten bottles drunk: 3, 8 and 1:30 minutes, level II on the two strong ones. Expected: 3600, 9600 and 1800 ticks.
+- [ ] **PO-46:** ([b_server.qb](../tools/scratch_query/batches/r1229/b_server.qb)) Create mixer: 1000 mB Thick Potion and an iron block give 1000 mB Magnet. Expected: the basin holds create:potion with creativecommon:magnet, 1000 mB, and no iron block.
+- [ ] **PO-47:** ([k_client.qb](../tools/scratch_query/batches/r1229/k_client.qb)) Names and times of the four new potions, all bottle kinds; their JEI brewing pages. Expected: no raw key; 3:00, 8:00, level II 1:30; LOOK: the brewing pages.
+- [ ] **PO-48:** ([k_client.qb](../tools/scratch_query/batches/r1229/k_client.qb)) Colors: Water Walker is blue, Lava Walker orange-red: bottles, splash, lingering, arrow, tank, particles. Expected: LOOK: blue 3296E6 against orange-red CC3300 everywhere.
 
 ## 8. History
 

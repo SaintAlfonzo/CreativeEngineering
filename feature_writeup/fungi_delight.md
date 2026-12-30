@@ -127,7 +127,7 @@ tag that includes sculk, is never used.
 | Group | Items |
 |---|---|
 | Ingredients | Cleaned Inky Cap, Cooked Inky Cap, Truffle, Truffle Slice |
-| Dishes (bowl, stack 16) | Inky Caps Salad, Creamy Morel Soup, Truffle Ice Cream, Inky Cap Scrambled Eggs, Truffle Pasta, Stuffed Morels, Steak With Mushrooms, Mutton Chops with Truffle, Rabbit with Morels, Pork Marsala With Mushrooms |
+| Dishes (bowl, stack 32) | Inky Caps Salad, Creamy Morel Soup, Truffle Ice Cream, Inky Cap Scrambled Eggs, Truffle Pasta, Stuffed Morels, Steak with Mushrooms, Mutton Chops with Truffle, Rabbit with Morels, Pork Marsala with Mushrooms |
 | Plants | Inky Cap Mushroom, Morel Mushroom, Inky Cap Mushroom Colony, Morel Mushroom Colony |
 | Huge mushroom blocks | Inky Cap Mushroom Block, Edge, Stem; Morel Mushroom Block, Stem; Inky Goo Veil |
 | Crates (3x3, 9 back) | Brown Mushroom Crate, Red Mushroom Crate, Inky Cap Mushroom Crate, Morel Mushroom Crate, Truffle Crate |
@@ -268,7 +268,7 @@ Steps that match the Veggies or Vintage ports are only named; see [veggies_delig
 10. **Potions and effects.** Burrowing as `PotionBrewing` mixes (D3); check against `PotionMixDedup` and the Create /
     IE mixers; Burrowing and Weak Stomach in [potions.md](potions.md), JEED text, effect export.
 11. **Weak Stomach.** Alcohol tag -> pack tag (D2); decide the "any potion" trigger (D2); config item list empty.
-12. **Placeables and stack sizes.** Dishes at 16 by the stack size policy; `/dumpplaceable` (none expected).
+12. **Placeables and stack sizes.** Dishes at 32 by the stack size policy; `/dumpplaceable` (none expected).
 13. **Compost.** `gen_compost_values.py --add-new` after the first dump; upstream values as the starting point
     (truffle, colonies 1.0; huge blocks 0.85; mushrooms, stems, veil, cooked cap 0.65; cleaned cap, slice 0.5).
 14. **Trades.** Farmer and wandering trader rows through the pack's trade tools, or none (D9).
@@ -398,7 +398,8 @@ question from that check: `year_round_crops` holds only the two Fungi mushrooms,
 
 **JEI:** a mushroom on rich soil becomes its colony (random-tick chance as FD's). Add a JEI info page "Mushroom
 colonies" listing brown, red, inky cap, morel: "A mushroom placed on rich soil slowly grows into a colony",
-using the existing info-page route (step 18).
+using the existing info-page route (step 18). Since 2026-12-29 the colonies are rows of the Rich Soil JEI tab
+([jei_world_tabs.md](jei_world_tabs.md)) and the info page is removed.
 
 ### 5.1.2 Mooshrooms
 
@@ -585,6 +586,12 @@ filter value against the live cave biomes, and the starting rates above (FGD-28)
 - [ ] **FGD-38:** Bake a truffle pie -> recipe in JEI, pie obtainable
 - [ ] **FGD-39:** Farmer level 3 and wandering trader; pig and wolf sounds -> trades appear; sounds play
 - [ ] **FGD-40:** Seasons: inky cap, morel and colonies in winter -> same behavior as brown/red
+
+### 1.4.0 leftovers tests (open)
+
+Rows of scratch run r1229 ([README](../tools/scratch_query/batches/r1229/README.md): boots and setup). Each line names its batch.
+
+- [ ] **FGD-41:** ([b_server.qb](../tools/scratch_query/batches/r1229/b_server.qb)) Mushroom stems and the inky cap edge walk like the caps. Expected: all six speeds within 4% of each other.
 
 ## 9. History
 

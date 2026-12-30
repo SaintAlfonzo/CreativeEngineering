@@ -340,9 +340,16 @@ but changed nothing on the server.
 - Remainders on take come from the first matching recipe, as at the vanilla table (Polymorph does not change
   `ResultSlot.onTake`); only matters if two conflicting recipes have different remainders.
 - Not covered (audit 2026-10-22, bytecode scan of every jar for own recipe lookups): Curios and Cosmetic Armor screens
-  (own 2x2 grids), Create Crafting Blueprint, the Engineers Decor lab and electrical furnaces, the Cooking for
-  Blockheads and Fantasy Furniture ovens; automation (mechanical crafter, Crafty Crate, turtles, drones, compacting
+  (own 2x2 grids), the Cooking for
+  Blockheads and Fantasy Furniture ovens, Sophisticated smelting and blasting upgrades (no player and no block to keep
+  a pick in); automation (mechanical crafter, Crafty Crate, turtles, drones, compacting
   drawers). AE2 terminals are covered by Polymorphic Energistics (installed). No Forge 1.19.2 addon found for the rest.
+
+**Crafting Blueprint and Engineer's Decor furnaces** (1.4.0, `items/storage-and-item-loss #5`, built, not run): the
+Create Crafting Blueprint, the lab furnace and the electrical furnace have Polymorph's choice button
+(`BlueprintPolymorphCompat`, `EdFurnacePolymorphCompat` and their client halves). The furnaces keep the pick in the
+block; the electrical furnace offers it only while it has power. The hung blueprint crafts the recipe that makes its
+icon, so the icon is the saved pick (an icon no matching recipe makes: first match).
 
 ### 2.30 Biome-tinted moss
 

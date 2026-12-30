@@ -46,7 +46,7 @@ Markdown with inline HTML, pasted into CurseForge's Markdown description editor.
 ## Feature lines
 
 - `<li><strong>Name (Mod version):</strong> description</li>`. The bracket names the other mod and the version
-  range tested (`Quark 3.4`, `Create: Gravity 1.2.x`); a line that needs no other mod has no bracket.
+  range tested (`Quark 3.4`, `Alex's Mobs 1.21.x`); a line that needs no other mod has no bracket.
 - The description says what changes, its default numbers, and the config section or switch last
   (`Section: <code>[corpses]</code>.`).
 - Terse, facts only, as in the player changelog (changelog.md 3.6): no flavor, no ids except config keys, tags and

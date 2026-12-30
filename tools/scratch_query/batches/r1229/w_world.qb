@@ -162,3 +162,28 @@ expect verb=state .*state="?hearthandharvest:salt_lick\[layers=3
 > fill {I1} 199 {I3} {I1+31} 203 {I3+15} minecraft:air
 > forceload remove {I1} {I3} {I1+31} {I3+15}
 reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found|no such bot|no such item)
+
+## CR-132 | Wild crops in 12,700 generated chunks: every crop with enough tries stands somewhere, against the rates of plan_food_farming.md 4.22
+@group B, fresh world
+@family server/worldgen/features
+@feature wild_crops
+@jars creativedelight creativeworldgen creativecommon
+@commands Chunky radius 900 around 0 0; `tools/crop_spawn_census.py`; table to kubejs/exported/worldgen/crop_spawn_census.csv
+@pass no BAD line: each crop with 5 or more expected tries was found
+@fails the crop's rate or ground in wild_crops.json or the Creative Worldgen pack files; a block id missing in crop_spawn_census.py BLOCKS (batch fault)
+@odds a crop with 5 to 8 expected tries can be missing by chance when few tries find ground: look at a wider box before blaming the data
+@from farming/wild-crops #27; feature_writeup/plan_food_farming.md 4.22
+@code kubejs/data/creativedelight/kubejs/_worldgen/wild_crops.json tools/crop_spawn_census.py
+> gamerule doMobSpawning false
+> chunky cancel
+> chunky world minecraft:overworld
+> chunky shape square
+> chunky center 0 0
+> chunky radius 900
+> chunky start
+waitlog Task finished for minecraft:overworld 3600
+> save-all flush
+waitlog Saved the game 300
+shell python3 "$INST/tools/crop_spawn_census.py" @ --box -900 -900 899 899 --csv kubejs/exported/worldgen/crop_spawn_census.csv
+look the lines marked low, and rare trees against common trees
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found|no such bot|no such item)

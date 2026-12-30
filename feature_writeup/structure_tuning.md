@@ -148,6 +148,8 @@ structureDensity` to see many structures fast, `/cdevplace` to see every structu
 | `boats` | 12: T&T ship village + pillager ship, rafts, the other pillager ships, the boat metas | 48 | 28 (464 blocks) | |
 | `flotsam` | 1: the driftwood flotilla (meta structure, 3.16) | 32 | 8 (144 blocks) | added 2026-10-11 |
 | `remote` | 69: T&T wandering trader camp + every single-building house mod in the Overworld, the friendly camps (C.C.C.'s trader camp and Campsite Structures' 6 camps since 7.4), the remote metas | 24 | 12 (208 blocks) | 2 Farmer's Structures houses whose biomes come from absent mods stay out |
+| `underground_dungeons` | 9: YUNG's skeleton and small dungeons, 5 of Philip's Ruins (ancient, bone and sculk dungeon, ancient crypt, antiquus crypta), Terralith's frosted dungeon, the underground bunker | 8 | 4 (80 blocks) | added 2026-12-29 (3.35) |
+| `underground_cabins` | 15: 6 of Terralith's cave buildings, Subterrestrial's 8 cabins, Philip's buried ruins | 6 | 3 (64 blocks) | added 2026-12-29 (3.35) |
 
 Every spacing and separation above was set by hand on 2026-09-27 (late evening); member weights and frequencies are
 still the migration fit, so each group's rate changed by (old spacing / new spacing)^2: settlements x0.25, ocean ruins
@@ -156,10 +158,10 @@ Per-biome detail and holes: [structures_by_biome.md](structures_by_biome.md) (la
 Member counts and grids refreshed 2026-10-14 from the world-load report (counts include each group's meta structures;
 some grids were changed after the 2026-09-27 hand pass, see the history).
 
-Standalone (73 structures): nether, End, underground (dungeons, ancient city, mineshafts, Terralith and Philip's
-underground sets, buried treasure), strongholds, Hopo's fossils, way signs, ruined portals (all off),
-and the YUNG's-blocked vanilla desert and jungle temples. Since 2026-10-13/14 also Subterrestrial's 8 underground
-cabins and C.C.C.'s piglin camp (Nether, 7.4.6); `eugene:castle` is registered but in no set (split in 7.4.4).
+Standalone sets: nether, End, ancient city, mineshafts, buried treasure, strongholds, Hopo's fossils, way signs, ruined
+portals (all off), the YUNG's-blocked vanilla desert and jungle temples and C.C.C.'s piglin camp (Nether, 7.4.6);
+`eugene:castle` is registered but in no set (split in 7.4.4). Underground dungeons and cabins are in groups since
+2026-12-29.
 
 ### 2.3 How a group places structures
 
@@ -195,6 +197,11 @@ draw; now it's 0, and a vanilla desert house goes from 0.9% to 1.5%.
   `meta_structures` list for later). It drops sets whose mod is gone (prints `dropped <set>`).
 - `structure_groups.json` holds every rate: groups (placement + per-member weight / frequency / enabled) and standalone
   sets (placement overrides + per-member frequency / enabled).
+- `surface_min` in the same file (`{"structure id": {"y": 100, "lower_chance": 0.15}}`) is a height preference for a
+  structure that starts under ground, stricter than the biome rules' `surface_check`: with the ground above the middle of
+  the first piece at `y` or higher it starts as usual, under lower dry ground with `lower_chance` (0 when left out),
+  never under the sea floor or a river bed. Read by Creative Worldgen (`StructureBiomeRules.surfaceAllows`), which
+  generation and `/locate` share; a refused slot goes to the group's next pick. Only the first piece is tested.
 - At every world load, `kubejs/server_scripts/worldgen/structure_overrides.js` (in `ServerEvents.highPriorityData`):
   writes each group as `creativeengineering:group/<name>`; rewrites every original set a structure left (a set with no
   live member gets no structures and frequency 0); writes standalone sets that differ from their default; hands the
@@ -1518,10 +1525,11 @@ inside them, ruins most often**. To be measured on the scratch server (ST-145) b
 | 76 | `vehicles` (2026-10-14) |
 | 70, 69 | `remote` (houses, camps, their metas), `way_signs` |
 | 60 | `ruins`, `nether_ruins` |
-| 50 | `sky` |
+| 55 | `underground_dungeons` |
+| 50 | `sky`, `underground_cabins` |
 | 40, 35, 30, 25 | `ocean_dungeons`, `ocean_ruins`, `boats`, `flotsam` |
 
-Standalone sets (underground dungeons, mineshafts, strongholds, Nether and End) take no part.
+Standalone sets (mineshafts, ancient city, strongholds, buried treasure, Nether and End) take no part.
 
 **How it works** (patcherMod [PlacementPriority](../development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/worldgen/PlacementPriority.java),
 `ChunkGeneratorPlacementPriorityMixin`):
@@ -1634,9 +1642,8 @@ of them act on new chunks only.
 5. **Skeleton dungeon, bone dungeon and lost soul city never started (7.3.3).** Their start height (y -50 to -30)
    is in a cave biome (`terralith:cave/deep_caves` almost everywhere), and `land/any` lists surface biomes only.
    **Fix:** a new fit `land/any/deep` (inherits `land/any` and `land`) adds the 14 cave biomes (vanilla's dripstone
-   caves, lush caves and deep dark, Terralith's 11 `cave/*`), and the three moved from the `land/any` tag to it. They
-   are standalone sets, so no group rate changes (`gen_structure_groups.py --check` gives the same estimates). Their
-   grouping and rates still wait on the cave-structure pass (Todo, "Underground").
+   caves, lush caves and deep dark, Terralith's 11 `cave/*`), and the three moved from the `land/any` tag to it. Their
+   grouping and rates: the two underground groups (3.35).
 6. **Earth fill was blind to stone bases (plan_1.0.6.md 2.1, 02_new_mods_tests.md 4.2).** Only dirt, sand, gravel,
    clay and path counted, so the drum tower's 49x45 polished andesite plate counted as "small, 10 earth" and could hang
    over a cliff. **Fix, opt-in:** structures in the new structure tag `creativeengineering:earth_fill/stone_base`
@@ -2390,6 +2397,22 @@ ground would come within 16 blocks, none where they would reach the build limit.
 iron, gold or redstone; below 0 deepslate gold 4/12, redstone 4/12, lapis 3/12, diamond 1/12
 (`worldgen/OreByDepthProcessor`, pool file `kubejs/data/terralith/.../old_refinery.json`, which needs the Creative Worldgen jar).
 
+**Underground groups** (`structures/rates-and-groups #1`, rulings L30, L31, L35 of
+[plan_1.4.0_leftovers.md](plan_1.4.0_leftovers.md)). Underground dungeons (grid 8 / 4, rank 55) and cave buildings (grid
+6 / 3, rank 50). Measured basis and every member: [underground_rates.md](todo/leftovers_1_4_0/underground_rates.md),
+option B; one structure per N x N chunks of a biome it fits, calculated, not measured in a world:
+
+| Structure | N before | N now |
+|---|---|---|
+| Ancient dungeon | 7.2 | 8.8 |
+| Deepslate cabin | 8.0 | 9.1 |
+| Oak cabin, cave witch hut | 4.1, 5.5 | 9.7, 10 |
+| Sunken tower, giant bee hive | 8.6, 13 | 13, 17 |
+| Underground bunker | never started | about 26 under ground at y 100 or higher, 67 under lower dry ground, none under water |
+
+The bunker (weight 90) is in the biome fit `land/any/deep` (cave biomes and all land), which is why it starts at all.
+About 3 of 4 of its starts are under high ground; it takes slots from the ancient dungeon there.
+
 **Wild cave carrots:** 6 tries a chunk in lush caves (60 before), about 1.1 % of the moss, as in other caves.
 
 ## 4. Limits and decisions
@@ -2584,6 +2607,10 @@ iron, gold or redstone; below 0 deepslate gold 4/12, redstone 4/12, lapis 3/12, 
 - `python3 tools/nether_blocks_scan.py` -> `feature_writeup/nether_blocks_scan.md`: Nether blocks (3 tiers) in every
   Overworld structure's templates, per structure, per block and per template (2026-10-12).
 
+Step 7b of `test_worldgen_tools.sh` checks `surface_min` (`SurfaceMinTest`). The estimates report
+(`structure_group_estimates.md`) overcounts the small dungeon (it fits about 1 slot in 17), so it prints too high a number
+for the other underground dungeons, and it ignores `surface_min`; check those with `/cwglocate census`.
+
 ## 7. Planned changes
 
 Everything planned for structures, split into what is left and what is built. Status words as elsewhere: BUILT = in
@@ -2598,17 +2625,11 @@ built and in the payload, not fully tested. Fixes from the rest of the 8.0 run g
 - ~~**Rare structures hard to test:** loosen soft rules only (frequency, weight, share, spacing, separation, debug
   density), never correctness rules (fits, biome rules, peaceful radius, priority, earth/water fill); 7.4.8.~~ BUILT
   2026-10-30: `structure_test_overrides.json` + `[worldgen.debug] testOverrides` (3.27).
-- **Nether, End and underground grouping pass** (pending from 7.1; still standalone):
+- **Nether and End grouping pass** (`structure-rates-and-groups #2`; still standalone):
   - Nether: vanilla fortress + bastion (`minecraft:nether_complexes`), YUNG's fortress, the vanilla Nether fossil,
     Hearths' towers and netherrack spiral, Philip's lost soul city, Farmer's Structures' two Nether cooks, the
     Unwrecked Ships Nether ship, YUNG's small Nether dungeon (off in its config).
   - End: vanilla end city, Nullscape's dragon skeleton, Philip's End ruins + end gate fortress, the 16 MES sets.
-  - Underground: vanilla mineshafts, ancient city and strongholds, YUNG's stronghold, YUNG's skeleton and small
-    dungeons, Philip's crypts, ancient dungeon and underground set, Terralith's underground set and frosted dungeon.
-- **Cave-structure generation tuning** (marked 2026-10-13, see 7.3.3): deep structures need cave biomes in their
-  fits. `betterdungeons:skeleton_dungeon`, `philipsruins:bone_dungeon` and `philipsruins:lost_soul_city` don't
-  generate at all since 7.2 (`land/any` has no cave biomes); decide their biomes, group and rates with the
-  underground pass above. Retest ST-115.
 - **Sky village rate:** lower it if it is still too common once seen in game (it is in `sky` and spawns over land and
   sea, see Done); settlements over water could get a boost.
 - **Fresh watchtower:** `fit_keep` is set; rerun `--fit-rates` to raise it back from 1 per 83 (`structure_group_estimates.md` of 2026-10-14; 75 at the 3.20 fold) to its old 1 per 67
@@ -3029,12 +3050,9 @@ seconds.
 #### 7.3.3 Deep dungeons: marked for the cave-structure pass
 
 `betterdungeons:skeleton_dungeon` (start y -50..-30), `philipsruins:bone_dungeon` and `philipsruins:lost_soul_city`
-(y -40) can't start since the 7.2 fits: `land/any` lists surface biomes, and the biome at their start height is a
-Terralith cave biome (`terralith:cave/deep_caves` everywhere sampled). Not fixed now: they go into the cave-structure
-generation tuning (Todo, "Underground"), which decides their biomes (cave biomes, an `underground/*` fit family), their
-grouping and their rates together. Until then they don't generate; ST-115 stays failed and is retested in that pass.
-**2026-10-18:** they get a fit of their own, `land/any/deep` (cave biomes + `land/any`), so they generate again while the
-grouping and rates still wait for that pass (3.23, ST-196).
+(y -40) couldn't start under the 7.2 fits, because `land/any` lists surface biomes. They start through the fit
+`land/any/deep` (cave biomes + `land/any`, 3.23, ST-196). The two dungeons are in `underground_dungeons` (3.35); the lost
+soul city is a Nether structure.
 
 ### 7.4 Plan: new structure mods, the `vehicles` group, fortified-town meta shares (2026-10-14, BUILT 2026-10-14)
 
@@ -3862,6 +3880,18 @@ Drafted rows, linted and dry-run only; none has run. Boot groups, setup and rigs
 - [ ] **ST-341:** ([f_world.qb](todo/build_1_4_0/tests_draft/f_world.qb)) Woodland mansion farm rooms grow a crop of the biome, no wheat. Action: a mansion placed in a dark forest dimension; the prep turned every 1x2 room into the wheat room, so farm rooms are certain; farmland, biome crops and old crops counted. Expected: farmland and biome crops on it are there, no wheat, carrots, potatoes or beetroots in the mansion box.
 - [ ] **ST-342:** ([b_world.qb](todo/build_1_4_0/tests_draft/b_world.qb)) Island structure at y 150 to 230, at least 16 above high ground. Action: `/place structure creativeworldgen:sky_island` eight times in a flat world with ground at y 64 and four times in one with ground at y 200; the lowest block of each read from the saved chunks. Expected: low ground: every lowest block at y 150 to 230, not all alike; high ground: at y 216 to 230.
 - [ ] **ST-343:** ([b_world.qb](todo/build_1_4_0/tests_draft/b_world.qb)) Old refinery: one ore a pile, by depth. Action: `/place structure terralith:underground/old_refinery` 30 times in the flat stone world; `structure_check.py piles`. Expected: 30 piles of 9 blocks, each of one ore of its band: y 17 and up coal, copper or iron; 0 to 16 iron, gold or redstone; below 0 deepslate gold, redstone, lapis or diamond; at least four kinds in all (before: iron everywhere).
+
+### 1.4.0 leftovers tests (open)
+
+Rows of scratch run r1229 ([README](../tools/scratch_query/batches/r1229/README.md): boots and setup). Each line names its batch.
+
+- [ ] **ST-213:** ([w_world.qb](../tools/scratch_query/batches/r1229/w_world.qb)) `/locate` answers for the skeleton dungeon and the bone dungeon. Expected: both answer within 120 s.
+- [ ] **ST-214:** ([w_world.qb](../tools/scratch_query/batches/r1229/w_world.qb)) Census of 257 x 257 chunks around 0 0: underground groups at the new rates. Expected: ancient dungeon 722 to 978 (about 850), deepslate cabin 671 to 909 (about 790), oak cabin 15 to 110, cave witch hut 30 to 180, bunker 5 to 75, 0 false negatives.
+- [ ] **ST-344:** ([w_world.qb](../tools/scratch_query/batches/r1229/w_world.qb)) Underground bunkers of both squares: about 3 of 4 under ground at y 100 or higher, the rest under y 63 to 99, none lower. Expected: every ground height 60 or more (63 with 3 blocks of slack); 45% or more at y 98 or higher.
+- [ ] **ST-345:** ([w_world.qb](../tools/scratch_query/batches/r1229/w_world.qb)) /locate finds an underground bunker, and it stands there. Expected: an answer within 120 s both times; the start is saved in that chunk.
+- [ ] **ST-346:** ([w_world.qb](../tools/scratch_query/batches/r1229/w_world.qb)) Structure groups load: 20 groups, 293 ranked structures, the bunker's ground rule. Expected: the three lines, no warning of the surface rule.
+- [ ] **ST-347:** ([w_world.qb](../tools/scratch_query/batches/r1229/w_world.qb)) Census of 257 x 257 chunks around 4000 4000: ancient dungeons and deepslate cabins at the new rates, oak cabins and cave witch huts rarer. Expected: ancient dungeon 722 to 978 (about 850), deepslate cabin 671 to 909 (about 790), oak cabin 15 to 110, cave witch hut 30 to 180, bunker 5 to 75, 0 false negatives.
+- [ ] **ST-348:** ([w_biomes.qb](../tools/scratch_query/batches/r1229/w_biomes.qb)) Witch villages on new swamp chunks leave the hills around them whole. Expected: of the columns with ground at y 72 or higher, 8% at most are 3 or more blocks lower than without the village (nearly all, down to y 68, before).
 
 ## 9. History
 

@@ -351,19 +351,32 @@ Hover items in JEI or the inventory. BlockRunner's Speed Multiplier line is off 
 
 - [ ] **TT-09 No dead patterns:** search `logs/latest.log` for `[addTooltipPattern]`. -> Every line reports more than 0 matches.
 
+### 1.4.0 leftovers tests (open)
+
+Rows of scratch run r1229 ([README](../tools/scratch_query/batches/r1229/README.md): boots and setup). Each line names its batch.
+
+- [ ] **TT-46:** ([k_client.qb](../tools/scratch_query/batches/r1229/k_client.qb)) Shank rows: one serving and "x4" on cans, yellow shanks on alcohol. Expected: LOOK: as the look lines say.
+- [ ] **TT-47:** ([k_client.qb](../tools/scratch_query/batches/r1229/k_client.qb)) New tooltip lines: straw, knives, chalk, pipes, food types, dragon eggs, Salt Lick. Expected: every text as drafted, one type line on each food.
+
 ## 8. Tooltips To Add
 
 ### Items
 
-- [] Straw- Can be collected by cutting grass with a knife
-- [] Knifes- Can be used to collect straw by cutting grass
-- [] Foods- Food type tooltip (Feast, Sweets, Baked, Fruit, etc)
-- [] Cans- Needs appleskin mixin. (shanks, saturation, of single meal, standard appleskin render) x(number of meals in can)
-- [] Chalk- Right click to mark block w/ arrow, hold right click to change mark (Chalk 1.6.4 code: it is sneak + right-click that opens the symbol picker; plan in [briefs/ui_tooltips.md](briefs/ui_tooltips.md))
-- [] Pretty Pipes- Use pipe wrench w/ block in off-hand to add cover
+- [x] Straw- Can be collected by cutting grass with a knife
+- [x] Knifes- Can be used to collect straw by cutting grass
+- [x] Foods- Food type tooltip (Feast, Sweets, Baked, Fruit, etc)
+- [x] Cans- Needs appleskin mixin. (shanks, saturation, of single meal, standard appleskin render) x(number of meals in can)
+- [x] Chalk- Right click to mark block w/ arrow, hold right click to change mark (Chalk 1.6.4 code: it is sneak + right-click that opens the symbol picker; plan in [briefs/ui_tooltips.md](briefs/ui_tooltips.md))
+- [x] Pretty Pipes- Use pipe wrench w/ block in off-hand to add cover
 - [x] Lunchboxes- number of slots: `Slots: N` under the name, BUILT 2026-10-29 (Creative Common `lunchbox/LunchboxTooltip`, [lunchboxes.md](lunchboxes.md) LB-02; scratchpad 2026-10-21, [TODO](todo/todo.csv) `ui/tooltips #2`)
 - [] AE2 cables- how to make covers, once the covers are hidden from JEI (scratchpad 2026-10-21, `jei/jei-coverage #3`)
 - [] Flower pots- a label on every pot, every pot distinct (scratchpad 2026-10-21, `blocks/framed-and-decor #6`)
+
+Built 2026-12-29 (1.4.0, not run): straw, knives that cut it, chalk, pipe cover (`creativecompat` `tooltips.js`, texts are
+drafts), food type (`creativedelight` `food_type_tooltip.js`, switch `[qol] foodTypeTooltip`), and for cans one serving's
+shanks then "x" and the servings left (nothing at one serving), plus a line per effect or act of a serving after
+"Servings". Food that gives Intoxication or Tipsy and hunger (Egg Grog, Dread Nog) shows Brewin's intoxication shanks
+(`tooltips #42`, Raspberry Pie `client/AlcoholShanks`).
 
 Not a line but the tooltip box: large item tooltips should run off the bottom of the screen, not the top (scratchpad
 2026-10-21, `ui/tooltips #5`): BUILT 2026-11-02, section 3 "Fixed".

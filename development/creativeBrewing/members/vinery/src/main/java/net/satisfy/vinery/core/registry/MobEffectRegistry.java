@@ -3,7 +3,9 @@ package net.satisfy.vinery.core.registry;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.effect.MobEffectCategory;
+import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.entity.ai.attributes.Attributes;
+import net.minecraft.world.entity.player.Player;
 import net.minecraftforge.registries.DeferredRegister;
 import net.minecraftforge.registries.ForgeRegistries;
 import net.minecraftforge.registries.RegistryObject;
@@ -66,5 +68,11 @@ public class MobEffectRegistry {
     /** Upstream name; 1.19.2 has no holders. */
     public static MobEffect getHolder(ResourceLocation id) {
         return get(id);
+    }
+
+    /** What an experience orb of {@code amount} gives this player: {@code amount x (1 + (1 + level) x 0.5)} with the Experience effect. */
+    public static int withExperienceEffect(Player player, int amount) {
+        MobEffectInstance effect = player.getEffect(get(EXPERIENCE_EFFECT));
+        return effect == null ? amount : (int) (amount + amount * (1 + effect.getAmplifier()) * 0.5);
     }
 }

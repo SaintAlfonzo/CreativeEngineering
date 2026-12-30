@@ -643,6 +643,7 @@ def build_rows(fb, world, crop_set, area, oceans, dim_of, notes_by_feature):
 			nearby = any(x.startswith('only in chunks that also hold ') for x in notes)
 			per1000 = {d: 0.0 if nearby else (rate or 0) * pct / 100 * 1000 for d, pct in dims.items()}
 			rows.append(dict(crop=crop, feature=fid, source=src, rate=rate, where=where, ground=ground,
+							 per_1000_inside=None if rate is None else round(rate * 1000, 2),
 							 notes='; '.join(n), biomes=sorted(bmap), trees=crop == COCOA,
 							 how=sorted(set(bmap.values())), area_pct=dict(dims), per_1000_chunks=per1000))
 	rows.sort(key=lambda r: (r['crop'].lower(), r['feature']))
@@ -761,6 +762,26 @@ def short(b):
 	return b.replace('minecraft:', '')
 
 
+def per1000_inside(rows, crop, area):
+	"""Attempts per 1000 chunks of the crop's own surface biomes, all its features together, weighted by biome area."""
+	rate, size = defaultdict(float), {}
+	for r in rows:
+		if r['crop'] != crop or r['rate'] is None:
+			continue
+		for b in r['biomes']:
+			d, layer, pct = area.get(b, ('?', '?', 0.0))
+			rate[b] += r['rate'] * 1000
+			size[b] = pct if layer == 'surface' else 0.0
+	if not rate:
+		return None
+	total = sum(size.values())
+	return sum(rate[b] * size[b] for b in rate) / total if total else sum(rate.values()) / len(rate)
+
+
+def fmt_inside(v):
+	return '-' if v is None else f'{v:.0f}' if v >= 10 else f'{v:.1f}'
+
+
 def per1000_total(rows, crop):
 	return sum(v for r in rows if r['crop'] == crop for d, v in r['per_1000_chunks'].items() if d == 'minecraft:overworld')
 
@@ -783,28 +804,31 @@ def write_md(rows, rows_default, wild, area, dim_of, dropped, checks):
 	L.append('- **Per 1000 chunks**: rate x share x 1000. An upper bound: an attempt still fails when the ground, water or '
 			 'space test fails (wild cabbages need sand or dirt at the spot). A feature that also needs another biome nearby '
 			 '(jungle rivers) shows "-" and is not in the totals: that area is not measured.')
+	L.append('- **Inside**: attempts per 1000 chunks of the crop\'s own biomes, the number the owner set (plan_food_farming.md 4.22). In '
+			 'section 1 all of a crop\'s features together, weighted by biome area; without area data the plain mean.')
 	L.append('- **Height**: where the attempt is placed. "surface" means the top block of the column (heightmap).\n')
 
 	L.append('## 1. Per crop: pack placement against the mods\' defaults\n')
 	L.append('Overworld patch attempts per 1000 chunks, all of the crop\'s features together (cocoa: trees).\n')
-	L.append('| Crop | Biomes now | Per 1000 now | Mod default | Change |')
-	L.append('|---|---|---|---|---|')
+	L.append('| Crop | Biomes now | Inside now | Inside, mod default | Per 1000 now | Mod default | Change |')
+	L.append('|---|---|---|---|---|---|---|')
 	for crop in sorted({r['crop'] for r in rows} | {r['crop'] for r in rows_default}, key=str.lower):
 		now, before = per1000_total(rows, crop), per1000_total(rows_default, crop)
 		nb = len({b for r in rows if r['crop'] == crop for b in r['biomes']})
 		ch = '-' if not before and not now else 'new' if not before else 'gone' if not now else f'x{now / before:.2f}'
-		L.append(f'| {crop} | {nb} | {now:.1f} | {before:.1f} | {ch} |')
+		ins = [fmt_inside(per1000_inside(rs, crop, area)) for rs in (rows, rows_default)]
+		L.append(f'| {crop} | {nb} | {ins[0]} | {ins[1]} | {now:.1f} | {before:.1f} | {ch} |')
 	L.append('')
 
 	L.append('## 2. Summary per feature\n')
-	L.append('| Crop | Feature | Rate | Height | Biomes | Share | Per 1000 chunks |')
-	L.append('|---|---|---|---|---|---|---|')
+	L.append('| Crop | Feature | Rate | Inside | Height | Biomes | Share | Per 1000 chunks |')
+	L.append('|---|---|---|---|---|---|---|---|')
 	for r in rows:
 		share = ', '.join(f'{short(d)} {p:.1f}%' for d, p in sorted(r['area_pct'].items()) if p) or 'no area data'
 		per = ', '.join(f'{v:.1f}' for d, v in sorted(r['per_1000_chunks'].items()) if v) or '-'
 		if r['trees']:
 			per += ' trees'
-		L.append(f"| {r['crop']} | `{r['feature']}` | {fmt_rate(r['rate'])}{' (trees)' if r['trees'] else ''} | {r['where']} | {len(r['biomes'])} | {share} | {per} |")
+		L.append(f"| {r['crop']} | `{r['feature']}` | {fmt_rate(r['rate'])}{' (trees)' if r['trees'] else ''} | {fmt_inside(r['per_1000_inside'])} | {r['where']} | {len(r['biomes'])} | {share} | {per} |")
 	L.append('')
 
 	def rule_text(crop):

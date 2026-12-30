@@ -454,6 +454,12 @@ Drafted rows, linted and dry-run only; none has run. Boot groups, setup and rigs
 - [ ] **CQ-GT-318** ([i_client.qb](todo/build_1_4_0/tests_draft/i_client.qb)): JEI tooltips: dragon trident 18, epic names, horse armor +15, tooth knife 6.5, echo sword and felsic pickaxe effects. Action: JEI hover of seven items. Expected: text: 18 and 6.5 Attack Damage, the four echo effects once each; LOOK: colors, +15, layout.
 - [ ] **CQ-GT-319** ([i_client.qb](todo/build_1_4_0/tests_draft/i_client.qb)): Armor bar: 20, 25 and 41 points: the lower rows are full, the rest stands above. Action: diamond armor (20), 5 points more, dragon armor plus 1 (41), then creative mode. Expected: text: 20 and 41 points; LOOK: rows as the look line says.
 
+### 1.4.0 leftovers tests (open)
+
+Rows of scratch run r1229 ([README](../tools/scratch_query/batches/r1229/README.md): boots and setup). Each line names its batch.
+
+- [ ] **GR-60:** ([b_server.qb](../tools/scratch_query/batches/r1229/b_server.qb)) Echo sword hit: Darkness I. Expected: the zombie has Darkness, amplifier 0, up to 100 ticks.
+
 ## 8. History
 
 - 2026-09-13: air brake did nothing (right click never started using the item); fixed with the `.use(...)` callback.

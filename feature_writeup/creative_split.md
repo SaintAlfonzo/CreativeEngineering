@@ -833,7 +833,7 @@ Owner notes of 2026-11-07, with the answers to the conflicts found:
 
 | Note | Done |
 |---|---|
-| Create: Gravity changes to Engineering | **Kept in Common** (owner): its only change, `CreateGravityDimensionMixin`, is a perf fix under `[perf]`, and perf stays in Common. |
+| Create: Gravity changes to Engineering | **Kept in Common** (owner): its only change, `CreateGravityDimensionMixin`, is a perf fix under `[perf]`, and perf stays in Common. Moot since 2026-12-29: Create: Gravity and that mixin are removed. |
 | Immersive Engineering changes to Engineering | **Kept in Common** (owner): `FluidTagInputMixin` is a shared API; Brewing's potion bottling recipes need it and Brewing does not depend on Engineering. The IE sheetmetal tank WTHIT line went to Compat with the rest of WTHIT. `multiblock_dict.js` stays (dicts are Common's). |
 | Detail Armor Bar and its tweaks to Equipment | `compat/DetailArmorBarCompat`, `ArmorOverflowRenderer`, `ArmorBarRendererAccessor`, `ArmorBarRendererOverflowTickMixin`, `[armor_overflow]`, the 12 `*_tint.png` sheets (`creativeequipment:textures/gui/`), the `detailab` dependency and its range. |
 | UI, WTHIT and JEI changes to Compat | 89 classes: all of `compat/jei/**`, `compat/guititle/`, the Wthit* classes, `StateLines`, `BlockModelIcons`, `RemainderView`, `JarContents`, `PottedPlantHolder`, `PotionFluidTooltip`, `StringEntry`, the AE2 / FTB / Lightman's tooltip stacks, `CompoundEffectTooltip`, and 35 client mixins (JEI, tooltip fixes, Iceberg, title plaques, toasts, Create config widget, JEED, HUD effect icon). `[jei] [gui_title] [toasts] [tooltips] [coaster] [wthit]`, 64 lang keys, all 13 WTHIT plugin entries, the optional dependencies and tested ranges. |

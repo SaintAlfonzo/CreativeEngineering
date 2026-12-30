@@ -144,8 +144,9 @@ Owner rulings R3 to R7, R20, R24.
   pair has foods. Cookies, scones and misc baked goods wait on the owner's exemptions.
 - **Skewers** (`dishes/meals #46`, plan_meals_rolls_bbq.md ruling 5): every raw and grilled skewer takes onion, garlic,
   sugar and ghost pepper besides the Barbeque's Delight flavors, so all three pairs go on a skewer.
-- **Cooked fish** (1.4.0, ruling B142 of the build plan): besides Grilled and salt it takes garlic, onion, pepper
-  powder, chili powder, cumin, honey mustard and buffalo sauce (`fish/cooked`, `fish/cooked_cut`); no sugar or cheese.
+- **Cooked fish** (1.4.0, ruling B161 of the build plan): takes every flavor meat takes (`fish/cooked`,
+  `fish/cooked_cut`), so also Ghost Pepper, Barbeque, Chorus, Glowing, Blazing and Relish besides Grilled and salt;
+  no sugar or cheese.
   Raw fish takes none, like raw meat. Test FO-94.
 - **Cream and Onion** (R29): removed again (owner, 2026-11-23: not a popcorn flavor); dill also stays out.
 - **Popcorn boxes** (R30): `creativedelight:<variant>_popcorn_box` for plain popcorn and five popcorn flavors (cheese, onion, garlic, ghost pepper, void pepper) (CD

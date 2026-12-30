@@ -759,7 +759,7 @@ Vanilla ratios: hunger x1 (apple to golden apple) and x2 (carrot to golden carro
 - **Cans in Spice of Life.** A can is not a unique food. It counts as the food that went into it (the `canned` parity rule's "source's Spice of Life value" stays; the separate-food reading is rejected).
 - **Out-of-band values** are reviewed and exempted, not snapped (D1).
 
-### 3.18 Canned effects and canned golden food (DECIDED 2026-11-02, not built)
+### 3.18 Canned effects and canned golden food (decided 2026-11-02, built for 1.4.0 on 2026-12-29, not run)
 
 **General rule.** A canned food gains the effects of its input food, and the length and strength of each effect roughly match the total of the input (a can of N servings is worth N of the food, per serving). This replaces the "one level stronger than the source" behavior of Canned Goods' own code for foods that have a source.
 
@@ -770,16 +770,18 @@ Vanilla ratios: hunger x1 (apple to golden apple) and x2 (carrot to golden carro
 | Can | Decision |
 |---|---|
 | Pufferfish, rotten flesh, spider eyes, poisonous potatoes | **Keep** today's effects (Hunger IV, Nausea II, Poison III; Hunger II always; Poison II; Poison II always) |
-| Honey bottles | Same effect as the vanilla honey bottle (clears poison); already so |
-| Glow berries | Glowing (today Glowing II 3 s) |
-| Chorus fruit | Random teleport as the vanilla fruit (already so) |
-| Golden and enchanted apples | The general rule from the golden and gilded apple (3.16) |
-| Suspicious stew | DECIDED 2026-11-02: each serving applies 3 random brewable effects, 5 s, level II (below) |
+| Honey bottles | Same effect as the vanilla honey bottle (clears poison) |
+| Glow berries | Glowing I 15 s (was Glowing II 3 s) |
+| Chorus fruit | Random teleport as the vanilla fruit (before 1.4.0 the can did not teleport, it dropped random blocks). Golden and gilded chorus cans then teleport again, up to 16 and 32 blocks to each side (L36 of [plan_1.4.0_leftovers.md](plan_1.4.0_leftovers.md)) |
+| Golden and enchanted apples | The general rule from the golden and gilded apple (3.16): Regeneration II 1.65 s, Speed II and Nourishment 10 s; enchanted: Regeneration III 6.65 s, Speed III and Nourishment 20 s |
+| Suspicious stew | Each serving applies 3 random brewable effects, 5 s, level II (I when no potion has a level II) |
 | Hot hot hotpot, soda, oculemonade, reef cola | Not discussed; unchanged |
 
-**Suspicious stew, read from the Canned Goods bytecode 2026-11-02.** Eating one serving applies **nine effects at once, not a random few**, each level II for 11 s (220 ticks): night vision, fire resistance, blindness, saturation, wither, weakness, poison, jump boost and regeneration (the effects are named in the code by SRG id, mapped by hand). Those nine are exactly the effects of vanilla's flower-stew recipes, so the can folds all flower stews into one item. It is not random today.
-
-**NOTE (marked 2026-11-02, revisit before building):** **Owner decision 2026-11-02 (replaces the nine fixed effects and the four-random idea):** each serving applies **3 effects chosen at random from the brewable effects, each for 5 seconds at level II**. Defaults until corrected: the three are distinct; "brewable" means an effect that a potion in the pack can carry, as one list (a tag or generated list, so new potions join on their own); the instant effects (instant health and damage) are left out because 5 seconds means nothing to them. Open: whether harmful effects (wither, poison, blindness, levitation and so on) stay in the pool, which they do by default; whether an effect that has no level II in brewing (night vision) still gets level II here.
+**How it is built.** Canned Goods' own effect code is off for the cans (`CannedGoodsEffectsMixin`). Plain effects are food
+effects, so JEED and the can tooltip read them; the rest are acts of the can (`food/CanActs`, set by
+`tools/gen_can_types.py`), run by the server at the end of the bite: the teleports, clearing effects, healing, experience,
+air and the stew's random effects. "Brewable" is any effect a registered potion carries, good or bad, without instant
+ones and effects the pack removed. A seasoned food loses its seasoning in a can.
 
 ### 3.19 Food value copies and absolute rows
 
@@ -1252,6 +1254,16 @@ Drafted rows, linted and dry-run only; none has run. Boot groups, setup and rigs
 - [ ] **FO-94:** ([n_step7bcd.qb](../tools/scratch_query/batches/r1228b/n_step7bcd.qb)) Cooked fish takes seven more flavors; sugar, cheese and raw fish do not.
 - [ ] **CQ-FO-85** ([f_client.qb](todo/build_1_4_0/tests_draft/f_client.qb)): JEI: chopsticks page, the Oven beside the Smoker, the chorus pie's two loops, one Golden Melon Slice, removed foods gone. Action: the three pages; searches for new, merged and removed names. Expected: the pages exist; the searches find the kept item and none of the merged, hidden or removed ones; LOOK: the pages read well.
 - [ ] **CQ-FO-86** ([f_client.qb](todo/build_1_4_0/tests_draft/f_client.qb)): JEI: Vintage's cheese wheel, slice, mold and curds are gone; the names Chalky and Cyan Cheese. Action: JEI searches by name and by mod; tooltip names of the wheels and wedges; the two burgers' recipe pages. Expected: text only: no search finds a hidden item, every search finds the item that stays; the four names are new.
+
+### 1.4.0 leftovers tests (open)
+
+Rows of scratch run r1229 ([README](../tools/scratch_query/batches/r1229/README.md): boots and setup). Each line names its batch.
+
+- [ ] **FO-95:** ([b_server.qb](../tools/scratch_query/batches/r1229/b_server.qb)) Fermented spider eye feeds 2 and is no poison; Canned Bayberry Juice holds 4 servings, an old can with 7 left opens with 4 at most. Expected: 12 hunger, no effect; Leaf Piercing 10 s; 3 servings left after the first bite of either can.
+- [ ] **FO-96:** ([b_server.qb](../tools/scratch_query/batches/r1229/b_server.qb)) Cooked cod takes Ghost Pepper, Barbeque, Chorus, Glowing, Blazing and Relish; bread and mulberry jam make Bread with Jam. Expected: the cod carries each flavor; the bread is Bread with Jam.
+- [ ] **FO-97:** ([b_server.qb](../tools/scratch_query/batches/r1229/b_server.qb)) A tamed mantis shrimp takes cooked rice and fried rice and fries both on a furnace. Expected: the rice leaves the hand; one Shrimp Fried Rice in each pen, in its claws or on the ground.
+- [ ] **FO-98:** ([b_server.qb](../tools/scratch_query/batches/r1229/b_server.qb)) Wooden bucket on a goat by hand: Wooden Goat Milk Bucket; a kid gives nothing. Expected: one Wooden Goat Milk Bucket from the adult; the bucket stays empty at the kid.
+- [ ] **FO-99:** ([b_server.qb](../tools/scratch_query/batches/r1229/b_server.qb)) Deployer with Wooden Buckets: one bucket filled per use over a goat, none over a kid. Expected: the first holds Wooden Goat Milk Buckets, 2 buckets in all, empty and full together; the second still its 2 empty ones.
 
 ## 8. History
 

@@ -497,6 +497,14 @@ cooked pair added so a fillet has one furnace result). Ocean's three cooked tail
 (`swaps/merges_create_central_kitchen.json` in the Creative Delight jar, requires both mods). Central Kitchen's cutting
 recipe and its cake-from-slices craft are removed first (`neapolitan/item_merges.js`).
 
+### 2.26 Mulberry Bread and the bread cans (built 2026-12-29, not run; `dishes/jams #3`, L46 of plan_1.4.0_leftovers.md)
+
+Upgrade Aquatic's `upgrade_aquatic:mulberry_bread` is merged into Fruits Delight's Bread with Jam
+(`fruitsdelight:jelly_bread`, swap list `merges_upgrade_aquatic_bread.json`), which is also crafted from bread and a sweet
+jam jar of the pack; its can turns into Canned Bread. The eight other bread cans (Banana, Cantaloupe, Cauliflower,
+Cornbread, Garlic, Honey, Sourdough, Nether Sourdough) are removed and turn into `canned_goods:canned_bread`
+([can_parity.md](can_parity.md) 2.9). The breads themselves did not change.
+
 ## 3. Known limits
 
 - Merge count (2026-11-23): the scratch baseline `[itemMerges] creativedelight` reads 49 merges on the full pack (SQ-VTDA-12, SQ-CM-01); a changed count means a list edit since. Current count (2026-12-23, r1224w1 SQ-SWP-01): 50 item merges live, 49 of them Creative Delight's, with 52 recipes swapped by the CD group (`[itemMerges] creativedelight: 49 merges, 52 recipes swapped`). A recount of `data/creativedelight/swaps/merges_*.json` on 2026-11-23 finds 19 files with 46 `merges` entries; the 3 difference is unexplained (SQ-CM-01 says 18 lists), so the baseline rests on the log, not on this sum.
@@ -650,6 +658,15 @@ Drafted rows, linted and dry-run only; none has run. Boot groups, setup and rigs
 - [ ] **SWP-34:** ([n_old_licks.qb](../tools/scratch_query/batches/r1228b/n_old_licks.qb)) Old licks, after: eight full Salt Licks, seven stacks with their counts.
 - [ ] **SWP-35:** ([n_old_licks.qb](../tools/scratch_query/batches/r1228b/n_old_licks.qb)) Every Compat's cherry ladder and bookshelf, after: ours, with facing, water and counts (before: SWP-35A in the same batch, placed on four sides, one in water, and stored).
 - [ ] **SWP-36:** ([n_step7bcd.qb](../tools/scratch_query/batches/r1228b/n_step7bcd.qb)) Livingwood, Rubberwood and vertical treated racks and baskets of an older world load as oak or treated ones.
+
+### 1.4.0 leftovers tests (open)
+
+Rows of scratch run r1229 ([README](../tools/scratch_query/batches/r1229/README.md): boots and setup). Each line names its batch.
+
+- [ ] **SWP-37:** ([o_old_before.qb](../tools/scratch_query/batches/r1229/o_old_before.qb)) Old world, before: ten cut Lightman's blocks, eight of them stocked traders, and a chest with the old bread, its can and an opened can. Expected: every old id stands, seven filled slots, eight traders in the trader data; the copy is in perf/runs/r1229/old_world.
+- [ ] **SWP-38:** ([o_old_after.qb](../tools/scratch_query/batches/r1229/o_old_after.qb)) Old world, after: azalea and driftwood shelves, displays, stands and traders are oak and still stocked; the old bread and its can are the merged ones. Expected: oak at every place with the same kind and color; counts 5, 3, 2, 7, 4, 1, 3 kept as shelf, yellow display, book trader, Bread with Jam, Canned Bread, juice, diamonds; eight traders with goods, no old id in the trader file; the can has 3 servings after the bite.
+- [ ] **SWP-39:** ([o_old_before.qb](../tools/scratch_query/batches/r1229/o_old_before.qb)) Old world, before: the eight bread cans in a chest, one opened, one in an item frame. Expected: every old can stands with its count; the opened one has 2 servings.
+- [ ] **SWP-40:** ([o_old_after.qb](../tools/scratch_query/batches/r1229/o_old_after.qb)) Old world, after: all eight bread cans are Canned Bread, the opened one keeps its servings. Expected: eight stacks of 1 to 8 Canned Bread, the opened can with 2 servings, Canned Bread in the frame.
 
 ## 5. Planned merges (scratchpad 2026-10-27)
 

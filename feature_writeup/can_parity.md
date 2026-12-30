@@ -12,7 +12,7 @@ directly; nothing regenerates this file.
 |---|---|
 | Raw veggie / fruit / meat cans (hand-written, [cans.js](../development/creativeDelight/src/main/resources/kubejs_startup/creativeengineering/cans.js)) | 2026-10-13: removed mint, acorn, grapes, mite crust, raw ham/chevon/hoglin/kangaroo/moose/bison/bunfungus; White Strawberries got their own can; Canned Cactus is now Canned Cactus Flesh (and the item Cactus Chunk is renamed Cactus Flesh). Not run in game (CP-01 to CP-05) |
 | Generated cans (cookies, cooked, bread, salad, soup, golden; [can_types.json](../kubejs/generation_scripts/food/can_types.json)) | DEPLOYED with 1.0.6, untested in game (see [food.md](food.md)) |
-| Every remaining `x` row, `/` removals, alt inputs (2026-10-13) | BUILT, not run in game (CP-07 to CP-14): 17 raw fruit, shulker, 12 raw fish, 4 hazard, 2 special, 11 cookies, 10 cooked veggie, 3 cooked meat, 11 pastas, 9 pie fillings, 9 feasts, 2 drinks; 15 `/` cans removed; sliced alt inputs. 6 pie slices skipped (no source); Cherry and Blueberry have one since 1.4.0 ([2.13](#pie)). Meal/pie/feast/drink/hazard values are placeholders ([3.1](#new-sections)) |
+| Every remaining `x` row, `/` removals, alt inputs (2026-10-13) | BUILT, not run in game (CP-07 to CP-14): 17 raw fruit, shulker, 12 raw fish, 4 hazard, 2 special, 11 cookies, 10 cooked veggie, 3 cooked meat, 11 pastas, 9 pie fillings, 9 feasts, 2 drinks; 15 `/` cans removed; sliced alt inputs. 6 pie slices skipped (no source); Cherry and Blueberry have one since 1.4.0 ([2.13](#pie)). Meal/pie/feast/drink/hazard values follow their food's values (owner, 2026-12-26, CK2; [3.1](#new-sections)) |
 | Can crafts, family sprites, values (2026-10-21) | BUILT; values, recipes and removals scratch server PASSED 2026-10-22 (SQ-OF-00 to SQ-OF-03); not run in game (CP-15 to CP-21): the 20 buildable `Want x` rows without a can ([TODO](todo/todo.csv) `cans/canning #14`); the hand-written raw veggie / fruit / meat cans moved into gen_can_types.py (same items, recipes, values and servings; they now carry their food's effects, `#4`; Cactus Flesh follows the rule); Canned Cake 1 cake or 4 slices + sugar / honey (`#15`); Canned Goods' 13 cans that no recipe makes get their family's values, Canned Food and the Hot Hot Hotpot are removed; can-consuming recipes (filling + crust -> pie) are manual only and take full cans only (CP-22 to CP-25); every can without a sprite borrows its family's ([5.1](#sprites)). The 6 pie slices stay without a can (no source) |
 | Hunger/saturation columns | FILLED 2026-10-21 by `tools/can_audit.py` (rerun after `gen_can_types.py`): Food / Craft sum / Canned h/s, In -> out and Out vs target per row, the full table in [4.3](#value-vs-goal). Values are what the files build; the game confirms them after a restart and `/dumpfood` |
 | Priorities (scratchpad 2026-10-21) | can textures (48 of 235 built cans have their own sprite, [5.1](#sprites); [TODO](todo/todo.csv) `textures/food #1`) and can crafts (recipes for the rest of the `Want x` rows, then the `?` rows; `cans/canning #14`) |
@@ -370,20 +370,22 @@ Same section as cooked meat (cooked_meat in can_types.json).
 
 ### 2.9 Bread <a id="bread"></a>
 
-Bread x2 meals, 4 servings, no additive (honey bread also 5 bread + honey).
+Bread x2 meals, 4 servings, no additive. Canned Bread takes any 6 of Bread, Banana, Cantaloupe, Cauliflower, Cornbread,
+Garlic, Honey, Sourdough and Nether Sourdough Bread, mixed (10 hunger / 12 saturation a serving); a bread of a missing mod
+is left out of the recipe. The other eight bread cans are removed and old ones turn into Canned Bread (1.4.0, L46 of
+[plan_1.4.0_leftovers.md](plan_1.4.0_leftovers.md)). Mulberry Bread is merged into Bread with Jam, and its can with it.
 
 | Want | Item | Can | Input (basic / +additive) | Alt input (sliced) | Impl | Texture | Recipe | Food audit | Effects | Food h/s | Craft sum h/s | Canned h/s | In -> out | Out vs target |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | x | Adzuki Bun `neapolitan:adzuki_bun` | Canned Adzuki Bun | 6 | - | x | / | x | x | x | 5 / 4 | 30 / 24 | 40 / 32 | 133% / 133% | 100% / 100% |
-| x | Banana Bread `neapolitan:banana_bread` | Canned Banana Bread | 6 | - | x | / | x | x | x | 5 / 6 | 30 / 36 | 40 / 48 | 133% / 133% | 100% / 100% |
+| x | Banana Bread `neapolitan:banana_bread` | Canned Bread | 6 | - | x | / | x | x | x | 5 / 6 | 30 / 36 | 40 / 48 | 133% / 133% | 100% / 100% |
 | x | Bread `minecraft:bread` | Canned Bread | 6 | - | x | x | x | x | none | 5 / 6 | 30 / 36 | 40 / 48 | 133% / 133% | 100% / 100% |
-| x | Cornbread `corn_delight:cornbread` | Canned Cornbread | 6 | - | x | / | x | x | none | 4 / 4 | 24 / 24 | 32 / 32 | 133% / 133% | 100% / 100% |
-| x | Honey Bread `buzzier_bees:honey_bread` | Canned Honey Bread | 6 / 5+1 | - | x | / | x | x | none | 6 / 9.6 | 36 / 57.6 | 48 / 76.8 | 133% / 133% | 100% / 100% |
-| x | Mulberry Bread `upgrade_aquatic:mulberry_bread` | Canned Mulberry Bread | 6 | - | x | / | x | x | none | 9 / 7.2 | 54 / 43.2 | 72 / 57.6 | 133% / 133% | 100% / 100% |
-| x | Nether Wart Sourdough `farmersrespite:nether_wart_sourdough` | Canned Nether Wart Sourdough | 6 | - | x | / | x | x | x | 4 / 1.6 | 24 / 9.6 | 32 / 12.8 | 133% / 133% | 100% / 100% |
-| x | Sourdough Bread `pneumaticcraft:sourdough_bread` | Canned Sourdough Bread | 6 | - | x | / | x | x | none | 7 / 14 | 42 / 84 | 56 / 112 | 133% / 133% | 100% / 100% |
-| x | Cauliflower Bread `veggiesdelight:cauliflower_bread` | Canned Cauliflower Bread | 6 | - | x | / | x | x | none | 6 / 7.2 | 36 / 43.2 | 48 / 57.6 | 133% / 133% | 100% / 100% |
-| x | Garlic Bread `veggiesdelight:garlic_bread` | Canned Garlic Bread | 6 | - | x | / | x | x | none | 5 / 4 | 30 / 24 | 40 / 32 | 133% / 133% | 100% / 100% |
+| x | Cornbread `corn_delight:cornbread` | Canned Bread | 6 | - | x | / | x | x | none | 4 / 4 | 24 / 24 | 32 / 32 | 133% / 133% | 100% / 100% |
+| x | Honey Bread `buzzier_bees:honey_bread` | Canned Bread | 6 | - | x | / | x | x | none | 6 / 9.6 | 36 / 57.6 | 48 / 76.8 | 133% / 133% | 100% / 100% |
+| x | Nether Sourdough Loaf `creativedelight:nether_sourdough_loaf` (baked from Nether Wart Sourdough) | Canned Bread | 6 | - | x | / | x | x | none | - | - | - | - | - |
+| x | Sourdough Bread `pneumaticcraft:sourdough_bread` | Canned Bread | 6 | - | x | / | x | x | none | 7 / 14 | 42 / 84 | 56 / 112 | 133% / 133% | 100% / 100% |
+| x | Cauliflower Bread `veggiesdelight:cauliflower_bread` | Canned Bread | 6 | - | x | / | x | x | none | 6 / 7.2 | 36 / 43.2 | 48 / 57.6 | 133% / 133% | 100% / 100% |
+| x | Garlic Bread `veggiesdelight:garlic_bread` | Canned Bread | 6 | - | x | / | x | x | none | 5 / 4 | 30 / 24 | 40 / 32 | 133% / 133% | 100% / 100% |
 | x | Mhadjeb `veggiesdelight:mhadjeb` | Canned Mhadjeb | 6 | - | x | / | x | x | none | 12 / 19.2 | 72 / 115.2 | 96 / 153.6 | - | - |
 | / | Bread Slice `moredelight:bread_slice` (not canned, removed 2026-10-13) | n/a | n/a | - | n/a | n/a | n/a | n/a | n/a | n/a | n/a | n/a | n/a | n/a |
 | / | Toast `moredelight:toast` (not canned, removed 2026-10-13) | n/a | n/a | - | n/a | n/a | n/a | n/a | n/a | n/a | n/a | n/a | n/a | n/a |
@@ -422,7 +424,6 @@ Soup x1.25 meals, 8 servings, effects 0.75x. Additive: salt or bone broth (3 sou
 | x | Acacia Blossom Soup `alexsdelight:acacia_blossom_soup` | Canned Acacia Blossom Soup | 6 / 3+1 | - | x | / | x | x | x | 12 / 19.2 | 72 / 115.2 | 120 / 192 | 167% / 167% | 100% / 100% |
 | x | Adzuki Stew `neapolitan:adzuki_stew` | Canned Adzuki Stew | 6 / 3+1 | - | x | / | x | x | x | 8 / 9.6 | 48 / 57.6 | 80 / 96 | 167% / 167% | 100% / 100% |
 | x | Baked Cod Stew `farmersdelight:baked_cod_stew` | Canned Baked Cod Stew | 6 / 3+1 | - | x | / | x | x | x | 14 / 21 | 84 / 126 | 144 / 210 | 171% / 167% | 103% / 100% |
-| x | Bayberry Soup `fruitsdelight:bayberry_soup` | Canned Bayberry Soup | 6 / 3+1 | - | x | / | x | x | x | 1 / 0.4 | 6 / 2.4 | 8 / 4 | 133% / 167% | 80% / 100% |
 | x | Beef Stew `farmersdelight:beef_stew` | Canned Beef Stew | 6 / 3+1 | - | x | / | x | x | x | 12 / 19.2 | 72 / 115.2 | 120 / 192 | 167% / 167% | 100% / 100% |
 | x | Beetroot Soup `minecraft:beetroot_soup` | Canned Beetroot Soup | 6 / 3+1 | - | x | / | x | x | none | 6 / 7.2 | 36 / 43.2 | 64 / 71.9 | 178% / 167% | 107% / 100% |
 | x | Bell Pepper Soup `rusticdelight:bell_pepper_soup` | Canned Bell Pepper Soup | 6 / 3+1 | - | x | / | x | x | x | 6 / 7.2 | 36 / 43.2 | 64 / 71.9 | 178% / 167% | 107% / 100% |
@@ -461,7 +462,7 @@ Soup x1.25 meals, 8 servings, effects 0.75x. Additive: salt or bone broth (3 sou
 
 ### 2.12 Meals <a id="meal"></a>
 
-Placeholder goal: 2 pastas -> 4 meals of 0.75 pasta, effects 0.75x. Only the pastas are built (veg noodles -> Vegetable
+Goal: 2 pastas -> 4 meals of 0.75 pasta, effects 0.75x. Only the pastas are built (veg noodles -> Vegetable
 Pasta, duck noodles -> Pasta with Duck).
 
 | Want | Item | Can | Input (basic / +additive) | Alt input (sliced) | Impl | Texture | Recipe | Food audit | Effects | Food h/s | Craft sum h/s | Canned h/s | In -> out | Out vs target |
@@ -601,7 +602,7 @@ Sweet Berry Pie is Farmer's Delight's cheesecake, renamed. Source mods of the sl
 
 ### 2.14 Feasts <a id="feast"></a>
 
-Placeholder goal: one placed feast block + can -> 6 servings worth the feast's serving (a placed feast gives 4). The
+Goal: one placed feast block + can -> 6 servings worth the feast's serving (a placed feast gives 4). The
 three stuffed hoglin plates share one Hoglin Feast can (block nethersdelight:stuffed_hoglin, valued as the ham plate).
 
 **Sushi is never canned** (owner, 2026-12-10, TODO canning #26): no rice roll, maki, kelp, cod, salmon, calamari or
@@ -626,12 +627,13 @@ can. Canned Rice Roll Medley and Canned Rice Roll Royale were removed (ids in Cr
 
 ### 2.15 Drinks <a id="drink"></a>
 
-Placeholder goal: 4 -> 4 servings. Honey reuses Canned Goods' can (its code clears poison); Canned Powdered Milk takes 4
+Goal: 4 -> 4 servings. Honey reuses Canned Goods' can (its code clears poison); Canned Powdered Milk takes 4
 milk buckets (any milk, iron or wooden, since 2026-11-21), 1 hunger, always edible, clears every effect.
 
 | Want | Item | Can | Input (basic / +additive) | Alt input (sliced) | Impl | Texture | Recipe | Food audit | Effects | Food h/s | Craft sum h/s | Canned h/s | In -> out | Out vs target |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | x | Honey Bottle `minecraft:honey_bottle` | Canned Honey | 4 | - | x | x | x | x | none | 6 / 1.2 | 24 / 4.8 | 24 / 4.8 | 100% / 100% | 100% / 100% |
+| x | Bayberry Juice `fruitsdelight:bayberry_soup` | Canned Bayberry Juice (`canned_bayberry_soup`, a soup can before 1.4.0) | 4 | - | x | / | x | x | Leaf Piercing 10 s | 1 / 0.4 | 4 / 1.6 | 4 / 0 | - | - |
 | x | Milk Bucket `minecraft:milk_bucket` | Canned Powdered Milk | 4 | - | x | / | x | x | none | n/a | n/a | 4 / 0.8 | - | - |
 | / | Adzuki Milkshake `neapolitan:adzuki_milkshake` | Canned Adzuki Milkshake | n/a | - | - | - | - | - | - | - | - | - | n/a | n/a |
 | / | Apple Cider `farmersdelight:apple_cider` | Canned Apple Cider | n/a | - | - | - | - | - | - | - | - | - | n/a | n/a |
@@ -1225,11 +1227,11 @@ fish) of that. Sliced forms share the whole item's slots and count; no recipe ma
 | raw_fruit, special | Fruit Meal (5, 3) | 3 | sized per source | sugar or honey | same rule as the hand-written fruit cans |
 | raw_meat | Meat Meal (5, 3) | 4 | sized per source | salt or bone broth | same rule as the hand-written meat cans |
 | raw_fish | Fish Meal (4, 2) | 4 | sized per source | salt or bone broth | since 2026-10-20 (was the Meat Meal) |
-| hazard | Meat Meal (5, 3) | 4 | sized per source | none | placeholder; Canned Goods' code adds the bad effects per serving |
-| meal (pastas) | pasta x0.75, effects 0.75x | 4 | 2 pastas | none | placeholder |
-| pie | slice x1 | 4 | 4 slices; filling + pie crust -> pie | none | placeholder |
-| feast | serving x1 | 6 | 1 placed feast block | none | placeholder |
-| drink | item x1 | 4 | 4 items | none | placeholder |
+| hazard | Meat Meal (5, 3) | 4 | sized per source | none | follows the food (CK2); the can adds the bad effects per serving |
+| meal (pastas) | pasta x0.75, effects 0.75x | 4 | 2 pastas | none | follows the food (CK2) |
+| pie | slice x1 | 4 | 4 slices; filling + pie crust -> pie | none | follows the food (CK2) |
+| feast | serving x1 | 6 | 1 placed feast block | none | follows the food (CK2) |
+| drink | item x1 | 4 | 4 items | none | follows the food (CK2) |
 
 The hazard and low-value fish cans clamp at 8 items, so they come out generous (8 pufferfish -> 4 Meat Meals), the same
 way the hand-written raw chicken can does.
@@ -1251,7 +1253,7 @@ Settled 2026-10-20. "Decided" means the rule is fixed; none of it is built yet e
 | Raw meat "half can" | Was: a slice recipe that needed more than 8 items took 8 and made a can with fewer servings (8 Raw Chicken Cuts -> 2/4). Removed: no recipe makes a partly full can ([4.2](#slice-family-rule)) | superseded 2026-10-20 |
 | Sliced and whole meats | Every can whose whole item and slice are both edible takes either, in the same slots at the whole item's count ([4.2](#slice-family-rule)). Slicing first is the 2x+ boost: one whole item cuts into 2 or more slices | BUILT 2026-10-20, not run in game |
 | Partial cans as pie input | Not allowed. Filling + pie crust -> pie requires a full filling can; an opened can no longer makes a pie (NCH `cans { whole }`: the recipe's result checks `CanServings.isPartial`) | BUILT 2026-10-21, not run in game (CP-23) |
-| Placeholder goals | Unchanged: meal, pie, feast, drink and hazard values stay placeholders until the food tuning pass ([3.1](#new-sections)) | open |
+| Meal, pie, feast, drink and hazard values | Follow their food's values (owner, 2026-12-26, CK2; [3.1](#new-sections)) | decided |
 | Removed cans already shipped | No issue, no remap | closed |
 | Crafting uses | For now the only crafting uses of a can are a manual shaped or shapeless craft (no machine recipes: Create mixing, mechanical crafting, other mods) | decided |
 | Hand-written cans | Rebuild the old hand-written cans (raw veggie, fruit, meat) in the new mod, with their effects passed through (they carry none today, [cans.md](cans.md) F2) | decided, not built |
@@ -1561,7 +1563,6 @@ Generated by `tools/can_audit.py` from can_types.json (what is built) and the fo
 |---|---|---|---|---|---|---|---|---|
 | canned_rabbit_stew | 6 rabbit_stew | 60 / 72 | 104 / 120 | 173% / 167% | 30 / 36 | 347% / 333% | 100 / 120 | 104% / 100% |
 | canned_mushrooms | 6 mushroom_stew | 36 / 43.2 | 64 / 71.9 | 178% / 167% | 18 / 21.6 | 356% / 333% | 60 / 72 | 107% / 100% |
-| canned_bayberry_soup | 6 bayberry_soup | 6 / 2.4 | 8 / 4 | 133% / 167% | 3 / 1.2 | 267% / 333% | 10 / 4 | 80% / 100% |
 | canned_ratatouille | 6 ratatouille | 60 / 72 | 104 / 120 | 173% / 167% | 30 / 36 | 347% / 333% | 100 / 120 | 104% / 100% |
 | canned_bat_soup | 6 bat_soup | 42 / 37.8 | 72 / 63.1 | 171% / 167% | 21 / 18.9 | 343% / 334% | 70 / 63 | 103% / 100% |
 | canned_cave_soup | 6 cave_soup | 60 / 48 | 104 / 80.1 | 173% / 167% | 30 / 24 | 347% / 334% | 100 / 80 | 104% / 100% |
@@ -1668,15 +1669,6 @@ Generated by `tools/can_audit.py` from can_types.json (what is built) and the fo
 | canned_bread | 6 minecraft_bread | 30 / 36 | 40 / 48 | 133% / 133% | - | - | 40 / 48 | 100% / 100% |
 | canned_sweet_roll | 6 sweet_roll | 36 / 57.6 | 48 / 76.8 | 133% / 133% | - | - | 48 / 76.8 | 100% / 100% |
 | canned_adzuki_bun | 6 adzuki_bun | 30 / 24 | 40 / 32 | 133% / 133% | - | - | 40 / 32 | 100% / 100% |
-| canned_banana_bread | 6 banana_bread | 30 / 36 | 40 / 48 | 133% / 133% | - | - | 40 / 48 | 100% / 100% |
-| canned_cantaloupe_bread | 6 cantaloupe_bread | 54 / 37.8 | 72 / 50.4 | 133% / 133% | - | - | 72 / 50.4 | 100% / 100% |
-| canned_cauliflower_bread | 6 cauliflower_bread | 36 / 43.2 | 48 / 57.6 | 133% / 133% | - | - | 48 / 57.6 | 100% / 100% |
-| canned_cornbread | 6 cornbread | 24 / 24 | 32 / 32 | 133% / 133% | - | - | 32 / 32 | 100% / 100% |
-| canned_garlic_bread | 6 garlic_bread | 30 / 24 | 40 / 32 | 133% / 133% | - | - | 40 / 32 | 100% / 100% |
-| canned_honey_bread | 6 honey_bread | 36 / 57.6 | 48 / 76.8 | 133% / 133% | 31 / 31.2 | 155% / 246% | 48 / 76.8 | 100% / 100% |
-| canned_mulberry_bread | 6 mulberry_bread | 54 / 43.2 | 72 / 57.6 | 133% / 133% | - | - | 72 / 57.6 | 100% / 100% |
-| canned_nether_wart_sourdough | 6 nether_wart_sourdough | 24 / 9.6 | 32 / 12.8 | 133% / 133% | - | - | 32 / 12.8 | 100% / 100% |
-| canned_sourdough_bread | 6 sourdough_bread | 42 / 84 | 56 / 112 | 133% / 133% | - | - | 56 / 112 | 100% / 100% |
 
 **meal**
 
@@ -1891,9 +1883,9 @@ at Canned Goods' beetroot can any more (it was the fallback until 2026-10-21).
   Pies -> Canned Durian Pie Filling (no pie recipe). *2026-12-04 scratch server PASSED (r1204, SQ-W2D-11).*
 - [x] **CP-12 feast:** a placed-feast item (Roast Chicken block item) + can -> Canned Roast Chicken (6 servings);
   Stuffed Hoglin -> Canned Hoglin Feast. *2026-12-04 scratch server PASSED (r1204, SQ-W2D-11).*
-- [x] **CP-13 drinks:** 4 Honey Bottles -> Canned Honey Bottles, 4 glass bottles back; 4 Milk Buckets -> Canned Powdered
+- [x] **CP-13 drinks:** (the cures of these cans are rechecked under this id in [b_server.qb](../tools/scratch_query/batches/r1229/b_server.qb), not run) 4 Honey Bottles -> Canned Honey Bottles, 4 glass bottles back; 4 Milk Buckets -> Canned Powdered
   Milk, 4 buckets back; eating a serving with any effect active clears it. *2026-12-04 scratch server PASSED (r1204, SQ-W2D-11).*
-- [x] **CP-14 chorus:** Canned Chorus Fruit (3 chorus fruit) teleports on each serving; Canned Ancient Fruit uses the
+- [ ] **CP-14 chorus:** (reopened 2026-12-29: the can did not teleport when this was ticked) Canned Chorus Fruit (3 chorus fruit) teleports on each serving; Canned Ancient Fruit uses the
   apple sprite. *2026-12-04 scratch server PASSED (r1204, SQ-W2D-11).*
 - [ ] **CP-15 corn:** (values and recipes: scratch server PASSED 2026-10-22, SQ-OF-02, SQ-OF-04; crafting: in game) 6 maize, or 4 + salt -> Canned Corn (2 servings); corn kernels make no can. A knife cuts 1 maize
   into 4 kernels.
@@ -1936,6 +1928,19 @@ at Canned Goods' beetroot can any more (it was the fallback until 2026-10-21).
 - [ ] **CP-31 Vintage cans (after `/dumpfood` with Vintage loaded, `gen_can_types.py`, restart):** the 16 Vintage cans
   exist; Vintage Kimchi fills Canned Kimchi, Pickle fills Canned Pickled Pickles, Salted Cod and Salted Salmon fill
   Canned Fish and Canned Cooked Salmon.
+
+### 1.4.0 leftovers tests (open)
+
+Rows of scratch run r1229 ([README](../tools/scratch_query/batches/r1229/README.md): boots and setup). Each line names its batch.
+
+- [ ] **CP-32:** ([b_server.qb](../tools/scratch_query/batches/r1229/b_server.qb)) Effects of the cans in data: golden and enchanted apples alike in both mods, glow berries, hazard cans, pasta, miso, moss salad, exotic fruits. Expected: levels and ticks of the table in step4b_results.md (Nausea level I, no Absorption); no unknown can act in the boot log.
+- [ ] **CP-33:** ([b_server.qb](../tools/scratch_query/batches/r1229/b_server.qb)) Chorus cans, ten servings each: plain within 8 blocks to each side, golden within 24, gilded within 40; no block items. Expected: every landing inside its limit, 8 or more of 10 moved, at least one farther than the smaller can reaches (8 for golden, 24 for gilded); nothing on the ground.
+- [ ] **CP-34:** ([b_server.qb](../tools/scratch_query/batches/r1229/b_server.qb)) Suspicious stew can: three random effects for 5 seconds, different picks. Expected: three effects each time, level I or II, 100 ticks at most; the picks differ.
+- [ ] **CP-35:** ([b_server.qb](../tools/scratch_query/batches/r1229/b_server.qb)) Strawberry cans heal 1 and 2 hearts, ancient fruit gives 10 and exotic fruits 8 experience, crab pasta Nourishment for 3 minutes. Expected: 14 -> 16 and 14 -> 18 health; 10, then 18 points; 3600 ticks.
+- [ ] **CP-36:** ([k_client.qb](../tools/scratch_query/batches/r1229/k_client.qb)) Can tooltips: servings, then effects or what a serving does. Expected: the texts of step4b_results.md; "a long way" on the golden and gilded chorus can; LOOK: the shots.
+- [ ] **CP-37:** ([c_book_cans.qb](../tools/scratch_query/batches/r1229/c_book_cans.qb)) Canned Bread: any six of the nine breads and an empty can make one can of four servings. Expected: three times 1 Canned Bread, five breads make nothing; 3 servings are left after the bite.
+- [ ] **CP-38:** ([c_book_cans.qb](../tools/scratch_query/batches/r1229/c_book_cans.qb)) The cans that stay: Sweet Roll, Adzuki Bun, Golden and Gilded Bread keep their own recipe. Expected: each recipe makes its own can; 9 servings left of ten, 3 of four.
+- [ ] **CP-39:** ([k_book.qb](../tools/scratch_query/batches/r1229/k_book.qb)) Canned Bread in JEI: one recipe with nine breads; the eight old bread cans are gone. Expected: no search finds a can; LOOK: the recipe.
 
 ## 8. History
 

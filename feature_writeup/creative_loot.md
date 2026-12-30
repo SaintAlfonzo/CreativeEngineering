@@ -183,6 +183,12 @@ in Common; what the pools hold is still `kubejs/server_scripts/economy/wandering
 - Exposure's fragments are read whenever Creative Loot is present; Exposure does not depend on it.
 - LootJS log names come from `R.logName` (`R = global.NCH.forPack('creativeloot')`): `CL/tuning`, `CL/removals/...` (`CE/loot/...` before 2026-11-17).
 
+**Book of Tips** (1.4.0, `tooltips #29`, not run): an own pool per table in `07_rules.js`, so nothing else gets rarer.
+20 % in the stronghold, grand and desert temple libraries, 30 % in librarian houses (Terralith desert and fortified
+village libraries, `mes:houses_books`), 2 % in dungeons (`simple_dungeon`, `betterdungeons:`, Philip's dungeon chests,
+stronghold corridor, crossing and common). Not in `dustrial_decor:chests/dungeon` or librarian gifts. The book:
+[loading_tips.md](loading_tips.md) 3.
+
 ## 4. Tests
 
 - [ ] **LOOT-01 Boot:** fresh server boot -> startup log has `[creativeloot] core finished` once, the server log

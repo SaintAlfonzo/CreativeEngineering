@@ -24,6 +24,8 @@ dependencies {
     // SupplementariesFlowerModels). The pack's SRG jars; only a plain static method on a mod class is called.
     compileOnly files(rootProject.file('development/creativeCommon/libs/supplementaries-1.19.2-2.4.20.jar'))
     compileOnly files(rootProject.file('development/creativeCommon/libs/moonlight-1.19.2-2.3.7-forge.jar'))
+    // Clumps' value event for the Experience effect (forge/compat/ClumpsCompat): only its plain event class is used
+    compileOnly fileTree(dir: rootProject.file('mods'), include: ['Clumps-forge-*.jar'])
     annotationProcessor 'io.github.llamalad7:mixinextras-common:0.4.1'
 }
 

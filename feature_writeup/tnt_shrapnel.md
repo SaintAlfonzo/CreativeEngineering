@@ -8,13 +8,13 @@
 | Burning TNT items (item physics) fire the same burst (`ItemBurnTransform`, `shrapnel = true`) | DEPLOYED |
 | `creativecompat:shrapnel` entity: no gravity, flat damage, despawns after a set distance | DEPLOYED |
 | `[shrapnel]` config: on/off, count, speed, spread, range, damage, item shown | DEPLOYED, live |
-| Living targets only (no carts, boats, frames, armor stands), chain cap of 32 pieces in flight nearby, burning TNT item blast at half damage (B1) | Built 2026-11-18 (plan_bugfix_1117 B1); SQ-TN-11, -12, CQ-TN-13 |
+| Living targets only (no carts, boats, frames, armor stands), chain cap of 64 pieces in flight nearby (32 before 1.4.0), burning TNT item blast at half damage (B1) | Built 2026-11-18 (plan_bugfix_1117 B1); SQ-TN-11, -12, CQ-TN-13 |
 
 - **Pending:** B1 (2026-11-18) is built, its queue rows not run; TN-01 to TN-10 have never been run. F2 and F3 are
   settled (section 4); F1 is TODO `gameplay/tnt-and-portal #2`.
 - **Files to open:** [shrapnel/](../development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/shrapnel/)
   (`ShrapnelSpawner`, `ShrapnelEntity`, `TntShrapnelHandler`), `AtmosphereConfig.Shrapnel`, `itemphysic/BurnBlastDamage`.
-- **Knobs:** `config/creativeatmosphere-common.toml` `[shrapnel]`: `maxNearby` 32 (chain cap, 0 = none), `hitsNonLiving`
+- **Knobs:** `config/creativeatmosphere-common.toml` `[shrapnel]`: `maxNearby` 64 (chain cap, 0 = none), `hitsNonLiving`
   false, `itemBlastDamageFactor` 0.5, `enabled` true, `count` 24 (0-512), `speed` 1.4
   blocks/tick, `speedVariance` 0.25, `verticalAngle` 15°, `maxDistance` 12 blocks, `damage` 3, `item`
   `minecraft:iron_nugget` (what the flying piece looks like). Read at each burst; no restart.
@@ -47,7 +47,7 @@ or how much it hurts. Supplementaries' spiky bomb has its own shrapnel; this is 
   exempts the owner, and the damage still credits the lighter. It never hits item entities or spectators, and with `hitsNonLiving` false (default) nothing that is not
   alive: minecarts, boats, item frames and armor stands are passed through. Before this a burst broke nearby carts
   and turned TNT minecarts into items instead of letting them chain (the minecart half of `gameplay/tnt-and-portal #3`).
-- A burst fires at most `maxNearby` minus the pieces already flying within 32 blocks, so a chain of TNT keeps about 32
+- A burst fires at most `maxNearby` minus the pieces already flying within 32 blocks, so a chain of TNT keeps about 64
   pieces in the air at once (F2). Pieces aren't saved: a restart or chunk unload removes them.
 - Rendered as the `item` (an iron nugget) like a thrown item.
 
@@ -73,8 +73,8 @@ With the defaults: 24 pieces, about 12 blocks, 3 damage each; a mob standing clo
   lighter), or include the owner. Owner 2026-10-29: "keep (shrapnel hurts the igniter)"; the two halves disagree
   (the code excludes the owner, `ShrapnelEntity#canHitEntity`), so confirm which is meant (TODO `gameplay/tnt-and-portal #2`).
 - **F2. Chain reactions multiply entities.** Every TNT in a chain fired its own 24 pieces: 50 TNT was 1,200
-  projectiles for about half a second. Settled (owner, 2026-11-17): cap 32 pieces in flight near a burst
-  (`maxNearby`), built 2026-11-18.
+  projectiles for about half a second. Settled (owner, 2026-11-17): cap on the pieces in flight near a burst
+  (`maxNearby`), built 2026-11-18 at 32; 64 since 2026-12-29 (`gameplay/tnt-and-portal #1`).
 - **F3. Only vanilla TNT.** Modded explosives (IE, Create, PneumaticCraft) don't burst. Settled (owner, 2026-11-17):
   only vanilla TNT and TNT minecarts burst; no change.
 - **F5. Burning TNT item damage.** The item-physics blast of a TNT item in fire or lava hurts at
@@ -120,9 +120,15 @@ Use a flat test area, armor off, a few zombies or armor stands around.
 - [ ] **TN-10 Chain (F2):** a 5 × 5 × 2 block of TNT -> note any lag spike.
 - [ ] **TN-11 Carts and stands (queue SQ-TN-11):** a TNT minecart burst leaves nearby minecarts and armor stands whole;
   zombies are hit.
-- [ ] **TN-12 Chain cap (queue SQ-TN-12):** five TNT in one tick -> at most 32 pieces in flight.
+- [ ] **TN-12 Chain cap (queue SQ-TN-12):** five TNT in one tick -> at most 64 pieces in flight.
 - [ ] **TN-13 Item blast (queue CQ-TN-13):** a TNT item in a campfire hurts about half as much, same push.
 - [x] **TN-14 Shrapnel on the ground (2026-12-17, `gameplay/tnt-and-portal #3`, SQ-BS-53):** light TNT on flat ground -> all 24 pieces fly; none vanishes within a block of the blast (run 1 SQ-BS-26 read 6 of 24 gone at 0.4 to 0.6 blocks). SQ-BS-53 PASS 2026-12-17 (r1217br, bound 11.0).
+
+### 1.4.0 leftovers tests (open)
+
+Rows of scratch run r1229 ([README](../tools/scratch_query/batches/r1229/README.md): boots and setup). Each line names its batch.
+
+- [ ] **TN-15:** ([a_mixins.qb](../tools/scratch_query/batches/r1229/a_mixins.qb)) Shrapnel cap 64: five TNT going off together fly more than 32 pieces and never more than 64. Expected: every count 64 or fewer, at least one over 32.
 
 ## 8. History
 

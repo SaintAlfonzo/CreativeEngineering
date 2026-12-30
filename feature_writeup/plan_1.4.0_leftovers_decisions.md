@@ -17,3 +17,10 @@ Taken in step 6b (Book of Tips, 2026-12-29); say so to change one:
 - **LA2** Recipe layout: the book in the middle, lapis top left and bottom right, the diamond top right.
 - **LA3** Four family names are shortened on the page: Seasons and Weather, Tools and Magic, Storage and Labels, Building and Music.
 - **LA4** Tips of switched off features are listed under "Disabled tips"; the client option `[tip_book] showDisabled` (default on) hides them.
+
+Taken in step 8 (test runs, 2026-12-29):
+
+- **LA5** Cold lowers void air damage as it lowers drowning and most other damage: 5 % at chilly, 10 % at cold, 60 % at freezing. In the End a hit is
+  therefore 1.8 to 2 instead of always 2.
+- **LA6** Honey cans and other healing or curing cans can only be eaten below full hunger, like ordinary food (powdered milk always). A vanilla honey bottle can
+  be drunk at any time.

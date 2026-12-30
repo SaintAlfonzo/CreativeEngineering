@@ -2,11 +2,13 @@ package net.satisfy.vinery.forge;
 
 import net.minecraftforge.common.MinecraftForge;
 import net.minecraftforge.eventbus.api.IEventBus;
+import net.minecraftforge.fml.ModList;
 import net.minecraftforge.fml.ModLoadingContext;
 import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.fml.config.ModConfig;
 import net.minecraftforge.fml.event.lifecycle.FMLCommonSetupEvent;
 import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
+import net.satisfy.vinery.forge.compat.ClumpsCompat;
 import net.satisfy.vinery.core.Vinery;
 import net.satisfy.vinery.core.registry.EntityTypeRegistry;
 import net.satisfy.vinery.core.registry.MenuTypeRegistry;
@@ -57,5 +59,8 @@ public class VineryForge {
 
         VineryCommonEvents.register(MinecraftForge.EVENT_BUS);
         PackTime.registerDateMoves();
+        if (ModList.get().isLoaded("clumps")) {
+            ClumpsCompat.register();
+        }
     }
 }

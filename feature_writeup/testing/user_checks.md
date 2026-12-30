@@ -1561,7 +1561,7 @@ Each wants your eyes; the readings are the orchestrator's from the pictures ([ru
 - **AE-04** Drawback sets: full iron set -> `immersiveengineering:conductive`; full wooden Immersive Armors set -> `flammable`. Iron tooltip shows the block once (F1). | [armor_effects.md](../armor_effects.md)
 - **AE-07** Dragon, both chestplates: full dragon set with `dragon_chestplate` -> all 7 effects. Swap in `upgraded_dragon_chestplate` -> still all 7. Its tooltip shows the block once. | [armor_effects.md](../armor_effects.md)
 - **AE-09** Echo tooltip: hover an echo piece -> "Night Vision (infinite)" and "Phantom Bane (infinite)", nothing about Resistance or Strength, and no second "With full set on" block. | [armor_effects.md](../armor_effects.md)
-- **AE-13** Echo tool on hit: hit a zombie with the echo pickaxe -> it gets Weakness II and Darkness II (5 s). Tooltip: "On hit, inflicts to target:", both lines with "(5 sec.)". Same for axe, shovel, hoe. | [armor_effects.md](../armor_effects.md)
+- **AE-13** Echo tool on hit: hit a zombie with the echo pickaxe -> it gets Weakness II and Darkness I (5 s). Tooltip: "On hit, inflicts to target:", both lines with "(5 sec.)". Same for axe, shovel, hoe. | [armor_effects.md](../armor_effects.md)
 - **AE-19** Dragon bow (F4): holding it -> Invisibility, no Slowness or Glowing on you. Shoot a zombie with the bow in the main hand -> it gets Slowness IV 2.5 s and Glowing 25 s; tooltip lists Invisibility under held. | [armor_effects.md](../armor_effects.md)
 - **AE-24** Live knob: `[magic_resistance] reductionPerLevel = 0.5` in the config screen -> Instant Damage I now does 3. Put it back to 0.2. | [armor_effects.md](../armor_effects.md)
 - **AE-31** Dragon pickaxe Haste: hold it -> Haste II in `ActiveEffects` (hidden); crouch -> gone within 0.5 s; stand -> back. Tooltip: "Haste II (infinite, not while sneaking)". | [potions_effects.md](../briefs/potions_effects.md)
@@ -2145,3 +2145,36 @@ Looks:
 - **LB-19** Lunchbox order button and tooltip in single player, main hand and off hand ([button_best](../../test_captures/judgement/qrun_again4_res/LB-19_button_best.png), [button_loop](../../test_captures/judgement/qrun_again4_res/LB-19_button_loop.png)) -> button_loop, button_best: the button sits just above the box screen at its right end, its label fits, it covers no title, slot or JEI entry. Run this row twice, launched with guiScale 2 and with the largest scale the window takes (README, client boot) | agent reading: the label fits, nothing covered
 - **MJ-27** Looks: mixed jars and their WTHIT lines; the cow's milk line and its refusal ([cow_full](../../test_captures/judgement/qrun_last_res/MJ-27_cow_full.png), [cow_refused](../../test_captures/judgement/qrun_last_res/MJ-27_cow_refused.png), [jars_row](../../test_captures/judgement/qrun_last_res/MJ-27_jars_row.png), [jars_wthit](../../test_captures/judgement/qrun_last_res/MJ-27_jars_wthit.png)) -> jars_row: each jar in a block has its own content and lid, the same jar as in the plain block at the right, none floating or sunk; jars_wthit: WTHIT lists `2 Strawberry Jam ...`, the apple jam and the empty jar, one line per kind; cow_full: WTHIT says Milk 1500 / 1500 mB; cow_refused: `This cow has 50x mB of milk, 1000 mB needed` over the hotbar and WTHIT about 500 | agent reading: whole cow in view, hint text read: This cow has 505 mB of milk, 1000 mB needed
 - **OV-43** Oven, Steel Oven, Rustic Oven and the Fantasy Furniture ovens: names and what each cooks ([jei_oven](../../test_captures/judgement/qrun_shared_res/OV-43_jei_oven.png)) -> jei_oven: the hovered Oven has its two lines, each wrapped inside the screen | agent reading: both lines of the oven tooltip are there, wrapped inside the screen
+
+## Client block r1229, 1.4.0 leftovers (2026-12-29)
+
+Batches: [r1229](../../tools/scratch_query/batches/r1229/README.md). No row has run.
+
+Looks:
+
+- **VOID-14** Void air bubbles in the End, with Create gear, under water and in creative -> one bar of void bubbles; the Create backtank timer with gear; the vanilla bar only under water; none in creative | `misc-gameplay #7`
+- **HNH-110** Watering cans in item frames and in the hand -> six different cans | `farming/crops #46`
+- **PO-48** Water Walker and Lava Walker as bottle, splash, lingering, arrow, in a Create tank and as particles -> blue against orange-red | `potions/potions #7`
+- **PO-47** Names, times and JEI brewing pages of Water Walker, Lava Walker, Magnet and Experience -> no raw key, pages readable | `potions/potions #7`
+- **CMP-108** to **CMP-111** Title screen over four starts, with no `panorama.dat` in the game folder -> another picture of the pack each start; the End one only after visiting the End | `interface #32`
+- **CMP-107** Distant Nether terrain with Distant Horizons in five biomes -> no seam in color or density | `creative-compat-publish #66`
+- **JW-29** to **JW-32** The six new JEI tabs -> titles and icons right, no empty slot, nothing cut off | `jei/jei-coverage #2`
+- **LTP-66** Book of Tips: landing page at the pack's GUI scale, a family and a page -> readable, nothing cut off | `tooltips #29`
+- **LTP-67** Book of Tips with a feature switched off -> the Disabled tips page reads right | `tooltips #29`
+- **TT-47** New tooltip lines of straw, knives, chalk, pipes and food types (drafts, mark them), dragon eggs and Salt Lick -> wording as wanted | `ui/tooltips #2`
+- **TT-46** Hunger bar rows on cans and alcohol -> one serving's shanks then "x4", yellow intoxication shanks, nothing overlapped | `ui/tooltips #2`, `tooltips #42`
+- **CP-36** Tooltips of the stew, pufferfish, golden, soup and milk cans, the longest ones too -> "Servings", then effects or acts; the box fits the screen | `cans/canning #20`
+- **ST-348** A witch village in a normal world -> the hills around it are whole, the houses do not look buried | `structures/terrain #8`
+- **Armor trims** Trim copper, echo and felsic armor at a smithing table and wear it -> the trim pattern is drawn and the rest of the suit keeps its own color | `gear-tuning #12`
+
+By hand:
+
+- **VOID-06** Pneumatic helmet with scuba upgrade in the End -> the bar drops to half, then refills from the pressure; no damage | `misc-gameplay #7`
+- **VOID-11** Pearl, End gateway and Immersive Portals portal out of the End while out of air -> no damage or stuck bar after arrival | `misc-gameplay #7`
+- **VOID-12** A full dragon fight with void air -> dragon, crystals and exit portal behave as always | `misc-gameplay #7`
+- **RC-209** Lab furnace and electrical furnace with Bricks: press the choice button above the result -> the picked result is smelted | `items/storage-and-item-loss #5`
+- **Blueprint pick** Crafting Blueprint with a grid that has two results: pick, close, use the hung blueprint -> it crafts what it shows | `items/storage-and-item-loss #5`
+- **JC-36** Create Additions' creative tab, and JEI in creative and survival -> Creative Energy in the tab; in JEI in creative only | `jei-coverage #34`
+- **FDI-11** Food Dictionary after eating a removed food (`/give` Kippers): eaten and uneaten pages, sort button to Custom -> no removed food; Custom follows JEI's food order | `food-tuning #91`, `food-tuning #15`
+- **EF-67** JEED: click through to the Poison page -> the hazard cans are listed | `cans/canning #20`
+- **Refusal screen** (boot Z) Client with the Create: Gravity jar beside the new jars -> Forge's error screen names Creative Atmosphere's refusal; no world opens | `misc-gameplay #20`

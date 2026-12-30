@@ -97,8 +97,9 @@ The ids keep Spice of Life's names so existing boxes and their contents carry ov
     order, going round), **random slot**, or **best for diversity**. An empty box keeps its order and forgets its place.
 11. **"Next:" tooltip (1.4.0).** In every order the tooltip names the next food, also on a dedicated server and for a box
     that was never opened: the server sends the foods in the item's share tag, and a random box rolls its seed
-    (`CELunchboxSeed`) when the order is set, the box is closed and after a meal. Known limit: a filled box moved in the
-    creative inventory loses its food. Code: `LunchboxOrder`, `LunchboxSync`; tests LB-17 to LB-24.
+    (`CELunchboxSeed`) when the order is set, the box is closed and after a meal. A filled box moved in the
+    creative inventory keeps its food (`LunchboxCreativePacketMixin` sends the share tag for that packet). Code:
+    `LunchboxOrder`, `LunchboxSync`; tests LB-17 to LB-29.
 
 Rendering: two item properties, `creativeengineering:lunchbox_skin` (position in `Lunchboxes.SKINS` + 1) and
 `creativeengineering:lunchbox_dyed`, drive the model overrides. Each look has a plain model (the drawn texture) and a
@@ -140,6 +141,7 @@ with no step for the skin, and Supplementaries' recipe would compete with the pa
 | [lunchbox/LunchboxTooltip.java](../development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/lunchbox/LunchboxTooltip.java) | slot line |
 | [lunchbox/client/LunchboxClient.java](../development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/lunchbox/client/LunchboxClient.java) | item properties, dye tint |
 | [mixin/AlexsMobsSeagullStealMixin.java](../development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/mixin/AlexsMobsSeagullStealMixin.java), [AlexsMobsSeagullItemMixin.java](../development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/mixin/AlexsMobsSeagullItemMixin.java) | seagulls |
+| [LunchboxCreativePacketMixin.java](../development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/mixin/solapplepie/LunchboxCreativePacketMixin.java) | the creative menu sends a lunchbox's food back to the server |
 | [neoCraftHelper.js](../development/creativeCommon/src/main/resources/kubejs_startup/creativecommon/func/neoCraftHelper.js) | `lunchboxShaped`, `lunchboxSmithing`, `lunchboxSkin`, `lunchboxDye`, `lunchboxSoap` |
 | [solapplepie/lunchboxes.js](../kubejs/data/creativedelight/kubejs/solapplepie/lunchboxes.js) | the recipes (Creative Delight tree; in the CD jar) |
 | [namechanges.js](../kubejs/client_scripts/namechanges.js) | names and screen titles |
@@ -199,7 +201,16 @@ Drafted rows, linted and dry-run only; none has run. Boot groups, setup and rigs
 - [ ] **LB-22:** ([f_pair.qb](todo/build_1_4_0/tests_draft/f_pair.qb)) Lunchbox random slot on a dedicated server: five times in a row the named food is the eaten one; one food eaten leaves no seed. Action: a box with eight foods set to random with the button; hover, eat, five times; then a random box with one bread, eaten. Expected: lb_named.py: each of the five names is the food that left the server's box in that meal; the emptied box keeps its order, has no CELunchboxSeed and no Next line.
 - [ ] **LB-23:** ([f_pair.qb](todo/build_1_4_0/tests_draft/f_pair.qb)) Lunchbox best for diversity on a dedicated server: food eaten outside the box changes the name, and the meal takes the named food. Action: the food list cleared; a box in best order with 2 apples and 2 breads; 3 breads eaten by hand, hover; 3 apples by hand, hover; one meal from the box. Expected: Next: Apple after the breads, Next: Bread after the apples, without touching the box; the meal leaves 2 apples and 1 bread.
 - [ ] **LB-24:** ([f_pair.qb](todo/build_1_4_0/tests_draft/f_pair.qb)) Lunchbox on a dedicated server: foods swapped, a food taken out and the order changed in the open box show at once; the last food eaten leaves no Next line. Action: apple and bread swapped, closed, hover; set to best and the bread taken out, closed, hover; the apple eaten. Expected: Next: Bread after the swap, Next: Apple after the bread is out; the bread is once in the inventory; the empty box names nothing.
-- [ ] **LB-25:** ([f_pair.qb](todo/build_1_4_0/tests_draft/f_pair.qb)) A filled lunchbox moved in the creative menu on a dedicated server: is its food kept, lost or doubled?. Action: a client started with the creative menu on (README, boot F4); a box with 2 apples and 1 bread moved one hotbar slot in the menu; the server's inventory read before and after. Expected: one box, 2 apples and 1 bread on the server after the move.
+- [ ] **LB-25:** ([p_pair.qb](../tools/scratch_query/batches/r1229/p_pair.qb)) A filled lunchbox moved in the creative menu on a dedicated server keeps its food. Action: a client with the creative menu on; a box with 2 apples and 1 bread moved one hotbar slot in the menu; the server's inventory read before and after. Expected: one box, 2 apples and 1 bread on the server both times.
+
+### 1.4.0 leftovers tests (open)
+
+Rows of scratch run r1229 ([README](../tools/scratch_query/batches/r1229/README.md): boots and setup). Each line names its batch.
+
+- [ ] **LB-26:** ([p_pair.qb](../tools/scratch_query/batches/r1229/p_pair.qb)) The same with a named, dyed box in random order: food, name, color and order stay. Expected: before and after the server has the food, the name Red Box, color 11546150 and the order random.
+- [ ] **LB-27:** ([p_pair.qb](../tools/scratch_query/batches/r1229/p_pair.qb)) A box copied with the middle button and one dropped from the creative menu each hold the food. Expected: the server has two boxes with 2 apples and 1 bread each; the dropped one lies there with the same food.
+- [ ] **LB-28:** ([p_pair.qb](../tools/scratch_query/batches/r1229/p_pair.qb)) Survival: a filled box moved in the inventory and through a chest is unchanged and never doubled. Expected: the food is the same after each step, one box in all.
+- [ ] **LB-29:** ([b_server.qb](../tools/scratch_query/batches/r1229/b_server.qb)) An ancient fruit can in a lunchbox: eaten from the box it gives its experience once. Expected: 10 points after the first bite, 20 after the second.
 
 ## 8. History
 

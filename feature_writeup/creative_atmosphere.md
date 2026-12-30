@@ -36,11 +36,11 @@ through `LowGravity.pullScale`. Fall damage follows through the fall distance it
 `end` of a block, for mobs with their own fall rule such as horses, goats and foxes, for boats and for riders too): at 0.5 the
 height before damage and the height per point of damage are doubled. A standing jump reaches about 2.2 blocks, a crouching one
 1.2 as in the Overworld (`crouchJump = false` turns that rule off). Two exceptions keep Overworld gravity and falls: Create's
-diving boots (`#create_gravity:anti_low_gravity_boots`) and gliding on an elytra. Create: Gravity's own biome gravity and its 7.5 %
-cut of the fall distance each tick are off everywhere since 2026-12-18 (`CreateGravityFallMixin`, CA-35, `misc-gameplay #18`;
-in the End only before), whatever its `biome_configs` lists, and items, projectiles and boats follow vanilla gravity outside
-the End; this End rule is the only fall rule. Its oxygen rule stays ([creative_engineering.md](creative_engineering.md) 7.4). Replaces the old "5 more safe blocks, half damage" rule (`endSafeBlocks`,
-`endFactor`, CA-12; both config keys are gone from `[surface.falls]`). The who, falls and jumps readings are agent defaults
+diving boots (`#creativeatmosphere:diving/boots`) and gliding on an elytra. Outside the End, items, projectiles and boats
+follow vanilla gravity; this End rule is the only fall rule, and the End's air is [void_air.md](void_air.md). The mod
+Create: Gravity is not part of the pack: an optional dependency in `mods.toml` whose version range never matches makes
+Forge refuse to start client and server when it is installed (L44, L45). Replaces the old "5 more safe blocks, half
+damage" rule (`endSafeBlocks`, `endFactor`, CA-12; both config keys are gone from `[surface.falls]`). The who, falls and jumps readings are agent defaults
 (2026-12-17, [decisions](plan_bug_session_1216_decisions.md)). Run 2: SQ-ATM-28 (husks 5.5, 7.5 and 13.5 blocks: 0, 1 and 4
 damage; a horse 13.5 blocks: 1; a husk in copper diving boots 7.5: 4, as in the Overworld): PASS 2026-12-17.
 
@@ -171,8 +171,7 @@ slots will apply temperature effects like clothing; code to follow. Tests: CMP-7
   turns up within a few seconds; WTHIT reads "Temperature: level (number)"; with Create the hover box by the crosshair
   shows the temperature and the comfort level without goggles. Server half: SQ-ATM-68 (batches r1218).
 - **SQ-ATM-67** heater volume 1000 (`temperature #166`); **SQ-ATM-68** the gauge's reading (`#168`); **SQ-ATM-69** a fish
-  bucket carries the spawn water (`#110`); **SQ-ATM-70** no Create: Gravity falling effect in a biome it lists
-  (`misc-gameplay #18`): batches/r1218/atmosphere_build.qb. CSW-54 (`#132`) and CSW-55 (`#110`) rewritten 2026-12-18 in
+  bucket carries the spawn water (`#110`); **SQ-ATM-70** (no longer applies: Create: Gravity is removed): batches/r1218/atmosphere_build.qb. CSW-54 (`#132`) and CSW-55 (`#110`) rewritten 2026-12-18 in
   batches/r1206cs/csw.qb.
 - [ ] **ATM-05 Both icons:** `bothIcons = true` in `creativeatmosphere-client.toml`, comfortable weather -> two icons
   (body under the surroundings); off -> none; off with F3 open -> both. Owner look CQ-ATM-10 (r1218a: off, no icons; on, both icons, body below). (`temperature #160`)
@@ -183,6 +182,14 @@ slots will apply temperature effects like clothing; code to follow. Tests: CMP-7
 - CQ-ATM-08 (Thermometer item) passed. CQ-ATM-10 (both icons) passed for the case with both icons forced and comfortable weather shown;
   the separate "show when comfortable" option is `temperature #187`, not built.
 - CQ-ATM-09 shots were not judged: they show the wall block from before the gauge (CQ-ATM-11 covers the gauge).
+
+### 1.4.0 leftovers tests (open)
+
+Rows of scratch run r1229 ([README](../tools/scratch_query/batches/r1229/README.md): boots and setup). Each line names its batch.
+
+- [ ] **ATM-83:** ([c_book_cans.qb](../tools/scratch_query/batches/r1229/c_book_cans.qb)) The server starts without Create: Gravity: no mixin error, no trace of the mod. Expected: no Create: Gravity jar, no refusal line, no mixin error of the End gravity.
+- [ ] **ATM-84:** ([c_book_cans.qb](../tools/scratch_query/batches/r1229/c_book_cans.qb)) Nine kinds of falling things take half the pull in the End, all of it in the Overworld, without Create: Gravity. Expected: `end = 0.5`; 9 entities each; every type 0.45 to 0.55 of its Overworld drop.
+- [ ] **ATM-85:** ([c_book_cans.qb](../tools/scratch_query/batches/r1229/c_book_cans.qb)) Falls in the End count half for husks and a horse; diving boots keep Overworld falls, without Create: Gravity. Expected: attribute 0.04 on husk and horse, 0.08 with the boots; damage: husks 0, 1 and 4 (half the height counts: ceil(distance / 2 - 3)), the horse 1 (its own rule, ceil(6.75 / 2 - 3)), the husk with boots 4 (an Overworld fall: vanilla leaves out the landing tick, so 6.57 of the 7.5 blocks count); no mixin error naming EndFallMixin or CreateGravityFallMixin (CA-35, 2026-12-18: Create: Gravity's own End cut is off, so only the 50% rule counts).
 
 ## 5. History
 

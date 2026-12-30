@@ -10,7 +10,7 @@ supplies air; potions do not.
 - **TODO row:** `misc-gameplay #7`; rulings L17, L18, L32 of [plan_1.4.0_leftovers.md](plan_1.4.0_leftovers.md).
 - **Files to open:** [voidair/](../development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/voidair/)
   (`VoidRules` numbers, `VoidAir` server rules, `VoidAirGear` Create gear, `client/VoidAirHud` bar), mixins
-  `VoidAirRefillMixin`, `ServerPlayerDimensionMixin`, `CreateGravityOxygenMixin`, `CreateAirDisplayMixin`.
+  `VoidAirRefillMixin`, `ServerPlayerDimensionMixin`, `CreateAirDisplayMixin`.
 - **Knobs:** `config/creativeatmosphere-common.toml` `[void_air]` (section 3).
 - **Art:** `textures/gui/void_bubble.png` and `void_bubble_popping.png` (rows in `texture_sources/sources.csv`).
 
@@ -33,7 +33,8 @@ supplies air; potions do not.
 - **Water first:** with the eyes in water vanilla drowning runs alone, with the vanilla bar. It is the same air supply, so
   a breath half used in water is half used in the void.
 - **Full air** on joining and on respawning in a place without air (not when joining under water).
-- **Damage** ignores armor. Death messages: "ran out of air in the void", "... while fighting ...".
+- **Damage** ignores armor. Cold lowers it as it does all other damage (5 % chilly, 10 % cold, 60 % freezing;
+  `TempEffects.onHurt`), and the End void damage too. Death messages: "ran out of air in the void", "... while fighting ...".
 
 ## 2. HUD
 
@@ -46,12 +47,12 @@ Upgrade Aquatic draws its own only in water with a turtle helmet).
 
 | Key | Default | Meaning |
 |---|---|---|
-| `enabled` | true | off: no void air, vanilla End void, Create: Gravity's oxygen rule back on |
+| `enabled` | true | off: no void air, vanilla End void, no air rule in the End at all |
 | `rules` | the three lines of section 1 | `dimension; all / above Y / below Y / below bottom; seconds of air; damage in half hearts; seconds between damage`; the first line that covers the player counts; an unreadable line is logged and left out |
 | `endVoidY` | 0 | the End's void damage starts below this height; -64 or lower = vanilla |
 
-Create: Gravity's own oxygen rule (End biomes: about 290 s of air, then 3 hearts every 3 s, a backtank alone enough) is off
-in every dimension that has a line in `rules`.
+The mod Create: Gravity, whose End oxygen rule void air replaced, is removed from the pack; with it installed, the client
+and the server refuse to start ([creative_atmosphere.md](creative_atmosphere.md)).
 
 ## 4. What it must not break, and how the code was checked
 
@@ -60,10 +61,10 @@ Read in the code or bytecode of the installed jars; not run in a game.
 | Thing | Why it is safe |
 |---|---|
 | Dragon fight | only `ServerPlayer`s are touched; the damage source has no attacker, so nothing turns hostile and no kill is credited |
-| End gateways, ender pearls | no teleport or entity hook. A real dimension change keeps vanilla's invulnerability: the flag is lifted for our hit only while Forgiving Void's own mark (`ForgivingVoidIsFalling`) is set |
+| End gateways, ender pearls | no teleport or entity hook. A real dimension change keeps vanilla's invulnerability: the flag is lifted for our hit only while Forgiving Void's own mark (`ForgivingVoidIsFalling`, read from `PlayerPersisted` / `BalmData`, Balm's storage) is set |
 | Immersive Portals | dimension and height are read from the player every tick; no dimension event is needed, so walking through a portal switches at once |
 | Overworld loop (Forgiving Void) | its mark keeps the "below" rule running until the landing; gliding or riding ends it. Without the lifted flag the falling player would be invulnerable |
-| Existing air systems | vanilla's refill waits only where a rule covers the player (`increaseAirSupply`; bubble columns still give air); Create's underwater handler is untouched; Create: Gravity's rule is off where ours is on |
+| Existing air systems | vanilla's refill waits only where a rule covers the player (`increaseAirSupply`; bubble columns still give air); Create's underwater handler is untouched |
 | Respawn, login | `PlayerRespawnEvent` and `PlayerLoggedInEvent` give full air |
 
 The code is our own; nothing is copied from Void Above Nether.
@@ -87,4 +88,11 @@ In game, in survival:
 - [ ] **VOID-10 Respawn and login:** die in the End with a respawn there, or relog with little air -> full air.
 - [ ] **VOID-11 Travel:** pearl, End gateway and an Immersive Portals portal out of the End while out of air -> no damage or stuck bar after arrival.
 - [ ] **VOID-12 Dragon fight:** fight the dragon with gear, then let the air run out -> dragon, crystals and exit portal behave as always.
-- [ ] **VOID-13 Off:** `enabled = false` -> no void air; Create: Gravity's End oxygen rule is back.
+- [ ] **VOID-13 Off:** `enabled = false` -> no void air, and the End has no air rule at all.
+
+### 1.4.0 leftovers tests (open)
+
+Rows of scratch run r1229 ([README](../tools/scratch_query/batches/r1229/README.md): boots and setup). Each line names its batch.
+
+- [ ] **VOID-14:** ([k_client.qb](../tools/scratch_query/batches/r1229/k_client.qb)) Void bubbles on the screen: running out in the End, with Create gear, under water, in creative. Expected: LOOK: as the look line says.
+- [ ] **VOID-15:** ([p_pair.qb](../tools/scratch_query/batches/r1229/p_pair.qb)) Void bubbles on a dedicated server: they show in the End and are gone after leaving it. Expected: air under 260 on the server; LOOK: void bubbles in the End, none after it.

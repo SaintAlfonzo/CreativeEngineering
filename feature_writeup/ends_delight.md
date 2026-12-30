@@ -453,6 +453,14 @@ Tests (scratch queue SQ-ENM-01 to -05; SQ-DNR-E-01 to -04 and SQ-EDL-01, -03, -0
 | ENM-06 | Old save and configs from the release jars (`enders_additions`): blocks and items stay, the config file and `[members]` switch carry over to `endersadditions` (queue SQ-RFX-34) |
 | ENM-05 | Spice and soil tags present with and without Ender's 1.2.2 |
 
+### 5.10 Dragon eggs (1.4.0, built 2026-12-29, not run)
+
+The vanilla Dragon Egg appears after every Ender Dragon, not only the first, on the exit portal's one fixed spot, so an
+unclaimed egg stays one egg; later dragons still give 500 experience (`ends/mixin/DragonEggEachKillMixin`,
+`EndDragonFightFlagMixin`). The Non Hatchable Dragon Egg is named Artificial Dragon Egg. Either egg is cut with a Nether
+Star on a cutting board into Liquid Dragon Egg and Half Dragon Egg Shell, and both tooltips say so
+(`cakes-and-pies #1`).
+
 ## Tests
 
 ### 1.4.0 build tests (open)
@@ -461,6 +469,13 @@ Drafted rows, linted and dry-run only; none has run. Boot groups, setup and rigs
 [draft READMEs](todo/build_1_4_0/tests_draft/README.md) of steps 1 to 6. Each line names its draft batch, which holds the setup.
 
 - [ ] **EDL-32:** ([f_food.qb](todo/build_1_4_0/tests_draft/f_food.qb)) End crops: planted and growing on tilled end stone only, standing plants stay on end stone. Action: six End plants used on end stone and on tilled end stone; four plants set on end stone get a new neighbor; 80 random ticks on chorusflame and void pepper on both soils. Expected: amberveil, ethereal saffron, chorusflame and void pepper are planted on tilled end stone only, chorus succulent and chorus flower on both; the standing plants stay; on end stone nothing grows (mean age 0, no pepper), on tilled end stone both do.
+
+### 1.4.0 leftovers tests (open)
+
+Rows of scratch run r1229 ([README](../tools/scratch_query/batches/r1229/README.md): boots and setup). Each line names its batch.
+
+- [ ] **EDL-33:** ([a_mixins.qb](../tools/scratch_query/batches/r1229/a_mixins.qb)) Dragon egg after every kill: first dragon, a respawned second with the egg taken, a third with the egg left. Expected: one egg on the exit portal after each death, also after the third, whose egg found the old one there; no egg as an item; the second and third dragon leave about 500 experience, never 12000; PreviouslyKilled still true.
+- [ ] **EDL-34:** ([b_server.qb](../tools/scratch_query/batches/r1229/b_server.qb)) Either dragon egg cut with a Nether Star on a cutting board: Liquid Dragon Egg and Half Dragon Egg Shell. Expected: both items from both eggs.
 
 ## Owner note (scratchpad 2026-11-13, not built)
 

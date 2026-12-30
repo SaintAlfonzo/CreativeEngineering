@@ -42,7 +42,7 @@ type; with the installed older jar the world data does not load.
 | Villager inventory, temperature | text only | frost or shivering when cold, sweat when warm, flames when burning |
 | Nether fog | the game's own, or none with Distant Horizons | starts at 6 chunks, solid at 12 |
 | Nether fog colors | vanilla | wastes dark red, basalt deltas black, crimson forest orange-red, warped forest teal, soul sand valley brown |
-| Distant terrain in the Nether | 32 chunks | 12 chunks, without fog |
+| Distant terrain in the Nether | 32 chunks | 12 chunks, without fog (fogged since, rulings B123 and `creative-compat-publish #66`) |
 | Hummingbird feeder | sugar | also honey and every sweetener for drinks; bottles come back |
 | `/cc nv` | - | operators: endless Night Vision on and off |
 | Slime and Magma Cube | Slime, Magma Cube | Slime Cube, Magma Cube, with spawn eggs, subtitles and the bucket |

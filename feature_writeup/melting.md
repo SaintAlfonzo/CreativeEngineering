@@ -90,7 +90,7 @@ melt ticks (about every 5 s), plus its random ticks.
 
 - Method (owner, 2026-11-17, plan G8, "sources find, targets schedule"): a pair is found from either side, then the
   target schedules its own melt ticks. Finding: the target's random tick (below), or the random tick of a source
-  that random ticks (magma, lava, salt blocks: flag `SRC_TICK`; The Salt's Salt Block and the Hearth and Harvest salt licks get their random ticks from `extraRandomTickBlocks` since 2026-11-28, without them packed ice beside them never melted, SQ-MELT-11), which scans its own sphere after a palette check of
+  that random ticks (magma, lava, salt blocks: flag `SRC_TICK`; The Salt's Salt Block gets its random ticks from `extraRandomTickBlocks` since 2026-11-28, without them packed ice beside it never melted, SQ-MELT-11), which scans its own sphere after a palette check of
   the sections in reach. Each target found gets a vanilla scheduled tick (`level.scheduleTick`, saved in the chunk's
   `block_ticks` by the game; one per position and block, so many sources do not stack) after 75 to 125 percent of
   `meltTickInterval`. On that tick (`MeltingBlockStateMixin` on `BlockStateBase.tick`, `m_222963_`,
@@ -196,8 +196,7 @@ Block tags under `creativeatmosphere:melting/`, filled by Creative Compat's
 - Snow! Real Magic's seven blocks (`b.srm_*`) in `meltable`, `saltable` and `ultrawarm_instant`, guarded by
   `global.has('snowrealmagic')` (2026-11-25).
 - `salt`: `salt:salt_block`, `salt:raw_rock_salt_block`; Vintage Delight's salt family (`vintagedelight:*salt*`, the
-  Evaporator); the Hearth and Harvest licked and waxed salt lick stages (`hearthandharvest:*licked_salt_block`,
-  `waxed_salt_block`).
+  Evaporator). Not the Hearth and Harvest Salt Lick (B166).
 - `fire`: `#minecraft:fire` (fire, soul fire, Architect's Palette nether brass fire, Creative Magic dark fire, MCA
   infernal flame), `#minecraft:campfires` (with the 16 Tinted Campfires), magma, torch, wall torch, soul torch and
   soul wall torch, lantern, soul lantern, jack o'lantern, glowstone, and the modded flame lights:

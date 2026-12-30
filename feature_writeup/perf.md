@@ -754,7 +754,7 @@ one applied, and there are no errors from them in the log. None of it is tested 
 |---|---|---|---|
 | Horse armor effect used too many resources, was disabled | Back on, but the all-entities walk runs once per interval (not every tick) and effects last interval + 40 ticks. **Also fixed:** the registration used `minecraft:strong_regeneration`, a potion id, so the horse never got any effect even before it was disabled; now `minecraft:regeneration`; since 2026-10-31 Regeneration II, Health Boost II and Resistance II (armor_effects.md F9) | `server_scripts/magic/armor_effects.js`, `startup_scripts/func/armor_effects.js` | `mountEffectIntervalTicks` = 100 |
 | Quark feeding trough re-searched constantly | After a miss (no trough, no real player tempting) the goal skips the search for 30 s. Hits are never stamped, so cached troughs are unchanged | `FeedingTroughModuleMixin`, `TemptGoalTroughRetryMixin`, `compat/TroughRetryAccess` | `troughMissCooldownTicks` = 600 |
-| Create: Gravity ran for every entity in every dimension | `ForgeEvents#handleLogic` is canceled outside the listed dimensions (the End). An entity still carrying the low-gravity modifier runs it once more so the modifier is removed | `CreateGravityDimensionMixin` | `gravityLimitDimensions` = true, `gravityDimensions` = the End |
+| Create: Gravity ran for every entity in every dimension | `ForgeEvents#handleLogic` is canceled outside the listed dimensions (the End). An entity still carrying the low-gravity modifier runs it once more so the modifier is removed | removed 2026-12-29 with the mod Create: Gravity | none |
 | Serene Seasons melt check every tick | `RandomUpdateHandler#onWorldTick` runs every 4th tick and the melt chance roll gets 4x the chance (`nextInt(bound / 4)`); same average rate for the mod's bounds 16/12/8/4 | `SereneSeasonsMeltThrottleMixin` | `seasonsMeltIntervalTicks` = 4 |
 | Fruits Delight leaves tested the tag on every collision query | The handler's `is(BlockTags.LEAVES)` is rewritten to a projectile-first test (`FruitsDelightHooks.isLeafForProjectile`); same result. Mixin cannot inject into another mixin's handler, so this is a bytecode edit in a mixin config plugin. Moved to Creative Delight's `fruitsdelight` compartment 2026-10-27 (applies with Fruits Delight 0.5.11 only) | CD `mixin/fruitsdelight/FruitsDelightLeafCheckMixin` (empty anchor), CD `compat/CDMixinPlugin`, CD `compat/FruitsDelightHooks` | none (applies at launch) |
 
@@ -762,8 +762,6 @@ Notes:
 
 - Snow Under Trees (the other half of the original melt-check finding) was removed from the pack in 1.0.2; only
   Serene Seasons' own handler is left.
-- The gravity filter assumes gravity biomes exist only in the End dimension. The pack's `biome_configs` is
-  `#minecraft:is_end` only. Add a dimension to `gravityDimensions` if that changes.
 - The Fruits Delight patch does nothing if the handler is missing or looks different, so a Fruits Delight update
   can only lose the saving, never break the game. Check the mixin export for `isLeafForProjectile` after updating it.
 - Trough: an ineligible animal (baby, in love) also counts as a miss, so its first search comes up to 30 s after it
@@ -1333,6 +1331,10 @@ Worldgen and runtime: section 10 (options 1-4 of 10.7 built, Distant Horizons de
 `pack/server #11`).
 
 ### 11.4 Every Compat block cut (built 2026-12-11, TODO `performance-and-server #42`, decision DF11) and D&D rose wood (`#44`)
+
+**Also cut since 1.4.0** (2026-12-29, `wood-recipes #11`, built, not run): 80 Lightman's Currency ids for Quark's woods
+(ancient, azalea, bamboo, blossom; `LightmansWoodCutMixin`) and 4 Every Compat driftwood ids; placed ones become oak and
+keep their contents.
 
 The owner marked 613 Every Compat blocks cut in [block_state_cut_list.csv](block_state_cut_list.csv) (marks
 2026-12-09, [block_state_cut_list.md](block_state_cut_list.md) "Owner marks"). These are all the furniture and decor of

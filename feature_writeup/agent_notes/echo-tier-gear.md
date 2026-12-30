@@ -83,7 +83,7 @@ the full set is worn). `better_beacons`'s own `en_us.json` names the effect
 `effect.better_beacons.phantom_bane` -> "Phantom Bane" (no apostrophe).
 
 **Echo tool on-hit effects (2026-09-10):** `create_deep_dark:echo_sword` applies Weakness II
-+ Darkness II (5 sec., ticks=100/amplifier=1) to whatever it hits — CDD's own
++ Darkness (II in the mod; 5 sec., ticks=100) to whatever it hits — CDD's own
 `EchoSwordEffectProcedure`, a `LivingAttackEvent` listener hardcoded to that one item, also
 documented in the sword's own tooltip. The 4 `creativeengineering:echo_*` tools (pickaxe/axe/
 shovel/hoe) had no such effect despite requiring the same two potions to craft
@@ -96,7 +96,8 @@ MobEffectInstance(MobEffects.WEAKNESS/DARKNESS, 100, 1))`. Deliberately NOT done
 override it at all (hoes take no durability loss from attacking, vanilla-normal); replacing
 the whole method per-tool would mean re-implementing (and risking) that durability logic.
 `EntityEvents.hurt` only piggybacks the debuff, untouched otherwise. Matching tooltip lines
-("On hit, inflicts to target: Weakness II / Darkness II (5 sec.)") added via `.tooltip(Text.of(...))`
+("On hit, inflicts to target: Weakness II / Darkness II (5 sec.)"; since 1.4.0 Darkness is level I, and the on-hit row is in
+Creative Equipment's `gear_effects.js`, `echo-gear #1`) added via `.tooltip(Text.of(...))`
 in `startup_scripts/items/echo_tools.js`. NOTE: `.getId()` not `.kjs$getId()` — see
 memory `tune-tools-func`'s `@RemapPrefixForJS("kjs$")` finding, applies to every `ItemKJS`
 accessor including `getId`.

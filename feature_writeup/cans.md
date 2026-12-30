@@ -44,7 +44,7 @@ for 2 foods, its recipes ignored the pack's food types, and only some foods coul
 - **State:** the `CanServings` NBT int on an opened can only; full cans have no NBT and stack to 64. Opened cans show a
   durability-style bar and every multi-serving can shows `Servings: x / y`.
 - **Eating:** `ItemStackCanServingsMixin` on `ItemStack#finishUsingItem` runs the can's own code on a copy (food,
-  effects, Canned Goods' procedures), then takes a serving from the can in hand if it's open, else from the most-eaten
+  effects; Canned Goods' effect procedures are off since 1.4.0, see 2.2), then takes a serving from the can in hand if it's open, else from the most-eaten
   open can of the same kind in the inventory, else opens one from the stack. Creative takes nothing.
 - **Recipes:** `R.shaped` / `R.shapeless` with the `cans` argument attach the KubeJS ingredient action
   `creativedelight:can_serving` (`compat/KubeJSCanAction`): one serving per craft, return roll on the last.
@@ -52,23 +52,26 @@ for 2 foods, its recipes ignored the pack's food types, and only some foods coul
 ### 2.2 Generated cans (summary of can_parity.md)
 
 `tools/gen_can_types.py` reads the food catalog and writes `kubejs/generation_scripts/food/can_types.json`; `cans.js`
-registers the items, `canning.js` (`canSection()`) the recipes. 202 cans in 16 sections:
+registers the items, `canning.js` (`canSection()`) the recipes. 330 cans in 21 sections (2026-12-29):
 
-| Section | Cans | Section | Cans |
-|---|---|---|---|
-| golden | 50 | bread | 8 |
-| soup | 27 | salad | 8 |
-| raw fruit | 17 | pie | 9 |
-| cooked veggie | 15 | feast | 9 |
-| cooked meat | 15 | hazard | 4 |
-| raw fish | 12 | special | 2 |
-| cookies | 12 | drink | 2 |
-| meal | 11 | raw meat | 1 |
+| Section | Cans | Section | Cans | Section | Cans |
+|---|---|---|---|---|---|
+| soup | 49 | cooked meat | 16 | drink | 3 |
+| golden | 46 | pie | 16 | bread | 3 |
+| raw fruit | 34 | raw fish | 14 | special | 2 |
+| feast | 28 | cookies | 13 | preserve | 2 |
+| cooked veggie | 26 | raw meat | 6 | dessert | 1 |
+| meal | 23 | dairy, hazard | 5, 5 | cake | 1 |
+| raw veggie | 20 | salad | 17 | | |
 
-A meal is the food it holds times a multiplier, effects copied with scaled durations (ticks = source x the section's `dur`: 1.0 for most, 0.75 salad / soup / meal, 0.25 golden; kept as is 2026-11-03, plan_scratch_bugfix_1103 7.9); a sliced form shares the whole
+A meal is the food it holds times a multiplier, effects copied with scaled durations (ticks = source x the section's `dur`: 1.0 for most, 0.75 salad / soup / meal, a third for golden and gilded); a sliced form shares the whole
 item's slots and count, and no recipe makes a partly full can ([can_parity.md](can_parity.md) 4.2). Sprites per section or per can
-(`textureswapper/canned/newcan`). Values for meal, pie, feast and drink cans are placeholders until the food tuning
-system is built ([food.md](food.md) 3.5).
+(`textureswapper/canned/newcan`). Meal, pie, feast and drink cans follow their food's values (CK2).
+
+**Effects of a serving (1.4.0).** A can gives what its food gives: food effects with the lengths above, and, where the
+effect lives in the food's item code, an act of the can (chorus teleport, cure, healing, experience, air, the stew's 3
+random effects; [food.md](food.md) 3.18). The tooltip lists them after "Servings", in the inventory and JEI. Sodas keep
+their coded effects, which the tooltip does not name.
 
 ### 2.3 Dyeable canned golem
 
@@ -100,8 +103,8 @@ removals, sprites). Code: Creative Common `food/CanServings`, `food/CanServingsT
 - **F2. Values are placeholders for four sections** (meal, pie, feast, drink) and hand-written raw cans don't carry
   effects ([TODO](todo/todo.csv) `cans/canning #1` and `#4`, can_parity.md).
 - **F3. Golden cans hold 10 servings each** (50 cans): each serving is a quarter of the golden food's value
-  (SECTIONS `golden` mult 0.25) with its effects at 0.25x duration (corrected 2026-10-21: this said "a full golden
-  food's value"). Worth a look when tuning runs.
+  (SECTIONS `golden` mult 0.25) with its effects at a third of the duration (corrected 2026-10-21: this said "a full golden
+  food's value"). The effect length is a third since D-B. Worth a look when tuning runs.
 - **F4. Servings only work in NCH crafting recipes.** Create mixing, mechanical crafting and other mods' recipes use up
   the whole can (food.md 3.6 limits).
 
@@ -112,7 +115,7 @@ Settled in [can_parity.md](can_parity.md) 4; none built yet.
 - **D-A. Own mod.** Canning moves to a new mod, Creative Canning, built like the alcohol mod and Creative Labels. The
   26 hand-written cans are rebuilt there with their effects passed through (closes the effects half of F2).
 - **D-B. Golden cans.** 10 servings, 0.25x nutrition, 0.333x effect length, still following golden food effect changes
-  (revises F3). 10 servings and 0.25x nutrition are what is built; only the effect length (0.25x -> 0.333x) is left. Later golden effect changes need a recheck of these cans.
+  (revises F3). All three are built. Later golden effect changes need a recheck of these cans.
 - **D-C. Crafting.** Cans are used only in manual shaped or shapeless crafts for now (F4 stays a limit by design).
 - **D-D. Recipes.** BUILT 2026-10-20 (not run in game): every can whose whole item and slice are both edible is defined
   by the whole food, and the slice takes the same slots at the same count (slicing first is the 2x+ boost); no recipe
@@ -162,7 +165,7 @@ Golem: R4-07 ([plan_1.0.4.md](plans_archive/plan_1.0.4.md)). Repack: CN-07 to CN
 
 - [ ] **CN-01 Generated can:** JEI on a generated soup can (e.g. canned beef stew) -> its canning recipe; eat one serving
   -> the stew's food value, `Servings: x / y` drops by one.
-- [ ] **CN-02 Golden can:** eat a golden can -> golden-food effects each serving; 10 servings.
+- [ ] **CN-02 Golden can:** eat a golden can -> the golden food's effects each serving, at a third of their length; 10 servings.
 - [ ] **CN-03 Crushed can source:** empty 20 cans -> about 5 crushed cans; craft a canned golem from them.
 - [ ] **CN-04 Golem colours:** dye a golem each of the 16 colors in turn -> each texture shows; relog -> color kept.
 - [ ] **CN-05 Golem dye used:** survival, dye a golem -> one dye gone; creative -> none gone.

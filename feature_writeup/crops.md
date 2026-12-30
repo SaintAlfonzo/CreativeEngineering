@@ -1984,6 +1984,13 @@ Drafted rows, linted and dry-run only; none has run. Boot groups, setup and rigs
 - [ ] **CR-126:** ([h_engineering_server.qb](todo/build_1_4_0/tests_draft/h_engineering_server.qb)) Crops below Y 48 grow at half speed, also with crop seasons off; Nether Wart is not slowed. Action: 200 Wheat at Y 47 and 200 at Y 48 in the open sky, 12 random ticks each, `/cdevtest ages`; the same with Nether Wart, 10 ticks; Wheat once more with `[crop_seasons] enabled` off. Expected: mean age at Y 47 over Y 48: 0.35 to 0.65 for Wheat, twice; 0.75 to 1.25 for Nether Wart.
 - [ ] **CR-127:** ([n_step7bcd.qb](../tools/scratch_query/batches/r1228b/n_step7bcd.qb)) Bone meal does nothing on crops below Y 48: hand, Dispenser and Deployer; at Y 48 it works.
 
+### 1.4.0 leftovers tests (open)
+
+Rows of scratch run r1229 ([README](../tools/scratch_query/batches/r1229/README.md): boots and setup). Each line names its batch.
+
+- [ ] **CR-131:** ([w_biomes.qb](../tools/scratch_query/batches/r1229/w_biomes.qb)) Mint ponds in Forested Highlands and Huge Inky Caps in Dark Forest: at least 4 of 1681 chunks each. Expected: mint in 4 or more chunks (about 17 expected), inky cap blocks in 4 or more (20 to 34 expected).
+- [ ] **CR-132:** ([w_world.qb](../tools/scratch_query/batches/r1229/w_world.qb)) Wild crops in 12,700 generated chunks: every crop with enough tries stands somewhere, against the rates of plan_food_farming.md 4.22. Expected: no BAD line: each crop with 5 or more expected tries was found.
+
 ## 8. History
 
 - **2026-10-02:** written from the decompiled jars (Quark 3.4-418, Farmer's Delight 1.2.4, Immersive
