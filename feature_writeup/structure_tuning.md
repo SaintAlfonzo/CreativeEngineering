@@ -1477,7 +1477,7 @@ at that rate. Their old sets are emptied.
 - **`group/nether_ruins`** holds every Nether ruin: the obelisk (decision 6) plus Philip's three Nether ruins, which
   were one set (21/18). The sync sized the grid for the most crowded Nether biome: spacing 14, separation 7 (128
   blocks), so the obelisk's old 20/4 grid did not carry over. Philip's Overworld blackstone ruin
-  (`start_nether_ruin`) stays in `ruins`; the lost soul city is underground and stays standalone.
+  (`start_nether_ruin`) stays in `ruins`; the lost soul city, a Nether structure now, stays standalone.
 - **Pillager metas:** the bastille joined `meta/pillager_strongholds` (an anchor of `meta/pillager_stronghold_siege`),
   and Takes A Pillage's camp, already in `meta/pillager_camps`, is now an anchor of the three camp metas, so those
   can form on open land (the "border only" note in 3.16 no longer holds for them).

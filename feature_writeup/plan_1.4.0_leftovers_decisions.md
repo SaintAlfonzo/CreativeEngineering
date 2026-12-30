@@ -30,3 +30,5 @@ Taken for the owner's notes on the pictures (2026-12-30, L51 and L52):
 - **LA7** "The end of render distance" of the Nether fog is the end of what is drawn: 12 chunks with Distant Horizons (its Nether distance in the pack), else the
   render distance. With Distant Horizons and render distance 8 the fog is therefore full at 12 chunks as before, not at 8.
 - **LA8** Tips by mod is sorted by topic, with each topic in bold above its tips, since several topics now share a page.
+- **LA9** The wild crop count (CR-132) changed no rate. Wild rice is about as common as carrots (ruling: four times as common), and morels, inky caps and
+  mushroom colonies stand about once in 3000 chunks. Say if rice or the mushrooms should be raised (`wild-crops #27`).

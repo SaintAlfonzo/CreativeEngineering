@@ -85,3 +85,19 @@ Step 8 of [plan_1.4.0_leftovers.md](../plan_1.4.0_leftovers.md), authorized by t
 - Finding for `farming/wild-crops #27` (12,996 chunks, most of them ocean): wild rice stands 9 times where 100 were tried, so it is about as common as carrots and not four times as
   common (its ruling); morel 4, inky cap 2 and the four mushroom colonies 3 to 6 plants in all of them, about 1 in 3000 chunks. Nothing was changed.
 - Owner notes on the pictures (L51, L52): Nether fog distances per biome and several tips a page; built and installed 05:08, CMP-107 and LTP-66 to LTP-68 run again.
+- 05:19 client (kf3, k4): fog distances read from the game, near and far alike: 96-192 in the wastes and both forests, 64-192 in the deltas, 74-192 in the soul sand valley at a biome
+  border (the blend). Book of Tips: line 16 of a full page lay on the page border, so a page now ends after 15 lines.
+- 05:35 client (k5): LTP-66 to LTP-68 run clean, whole tips and nothing on the border.
+- 05:48 dump r1229d (`dump_client.sh --install`): 27 of 28 dumps (dumpclimatecaves needs a normal world). `food_values.py --check`: only Canned Pufferfishs, Nausea I in the game where
+  the script says II (no difference to a player). Full `check_all`: 142 run, 0 failed.
+
+## 2. Verdicts
+
+The last result of each row. PASS 102, OWNER 28 (texts pass, the look is the owner's: [user_checks.md](user_checks.md), block r1229). The others:
+
+| Row | Result | Why |
+|---|---|---|
+| LTP-51 | FAIL | the loading tip is false (tip list, `tooltips #45`), the game is as before |
+| ATM-85, EDL-33, SWP-38, ST-345, WG-44, CMP-107 | PASS by reading | the row's own check was wrong; reasons in the notes above |
+| LTP-48 | PASS on the client | a bot has no hit height |
+| LTP-29, LTP-70 | live play | matchmaker rings need two grown villagers and a player |
