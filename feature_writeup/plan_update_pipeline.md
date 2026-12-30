@@ -451,7 +451,7 @@ whose proxy may drop login messages.
 | R53 | "i need a deploy payload for a new server in the old deployement pipeline style, as a file and script to copy on a flashdrive to a new machine. signing is not tested this run, that will happen after this succeeds" | The test server is carried as an archive with setup scripts. The GitHub pack goes to the client machine only. The owner's signing steps are left out of this run (replaces the `init`/`publish` steps of R52 for it) | 2026-12-29 | chat 2026-12-29 |
 | R54 | "after AMP delivery is successful and before signing is tested, the AMP secure invite transfer option is needed, since this will be a whitelist server i want strict control of its users" | Order: delivery test, then secure transfer for whitelisted players only, then signing. How: D39 | 2026-12-29 | chat 2026-12-29 |
 | R55 | "the github is public and im not worried about people downloading the files w/o whitelist" | The pack files may be public; the whitelist restricts joining only (narrows R54's download restriction; agent reading: the pinned invite of R20 is still wanted) | 2026-12-29 | chat 2026-12-29 |
-| R56 | D39 "id like to go the custom automodpack version route for now, the bug was reported and the official version will be used when updated" | Players' starter zip carries rc.11 with one class patched (`client_fix` in `tools/player_pack/settings.json`); GitHub Pages stays the host. Publishing and the server use the official jar. When an official version downloads from GitHub Pages: move the pin, delete the `client_fix` block (replaces the "stock jar" part of R33 for the client) | 2026-12-29 | chat 2026-12-29 |
+| R56 | D39 "id like to go the custom automodpack version route for now, the bug was reported and the official version will be used when updated" | Players' starter zip carries rc.11 with two classes patched (`client_fix` in `tools/player_pack/settings.json`); GitHub Pages stays the host. Publishing and the server use the official jar. When an official version downloads from GitHub Pages: move the pin, delete the `client_fix` block (replaces the "stock jar" part of R33 for the client) | 2026-12-29 | chat 2026-12-29 |
 
 ## Order
 
@@ -527,6 +527,11 @@ whose proxy may drop login messages.
 - 2026-12-29: site repository live with a placeholder page; publish script and starter zip built (steps 6, 7); D28 opened (two resource packs whose copies here match no CurseForge file).
 - 2026-12-29: the two resource packs of D28 compared with their CurseForge files: one file differs in each, both on purpose (R40).
 - 2026-12-29: D28 answered (R41); license notice added to the published pack.
+- 2026-12-29: second join test, with the patched jar: the hosted files arrived; 4 CurseForge files wait for the browser,
+  and "Open all" and "Open folder" did nothing. Cause: `UriOpener` closes the opener's output at once, and under GameMode
+  (ATLauncher's "Enable Feral Gamemode", on here) every started program prints a line first, so `xdg-open` or `gio` dies
+  on the closed pipe. Same code on `main`; no issue open. Output now discarded instead (`ce2` jar). With a stand-in
+  `gio`: official jar 1 of 8 opened under GameMode, patched 8 of 8. Starter zip test 3 replaces test 2 on the site.
 - 2026-12-29: patched client jar built (R56) by `amp.client_jar`: official jar, one class rebuilt from its patched source,
   hash pinned, notice and changed source inside, version string kept because the client compares it with the server's.
   Tested outside the game: live site 7 of 7 (official jar 0 of 7); 3 to 20 MB files 4 of 4 against a local server that

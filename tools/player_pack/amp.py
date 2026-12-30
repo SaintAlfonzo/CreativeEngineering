@@ -3,6 +3,7 @@
 import hashlib
 import json
 import os
+import shutil
 import subprocess
 import tempfile
 import urllib.request
@@ -73,27 +74,30 @@ def amp_jar(home):
 
 
 FIX_NOTICE = '''This is a modified copy of AutoModpack {version} by Skidam, https://github.com/Skidamek/AutoModpack
-Changed for Creative Engineering 2: one class, {source}
+Changed for Creative Engineering 2: {names}
 The full changed source and the patch are in this folder. Everything else is the official file (sha256 {sha256}).
-License of the changed file: LGPL-3.0-or-later, as the original (META-INF/licenses/automodpack/LICENSE.txt).
+License of the changed files: LGPL-3.0-or-later, as the original (META-INF/licenses/automodpack/LICENSE.txt).
 '''
 
 
 def client_jar(home):
-	"""The jar players get: the official one, or with settings "client_fix" that jar with one class rebuilt from its patched source."""
+	"""The jar players get: the official one, or with settings "client_fix" that jar with the patched classes rebuilt from source."""
 	pin = settings()['automodpack']
 	fix = pin.get('client_fix')
 	official = amp_jar(home)
 	if not fix:
 		return official
-	source = pinned(home, f'{pin["version"]}-{os.path.basename(fix["source"])}', fix['source_url'] + fix['source'], fix['source_sha256'])
 	patch = os.path.join(ROOT, fix['patch'])
 	path = os.path.join(home, 'cache', fix['file'])
 	with tempfile.TemporaryDirectory(prefix='ce-amp-') as tmp:
-		changed = os.path.join(tmp, os.path.basename(fix['source']))
-		for call in (['patch', '--silent', '--fuzz=0', '-o', changed, source, patch],
+		for name, sha256 in fix['sources'].items():
+			source = pinned(home, f'{pin["version"]}-{os.path.basename(name)}', fix['source_url'] + name, sha256)
+			os.makedirs(os.path.dirname(os.path.join(tmp, name)), exist_ok=True)
+			shutil.copyfile(source, os.path.join(tmp, name))
+		changed = [os.path.join(tmp, name) for name in fix['sources']]
+		for call in (['patch', '--silent', '--fuzz=0', '--strip=1', '--directory', tmp, '--input', patch],
 					 ['javac', '--release', '17', '-proc:none', '-nowarn', '-g:lines,source', '-cp', classpath(home),
-					  '-d', os.path.join(tmp, 'classes'), changed]):
+					  '-d', os.path.join(tmp, 'classes'), *changed]):
 			done = subprocess.run(call, text=True, stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
 			if done.returncode:
 				raise Stop(f'{call[0]} failed on the AutoModpack client fix:\n{done.stdout}')
@@ -102,13 +106,13 @@ def client_jar(home):
 			for n in names:
 				with open(os.path.join(d, n), 'rb') as f:
 					classes[os.path.relpath(os.path.join(d, n), os.path.join(tmp, 'classes')).replace(os.sep, '/')] = f.read()
-		added = {'NOTICE.txt': FIX_NOTICE.format(**{**pin, 'source': fix['source']}).encode()}
-		for p in (changed, patch):
+		added = {'NOTICE.txt': FIX_NOTICE.format(**pin, names=', '.join(fix['sources'])).encode()}
+		for p in (*changed, patch):
 			with open(p, 'rb') as f:
 				added[os.path.basename(p)] = f.read()
 		with zipfile.ZipFile(official) as old, zipfile.ZipFile(path + '.part', 'w') as new:
-			stem = fix['source'].split('/java/')[1][:-len('.java')]
-			was = {n for n in old.namelist() if n == stem + '.class' or n.startswith(stem + '$')}
+			stems = tuple(name.split('/java/')[1][:-len('.java')] for name in fix['sources'])
+			was = {n for n in old.namelist() if n.endswith('.class') and n[:-len('.class')].split('$')[0] in stems}
 			if was != set(classes):
 				raise Stop(f'the rebuilt classes are not the official ones: {sorted(was ^ set(classes))}')
 			for info in old.infolist():

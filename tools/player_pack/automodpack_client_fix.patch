@@ -1,6 +1,7 @@
-Creative Engineering 2 change to AutoModpack 5.0.0-rc.11 (LGPL-3.0-or-later, by Skidam), 2026-12-29.
-A ranged file request names "identity", as HttpFileDownloader already does. GitHub Pages compresses a range when it is
-offered and then counts it in compressed bytes, which the size check rejects.
+Creative Engineering 2 changes to AutoModpack 5.0.0-rc.11 (LGPL-3.0-or-later, by Skidam), 2026-12-29.
+Connection: a ranged file request names "identity", as HttpFileDownloader already does. GitHub Pages compresses a range
+when it is offered and then counts it in compressed bytes, which the size check rejects.
+UriOpener: links and folders open under GameMode on Linux (the opener's output is discarded, not a closed pipe).
 --- a/core/src/main/java/pl/skidam/automodpack_core/protocol/Connection.java
 +++ b/core/src/main/java/pl/skidam/automodpack_core/protocol/Connection.java
 @@ -47,8 +47,8 @@
@@ -24,3 +25,23 @@ offered and then counts it in compressed bytes, which the size check rejects.
  	}
  
  	private void deliverObject(Pending<Path> request, ObjectTake take, ResponseHead head) throws IOException {
+--- a/core/src/main/java/pl/skidam/automodpack_core/net/UriOpener.java
++++ b/core/src/main/java/pl/skidam/automodpack_core/net/UriOpener.java
+@@ -24,13 +24,13 @@
+ 
+ 	public static void openUri(URI uri) {
+ 		try {
+-			Process process = Runtime.getRuntime().exec(switch (PlatformUtils.operatingSystem()) {
++			// Output goes nowhere instead of to a closed pipe: under GameMode every started program prints a line first,
++			// and a write to a closed pipe kills xdg-open and gio before they open anything.
++			Process process = new ProcessBuilder(switch (PlatformUtils.operatingSystem()) {
+ 				case WINDOWS -> new String[]{"rundll32", "url.dll,FileProtocolHandler", uri.toString()};
+ 				case MACOS -> new String[]{"open", uri.toString()};
+ 				default -> new String[]{"xdg-open", uri.toString()};
+-			});
+-			process.getInputStream().close();
+-			process.getErrorStream().close();
++			}).redirectOutput(ProcessBuilder.Redirect.DISCARD).redirectError(ProcessBuilder.Redirect.DISCARD).start();
+ 			process.getOutputStream().close();
+ 		} catch (IOException e) {
+ 			LOGGER.error("Couldn't open location '{}'", uri, e);

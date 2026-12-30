@@ -6,13 +6,15 @@
   "url": "https://cdn.modrinth.com/data/k68glP2e/versions/dJoTyC7s/automodpack-5.0.0-rc.11.jar",
   "sha256": "171646a9aca5e4bd28b07796c14628c879d79cc7c6070fb5e302ca4752625642",
   "client_fix": {
-   "_note": "Starter zip only: the pinned jar with one class patched, until an official version downloads from GitHub Pages. Delete this block to ship the official jar.",
-   "file": "automodpack-5.0.0-rc.11-ce1.jar",
+   "_note": "Starter zip only: the pinned jar with two classes patched, until an official version downloads from GitHub Pages and opens links under GameMode. Delete this block to ship the official jar.",
+   "file": "automodpack-5.0.0-rc.11-ce2.jar",
    "patch": "tools/player_pack/automodpack_client_fix.patch",
-   "source": "core/src/main/java/pl/skidam/automodpack_core/protocol/Connection.java",
    "source_url": "https://raw.githubusercontent.com/Skidamek/AutoModpack/v5.0.0-rc.11/",
-   "source_sha256": "c251c00d753ba4b62bf47c9109f1d2fff5655e2ce8f195de26440270c548081a",
-   "sha256": "97330f6aebe79d01ca032c1ce49e1da17280ed94de3d6869655a9b464f5b9832"
+   "sources": {
+    "core/src/main/java/pl/skidam/automodpack_core/protocol/Connection.java": "c251c00d753ba4b62bf47c9109f1d2fff5655e2ce8f195de26440270c548081a",
+    "core/src/main/java/pl/skidam/automodpack_core/net/UriOpener.java": "4d2a15fc6de7940f5384575c2287c383a96dd86a2659a116a3e1f8b80e884446"
+   },
+   "sha256": "02b47c974eb2911d462f6287794dafbf8e18d93c7ca8e7c9fb0f172381a17fcf"
   }
  },
  "site": {
