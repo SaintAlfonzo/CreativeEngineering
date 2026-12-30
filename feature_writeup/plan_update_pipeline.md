@@ -297,7 +297,7 @@ of it.
 names the download address -> signed pack on the GitHub Pages site -> files from Modrinth, CurseForge, the site and the
 browser -> restart -> join.
 
-**Pack (client side):** 21 mods ([test_pack.csv](../tools/player_pack/test_pack.csv)), the 16 switched-on resource packs, the `options.txt` that switches them on, the license
+**Pack (client side):** 20 mods ([test_pack.csv](../tools/player_pack/test_pack.csv)), the 16 switched-on resource packs, the `options.txt` that switches them on, the license
 notice. No configs, scripts or own content mods.
 
 | Group | Mods | Also on the server |
@@ -306,9 +306,9 @@ notice. No configs, scripts or own content mods.
 | Basic and quality of life | JEI, WTHIT, AppleSkin, Clumps, Packet Fixer, FerriteCore | yes |
 | Client only | Mouse Tweaks, Controlling, Rubidium | no |
 | Hosted by the site | Room for Two (our backport, 74 KB) | yes |
-| Browser download | Elytra Bombing, Nock Enough Arrows | yes |
+| Browser download | Elytra Bombing | yes |
 
-The two resource packs of D36 also open in the browser: 4 browser downloads.
+The two resource packs of D36 also open in the browser: 3 browser downloads.
 
 **Built:**
 
@@ -317,7 +317,7 @@ The two resource packs of D36 also open in the browser: 4 browser downloads.
   folder. A resource pack switched on in `options.txt` but missing from `resourcepacks/` is left out and named (now:
   `Copycat Framed Block.zip`).
 - `build_test_server.py` writes `~/ce_publish_test/out/flashdrive/` (R53): `ce2-test-server.tar.gz` (153 MB: Forge
-  43.3.9 from Forge's installer, 18 mods, AutoModpack rc.11, `server.toml`, 4 GB memory; no world, key or `eula.txt`),
+  43.3.9 from Forge's installer, 17 mods, AutoModpack rc.11, `server.toml`, 4 GB memory; no world, key or `eula.txt`),
   `setup.sh`, `setup.ps1`, `README.txt`. Setup needs Java 17 or 21 (the server is Debian with Java 21) and no internet. `setup.sh` tried here (install, jar
   check, non-empty folder and damaged archive refused); `setup.ps1` not run.
 - Checked 2026-12-29: publish test 36/36; dry run without push: 39 files, 7 (2 MB) from the site, 4 browser downloads.
@@ -330,7 +330,7 @@ invite; accept, finish the browser downloads, restart, join.
 
 - the client's `mods/` or AutoModpack folder holds every listed file with the published sha1, and the game joins;
 - the resource packs are on without touching the menu;
-- the 4 browser downloads are picked up on Linux (and Windows when tried);
+- the 3 browser downloads are picked up on Linux (and Windows when tried);
 - a second publish (one mod removed, one added) is applied on the next join;
 - a key or resolution changed by the player stays after that update.
 
@@ -527,6 +527,11 @@ whose proxy may drop login messages.
 - 2026-12-29: site repository live with a placeholder page; publish script and starter zip built (steps 6, 7); D28 opened (two resource packs whose copies here match no CurseForge file).
 - 2026-12-29: the two resource packs of D28 compared with their CurseForge files: one file differs in each, both on purpose (R40).
 - 2026-12-29: D28 answered (R41); license notice added to the published pack.
+- 2026-12-29: third join test (`ce2` jar): delivery worked (browser and folder buttons, 4 manual files verified, restart,
+  21 mods loaded), then the client was dropped a second after login. Likely cause, from the jars: Nock Enough Arrows adds
+  a recipe book type on the client only ([note](agent_notes/recipe-book-type-desync.md)); the full pack has Creative
+  Common's fix, the test pack does not. The mod is out of the test pack (owner); signed update published (1 removed,
+  nothing else), server files rebuilt. The next join is also the first update test.
 - 2026-12-29: second join test, with the patched jar: the hosted files arrived; 4 CurseForge files wait for the browser,
   and "Open all" and "Open folder" did nothing. Cause: `UriOpener` closes the opener's output at once, and under GameMode
   (ATLauncher's "Enable Feral Gamemode", on here) every started program prints a line first, so `xdg-open` or `gio` dies
