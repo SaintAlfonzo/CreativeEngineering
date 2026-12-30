@@ -11,7 +11,10 @@ Row: `biomes #34`. Open decisions: [plan_continents_decisions.md](plan_continent
 |---|---|---|---|---|
 | CNT-1 | "id like to adjust the continent generation. first identify all the sources and what they do to continents" | Section 1 | 2026-12-30 | chat 2026-12-30 |
 | CNT-2 | "generate many previews with varying stages of continent closeness and size (2d grid) at large sizes to see the overall patterns. just use land/water for now" | Section 2 | 2026-12-30 | chat 2026-12-30 |
-| CNT-3 | "what about an offset in the worldgen for a single seed?" | Section 4: possible with two data files | 2026-12-30 | chat 2026-12-30 |
+| CNT-3 | "what about an offset in the worldgen for a single seed?" | Section 4 | 2026-12-30 | chat 2026-12-30 |
+| CNT-4 | "this should be shipped as a list of paired seeds and offsets in config so any seed can and no seed always is" | Section 4: a list in the config; a seed that is not in it is never moved | 2026-12-30 | chat 2026-12-30 |
+| CNT-5 | "i didnt like any of the previews", "i like the shape and closeness of the continents" | Size and coast shape stay as they are today; the four sheets of 2.1 are out | 2026-12-30 | chat 2026-12-30 |
+| CNT-6 | "id like closeness to be slightly pushed out and id really like to stop sprawling small connections between large bodies of land (overall look more jigsaw than web)" | Section 2.2; strength open in CNT-D1 | 2026-12-30 | chat 2026-12-30 |
 
 ## 1. What makes the continents
 
@@ -42,14 +45,14 @@ below -0.2 equals an ocean biome at 98.8 % of them.
 
 Real noise of the pack, land and sea only, no rivers. Each picture is 80,000 x 80,000 blocks; the square is a border of 8,000.
 
+### 2.1 First round: size, amount of land, coast shape (not chosen, CNT-5)
+
 | Sheet | Shows |
 |---|---|
 | [continent_grid.png](seed_preview/continent_grid.png) | 5 sizes by 6 amounts of land, seed of the measured world |
 | [continent_grid_seed2.png](seed_preview/continent_grid_seed2.png) | The same with another seed |
 | [continent_grid_calm.png](seed_preview/continent_grid_calm.png) | The same with calmer coasts |
 | [continent_shapes.png](seed_preview/continent_shapes.png) | 4 coast shapes by 5 sizes, at 42 % land |
-
-![Size and closeness](seed_preview/continent_grid.png)
 
 What they show:
 
@@ -71,48 +74,82 @@ kilometers that fit completely inside a border of 8,000, per 80,000 x 80,000 map
 | Size x2, 34 % land, calm | 7,000 | 13,000 | 21 % | 1.5 |
 | Size x3, 42 % land, calm | 11,600 | 15,200 | 53 % | 0.7 |
 
+### 2.2 Second round: today's continents without the thin links (CNT-6)
+
+The seed of the measured world and a second one, 40,000 x 40,000 blocks each.
+
+| Sheet | Shows |
+|---|---|
+| [continent_bodies.png](seed_preview/continent_bodies.png), [second seed](seed_preview/continent_bodies_seed2.png) | Every separate landmass in its own color: today and the settings A, B and C |
+| [continent_links.png](seed_preview/continent_links.png), [second seed](seed_preview/continent_links_seed2.png) | 3 amounts of land by 4 widths of link, in green and blue |
+| [continent_links_what_goes.png](seed_preview/continent_links_what_goes.png) | The land that is cut, marked |
+
+![From web to jigsaw](seed_preview/continent_bodies.png)
+
+A link is a strip of land narrower than the given width that joins two bodies of at least one square kilometer each, which do not meet otherwise within 1,500
+blocks. Only links go; headlands and small islands stay. Averages of 12 seeds; "bodies" are landmasses of at least 20 square kilometers in the map:
+
+| Setting | Map changed | Largest piece of all land | Bodies | Land across | Sea across |
+|---|---|---|---|---|---|
+| Today | | 81 % | 3 | 3,900 | 2,700 |
+| A: 55 % land, links under 800 cut | 3 % | 36 % | 8 | 3,700 | 2,900 |
+| **B: as A, each cut widened by 300 blocks on every side** | 4 % | 36 % | 8 | 3,700 | 2,900 |
+| C: 53 % land, links under 1,000 cut, widened | 7 % | 24 % | 9 | 3,600 | 3,200 |
+
+- Cutting the links does the work: under 800 blocks they are 0.9 % of the map, and without them the largest piece falls from 81 to 42 % with no other change. More sea alone (55 %) only gets to 72 %.
+- Cutting all thin land instead (headlands and islands too) removes 6 % and separates no better.
+
 ## 3. Changing it
 
-Data files in `kubejs/data`, no code:
+In Creative Worldgen, as one step between Minecraft's continent function and Tectonic's curve, so that all users of the number (Tectonic, Terralith's arches and
+islands, biomes) see the same coasts:
 
-- One file, `minecraft:overworld/continents`, holds size and amount of land: the noise read at a smaller scale, then a curve that moves the coastline. All
-  users of the number (Tectonic, Terralith's arches and islands, biomes) read this file, so they stay in step. The curve keeps today's mix of coast,
-  inland and mountains within land, and today's rare ocean islands.
-- `minecraft:noise/continentalness` holds the coast shape.
+1. A small constant lowers the number: 57 -> 55 % land. This alone would need only a data file.
+2. The links need code, because a single place cannot know that it lies on one. The land is worked out on a coarse grid of 50 blocks per region, the links are
+   found in it, and there the number is lowered smoothly to shallow sea. The result per region is kept in memory.
+
+- Each region must come out the same, whichever chunk asks first. Test: the same area generated in two orders.
+- The cost is not known yet; it is measured before anything else, chunk generation with and without.
+- The curve keeps today's mix of coast, inland and mountains, and the rare ocean islands. The bottom of a cut is a shallow strait, not deep sea.
+- Rivers and mountains come from other noises: a mountain range that crossed a link now ends at the strait.
 
 To expect:
 
 - Existing worlds get hard edges where old and new chunks meet. For new worlds only.
-- Mountains and climate zones keep their size. Larger continents hold more of them.
-- More sea means more ocean structures and sea biomes, fewer land structures per map.
+- Biome shares move little: about 3 % of the map turns from land to sea.
 - The biome balancing works from `/dumpclimate` samples. After the change: a new dump, then a restart.
 
 ## 4. The offset for a chosen seed
 
-The whole geography (land, height zones, rivers, temperature, humidity) reads its place through `shift_x` and `shift_z`. Two small data files add a fixed distance there, and the
-chosen place lies at 0, 0. Tried with the measured world moved by -4,500, 10,800: land and sea are the same at 99.6 % of a million points; only the few-block wobble of coasts differs.
+A list in Creative Worldgen's config, shipped with the pack: seed, x, z. A new world whose seed is in the list gets that place at 0, 0. All other seeds stay
+as they are.
 
-- **No cut-off world is needed.** New chunks outside the pregenerated area fit, as long as the two files stay in the pack. That holds for Tectonic and Terralith
-  as well: taking them out breaks a world just the same.
+- **Where:** when the overworld is set up (`RandomState`), the seed is known. The climate noises (land, height zones, rivers, temperature, humidity) then read
+  their place moved by x, z, the wobble of `shift_x` and `shift_z` included, and the link step of section 3 too.
+- **The offset is stored in the world when it is created.** Later edits to the list do not touch existing worlds, and a world made before a seed was listed keeps
+  its terrain. Otherwise an update of the config would tear a running world apart.
+- **No cut-off world is needed.** New chunks fit as long as the mod stays in the pack, as with Tectonic and Terralith.
 - 0, 0 stays the center for the End, world border, Chunky, Distant Horizons and strongholds, so the limit of plan_seed_preview.md 4.2 is gone.
-- Small local detail (exact hills, caves, trees) and structures are not moved but made anew at 0, 0. The preview tool reads the same files, so its pictures show the final result.
-- The distance belongs to one seed. Singleplayer worlds and every other seed are shifted by it too, which nobody notices: any place is as random as 0, 0.
-- With a changed size in section 3, the added distance for the continents is divided by that size.
+- Small local detail (exact hills, caves, trees) and structures are not moved but made anew at 0, 0. The preview tool uses the same list.
 
-The other way, moving finished chunks to new coordinates, would need every chunk, block entity and structure rewritten, and could never grow. Not needed.
+Tried first with data files only (a fixed distance for every seed), moved by -4,500, 10,800: land and sea were the same at 99.6 % of a million points. The other
+0.4 % lie at coasts: Minecraft moves every coast by a few blocks with a wobble noise, and data files cannot move the wobble itself. The code can, so
+nothing differs any more.
 
 ## Order
 
 | Step | What | Who | Built | Run state | Blocker |
 |---|---|---|---|---|---|
-| 1 | Choose size, land and coast from the sheets; finer sheets around the choice | owner, agent | no | not run | CNT-D1 |
-| 2 | Data files; the noise of a loaded game against the preview | agent | no | not run | step 1; free test machine |
-| 3 | New `/dumpclimate`, biome balancing, ocean structures looked at | agent | no | not run | step 2 |
-| 4 | Scan of seeds for a good continent anywhere, then the offset | agent, owner | no | not run | step 3; preview tool |
+| 1 | Choose the strength from the sheets of 2.2 | owner | no | not run | CNT-D1 |
+| 2 | The link step in code, its speed, and the same result in any order; a loaded game against the preview | agent | no | not run | step 1; Creative Worldgen free (other session); free test machine |
+| 3 | Offset list, stored per world; a listed, an unlisted and an old world | agent | no | not run | step 2 |
+| 4 | New `/dumpclimate`, biome balancing | agent | no | not run | step 2 |
+| 5 | Scan of seeds for a good continent anywhere; the chosen one goes into the list | agent, owner | no | not run | steps 3 and 4; preview tool |
 
-Land and sea of an 80,000 x 80,000 map take 0.15 seconds outside the game, so step 4 can go through thousands of seeds before the game measures biomes for the best ones.
+Land and sea of an 80,000 x 80,000 map take 0.15 seconds outside the game, so step 5 can go through thousands of seeds before the game measures biomes for the best ones.
 
 ## Running changes
 
 - 2026-12-30: plan written; sheets drawn with a program outside the repo. The seed in the world dump is rounded: `7379340783510277000` is really
   `7379340783510276805` (`biomes #33`).
+- 2026-12-30: CNT-4 to CNT-6: size and coast shape stay, links are cut, offset as a config list. Second round of sheets (2.2).

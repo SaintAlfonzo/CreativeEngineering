@@ -16,7 +16,7 @@ Row: `performance-and-server #68`. Open decisions: [plan_seed_preview_decisions.
 | SPV-5 | "a second visualization that seperates green/sand/snow/water only" | Every map in two views; section 2.1 | 2026-12-30 | chat 2026-12-30 |
 | SPV-6 | "a seed that is centered on a 'continent' would be a great find, a way to find these specifically is desired if simple" | Seeds and places are ranked by the continent score, section 4.1 (answers SPV-D1) | 2026-12-30 | chat 2026-12-30 |
 | SPV-7 | "world spawns can be moved", "investigate generating a huge preview of a single seed, and finding a place for a good world spawn" | Section 4.2 | 2026-12-30 | chat 2026-12-30 |
-| SPV-8 | "could world coordinates also be shifted for a world seed if needed?" | Section 4.3: possible with data files | 2026-12-30 | chat 2026-12-30 |
+| SPV-8 | "could world coordinates also be shifted for a world seed if needed?" | Section 4.3: planned as a config list | 2026-12-30 | chat 2026-12-30 |
 | SPV-9 | "villages, strongholds, major dungeons and structures should be marked in a future version" | Not in the first version (answers SPV-D2); section 6 | 2026-12-30 | chat 2026-12-30 |
 | SPV-10 | "build me the new visualisations without making any tool changes yet" | Pictures and this plan only | 2026-12-30 | chat 2026-12-30 |
 
@@ -127,7 +127,7 @@ and so on) without an outer limit.
 
 ### 4.3 Shifting the coordinates
 
-Possible with two small data files, no code (found later the same day; an earlier version of this section advised against it). It removes the limit of 4.2: the
+Planned as a list of seeds and offsets in the config (CNT-4; an earlier version of this section advised against shifting). It removes the limit of 4.2: the
 best place may lie anywhere and becomes 0, 0. How, what it costs and what was tried: [plan_continents.md](plan_continents.md) section 4. The scan then
 searches a wide map per seed. Land and sea alone need no game (0.15 seconds for 80,000 x 80,000 blocks), so continents are searched first, and
 `/cdevseed` measures biomes and heights only for the best places.
@@ -168,4 +168,4 @@ and all dimensions. How much faster the rough height is, only a run can tell. If
 
 - 2026-12-30: plan and pictures made from the dump of 2026-12-01 (seed 7379340783510277000).
 - 2026-12-30: SPV-4 to SPV-10 recorded: larger radius, four-color view, continent score, moving spawn, coordinate shift. Three pictures added.
-- 2026-12-30: 4.3 rewritten: the shift needs data files only. Continent sheets and their plan: [plan_continents.md](plan_continents.md).
+- 2026-12-30: 4.3 rewritten: the shift is planned. Continent sheets and their plan: [plan_continents.md](plan_continents.md).
