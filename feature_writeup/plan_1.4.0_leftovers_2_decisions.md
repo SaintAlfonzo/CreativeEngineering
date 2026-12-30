@@ -14,7 +14,7 @@ No open questions (2026-12-30). This file stays for reuse.
 Say so to change one:
 
 - **AD1** (M7): lightning, potion and magic damage, wither and dragon breath are not lowered by cold (that group was not picked),
-  and neither is any environment damage (suffocation, cramming, cactus, berry bushes, drying out, freezing, the void). Other
+  and neither is any environment damage (suffocation, cramming, berry bushes, drying out, freezing, the void). Cactus is lowered (M15). Other
   mods' damage is lowered only if it is an attack, projectile or explosion.
 - **AD2** (`cooking-recipes #4`): the other empty-tag recipes (the Item Vault stonecut and 3 placeholders) are removed.
 - **AD3** (`tooltips #45`): the note in [loading_tips.md](investigations_1.4.0/loading_tips.md) stops at "each"; the view is

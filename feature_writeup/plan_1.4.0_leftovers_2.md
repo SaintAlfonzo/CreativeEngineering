@@ -30,6 +30,7 @@ All 2026-12-30, owner, in the coordinator session (AskUserQuestion).
 | M12 | Bugs: "Quiver contents, Engineering tools, DH memory crash" | All three in |
 | M13 | Testing: "Faulted and skipped, Close passed rows" | Both in. The hand-play checklist is not |
 | M14 | Older rows: "Small fixes, food builts moves to food additions, textures does too" | Small fixes in; the food builds and the named textures move to `food_additions` |
+| M15 | "cactus damage is lowered by cold" (chat) | Cactus damage joins the whitelist of M7 |
 
 ## Order
 
