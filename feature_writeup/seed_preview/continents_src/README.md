@@ -23,6 +23,7 @@ Not a maintained tool; they ran in a scratch folder, and the paths in `lib.py` n
 | `bigger.py`, `merge.py` | Larger landmasses in the same places, and the check that none join |
 | `grounds.py`, `routebig.py` | The four new seeds (`../rivers_seed_*.png`) |
 | `routewide.py`, `contours.py` | The wide maps (`../wide_seed_*.png`), one landmass at a time; the lines of the mountain chains |
+| `fine.py`, `finepic.py` | One seed in detail (`../seed_19_*.png`): one point per 10 blocks, then the continent sizes, biome colors and detailed map |
 | `oceans.py` | Ocean biome shares of the 16 seeds, new and today |
 | `feat.py` | The feature mode trial (`../feature_mode_trial.png`) |
 

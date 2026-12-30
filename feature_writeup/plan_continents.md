@@ -256,6 +256,23 @@ The same maps in biome colors, without and with the lines (asked for by the owne
 - Rivers and lakes are worked out landmass by landmass, as planned for the game (`routewide.py`), so inside the border they differ from the single pictures of section 7.
 - Landmasses and largest are counted on the 72,000 x 72,000 blocks worked out; a landmass at the edge is counted with the part inside.
 
+### 2.10 One seed in detail
+
+Asked for by the owner, 2026-12-30: continent sizes, biome colors and a detailed map of one seed, 15,000 blocks out from 0, 0, with the border at 10,000. Seed 19
+(4545735129411331521), chosen because 0, 0 lies on its largest continent.
+
+| Picture | What it shows |
+|---|---|
+| [seed_19_continent_sizes.png](seed_preview/seed_19_continent_sizes.png) | Every landmass from 20 square kilometers in its own color, with its whole size and the part inside the border |
+| [seed_19_biomes.png](seed_preview/seed_19_biomes.png) | Biome colors with relief |
+| [seed_19_detailed.png](seed_preview/seed_19_detailed.png) | Heights, mountain chains, highest points, rivers, lakes, ponds, valleys, plateaus and dune areas |
+
+- One point per 10 blocks (`fine.py`), against 50 on the wide maps. Both agree: the same biome at every shared point, heights apart by 0.6 blocks (median).
+- Inside the border: 55 % land, 34 % of the sea deep. The largest continent has 382 square kilometers, 164 of them inside. 57 islands together have 26.
+- Rivers, lakes and ponds are those of the wide map in 2.9.
+- Dune areas are drawn from 0.25 square kilometers. In the whole picture only steep dunes reach that (0.9 square kilometers, none inside the border), so the larger
+  share for the two dune biomes (CNT-23) is needed.
+
 ## 3. Changing it
 
 In Creative Worldgen, as one step between Minecraft's continent function and Tectonic's curve, so that all users of the number (Tectonic, Terralith's arches and
