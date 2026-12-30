@@ -44,6 +44,7 @@ All 2026-12-30, owner, in the coordinator session (AskUserQuestion).
 | M26 | Kept 1.4.0 rows: "should be noted already" | They stay on their TODO rows as `1.4.0`; not added as plan steps |
 | M27 | "pin seasoning icons to 1.4.0 release, at least for the existing built seasonings", then "grilled and the seasonings already from bbq delight should get icons, pin the rest to food additions"; "Salt shape, item colors" | Amends M24: grilled, cumin, pepper, chili, honey mustard, buffalo and barbeque stay on and get icons before 1.4.0 ships (`food/seasoning #20`). Ghost pepper, ice, chorus, glowing, blazing and relish move to `food_additions`, switched off until then. [Previews](../test_captures/judgement/decisions_2026-12-30/seasoning_icons.png), not approved yet |
 | M28 | "swap grilled and pepper, keep all flavor icons on top left for now" | Seven icons installed with pepper and grilled colors swapped; all 12 flavor overlays and the salted overlay moved top left (`seasoning #41`). Jars not built. [Installed](../test_captures/judgement/decisions_2026-12-30/seasoning_icons_installed.png) |
+| M29 | "approved, dont build but add to the plan" (the flavor icon grid) | The 13 icons are approved. [Grid](../test_captures/judgement/decisions_2026-12-30/seasoning_icons_grid.png). The jar builds for the new textures are a step of this plan |
 
 ## Order
 
@@ -55,7 +56,8 @@ All 2026-12-30, owner, in the coordinator session (AskUserQuestion).
 | 4 Tips | `tooltips #45` (M11): notes at the top of and inside [loading_tips.md](investigations_1.4.0/loading_tips.md), side-by-side view (item tips joined onto loading tips, several per loading tip where they match), book generated again; show the owner a shot of the view before writing tests | agent | no | not run | AD3 |
 | 5 Small fixes | `blocks/flower-pots #10`, `items/storage-and-item-loss #5` | agent / owner | no | not run | none |
 | 6 Investigation | `performance-and-server #66` | agent | no | not run | none |
-| 7 Testing | `generators-and-tests #89`: tests of steps 1 to 6 and the faulted and skipped rows `CQ-FF-04`, `SQ-PTH-31`, `CQ-FTW-01`, `FBB-36`, `CQ-CMP-98`, `SQ-TP-17` (rewrite, two clients) | agent | no | not run | steps 1 to 6 |
+| 6b Build the textures (M19, M21, M23, M27 to M29) | Build and install `creativeDelight` (seasoning icons: `food/seasoning #20`, `seasoning #41`), `creativeBrewing` (`texture-tooling #15`) and `creativeEquipment` (echo tools: `textures/tools #2`); may go with the builds of steps 1 and 2 | agent | no | not run | none |
+| 7 Testing | `generators-and-tests #89`: tests of steps 1 to 6b and the faulted and skipped rows `CQ-FF-04`, `SQ-PTH-31`, `CQ-FTW-01`, `FBB-36`, `CQ-CMP-98`, `SQ-TP-17` (rewrite, two clients) | agent | no | not run | steps 1 to 6 |
 | 8 Row close | `process #20`: rows marked Testing whose listed tiers all carry `+` (92 in `1.4.0+` on 2026-12-30): check each, set Complete | `doc-pass` | no | - | none |
 
 ## Running changes
