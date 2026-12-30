@@ -1,0 +1,171 @@
+biome,color,from
+ae2:spatial_storage,#526b41,grass tint
+biomesoplenty:visceral_heap,#6e6a31,grass tint
+blueprint:original_source_marker,#526b41,grass tint
+frostbittenbackport:ice_caves,#e8efee,snow
+minecraft:badlands,#a5602c,red sand
+minecraft:bamboo_jungle,#1b6a06,leaf tint
+minecraft:basalt_deltas,#545453,stone: basalt
+minecraft:beach,#d0c79a,sand
+minecraft:birch_forest,#3d6025,leaf tint
+minecraft:cold_ocean,#3a53cb,water tint
+minecraft:crimson_forest,#625d18,leaf tint
+minecraft:dark_forest,#32621b,leaf tint
+minecraft:deep_cold_ocean,#263685,water tint
+minecraft:deep_dark,#546d33,grass tint
+minecraft:deep_frozen_ocean,#4f5eb0,"water tint, frozen"
+minecraft:deep_lukewarm_ocean,#2b6b96,water tint
+minecraft:deep_ocean,#27498d,water tint
+minecraft:deep_warm_ocean,#2a8494,water tint
+minecraft:desert,#d2c79a,sand
+minecraft:dripstone_caves,#797c75,stone
+minecraft:end_barrens,#526b41,grass tint
+minecraft:end_highlands,#526b41,grass tint
+minecraft:end_midlands,#526b41,grass tint
+minecraft:eroded_badlands,#a5602c,red sand
+minecraft:flower_forest,#32621b,leaf tint
+minecraft:forest,#32621b,leaf tint
+minecraft:frozen_ocean,#728ae8,water tint + ice
+minecraft:frozen_peaks,#e8efee,snow
+minecraft:frozen_river,#728ae8,water tint + ice
+minecraft:grove,#cedad6,snow
+minecraft:ice_spikes,#e8efee,snow
+minecraft:jagged_peaks,#e8efee,snow
+minecraft:jungle,#1b6a06,leaf tint
+minecraft:lukewarm_ocean,#42a4e6,water tint
+minecraft:lush_caves,#526b41,grass tint
+minecraft:mangrove_swamp,#506416,leaf tint
+minecraft:meadow,#4c6c3f,grass tint
+minecraft:mushroom_fields,#6f6365,mycelium
+minecraft:nether_wastes,#6e6a31,grass tint
+minecraft:ocean,#3c70d9,water tint
+minecraft:old_growth_birch_forest,#3d6025,leaf tint
+minecraft:old_growth_pine_taiga,#3b5d36,leaf tint
+minecraft:old_growth_spruce_taiga,#3b5d39,leaf tint
+minecraft:plains,#546d33,grass tint
+minecraft:river,#3c70d9,water tint
+minecraft:savanna,#6e6a31,grass tint
+minecraft:savanna_plateau,#6e6a31,grass tint
+minecraft:small_end_islands,#526b41,grass tint
+minecraft:snowy_beach,#e8efed,snow
+minecraft:snowy_plains,#e8efee,snow
+minecraft:snowy_slopes,#e8efee,snow
+minecraft:snowy_taiga,#cedad6,snow
+minecraft:soul_sand_valley,#6e6a31,grass tint
+minecraft:sparse_jungle,#236808,leaf tint
+minecraft:stony_peaks,#797c74,stone
+minecraft:stony_shore,#797b76,stone
+minecraft:sunflower_plains,#546d33,grass tint
+minecraft:swamp,#3c3f20,leaf tint
+minecraft:taiga,#3b5d39,leaf tint
+minecraft:the_end,#526b41,grass tint
+minecraft:the_void,#526b41,grass tint
+minecraft:warm_ocean,#40cae2,water tint
+minecraft:warped_forest,#625d18,leaf tint
+minecraft:windswept_forest,#3e5c3d,leaf tint
+minecraft:windswept_gravelly_hills,#7f7d7a,stone: gravel
+minecraft:windswept_hills,#787b78,stone
+minecraft:windswept_savanna,#6e6a31,grass tint
+minecraft:wooded_badlands,#a5602c,red sand
+nullscape:crystal_peaks,#787b76,stone
+nullscape:shadowlands,#6e6a31,grass tint
+nullscape:void_barrens,#526b41,grass tint
+quark:glimmering_weald,#546d33,grass tint
+terralith:alpha_islands,#669347,grass tint
+terralith:alpha_islands_winter,#eaf4ec,snow
+terralith:alpine_grove,#cedad6,snow
+terralith:alpine_highlands,#586945,grass tint
+terralith:amethyst_canyon,#417b4c,grass tint
+terralith:amethyst_rainforest,#715e90,leaf tint
+terralith:ancient_sands,#d2c79a,sand
+terralith:arid_highlands,#676b2f,grass tint
+terralith:ashen_savanna,#6f6c63,grass tint
+terralith:basalt_cliffs,#515454,stone: basalt
+terralith:birch_taiga,#89661f,leaf tint
+terralith:blooming_plateau,#4c6c3f,grass tint
+terralith:blooming_valley,#466f34,grass tint
+terralith:brushland,#616c2d,grass tint
+terralith:bryce_canyon,#a5602c,red sand
+terralith:caldera,#545556,stone: basalt
+terralith:cave/andesite_caves,#596e2b,grass tint
+terralith:cave/crystal_caves,#596e2b,grass tint
+terralith:cave/deep_caves,#576b3e,grass tint
+terralith:cave/desert_caves,#d0c79a,sand
+terralith:cave/diorite_caves,#596e2b,grass tint
+terralith:cave/frostfire_caves,#546d33,grass tint
+terralith:cave/fungal_caves,#596e2b,grass tint
+terralith:cave/granite_caves,#8f6852,stone: granite
+terralith:cave/ice_caves,#596e2b,grass tint
+terralith:cave/infested_caves,#596e2b,grass tint
+terralith:cave/mantle_caves,#6e6a31,grass tint
+terralith:cave/thermal_caves,#546d33,grass tint
+terralith:cave/tuff_caves,#596e2b,grass tint
+terralith:cave/underground_jungle,#3a4214,leaf tint
+terralith:cloud_forest,#5d6e58,leaf tint
+terralith:cold_shrubland,#e9ecea,snow
+terralith:desert_canyon,#d2c79a,sand
+terralith:desert_oasis,#aeb07c,sand
+terralith:desert_spires,#cfc799,sand
+terralith:emerald_peaks,#e6ecef,snow
+terralith:forested_highlands,#852f29,leaf tint
+terralith:fractured_savanna,#6e6a31,grass tint
+terralith:frozen_cliffs,#e8efee,snow
+terralith:glacial_chasm,#e8efee,snow
+terralith:granite_cliffs,#8f6754,stone: granite
+terralith:gravel_beach,#7f7e77,stone: gravel
+terralith:gravel_desert,#e8efed,snow
+terralith:haze_mountain,#7a7a78,stone
+terralith:highlands,#536a47,grass tint
+terralith:hot_shrubland,#71653c,grass tint
+terralith:ice_marsh,#e6ebe8,snow
+terralith:jungle_mountains,#406603,leaf tint
+terralith:lavender_forest,#716790,leaf tint
+terralith:lavender_valley,#5a826d,grass tint
+terralith:lush_desert,#c0af81,sand
+terralith:lush_valley,#415f47,grass tint
+terralith:mirage_isles,#186773,grass tint
+terralith:moonlight_grove,#467154,leaf tint
+terralith:moonlight_valley,#5b6782,grass tint
+terralith:mountain_steppe,#526a46,grass tint
+terralith:orchid_swamp,#345028,leaf tint
+terralith:painted_mountains,#797c74,stone
+terralith:red_oasis,#a3652a,red sand
+terralith:rocky_jungle,#406603,leaf tint
+terralith:rocky_mountains,#787b77,stone
+terralith:rocky_shrubland,#e9ecea,snow
+terralith:sakura_grove,#904f63,leaf tint
+terralith:sakura_valley,#46784d,grass tint
+terralith:sandstone_valley,#cfc799,sand
+terralith:savanna_badlands,#a9652c,red sand
+terralith:savanna_slopes,#6e6a31,grass tint
+terralith:scarlet_mountains,#e8e6e7,snow
+terralith:shield,#89661f,leaf tint
+terralith:shield_clearing,#586948,grass tint
+terralith:shrubland,#65583c,grass tint
+terralith:siberian_grove,#dfd7ce,snow
+terralith:siberian_taiga,#854b24,leaf tint
+terralith:skylands,#7d6212,grass tint
+terralith:skylands_autumn,#7d6212,grass tint
+terralith:skylands_spring,#5a856f,grass tint
+terralith:skylands_summer,#4f802d,grass tint
+terralith:skylands_winter,#3c4c65,grass tint
+terralith:snowy_badlands,#e8efee,snow
+terralith:snowy_maple_forest,#e0d1cf,snow
+terralith:snowy_shield,#e0ddcd,snow
+terralith:steppe,#586948,grass tint
+terralith:stony_spires,#797b75,stone
+terralith:temperate_highlands,#5f6c32,grass tint
+terralith:tropical_jungle,#66852c,leaf tint
+terralith:valley_clearing,#586948,grass tint
+terralith:volcanic_crater,#545458,stone: basalt
+terralith:volcanic_peaks,#545458,stone: basalt
+terralith:warm_river,#71d5eb,water tint
+terralith:warped_mesa,#a96438,red sand
+terralith:white_cliffs,#d2d5ce,stone: calcite
+terralith:white_mesa,#a5602c,red sand
+terralith:windswept_spires,#787b78,stone
+terralith:wintry_forest,#cedad6,snow
+terralith:wintry_lowlands,#e8efee,snow
+terralith:yellowstone,#727857,grass tint
+terralith:yosemite_cliffs,#787b77,stone
+terralith:yosemite_lowlands,#334c29,grass tint

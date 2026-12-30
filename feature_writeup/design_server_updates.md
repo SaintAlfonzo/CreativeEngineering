@@ -196,7 +196,8 @@ with the game's start command after it. Everything of its own is in `updater/`:
   changed it.
 - World backups: `world.backups.every`, `.keep` and `.space` are written into `config/simplebackups-common.toml` before each
   start. An empty one leaves that file's value. The server gets this file in `config/`, not `pack_config/`, or
-  Creative Common would put the pack's values back.
+  Creative Common would put the pack's values back. Starting values: every 2 hours, the newest 10, 80 GB. The server has at least 100 GB
+  for backups (R92); the rest is for the copies made before updates.
 - Memory: `memory=` in the settings, or an `-Xmx` line in `user_jvm_args.txt`. With neither the game is not started. Other Java
   options are the owner's, in `user_jvm_args.txt`; no update touches it.
 - The newest 3 recordings in `perf/exit/` stay.

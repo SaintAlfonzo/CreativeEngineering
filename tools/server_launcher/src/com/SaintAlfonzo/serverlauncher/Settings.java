@@ -61,7 +61,7 @@ record Settings(
 			# space they may take; the oldest go first, whichever limit comes first. Empty: what config/simplebackups-common.toml says.
 			world.backups.every=2h
 			world.backups.keep=10
-			world.backups.space=25 GB
+			world.backups.space=80 GB
 
 			# This many crashes within this time leave the server stopped.
 			crash.limit=3

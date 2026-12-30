@@ -12,11 +12,16 @@ Rows: `python3 tools/todo.py find --plan plan_server_world.md --open`. Open deci
 
 | # | Item (owner's words) | Ruling | Date | Source |
 |---|---|---|---|---|
-| SW-1 | "dh needs a server pregen and optimization evaluation, checking how different lod/servergen/distance/curve/misc options affect player performance" | Section 2 | 2026-12-30 | chat 2026-12-30 |
-| SW-2 | "evaluate using false player data 'sinks' that the server can spend power on and send data to to test its scalability" | Section 3 | 2026-12-30 | chat 2026-12-30 |
-| SW-3 | "chunky will be used once on the real server, with a set of several dimensions generated as identical overworld terrain that chunky will run on sequentially to get a seed picking option" | Section 4 | 2026-12-30 | chat 2026-12-30 |
-| SW-4 | "then the chosen seed will be pregened until chosen world border, and chunky removed" | Section 5 | 2026-12-30 | chat 2026-12-30 |
-| SW-5 | "investigate developing a light tool to generate previews of seed biome/height generation for the packs tweaks and mods" | Section 6; built when the owner says so | 2026-12-30 | chat 2026-12-30 |
+| SWR-1 | "dh needs a server pregen and optimization evaluation, checking how different lod/servergen/distance/curve/misc options affect player performance" | Section 2 | 2026-12-30 | chat 2026-12-30 |
+| SWR-2 | "evaluate using false player data 'sinks' that the server can spend power on and send data to to test its scalability" | Section 3 | 2026-12-30 | chat 2026-12-30 |
+| SWR-3 | "chunky will be used once on the real server, with a set of several dimensions generated as identical overworld terrain that chunky will run on sequentially to get a seed picking option" | Section 4 | 2026-12-30 | chat 2026-12-30 |
+| SWR-4 | "then the chosen seed will be pregened until chosen world border, and chunky removed" | Section 5 | 2026-12-30 | chat 2026-12-30 |
+| SWR-5 | "investigate developing a light tool to generate previews of seed biome/height generation for the packs tweaks and mods" | Section 6; built when the owner says so | 2026-12-30 | chat 2026-12-30 |
+| SWR-6 | "dh will need to be patched to send terain even if not generating. players get the pregened distant terrain" | A patch in Creative Compat, section 1.1; the generator stays off (answers SWR-D1) | 2026-12-30 | chat 2026-12-30 |
+| SWR-7 | "5k is a good radius" | World border 5,000 blocks from the center (answers SWR-D2) | 2026-12-30 | chat 2026-12-30 |
+| SWR-8 | "16 dimensions at 2k will be generated, if the seed visualizer can find that many" | Up to 16 trial dimensions, 2,000 blocks from the center (answers SWR-D3) | 2026-12-30 | chat 2026-12-30 |
+| SWR-9 | "server assume at least 100gigs will be availible for backups" | Whole-world backups stay; space in the pipeline plan, R92 (answers SWR-D4) | 2026-12-30 | chat 2026-12-30 |
+| SWR-10 | "build a plan to build the tool*", "and give me a visualization" | [plan_seed_preview.md](plan_seed_preview.md), with pictures | 2026-12-30 | chat 2026-12-30 |
 
 ## 1. Pregenerated distant terrain does not reach players with today's settings
 
@@ -29,10 +34,27 @@ server, and `synchronizeOnLoad = false`. Found:
 - `synchronizeOnLoad` does not replace that: it only refreshes sections the player already has
   (`RemoteFullDataSourceProvider.get` asks only when it knows a date for the section).
 
-So after a pregeneration with the generator put back to off, as [RUNBOOK.md](../deploy/RUNBOOK.md) section 7 said, players would see
-distant terrain only where they have been. What fits instead: leave the generator on and limit it to the pregenerated area with
-`generationCenterChunkX`, `generationCenterChunkZ` and `generationMaxChunkRadius`. The server then answers from its store, refuses everything
-outside, and has nothing left to generate. That changes an earlier ruling (generator off), so it is SW-D1.
+So after a pregeneration with the generator put back to off, players would see distant terrain only where they have been.
+
+### 1.1 The patch (SWR-6)
+
+Creative Compat, dedicated servers only, active while `serverGeneration = false`; own switch `[distant_horizons] sendStoredTerrain` (on). Players need no
+new file: their game asks as soon as the server says that it may.
+
+| Place in Distant Horizons | Today with the generator off | With the patch |
+|---|---|---|
+| `ServerPlayerState.sendConfigMessage` | tells the player "generator off", so the game never asks | tells the player "full chunks only"; the server's own setting stays off |
+| `FullDataSourceRequestHandler.queueWorldGenForRequestMessage` | refuses every request | takes it |
+| `FullDataSourceRequestHandler.tryFulfillDataSourceRequestGroup` | would hand missing terrain to the generator and, without one, never answer | sends what is stored; for a section with nothing stored it answers "rejected" at once |
+| `generationMaxChunkRadius` and center | 0, no limit | 313 chunks around the center (5,000 blocks), so games do not ask beyond the border |
+
+- "Full chunks only" makes the server split large requests into 64 x 64 block sections. A 64-chunk view is about 1,000 sections: at the shipped
+  20 requests a second at least 50 seconds, longer when 200 KB/s is the tighter limit. The stand-in players of section 3 measure it.
+- To check: whether a game asks again and again for a rejected section, since it writes a log line each time. If so, the patch remembers
+  rejected sections per player for ten minutes.
+- To check: sections at the border that are only partly stored.
+- Test: a server with a small pregenerated area and the generator off. A new player gets the whole area, the server generates no chunk, and without
+  the patch the same player gets nothing.
 
 ## 2. Distant Horizons options
 
@@ -40,7 +62,7 @@ outside, and has nothing left to generate. That changes an earlier ruling (gener
 
 | Option | Pack | Try | What it decides |
 |---|---|---|---|
-| Generator on, limited to the border | off | on | whether players get pregenerated terrain at all (section 1) |
+| Stored terrain is sent (patch, 1.1) | no | yes | whether players get pregenerated terrain at all |
 | `maxGenerationRequestDistance` | 256 chunks | 64, 128, 256 | how far out players may ask; the lower of the two sides' values counts |
 | `generationRequestRateLimit` | 20 a second | 10, 20, 50 | requests per player, also how many wait in the server's queue |
 | `playerBandwidthLimit` | 200 KB/s | 200, 500, 1000 | how fast a new player's view fills |
@@ -88,16 +110,20 @@ options; the last series runs on the real server before it opens.
 ## 4. Picking a seed
 
 Found: in 1.19.2 all dimensions share the world's seed, but the terrain, structure and decoration code asks the dimension for it
-(`ServerLevel.getSeed`). So one small hook that gives named dimensions their own seed is enough. Chunky starts a task per dimension at
+(`ServerLevel.getSeed`). So one small hook gives named dimensions their own seed. One mod needs a second one: Blueprint wraps each
+dimension's biome source at server start and gives it the world's seed (`ModdedBiomeSlicesManager`). Chunky starts a task per dimension at
 once and has an interface that reports the end of each, so a command can run them one after another.
 
 | Step | What | Who |
 |---|---|---|
-| 1 | Preview many seeds with the tool from section 6 and choose a few | owner |
-| 2 | A trial world with `creativedevtools:seed_1` to `seed_n`: copies of the finished overworld, each with a chosen seed | agent builds |
-| 3 | `/cdevseed pregen <radius>`: Chunky goes through them in turn; progress in the console | owner starts it |
+| 1 | Preview many seeds with the tool from section 6 and choose up to 16 | owner |
+| 2 | A trial world with `creativedevtools:seed_1` to `seed_n`: up to 16 copies of the finished overworld, each with a chosen seed | agent builds |
+| 3 | `/cdevseed pregen 2000`: Chunky goes through them in turn; progress in the console | owner starts it |
 | 4 | Fly around in them, `/execute in creativedevtools:seed_2 run tp ...`; choose | owner |
 
+- 16 dimensions of 62,500 chunks are 1 million chunks: about 28 hours at the laptop's speed and 6 GB. The run survives a restart, and
+  seeds can be judged as soon as their own dimension is done.
+- All 16 are loaded worlds: only the one being generated and the one the owner is in may keep chunks loaded.
 - Each copy needs its own generator object, because it remembers where strongholds go.
 - The biome borders' small-scale jitter uses a second number made from the seed; the hook has to cover it, or the trial differs from the final
   world by a few blocks at biome borders. Check: the same seed as copy and as real overworld must give equal chunks.
@@ -116,49 +142,32 @@ only, without DH's own files:
 |---|---|---|---|
 | 1,000 | 15,600 | 26 min | 0.1 GB |
 | 2,000 | 62,500 | 1.7 h | 0.4 GB |
-| 5,000 | 390,600 | 11 h | 2.4 GB |
+| **5,000 (chosen)** | 390,600 | 11 h | 2.4 GB |
 | 10,000 | 1,562,500 | 43 h | 9.4 GB |
 
 - The first trial dimension gives the real server's own numbers; the table is redone with them.
-- Simple Backups copies the whole world each time (`onlyModified = false`), and the launcher does so before every update. At 10,000
-  blocks two copies already fill most of the 25 GB limit. SW-D4.
+- Simple Backups copies the whole world each time (`onlyModified = false`), and the launcher does so before every update. Ten copies at 5,000
+  blocks are about 25 GB plus Distant Horizons' files, within the 80 GB of R92.
 - `max-tick-time=-1` during the run; the launcher's `hang` limit has to be raised for it too.
 
 ## 6. Seed preview tool
 
-**Possible, and small.** For any seed the running game can build the terrain functions without making a world
-(`RandomState.create(settings, noises, seed)`) and ask them for biome and height at single points. The pack's biome tuning, Terralith,
-Tectonic, Biomes O' Plenty and our own biomes are all in the biome source by then, so the map shows what the pack would generate.
-
-| | |
-|---|---|
-| Where | Creative Devtools, `/cdevseed map <seed> [radius] [step]` and `/cdevseed scan <count> [radius]`; on a server console or in singleplayer |
-| Result | One picture per seed: biome colors shaded by height, sea, spawn point, scale. `scan` adds a contact sheet and a CSV: share of each biome, ocean share, height range, distance to chosen biomes |
-| Work | On background threads, without generating a chunk |
-| Height | The game's rough surface estimate (`initialDensityWithoutJaggedness`), checked against the exact column height at sample points |
-| Structures | Villages and the like can be marked later: Creative Worldgen's `/cwglocate` prediction already takes a seed |
-| Not shown | Caves, trees, exact cliffs |
-
-Speed is unknown until a first build. For comparison, `/dumpclimate` needs about 4.5 minutes for 20,000 columns, but reads every height
-level on one thread. The map needs one level: 8,000 x 8,000 blocks at one point per 16 blocks is 250,000 points. Target: under 20 seconds a seed. If it
-misses that, `scan` uses one point per 64 blocks.
-
-Check: the map's biome and height against a real generated area of the same seed, at 1,000 random points.
-
-An outside tool (Chunkbase, Cubiomes) does not work: they know vanilla's biomes only.
+Own plan: [plan_seed_preview.md](plan_seed_preview.md).
 
 ## Order
 
 | Step | Rows | Who | Built | Run state | Blocker |
 |---|---|---|---|---|---|
-| 1 | `performance-and-server #68`: preview tool | agent | no | not run | the owner's go; the other session's use of the shared jars |
+| 1 | `performance-and-server #68`: preview tool | agent | no | not run | the owner's go ([plan_seed_preview.md](plan_seed_preview.md)) |
+| 1b | `performance-and-server #74`: Distant Horizons patch | agent | no | not run | the owner's go; the other session's use of Creative Compat |
 | 2 | `performance-and-server #69`: trial dimensions, seed hook, Chunky in turn | agent | no | not run | step 1 |
 | 3 | `performance-and-server #70`: stand-ins that take data | agent | no | not run | the owner's go |
-| 4 | `performance-and-server #71`: DH server options with stand-ins | agent | no | not run | step 3, SW-D1, free test machine |
+| 4 | `performance-and-server #71`: DH server options with stand-ins | agent | no | not run | steps 1b and 3, free test machine |
 | 5 | `performance-and-server #72`: DH player options in one start | agent, owner judges the look | no | not run | free test machine |
 | 6 | `performance-and-server #69`: seeds chosen, trial on the real server | owner | no | not run | steps 1, 2 |
-| 7 | `performance-and-server #73`: final world, pregeneration, Chunky removed | owner, agent | no | not run | steps 4 to 6, SW-D1 to SW-D4 |
+| 7 | `performance-and-server #73`: final world, pregeneration, Chunky removed | owner, agent | no | not run | steps 1b, 4 to 6 |
 
 ## Running changes
 
-- 2026-12-30: plan written from the owner's message and a reading of the three mods' code; RUNBOOK section 7 points at SW-D1.
+- 2026-12-30: plan written from the owner's message and a reading of the three mods' code; RUNBOOK section 7 points at SWR-D1.
+- 2026-12-30: SWR-D1 to SWR-D4 answered (SWR-6 to SWR-9); patch designed (1.1); Blueprint's own copy of the seed found (section 4); tool moved to its own plan.

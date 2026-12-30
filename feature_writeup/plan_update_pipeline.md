@@ -524,6 +524,7 @@ whose proxy may drop login messages.
 | R89 | "set simple backups freq and storage count as update knobs, these will be tuned soon on the real server" | `world.backups.every`, `world.backups.keep` and `world.backups.space` in the launcher's settings, with the pack's values as the start | 2026-12-30 | chat 2026-12-30 |
 | R90 | "dh needs a server pregen and optimization evaluation"; "chunky will be used once on the real server [...] and chunky removed"; "investigate developing a light tool to generate previews of seed biome/height generation" | Own plan: [plan_server_world.md](plan_server_world.md). Distant Horizons stays on the server; Chunky leaves the pack after the one use | 2026-12-30 | chat 2026-12-30 |
 | R91 | "world edit is enabled" | WorldEdit stays on the server | 2026-12-30 | chat 2026-12-30 |
+| R92 | "server assume at least 100gigs will be availible for backups" | `world.backups.space` starts at 80 GB, the other 20 GB are for update backups; whole copies stay (answers SWR-D4) | 2026-12-30 | chat 2026-12-30 |
 
 ## Order
 
