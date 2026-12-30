@@ -66,6 +66,9 @@ if (global.CD) global.CD.genPut('food_types', 'minecraft', {
   "golden/enchanted": [
    "enchanted_golden_apple"
   ],
+  "ingredient": [
+   "fermented_spider_eye"
+  ],
   "hazard": [
    "poisonous_potato",
    "pufferfish",
