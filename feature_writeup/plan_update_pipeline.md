@@ -369,7 +369,7 @@ left -> bottom left.
 ## Server updates (designed, not built)
 
 [design_server_updates.md](design_server_updates.md): a launcher outside the game updates the server from the same signed
-site, backs up first and goes back by itself; a command and a load guard in Creative Common. Open: D44, D45, D48, D50 in
+site, backs up first and goes back by itself; a command and a load guard in Creative Common. Open: D50 in
 [plan_update_pipeline_decisions.md](plan_update_pipeline_decisions.md). Until it is built, updates are copied by hand and
 applied with `apply.sh server <folder>` ([deploy.md](deploy.md)).
 
@@ -508,6 +508,9 @@ whose proxy may drop login messages.
 | R74 | D46 "load lowering should only be worked on after live server testing with simulated loads can determine what near crashes and failure states look like" | Load guard pinned (`releases #16`) | 2026-12-29 | chat 2026-12-29 |
 | R75 | D47 "investigate selectively kicking players that are causing high load during high server load times ... and to identify anomolies in loads by players ... also pinned until simulated loads on real server" | Load per player and selective kick: investigation pinned (`releases #17`) | 2026-12-29 | chat 2026-12-29 |
 | R76 | D49 "browser only server updates are dropped in manually" | The check names the file; the owner puts it on the server | 2026-12-29 | chat 2026-12-29 |
+| R77 | D44 "rec" | Updates carry the AutoModpack jar; its settings, whitelist and online mode are left alone, except the pack address | 2026-12-29 | chat 2026-12-29 |
+| R78 | D45 "rec" | A scheduled check installs by itself: warn players, count down 10 minutes, update | 2026-12-29 | chat 2026-12-29 |
+| R79 | D48 "rec" | Update backups: the newest 5 and everything under 30 days, in their own folder | 2026-12-29 | chat 2026-12-29 |
 
 ## Order
 
@@ -529,6 +532,7 @@ whose proxy may drop login messages.
 
 ## Running changes
 
+- 2026-12-29: D44, D45, D48 answered (R77 to R79); D50 got a one-address option.
 - 2026-12-29: D41 to D43, D46, D47, D49 answered (R71 to R76), D50 opened. Offline check added: a game follows the address
   the server names, back to an older signed version too (publish test 55/55).
 - 2026-12-29: keybind work removed (R62), test site republished without it; server updates investigated and designed

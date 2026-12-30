@@ -2,7 +2,7 @@
 # Server updates, restarts and load guard (2026-12-29)
 
 **Type:** design doc ([layout.md](todo/layout.md) type d). Nothing here is built. Parent plan:
-[plan_update_pipeline.md](plan_update_pipeline.md) (rulings R62 to R76); open questions:
+[plan_update_pipeline.md](plan_update_pipeline.md) (rulings R62 to R79); open questions:
 [plan_update_pipeline_decisions.md](plan_update_pipeline_decisions.md). Row: `releases #15`.
 
 ## 1. Goal (owner, 2026-12-29)
@@ -111,8 +111,8 @@ switching that version means changing the site, and that is what needed a token.
 `/serverpack` for the console and permission level 4: `check`, `update [now|minutes]`, `cancel`, `rollback`,
 `restart [minutes]`, `status`, `world list`, `world restore`. It writes a request file that the launcher reads; without the launcher it says so.
 
-One settings file for the launcher: check times, restart times, warning times, what a scheduled check may do (D45), backup
-limits (D48). Three crashes within 30 minutes outside an update leave the server stopped.
+One settings file for the launcher: check times, restart times, warning times, what a scheduled check may do (default: install, R78), backup
+limits (R79). Three crashes within 30 minutes outside an update leave the server stopped.
 
 ### 3.5 Load guard (pinned, R74, R75)
 
@@ -166,5 +166,5 @@ The signing and invite tests of the plan follow (R63).
 
 | # | Decision | By | Date |
 |---|---|---|---|
-| R62 to R76 | Goal in section 1; exact words in the plan's rulings table | owner | 2026-12-29 |
-| D44, D45, D48, D50 | Open, in the decisions file | owner | |
+| R62 to R79 | Goal in section 1; exact words in the plan's rulings table | owner | 2026-12-29 |
+| D50 | Open, in the decisions file | owner | |
