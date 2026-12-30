@@ -211,7 +211,7 @@ with tempfile.TemporaryDirectory() as t:
 
 	with local_site(serve, t) as web:
 		served()
-		ok('game: takes the pack signed by the saved key', joins('good') == 'RESULT accepted')
+		ok('game: takes the pack signed by the saved key', joins('good') .startswith('RESULT accepted'))
 		ok('game: another saved key is an identity mismatch', joins('foreign', other_print) == f'RESULT identity mismatch, presented {fingerprint}')
 		served(head_sig=None)
 		ok('game: refuses an unsigned pack', joins('unsigned').startswith('RESULT identity mismatch, presented null'))
@@ -245,6 +245,8 @@ with tempfile.TemporaryDirectory() as t:
 	answers[:], say[:] = [PASSWORD], ['publish 1.2.1']
 	quiet(pp.publish, new_home, site, '1.2.1', True)
 	ok('a restored machine continues the history', shipped()[0] == 'Pack 1.2.1' and amp.tool(home, 'verify', site) == fingerprint)
+	older = os.path.join(t, 'older')
+	shutil.copytree(site, older, ignore=shutil.ignore_patterns('.git'))
 	shutil.rmtree(os.path.join(home, 'work'))
 	shutil.copytree(os.path.join(new_home, 'work'), os.path.join(home, 'work'))
 	pp.KEY_HOME[home] = other_home
@@ -258,9 +260,19 @@ with tempfile.TemporaryDirectory() as t:
 	with local_site(serve, t) as web:
 		served()
 		ok('game: a new key is refused under the old pin', joins('rekey') == f'RESULT identity mismatch, presented {other_print}')
-		ok('game: the new pinned address is accepted', joins('repin', other_print) == 'RESULT accepted')
+		ok('game: the new pinned address is accepted', joins('repin', other_print) .startswith('RESULT accepted'))
+	put('config/a.txt', 'three')
 	answers[:], say[:] = [PASSWORD], ['publish 1.2.2']
 	quiet(pp.publish, home, site, '1.2.2', True)
+	# The game server names the download address at each join, so it picks the version: old and new on two addresses.
+	served()
+	token = lambda folder: json.load(open(os.path.join(folder, 'head'), encoding='utf8'))['contentToken']
+	with local_site(older, t) as one, local_site(serve, t) as two:
+		seen = []
+		for web in (one, two, one, two):
+			seen.append(joins('moved'))
+		ok('game: takes the version of the address it is sent to, back to an older one too' + ('' if len(set(seen)) == 2 else f': {seen}'),
+		   token(older) != token(serve) and seen == ['RESULT accepted ' + token(f) for f in (older, serve, older, serve)])
 
 	put('config/a.txt', 'log written to /home/' + 'somebody/x')
 	answers[:], say[:] = [PASSWORD], ['publish 1.2.1']

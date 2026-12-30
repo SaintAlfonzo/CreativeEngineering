@@ -18,7 +18,7 @@ public final class ClientCheck {
 		System.exit(0);
 	}
 
-	/** <empty folder> <local https port> <modpack id> <saved Server fingerprint>: one line, accepted or why not. */
+	/** <empty folder> <local https port> <modpack id> <saved Server fingerprint>: one line, accepted with the version's token or why not. */
 	private static void join(Path game, int port, String modpackId, String fingerprint) throws Exception {
 		Trust.start();
 		Files.createDirectories(game.resolve("mods"));
@@ -27,7 +27,7 @@ public final class ClientCheck {
 				InetSocketAddress.createUnresolved("localhost", port), ModpackConnectionMode.HTTP, null);
 		info.expectedSigningFingerprint = fingerprint;
 		var result = ManifestFetcher.requestServerModpackContentAsync(storage, info, null, false, modpackId).get(40, TimeUnit.SECONDS);
-		if (result.successful()) System.out.println("RESULT accepted");
+		if (result.successful()) System.out.println("RESULT accepted " + result.content().contentToken);
 		else if (result.failure() instanceof SigningPinMismatchException e) {
 			System.out.println("RESULT identity mismatch, presented " + e.getPresentedFingerprint());
 		} else System.out.println("RESULT refused: " + result.failure());

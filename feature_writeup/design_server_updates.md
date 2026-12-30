@@ -2,7 +2,7 @@
 # Server updates, restarts and load guard (2026-12-29)
 
 **Type:** design doc ([layout.md](todo/layout.md) type d). Nothing here is built. Parent plan:
-[plan_update_pipeline.md](plan_update_pipeline.md) (rulings R62 to R70); open questions:
+[plan_update_pipeline.md](plan_update_pipeline.md) (rulings R62 to R76); open questions:
 [plan_update_pipeline_decisions.md](plan_update_pipeline_decisions.md). Row: `releases #15`.
 
 ## 1. Goal (owner, 2026-12-29)
@@ -24,8 +24,8 @@
 | Panels | Pterodactyl, Pelican, Crafty, CubeCoders AMP: schedules, backups, restart after a crash | None documents a signed pack update with rollback. Our launcher has to run under one, not need one |
 | World backups while playing | Simple Backups, already in the pack: every 120 minutes, newest 10, 25 GB | Stays for that. It cannot keep one backup longer or report that one is finished, so update backups are separate |
 | Scheduled and load restarts | [Auto Restart](https://www.curseforge.com/minecraft/mc-mods/auto-restart) 2.0.1 (2022, All Rights Reserved): times with warnings, low TPS restart | Would work, but something outside still has to start the server again, and that part can do the schedule too |
-| Lower load by itself | [ServerCore](https://github.com/Wesley1808/ServerCore) 1.3.6 (2024): lowers random-tick distance, simulation distance, view distance and mob cap when a tick takes over 35 ms; off by default. Its jar changes about 60 game classes (villagers, mob AI range, spawning, chunk ticking) | Good idea, wide overlap with our own changes; D46 |
-| | Adaptive Performance Tweaks 11.6.1 (2026, MIT): limits items, spawns and game rules by load, no mixins | Alternative for D46 |
+| Lower load by itself | [ServerCore](https://github.com/Wesley1808/ServerCore) 1.3.6 (2024): lowers random-tick distance, simulation distance, view distance and mob cap when a tick takes over 35 ms; off by default. Its jar changes about 60 game classes (villagers, mob AI range, spawning, chunk ticking) | Good idea, wide overlap with our own changes; decided after the load tests |
+| | Adaptive Performance Tweaks 11.6.1 (2026, MIT): limits items, spawns and game rules by load, no mixins | The same |
 | Kick by load | No 1.19.2 Forge mod found | Ours |
 | Diagnosis | `perf/report.sh` and the always-on recording, already in the pack | Used by the launcher after each crash |
 
@@ -54,13 +54,14 @@ signature check can be reused. A system service (`Restart=always`) then only has
 The published site already lists nearly every file a server needs: the only server-only category in `build_deploy.py` is
 nine files (`LaunchServer`, `perf/`), which are public in this repository. So there is no second payload:
 
-- `publish_pack.py` adds one signed server list: path, checksum, and server, client or both. The files are those of the
-  player pack plus the nine.
+- `publish_pack.py` adds one signed server list: path, checksum, and server, client or both, from the same tables as
+  today's payload (`mod_sides.md`, `CATEGORIES`). The server skips client files; players never get the nine.
+  The list and the player pack come from one publish, so the two sides cannot drift apart.
 - The launcher has the signing key's fingerprint from the setup script and refuses any list not signed by it.
 - Of the 380 server mods, 243 can come from Modrinth and 115 from CurseForge (nine of them only through a browser); 22 are our own,
   from the site.
-- Those nine (plan section "CurseForge route") cannot be fetched by a program. They are already on a set-up server. When one changes, the check names the file and stops before anything is touched
-  (D49).
+- Those nine (plan section "CurseForge route") cannot be fetched by a program. They are already on a set-up server. When one changes, the check names the file and stops before anything is touched;
+  the owner drops the file into a folder on the server and the update goes on (R76).
 
 ### 3.2 An update, step by step
 
@@ -70,45 +71,56 @@ nine files (`LaunchServer`, `perf/`), which are public in this repository. So th
 | 2 | Download everything into a side folder while the game runs; compare checksums; check disk space for the backup | Same |
 | 3 | Warn players, count down, stop the game, wait until it has really ended | The game did not end: no files are touched, admins are told |
 | 4 | Copy the world, configs and every file about to change; compare the copy | Start the old version again |
-| 5 | Remove files the pack dropped, copy the new ones. Never touched: world, whitelist, ops, `server.properties`, `automodpack/server.toml` | Put the copy back, start the old version |
-| 6 | Start; passed when the game reports it is done and answers for 2 minutes | Put files **and world** back, start the old version. Nobody has joined yet, so nothing is lost |
-| 7 | Give players the new version (3.3); watch for 30 minutes | A crash in this time: D43 |
+| 5 | Remove files the pack dropped, copy the new ones, name the new pack address to players (3.3). Never touched: world, whitelist, ops, `server.properties`, `automodpack/server.toml` (except that address) | Put the copy back, start the old version |
+| 6 | Start with joins closed; passed when the game reports it is done and answers for 2 minutes | Put files **and world** back, start the old version. Nobody has joined yet, so nothing is lost |
+| 7 | Open joins; watch for 30 minutes | A crash in this time: old files and the world from before the update; the newer world is set aside (R73) |
 
 After a rollback the version is marked bad, so the schedule does not try it again. The broken world and logs are kept
 aside, and `perf/report.sh` collects the crash. If the old version does not start either, the launcher stops trying and
 keeps everything as it is.
 
-### 3.3 When players get it
+**Getting the set-aside world back (R73).** Never by itself. When a small fix is out and running, `/serverpack world
+restore` puts the set-aside world in place: it backs up the current world, stops, swaps and starts, with the same crash
+watch. The two worlds cannot be merged, so play on the old version since the rollback is then in the backup only.
 
-Players' games update at start (R35), so a pack published before the server has it locks those players out until the
-server updates, which could be a day with a midnight schedule. Recommended (D41):
+### 3.3 When players get it (R71)
 
-1. The owner publishes and signs as now. The files go to a waiting folder on the site.
-2. The server updates from there. After step 6 it asks GitHub to run one prepared job, which makes the waiting version
-   the live one.
-3. After a rollback it asks for the job that puts the previous version back.
+Players get a version when they first join a server that runs it. The server says at every join where its pack is
+(`advertised-host` in `automodpack/server.toml`), and the player's game remembers that address for its check at start. So
+two public addresses are enough, and the server picks between them:
 
-The server needs a GitHub token for the site repository with only the "Actions: write" permission, which is what starting
-a job [needs](https://docs.github.com/en/rest/authentication/permissions-required-for-fine-grained-personal-access-tokens).
-The job accepts only versions the owner has signed. GitHub keeps old copies for 10 minutes, so players wait about that
-long after the server is back.
+1. The owner publishes and signs as now. The files go to the address the server is **not** using.
+2. The server checks both addresses and finds the newer version. With the update the launcher sets that
+   address in `server.toml`. Nothing on GitHub changes.
+3. A player's game starts with the version of the server it last joined, gets the new one at the next join, and restarts.
+4. After a rollback the server names the old address again, whose files were never touched.
 
-To prove first, offline: that a player's game accepts the previous signed files again. AutoModpack's documented way back
-is a new version with the old content. If the old files are refused, `publish_pack.py` signs that way-back version together
-with each release, so it still takes one password.
+The server only reads public files, so it needs no GitHub token. An earlier draft had one site with one live version;
+switching that version means changing the site, and that is what needed a token.
+
+- Checked offline (`tools/test_publish_pack.sh`, 2026-12-29, AutoModpack's own client code): one game sent to the old, new,
+  old and new address takes the matching signed version each time. This covers the signed list, not installing the files.
+- AutoModpack needs the files at the root of an address, and a GitHub account has one such address. The second one comes
+  from a free GitHub organization or another host (D50). The whole pack is about 51 MB on the site.
+- `publish_pack.py` has to know which address is in use: it asks the server, or the owner when the server is not reachable.
+- If a third version is published before the server took the second, it replaces the second. A player who last joined on
+  the first version may then get the third at start and go back to the server's version at the join: one extra restart.
 
 ### 3.4 Command and schedule
 
 `/serverpack` for the console and permission level 4: `check`, `update [now|minutes]`, `cancel`, `rollback`,
-`restart [minutes]`, `status`. It writes a request file that the launcher reads; without the launcher it says so.
+`restart [minutes]`, `status`, `world list`, `world restore`. It writes a request file that the launcher reads; without the launcher it says so.
 
 One settings file for the launcher: check times, restart times, warning times, what a scheduled check may do (D45), backup
 limits (D48). Three crashes within 30 minutes outside an update leave the server stopped.
 
-### 3.5 Load guard
+### 3.5 Load guard (pinned, R74, R75)
+
+Waits for tests with simulated load on the real server, which have to show what trouble looks like before a crash. The
+levels below are a first idea, not a plan (`releases #16`). The launcher restarting a server that does not answer is not part of this wait.
 
 Measured every few seconds, acted on only when it lasts: average tick time, memory still used after a cleanup, free disk
-space. The numbers are starting values, to be set from measurements on the real host.
+space. The numbers are guesses until then.
 
 | Level | When (start value) | Action |
 |---|---|---|
@@ -121,16 +133,25 @@ Low disk space stops backups from failing silently: admins are told, and updates
 the load has been normal for 5 minutes. After two load restarts within an hour the guard stops restarting and tells
 admins, since a restart does not help then.
 
+**Finding and kicking the player who causes the load (R75, `releases #17`, pinned too).** Meant for destructive bugs, and to
+spot unusual load per player early. To find out in the load tests:
+
+- Which cost can be tied to a player: ticking entities and block entities in the chunks only that player keeps loaded, new
+  chunks generated, packets and commands sent. Shared bases and machines left running have no single owner.
+- Whether a kick helps: it unloads the player's chunks, but not force-loaded ones, and the bug may start again at the next
+  join, so a kick may need a short join block and a note of the place for admins.
+- What normal looks like, per player, so that a report can name what is unusual without kicking anyone.
+
 ## 4. What the pack has to build
 
 | Part | Work | Tested without the game |
 |---|---|---|
 | A | Launcher: start, watch, schedule, update, backup, rollback; setup script adds it | Yes, against a stand-in program that starts, hangs or crashes on request |
-| B | `publish_pack.py`: signed server list, waiting folder; the job in the site repository | Yes, on the test site with the throwaway key |
+| B | `publish_pack.py`: signed server list, two addresses | Yes, on the test site with the throwaway key |
 | C | Creative Common: `/serverpack`, warnings | Partly |
-| D | Creative Common: load guard | Rules yes, effect no |
+| D | Creative Common: load guard, load per player | Pinned until the load tests |
 
-Order: B, A, C, then one live run on a test server when the owner says so; D after that, since it does not block updates.
+Order: B, A, C, then one live run on a test server when the owner says so. D waits for the load tests.
 The signing and invite tests of the plan follow (R63).
 
 ## 5. Agent defaults (say so to change one)
@@ -145,5 +166,5 @@ The signing and invite tests of the plan follow (R63).
 
 | # | Decision | By | Date |
 |---|---|---|---|
-| R62 to R70 | Goal in section 1; exact words in the plan's rulings table | owner | 2026-12-29 |
-| D41 to D49 | Open, in the decisions file | owner | |
+| R62 to R76 | Goal in section 1; exact words in the plan's rulings table | owner | 2026-12-29 |
+| D44, D45, D48, D50 | Open, in the decisions file | owner | |

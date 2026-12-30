@@ -347,7 +347,7 @@ New in `publish_pack.py`: `check-key`, `backup <folder>`, `restore <backup>`, an
 test pack with another folder's key while files and history stay in the test folder, so the real history stays unused.
 `test_files/` holds extra files of the test pack (now `config/curios-client.toml`).
 
-Offline (`tools/test_publish_pack.sh`, 54 checks), with AutoModpack's own client code: a pack signed by the saved key is
+Offline (`tools/test_publish_pack.sh`, 55 checks), with AutoModpack's own client code: a pack signed by the saved key is
 taken; an unsigned one, a damaged signature, a changed file list and another key are refused; the new pinned address is
 then accepted.
 
@@ -369,7 +369,7 @@ left -> bottom left.
 ## Server updates (designed, not built)
 
 [design_server_updates.md](design_server_updates.md): a launcher outside the game updates the server from the same signed
-site, backs up first and goes back by itself; a command and a load guard in Creative Common. Open: D41 to D49 in
+site, backs up first and goes back by itself; a command and a load guard in Creative Common. Open: D44, D45, D48, D50 in
 [plan_update_pipeline_decisions.md](plan_update_pipeline_decisions.md). Until it is built, updates are copied by hand and
 applied with `apply.sh server <folder>` ([deploy.md](deploy.md)).
 
@@ -502,6 +502,12 @@ whose proxy may drop login messages.
 | R68 | "a schedule for update checking should be configurable, for example checking every day at midnight" | Check times are a setting | 2026-12-29 | chat 2026-12-29 |
 | R69 | "id also like scheduled restarts and actions based on resources monitoring (restart after sustained load, kick players/disable features before they cause bigger issues" | Scheduled restarts and a load guard are part of the design | 2026-12-29 | chat 2026-12-29 |
 | R70 | "investigate what resources exist for completing these actions already, and determine what needs to be implemented by the pack" | Investigation and design only; nothing is built until the open decisions are answered | 2026-12-29 | chat 2026-12-29 |
+| R71 | D41 "players get new version after joining updated server for the first time" | The server decides the version by the address it names at join; no GitHub token for that (design 3.3, D50) | 2026-12-29 | chat 2026-12-29 |
+| R72 | D42 "use the same signed source for both updates, the client/server mod split should be integrated to update both appropriately" | One signed publish for both; the server list carries the side of every file | 2026-12-29 | chat 2026-12-29 |
+| R73 | D43 "id like play since updates that crash to be saved in case the fix is minor and the world progress can be restored, but dont restore this way by default" | Rollback puts the old world back and sets the newer one aside; a command restores it, never by itself | 2026-12-29 | chat 2026-12-29 |
+| R74 | D46 "load lowering should only be worked on after live server testing with simulated loads can determine what near crashes and failure states look like" | Load guard pinned (`releases #16`) | 2026-12-29 | chat 2026-12-29 |
+| R75 | D47 "investigate selectively kicking players that are causing high load during high server load times ... and to identify anomolies in loads by players ... also pinned until simulated loads on real server" | Load per player and selective kick: investigation pinned (`releases #17`) | 2026-12-29 | chat 2026-12-29 |
+| R76 | D49 "browser only server updates are dropped in manually" | The check names the file; the owner puts it on the server | 2026-12-29 | chat 2026-12-29 |
 
 ## Order
 
@@ -523,6 +529,8 @@ whose proxy may drop login messages.
 
 ## Running changes
 
+- 2026-12-29: D41 to D43, D46, D47, D49 answered (R71 to R76), D50 opened. Offline check added: a game follows the address
+  the server names, back to an older signed version too (publish test 55/55).
 - 2026-12-29: keybind work removed (R62), test site republished without it; server updates investigated and designed
   (R63 to R70), D40 answered, D41 to D44 rewritten, D45 to D49 opened.
 - 2026-12-13: investigation above written; no code.
