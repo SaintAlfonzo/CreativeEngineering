@@ -89,7 +89,7 @@ their coded effects, which the tooltip does not name.
 ## 3. What the pack changes
 
 See food.md 3.3 and 3.6 (Canned Goods recipes removed, empty-can recipes, servings) and can_parity.md (generation,
-removals, sprites). Code: Creative Common `food/CanServings`, `food/CanServingsTooltip`, `mixin/ItemStackCanServingsMixin`,
+removals, sprites). Code: Creative Delight `food/CanServings`, `food/CanServingsTooltip`, `mixin/ItemStackCanServingsMixin`,
 `compat/KubeJSCanAction`; KubeJS `items/cans.js`, `cooking/canning.js`, `tags/cantags.js`, NCH's `cans` argument;
 `tools/gen_can_types.py`.
 
@@ -146,7 +146,7 @@ directly eat a whole can; a dedicated-server client guesses nothing for a last-s
 
 ## 5. File map
 
-- patcherMod: [food/CanServings.java](../development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/food/CanServings.java), [food/CanServingsTooltip.java](../development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/food/CanServingsTooltip.java), `mixin/ItemStackCanServingsMixin`, `compat/KubeJSCanAction`; `CEConfig.Canning`.
+- patcherMod: [food/CanServings.java](../development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/food/CanServings.java), [food/CanServingsTooltip.java](../development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/food/CanServingsTooltip.java), `mixin/ItemStackCanServingsMixin`, `compat/KubeJSCanAction`; `CDConfig.Canning`.
 - Canned Goods repack (section 9): [members/cannedgoods](../development/creativeDelight/members/cannedgoods/) (`CannedGolemDye`, the two modified upstream classes, `NOTICE-upstream-AFL.txt`).
 - KubeJS: [items/cans.js](../development/creativeDelight/src/main/resources/kubejs_startup/creativeengineering/cans.js), [cooking/canning.js](../kubejs/data/creativedelight/kubejs/creativedelight/canning.js), [tags/cantags.js](../kubejs/data/creativedelight/kubejs/creativedelight/can_tags.js), `generation_scripts/food/{can_servings.json, can_types.json}`, `assets/creativeengineering/textures/entity/canned_golem/`.
 - Tools: [tools/gen_can_types.py](../tools/gen_can_types.py).

@@ -95,6 +95,7 @@
 ## TNT <!-- icon: minecraft:tnt -->
 
 - **Changed:** TNT shrapnel hurts the player who lit the TNT [it passed through them].
+- **Changed:** Up to 64 pieces of TNT shrapnel fly near a blast [32].
 
 ## Meteorites <!-- icon: minecraft:sandstone -->
 
@@ -196,7 +197,7 @@
 - **Changed:** The End has half the Overworld's gravity for every creature, item, projectile and boat, creative players and bosses included; Create's diving boots and gliding on an elytra keep Overworld gravity.
 - **Changed:** Falls in the End hurt from twice the height and each point of damage takes twice the blocks, also for horses, goats, foxes and boats [5 safe blocks, half damage].
 - **Changed:** A standing jump in the End reaches about 2.2 blocks; a crouching jump keeps the Overworld height.
-- **Removed:** Create: Gravity's falling effect, in every biome and dimension; the pack's own fall rules apply everywhere.
+- **Removed:** The mod Create: Gravity. The End's half gravity and the fall rules are the pack's own; the game does not start with Create: Gravity installed.
 
 ## Waystones <!-- icon: minecraft:compass -->
 
@@ -208,10 +209,12 @@
 - **Changed:** Wild brown, red, Inky Cap and Morel mushroom colonies also grow on stone cave floors, more often on the moss of lush caves; non-lush caves get rooted dirt patches.
 - **Changed:** Lush caves grow more Wild Cave Carrots on moss.
 - **Changed:** Wild Rice also grows on warm and temperate coasts and in rivers beside a jungle.
-- **Changed:** Wild crop rates are reset: tea, mint, lychee, hawberry and rubber trees are much rarer; corn, oats, pumpkin, lemon, apple and cherry trees more common.
+- **Changed:** Wild crop rates are reset: tea, lychee, hawberry and rubber trees are much rarer; corn, oats, pumpkin, lemon, apple and cherry trees more common.
 - **Changed:** Wild mushrooms and colonies are a quarter as common, huge Morel and Inky Cap 1 in 40 chunks.
 - **Changed:** Snowy biomes grow only wild berries, trees and mint; icy biomes none.
 - **Changed:** Wild cabbage, sea beet, turnip and sugar cane also stand on gravel; cabbage also grows on temperate grassland.
+- **Changed:** Huge Inky Caps also grow in dark forests.
+- **Changed:** Pepper seeds are in 1 % of chests [3 %].
 
 ## Food Fixes <!-- icon: minecraft:cooked_beef -->
 
@@ -230,6 +233,7 @@
 - **Changed:** Oiled also grants Water Walker, and Clinging also grants Climbing, for as long as they last.
 - **Fixed:** Long Reach, Patrol Nullifier, Phantom Bane, Copper Poisoning, Collapsing, Dioxide, Anti-Fire and the four Xaero's World Map effects have JEI effect descriptions [placeholder text].
 - **Fixed:** Botania brews list the parts of compound effects under "When Applied:" [nothing].
+- **Fixed:** The Experience effect of wine did nothing.
 
 ## JEI Pages <!-- icon: minecraft:book -->
 
@@ -242,6 +246,9 @@
 - **Changed:** JEI lists knives overworld first, then nether, then End [End's Delight knives right after the flint knife].
 - **Fixed:** The Grape Planting page shows all its text [cut off after six lines].
 - **Fixed:** Tipped Arrows has no page for potions without an effect, such as Awkward.
+- **New:** JEI pages for Fuel, Ammo, Upgrades, Underground Fluids and Block Dyeing with the Paint Arrow.
+- **New:** JEI pages for hoes and shovels, special soils, cauldrons, kegs and sinks, and picking fruit.
+- **New:** The recipe choice button is also in the Crafting Blueprint, the lab furnace and the electrical furnace.
 
 ## Campfires <!-- icon: minecraft:campfire -->
 
@@ -255,6 +262,7 @@
 ## Storage <!-- icon: minecraft:chest -->
 
 - **Fixed:** The Trinket Case's own hotbar key does nothing while the case is open [moved it out of the hand and closed the screen].
+- **Fixed:** A filled lunchbox lost its food when moved in the creative menu on a server.
 
 ## Tempad <!-- icon: minecraft:clock -->
 
@@ -435,7 +443,7 @@
 ## Cooking and Food <!-- icon: farmersdelight:cooking_pot -->
 
 - **Changed:** A food holds 1 flavor or salt [2 and salt]; Grilled food holds 3, salt included [4 and salt].
-- **Changed:** Cooked fish takes garlic, onion, pepper powder, chili powder, cumin, honey mustard, buffalo sauce and salt, not sugar or cheese.
+- **Changed:** Cooked fish takes garlic, onion, pepper powder, chili powder, cumin, honey mustard, buffalo sauce, ghost pepper, barbeque, chorus, glowing, blazing, relish and salt, not sugar or cheese.
 - **New:** The Grill cooks any meat; food left on it twice as long becomes Burnt Food (was Burnt Skewer), which composts a little.
 - **Changed:** Soups, stews, skewers and golden foods have new hunger values; raw skewers and meat cultures can be eaten.
 - **Changed:** Raw meat gives Hunger 30 % of the time, raw chicken also Poison 10 % of the time; raw fish gives no Hunger.
@@ -464,6 +472,23 @@
 - **Removed:** Chunkwich, Kebab Wrap, Kebab Sandwich and Bibimbap; stacks vanish.
 - **Removed:** Vintage Delight's cheese wheel, slice, mold and curds, the Guardian Burger and Sandwich, several cookies and drinks, Miner's Takoyaki, Glow Ink Pasta and Moss and Bear Dust are hidden and uncraftable.
 - **Changed:** Guardian Patty and Guardian Soup are Guardian Fillet and Guardian Stew; several other foods have new names.
+- **Changed:** Fermented Spider Eye can be eaten: 2 hunger, no poison.
+- **Changed:** Mulberry Bread is Bread with Jam: 8 hunger, 8 saturation [9 and 7.2].
+- **Changed:** Tamed mantis shrimps also fry cooked rice and fried rice.
+- **Changed:** A Salt Lick is refilled with Rock Salt Blocks too, also when empty, and no longer melts ice.
+- **Changed:** Each watering can tier has its own look.
+
+## Cans <!-- icon: cannedgoods:empty_can -->
+
+- **New:** Can tooltips show the servings beside the hunger, the effects of a serving, and intoxication for alcohol.
+- **Changed:** Canned Bread takes any 6 of Bread, Banana, Cantaloupe, Cauliflower, Cornbread, Garlic, Honey, Sourdough and Nether Sourdough Bread, mixed [Bread only]. The eight other bread cans become Canned Bread.
+- **Changed:** Canned Bayberry Soup is Canned Bayberry Juice: 4 servings [8], Leaf Piercing for 10 seconds [7.5], new recipe.
+- **Changed:** Canned stew gives 3 random effects for 5 seconds [nine fixed effects, 11 seconds].
+- **Changed:** Canned Golden Apples give Regeneration II, Speed II and Nourishment, enchanted ones Regeneration III, Speed III and Nourishment [Regeneration III and Absorption, enchanted ones also Resistance and Fire Resistance].
+- **Changed:** Canned Glow Berries give Glowing for 15 seconds [Glowing II for 3 seconds].
+- **Changed:** Canned Chorus Fruit teleports [dropped a random block]; golden ones up to 24 blocks and gilded ones up to 40.
+- **Changed:** An opened can eaten from a lunchbox stays in its slot [moved to the inventory].
+- **Fixed:** Many cans lacked the special effect of their food.
 
 ## Dough and Bread <!-- icon: minecraft:bread -->
 
@@ -476,7 +501,7 @@
 - **Changed:** Kegs work while unloaded and pause when an ingredient or the right temperature is missing [lost progress]; JEI and WTHIT show days.
 - **New:** Dragon Brew, made in a keg in two steps from dragon's breath; Dragon Tonic becomes Dragon Brew.
 - **Changed:** Red Mushroom Cheese and Warped Cheese are Chalky Cheese and Cyan Cheese; Cyan takes sugar.
-- **New:** Potions of Fleet-Footed (Swiftness II and a roadrunner feather) and Climbing (Leaping and dried banana).
+- **New:** Potions of Fleet-Footed (Swiftness II and a roadrunner feather), Climbing (Leaping and dried banana), Water Walker (Awkward and a lily pad), Lava Walker (Water Walker and a fermented spider eye), Magnet (Thick and an iron block) and Experience (Awkward and a bottle o' enchanting).
 - **Changed:** Haste is one Potion of Haste, from golden coffee beans; a copper carrot brews Night Vision.
 
 ## Wood and Kitchen Blocks <!-- icon: farmersdelight:cutting_board -->
@@ -503,7 +528,7 @@
 
 - **Changed:** Shields block by damage kind: diamond stops 65 % of fire [50], gold 50 % of fire [30] and no cold; echo and felsic stop all fire.
 - **Changed:** Fireballs count half as fire and half as physical; machines and spikes count as physical. Lava passes every shield.
-- **New:** Echo tools and the Echo Sword give Weakness, Darkness, Blindness and Slowness on hit.
+- **New:** Echo tools and the Echo Sword give Weakness, Darkness I, Blindness and Slowness on hit.
 - **New:** Felsic and dragon pickaxes, axes and shovels give Haste I and II while held and not crouching.
 - **Changed:** Dragon bows, crossbows and tridents hit about twice as hard as plain ones; Dragon Horse Armor gives 15 armor [18] and is made from netherite horse armor.
 - **Changed:** Purpur knives copy flint and end stone knives stone; the Dragon Tooth Knife is the best knife and ignores armor. The Dragon Egg Shell Knife becomes a Netherite Knife.
@@ -515,6 +540,7 @@
 - **Fixed:** Bottled Air filled beside fire no longer uses up another water bottle.
 - **Changed:** Create assembly and several crafting upgrades keep enchantments, name, trim and rune color.
 - **Changed:** Steady stops every slowdown but Slowness.
+- **Changed:** A hung Crafting Blueprint crafts the item it shows [the first match].
 
 ## Pets and Death <!-- icon: minecraft:bone -->
 
@@ -528,12 +554,31 @@
 
 - **Changed:** Pillager siege camps and siege engines are half as common and stay farther from villages.
 - **Changed:** Shipwrecks and jungle temples are rarer, AE2 meteorites much rarer; villages and other landmarks win over hostile structures beside them.
-- **Changed:** Driftwood is half as common (a quarter in oceans), driftwood flotillas more common and old refineries rarer; a refinery's ore pile holds coal to diamond by depth [iron].
+- **Changed:** Driftwood is more common on rivers and beaches, half as common in swamps and a quarter in oceans; driftwood flotillas are more common, old refineries rarer; a refinery's ore pile holds coal to diamond by depth [iron].
 - **Removed:** Advanced Peripherals structures and Rare Ice; placed Rare Ice becomes ice.
 - **Changed:** Frostfire Caves and the Frosted Dungeon have no soul fire.
 - **Changed:** Nether fog starts at 6 chunks and is solid at 12, one color per biome, on distant terrain too.
 - **Changed:** Waystones need a diamond pickaxe to break, and the waystone list is taller.
 - **Changed:** Spiders walk through every web and razor wire, which still hurts them; a Hanging Cobweb slows like a cobweb.
+- **New:** Underground bunkers generate, rarely, mostly under high ground.
+- **Changed:** Ancient dungeons and deepslate cabins are about a third rarer.
+- **Changed:** Lush caves hold fewer oak cabins, witch huts, sunken towers and bee hives.
+- **Changed:** Witch villages no longer carve up hills.
+- **New:** The dragon egg returns after every Ender Dragon [only the first]. The craftable egg is the Artificial Dragon Egg; the vanilla egg is cut with a Nether Star too.
+- **Changed:** Placed Sharestones do not take dye; they are dyed by crafting.
+- **Removed:** Lightman's Currency blocks in Quark's woods and driftwood; placed ones become oak and keep their contents.
+
+## Thin Air and the Void <!-- icon: create:copper_backtank -->
+
+- **Changed:** Air in the End lasts 45 seconds, then 1 heart is lost every 3 seconds [290 seconds, 3 hearts]. A diving helmet with a filled backtank gives air [the backtank alone].
+- **New:** Above the Nether roof and below the Overworld air lasts 30 seconds, then half a heart is lost every 2 seconds.
+- **Changed:** The End's void hurts below Y 0 [Y -64].
+
+## Book of Tips <!-- icon: minecraft:book -->
+
+- **New:** The Book of Tips holds every loading screen tip, sorted by topic and by mod. Nether and End tips appear after the first visit.
+- **New:** It is crafted from a book, 2 lapis lazuli and a diamond, and lies in chests of libraries (20 %), librarian houses (30 %) and dungeons (2 %).
+- **New:** Tips of features that are switched off are under Disabled Tips; a client option hides them.
 
 ## Jars, Dyes and Blocks <!-- icon: minecraft:glass_bottle -->
 
@@ -561,6 +606,9 @@
 - **New:** The window and taskbar icon is the pack's.
 - **New:** Players can use `/home`, `/sethome`, `/delhome`, `/back`, `/tpa` and `/spawn`; FTB claims show on Xaero's World Map.
 - **Changed:** FTB Chunks has no force loading or its own minimap.
+- **New:** The title screen shows a random panorama of the pack at each start [one picture]; Nether and End ones after the first visit.
+- **Changed:** The Food Dictionary lists no removed foods, and has a Custom sort in JEI's order.
+- **Changed:** The Creative Energy block is back in the creative menu and in JEI.
 
 ## Bleed Out and Revive <!-- icon: minecraft:totem_of_undying -->
 

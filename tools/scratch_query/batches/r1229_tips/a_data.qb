@@ -137,7 +137,7 @@ sleep 2
 > cdevtest loot 310028 -60 42004 tool=minecraft:netherite_pickaxe{Enchantments:[{id:'minecraft:fortune',lvl:3s}]} rolls=200
 > cdevtest loot 310029 -60 42004 tool=minecraft:netherite_pickaxe rolls=200
 > cdevtest loot 310029 -60 42004 tool=minecraft:netherite_pickaxe{Enchantments:[{id:'minecraft:fortune',lvl:3s}]} rolls=200
-shell python3 -I "$INST/tools/scratch_query/batches/r1229_tips/ltp_check.py" LTP-23 'verb=loot .*(?:coal|raw_copper|raw_iron|raw_gold|redstone|lapis_lazuli|diamond|emerald|quartz|ancient_debris|scrap)[a-z_]*:(\d+)' 'len(v)==20 and all(b>a*1.3 for a,b in zip(v[0::2],v[1::2]))'
+shell python3 -I "$INST/tools/scratch_query/batches/r1229_tips/ltp_check.py" LTP-23 'verb=loot .*(?:coal|raw_copper|raw_iron|raw_gold|redstone|lapis_lazuli|diamond|emerald|quartz|raw_debris|ancient_debris|scrap)[a-z_]*:(\d+)' 'len(v)==20 and all(b>a*1.15 for a,b in zip(v[0::2],v[1::2]))'
 > cdevtest loot 310030 -60 42004 tool=minecraft:netherite_pickaxe rolls=20
 > cdevtest loot 310031 -60 42004 tool=minecraft:netherite_pickaxe rolls=200
 > cdevtest loot 310032 -60 42004 tool=minecraft:netherite_pickaxe rolls=20

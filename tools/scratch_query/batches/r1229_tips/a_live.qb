@@ -15,11 +15,11 @@
 @@sources feature_writeup/loading_tips.md
 @@code kubejs/assets/creativetips
 
-## LTP-25 | Pigs take golden carrots; a poisonous potato keeps a baby pig small
+## LTP-25 | Pigs take carrots, not golden carrots; a poisonous potato keeps a baby pig small
 @group A
 @commands a bot feeds a grown pig a carrot, another a golden carrot; it gives one piglet up to 45 poisonous potatoes
-@pass both pigs are in love (`InLove` above 0); the piglet carries the poison potato mark
-@fails golden carrot refused: the breeding list of pigs (tip 015 is then false); no mark: Quark Poison Potato Usage
+@pass the first pig is in love (`InLove` above 0), the second is not (tip 015 is false on golden carrots); the piglet carries the poison potato mark
+@fails golden carrot taken: the breeding list of pigs changed; no mark: Quark Poison Potato Usage
 @from interface #46; tips OT-015 creativecompat:a_poisonous_potato_has_a_1_in_10_chance_to
 @family server/entities/mobs
 @odds 0.1 45
@@ -42,7 +42,7 @@ waitlog \[starter-kit\] .* kit given to l53 30
 > pbot interact l53 @e[tag=l53b,limit=1]
 > data get entity @e[tag=l53a,limit=1] InLove
 > data get entity @e[tag=l53b,limit=1] InLove
-shell python3 -I "$INST/tools/scratch_query/batches/r1229_tips/ltp_check.py" LTP-25 'following entity data: (\d+)$' 'len(v)==2 and v[0]>0 and v[1]>0'
+shell python3 -I "$INST/tools/scratch_query/batches/r1229_tips/ltp_check.py" LTP-25 'following entity data: (\d+)$' 'len(v)==2 and v[0]>0 and v[1]==0'
 > pbot inv l53 set 0 minecraft:poisonous_potato 45
 repeat 45
 > pbot interact l53 @e[tag=l53c,limit=1]

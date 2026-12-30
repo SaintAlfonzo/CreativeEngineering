@@ -56,6 +56,7 @@ look shell.txt: 9 types (falling_block, item, tnt, experience_orb, arrow, snowba
 @pass attribute 0.04 on husk and horse, 0.08 with the boots; damage: husks 0, 1 and 4 (half the height counts: ceil(distance / 2 - 3)), the horse 1 (its own rule, ceil(6.75 / 2 - 3)), the husk with boots 4 (an Overworld fall: vanilla leaves out the landing tick, so 6.57 of the 7.5 blocks count); no mixin error naming EndFallMixin or CreateGravityFallMixin (CA-35, 2026-12-18: Create: Gravity's own End cut is off, so only the 50% rule counts)
 @fails EndGravity (attribute, boots tag `creativeatmosphere:diving/boots`), EndFallMixin (fall distance), `[gravity] end`
 @from batches/r1217/run2_server.qb SQ-ATM-28; step5d_results.md test Falls
+# a husk freezes in the End: the cold trade-off takes 60 % off its fall damage (1 -> 0.4, 4 -> 1.6); a horse does not
 @absent forge:entity_gravity (Forge attribute; the registry dump lists no attributes of Forge)
 pace 0.5
 > difficulty normal
@@ -86,7 +87,7 @@ sleep 3
 > attribute @e[tag=eh,limit=1] forge:entity_gravity get
 > attribute @e[tag=ed,limit=1] forge:entity_gravity get
 sleep 1
-shell python3 -I -c "import re,sys; t=open('logs/latest.log',errors='replace').read().rsplit('ENDFALL health',1)[-1]; h=[float(v) for v in re.findall(r'has the following entity data: (-?[0-9.]+)f',t)][:5]; g=[round(float(v),4) for v in re.findall(r'(?i)value of attribute .* is (-?[0-9.]+)',t)][:3]; w=[20.0,19.0,16.0,29.0,16.0]; print('SQ-ATM-28 health',h,'want',w,'gravity',g,'want',[0.04,0.04,0.08]); sys.exit(0 if h==w and g==[0.04,0.04,0.08] else 1)"
+shell python3 -I -c "import re,sys; t=open('logs/latest.log',errors='replace').read().rsplit('ENDFALL health',1)[-1]; h=[float(v) for v in re.findall(r'has the following entity data: (-?[0-9.]+)f',t)][:5]; g=[round(float(v),4) for v in re.findall(r'(?i)value of attribute .* is (-?[0-9.]+)',t)][:3]; w=[20.0,19.6,18.4,29.0,18.4]; print('SQ-ATM-28 health',h,'want',w,'gravity',g,'want',[0.04,0.04,0.08]); sys.exit(0 if h==w and g==[0.04,0.04,0.08] else 1)"
 count has the following entity data: 1b >= 2
 reject (Mixin apply.*EndFallMixin|Unknown or incomplete command)
 > kill @e[tag=ea]

@@ -26,3 +26,5 @@ Step 8 of [plan_1.4.0_leftovers.md](../plan_1.4.0_leftovers.md), authorized by t
 - **Product bug, fixed:** LB-29, a can with servings left vanished from a lunchbox after the first bite when it was the last of its slot (Raspberry Pie's box drops a result that is
   food). It stays in its slot now (`LunchboxOrderMixin.keepOpened`).
 - BF-FIX JW-37: the leaves were placed unripe -> age 3. JW-33: a map without markers also uses a level of water. JW-34: a Milk Bottle does not pour back into a milk cauldron.
+- Our End gravity replaces Create: Gravity one to one: nine object types fall at 0.500 of the Overworld pull (ATM-84), the pull at the main island is unchanged (ATM-83).
+- BF-FIX ATM-85: husks freeze in the End, so cold takes 60 % off their fall damage: 0.4 and 1.6 stand for 1 and 4.
