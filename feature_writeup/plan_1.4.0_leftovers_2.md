@@ -36,6 +36,8 @@ All 2026-12-30, owner, in the coordinator session (AskUserQuestion).
 | M18 | Harvestable: "integrate all berries and fruiting vines to have partial harvestability at 2nd to last stage, make it clear in wthit that its a partial harvest with less yield"; yield: "about half, pinned to food additions" | `wthit #25` and tip CT-121 move to `food_additions`. Reading: the whole partial harvest moves, not only the amount |
 | M19 | Echo art: "echo ingot palette on iron tool set for now, animations later", then "B even spread" | Static placeholders in the source (`textures/tools #2`); jar not built yet. Render: [echo_iron_tools.png](../test_captures/judgement/decisions_2026-12-30/echo_iron_tools.png) |
 | M20 | Frost icon: "Add to leftovers 2" | `effects #26`: draw the picked icon for armor points that come from effects |
+| M21 | Potion buckets: "copy kubejs layrs, render differences" | `texture-tooling #15`: KubeJS layers copied; jar not built. [Before and after](../test_captures/judgement/decisions_2026-12-30/potion_buckets_before_after.png) |
+| M22 | 25 pinned `1.4.0` rows, ticked per group | Versions set on the rows: food rows to `food_additions` except `food-tuning #81`; train hulls and boilers, `pillagers #10`, `mod-integration #9`, `locate #2` (before structure testing) and `pack/release #2` stay; integrations and the rabbit trap to `1.4.1+`; the rest to `1.4.0+` |
 
 ## Order
 
