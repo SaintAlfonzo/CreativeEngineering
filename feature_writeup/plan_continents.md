@@ -30,8 +30,11 @@ Rows: `biomes #34` to `#36`. Open decisions: [plan_continents_decisions.md](plan
 | CNT-19 | "rivers are too close together in some cases, a crossed river should cancel and merge, and rivers that dont cross should avoid turning near other rivers" | Section 7, step 8 | 2026-12-30 | chat 2026-12-30 |
 | CNT-20 | "increase pond frequency at high heights, increase lake frequency on islands"; "ponds seem to clump together, and ive noticed a pond in a lake" | Section 7, steps 2 and 9 | 2026-12-30 | chat 2026-12-30 |
 | CNT-21 | "1.5x rivers and give me some larger renders of new seeds" | Section 7: 0.55 km of river per square kilometer of land instead of 0.36; four new seeds (answers CNT-D3) | 2026-12-30 | chat 2026-12-30 |
-| CNT-22 | "give me seperate pic renders for slightly and moderatly larger continent size with similar oceann and island placement for a check" | Section 2.7; whether is CNT-D6 | 2026-12-30 | chat 2026-12-30 |
+| CNT-22 | "give me seperate pic renders for slightly and moderatly larger continent size with similar oceann and island placement for a check" | Section 2.7; chosen in CNT-24 | 2026-12-30 | chat 2026-12-30 |
 | CNT-23 | "apply the cnt d4/5 rec" | Dunes: `minecraft:desert` with low ridges, `terralith:ancient_sands` with steep hills, as neighbors, both with a larger share (section 6). Rivers through high ground: an open valley or gorge up to about 110, a tunnel above that; Tectonic's own tunnel rivers off (section 7) (answers CNT-D4, CNT-D5) | 2026-12-30 | chat 2026-12-30 |
+| CNT-24 | "use slightly larger" | Landmasses about 14 % larger than setting D, same places (2.7) (answers CNT-D6) | 2026-12-30 | chat 2026-12-30 |
+| CNT-25 | "blend the shallow to deep sea to be much more gradual so the inner most only is deep, shoot for 35% deep" | Section 2.8; read as 35 % of the sea, not of the map | 2026-12-30 | chat 2026-12-30 |
+| CNT-26 | "im still seeing coastal rivers, and id like river branches to cancel/seperate from each other farther" | Section 7, steps 4, 6 and 8 | 2026-12-30 | chat 2026-12-30 |
 
 ## 1. What makes the continents
 
@@ -197,11 +200,11 @@ Ocean biomes, average of the 16 seeds in percent of the map; in brackets the sam
 | Warm | 2.8 (2.2) | none in the game | 2.8 (2.2) | 5 % (5 %) |
 | **All** | 26.1 (16.7) | 27.8 (24.8) | 53.9 (41.5) | |
 
+The split into shallow and deep changed later: section 2.8.
+
 ### 2.7 Larger continents, same places (CNT-22)
 
-Whether to take one of them is CNT-D6. Seed 17: [setting D](seed_preview/rivers_seed_17.png), [slightly larger](seed_preview/rivers_seed_17_slightly_larger.png),
-[moderately larger](seed_preview/rivers_seed_17_moderately_larger.png). Seed 18: [setting D](seed_preview/rivers_seed_18.png),
-[slightly larger](seed_preview/rivers_seed_18_slightly_larger.png), [moderately larger](seed_preview/rivers_seed_18_moderately_larger.png).
+**Chosen: slightly larger (CNT-24).** The pictures of the three sizes are in the git history (`rivers_seed_17*.png` and `rivers_seed_18*.png` of 2026-12-30).
 
 | Four new seeds | Setting D | Slightly larger | Moderately larger |
 |---|---|---|---|
@@ -214,7 +217,18 @@ Whether to take one of them is CNT-D6. Seed 17: [setting D](seed_preview/rivers_
   On the four seeds no two landmasses join and no island is swallowed.
 - The larger the growth, the more the kept sea looks like a canal: at "moderately larger" some islands near a coast lie in ring-shaped channels.
 - The percentages in the pictures are measured on the finished ground and differ by up to 3 points from the table.
-- Rivers and lakes are drawn anew for each size, so they differ between the pictures.
+
+### 2.8 A gradual sea (CNT-25)
+
+Today the floor drops in one step: about y 50 near land, about y 8 beyond, and the deep sea often starts 100 to 300 blocks from the coast. About half of the sea was deep
+(44 to 55 % on eight seeds).
+
+- The depth follows the distance to land: 60 at the coast, 53 at 130 blocks, 43 at 300, 32 at 510, 17 at 810, 8 from about 1,200.
+- The deep ocean biomes start at about 510 blocks. That makes 35 % of the sea deep on average over eight seeds, 27 to 43 % by seed: more where the seas are wide.
+- The distance is stretched and shrunk by up to 45 % in slow bends, so the lines do not just repeat the coast. Islands count as land; specks under 0.05 square kilometers
+  only have a small shallow ring.
+- Warm ocean has no deep kind, so its innermost part stays warm ocean. Ocean monuments need a deep ocean biome: fewer places for them.
+- In the game: the continents number of the sea is set from the distance in the same step as the links, and the sea part of Tectonic's height curve gets an even slope.
 
 ## 3. Changing it
 
@@ -325,30 +339,37 @@ Working model outside the game (`continents_src/route.py`). In this order, on th
 2. **Lakes:** one try per 1,500 x 1,500 blocks, at the lowest of six random places. Chance 62 %, times the biome (swamp 1.6, cold 1.25, most 1, mountains 0.35,
    savanna 0.3, deserts and badlands 0.06, beaches 0), times a slow random field from 0.25 to 1.9 that makes regions with few and with many. 70 to 260 blocks in
    radius. Islands of 0.3 to 12 square kilometers get tries of their own, one per 900 x 900 blocks, with a lake that fits the island.
-3. **River mouths:** on every landmass from 9 square kilometers, unevenly spaced: 600 to 1,700 blocks apart.
-4. **Route:** the cheapest way (Dijkstra) to a coast at least 3,000 blocks away. A step costs 1 on low ground, more with height (about 40 times at 160), more near the
+3. **River mouths:** on every landmass from 9 square kilometers, unevenly spaced: 900 to 2,500 blocks apart.
+4. **Route:** the cheapest way (Dijkstra) to a coast at least 3,000 blocks away. A step costs 1 on low ground, more with height (about 40 times at 160), much more near the
    coast, 0.15 in lakes, and a random share for bends. Of all coasts reached, the one with the lowest cost per distance wins.
-   A river that comes closer to another coast than to its target runs out there, and it ends at the first touch of the sea. Rivers along the coast are dropped.
-5. **Failures:** 20 % give up on the sea from the start, as does every river whose way costs more than 6 times flat ground: they go to the nearest lake or river, or
+   A river that comes closer to another coast than to its target runs out there, and it ends at the first touch of the sea. A river is cancelled when, apart from 600 blocks at each
+   mouth, more than 12 % of it lies within 450 blocks of the coast, or when it never gets 650 blocks inland.
+5. **Failures:** 20 % give up on the sea from the start, as does every river whose way costs more than 9 times flat ground: they go to the nearest lake or river, or
    inland to a pond at the lowest, flattest place of the last half. 36 % of the others stop at 30 to 80 % of their way (22 % of those bound for a lake or river):
    most dry up, the rest end in a pond.
-6. **Branches:** about every 650 blocks where there is room, 700 to 1,900 long: to a pond, a lake, or drying up. Half as often, a branch has branches.
+6. **Branches:** wherever there is room, up to 2,000 blocks long: to a pond, a lake, or drying up. At least 850 blocks between two forks, and 500 from the coast. The end lies
+   at least 600 blocks from other rivers on the grid. Branches can have branches.
 7. **Dry ends:** the river thins out and does not come back. The end stays at least 350 blocks clear of all other water, and nothing branches off its second half.
 8. **Drawn line:** wide curves of 1,300 to 2,400 blocks. A river that reaches another one ends there and merges; a branch that would return to its own river is dropped.
    Going near another river costs extra, and a curve that turns toward one is drawn again, flatter if needed.
+   A branch that hits another river, or comes within 500 blocks of one more than 900 blocks from its fork, is cancelled.
 9. **Ponds:** random, with biome and region as for lakes but a chance that grows with height (3.5 times at 120, 6 times at 170). At least 650 to 1,000 blocks apart, never in or
    beside a lake.
 
-Measured on the four seeds of `rivers_new.png`, inside the picture frames (the four new seeds have 0.44 km of river per square kilometer):
+Measured inside the picture frames on the four seeds of `rivers_new.png`, in brackets on the four new seeds:
 
 | | New | Today |
 |---|---|---|
-| Rivers per square kilometer of land | 0.55 km (0.38 to 0.68); 0.36 before CNT-21 | about 1.4 km open water (seed 9 part) |
-| How rivers and branches end | 25 from sea to sea, 83 join another, 26 in a lake, 60 in a pond, 38 dry up | rings and dead ends |
-| Under ground higher than 100 / 110 | 13 to 18 % / 9 to 13 % of the length | |
-| Within 320 blocks of another river, away from joins | 0.4 % of the length; no crossings | |
-| Lakes | 51 to 68 per frame, 1.8 to 3.6 % of the land; on 64 of 129 islands of 0.3 to 12 square kilometers (46 before CNT-20) | few |
-| Ponds per square kilometer | 0.77 above 110, 0.26 below (0.16 and 0.28 before CNT-20); the next pond is about 1,010 blocks away (median) | |
+| Rivers per square kilometer of land | 0.41 km (0.40); 0.55 (0.44) before the rules of CNT-26 | about 1.4 km open water (seed 9 part) |
+| How rivers and branches end | 20 from sea to sea, 53 join another, 16 in a lake, 40 in a pond, 25 dry up | rings and dead ends |
+| Under ground higher than 100 / 110 | 13 to 21 % / 9 to 16 % of the length | |
+| Within 450 blocks of the coast, mouths left out | 1.4 % of the length (1.3 %; 15.7 % before) | |
+| Within 700 blocks of another river, 900 blocks away from any join | 2.8 % of the length (1.8 %; 6.0 % before); no crossings | |
+| Nearest other fork or join, 10 % / median | 650 / 1,180 blocks (750 / 1,150; 180 / 730 before) | |
+| Lakes | 44 to 53 per frame, 1.2 to 2.6 % of the land; on 64 of 149 islands of 0.3 to 12 square kilometers | few |
+| Ponds per square kilometer | 0.76 above 110, 0.28 below; the next pond is about 1,030 blocks away (median) | |
+
+"Before" is the version of CNT-21 on the new seeds.
 
 In the game:
 
@@ -383,3 +404,4 @@ Land and sea of an 80,000 x 80,000 map take 0.15 seconds outside the game, so st
 - 2026-12-30: CNT-14, CNT-15: rivers as routes between seas, after lakes (7); two dune biomes (6).
 - 2026-12-30: CNT-16 to CNT-20: mountains stay as today; more pond branches, dry ends, merging and spacing of rivers, ponds on high ground, lakes on islands (7).
 - 2026-12-30: CNT-21 to CNT-23: 1.5 times the rivers, four new seeds as large pictures, larger continents for a check (2.7), dune biomes and tunnels chosen.
+- 2026-12-30: CNT-24 to CNT-26: slightly larger continents chosen, gradual sea with 35 % deep (2.8), no rivers along the coast, branches farther apart (7).

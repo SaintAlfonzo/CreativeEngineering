@@ -1,11 +1,18 @@
 # SPDX-License-Identifier: GPL-3.0-only
 from seeds16 import *
 from links import label
-import heapq
+from sea import edt,newsea
+import ctypes as ct
+_C=ct.CDLL(H+'/dij.so').route; _P=ct.c_void_p; _C.argtypes=[ct.c_int,_P,_P,ct.c_int,ct.c_double,_P,ct.c_double,_P,_P,ct.c_double,_P,_P,_P]
+def ways(cost,block,s,maxc=1e17,goal=None,gd=0,skip=None,target=None,far=0):      # cheapest ways from cell s (dij.c)
+    n=len(cost); u=lambda m: None if m is None else np.ascontiguousarray(m,np.uint8); a=[np.ascontiguousarray(cost,np.float32),u(block),u(goal),u(skip),u(target)]; p=[None if v is None else v.ctypes.data for v in a]; dist=np.empty((n,n)); prev=np.empty((n,n),np.int32); seen=np.empty((n,n),np.uint8)
+    q=_C(n,p[0],p[1],s[0]*n+s[1],maxc,p[2],gd,p[3],p[4],far,dist.ctypes.data,prev.ctypes.data,seen.ctypes.data); return (None if q<0 else (q//n,q%n)),dist,prev,seen>0
+def coastal(d,kd,k):                           # runs along the coast instead of inland; k: points in 600 blocks, left out at a mouth
+    e=d[k:-k] if kd=='sea' else d[k:]; return d.max()<650 or len(e)<k//2 or (e<450).mean()>.12
 # All lengths in blocks. The knobs of the new water:
-KN=dict(lake_cell=1500,lake_p=.62,lake_r=(70,260),isle=(.3,12),isle_cell=900,isle_p=1.1,pond_high=((85,120,170),(1,3.5,6)),region=6000,few=.25,many=1.9,pond_cell=450,pond_p=.26,pond_gap=(650,1000),mouth=1000,far=3000,min_land=9,fail=6,give_up=.2,early=550,arm_every=650,arm_p=.95,arm=(700,1900),arm2_p=.5,arm_lake=.35,arm_dry=.27,broken=.36,broken_dry=.6,mountain=1.9,mouth_p=1,crowd=480,lake_cost=.15,river_cost=.35,shore=300)
+KN=dict(lake_cell=1500,lake_p=.62,lake_r=(70,260),isle=(.3,12),isle_cell=900,isle_p=1.1,pond_high=((85,120,170),(1,3.5,6)),region=6000,few=.25,many=1.9,pond_cell=450,pond_p=.26,pond_gap=(650,1000),mouth=1450,far=3000,min_land=9,fail=9,give_up=.2,early=550,arm_every=100,arm_p=1,arm=(900,2000),fork=850,apart=500,arm_budget=200,clear=600,arm2_p=1,arm_lake=.25,arm_dry=.27,broken=.36,broken_dry=.6,mountain=1.9,mouth_p=1,crowd=800,lake_cost=.15,river_cost=.35,shore=300)
 WET=[(('ocean','beach','shore'),0),(('desert','badlands','canyon','sands','mesa','volcan','caldera','yellowstone','ashen','steppe','oasis'),.06),(('savanna','shrub','arid','spires'),.3),(('peaks','cliffs','mountain','slopes','crags','scarlet'),.35),(('swamp','marsh','bog','mangrove'),1.6),(('taiga','siberian','cold','snowy','frozen','ice','glacier','winter'),1.25)]
-def base_maps(s,p2=0):                             # ground with mountains, coasts and hills but no rivers; 640 x 640 at 50 blocks
+def ground_maps(s,p2):                             # ground with mountains, coasts and hills but no rivers; 640 x 640 at 50 blocks
     f=f'{D}rt_{s}'+(f'_{p2}' if p2 else '')+'.npz'      # p2: larger landmasses (bigger.py)
     if os.path.exists(f): z=np.load(f); return z['y'],z['b']
     if p2: from bigger import shape_big
@@ -14,10 +21,11 @@ def base_maps(s,p2=0):                             # ground with mountains, coas
     where=f'0 0 {WB} {n}'; e0=K.Ev(s,where,f'rt{s}{p2}').fetch(['minecraft:ridge']); r=e0('tectonic:overworld/ridges'); r=np.where(r<0,-1,1)*np.maximum(abs(r),.22)          # today's river valleys taken out
     ev=K.Ev(s,where,f'ru{s}{p2}',given={'minecraft:overworld/continents':c.ravel(),'tectonic:overworld/ridges':r.astype(np.float32)}).fetch([k for k in NAMES if k!='minecraft:ridge']); T,y=K.params(ev); b=K.biomes_fast(np.trunc(T*1e4).astype(np.float32),K.table(),n)
     y=np.broadcast_to(y,n*n).reshape(n,n).astype(np.float32); np.savez(f,y=y,b=b.reshape(n,n).astype(np.uint8)); return y,b.reshape(n,n).astype(np.uint8)
+def base_maps(s,p2): y,b=ground_maps(s,p2); return newsea(y,b,s)[:2]
 def smooth_noise(rng,n,cells):                # soft random hills, -1 to 1
     a=Image.fromarray(rng.normal(size=(cells+3,cells+3)).astype(np.float32)).resize((n,n),Image.BICUBIC); a=np.asarray(a); return a/abs(a).max()
 def reach(m,r): return morph(m.astype(np.float32),r,np.maximum)>.5
-def plan(s,kn=KN,p2=0):
+def plan(s,kn=KN,p2=.68):
     y,b=base_maps(s,p2); n=len(y); rng=np.random.default_rng(abs(s)%2**63); N=np.array(K.table()[3]); oc=np.char.find(N[b],'ocean')>=0; low=oc|(y<60); L=label(low); A=np.bincount(L.ravel()); sea=low&(A[L]>=400); old=low&~sea; land=~sea
     w=np.ones(len(N)); 
     for i,q in enumerate(N):
@@ -25,8 +33,7 @@ def plan(s,kn=KN,p2=0):
             if any(k in q for k in ks): w[i]=v; break
     W=w[b]; ys=y
     for _ in range(3): ys=blur(ys)
-    dsea=np.full((n,n),2000.); 
-    for r in (1500,1000,700,500,300,200,100): dsea[reach(sea,r)]=r
+    dsea=np.minimum(edt(sea),2000)
     reg=np.exp(np.interp(smooth_noise(rng,n,WB//kn['region']),(-.6,.6),(np.log(kn['few']),np.log(kn['many']))))
     water=old.copy(); lakes=[]; big=rng.integers(0,2**31); gx,gy=np.meshgrid(np.arange(n),np.arange(n)); warp=[smooth_noise(rng,n,110),smooth_noise(rng,n,110)]
     def spots(cell,p,rng=rng,W=W,low=1):       # one try per cell, at the lowest of a few random places (or, with chance 1-low, at any)
@@ -47,14 +54,14 @@ def plan(s,kn=KN,p2=0):
         th=r2.random()*np.pi; dx,dy=gx-j+warp[0]*3,gy-i+warp[1]*3; u=(dx*np.cos(th)+dy*np.sin(th))*STEP; v=(-dx*np.sin(th)+dy*np.cos(th))*STEP; m=((u/(r*1.3))**2+(v/(r*.8))**2<1)&land&(ys<ys[i,j]+25); m[i,j]=True; water|=m; lakes.append((i,j,r))
     lake=water.copy(); wind=1+.4*smooth_noise(rng,n,WB//400)+1.1*smooth_noise(rng,n,WB//1300)
     bend=[(smooth_noise(rng,n,WB//1500)*260+smooth_noise(rng,n,WB//600)*40).astype(np.float32) for _ in (0,1)]      # the same shift for all rivers at one place, so joins stay joined
-    cost=(1+np.maximum((ys-72)/13,0)**kn['mountain'])*np.clip(wind,.3,2.4)+np.interp(dsea,(100,300,700,1500),(3.5,3,1.2,0)); cost=np.where(lake,kn['lake_cost'],cost); riv=np.zeros((n,n),int); rivers=[]; ponds=[]
-    coast=land&reach(sea,STEP); NB=[(a,c,(a*a+c*c)**.5) for a in (-2,-1,0,1,2) for c in (-2,-1,0,1,2) if (a or c) and max(abs(a),abs(c))*(a*a+c*c!=5)<2 or a*a+c*c==5]; ends=[]; dry=np.zeros((n,n),bool); gi=np.mgrid[0:n,0:n]; disc=lambda p,r: (gi[0]-p[0])**2+(gi[1]-p[1])**2<(r/STEP)**2
-    RD=14; kern=np.hypot(*np.mgrid[-RD:RD+1,-RD:RD+1]).astype(np.float32); apart=np.full((n+2*RD,n+2*RD),99.,np.float32); fld=[0,None]      # distance to the nearest river in cells, kept up to date river by river
+    cost=(1+np.maximum((ys-72)/13,0)**kn['mountain'])*np.clip(wind,.3,2.4)+np.interp(dsea,(100,400,700,1200),(9,7,2.5,0)); cost=np.where(lake,kn['lake_cost'],cost); riv=np.zeros((n,n),int); rivers=[]; ponds=[]
+    coast=land&reach(sea,STEP); NB=[(a,c,(a*a+c*c)**.5) for a in (-2,-1,0,1,2) for c in (-2,-1,0,1,2) if (a or c) and max(abs(a),abs(c))*(a*a+c*c!=5)<2 or a*a+c*c==5]; ends=[]; ne=0; endm=np.zeros((n,n),bool); dry=np.zeros((n,n),bool); gi=np.mgrid[0:n,0:n]; disc=lambda p,r: (gi[0]-p[0])**2+(gi[1]-p[1])**2<(r/STEP)**2
+    RD=20; kern=np.hypot(*np.mgrid[-RD:RD+1,-RD:RD+1]).astype(np.float32); apart=np.full((n+2*RD,n+2*RD),99.,np.float32); fld=[0,None]      # distance to the nearest river in cells, kept up to date river by river
     def crowd():                               # extra cost near older rivers, more the nearer: rivers keep apart unless they join
         if fld[0]!=len(rivers) or fld[1] is None:
             for q,_ in rivers[fld[0]:]:
                 for v in set(q): np.minimum(apart[v[0]:v[0]+2*RD+1,v[1]:v[1]+2*RD+1],kern,out=apart[v[0]:v[0]+2*RD+1,v[1]:v[1]+2*RD+1])
-            a=apart[RD:-RD,RD:-RD]*STEP; fld[:]=[len(rivers),1.2*(a<=kn['crowd'])+1.8*(a<=kn['crowd']*.7)+3*(a<=250)]
+            a=apart[RD:-RD,RD:-RD]*STEP; fld[:]=[len(rivers),1.5*(a<=kn['crowd'])+2.5*(a<=kn['crowd']*.7)+5*(a<=350)]
         return fld[1]
     order=[k for k in np.argsort(-area) if k and area[k]>=kn['min_land']]
     for k in order:
@@ -64,33 +71,23 @@ def plan(s,kn=KN,p2=0):
             if any((m0[0]-e[0])**2+(m0[1]-e[1])**2<(550/STEP)**2 for e in fails): continue
             gap=rng.uniform(.6,1.7)          # uneven spacing
             if rng.random()>kn['mouth_p']: ends.append(tuple(m0)); continue
-            m0=tuple(int(v) for v in m0); dist={m0:0.}; prev={}; cr=crowd(); H=[(0.,m0)]; best=None; seen=set(); far=kn['far']/STEP; lim=1e9
-            while H:
-                c,p=heapq.heappop(H)
-                if p in seen: continue
-                seen.add(p); 
-                if best and c>best[0]*2.2: break
-                d=((p[0]-m0[0])**2+(p[1]-m0[1])**2)**.5
-                if coast[p] and d>=far and p[0]>3 and p[1]>3 and p[0]<n-4 and p[1]<n-4 and all((p[0]-e[0])**2+(p[1]-e[1])**2>400 for e in ends if riv[p]==0):
-                    q=c/d
-                    if best is None or q<best[1]: best=(c,q,p)
-                for a,z,l in NB:
-                    v=(p[0]+a,p[1]+z)
-                    if not(0<=v[0]<n and 0<=v[1]<n) or sea[v] or dry[v]: continue
-                    w2=min(cost[v],kn['river_cost']) if riv[v] else cost[v]+cr[v]; e=c+w2*l
-                    if e<dist.get(v,1e9): dist[v]=e; prev[v]=p; heapq.heappush(H,(e,v))
+            m0=tuple(int(v) for v in m0); far=kn['far']/STEP; fr=np.zeros((n,n),bool); fr[4:-4,4:-4]=True
+            while ne<len(ends): endm|=disc(ends[ne],1000); ne+=1
+            best,dist,prev,seen=ways(np.where(riv>0,np.minimum(cost,kn['river_cost']),cost+crowd()),sea|dry,m0,target=coast&fr&((riv>0)|~endm),far=far)
+            if best: best=(dist[best],dist[best]/np.hypot(best[0]-m0[0],best[1]-m0[1]),best)
             def back(p):
-                r=[p]
-                while r[-1]!=m0: r.append(prev[r[-1]])
+                r=[tuple(int(v) for v in p)]
+                while r[-1]!=m0: v=int(prev[r[-1]]); r.append((v//n,v%n))
                 return r[::-1]
+            dm=np.hypot(gi[0]-m0[0],gi[1]-m0[1])*STEP; at=lambda f,ok: (float(np.where(ok,f,1e18).min()),np.unravel_index(int(np.where(ok,f,1e18).argmin()),(n,n))) if ok.any() else None
             kind='sea'
             if best and best[1]<=kn['fail'] and rng.random()>kn['give_up']:
                 path=back(best[2])
             else:                              # no sea in reach: the nearest lake or river that is not next to the mouth
-                t=[(c,p) for p,c in dist.items() if p in seen and (lake[p] or riv[p]) and (p[0]-m0[0])**2+(p[1]-m0[1])**2>=(600/STEP)**2]; t=min(t) if t else None
+                t=at(dist,seen&(lake|(riv>0))&(dm>=600))
                 if t and t[0]<=1800/STEP*kn['fail']: path=back(t[1]); kind='lake'
                 else:                          # nothing at all: go inland as far as it is cheap, pond at the best place of the last half
-                    t=[(dsea[p]/STEP-c*.35+rng.random(),p) for p,c in dist.items() if p in seen and c<=2200/STEP]; path=back(max(t)[1]) if t else [m0]; kind='pond'
+                    t=at(dist*.35-dsea/STEP-rng.random((n,n)),seen&(dist<=3600/STEP)); path=back(t[1]) if t else [m0]; kind='pond'
             if kind=='sea' and len(path)>8:    # the sea is near and nearer than the target: run out there
                 deep=np.maximum.accumulate([dsea[v] for v in path])
                 for q in range(len(path)//3,len(path)):
@@ -107,7 +104,7 @@ def plan(s,kn=KN,p2=0):
             path=cut
             if kind!='pond' and len(path)*STEP>1400 and rng.random()<kn['broken']*(1 if kind=='sea' else .6):      # does not get there: dries up or ends in a pond on the way
                 path=path[:max(20,int(len(path)*rng.uniform(.3,.8)))]; kind='dry' if rng.random()<kn['broken_dry'] else 'pond'
-            if len(path)*STEP<700 or np.quantile([dsea[p] for p in path],.75)<=300: fails.append(m0); continue      # too short, or along the coast
+            if len(path)*STEP<900 or coastal(np.array([dsea[p] for p in path]),kind,9): fails.append(m0); continue      # too short, or along the coast
             if kind=='dry':                    # a dry end keeps clear of all other water; no room for that: a pond
                 o=reach((riv>0)|lake,550); z=len(path)
                 while z>14 and o[path[z-1]]: z-=1
@@ -118,38 +115,31 @@ def plan(s,kn=KN,p2=0):
             q=lambda p: min(((abs(a)+abs(c),(p[0]+a,p[1]+c)) for a in range(-4,5) for c in range(-4,5) if 0<=p[0]+a<n and 0<=p[1]+c<n and sea[p[0]+a,p[1]+c]),default=(0,p))[1]      # ends reach into the sea
             rivers.append(([q(m0)]+path+([q(path[-1])] if kind=='sea' else []),kind)); ends.append(m0); 
             if kind=='sea': ends.append(path[-1])
-    def away(): crowd(); return apart[RD:-RD,RD:-RD]*STEP<=400
+    def away(): crowd(); return apart[RD:-RD,RD:-RD]*STEP<=kn['clear']
     wide=reach(lake,550); mains=len(rivers)                          # side arms: from a river away into the land, to a lake, another river or a pond
-    t=-1
+    forks=[p[-1] for p,k in rivers if k=='river']; t=-1
     while t+1<len(rivers):                     # the arms themselves are visited too, with a lower chance
         t+=1; P=rivers[t][0]; q=6; two=len(rivers) if t<=mains else two; ap=kn['arm_p'] if t<mains else kn['arm2_p'] if t<two else 0
         stop=int(len(P)*.5) if rivers[t][1].endswith('dry') else len(P)      # nothing branches off where a river is drying up
         while q<len(P)-6:
-            q+=max(13,int(kn['arm_every']/STEP/1.4*rng.uniform(.5,1.5)))
+            q+=max(8,int(kn['arm_every']/STEP/1.4*rng.uniform(.5,1.5)))
             if q>=stop: break
             if q>=len(P)-5 or rng.random()>ap or lake[P[q]]: continue
-            p0=P[q]; aw=away(); cr=crowd(); L=rng.uniform(*kn['arm'])/STEP; dist={p0:0.}; prev={}; H=[(0.,p0)]; seen=set(); goal=None; cand=[]; tl=rng.random()<kn['arm_lake']
-            while H:
-                c,p=heapq.heappop(H)
-                if p in seen: continue
-                seen.add(p); d=((p[0]-p0[0])**2+(p[1]-p0[1])**2)**.5
-                if c>L*2.4+32: break
-                if lake[p] and d>3 and not tl: continue
-                if d>7 and lake[p]: goal=p; kd='lake'; break
-                if d>L*.6 and d<L*1.15 and dsea[p]>300 and not aw[p]: cand.append((ys[p]*.05+c*.15-d*.5+rng.random()*4,p))
-                for a,z,l in NB:
-                    v=(p[0]+a,p[1]+z)
-                    if not(0<=v[0]<n and 0<=v[1]<n) or sea[v] or riv[v] or dry[v]: continue
-                    e=c+(cost[v]+cr[v]*(1 if d>7 else .4))*l
-                    if e<dist.get(v,1e9): dist[v]=e; prev[v]=p; heapq.heappush(H,(e,v))
-            if goal is None and cand: goal=min(cand)[1]; kd='dry' if rng.random()<kn['arm_dry'] and not wide[goal] else 'pond'
-            if goal is None: continue
+            p0=P[q]
+            if dsea[p0]<500 or any((p0[0]-v[0])**2+(p0[1]-v[1])**2<(kn['fork']/STEP)**2 for v in forks): continue
+            aw=away(); L=rng.uniform(*kn['arm'])/STEP; tl=rng.random()<kn['arm_lake']; da=np.hypot(gi[0]-p0[0],gi[1]-p0[1])
+            goal,dist,prev,seen=ways(cost+crowd()*np.where(da>7,1,.4),sea|(riv>0)|dry,p0,L*2.4+kn['arm_budget'],lake if tl else None,14,None if tl else lake); kd='lake'
+            if goal is None:
+                ok=seen&(da>max(L*.65,14))&(da<L*1.15)&(dsea>450)&~aw&~lake
+                if not ok.any(): continue
+                goal=np.unravel_index(int(np.where(ok,ys*.05+dist*.15-da*.5+rng.random((n,n))*4,1e18).argmin()),(n,n)); goal=tuple(int(v) for v in goal); kd='dry' if rng.random()<kn['arm_dry'] and not wide[goal] else 'pond'
             r=[goal]
-            while r[-1]!=p0: r.append(prev[r[-1]])
-            r=r[::-1]
+            while r[-1]!=p0: v=int(prev[r[-1]]); r.append((v//n,v%n))
+            r=r[::-1]; forks.append(p0)
             for p in r[1:]: riv[p]=len(rivers)+1
             rivers.append((r,'arm '+kd)); dry|=disc(goal,650) if kd=='dry' else False
             if kd=='pond': ponds.append((goal[0],goal[1],rng.uniform(35,80),1))
+    why={}; no=lambda t: why.__setitem__(t,why.get(t,0)+1); narm=sum(k.startswith('arm') for _,k in rivers)
     curves=[]; tree=[]                         # smooth lines with meanders; ends that touch an older river are set onto its line
     for path,kd in rivers:
         p=curve(path,bend); sg=np.r_[0,np.cumsum(np.hypot(*np.diff(p,axis=0).T))]; m=max(int(sg[-1]/12),6); u=np.linspace(0,sg[-1],m); p=np.stack([np.interp(u,sg,p[:,k]) for k in (0,1)],1)
@@ -170,9 +160,10 @@ def plan(s,kn=KN,p2=0):
                 if len(o): q=o
                 else: k2='dry'                 # the river it joined is gone
             if arm: q=snap(0,q)
+            if arm and not len(q): no('arm parent gone')
             if not len(q): best=(0,q,k2); break
             bad=0
-            if O is not None: c=close(q[::4]); c=c[13:] if arm else c; c=c[:-13] if k2=='river' else c; bad=(c<320).sum()
+            if O is not None: c=close(q[::4]); c=c[19:] if arm else c; c=c[:-19] if k2=='river' else c; bad=(c<560).sum()
             if best is None or bad<best[0]: best=(bad,q,k2)
             if bad==0: break
         _,p,k2=best
@@ -190,16 +181,21 @@ def plan(s,kn=KN,p2=0):
         if not len(p): curves.append(p); continue
         if O is not None:                      # reaches another river: ends there and merges
             c=close(p); w=np.flatnonzero(c>260); a=w[0] if len(w) else len(p); hit=np.flatnonzero((c[a:]<170)&~lake[i[a:,0],i[a:,1]])
-            if arm and a==len(p): curves.append(p[:0]); continue
+            if arm and a==len(p): no('arm never leaves'); curves.append(p[:0]); continue
             if len(hit):
-                z=a+hit[0]+1; near_=lambda v: own[np.hypot(*(O-v).T).argmin()]
-                if arm and near_(p[z-1])==near_(p[0]): curves.append(p[:0]); continue      # a branch does not loop back to its own river
-                p=snap(-1,p[:z]); i=i[:z]; kd='arm river' if arm else 'river'; rivers[len(curves)]=(path,kd)
-        if (len(p)*12<700 or np.quantile(dsea[i[:,0],i[:,1]],.8)<=300) and not kd.startswith('arm'): p=p[:0]      # too short, or only along the coast
+                if arm: no('arm hits'); curves.append(p[:0]); continue      # a branch does not run into another river
+                z=a+hit[0]+1; p=snap(-1,p[:z]); i=i[:z]; kd='river'; rivers[len(curves)]=(path,kd)
+            e=close(p); e[lake[i[:len(p),0],i[:len(p),1]]]=9999; e=e[75:] if arm else e; e=e[:-75] if kd=='river' else e
+            if arm and len(e) and (e<kn['apart']).any(): no('arm close')
+            if arm and (len(p)<50 or (e<kn['apart']).any()) or not arm and len(e) and (e<kn['apart']).mean()>.08: curves.append(p[:0]); continue      # too close to another river: cancelled
+        i=np.clip((p/STEP).astype(int),0,n-1); ds=dsea[i[:,0],i[:,1]]
+        if arm and (ds<400).mean()>.05: no('arm coast')
+        if (ds<400).mean()>.05 if arm else (len(p)*12<900 or coastal(ds,kd,50)): p=p[:0]      # too short, or along the coast
         if len(p)>40:
             i=np.clip((p/STEP).astype(int),0,n-1)
             if sea[i[20:-20,0],i[20:-20,1]].any(): p=p[:0]      # clipped the sea on its way to a join
         curves.append(p); tree+=[p] if len(p) else []
+    if os.environ.get('WHY'): print('branches planned',narm,'drawn',sum(len(c)>0 for c,(_,k) in zip(curves,rivers) if k.startswith('arm')),why,'main planned',len(rivers)-narm,'drawn',sum(len(c)>0 for c,(_,k) in zip(curves,rivers) if not k.startswith('arm')),flush=True)
     lp=(np.argwhere(lake)+.5)*STEP
     for k,(path,kd) in enumerate(rivers):      # the drawn dry end too: shortened until 350 blocks clear of all other water
         c=curves[k]
@@ -243,6 +239,6 @@ def curve(path,bend,k=10):                 # path of cells -> smooth line in blo
     return p
 if __name__=='__main__':
     import pickle; from collections import Counter; t=time.time(); rd=lambda f: [int(v) for v in open(D+f).read().split()]; SD=rd('seeds16.txt'); kn=dict(KN,**eval('dict(%s)'%os.environ.get('KNOBS',''))); out=os.environ.get('OUT_PKL','route.pkl')
-    J=[(SD[i],0) for i in (8,5,0,12)] if len(sys.argv)<2 else [(s,p) for s in rd('seeds_new4.txt') for p in (0,)] if sys.argv[1]=='new' else [(s,p) for s in rd('seeds_new4.txt')[:2] for p in (.68,.84)]
+    J=[(SD[i],.68) for i in (8,5,0,12)] if len(sys.argv)<2 else [(s,p) for s in rd('seeds_new4.txt') for p in (.68,)]
     with Pool(int(os.environ.get('PROCS',4))) as P: R=P.starmap(plan,[(s,kn,p) for s,p in J],chunksize=1)
     pickle.dump(([s for s,_ in J],R,[p for _,p in J]),open(D+out,'wb')); print('%s: %.0f s'%(out,time.time()-t))

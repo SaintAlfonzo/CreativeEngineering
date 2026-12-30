@@ -17,8 +17,11 @@ Not a maintained tool; they ran in a scratch folder, and the paths in `lib.py` n
 | `dunes.py`, `dz.py`, `dunepic.py` | Dunes: check that the world has none, where each rule would place them, the picture `../dunes_two_kinds.png` |
 | `route.py` | New water: lakes, river routes, ponds; the knobs are in `KN` and `WET` |
 | `routepic.py`, `routesheet.py`, `routecmp.py`, `routestat.py` | Its pictures (`../rivers_new.png`, `../rivers_compare.png`) and measurements |
+| `dij.c` | The route search of `route.py`; build with `gcc -O2 -shared -fPIC -o dij.so dij.c -lm` |
+| `sea.py`, `calib.py` | Gradual sea floor, and the distance that makes 35 % of it deep |
+| `coast.py`, `apart.py` | How much of the rivers runs along the coast, and how far they are from each other |
 | `bigger.py`, `merge.py` | Larger landmasses in the same places, and the check that none join |
-| `grounds.py`, `routebig.py` | The four new seeds and the larger continents (`../rivers_seed_*.png`) |
+| `grounds.py`, `routebig.py` | The four new seeds (`../rivers_seed_*.png`) |
 | `oceans.py` | Ocean biome shares of the 16 seeds, new and today |
 | `feat.py` | The feature mode trial (`../feature_mode_trial.png`) |
 

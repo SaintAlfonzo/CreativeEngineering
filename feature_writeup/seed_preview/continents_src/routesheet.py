@@ -2,7 +2,7 @@
 from routepic import *
 if __name__=='__main__':
     t=time.time(); pickd,R,*_=pickle.load(open(D+'route.pkl','rb')); SD=[int(v) for v in open(D+'seeds16.txt').read().split()]; TT=1000; win=(MG,MG,20000); G=24
-    im=Image.new('RGB',(2*TT+3*G,190+2*(TT+64)),BG); d=ImageDraw.Draw(im); d.text((G,16),'New rivers, lakes and ponds on today\'s mountains',font=F(38,True),fill=INK); d.text((G,68),'Four of the 16 seeds, 20,000 x 20,000 blocks each. Setting D, strongly clumped islands. Land colored by height. Worked out outside the game.',font=F(20),fill=INK2); x=G
+    im=Image.new('RGB',(2*TT+3*G,190+2*(TT+64)),BG); d=ImageDraw.Draw(im); d.text((G,16),'New continents, sea, rivers, lakes and ponds',font=F(38,True),fill=INK); d.text((G,68),'Four of the 16 seeds, 20,000 x 20,000 blocks each. Slightly larger continents, strongly clumped islands. Land and sea floor colored by height. Worked out outside the game.',font=F(20),fill=INK2); x=G
     for n,c in (('River',RC),('Lake',LC),('Pond',PC)): d.rounded_rectangle((x,112,x+30,136),5,fill=c); d.text((x+40,111),n,font=F(21),fill=INK); x+=84+int(d.textlength(n,font=F(21)))
     d.text((x,111),'Dashed: underground, below ground over y 110. A line that thins out: the river dries up. Rivers are drawn wider than they are at this scale.',font=F(20),fill=INK2)
     from collections import Counter

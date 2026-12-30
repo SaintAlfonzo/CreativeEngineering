@@ -2,7 +2,7 @@
 from routepic import *
 if __name__=='__main__':
     pickd,R,*_=pickle.load(open(D+'route.pkl','rb')); s,r=pickd[0],R[0]; TT=1500; G=24; win=(16000,14000,10000); im=Image.new('RGB',(2*TT+3*G,190+TT+G),BG); d=ImageDraw.Draw(im)      # x 0 to 10,000, z -2,000 to 8,000
-    d.text((G,16),'Rivers and lakes: today and with the new rules',font=F(40,True),fill=INK); d.text((G,70),'Seed 9, x 0 to 10,000 and z -2,000 to 8,000, the same place as the feature map. Rivers about 35 blocks wide, wider at the mouth. The new valleys are not carved into the relief yet.',font=F(24),fill=INK2)
+    d.text((G,16),'Rivers and lakes: today and with the new rules',font=F(40,True),fill=INK); d.text((G,70),'Seed 9, x 0 to 10,000 and z -2,000 to 8,000, the same place as the feature map. Rivers about 35 blocks wide, wider at the mouth. The new land also has slightly larger continents and the gradual sea. New valleys are not carved in yet.',font=F(24),fill=INK2)
     y0=np.load(f'{D}feat.npz')['y']; old=Image.fromarray(np.clip(np.asarray(Image.fromarray(y0)),0,300)); M=TT
     z=np.load(f'{D}feat.npz'); rr=z['r']; 
     for _ in range(5): rr=blur(rr)
