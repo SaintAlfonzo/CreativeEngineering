@@ -12,6 +12,7 @@ import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.tags.TagKey;
+import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.LevelHeightAccessor;
 import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.chunk.ChunkGenerator;
@@ -64,10 +65,12 @@ import java.util.function.Predicate;
  * noise surface above the start's box (center and corners) must be outside the rule's biomes and not under a fluid
  * (WORLD_SURFACE_WG above OCEAN_FLOOR_WG), or the start is dropped (mixin/ChunkGeneratorStructureBiomeRulesMixin).
  *
- * SURFACE MIN: surface_min in structure_groups.json ({"structure id": {"y": 100}}, staged on its own) names structures
- * that only start under high ground (the underground bunker): the noise ground above the middle of their first piece must
- * be at least that high. The slot goes to the set's next pick, as for a wrong biome. /locate skips such slots too
- * (LocatePrediction#fits reads the same column: a jigsaw's generation point is the middle of its first piece).
+ * SURFACE MIN: surface_min in structure_groups.json ({"structure id": {"y": 100, "lower_chance": 0.15}}, staged on its
+ * own) names structures that prefer high ground (the underground bunker): where the noise ground above the middle of their
+ * first piece is at least that high they start as usual; under lower dry ground only with lower_chance (0 when left out),
+ * and never under the sea floor or a river bed (ground below sea level). The chance is a roll from the world seed, the
+ * chunk and the structure. A refused slot goes to the set's next pick, as for a wrong biome. /locate skips such slots too
+ * (LocatePrediction#fits reads the same column and roll: a jigsaw's generation point is the middle of its first piece).
  */
 public final class StructureBiomeRules {
 
@@ -84,9 +87,17 @@ public final class StructureBiomeRules {
 	/** Structure -> the biomes the surface above its start may not be in (surface_check). */
 	private static volatile Map<Structure, Set<Biome>> surfaceActive = Map.of();
 
-	/** surface_min, staged by structure_overrides.js: structure id -> least ground height above the start. */
-	private static volatile Map<String, Integer> stagedMin = Map.of();
-	private static volatile Map<Structure, Integer> minActive = Map.of();
+	/** One surface_min entry: starts under ground at y or higher, and under lower dry ground with this chance. */
+	record SurfaceMin(int y, float lowerChance) {}
+
+	/** Keeps this roll apart from the frequency roll of the same structure in the same chunk. */
+	private static final int LOWER_SALT = 0x5F356495;
+
+	/** surface_min, staged by structure_overrides.js: structure id -> its entry. */
+	private static volatile Map<String, SurfaceMin> stagedMin = Map.of();
+	private static volatile Map<Structure, ActiveMin> minActive = Map.of();
+
+	record ActiveMin(SurfaceMin min, int idHash) {}
 
 	private StructureBiomeRules() {}
 
@@ -115,11 +126,16 @@ public final class StructureBiomeRules {
 		staged = rules;
 	}
 
-	/** {"structure id": least ground y}; "{}" clears. Bad input stages nothing and is logged. */
+	/** {"structure id": {"y": least ground y, "lower_chance": 0..1}}; "{}" clears. Bad input stages nothing and is logged. */
 	public static void stageSurfaceMin(String json) {
-		Map<String, Integer> out = new LinkedHashMap<>();
+		Map<String, SurfaceMin> out = new LinkedHashMap<>();
 		try {
-			for (Map.Entry<String, JsonElement> e : JsonParser.parseString(json).getAsJsonObject().entrySet()) out.put(e.getKey(), e.getValue().getAsInt());
+			for (Map.Entry<String, JsonElement> e : JsonParser.parseString(json).getAsJsonObject().entrySet()) {
+				JsonObject m = e.getValue().getAsJsonObject();
+				float lower = m.has("lower_chance") ? m.get("lower_chance").getAsFloat() : 0;
+				if (!(lower >= 0 && lower <= 1)) throw new IllegalArgumentException(e.getKey() + " lower_chance " + lower + " outside 0..1");
+				out.put(e.getKey(), new SurfaceMin(m.get("y").getAsInt(), lower));
+			}
 		} catch (RuntimeException e) {
 			LOG.error("[structure-biome-rules] bad surface_min from structure_overrides.js, staging nothing: {}", e.toString());
 			out.clear();
@@ -191,17 +207,22 @@ public final class StructureBiomeRules {
 	}
 
 	private static void activateSurfaceMin(Registry<Structure> structures) {
-		Map<Structure, Integer> min = new IdentityHashMap<>();
-		for (Map.Entry<String, Integer> e : stagedMin.entrySet()) {
+		Map<Structure, ActiveMin> min = new IdentityHashMap<>();
+		for (Map.Entry<String, SurfaceMin> e : stagedMin.entrySet()) {
 			Structure s = structures.get(new ResourceLocation(e.getKey()));
 			if (s == null) {
 				LOG.warn("[structure-biome-rules] surface_min: {} is not registered; skipped", e.getKey());
 				continue;
 			}
-			min.put(s, e.getValue());
-			LOG.info("[structure-biome-rules] surface_min: {} only starts under ground at y {} or higher", e.getKey(), e.getValue());
+			min.put(s, activeMin(e.getKey(), e.getValue()));
+			LOG.info("[structure-biome-rules] surface_min: {} starts under ground at y {} or higher, under lower dry ground with chance {}",
+					e.getKey(), e.getValue().y(), e.getValue().lowerChance());
 		}
 		minActive = min;
+	}
+
+	static ActiveMin activeMin(String id, SurfaceMin min) {
+		return new ActiveMin(min, LegacyIds.seed(id).hashCode() ^ LOWER_SALT);
 	}
 
 	/** One biome entry: "#tag" (empty with a warning if the tag doesn't exist) or a biome id. */
@@ -255,28 +276,36 @@ public final class StructureBiomeRules {
 	}
 
 	/** Headless tests: install a surface_min table directly / read the staged one. */
-	static void setSurfaceMinForTest(Map<Structure, Integer> table) {
+	static void setSurfaceMinForTest(Map<Structure, ActiveMin> table) {
 		minActive = table;
 	}
 
-	static Map<String, Integer> stagedSurfaceMinForTest() {
+	static Map<String, SurfaceMin> stagedSurfaceMinForTest() {
 		return stagedMin;
 	}
 
 	// ── mixin entry point ────────────────────────────────────────────────────
 
-	/** surface_min: false when the noise ground (no water) in this column is lower than the structure asks for. */
-	public static boolean highEnough(Structure structure, int x, int z, ChunkGenerator generator, RandomState random, LevelHeightAccessor height) {
-		Integer min = minActive.get(structure);
-		return min == null || generator.getBaseHeight(x, z, Heightmap.Types.OCEAN_FLOOR_WG, height, random) >= min;
+	/**
+	 * surface_min for the slot in this chunk, whose start is at this column: true where the noise ground (no water) is as
+	 * high as the structure asks for; under lower ground that is not below the sea, the slot's own roll decides.
+	 */
+	public static boolean surfaceAllows(Structure structure, int x, int z, ChunkGenerator generator, RandomState random, LevelHeightAccessor height,
+			long seed, ChunkPos chunk) {
+		ActiveMin a = minActive.get(structure);
+		if (a == null) return true;
+		int ground = generator.getBaseHeight(x, z, Heightmap.Types.OCEAN_FLOOR_WG, height, random);
+		if (ground >= a.min().y()) return true;
+		return ground >= generator.getSeaLevel() && StructureFrequencies.roll(seed, chunk.x, chunk.z, a.idHash()) < a.min().lowerChance();
 	}
 
-	/** ChunkGenerator#tryGenerateStructure, the generated start: INVALID_START under ground lower than its surface_min. */
+	/** ChunkGenerator#tryGenerateStructure, the generated start: INVALID_START where {@link #surfaceAllows} says no. */
 	public static StructureStart surfaceMin(StructureStart start, Structure structure, ChunkGenerator generator, RandomState random,
-			LevelHeightAccessor height) {
+			LevelHeightAccessor height, long seed) {
 		if (!minActive.containsKey(structure) || !start.isValid()) return start;
 		BoundingBox b = start.getPieces().get(0).getBoundingBox();
-		return highEnough(structure, (b.minX() + b.maxX()) / 2, (b.minZ() + b.maxZ()) / 2, generator, random, height) ? start : StructureStart.INVALID_START;
+		return surfaceAllows(structure, (b.minX() + b.maxX()) / 2, (b.minZ() + b.maxZ()) / 2, generator, random, height, seed, start.getChunkPos())
+				? start : StructureStart.INVALID_START;
 	}
 
 	/**

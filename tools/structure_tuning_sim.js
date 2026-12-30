@@ -99,7 +99,7 @@ if (staged) {
 	console.log('frequency table: ' + count + ' structure(s) in ' + Object.keys(staged).length + ' set(s)')
 }
 if (biomeFactors) Object.entries(biomeFactors).forEach(([set, f]) => console.log('biome frequency ' + set + ': ' + JSON.stringify(f)))
-if (surfaceMin) Object.entries(surfaceMin).forEach(([id, y]) => console.log('surface min: ' + id + ' under ground at y ' + y + '+'))
+if (surfaceMin) Object.entries(surfaceMin).forEach(([id, m]) => console.log('surface min: ' + id + ' under ground at y ' + m.y + '+, lower with chance ' + m.lower_chance))
 if (rules) Object.entries(rules).forEach(([n, r]) => console.log('biome rule ' + n + ': ' + r.biomes.join(' ') + ', ' + r.allow.length + ' allowed'))
 if (priority) console.log('priority: ' + Object.keys(priority.ranks).length + ' ranked, companions ' + Object.keys(priority.companions).join(' '))
 if (replacements) Object.entries(replacements).forEach(([id, r]) => console.log('replacement ' + id + ': ' + Math.round(r.share * 100) + '% of ' + r.replaces + ' slots'))

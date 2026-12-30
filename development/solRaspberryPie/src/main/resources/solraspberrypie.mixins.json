@@ -24,6 +24,8 @@
     "client.CarrotBookScreenMixin",
     "client.CarrotFoodDataMixin",
     "client.CarrotFoodItemsMixin",
+    "client.CarrotProgressGraphMixin",
+    "client.CarrotStatListMixin",
     "client.ClientLanguageMixin",
     "client.DiversityPageMixin",
     "client.EffectRenderingInventoryScreenMixin",

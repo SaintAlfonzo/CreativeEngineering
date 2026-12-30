@@ -15335,7 +15335,7 @@
     }
    ],
    "acts": [
-    "teleport"
+    "teleport 32"
    ],
    "sources": [
     "golden_chorus_fruit"
@@ -16383,7 +16383,7 @@
     }
    ],
    "acts": [
-    "teleport"
+    "teleport 64"
    ],
    "sources": [
     "enchanted_golden_chorus_fruit"

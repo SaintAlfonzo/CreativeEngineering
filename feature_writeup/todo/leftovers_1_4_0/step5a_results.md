@@ -9,7 +9,7 @@ Built with `--offline`, not installed; nothing run in a game.
 | `misc-gameplay #7` | built | void air: rules, gear, HUD, End void damage from Y 0, config, death messages, two loading tips; [void_air.md](../../void_air.md) |
 | `tooltips #42` | built | food that gives Intoxication or Tipsy and hunger (today Egg Grog and Dread Nog) shows Brewin's intoxication shanks |
 | `ui/tooltips #2`, can line | built, in **Creative Delight** (servings live in its `CanServings`) | shanks of one serving, then "x4" for the servings left; nothing at one serving |
-| `food-tuning #91` | built | the Food Dictionary's lists and count leave out `global.removedItems`, the list JEI hiding reads; a removed food already eaten stays |
+| `food-tuning #91` | built | the Food Dictionary's lists and count leave out `global.removedItems`, the list JEI hiding reads; eaten ones too since L43 ([step5c_results.md](step5c_results.md)) |
 | `food-tuning #15` | built | `customOrder`: 1631 foods in JEI's order, written by `tools/gen_food_dict_order.py` |
 
 **Jars to install** (all four changed): `:creativeCommon:` (the damage tag file only: Forge serves the first jar's copy of a
@@ -72,7 +72,7 @@ Headless, all passed 2026-12-29: `test_void_air.sh` (328), `test_food_tooltips.s
 | shrapnel | 4 TNT side by side | light one | more pieces than before, at most 64 near the blast | server |
 | alcohol shanks | Egg Grog, Dread Nog, bread | hover | yellow intoxication shanks on the first two, plain on bread; saturation icons unchanged | client look |
 | can row | a full can of 4 servings, one at 2, one at 1 | hover | one serving's shanks, then x4, x2, nothing; saturation beside or under it not overlapped | client look |
-| removed foods | new world | Food Dictionary, uneaten pages | no removed food (Kippers), total smaller | client look |
+| removed foods | new world; then a player who ate one | Food Dictionary, eaten and uneaten pages | no removed food (Kippers), total smaller | client look |
 | custom order | same | sort button to Custom (eaten pages); `uneatenSort = "CUSTOM"` | JEI's food order | client look |
 
 ## Writeup lines to change

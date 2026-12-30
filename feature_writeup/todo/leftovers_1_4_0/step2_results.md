@@ -90,15 +90,16 @@ Option B of [underground_rates.md](underground_rates.md) is built as written the
   but it comes out at 1 per 24 x 24 chunks, more often than allowed. Built: **90**, 1 per 26 x 26.
 - **Why it never started:** at y -20 the biome is a cave biome and its list has surface biomes only. It joined the biome fit
   `land/any/deep` (cave biomes and all land).
-- **High ground only:** new `surface_min` in `structure_groups.json`, read by Creative Worldgen (`StructureBiomeRules`). The ground
-  above the middle of the first piece must be at **y 100 or higher**, 37 blocks above the sea. In the widest saved world that is
-  12 % of the map and 23 % of the land; in three smaller ones 19 to 37 % of the map. A slot under lower ground goes to the group's next
-  pick. `/locate` reads the same height.
-- **Rate:** about 1 per 26 x 26 chunks under high ground, none elsewhere; over the whole map about 1 per 40 to 75.
+- **High ground preferred** (L35, [step5c_results.md](step5c_results.md)): `surface_min` in `structure_groups.json`, read by Creative
+  Worldgen (`StructureBiomeRules`). Where the ground above the middle of the first piece is at **y 100 or higher**, 37 blocks above the
+  sea, a bunker starts as usual; under lower dry ground with a chance of 0.15; never under the sea floor or a river
+  bed. Ground that high is 12 % of the map and 23 % of the land in the widest saved world, 19 to 37 % of the map in three smaller ones. A refused slot goes to the group's next
+  pick. `/locate` reads the same height and makes the same roll.
+- **Rate:** about 1 per 26 x 26 chunks under high ground, 1 per 67 x 67 under lower dry ground, none under water.
 
 ## Agent defaults
 
-- High ground is a hard limit, not a preference: no bunker at all under plains, hills below y 100 or the sea.
+- High ground was a hard limit here; the owner changed it to a preference (L35).
 - Only the first piece is tested. A bunker reaches up to 106 blocks, so its far rooms can lie under lower ground, or meet another
   dungeon of its group.
 - The bunker takes slots from the ancient dungeon under high ground (about 9 % fewer there).
@@ -119,10 +120,10 @@ Option B of [underground_rates.md](underground_rates.md) is built as written the
 
 | Test | Setup | Action | Expected | Side |
 |---|---|---|---|---|
-| Groups load | server, new world | read the log | `20 groups`, `293 ranked structure(s)`, no error; `surface_min: underground_bunkers:underground_bunker only starts under ground at y 100 or higher` | headless |
+| Groups load | server, new world | read the log | `20 groups`, `293 ranked structure(s)`, no error; `surface_min: underground_bunkers:underground_bunker starts under ground at y 100 or higher, under lower dry ground with chance 0.15` | headless |
 | Rates (ST-214) | new world, any seed | `/cwglocate census 128` at chunk 0 0 and 250 250 | per square, about: ancient dungeon 850, deepslate cabin 790, both within 15 %; oak cabin 50, cave witch hut 90, which swing with the share of lush caves (oak 173 to 384 before); 0 false negatives | headless |
-| Bunker | the same worlds | read the bunker's row; ground height (`OCEAN_FLOOR`) above the first piece of each start | some starts, each under y 100 or higher; other slots `point`, `slot_taken` or `surface_check` | headless |
-| Bunker, `/locate` | the same | `/locate structure underground_bunkers:underground_bunker` | answers within 120 s, under a mountain or highland | headless, look |
+| Bunker | the same worlds | read the bunker's row; ground height (`OCEAN_FLOOR`) above the first piece of each start | some starts, about 3 of 4 under y 100 or higher, the rest under y 63 to 99, none lower; other slots `point`, `slot_taken` or `surface_check` | headless |
+| Bunker, `/locate` | the same | `/locate structure underground_bunkers:underground_bunker` | answers within 120 s, mostly under a mountain or highland | headless, look |
 | ST-213 | the same | `/locate` the skeleton dungeon and the bone dungeon | both answer | headless |
 | Speed | jar and data before and after | pregenerate the same 500 chunks | no more than 10 % slower | headless |
 
@@ -132,7 +133,7 @@ Squares of the 2026-12-15 census for comparison: ancient dungeon 1291 and 1275, 
 
 - **2.2 table:** add the two groups above. **Paragraph "Standalone" (159 to 162):** take out the underground dungeons, Terralith's and
   Philip's underground sets and Subterrestrial's cabins; mineshafts, ancient city, strongholds and buried treasure stay.
-- **3.1:** add `surface_min` (`{"structure id": {"y": 100}}`), stricter than the biome rules' `surface_check`.
+- **3.1:** add `surface_min` (`{"structure id": {"y": 100, "lower_chance": 0.15}}`), stricter than the biome rules' `surface_check`.
 - **3.22 rank table:** add 55 `underground_dungeons`, 50 `underground_cabins` (beside `sky`). Line 1524: underground dungeons do take part now.
 - **3.23 (1638, 1639), 7.3.3 (3036, 3037):** the grouping and rates are done. **3.35:** add the rates of option B and the bunker.
 - **7 Todo (2601 to 2611):** underground is done; Nether and End stay (`structure-rates-and-groups #2`). The lost soul city is a Nether structure now.
@@ -144,7 +145,7 @@ Squares of the 2026-12-15 census for comparison: ancient dungeon 1291 and 1275, 
 
 - Underground dungeons and cabins about a third fewer: ancient dungeon 1 per 9 x 9 chunks [7 x 7], deepslate cabin 9 x 9 [8 x 8].
 - Lush caves: oak cabin 10 x 10 [4 x 4], witch hut 10 x 10 [6 x 6], sunken tower 13 x 13 [9 x 9], bee hive 17 x 17 [13 x 13].
-- Underground bunkers now generate, rarely, under high ground (never before).
+- Underground bunkers now generate, rarely, mostly under high ground (never before).
 
 ## Checks
 

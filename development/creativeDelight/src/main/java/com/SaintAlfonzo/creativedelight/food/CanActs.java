@@ -21,6 +21,7 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.alchemy.Potion;
 import net.minecraft.world.level.gameevent.GameEvent;
+import net.minecraft.world.phys.Vec3;
 import net.minecraftforge.event.ForgeEventFactory;
 import net.minecraftforge.event.entity.EntityTeleportEvent;
 import net.minecraftforge.event.entity.living.LivingEntityUseItemEvent;
@@ -54,7 +55,13 @@ public final class CanActs {
 
 	enum Kind { TELEPORT, CURE, CURE_ALL, HEAL, EXP, AIR, RANDOM_EFFECTS }
 
-	/** {@code amount}: health points, experience points, ticks of air or effects; {@code effect}: the one a cure ends. */
+	/** The reach of a plain chorus fruit's teleport: up to half of it to each side, up to 8 blocks up or down. */
+	static final int CHORUS_REACH = 16;
+
+	/**
+	 * {@code amount}: health points, experience points, ticks of air, effects, or the reach of a golden chorus fruit's second
+	 * teleport (0: only the plain one); {@code effect}: the one a cure ends.
+	 */
 	record Act(Kind kind, int amount, @Nullable ResourceLocation effect) {}
 
 	private static final Map<ResourceLocation, List<Act>> ACTS = new ConcurrentHashMap<>();
@@ -78,7 +85,11 @@ public final class CanActs {
 		try {
 			Kind kind = Kind.valueOf(words[0].toUpperCase(Locale.ROOT));
 			return switch (kind) {
-				case TELEPORT, CURE_ALL -> words.length == 1 ? new Act(kind, 0, null) : null;
+				case CURE_ALL -> words.length == 1 ? new Act(kind, 0, null) : null;
+				case TELEPORT -> {
+					int reach = words.length == 1 ? 0 : words.length == 2 ? Integer.parseInt(words[1]) : -1;
+					yield reach == 0 || reach > CHORUS_REACH ? new Act(kind, reach, null) : null;
+				}
 				case CURE -> {
 					ResourceLocation id = words.length == 2 ? ResourceLocation.tryParse(words[1]) : null;
 					yield id == null ? null : new Act(kind, 0, id);
@@ -109,7 +120,7 @@ public final class CanActs {
 
 	private static void run(Act act, ItemStack can, ServerLevel level, LivingEntity eater) {
 		switch (act.kind()) {
-			case TELEPORT -> teleport(can, level, eater);
+			case TELEPORT -> teleport(can, level, eater, act.amount());
 			case CURE -> {
 				MobEffect effect = ForgeRegistries.MOB_EFFECTS.getValue(act.effect());
 				if (effect != null) eater.removeEffect(effect);
@@ -128,26 +139,40 @@ public final class CanActs {
 		}
 	}
 
-	/** {@code ChorusFruitItem#finishUsingItem} without the meal: up to 16 tries within 8 blocks, then a short cooldown. */
-	private static void teleport(ItemStack can, ServerLevel level, LivingEntity eater) {
+	/**
+	 * {@code ChorusFruitItem#finishUsingItem} without the meal, then a chorus fruit's cooldown. A golden or gilded can
+	 * teleports a second time over its fruit's own reach, as {@code GoldenChorusFruitItem} does (ruling L36).
+	 */
+	private static void teleport(ItemStack can, ServerLevel level, LivingEntity eater, int farReach) {
+		if (!hop(level, eater, CHORUS_REACH) || farReach > 0 && !hop(level, eater, farReach)) return;
+		if (eater instanceof Player player) player.getCooldowns().addCooldown(can.getItem(), 20);
+	}
+
+	/** Up to {@code reach} tries of a random spot in {@link #target}. False when a teleport event was canceled. */
+	private static boolean hop(ServerLevel level, LivingEntity eater, int reach) {
 		double x = eater.getX(), y = eater.getY(), z = eater.getZ();
 		RandomSource random = eater.getRandom();
 		int floor = level.getMinBuildHeight();
-		for (int attempt = 0; attempt < 16; attempt++) {
-			double toX = x + (random.nextDouble() - 0.5D) * 16.0D;
-			double toY = Mth.clamp(y + (random.nextInt(16) - 8), floor, floor + level.getLogicalHeight() - 1);
-			double toZ = z + (random.nextDouble() - 0.5D) * 16.0D;
+		for (int attempt = 0; attempt < reach; attempt++) {
+			Vec3 to = target(x, y, z, reach, floor, floor + level.getLogicalHeight() - 1, random);
 			if (eater.isPassenger()) eater.stopRiding();
 			level.gameEvent(GameEvent.TELEPORT, eater.position(), GameEvent.Context.of(eater));
-			EntityTeleportEvent.ChorusFruit event = ForgeEventFactory.onChorusFruitTeleport(eater, toX, toY, toZ);
-			if (event.isCanceled()) return;
+			EntityTeleportEvent.ChorusFruit event = ForgeEventFactory.onChorusFruitTeleport(eater, to.x, to.y, to.z);
+			if (event.isCanceled()) return false;
 			if (eater.randomTeleport(event.getTargetX(), event.getTargetY(), event.getTargetZ(), true)) {
 				level.playSound(null, x, y, z, SoundEvents.CHORUS_FRUIT_TELEPORT, SoundSource.PLAYERS, 1.0F, 1.0F);
 				eater.playSound(SoundEvents.CHORUS_FRUIT_TELEPORT, 1.0F, 1.0F);
 				break;
 			}
 		}
-		if (eater instanceof Player player) player.getCooldowns().addCooldown(can.getItem(), 20);
+		return true;
+	}
+
+	/** Half of {@code reach} to each side; from 8 blocks down to {@code reach - 9} up. */
+	static Vec3 target(double x, double y, double z, int reach, int floor, int ceiling, RandomSource random) {
+		double toX = x + (random.nextDouble() - 0.5D) * reach;
+		double toY = Mth.clamp(y + (random.nextInt(reach) - 8), floor, ceiling);
+		return new Vec3(toX, toY, z + (random.nextDouble() - 0.5D) * reach);
 	}
 
 	/** The effect the pack gives for this one ({@code [effects] remap}). */
@@ -194,6 +219,7 @@ public final class CanActs {
 				}
 				case HEAL -> Component.translatable(key, trim(act.amount() / 2.0));
 				case AIR -> Component.translatable(key, trim(act.amount() / 20.0));
+				case TELEPORT -> Component.translatable(act.amount() > 0 ? key + "_far" : key);
 				case RANDOM_EFFECTS -> Component.translatable(key, act.amount(), StringUtil.formatTickDuration(RANDOM_TICKS));
 				default -> Component.translatable(key, act.amount());
 			};

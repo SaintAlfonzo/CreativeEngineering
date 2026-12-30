@@ -7,7 +7,7 @@
     "moving a structure": "Edit the group/* tags in structure_tags.json, then run python3 tools/gen_structure_groups.py: it adds the new member with a weight and frequency fitted to its mod default and leaves everything else alone. A tagged member with no entry here still works (the game fills in a rough default and flags it).",
     "estimates": "python3 tools/gen_structure_groups.py --check rewrites structure_group_estimates.md: expected structures per area for every structure, from its real biome areas.",
     "biome_frequency": "Group-level, optional: {\"#biome tag\" | \"biome id\": factor 0..1, ..., \"default\": factor}. Every member's frequency x the factor of the biome at its generation point (first match, else default; default 1 when left out). Rolled by patcherMod in generation and /locate alike. The vehicles: harsh 1.0, elsewhere 0.5.",
-    "surface_min": "surface_min.<structure id>: {y}. The structure only starts where the ground above its first piece is at y or higher (Creative Worldgen StructureBiomeRules); its slot goes to the next member. The estimates report ignores it."
+    "surface_min": "surface_min.<structure id>: {y, lower_chance}. The structure starts where the ground above its first piece is at y or higher; under lower dry ground only with lower_chance (0..1, 0 when left out), never under the sea floor (Creative Worldgen StructureBiomeRules). A refused slot goes to the next member. The estimates report ignores it."
   },
   "groups": {
     "settlements": {
@@ -1775,8 +1775,8 @@
           "weight": 90,
           "frequency": 1.0,
           "fit_keep": false,
-          "tuned": "1 per 26 x 26 chunks under high ground, never above its mod's 25 (L31, owner, 2026-12-29)",
-          "note": "Only starts under ground at y 100 or higher (surface_min below), about 1 per 26 x 26 chunks there; rare, mostly under mountains (owner, 2026-12-29)."
+          "tuned": "1 per 26 x 26 chunks under high ground, never above its mod's 25 (L31, L35, owner, 2026-12-29)",
+          "note": "Prefers ground at y 100 or higher (surface_min below), about 1 per 26 x 26 chunks there; under lower ground about 1 per 67 x 67 (owner, 2026-12-29)."
         }
       }
     },
@@ -2316,7 +2316,8 @@
   "surface_min": {
     "underground_bunkers:underground_bunker": {
       "y": 100,
-      "note": "High ground only: 37 blocks above the sea, about the highest quarter of the land or more (owner, 2026-12-29)."
+      "lower_chance": 0.15,
+      "note": "Prefers high ground: 37 blocks above the sea, about the highest quarter of the land or more. The chance under lower ground puts about 3 of 4 bunkers under high ground (L35, owner, 2026-12-29)."
     }
   },
   "priority": {

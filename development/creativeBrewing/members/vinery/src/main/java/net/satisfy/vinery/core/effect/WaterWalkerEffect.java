@@ -13,7 +13,7 @@ import net.minecraft.world.phys.Vec3;
 public class WaterWalkerEffect extends MobEffect
 {
     public WaterWalkerEffect() {
-        super(MobEffectCategory.BENEFICIAL, 0xCC3300);
+        super(MobEffectCategory.BENEFICIAL, 0x3296E6); // water blue; upstream has Lava Walker's orange-red (potions/potions #7, ruling L38)
     }
 
     @Override

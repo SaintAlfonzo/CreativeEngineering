@@ -59,7 +59,7 @@ food effects (so JEED lists them); the rest are "acts" of the can (`CanActs`, se
 | Honey bread | none | clears Slowness and Poison |
 | Glazed porkchop | none | clears Mining Fatigue and Poison |
 | Boiled pickerelweed, blue and purple | none | 5 s and 3.75 s of air |
-| Golden and gilded chorus fruit | no teleport | teleport |
+| Golden and gilded chorus fruit | no teleport | teleport as their fruit: plain, then again up to 16 and 32 blocks to each side (L36) |
 
 **Tooltip and JEI:** after "Servings", every can lists its effects (level, time, chance under 100%) and acts. No can showed any before.
 
@@ -68,7 +68,7 @@ food effects (so JEED lists them); the rest are "acts" of the can (`CanActs`, se
 ## Defaults taken
 
 - The random block drops of the chorus can are gone (3.18 asks for the fruit's teleport only).
-- Golden and gilded chorus cans teleport as a plain chorus fruit (within 8 blocks), not with the longer reach of the golden fruit.
+- Golden and gilded chorus cans teleport farther than the plain can since L36 ([step5c_results.md](step5c_results.md)); the cooldown stays 1 s.
 - Healing, experience and air scale like effect lengths.
 - "Brewable" is any effect that a registered potion carries, good or bad, without instant ones and without effects the pack removed.
 - Sodas keep their coded Speed II and Water Breathing II, **not named in the tooltip** (3.18: not discussed, unchanged).

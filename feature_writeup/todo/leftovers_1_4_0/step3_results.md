@@ -27,8 +27,8 @@ Built, not installed; nothing run in game. Ruling L21 of [plan_1.4.0_leftovers.m
 - **Config:** none of the four is in `[effects] removed` or `remap`, nor in JEED's `hidden_effects`.
 - **Everything else follows from the registry,** as for Fleet-Footed: splash, lingering, arrows, buckets, both mixers, bottling, JEI.
   All four are registered with Vinery only.
-- **Color:** taken from the effect. Vinery gives Water Walker and Lava Walker the same orange-red (`0xCC3300`), so the two bottles
-  look alike. Left as is; a blue for Water Walker is one value in Vinery's `WaterWalkerEffect`. For the owner.
+- **Color:** taken from the effect. Water Walker is blue (`0x3296E6`) since L38, [step5c_results.md](step5c_results.md); Lava Walker keeps
+  Vinery's orange-red (`0xCC3300`).
 
 ## Keys
 
@@ -68,7 +68,7 @@ fish tags, horse armors, salt lick, rock salt, sharestones, Lightman's items, gu
 | Load log | full pack | boot | no `[CE potions] mix skipped` | server |
 | Names | four bottle kinds of all ten | tooltips | no raw key; right times | client |
 | JEI pages | JEI | uses of the four reagents | the brewing pages of the table | client look |
-| Colors | Water Walker and Lava Walker bottles side by side | look | same orange-red: fine or not | client look |
+| Colors | Water Walker and Lava Walker bottles side by side | look | blue and orange-red | client look |
 
 `h_brewing_server.qb` (PO-41) and `h_client.qb` (CQ-PO-42) are the patterns to copy.
 

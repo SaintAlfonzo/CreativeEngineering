@@ -483,7 +483,7 @@ Capped (old combined density above the group grid): 113 biome(s), 36% of the gro
 | `philipsruins:antiquus_crypta` | 8 | 1.0 | 90 | 148 | 0.37 |  |
 | `philipsruins:sculk_dungeon` | 40 | 1.0 | 104 | 43 | 5.78 |  |
 | `terralith:underground/frosted_dungeon` | 3600 | 1.0 | 9 | 9 | 0.96 |  |
-| `underground_bunkers:underground_bunker` | 90 | 1.0 | 25 | 34 | 0.55 | only under ground at y 100+, not counted here |
+| `underground_bunkers:underground_bunker` | 90 | 1.0 | 25 | 34 | 0.55 | under ground at y 100+, lower with chance 0.15, not counted here |
 
 ### `underground_cabins` -> `creativeworldgen:group/underground_cabins`
 

@@ -232,7 +232,7 @@ if (global.CD) global.CD.genPut('can_types', 'goldenfood', {
     }
    ],
    "acts": [
-    "teleport"
+    "teleport 32"
    ],
    "sources": [
     "golden_chorus_fruit"
@@ -1170,7 +1170,7 @@ if (global.CD) global.CD.genPut('can_types', 'goldenfood', {
     }
    ],
    "acts": [
-    "teleport"
+    "teleport 64"
    ],
    "sources": [
     "enchanted_golden_chorus_fruit"

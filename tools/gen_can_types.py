@@ -560,7 +560,7 @@ def meal_values(src, mult):
 
 # What eating a food does in its item's code, which /dumpfood cannot see (read from the jars; canning #20). CODE_FX: effects, as
 # the catalog lists them; CODE_ACTS: the rest, as Creative Delight's food/CanActs reads them, one string per act:
-# 'teleport' (as a chorus fruit), 'cure <effect id>', 'cure_all', 'heal <health points>', 'exp <points>', 'air <ticks>',
+# 'teleport' (as a chorus fruit), 'teleport <reach>' (then again over a golden chorus fruit's reach), 'cure <effect id>', 'cure_all', 'heal <health points>', 'exp <points>', 'air <ticks>',
 # 'random_effects <n>'. A new modded food with its own finishUsingItem needs a row here before it is canned.
 def _fx(effect, seconds, amplifier=0):
 	return OrderedDict([('effect', effect), ('amplifier', amplifier), ('seconds', seconds), ('chance', 1)])
@@ -574,8 +574,8 @@ CODE_FX = {   # Quark Delight's eating procedures
 }
 CODE_ACTS = {
 	'minecraft:chorus_fruit': ['teleport'],
-	'goldenfood:golden_chorus_fruit': ['teleport'],
-	'goldenfood:enchanted_golden_chorus_fruit': ['teleport'],
+	'goldenfood:golden_chorus_fruit': ['teleport 32'],   # the reaches of GoldenItems (GoldenChorusFruitItem)
+	'goldenfood:enchanted_golden_chorus_fruit': ['teleport 64'],
 	'minecraft:honey_bottle': ['cure minecraft:poison'],
 	'buzzier_bees:honey_bread': ['cure minecraft:slowness', 'cure minecraft:poison'],
 	'buzzier_bees:glazed_porkchop': ['cure minecraft:mining_fatigue', 'cure minecraft:poison'],
@@ -604,11 +604,12 @@ def scaled_effects(src, dur, fixed_ticks=None):
 
 
 def scaled_acts(food_id, dur):
-	"""CODE_ACTS of a food, the amounts scaled like effect lengths."""
+	"""CODE_ACTS of a food, the amounts scaled like effect lengths. Not a teleport's reach: a third of the golden 32 is
+	less than a plain chorus fruit's 16 (ruling L36)."""
 	out = []
 	for act in CODE_ACTS.get(food_id, []):
 		kind, _, amount = act.partition(' ')
-		out.append('%s %d' % (kind, max(1, int(int(amount) * dur + 0.5))) if amount.isdigit() else act)
+		out.append('%s %d' % (kind, max(1, int(int(amount) * dur + 0.5))) if amount.isdigit() and kind != 'teleport' else act)
 	return out
 
 

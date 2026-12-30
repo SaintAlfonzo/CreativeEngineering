@@ -32,8 +32,8 @@ import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.Executor;
 
 /**
- * Headless checks of surface_min (worldgen/StructureBiomeRules): staging the real value and bad input, and the ground
- * height read above the middle of a start's first piece.
+ * Headless checks of surface_min (worldgen/StructureBiomeRules): staging the real value and bad input, the ground height
+ * read above the middle of a start's first piece, and the roll for lower ground (generation and /locate alike).
  * Usage: SurfaceMinTest <rules_surface_min.json written by tools/structure_tuning_sim.js>
  */
 public class SurfaceMinTest {
@@ -86,28 +86,60 @@ public class SurfaceMinTest {
 		f.setAccessible(true);
 		ChunkGenerator slope = (ChunkGenerator) ((sun.misc.Unsafe) f.get(null)).allocateInstance(Slope.class);
 
+		String id = "underground_bunkers:underground_bunker";
 		StructureBiomeRules.stageSurfaceMin(java.nio.file.Files.readString(java.nio.file.Path.of(args[0])));
-		check(StructureBiomeRules.stagedSurfaceMinForTest().equals(Map.of("underground_bunkers:underground_bunker", 100)),
-				"real value staged: " + StructureBiomeRules.stagedSurfaceMinForTest());
-		StructureBiomeRules.stageSurfaceMin("{\"a:b\":\"high\"}");
-		check(StructureBiomeRules.stagedSurfaceMinForTest().isEmpty(), "a height that is no number stages nothing");
-		StructureBiomeRules.stageSurfaceMin("not json");
-		check(StructureBiomeRules.stagedSurfaceMinForTest().isEmpty(), "unparsable input stages nothing");
+		Map<String, StructureBiomeRules.SurfaceMin> real = StructureBiomeRules.stagedSurfaceMinForTest();
+		check(real.equals(Map.of(id, new StructureBiomeRules.SurfaceMin(100, 0.15F))), "real value staged: " + real);
+		StructureBiomeRules.SurfaceMin bunkerMin = real.get(id);
+		StructureBiomeRules.stageSurfaceMin("{\"a:b\":{\"y\":90}}");
+		check(StructureBiomeRules.stagedSurfaceMinForTest().equals(Map.of("a:b", new StructureBiomeRules.SurfaceMin(90, 0))), "no lower_chance: never under lower ground");
+		for (String bad : List.of("{\"a:b\":{\"y\":\"high\"}}", "{\"a:b\":{\"lower_chance\":0.5}}", "{\"a:b\":{\"y\":90,\"lower_chance\":1.5}}", "{\"a:b\":100}", "not json")) {
+			StructureBiomeRules.stageSurfaceMin(bad);
+			check(StructureBiomeRules.stagedSurfaceMinForTest().isEmpty(), "stages nothing: " + bad);
+		}
 
+		// lower_chance 0: the height alone decides
 		Structure bunker = new Fake(), other = new Fake();
-		StructureBiomeRules.setSurfaceMinForTest(Map.of(bunker, 100));
-		check(!StructureBiomeRules.highEnough(bunker, 39, 0, slope, null, null), "ground at y 99 is too low, also under water up to y 200");
-		check(StructureBiomeRules.highEnough(bunker, 40, 0, slope, null, null), "ground at y 100 is enough");
-		check(StructureBiomeRules.highEnough(other, 0, 0, slope, null, null), "a structure without a minimum starts anywhere");
+		ChunkPos home = new ChunkPos(0, 0);
+		StructureBiomeRules.setSurfaceMinForTest(Map.of(bunker, StructureBiomeRules.activeMin(id, new StructureBiomeRules.SurfaceMin(100, 0))));
+		check(!StructureBiomeRules.surfaceAllows(bunker, 39, 0, slope, null, null, 1, home), "ground at y 99 is too low, also under water up to y 200");
+		check(StructureBiomeRules.surfaceAllows(bunker, 40, 0, slope, null, null, 1, home), "ground at y 100 is enough");
+		check(StructureBiomeRules.surfaceAllows(other, 0, 0, slope, null, null, 1, home), "a structure without a minimum starts anywhere");
 
 		StructureStart low = start(bunker, new BoundingBox(30, -20, 0, 48, -10, 10), new BoundingBox(300, -20, 0, 320, -10, 10));
 		StructureStart high = start(bunker, new BoundingBox(31, -20, 0, 49, -10, 10), new BoundingBox(-90, -20, 0, -80, -10, 10));
-		check(StructureBiomeRules.surfaceMin(low, bunker, slope, null, null) == StructureStart.INVALID_START,
+		check(StructureBiomeRules.surfaceMin(low, bunker, slope, null, null, 1) == StructureStart.INVALID_START,
 				"first piece's middle under y 99: no start, though a later piece is under a mountain");
-		check(StructureBiomeRules.surfaceMin(high, bunker, slope, null, null) == high, "first piece's middle under y 100: starts, though a later piece is lower");
+		check(StructureBiomeRules.surfaceMin(high, bunker, slope, null, null, 1) == high, "first piece's middle under y 100: starts, though a later piece is lower");
 		StructureStart free = start(other, new BoundingBox(0, -20, 0, 10, -10, 10));
-		check(StructureBiomeRules.surfaceMin(free, other, slope, null, null) == free, "other structures are untouched");
-		check(StructureBiomeRules.surfaceMin(StructureStart.INVALID_START, bunker, slope, null, null) == StructureStart.INVALID_START, "a failed start stays failed");
+		check(StructureBiomeRules.surfaceMin(free, other, slope, null, null, 1) == free, "other structures are untouched");
+		check(StructureBiomeRules.surfaceMin(StructureStart.INVALID_START, bunker, slope, null, null, 1) == StructureStart.INVALID_START, "a failed start stays failed");
+
+		// the real chance: ground at y 60 + x, sea level 63
+		StructureBiomeRules.setSurfaceMinForTest(Map.of(bunker, StructureBiomeRules.activeMin(id, bunkerMin)));
+		int slots = 0, hills = 0, plains = 0, sea = 0, differ = 0, again = 0, otherSeed = 0;
+		for (int cx = -250; cx < 250; cx++) for (int cz = -250; cz < 250; cz++) {
+			ChunkPos at = new ChunkPos(cx, cz);
+			slots++;
+			if (StructureBiomeRules.surfaceAllows(bunker, 40, 0, slope, null, null, 7, at)) hills++;
+			boolean plain = StructureBiomeRules.surfaceAllows(bunker, 3, 0, slope, null, null, 7, at);
+			if (plain) plains++;
+			if (StructureBiomeRules.surfaceAllows(bunker, 2, 0, slope, null, null, 7, at)) sea++;
+			// generation: the box around the same column, in the same chunk
+			StructureStart s = new StructureStart(bunker, at, 0, new PiecesContainer(List.of(new Piece(new BoundingBox(-6, -20, -9, 12, -10, 9)))));
+			if ((StructureBiomeRules.surfaceMin(s, bunker, slope, null, null, 7) == s) != plain) differ++;
+			if (StructureBiomeRules.surfaceAllows(bunker, 3, 0, slope, null, null, 7, at) != plain) again++;
+			if (StructureBiomeRules.surfaceAllows(bunker, 3, 0, slope, null, null, 8, at) != plain) otherSeed++;
+		}
+		double chance = plains / (double) slots;
+		check(hills == slots, "under y 100: every slot, as before");
+		check(Math.abs(chance - 0.15) < 0.005, "under y 63 to 99: 15 % of the slots (" + chance + ")");
+		check(sea == 0, "ground at y 62 (sea floor, river bed): never");
+		check(differ == 0, "generation and /locate agree on all " + slots + " slots");
+		check(again == 0 && otherSeed > 0, "the same answer each time, another one in another world");
+		// shares of the map measured in the widest saved world (6275 chunks): 14.6 % high, 40.2 % lower dry ground
+		double share = 0.146 / (0.146 + chance * 0.402);
+		check(share > 0.68 && share < 0.80, "about 3 of 4 bunkers under high ground: " + Math.round(share * 100) + " %");
 
 		System.out.println(fails == 0 ? "ALL " + checks + " CHECKS PASSED" : fails + " FAILED of " + checks);
 		System.exit(fails == 0 ? 0 : 1);

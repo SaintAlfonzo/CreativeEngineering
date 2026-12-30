@@ -72,7 +72,7 @@ def parse_javap(out):
 			cur = None
 			i += 1
 			continue
-		m = re.match(r'^  (?:[\w<>\[\],.$? ]+ )?([\w$<>]+)\((.*)\)(?: throws .*)?;$', l) or re.match(r'^  (?:static )?\{\};$', l)
+		m = re.match(r'^  (?:[\w<>\[\],.$? ]+ )?(?:[\w$]+\.)*([\w$<>]+)\((.*)\)(?: throws .*)?;$', l) or re.match(r'^  (?:static )?\{\};$', l)
 		if m and methods is not None and i + 1 < len(lines) and 'descriptor:' in lines[i + 1]:
 			name = m.group(1) if m.lastindex else '<clinit>'
 			if name == cur_cls.split('.')[-1] or name == cur_cls:

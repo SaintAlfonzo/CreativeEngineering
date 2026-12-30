@@ -7,15 +7,15 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraftforge.fml.ModList;
 import net.minecraftforge.registries.ForgeRegistries;
 
+import java.util.Collection;
 import java.util.HashSet;
-import java.util.List;
 import java.util.Set;
-import java.util.function.Predicate;
 
 /**
  * Items a modpack took out of play: the KubeJS startup list {@code global.removedItems} (item ids), the one its client
  * script hides in JEI (Creative Common starts it; packs without KubeJS or without the list have none). The Food Dictionary
- * leaves such foods out unless the player ate them before (food-tuning #91, mixin CarrotFoodItemsMixin).
+ * leaves such foods out of its lists and its counts, eaten ones too (food-tuning #91, mixins CarrotFoodItemsMixin,
+ * CarrotStatListMixin, CarrotProgressGraphMixin). Display only: Carrot's saved list, hearts and milestones keep them.
  */
 public final class PackRemoved {
 	private static final String LIST = "removedItems";
@@ -32,18 +32,17 @@ public final class PackRemoved {
 		return out;
 	}
 
-	/** Takes the removed foods the player never ate out of {@code foods}. */
-	public static void leaveOut(List<Item> foods, Predicate<Item> eaten) {
-		Set<String> removed = ids();
+	/** Takes the removed foods out of {@code foods}. */
+	public static void leaveOut(Collection<Item> foods) {
+		leaveOut(foods, ids());
+	}
+
+	public static void leaveOut(Collection<Item> foods, Set<String> removed) {
 		if (removed.isEmpty()) return;
 		foods.removeIf(food -> {
 			ResourceLocation id = ForgeRegistries.ITEMS.getKey(food);
-			return id != null && leftOut(id.toString(), removed, eaten.test(food));
+			return id != null && removed.contains(id.toString());
 		});
-	}
-
-	public static boolean leftOut(String id, Set<String> removed, boolean eaten) {
-		return removed.contains(id) && !eaten;
 	}
 
 	/** Touched only with KubeJS loaded. */

@@ -76,9 +76,11 @@ public class CanActsTest {
 		effects.forEach((can, want) -> check(want.equals(fx(cans.getAsJsonObject(can))), can + " effects: " + fx(cans.getAsJsonObject(can))));
 		check(fx(cans.getAsJsonObject("canned_golden_apples")).equals(fx(cans.getAsJsonObject("canned_golden_apple"))), "both golden apple cans alike");
 		check(fx(cans.getAsJsonObject("canned_glow_berries")).equals(fx(cans.getAsJsonObject("canned_glow_berry"))), "both glow berry cans alike");
-		Map<String, String> acts = Map.of(
+		Map<String, String> acts = new java.util.HashMap<>();
+		String[] rows = {
 				"canned_chorus_fruits", "teleport; ",
-				"canned_golden_chorus_fruit", "teleport; ",
+				"canned_golden_chorus_fruit", "teleport 32; ",
+				"canned_enchanted_golden_chorus_fruit", "teleport 64; ",
 				"canned_honey_bottles", "cure minecraft:poison; ",
 				"canned_honey_bread", "cure minecraft:slowness; cure minecraft:poison; ",
 				"canned_powdered_milk", "cure_all; ",
@@ -86,14 +88,43 @@ public class CanActsTest {
 				"canned_strawberry", "heal 2; ",
 				"canned_ancient_fruit", "exp 10; ",
 				"canned_bowl_of_exotic_fruits", "exp 8; ",
-				"canned_apple", "");
+				"canned_apple", ""};
+		for (int i = 0; i < rows.length; i += 2) acts.put(rows[i], rows[i + 1]);
 		acts.forEach((can, want) -> check(want.equals(acts(cans.getAsJsonObject(can))), can + " acts: " + acts(cans.getAsJsonObject(can))));
 	}
 
 	static void parse() {
-		for (String bad : List.of("", "fly", "teleport 3", "cure", "cure Bad Id", "heal", "heal x", "heal 0", "exp -5", "random_effects 3 4")) {
+		for (String bad : List.of("", "fly", "teleport 3", "teleport 16", "teleport far", "teleport 32 2", "cure", "cure Bad Id", "heal", "heal x", "heal 0", "exp -5", "random_effects 3 4")) {
 			check(CanActs.parse(bad) == null, "refused: '" + bad + "'");
 		}
+	}
+
+	/** How far each chorus can may send its eater (L36): the plain fruit's reach, then the golden or gilded fruit's. */
+	static void teleport() {
+		check(CanActs.parse("teleport").amount() == 0 && CanActs.parse("teleport 32").amount() == 32, "teleport reaches");
+		RandomSource random = RandomSource.create(11);
+		double[] side = new double[3];
+		int[] reaches = {CanActs.CHORUS_REACH, 32, 64};
+		for (int r = 0; r < 3; r++) {
+			double up = 0, down = 0;
+			for (int i = 0; i < 20000; i++) {
+				var to = CanActs.target(100, 70, -50, reaches[r], -64, 319, random);
+				side[r] = Math.max(side[r], Math.max(Math.abs(to.x - 100), Math.abs(to.z + 50)));
+				up = Math.max(up, to.y - 70);
+				down = Math.max(down, 70 - to.y);
+			}
+			check(side[r] <= reaches[r] / 2.0 && side[r] > reaches[r] / 2.0 - 0.1, "reach " + reaches[r] + " sideways: " + side[r]);
+			check(up == reaches[r] - 9 && down == 8, "reach " + reaches[r] + " up " + up + ", down " + down);
+		}
+		check(side[0] < side[1] && side[1] < side[2], "plain, golden, gilded: each farther than the one before");
+		for (int i = 0; i < 2000; i++) {
+			double y = CanActs.target(0, -60, 0, 64, -64, -20, random).y;
+			check(y >= -64 && y <= -20, "inside the world: " + y);
+		}
+		CanActs.set("minecraft:golden_apple", List.of("teleport 32"));
+		CanActs.set("minecraft:chorus_fruit", List.of("teleport"));
+		check(CanActs.lines(Items.GOLDEN_APPLE).get(0).toString().contains("can.teleport_far")
+				&& !CanActs.lines(Items.CHORUS_FRUIT).get(0).toString().contains("far"), "tooltip tells them apart");
 	}
 
 	/** The list as cans.js hands it over: a JavaScript array, one unknown line in it. */
@@ -153,6 +184,7 @@ public class CanActsTest {
 		table(JsonParser.parseString(Files.readString(Path.of(args[0]))).getAsJsonObject().getAsJsonObject("cans"));
 		parse();
 		fromScript();
+		teleport();
 		random();
 		lines();
 		System.out.println(fails == 0 ? "ALL " + checks + " OK" : fails + " FAILED");

@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-only
 // Runs Creative Brewing's potions.js with stubs and checks its brewing mixes (potions/potions #7): no two mixes take the
 // same reagent on the same potion, every creativecommon potion a mix names is registered by Creative Common, and each
-// of those has a name for all four bottle kinds. Run by tools/test_effect_rules.sh.
+// of those has a name for all four bottle kinds; and the colors of the two walkers. Run by tools/test_effect_rules.sh.
 const fs = require('fs')
 const vm = require('vm')
 const CC = 'development/creativeCommon/src/main/'
@@ -64,5 +64,15 @@ for (const n of used) {
 const want = { 'minecraft:awkward + minecraft:lily_pad': 'water_walker', 'creativecommon:water_walker + minecraft:fermented_spider_eye': 'lava_walker',
 	'minecraft:thick + minecraft:iron_block': 'magnet', 'minecraft:awkward + minecraft:experience_bottle': 'experience' }
 for (const [k, v] of Object.entries(want)) if (seen[k] !== 'creativecommon:' + v) bad.push(`${k} gives ${seen[k]}, not ${v}`)
+
+// Water Walker is blue (ruling L38), no other effect of the last dump has that color, Lava Walker keeps its orange-red
+const VINERY = 'development/creativeBrewing/members/vinery/src/main/java/net/satisfy/vinery/core/effect/'
+const color = f => parseInt(read(VINERY + f).match(/super\(MobEffectCategory\.\w+, 0x([0-9A-Fa-f]{6})\)/)[1], 16)
+const water = color('WaterWalkerEffect.java')
+if (!((water & 255) > 200 && (water & 255) > 2 * (water >> 16))) bad.push('Water Walker is not blue: ' + water.toString(16))
+if (color('LavaWalkerEffect.java') !== 0xCC3300) bad.push('Lava Walker changed its color')
+for (const mod of Object.values(JSON.parse(read('kubejs/exported/mob_effects.json')))) {
+	for (const [id, e] of Object.entries(mod)) if (id !== 'vinery:water_walker' && parseInt(e.color.slice(1), 16) === water) bad.push(`${id} has Water Walker's color`)
+}
 console.log(bad.length ? bad.map(b => 'FAIL ' + b).join('\n') : `potion mixes: ok (${mixes.length} mixes, ${used.size} potions)`)
 process.exit(bad.length ? 1 : 0)

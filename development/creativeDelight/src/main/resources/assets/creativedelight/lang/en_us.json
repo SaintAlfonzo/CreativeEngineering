@@ -36,6 +36,7 @@
   "creativeengineering.can.servings": "Servings: %s / %s",
   "tooltip.creativedelight.can.chance": "%s (%s%% chance)",
   "tooltip.creativedelight.can.teleport": "Teleports you a short way",
+  "tooltip.creativedelight.can.teleport_far": "Teleports you a long way",
   "tooltip.creativedelight.can.cure": "Clears %s",
   "tooltip.creativedelight.can.cure_all": "Clears all effects",
   "tooltip.creativedelight.can.heal": "Heals %s hearts",

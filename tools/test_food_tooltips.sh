@@ -13,6 +13,8 @@ C="$HOME/.gradle/caches/modules-2/files-2.1"
 cd "$ROOT"
 source "$ROOT/tools/java_test_cp.sh"
 CP="$CP:$ROOT/development/creativeDelight/build/classes/java/main:$ROOT/development/solRaspberryPie/build/classes/java/main:$(ls mods/rhino-forge-*.jar | tail -1)"
+CARROT="$(ls "$HOME"/.gradle/caches/forge_gradle/deobf_dependencies/local/SoL-Carrot-*/*/SoL-Carrot-*_mapped_official_*.jar | grep -v sources | tail -1)"
+CP="$CP:$CARROT"
 mkdir -p "$T/out"
 javac -proc:none -nowarn -cp "$CP" -d "$T/out" $(find tools/food_tooltip_test -name '*.java')
 java -cp "$T/out:$CP" com.SaintAlfonzo.creativedelight.compat.FoodTooltipTest > "$T/java.txt" 2>&1 || true
@@ -21,7 +23,8 @@ grep -q '^ALL [0-9]* OK' "$T/java.txt"
 
 python3 tools/mixin_audit.py creativeDelight solRaspberryPie --jar "$(ls development/solRaspberryPie/libs/SoL-Carrot-*.jar | tail -1)" > "$T/audit.txt" 2>&1 || true
 want() { [ "$(grep -c "^ok .*/$1.java" "$T/audit.txt")" = "$2" ] || { echo "FAIL mixin target of $1"; grep "$1" "$T/audit.txt"; exit 1; }; }
-want AppleSkinCanRowMixin 2; want AppleSkinTooltipRendererMixin 6; want CarrotFoodItemsMixin 1
+want AppleSkinCanRowMixin 3; want AppleSkinTooltipRendererMixin 7; want CarrotFoodItemsMixin 1
+want CarrotStatListMixin 1; want CarrotProgressGraphMixin 1
 python3 - <<'PY'
 import glob, io, json, re, sys, zipfile
 bad = []

@@ -3,9 +3,19 @@ package com.SaintAlfonzo.creativedelight.compat;
 
 import com.SaintAlfonzo.solraspberrypie.client.AlcoholShanks.Part;
 import com.SaintAlfonzo.solraspberrypie.compat.PackRemoved;
+import com.cazsius.solcarrot.tracking.FoodInstance;
+import com.cazsius.solcarrot.tracking.FoodList;
 import dev.latvian.mods.rhino.Context;
 import dev.latvian.mods.rhino.ScriptableObject;
+import net.minecraft.SharedConstants;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.nbt.ListTag;
+import net.minecraft.nbt.StringTag;
+import net.minecraft.server.Bootstrap;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.Items;
 
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Set;
 
@@ -19,6 +29,30 @@ public final class FoodTooltipTest {
 			fails++;
 			System.out.println("FAIL " + what);
 		}
+	}
+
+	/** The Food Dictionary leaves removed foods out, eaten or not; the player's saved list and its count keep them (L43). */
+	static void removedFoods() {
+		SharedConstants.tryDetectVersion();
+		Bootstrap.bootStrap();
+		Set<String> removed = Set.of("minecraft:cookie", "minecraft:melon_slice");
+		List<Item> foods = new ArrayList<>(List.of(Items.APPLE, Items.COOKIE, Items.BREAD, Items.MELON_SLICE));
+		PackRemoved.leaveOut(foods, removed);
+		check(foods.equals(List.of(Items.APPLE, Items.BREAD)), "removed foods left out, the order kept: " + foods);
+		PackRemoved.leaveOut(foods, Set.of());
+		check(foods.size() == 2, "no list: nothing left out");
+
+		FoodList eaten = new FoodList();
+		CompoundTag saved = new CompoundTag();
+		ListTag ids = new ListTag();
+		for (String id : List.of("minecraft:apple", "minecraft:cookie", "minecraft:melon_slice")) ids.add(StringTag.valueOf(id));
+		saved.put("foodList", ids);
+		eaten.deserializeNBT(saved);
+		List<Item> shown = new ArrayList<>(eaten.getEatenFoods().stream().map(FoodInstance::getItem).toList());
+		PackRemoved.leaveOut(shown, removed);
+		check(shown.equals(List.of(Items.APPLE)), "eaten list: only the food still in play: " + shown);
+		check(eaten.getEatenFoodCount() == 3 && eaten.hasEaten(Items.COOKIE) && eaten.serializeNBT().getList("foodList", 8).size() == 3,
+				"the saved record keeps all three");
 	}
 
 	public static void main(String[] args) {
@@ -38,10 +72,7 @@ public final class FoodTooltipTest {
 		check(PackRemoved.toIds(list).equals(Set.of("a:b", "c:d")), "a script's array: " + PackRemoved.toIds(list));
 		check(PackRemoved.toIds(List.of("a:b")).equals(Set.of("a:b")), "a Java list");
 		check(PackRemoved.toIds(null).isEmpty() && PackRemoved.toIds("a:b").isEmpty(), "no list");
-		Set<String> removed = Set.of("a:b");
-		check(PackRemoved.leftOut("a:b", removed, false), "removed, never eaten: out");
-		check(!PackRemoved.leftOut("a:b", removed, true), "removed, eaten before: stays");
-		check(!PackRemoved.leftOut("c:d", removed, false), "in play: stays");
+		removedFoods();
 		System.out.println(fails == 0 ? "ALL " + checks + " OK" : fails + " FAILED of " + checks);
 	}
 }

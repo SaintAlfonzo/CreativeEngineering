@@ -47,7 +47,7 @@ public class ChunkGeneratorStructureBiomeRulesMixin {
 	private StructureStart creativeengineering$surfaceCheck(StructureStart start, StructureSet.StructureSelectionEntry entry,
 			StructureManager structureManager, RegistryAccess registryAccess, RandomState randomState,
 			StructureTemplateManager templateManager, long seed, ChunkAccess chunk) {
-		StructureStart out = StructureBiomeRules.surfaceMin(start, entry.structure().value(), (ChunkGenerator) (Object) this, randomState, chunk);
+		StructureStart out = StructureBiomeRules.surfaceMin(start, entry.structure().value(), (ChunkGenerator) (Object) this, randomState, chunk, seed);
 		out = StructureBiomeRules.surfaceCheck(out, entry.structure().value(), (ChunkGenerator) (Object) this, randomState, chunk);
 		if (out != start && start.isValid() && !out.isValid()) LocateStats.reject(entry.structure().value(), chunk.getPos(), LocateStats.Reason.SURFACE_CHECK);
 		return out;

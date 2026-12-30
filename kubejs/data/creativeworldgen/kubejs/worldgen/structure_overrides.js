@@ -23,8 +23,9 @@
 // A rule's optional surface_check tag: those structures (dungeons with a staircase to the surface) also may not start
 // where the surface above them is one of the rule's biomes or under water (Creative Common checks the noise surface).
 //
-// SURFACE MIN (surface_min in structure_groups.json, {"structure id": {y, note}}): the structure only starts where the ground
-// above it is at y or higher (the underground bunker: high terrain). Same Java class; its slot goes to the group's next pick.
+// SURFACE MIN (surface_min in structure_groups.json, {"structure id": {y, lower_chance, note}}): the structure starts where the
+// ground above it is at y or higher; under lower dry ground only with lower_chance (0 when left out), never under the sea floor
+// (the underground bunker: prefers high terrain). Same Java class; a refused slot goes to the group's next pick.
 //
 // BIOME FITS (biome_fits.json): a fit is a biome list and the structure tag of the same name (land/oak). A structure
 // in the tag spawns in its fit's biomes plus every parent fit's (land/oak: land/oak + land), never a sibling's, in
@@ -421,7 +422,7 @@
 		return out
 	}
 
-	// surface_min -> { structure id: least ground y }; problems go to errors
+	// surface_min -> { structure id: { y, lower_chance } }; problems go to errors
 	function planSurfaceMin(minDoc, allIds, absentIds, errors) {
 		var out = {}
 		Object.keys(minDoc).sort().forEach(function (id) {
@@ -430,7 +431,9 @@
 			if (absentIds[id]) return
 			if (allIds.indexOf(id) < 0) return errors.push(where + ': unknown structure')
 			if (!m || typeof m !== 'object' || !isInt(m.y) || m.y < -64 || m.y > 320) return errors.push(where + '.y must be a whole number from -64 to 320')
-			out[id] = m.y
+			var lower = m.lower_chance === undefined ? 0 : m.lower_chance
+			if (typeof lower !== 'number' || !(lower >= 0 && lower <= 1)) return errors.push(where + '.lower_chance must be a number from 0 to 1')
+			out[id] = { y: m.y, lower_chance: lower }
 		})
 		return out
 	}
@@ -1259,7 +1262,8 @@
 			out('')
 		})
 		Object.keys(surfaceMin).forEach(function (id) {
-			out('Surface minimum: ' + code(id) + ' only starts where the ground above it is at y ' + surfaceMin[id] + ' or higher.')
+			out('Surface minimum: ' + code(id) + ' starts where the ground above it is at y ' + surfaceMin[id].y + ' or higher, under lower dry ground '
+				+ (surfaceMin[id].lower_chance > 0 ? 'with chance ' + surfaceMin[id].lower_chance : 'never') + '.')
 			out('')
 		})
 
