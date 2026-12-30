@@ -19,3 +19,6 @@ Controlling-forge-1.19.2-10.0+7.jar,client,client only
 rubidium-mc1.19.2-0.6.2c.jar,client,client only
 roomForTwo-0.2.0-ce-19.2-01.jar,both,hosted by the site
 ElytraBombing-Forge-1.19.2-1.0.0.jar,both,browser download
+rhino-forge-1902.2.3-build.284.jar,both,library
+kubejs-forge-1902.6.2-build.73.jar,both,library
+creativecommon-1.3.0.jar,both,hosted by the site
