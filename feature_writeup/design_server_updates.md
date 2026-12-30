@@ -194,12 +194,8 @@ Modrinth or CurseForge download address, or is marked as put in by hand (`browse
 mods no program may download. The setup runs `launcher.jar --install`, which fetches the newest signed version. It
 needs internet and Java 17 or 21. `ce2-server.service` in the new folder runs it as a system service.
 
-**Part C (Creative Common)** is written but not in the mod yet: a test run (r1229) rebuilds jars until
-[RUNNER.md](testing/RUNNER.md) says idle. Then: move `tools/server_launcher/creative_common/com/` into
-`development/creativeCommon/src/main/java/`, `git apply tools/server_launcher/creative_common/wiring.patch`, delete
-the folder, point `LAUNCHER_LINK` in `tools/player_pack/amp.py` at the new place, build. `/serverpack` takes the console's words, permission level 4.
-
-The game and the launcher talk through files in `updater/`:
+**In the game** (Creative Common, `serverpack/`): `/serverpack` takes the console's words (permission level 4), admins see
+what the launcher says, and joins are refused while an update is checked. The game and the launcher talk through files in `updater/`:
 
 | File | Written by | Meaning |
 |---|---|---|
@@ -208,9 +204,25 @@ The game and the launcher talk through files in `updater/`:
 | `closed` | launcher | While it exists, joins are refused at the first login packet, before AutoModpack hands out the new version |
 | `heartbeat` | game | Touched from the main thread every few seconds; too old means the game hangs |
 
-The launcher starts the game with the environment variable `CE_SERVER_LAUNCHER`, so a game started without it does not wait
-for answers. Until part C exists: commands work in the console only, joins stay open during the 2-minute check, and a hang is noticed
-only by the watchdog.
+The launcher starts the game with the environment variable `CE_SERVER_LAUNCHER`; a game started without it says that there
+is no launcher. A pack without Creative Common has the commands in the console only, joins stay open during the check, and
+a hang is noticed only by the game's own watchdog.
 
 **Tests without the game:** `bash tools/test_server_launcher.sh` (a stand-in game that crashes, hangs and ends on
 request) and `bash tools/test_publish_pack.sh`.
+
+**With a real server:** `python3 tools/server_launcher/test/real_server.py <empty folder>` sets up a Forge server with the
+small test pack from a local site and goes through commands, an update and the rollback of a version that cannot start.
+It starts the game, so only in a run the owner asked for.
+
+## 8. Tests in the game (owner)
+
+On the test server and the `Test` client, with the throwaway key. The agent publishes the versions.
+
+| Test | Do | Passes when |
+|---|---|---|
+| 1 New server | Run the setup script from `~/ce_publish_test/out/server_setup/` in a new folder, start `start.sh`, `/op` yourself | The server starts; `/serverpack status` in chat gets an answer |
+| 2 Join | Import the new starter zip, join with the invite | The pack downloads; after the restart you are in the world |
+| 3 Update | After a new version is published: `/serverpack update now`, stay online | You are disconnected; joining is refused for about 2 minutes; then your game downloads the new version |
+| 4 Rollback | After a broken version is published: `/serverpack update now` | The server comes back by itself on the version before, with the world, and says so in chat |
+| 5 By itself | Set `update.check` and `restart.at` in `updater/settings.properties` a few minutes ahead, restart the launcher | Warnings appear in chat; the update and the restart happen |

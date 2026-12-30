@@ -300,15 +300,15 @@ of it.
 names the download address -> signed pack on the GitHub Pages site -> files from Modrinth, CurseForge, the site and the
 browser -> restart -> join.
 
-**Pack (client side):** 20 mods ([test_pack.csv](../tools/player_pack/test_pack.csv)), the 16 switched-on resource packs, the `options.txt` that switches them on, the license
+**Pack (client side):** 23 mods ([test_pack.csv](../tools/player_pack/test_pack.csv)), the 16 switched-on resource packs, the `options.txt` that switches them on, the license
 notice. No configs, scripts or own content mods.
 
 | Group | Mods | Also on the server |
 |---|---|---|
-| Libraries | Architectury, Cloth Config, Bookshelf, CreativeCore, Puzzles Lib, Balm, Curios, Bad Packets, Kotlin for Forge | yes |
+| Libraries | Architectury, Cloth Config, Bookshelf, CreativeCore, Puzzles Lib, Balm, Curios, Bad Packets, Kotlin for Forge, KubeJS, Rhino | yes |
 | Basic and quality of life | JEI, WTHIT, AppleSkin, Clumps, Packet Fixer, FerriteCore | yes |
 | Client only | Mouse Tweaks, Controlling, Rubidium | no |
-| Hosted by the site | Room for Two (our backport, 74 KB) | yes |
+| Hosted by the site | Room for Two (our backport, 74 KB), Creative Common | yes |
 | Browser download | Elytra Bombing | yes |
 
 The two resource packs of D36 also open in the browser: 3 browser downloads.
@@ -538,6 +538,10 @@ whose proxy may drop login messages.
 - 2026-12-29: D50, D51 answered (R80, R81), owner: "start the build". Built: version folders and the signed server list in
   `publish_pack.py`, the patched client jar (four classes), the launcher, the server setup folder. Offline only. Next: the
   in-game command in Creative Common, then the test site and starter zip again in the new layout.
+- 2026-12-29: `/serverpack` built into Creative Common; setup, commands, update and rollback pass on a real Forge server with
+  the small test pack, and a client joins it. Test site published as `v/test-5`, starter zip test 4, server setup folder
+  built. The small test pack now has 23 mods (KubeJS, Rhino and Creative Common added). Next: the owner's tests in
+  [design_server_updates.md](design_server_updates.md) section 8, then the signing tests.
 - 2026-12-29: folder per version on the one site tried offline with a patched client, works; now recommended in D50; D51 opened.
 - 2026-12-29: D50 rewritten: the game server hands out the signed pack, recommended over a second GitHub address.
 - 2026-12-29: D44, D45, D48 answered (R77 to R79); D50 got a one-address option.

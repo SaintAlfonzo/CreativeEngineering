@@ -5,7 +5,7 @@ real_server.py - the server setup, the launcher and /serverpack with a real Forg
 (feature_writeup/design_server_updates.md). Starts a throwaway game server: only in a run the owner asked for, one game at
 a time (skill scratch-test). Signs with a copy of the throwaway key, serves the site on this machine, pushes nothing.
 
-    python3 tools/server_launcher/test/real_server.py <empty work folder>
+    python3 tools/server_launcher/test/real_server.py <empty work folder outside the instance>
 
 Steps: publish, setup.sh, start, commands from the game's own console, update (joins refused while it is checked),
 an update that cannot start (rolled back), stop.
@@ -63,6 +63,8 @@ class Site:
 			record, found = listed(path)
 			for rel, source in self.extra.items():
 				found[rel] = record['serverFiles'][rel] = (source, pp.file_hash(source))
+				if rel.endswith('.jar'):
+					record['stamps'][os.path.basename(rel)] = {'version': 'test'}      # counts as our own
 			return record, found
 		pp.check_privacy, pp.listed_pack = keep, more
 		quiet = type('Quiet', (http.server.SimpleHTTPRequestHandler,), {'log_message': lambda *a: None})
