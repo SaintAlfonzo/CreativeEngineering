@@ -27,6 +27,9 @@ Not a maintained tool; they ran in a scratch folder, and the paths in `lib.py` n
 | `fine.py`, `finepic.py` | One seed in detail (`../seed_21_*.png`): one point per 10 blocks, then the continent sizes, biome colors and detailed map |
 | `waterpic.py` | Biome colors with only rivers, lakes and the ponds at the end of a river (`../seed_22_biomes_water.png`); run `fine.py` for the seed first |
 | `colors.py`, `tops.py` | The biome colors (`COL`); `seeds16.py` looks for them in a folder `viz` next to the programs' folder |
+| `bounds.py` | The clustered world (`BOUNDS=1`, off by default): pull on land near the border, climate from north to south, deep sea along the border, river weights by biome group |
+| `pangea.py`, `pangeapic.py`, `pangeastat.py` | Works out one seed that way, draws it (`../seed_22_clustered_world.png`; its text lines are in `data/pangea_22.txt`), measures it |
+| `rtest.py`, `walltest.py`, `offcheck.py` | Choice of the river weights; how far mountains move the climate; with `BOUNDS` off rivers, lakes and ponds come out as before |
 | `oceans.py` | Ocean biome shares of the 16 seeds, new and today |
 | `feat.py` | The feature mode trial (`../feature_mode_trial.png`) |
 

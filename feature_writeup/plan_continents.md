@@ -36,6 +36,11 @@ Rows: `biomes #34` to `#36`. Open decisions: [plan_continents_decisions.md](plan
 | CNT-25 | "blend the shallow to deep sea to be much more gradual so the inner most only is deep, shoot for 35% deep" | Section 2.8; read as 35 % of the sea, not of the map | 2026-12-30 | chat 2026-12-30 |
 | CNT-26 | "im still seeing coastal rivers, and id like river branches to cancel/seperate from each other farther" | Section 7, steps 4, 6 and 8 | 2026-12-30 | chat 2026-12-30 |
 | CNT-27 | "deep sea % can be raised to ~45/50 percent of ocean biomes" | Section 2.8: 47 % on average, counted in ocean biomes; replaces the 35 % of CNT-25 | 2026-12-30 | chat 2026-12-30 |
+| CNT-28 | "rivers should have lower frequency in arid biomes, and higher frequency in wet biomes (high cost vs low cost, weigh starting and ending positions higher or lower)" | Section 2.12, rivers | 2026-12-30 | chat 2026-12-30 |
+| CNT-29 | "keep ocean skirt at ~1k width on each side"; "keeping 500 blocks of ocean skirt always and pulling the continents back for about 1k before that (should still have some variation in that 1k, not every continent should extend to that edge just because of current behavior)" | Always sea within 500 blocks of the border; land pulled back between 500 and 1,500; narrows the 1,000 to 3,000 of SWR-16 | 2026-12-30 | chat 2026-12-30 |
+| CNT-30 | "climate should get colder north and warmer south"; "keep climate bands bendy, and allow mountain ranges to draw/affect these curves" | Section 2.12, climate | 2026-12-30 | chat 2026-12-30 |
+| CNT-31 | "deep sea should be the entire edge of the skirt, with a lowered chance in the center mass (25%)" | In the clustered world only; elsewhere CNT-27 stands | 2026-12-30 | chat 2026-12-30 |
+| CNT-32 | "this new pangea style generation (1 clustered land mass, floating in vast ocean, similar to legacy console generation) should be disabled by default and enabled for the server seed picking" | A setting, off by default | 2026-12-30 | chat 2026-12-30 |
 
 ## 1. What makes the continents
 
@@ -290,6 +295,24 @@ by the owner, 2026-12-30). Seed 546415150978914324, the first one drawn, not pic
 - Inside the border: 55 % land, 42 % of the ocean biomes deep, 98 km of rivers, 28 lakes, 7 river ponds. 0, 0 lies in the sea.
 - Seven landmasses from 20 square kilometers reach in; six of them are cut by the border.
 
+### 2.12 The clustered world (CNT-28 to CNT-32)
+
+[seed_22_clustered_world.png](seed_preview/seed_22_clustered_world.png): the seed of 2.11 with the new rules, border of 15,000 x 40,000, long side north to south.
+Off by default; with it off the preview gives the same land, rivers, lakes and ponds as before (`offcheck.py`). Numbers and strengths: `bounds.py`.
+
+| Part | Rule in the preview | Seed 22 |
+|---|---|---|
+| Border | Within 500 blocks: always sea, outside too. From 1,500 to 500 a growing pull lowers the land number, with slow bends and stretches that are pulled back up to 600 more; corners rounded | Closest land 575 blocks; 45 % of the area inside is land, 269 square kilometers |
+| Landmasses | Still separate, 1,000 blocks of sea between them (CNT-9); the pull works before links are cut and land grows, so those rules hold | Four from 20 square kilometers: 66, 62, 50, 27 |
+| Deep sea | Starts 250 blocks from land in the skirt, 560 in the center; always deep within 250 blocks of the border. Warm sea has no deep kind, so there it becomes deep lukewarm ocean | Center 24 %, last 250 blocks 100 %, all together 45 % |
+| Climate | Even slope from frozen to hot, plus slow bends and 28 % of today's noise. Mountain chains let little through, so the bands gather along them and bend through the gaps; high ground is colder | 35 % of the band lines on land lie at a chain, 16 % without the mountain rule. Mountains move a band by 440 blocks (median), up to 3,600 |
+| Rivers | Groups from `season_types.json` and `biome_traits.json`. Arid, dry, neither, wet: cost of a step 2.5, 1.4, 0.7, 0.35; chance of a start 0.35, 0.75, 1.8, 4; ends in arid land avoided, in wet land preferred | 0.14, 0.33, 0.36, 0.50 km per square kilometer; the baseline has 0.42, 0.56, 0.38, 0.48. 89 km in all (baseline 98) |
+
+- The climate has to be worked out for the whole area once, when the world is created, because the mountains act over long distances. It needs a border, so it only works in this mode.
+- Hot land is wide in the south: sand and red sand cover most of the last quarter. The balancing of the biomes (step 4) has to be done again for this mode.
+- The river draw depends on the number of the landmass, so any change to the land redraws them: two draws gave 89 and 100 km. In the game the number has to come from a fixed place of the landmass.
+- 0, 0 lies in the sea on this seed. The offset (section 4) moves land, not the climate or the border.
+
 ## 3. Changing it
 
 In Creative Worldgen, as one step between Minecraft's continent function and Tectonic's curve, so that all users of the number (Tectonic, Terralith's arches and
@@ -467,3 +490,4 @@ Land and sea of an 80,000 x 80,000 map take 0.15 seconds outside the game, so st
 - 2026-12-30: CNT-24 to CNT-26: slightly larger continents chosen, gradual sea with 35 % deep (2.8), no rivers along the coast, branches farther apart (7).
 - 2026-12-30: one seed in detail, seed 21 (2.10). CNT-27: 47 % of the ocean biomes deep (2.8).
 - 2026-12-30: seed 22, an unpicked random seed, drawn as the baseline for the world bounds (2.11).
+- 2026-12-30: CNT-28 to CNT-32: the clustered world, drawn on seed 22 (2.12).

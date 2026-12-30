@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-only
 // Cheapest ways from one cell. cost: per step into a cell; block: may not be entered; goal: stop at the first one at least gd cells away; skip: not walked through beyond 3 cells;
-// target: candidates at least far cells away, the one with the lowest cost per distance wins (search goes on to 2.2 times its cost). Returns the goal or the best target, -1 if none.
+// target: candidates at least far cells away (1, or a weight in 16ths: more = avoided), the one with the lowest cost per distance wins (search goes on to 2.2 times its cost). Returns the goal or the best target, -1 if none.
 #include <stdlib.h>
 #include <math.h>
 typedef struct{double c;int p;} It;
@@ -11,6 +11,6 @@ int route(int n,const float*cost,const unsigned char*block,int s,double maxc,con
   for(int i=0;i<n*n;i++){dist[i]=1e18;prev[i]=-1;seen[i]=0;} dist[s]=0; push(&h,&hn,&hm,0,s);
   while(hn){It t=pop(h,&hn);int p=t.p;if(seen[p])continue;if(t.c>maxc)break;if(best>=0&&t.c>bc*2.2)break;seen[p]=1;int i=p/n,j=p%n;double d=hypot(i-si,j-sj);
     if(goal&&goal[p]&&d>=gd){best=p;break;} if(skip&&skip[p]&&d>3)continue;
-    if(target&&target[p]&&d>=far){double q=t.c/d;if(q<bq){bq=q;best=p;bc=t.c;}}
+    if(target&&target[p]&&d>=far){double q=t.c/d*(target[p]==1?1.:target[p]/16.);if(q<bq){bq=q;best=p;bc=t.c;}}
     for(int k=0;k<16;k++){int a=i+A[k],b=j+B[k];if(a<0||b<0||a>=n||b>=n)continue;int v=a*n+b;if(block[v]||seen[v])continue;double e=t.c+cost[v]*(k<8?(A[k]&&B[k]?1.4142135623730951:1.):2.23606797749979);if(e<dist[v]){dist[v]=e;prev[v]=p;push(&h,&hn,&hm,e,v);}}}
   free(h);return best;}

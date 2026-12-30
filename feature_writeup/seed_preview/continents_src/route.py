@@ -24,9 +24,12 @@ def ground_maps(s,p2):                             # ground with mountains, coas
 def base_maps(s,p2): y,b=ground_maps(s,p2); return newsea(y,b,s)[:2]
 def smooth_noise(rng,n,cells):                # soft random hills, -1 to 1
 	a=Image.fromarray(rng.normal(size=(cells+3,cells+3)).astype(np.float32)).resize((n,n),Image.BICUBIC); a=np.asarray(a); return a/abs(a).max()
+def soft4(a):                                    # blended over about 200 blocks at biome borders
+	for _ in range(4): a=blur(a)
+	return a
 def reach(m,r): return morph(m.astype(np.float32),r,np.maximum)>.5
-def plan(s,kn=KN,p2=.68,maps=None):          # maps: ground and biomes of one landmass (routewide.py)
-	y,b=maps or base_maps(s,p2); n=len(y); WB=n*STEP; rng=np.random.default_rng(abs(s)%2**63); N=np.array(K.table()[3]); oc=np.char.find(N[b],'ocean')>=0; low=oc|(y<60); L=label(low); A=np.bincount(L.ravel()); sea=low&(A[L]>=400); old=low&~sea; land=~sea
+def plan(s,kn=KN,p2=.68,maps=None,wet=bounds.ON):          # maps: ground and biomes of one landmass (routewide.py)
+	kn=dict(kn,**bounds.KNW) if wet else kn; y,b=maps or base_maps(s,p2); n=len(y); WB=n*STEP; rng=np.random.default_rng(abs(s)%2**63); N=np.array(K.table()[3]); oc=np.char.find(N[b],'ocean')>=0; low=oc|(y<60); L=label(low); A=np.bincount(L.ravel()); sea=low&(A[L]>=400); old=low&~sea; land=~sea
 	w=np.ones(len(N));
 	for i,q in enumerate(N):
 		for ks,v in WET:
@@ -54,7 +57,7 @@ def plan(s,kn=KN,p2=.68,maps=None):          # maps: ground and biomes of one la
 		th=r2.random()*np.pi; dx,dy=gx-j+warp[0]*3,gy-i+warp[1]*3; u=(dx*np.cos(th)+dy*np.sin(th))*STEP; v=(-dx*np.sin(th)+dy*np.cos(th))*STEP; m=((u/(r*1.3))**2+(v/(r*.8))**2<1)&land&(ys<ys[i,j]+25); m[i,j]=True; water|=m; lakes.append((i,j,r))
 	lake=water.copy(); wind=1+.4*smooth_noise(rng,n,WB//400)+1.1*smooth_noise(rng,n,WB//1300)
 	bend=[(smooth_noise(rng,n,WB//1500)*260+smooth_noise(rng,n,WB//600)*40).astype(np.float32) for _ in (0,1)]      # the same shift for all rivers at one place, so joins stay joined
-	cost=(1+np.maximum((ys-72)/13,0)**kn['mountain'])*np.clip(wind,.3,2.4)+np.interp(dsea,(100,400,700,1200),(9,7,2.5,0)); cost=np.where(lake,kn['lake_cost'],cost); riv=np.zeros((n,n),int); rivers=[]; ponds=[]
+	cost=(1+np.maximum((ys-72)/13,0)**kn['mountain'])*np.clip(wind,.3,2.4)+np.interp(dsea,(100,400,700,1200),(9,7,2.5,0)); G4=bounds.biome_classes(N)[b] if wet else np.full(b.shape,2); by=lambda k: soft4(np.array(bounds.RIV[k],np.float32)[G4]) if wet else np.ones(b.shape); cost=cost*by('cost'); many=by('many'); endw=np.clip(np.rint(by('end')),2,255).astype(np.uint8) if wet else np.uint8(1); cost=np.where(lake,kn['lake_cost'],cost); riv=np.zeros((n,n),int); rivers=[]; ponds=[]
 	coast=land&reach(sea,STEP); NB=[(a,c,(a*a+c*c)**.5) for a in (-2,-1,0,1,2) for c in (-2,-1,0,1,2) if (a or c) and max(abs(a),abs(c))*(a*a+c*c!=5)<2 or a*a+c*c==5]; ends=[]; ne=0; endm=np.zeros((n,n),bool); dry=np.zeros((n,n),bool); gi=np.mgrid[0:n,0:n]; disc=lambda p,r: (gi[0]-p[0])**2+(gi[1]-p[1])**2<(r/STEP)**2
 	RD=20; kern=np.hypot(*np.mgrid[-RD:RD+1,-RD:RD+1]).astype(np.float32); apart=np.full((n+2*RD,n+2*RD),99.,np.float32); fld=[0,None]      # distance to the nearest river in cells, kept up to date river by river
 	def crowd():                               # extra cost near older rivers, more the nearer: rivers keep apart unless they join
@@ -67,13 +70,13 @@ def plan(s,kn=KN,p2=.68,maps=None):          # maps: ground and biomes of one la
 	for k in order:
 		pts=np.argwhere(coast&(G==k)); pts=pts[(pts.min(1)>3)&(pts.max(1)<n-4)]; rng.shuffle(pts); gap=1.; fails=[]
 		for m0 in pts:
-			if any((m0[0]-e[0])**2+(m0[1]-e[1])**2<(kn['mouth']*gap/STEP)**2 for e in ends): continue
+			if any((m0[0]-e[0])**2+(m0[1]-e[1])**2<(kn['mouth']*gap/max(1,many[tuple(m0)])**.8/STEP)**2 for e in ends): continue
 			if any((m0[0]-e[0])**2+(m0[1]-e[1])**2<(550/STEP)**2 for e in fails): continue
 			gap=rng.uniform(.6,1.7)          # uneven spacing
-			if rng.random()>kn['mouth_p']: ends.append(tuple(m0)); continue
+			if rng.random()>kn['mouth_p']*min(1,many[tuple(m0)]): ends.append(tuple(m0)); continue
 			m0=tuple(int(v) for v in m0); far=kn['far']/STEP; fr=np.zeros((n,n),bool); fr[4:-4,4:-4]=True
 			while ne<len(ends): endm|=disc(ends[ne],1000); ne+=1
-			best,dist,prev,seen=ways(np.where(riv>0,np.minimum(cost,kn['river_cost']),cost+crowd()),sea|dry,m0,target=coast&fr&((riv>0)|~endm),far=far)
+			best,dist,prev,seen=ways(np.where(riv>0,np.minimum(cost,kn['river_cost']),cost+crowd()),sea|dry,m0,target=(coast&fr&((riv>0)|~endm))*endw,far=far)
 			if best: best=(dist[best],dist[best]/np.hypot(best[0]-m0[0],best[1]-m0[1]),best)
 			def back(p):
 				r=[tuple(int(v) for v in p)]
@@ -124,9 +127,9 @@ def plan(s,kn=KN,p2=.68,maps=None):          # maps: ground and biomes of one la
 		while q<len(P)-6:
 			q+=max(8,int(kn['arm_every']/STEP/1.4*rng.uniform(.5,1.5)))
 			if q>=stop: break
-			if q>=len(P)-5 or rng.random()>ap or lake[P[q]]: continue
+			if q>=len(P)-5 or rng.random()>ap*min(1,many[P[q]]) or lake[P[q]]: continue
 			p0=P[q]
-			if dsea[p0]<500 or any((p0[0]-v[0])**2+(p0[1]-v[1])**2<(kn['fork']/STEP)**2 for v in forks): continue
+			if dsea[p0]<500 or any((p0[0]-v[0])**2+(p0[1]-v[1])**2<(kn['fork']/max(1,many[p0])**.5/STEP)**2 for v in forks): continue
 			aw=away(); L=rng.uniform(*kn['arm'])/STEP; tl=rng.random()<kn['arm_lake']; da=np.hypot(gi[0]-p0[0],gi[1]-p0[1])
 			goal,dist,prev,seen=ways(cost+crowd()*np.where(da>7,1,.4),sea|(riv>0)|dry,p0,L*2.4+kn['arm_budget'],lake if tl else None,14,None if tl else lake); kd='lake'
 			if goal is None:

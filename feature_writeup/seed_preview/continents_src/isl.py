@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: GPL-3.0-only
-from wide import *
+from wide import *; import bounds,links as _lk
 def links2(m,o,see=1500,big=6.0,least=1.0):       # as links(), but strips between islands stay: one side has to be a large body
 	cut=m&~o; R=label(cut); out=np.zeros(m.shape,bool); g=int(see/STEP); ys,xs=np.nonzero(R); v=R[ys,xs]; s=np.argsort(v,kind='stable'); v,ys,xs=v[s],ys[s],xs[s]; b=np.r_[0,np.flatnonzero(np.diff(v))+1,len(v)]
 	for i,j in zip(b[:-1],b[1:]):
@@ -13,7 +13,7 @@ def links2(m,o,see=1500,big=6.0,least=1.0):       # as links(), but strips betwe
 def swell(seed,c,W,k,name):                        # slow noise, spread about 1
 	n=raw(seed,W,f'sw{seed}{c}{name}','1,1,.3',-10,SET[c]['z']*k,'creative:islands'); return n/.3
 def base(seed,c,W):                                # continents finished, islands as they are; heights over the sea; steps of distance to the landmasses
-	s=SET[c]; a=raw(seed,W,f'I{seed}{c}',size=s['z']); t=level(s['p']); rare=isles(a); o=opened(a,s['w']/2)>=t; m=a>=t
+	s=SET[c]; a=raw(seed,W,f'I{seed}{c}',size=s['z']); t=level(s['p']); PB=bounds.pull(seed,a,t,float(np.quantile(_lk.Q,.02))) if bounds.ON else 0; bounds.PB=PB; a=a+PB; rare=isles(a); o=opened(a,s['w']/2)>=t; m=a>=t
 	m&=~(morph(links(m,o).astype(np.float32),s['g'],np.maximum)>.5)
 	if s['gap']:
 		zc,_,_=contest(bodies(m,5)[0],s['gap']/2); m&=~(morph(zc.astype(np.float32),s['gap']/2,np.maximum)>.5)

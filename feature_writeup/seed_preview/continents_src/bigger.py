@@ -15,7 +15,7 @@ def shape_big(seed,p2,reach_=2500):            # setting D with larger landmasse
 		zc,_,_=contest(q(Z),g); L=np.where(~big&(morph(zc.astype(np.float32),g,np.maximum)>.5),0,L); L=np.where(isl>0,0,L); land=old|(L>0); B_=(L>0).astype(np.float32); near=np.zeros(m.shape,np.float32)
 	for q in range(4): near+=.25*(morph(B_,100+q*200,np.maximum)>.5)
 	h=f+np.maximum(sw,0)*(L==0)+dl*near*np.clip(1-np.maximum(f,0)/(2*dl),0,1);      # deep inland the ground stays as it is
-	tgt=np.where(land,np.maximum(h,.02),np.where(h>=0,-.02-.3*far(land)/1500,h)); return blur(tgt-f),land,L>0
+	tgt=np.where(land,np.maximum(h,.02),np.where(h>=0,-.02-.3*far(land)/1500,h)); return blur(tgt-f)+bounds.PB,land,L>0
 def land_now(seed):
 	f,m,rare,w=base(seed,'D',WB); n=np.clip(swell(seed,'D',WB,1,'s'),-2.2,2.2); A,b,join=Q['strong']; sw=(A*n+b)*w; new=(f+sw>=0)&(w>0); x=new.astype(np.float32); new|=(morph(morph(x,join,np.maximum),join,np.minimum)>.5)&(w>0); return (m&(w==0))|new
 c0=slice(int(MG/STEP),int((MG+20000)/STEP))

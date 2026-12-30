@@ -1,7 +1,7 @@
 # SPDX-License-Identifier: GPL-3.0-only
 import os,sys; os.environ['WB']='72000'        # one seed in detail: 30,000 blocks at one point per 10 blocks, inside the wide map of 72,000
 from routewide import *
-FS=10; RF=15000; MA=400; WF=2*(RF+MA); NF_=WF//FS; TL=770          # step, half the drawn width, margin for the smoothing, points per side
+FS=10; RF=int(os.environ.get('RF',15000)); MA=400; WF=2*(RF+MA); NF_=WF//FS; TL=770          # step, half the drawn width, margin for the smoothing, points per side
 def seed_of(no): return int(open(D+'seeds_named.txt').read().split()[no-17])
 def tile(q):                                   # ground and biomes of one tile; same steps as ground_maps, the shape change read from the 50-block grid
 	s,i0,j0,a,FS,TL,WF=q; tag=f'fi{s}_{FS}_{i0}_{j0}'; w=TL*FS; cz=-WF/2+i0*FS+w/2; cx=-WF/2+j0*FS+w/2; a=np.pad(a,((0,1),(0,1)),'edge'); x=lambda c: (c-w/2+np.arange(TL)*FS+FS/2+WB/2)/STEP-.5
