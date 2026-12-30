@@ -8,26 +8,34 @@ plan and leaves this file. When it is empty it stays, with a note saying so, for
 
 CNT-D1 and CNT-D2 are answered (CNT-9: D and strong).
 
-## CNT-D3: what should change about the rivers?
+## CNT-D3: how many rivers?
 
-What places them today: [plan_continents.md](plan_continents.md) section 5. Several answers can be combined; previews follow before anything is built.
+The routes give 0.44 km of river per square kilometer of land, about a third of today's open rivers, but long and connected. Pictures: [today and
+new](seed_preview/rivers_compare.png), [four seeds](seed_preview/rivers_new.png).
 
-- **a:** number and distance. Today about twice as far apart as in Minecraft.
-- **b:** winding.
-- **c:** width and depth. Today about 35 to 40 blocks wide and 4 deep.
-- **d:** fewer small rings.
-- **e:** surface rivers through the mountains. Today they go under them in tunnels.
-- **How (rec):** with a river noise of its own, so that hills and biomes stay where they are.
+- **a:** as drawn.
+- **b (rec):** about half again as many: mouths 1,800 instead of 2,600 blocks apart, more side branches, and more that end in a lake or pond.
+- **c:** about twice as many.
 
 Answer:
 
-## CNT-D4: dunes?
+## CNT-D4: which two dune biomes?
 
-Picture: [dunes_two_kinds.png](seed_preview/dunes_two_kinds.png).
+Low ridges on one, steep hills on the other ([picture](seed_preview/dunes_two_kinds.png)), placed as neighbors (CNT-15).
 
-- **a (rec):** Tectonic's low ridges, up to 15 blocks, on all flat, hot and dry deserts. Easy to walk and build on.
-- **b:** Terralith's steep hills, up to 75 blocks, in the same places. Changes deserts a lot.
-- **c:** both: low ridges everywhere, steep ones in the middle of large deserts.
-- **d:** none, as today.
+- **a (rec):** `minecraft:desert` with low ridges, `terralith:ancient_sands` with steep hills. Both exist and are pure sand; both get a larger share (today 0.16 % and 0.06 %).
+- **b:** two new biomes of the pack's own. Own names, colors and plants, but mobs, structures, weather and crops have to be set up for them.
+
+Answer:
+
+## CNT-D5: rivers through high ground?
+
+River water always stands at 63. 10 to 19 % of the river length lies under ground higher than 100, 2 to 6 % higher than 140.
+
+- **a (rec):** an open valley or gorge up to about 110, a tunnel above that.
+- **b:** always an open gorge, up to 100 blocks deep and more.
+- **c:** a tunnel from about 80 on, as Tectonic does today.
+
+Tectonic's own tunnel rivers follow the old river lines and would be switched off in all three.
 
 Answer:

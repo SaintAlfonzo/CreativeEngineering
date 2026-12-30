@@ -15,6 +15,8 @@ Not a maintained tool; they ran in a scratch folder, and the paths in `lib.py` n
 | `names.py`, `seeds16.py` | The noises needed, and the sheet of 16 seeds (`../seeds_16.png`) |
 | `bed.py` | Ground height across a river line, by distance from the coast and the mountains |
 | `dunes.py`, `dz.py`, `dunepic.py` | Dunes: check that the world has none, where each rule would place them, the picture `../dunes_two_kinds.png` |
+| `route.py` | New water: lakes, river routes, ponds; the knobs are in `KN` and `WET` |
+| `routepic.py`, `routesheet.py`, `routecmp.py`, `routestat.py` | Its pictures (`../rivers_new.png`, `../rivers_compare.png`) and measurements |
 | `oceans.py` | Ocean biome shares of the 16 seeds, new and today |
 | `feat.py` | The feature mode trial (`../feature_mode_trial.png`) |
 

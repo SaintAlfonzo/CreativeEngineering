@@ -22,6 +22,8 @@ Rows: `biomes #34` to `#36`. Open decisions: [plan_continents_decisions.md](plan
 | CNT-11 | "i dont like the seas in that" (a version with deeper seas and many more rare islands) | Seas keep their present depth; section 3, step 3 | 2026-12-30 | chat 2026-12-30 |
 | CNT-12 | "id like to tune how rivers are placed, can you breakdown the current mods affecting placement?" | Section 5; what to change is CNT-D3 | 2026-12-30 | chat 2026-12-30 |
 | CNT-13 | "define dunes behavior, id like to see what they look like" | Section 6; whether and which is CNT-D4 | 2026-12-30 | chat 2026-12-30 |
+| CNT-14 | "mountain ranges are placed first. lakes are placed next (increase frequency, moderate variations (few vs many, biome weights/cancels) on their location. rivers and ponds are placed next, rivers start at the ocean and try to connect to another ocean (a minimum distance away) while connecting through lakes at low cost and through mountains at high cost (pathfinding algo needed, simple is better), rivers that fail to meet ocean/lake/river will end in a pond (find best place along branch to place pond). random ponds and lakes still spawn" | Section 7, replaces the wishes of section 5 | 2026-12-30 | chat 2026-12-30 |
+| CNT-15 | "2 dune biomes/biome types should spawn with 1 of the 2 dune types, and these dune biome types should frequently spawn together" | Both kinds of dunes, each with its own biome, as neighbors: section 6; which biomes is CNT-D4 | 2026-12-30 | chat 2026-12-30 |
 
 ## 1. What makes the continents
 
@@ -273,8 +275,52 @@ in it, and it sets Terralith's own dunes to nothing. The world dump agrees: its 
 | Where, by its own rule | hot, flat, inland, away from rivers | hot, moderately flat, inland |
 | Share of the map on the 16 new seeds | 0.14 % | 1.3 %, but nine tenths of it under the sea |
 
-Neither rule reaches most deserts (1.5 % of the map), so the pack needs its own: hot and dry climate, flat ground, fading out toward rivers, coasts and mountains.
-That takes only data files.
+Neither rule reaches most deserts (1.5 % of the map), so the pack needs its own (CNT-15):
+
+- Two dune biomes, one with low ridges and one with steep hills. The dunes follow the biome's climate range and fade out toward rivers, coasts, mountains and other biomes.
+- They lie next to each other in the biome list: same hot and dry climate, one on each side of a single value, so that one mostly borders the other.
+- Pure sand biomes today: `minecraft:desert` 0.16 % of the map, `terralith:ancient_sands` 0.06 %. Both would need a larger share, taken from the other hot
+  biomes by the biome balancing. The dunes take only data files.
+
+## 7. New water: lakes, routes, ponds (CNT-14)
+
+| Picture | Shows |
+|---|---|
+| [rivers_compare.png](seed_preview/rivers_compare.png) | Today and new, the same 10,000 x 10,000 blocks |
+| [rivers_new.png](seed_preview/rivers_new.png) | Four of the 16 seeds, 20,000 x 20,000 blocks each |
+
+![Rivers today and new](seed_preview/rivers_compare.png)
+
+Working model outside the game (`continents_src/route.py`). In this order, on the 50-block grid of the links and islands:
+
+1. **Ground:** continents, mountain ranges and hills as now. Today's river valleys are taken out by keeping the ridge value away from zero.
+2. **Lakes:** one try per 1,500 x 1,500 blocks, at the lowest of six random places. Chance 62 %, times the biome (swamp 1.6, cold 1.25, most 1, mountains 0.35,
+   savanna 0.3, deserts and badlands 0.06, beaches 0), times a slow random field from 0.25 to 1.9 that makes regions with few and with many. 70 to 260 blocks in radius.
+3. **River mouths:** on every landmass from 2.5 square kilometers, at least 2,600 blocks apart.
+4. **Route:** the cheapest way (Dijkstra) to a coast at least 2,500 blocks away. A step costs 1 on low ground, more with height (about 8 times at 160), 0.15 in
+   lakes, 0.35 along older rivers, and a random share for bends. Of all coasts reached, the one with the lowest cost per distance wins. It ends early where it meets an older river.
+5. **No such coast** below 3.4 times the cost of flat ground: the nearest lake or river. None either: inland as far as is cheap, with a pond at the lowest, flattest
+   place of the last half.
+6. **Ponds:** random, one try per 600 x 600 blocks with 32 %, the biome and the regions as for lakes.
+
+Measured on the four seeds:
+
+| | New | Today |
+|---|---|---|
+| Rivers per square kilometer of land | 0.44 km | about 1.4 km open water (seed 9 part) |
+| Lakes per map | 43 to 62, 1.5 to 3.5 % of the land | few |
+| How rivers end | 38 from sea to sea, 59 join another, none in a lake or pond | rings and dead ends |
+| Under ground higher than 100 / 140 | 10 to 19 % / 2 to 6 % of the length | |
+
+In the picture frames no river failed, because nearly every landmass has a second coast in reach. A lower limit in step 5 gives more ends in lakes and ponds.
+
+In the game:
+
+- One landmass is one unit: its lakes and rivers are worked out the first time a chunk of it is needed, then kept. The seed and the landmass decide the random
+  numbers, so the order of chunks does not matter. The sea of at least 1,000 blocks around large landmasses keeps the units apart.
+- The bed is today's (59 at the middle, banks as in section 5), by distance from the route. River biome in the bed, through the ridge value the biome list reads.
+- River water stands at sea level 63 everywhere, so a route through high ground needs a gorge or a tunnel (CNT-D5). Lakes on a route stand at 63 too; others may lie higher.
+- Hills and biome variants keep the ridge noise and stay where they are.
 
 ## Order
 
@@ -282,6 +328,7 @@ That takes only data files.
 |---|---|---|---|---|---|
 | 1 | Choose the strength: D, strong (CNT-9) | owner | nothing to build | done | |
 | 2 | The link step in code, its speed, and the same result in any order; a loaded game against the preview | agent | no | not run | step 1; Creative Worldgen free (other session); free test machine |
+| 2b | Lakes, river routes and ponds in the same regions (section 7); dunes with their two biomes (section 6) | agent | no | not run | step 2; CNT-D3 to CNT-D5 |
 | 3 | Offset list, stored per world; a listed, an unlisted and an old world | agent | no | not run | step 2 |
 | 4 | New `/dumpclimate`, biome balancing | agent | no | not run | step 2 |
 | 5 | Scan of seeds for a good continent anywhere; the chosen one goes into the list | agent, owner | no | not run | steps 3 and 4; preview tool |
@@ -297,3 +344,4 @@ Land and sea of an 80,000 x 80,000 map take 0.15 seconds outside the game, so st
 - 2026-12-30: CNT-8: clumped islands (2.5). The programs behind the pictures: [continents_src](seed_preview/continents_src/README.md).
 - 2026-12-30: CNT-9 to CNT-11: D and strong chosen; 16 new seeds in biome colors (2.6).
 - 2026-12-30: CNT-12, CNT-13: what places the rivers (5), dunes (6).
+- 2026-12-30: CNT-14, CNT-15: rivers as routes between seas, after lakes (7); two dune biomes (6).
