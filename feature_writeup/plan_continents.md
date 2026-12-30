@@ -16,6 +16,7 @@ Row: `biomes #34`. Open decisions: [plan_continents_decisions.md](plan_continent
 | CNT-5 | "i didnt like any of the previews", "i like the shape and closeness of the continents" | Size and coast shape stay as they are today; the four sheets of 2.1 are out | 2026-12-30 | chat 2026-12-30 |
 | CNT-6 | "id like closeness to be slightly pushed out and id really like to stop sprawling small connections between large bodies of land (overall look more jigsaw than web)" | Section 2.2; strength open in CNT-D1 | 2026-12-30 | chat 2026-12-30 |
 | CNT-7 | "i like c on the first seed, generate me several seeds at a wider range than the 4 per seed, and give me a render for a slightly smaller continent size and a larger seperation distance" | C is the base; section 2.3 with setting D | 2026-12-30 | chat 2026-12-30 |
+| CNT-8 | "id like islands to tend to be clumped closer together into larger islands, small and medium size islands should still exist" | Section 2.5 | 2026-12-30 | chat 2026-12-30 |
 
 ## 1. What makes the continents
 
@@ -133,14 +134,42 @@ A link lies where the slopes of two landmasses meet in a saddle, right at sea le
 file places links on purpose. Tectonic's noise makes the middle waves twice as strong as the smooth case would be, so it has many of them, along with the bays the owner likes. That is why the links are
 cut by themselves instead of weakening those waves.
 
+### 2.5 Clumped islands (CNT-8)
+
+| Sheet | Shows |
+|---|---|
+| [continent_islands.png](seed_preview/continent_islands.png) | Setting C on two seeds: islands as they are, gently and strongly clumped, colored by size |
+| [continent_islands_wide_C.png](seed_preview/continent_islands_wide_C.png), [D](seed_preview/continent_islands_wide_D.png) | Strongly clumped on the six seeds, 80,000 x 80,000 blocks each |
+
+![Clumped islands](seed_preview/continent_islands.png)
+
+After the landmasses are finished, and only in open sea away from them (from 600 blocks in C, 1,000 in D):
+
+1. A slow swell of its own, about 4,000 blocks long, raises and lowers the sea floor. Where it rises, neighboring islands grow together; where it falls, small ones sink.
+2. Sea narrower than 400 blocks between two islands is filled.
+
+Averages of the six seeds, per 80,000 x 80,000 map:
+
+| | C, as they are | C, gentle | C, strong | D, as they are | D, strong |
+|---|---|---|---|---|---|
+| Small islands, 0.1 to 1 square kilometers | 244 | 220 | 210 | 305 | 247 |
+| Medium, 1 to 5 | 67 | 56 | 52 | 86 | 60 |
+| Large, 5 to 20 | 32 | 29 | 30 | 47 | 37 |
+| Landmasses, from 20 | 29 | 34 | 34 | 36 | 45 |
+| Land | 49.6 % | 50.9 % | 51.0 % | 43.7 % | 45.1 % |
+
+The number of large islands hardly rises because the largest ones pass 20 square kilometers and count as landmasses: about 5 more per map in C, 9 in D. Tried and dropped: letting strips
+of land between islands stay when links are cut. Islands then joined the landmasses together again.
+
 ## 3. Changing it
 
 In Creative Worldgen, as one step between Minecraft's continent function and Tectonic's curve, so that all users of the number (Tectonic, Terralith's arches and
 islands, biomes) see the same coasts:
 
-1. A small constant lowers the number: 57 -> 55 % land. This alone would need only a data file.
+1. A small constant lowers the number: 57 -> 53 % land in C, 50 % in D, which also reads the noise at 85 % size. This alone would need only a data file.
 2. The links need code, because a single place cannot know that it lies on one. The land is worked out on a coarse grid of 50 blocks per region, the links are
    found in it, and there the number is lowered smoothly to shallow sea. The result per region is kept in memory.
+3. The islands (2.5) are worked out in the same regions, after the links.
 
 - Each region must come out the same, whichever chunk asks first. Test: the same area generated in two orders.
 - The cost is not known yet; it is measured before anything else, chunk generation with and without.
@@ -188,3 +217,4 @@ Land and sea of an 80,000 x 80,000 map take 0.15 seconds outside the game, so st
   `7379340783510276805` (`biomes #33`).
 - 2026-12-30: CNT-4 to CNT-6: size and coast shape stay, links are cut, offset as a config list. Second round of sheets (2.2).
 - 2026-12-30: CNT-7: C is the base; six seeds at a wider range, setting D, and the source of the links (2.3, 2.4).
+- 2026-12-30: CNT-8: clumped islands (2.5). The programs behind the pictures: [continents_src](seed_preview/continents_src/README.md).
