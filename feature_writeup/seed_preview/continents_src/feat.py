@@ -23,15 +23,21 @@ if __name__=='__main__':
     g=lambda k,ax: s3-np.maximum(np.roll(s3,k,ax),np.roll(s3,-k,ax)); lowr=lambda k,ax: np.minimum(s3-np.roll(s3,k,ax),s3-np.roll(s3,-k,ax))
     dg=lambda k,q: np.minimum(s3-np.roll(np.roll(s3,k,0),q*k,1),s3-np.roll(np.roll(s3,-k,0),-q*k,1)); K9=9; prom=np.maximum.reduce([lowr(K9,0),lowr(K9,1),dg(7,1),dg(7,-1)]); near=np.maximum.reduce([lowr(1,0),lowr(1,1),dg(1,1),dg(1,-1)]); crest=(prom>9)&(near>=0)&(s3>120)&~water; crest[:12]=crest[-12:]=False; crest[:,:12]=crest[:,-12:]=False
     L=label(crest); cn=np.bincount(L.ravel()); crest&=cn[L]>=60
+    n3=-s3; lowr2=lambda k,ax: np.minimum(n3-np.roll(n3,k,ax),n3-np.roll(n3,-k,ax)); dg2=lambda k,q: np.minimum(n3-np.roll(np.roll(n3,k,0),q*k,1),n3-np.roll(np.roll(n3,-k,0),-q*k,1))
+    g3y,g3x=np.gradient(s3,PX)
+    sink=(np.maximum.reduce([lowr2(K9,0),lowr2(K9,1),dg2(7,1),dg2(7,-1)])>7)&(np.maximum.reduce([lowr2(1,0),lowr2(1,1),dg2(1,1),dg2(1,-1)])>=0)&~water&(abs(r)>.06)&(morph(water.astype(np.float32),3*STEP,np.maximum)<.5); sink[:12]=sink[-12:]=False; sink[:,:12]=sink[:,-12:]=False
+    s5=s3
+    for _ in range(20): s5=blur(s5)
+    g5=np.hypot(*np.gradient(s5,PX)); flat=((g5<.17)&(s3>95)&~water).astype(np.float32); flat=morph(morph(flat,4*STEP,np.maximum),4*STEP,np.minimum); flat=morph(morph(flat,9*STEP,np.minimum),9*STEP,np.maximum)>.5; Lp=label(flat); plat=flat&(np.bincount(Lp.ravel())[Lp]>=1500)      # high flat land from 0.15 square kilometers
     gy,gx=np.gradient(y,PX); sl=np.hypot(gx,gy); cliff=(sl>1.3)&~water
     V=4; M=NP*V; X0,Y0=40,330                    # picture pixels per measured point; the data stay the same
     big=lambda a: np.asarray(Image.fromarray(np.asarray(a,np.float32)).resize((M,M),Image.BICUBIC)); soft=lambda m: np.clip((np.asarray(Image.fromarray(blur(blur(np.asarray(m,np.float32)))).resize((M,M),Image.BILINEAR))-.5)*3+.5,0,1)
     def zero(f,w):                               # thin line where f is zero, w pixels wide, soft edges
         gy,gx=np.gradient(f); return np.clip(w/2+.5-abs(f)/np.maximum(np.hypot(gx,gy),1e-9),0,1)
     grow=lambda m,k: morph(np.asarray(m,np.float32),k*STEP,np.maximum)>.5
-    yy=big(y); H=[(40,(150,176,120)),(64,(172,196,140)),(90,(200,208,156)),(120,(222,212,164)),(160,(212,184,140)),(200,(196,160,130)),(240,(236,232,228))]; base=np.stack([np.interp(yy,[h for h,_ in H],[q[k] for _,q in H]) for k in range(3)],-1).astype(np.float32)
+    yy=big(y); H=[(40,(150,176,120)),(64,(172,196,140)),(90,(200,208,156)),(120,(222,212,164)),(160,(212,184,140)),(200,(196,160,130)),(240,(236,232,228))]; print('plateaus',len(np.unique(Lp[plat])),'%.1f %% of land'%(plat.sum()/land.sum()*100)); base=np.stack([np.interp(yy,[h for h,_ in H],[q[k] for _,q in H]) for k in range(3)],-1).astype(np.float32)
     GY,GX=np.gradient(big(blur(y)),PX/V); base*=np.clip(1-(GX+GY)*.55,.72,1.2)[...,None]; ws=soft(sea)[...,None]; dp=np.clip((62-yy)/60,0,1)[...,None]; base=base*(1-ws)+(np.array((150,190,222),np.float32)*(1-dp)+np.array((84,124,176),np.float32)*dp)*ws
-    C={'cliff':(120,96,84),'ug':(0,140,150),'riv':(20,80,205),'bed':(105,125,215),'lake':(16,44,120),'pond':(110,60,190),'crest':(176,32,36)}
+    C={'cliff':(120,96,84),'ug':(0,140,150),'riv':(20,80,205),'bed':(105,125,215),'lake':(16,44,120),'pond':(60,170,245),'crest':(176,32,36),'valley':(10,96,40),'plateau':(176,40,160)}
     def put(a,col,k=1): 
         a=(a*k)[...,None]; base[:]=base*(1-a)+np.array(col,np.float32)*a
     dry=1-soft(sea|lake|pond); ys=big(blur(blur(y)))
@@ -39,17 +45,19 @@ if __name__=='__main__':
     put(soft(cliff)*dry,C['cliff'],.6); put(soft(lake),C['lake']); put(soft(pond),C['pond'])
     rs=r
     for _ in range(5): rs=blur(rs)
+    pf=big(blur(blur(blur(plat.astype(np.float32)))))-.5; put(np.clip(pf*3+.5,0,1)*dry,C['plateau'],.13); put(zero(pf,4)*dry,C['plateau'],.9)
     line=zero(big(rs),5); u=soft(grow(ug,1))*(1-soft(grow(riv,1)))
     put(line*u*dry,C['ug']); lo=soft(grow(riv|bed,2))*(1-u); put(line*lo*dry,C['riv'])
-    s4=y
-    for _ in range(16): s4=blur(s4)
-    gy,gx=np.gradient(s4); hyy,hyx=np.gradient(gy); hxy,hxx=np.gradient(gx); gy,gx,hyy,hxy,hxx=[big(v) for v in (gy,gx,hyy,(hxy+hyx)/2,hxx)]
-    lam=(hxx+hyy)/2-np.sqrt(((hxx-hyy)/2)**2+hxy**2); nx,ny=hxy,lam-hxx; k=abs(lam-hyy)>abs(lam-hxx); nx=np.where(k,lam-hyy,nx); ny=np.where(k,hxy,ny); q=np.maximum(np.hypot(nx,ny),1e-9)
-    dist=abs(gx*nx+gy*ny)/q/np.maximum(-lam,1e-6)*V; a=np.clip(3-dist,0,1)*(lam<-.12)*soft(grow(crest,3)); lo=a.reshape(NP,V,NP,V).max((1,3))>.4; L=label(grow(lo,1)); keep=np.zeros(L.max()+1,bool)
-    for k in np.flatnonzero(np.bincount(L[lo],minlength=len(keep))>=30): 
-        if k: i,j=np.nonzero(L==k); keep[k]=np.hypot(np.ptp(i),np.ptp(j))>=40      # only ridges of 400 blocks and more
-    put(a*np.kron(keep[L],np.ones((V,V),np.float32)),C['crest'])
-    im=Image.new('RGB',(M+2*X0,M+Y0+X0),BG); im.paste(Image.fromarray(np.clip(base,0,255).astype('uint8')),(X0,Y0)); d=ImageDraw.Draw(im); del base
+    def crestline(h,gate,least,w=3):             # middle line of long high strips of h; upside down: valley floors
+        for _ in range(16): h=blur(h)
+        gy,gx=np.gradient(h); hyy,hyx=np.gradient(gy); hxy,hxx=np.gradient(gx); gy,gx,hyy,hxy,hxx=[big(v) for v in (gy,gx,hyy,(hxy+hyx)/2,hxx)]
+        lam=(hxx+hyy)/2-np.sqrt(((hxx-hyy)/2)**2+hxy**2); nx,ny=hxy,lam-hxx; k=abs(lam-hyy)>abs(lam-hxx); nx=np.where(k,lam-hyy,nx); ny=np.where(k,hxy,ny); q=np.maximum(np.hypot(nx,ny),1e-9)
+        a=np.clip(w-abs(gx*nx+gy*ny)/q/np.maximum(-lam,1e-6)*V,0,1)*(lam<-.12)*soft(grow(gate,3)); lo=a.reshape(NP,V,NP,V).max((1,3))>.4; L=label(grow(lo,1)); keep=np.zeros(L.max()+1,bool)
+        for k in np.flatnonzero(np.bincount(L[lo],minlength=len(keep))>=30):
+            if k: i,j=np.nonzero(L==k); keep[k]=np.hypot(np.ptp(i),np.ptp(j))*PX>=least
+        return a*np.kron(keep[L],np.ones((V,V),np.float32))
+    put(crestline(-y,sink,400,2.6),C['valley']); put(crestline(y,crest,400),C['crest'])
+    im=Image.new('RGB',(M+2*X0,M+Y0+X0),BG); im.paste(Image.fromarray(np.clip(base+2,0,255).astype('uint8')&252),(X0,Y0)); d=ImageDraw.Draw(im); del base
     tops=[]; m=np.where(water,0,s3).copy()
     for _ in range(14):
         i,j=np.unravel_index(m.argmax(),m.shape)
@@ -62,7 +70,7 @@ if __name__=='__main__':
     for k in vol: i,j=[int(v.mean()) for v in np.nonzero(Lv==k)]; X,Y=X0+j*V,Y0+i*V; d.ellipse((X-28,Y-28,X+28,Y+28),outline=(255,255,255),width=14); d.ellipse((X-26,Y-26,X+26,Y+26),outline=(214,98,0),width=9)
     d.text((X0,26),'Feature mode, trial: seed 9 (%d)'%SD9,font=F(64,True),fill=INK); d.text((X0,116),'x 0 to 10,000 and z -2,000 to 8,000. Heights are the rough ones worked out from the seed; the color of the land shows height, not biome. Thin lines every 25 blocks, darker every 100.',font=F(38),fill=INK2); x=X0; y0=208; f=F(40)
     d.text((X0,164),'Rivers are drawn as their middle line; the water itself is wider.',font=F(38),fill=INK2); y0=250
-    for n,k in (('Mountain ridge','crest'),('River','riv'),('Underground river','ug')): d.line((x,y0+24,x+70,y0+24),fill=C[k],width=7); d.text((x+84,y0),n,font=f,fill=INK); x+=134+int(d.textlength(n,font=f))
+    for n,k in (('Mountain ridge','crest'),('River','riv'),('Underground river','ug'),('Valley without a river','valley'),('Plateau (outline)','plateau')): d.line((x,y0+24,x+70,y0+24),fill=C[k],width=7); d.text((x+84,y0),n,font=f,fill=INK); x+=134+int(d.textlength(n,font=f))
     for n,k in (('Lake','lake'),('Pond','pond'),('Cliff','cliff')): d.rounded_rectangle((x,y0+4,x+48,y0+44),7,fill=C[k]); d.text((x+62,y0),n,font=f,fill=INK); x+=112+int(d.textlength(n,font=f))
     d.polygon([(x+20,y0+4),(x,y0+42),(x+40,y0+42)],fill=INK); d.text((x+56,y0),'Summit with height',font=f,fill=INK); x+=106+int(d.textlength('Summit with height',font=f)); d.ellipse((x,y0,x+48,y0+48),outline=(214,98,0),width=9); d.text((x+62,y0),'Crater or caldera (biome)',font=f,fill=INK); print('legend to',x+62+int(d.textlength('Crater or caldera (biome)',font=f)),'of',M+2*X0)
-    im.save(OUT+'feature_mode_trial.jpg',quality=93,subsampling=0); print('tops',len(tops),'craters',len(vol))
+    im.save(OUT+'feature_mode_trial.png',optimize=True); print('tops',len(tops),'craters',len(vol))

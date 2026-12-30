@@ -2,7 +2,7 @@
 # Continents: size, distance and an offset for the chosen seed (2026-12-30)
 
 **Type:** plan ([layout.md](todo/layout.md) type b). How the pack makes land and sea, how to change it, and how to bring a chosen place to 0, 0.
-Row: `biomes #34`. Open decisions: [plan_continents_decisions.md](plan_continents_decisions.md). Belongs to
+Rows: `biomes #34` to `#36`. Open decisions: [plan_continents_decisions.md](plan_continents_decisions.md). Belongs to
 [plan_server_world.md](plan_server_world.md); the preview tool is [plan_seed_preview.md](plan_seed_preview.md).
 
 ## Owner rulings
@@ -20,6 +20,8 @@ Row: `biomes #34`. Open decisions: [plan_continents_decisions.md](plan_continent
 | CNT-9 | "use strong, use d" | Setting D (2.3) with strongly clumped islands (2.5) (answers CNT-D1, CNT-D2) | 2026-12-30 | chat 2026-12-30 |
 | CNT-10 | "generate me a grid of 10k seeds (new, random) with biome colors" | Section 2.6: 16 random seeds, each inside a border of 10,000 | 2026-12-30 | chat 2026-12-30 |
 | CNT-11 | "i dont like the seas in that" (a version with deeper seas and many more rare islands) | Seas keep their present depth; section 3, step 3 | 2026-12-30 | chat 2026-12-30 |
+| CNT-12 | "id like to tune how rivers are placed, can you breakdown the current mods affecting placement?" | Section 5; what to change is CNT-D3 | 2026-12-30 | chat 2026-12-30 |
+| CNT-13 | "define dunes behavior, id like to see what they look like" | Section 6; whether and which is CNT-D4 | 2026-12-30 | chat 2026-12-30 |
 
 ## 1. What makes the continents
 
@@ -224,6 +226,56 @@ Tried first with data files only (a fixed distance for every seed), moved by -4,
 0.4 % lie at coasts: Minecraft moves every coast by a few blocks with a wobble noise, and data files cannot move the wobble itself. The code can, so
 nothing differs any more.
 
+## 5. Rivers: what places them
+
+Row: `biomes #35`. A river runs where one noise, the ridge noise (`minecraft:ridge`), crosses zero. Nothing flows: there is no source and no mouth, and a line that
+crosses zero closes on itself, which is why there are rings and loops.
+
+| Mod | File | What it does to rivers |
+|---|---|---|
+| **Tectonic** | `minecraft:noise/ridge` | **Where they run.** Waves twice as long as Minecraft's and Terralith's: half as many rivers, about twice as far apart |
+| **Tectonic** | `minecraft:overworld/offset` | **The bed.** Ground 59 at the line, 63 to 67 at 0.05, 70 to 86 at 0.1: about 4 blocks of water, about 35 to 40 blocks wide |
+| **Tectonic** | `minecraft:overworld/ridges` | **None on the surface in the mountains.** Where the erosion noise is within 0.25 of zero the ridge value jumps over zero, so there is neither bed nor river biome |
+| **Tectonic** | `underground_river/*` | Tunnels in y 48 to 76 there instead, along the same line. Switch `underground_rivers` in `config/tectonic.json` |
+| **Terralith** | the biome list | River biome (normal, frozen, warm) where the ridge value is within 0.05. Its own ridge noise is overruled by Tectonic's |
+| Creative Worldgen | `BiomeLayoutTuner` | Nothing: the balancing leaves rivers alone |
+| The pack's `noise_settings` | sea level 63 | The water height |
+
+Upgrade Aquatic, Creative Delight and Immersive Weathering only decorate river banks. No other mod moves rivers.
+
+Measured on 10,000 x 10,000 blocks of seed 9, along the river line on land: 67 % open water, 27 % under mountains, 6 % dry. A third of the open water is not
+river biome but swamp, yellowstone, oasis and others.
+
+What can be tuned:
+
+| Wish | Change | Side effect |
+|---|---|---|
+| More or fewer rivers | length of the noise's waves | hills beside rivers and the biome variants move too, since they read the same noise. Mountain chains and coasts stay: they come from other noises |
+| Straighter or more winding | strength of the small waves | as above |
+| Wider, narrower, deeper | the points of the curve near the line, and the 0.05 of the biome list | none |
+| Fewer rings | code: drop small closed loops, as the thin land links are cut | none on other terrain |
+| Surface rivers through mountains | the jump in `minecraft:overworld/ridges` and the curve | deep valleys through the chains; the tunnels go |
+| Rivers alone, nothing else moved | a river noise of its own, read by curve and biome list | most work; all wishes above then work without side effects |
+
+## 6. Dunes
+
+Row: `biomes #36`. **The pack has none today.** Tectonic's setting `desert_dunes` is on, but with Terralith installed Tectonic loads another terrain curve that has no dunes
+in it, and it sets Terralith's own dunes to nothing. The world dump agrees: its depth values fit the curve without dunes (spread 0.022) and not the one with them (0.094).
+
+![Two kinds of dunes](seed_preview/dunes_two_kinds.png)
+
+| | Tectonic | Terralith |
+|---|---|---|
+| Shape | long, low ridges in winding pairs, flat ground between | steep hills with sharp crests |
+| Height | up to 15 blocks | up to about 75 blocks; lifts the whole desert by 40 to 50 |
+| Distance between crests | about 200 to 300 blocks | about 200 to 400 blocks |
+| How it is made | added to the ground height | a body of its own, standing on sand at sea level |
+| Where, by its own rule | hot, flat, inland, away from rivers | hot, moderately flat, inland |
+| Share of the map on the 16 new seeds | 0.14 % | 1.3 %, but nine tenths of it under the sea |
+
+Neither rule reaches most deserts (1.5 % of the map), so the pack needs its own: hot and dry climate, flat ground, fading out toward rivers, coasts and mountains.
+That takes only data files.
+
 ## Order
 
 | Step | What | Who | Built | Run state | Blocker |
@@ -244,3 +296,4 @@ Land and sea of an 80,000 x 80,000 map take 0.15 seconds outside the game, so st
 - 2026-12-30: CNT-7: C is the base; six seeds at a wider range, setting D, and the source of the links (2.3, 2.4).
 - 2026-12-30: CNT-8: clumped islands (2.5). The programs behind the pictures: [continents_src](seed_preview/continents_src/README.md).
 - 2026-12-30: CNT-9 to CNT-11: D and strong chosen; 16 new seeds in biome colors (2.6).
+- 2026-12-30: CNT-12, CNT-13: what places the rivers (5), dunes (6).

@@ -43,6 +43,7 @@ class Ev:                                   # reads the pack's own density funct
         if t=='range_choice': x=a('input'); return np.where((x>=d['min_inclusive'])&(x<d['max_exclusive']),a('when_in_range'),a('when_out_of_range'))
         if t=='spline': return s.spl(d['spline'])
         if t=='y_clamped_gradient': return np.float32(d['from_value']+min(1,max(0,(s.y-d['from_y'])/(d['to_y']-d['from_y'])))*(d['to_value']-d['from_value']))
+        if t=='clamp': return np.clip(a('input'),d['min'],d['max'])
         if t in ('square','cube'): return a('argument')**(2 if t=='square' else 3)
         raise KeyError(t)
     def spl(s,p):
