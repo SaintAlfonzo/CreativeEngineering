@@ -532,6 +532,7 @@ whose proxy may drop login messages.
 
 ## Running changes
 
+- 2026-12-29: D50 rewritten: the game server hands out the signed pack, recommended over a second GitHub address.
 - 2026-12-29: D44, D45, D48 answered (R77 to R79); D50 got a one-address option.
 - 2026-12-29: D41 to D43, D46, D47, D49 answered (R71 to R76), D50 opened. Offline check added: a game follows the address
   the server names, back to an older signed version too (publish test 55/55).

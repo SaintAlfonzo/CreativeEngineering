@@ -106,6 +106,12 @@ switching that version means changing the site, and that is what needed a token.
 - If a third version is published before the server took the second, it replaces the second. A player who last joined on
   the first version may then get the third at start and go back to the server's version at the join: one extra restart.
 
+**Simpler variant, now recommended (D50 a).** The launcher already downloads and checks the signed pack for the server. It
+can keep the client files too and serve the version in use, and the one before it, on its own port, also while the game is
+down. Then there is one GitHub address, no unused one to track, and a rollback needs nothing from GitHub. The owner's
+signature still decides: the launcher cannot change a file. A self-made certificate is enough when the player joined
+through the invite with the pinned key (the offline test runs that way; downloading the files so is not tested yet).
+
 ### 3.4 Command and schedule
 
 `/serverpack` for the console and permission level 4: `check`, `update [now|minutes]`, `cancel`, `rollback`,
