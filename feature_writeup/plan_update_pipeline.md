@@ -525,6 +525,7 @@ whose proxy may drop login messages.
 | R90 | "dh needs a server pregen and optimization evaluation"; "chunky will be used once on the real server [...] and chunky removed"; "investigate developing a light tool to generate previews of seed biome/height generation" | Own plan: [plan_server_world.md](plan_server_world.md). Distant Horizons stays on the server; Chunky leaves the pack after the one use | 2026-12-30 | chat 2026-12-30 |
 | R91 | "world edit is enabled" | WorldEdit stays on the server | 2026-12-30 | chat 2026-12-30 |
 | R92 | "server assume at least 100gigs will be availible for backups" | `world.backups.space` starts at 80 GB, the other 20 GB are for update backups; whole copies stay (answers SWR-D4) | 2026-12-30 | chat 2026-12-30 |
+| R93 | "move our patch to rc12 with just the version change. the invite will be built here" | AutoModpack 5.0.0-rc.12 everywhere; players get it with only the version-folder change (rc.12 has the GitHub Pages and GameMode fixes; narrows R80). Invites come from `publish_pack.py invite`, not `/automodpack invite` on the server | 2026-12-30 | chat 2026-12-30 |
 
 ## Order
 
@@ -546,6 +547,8 @@ whose proxy may drop login messages.
 
 ## Running changes
 
+- 2026-12-30: moved to AutoModpack 5.0.0-rc.12 (R93); the client jar is `-ce4`, three classes. Publish test 60/60, launcher test
+  134/134; not run in a game. The test pack has to be published again, then the server setup rebuilt.
 - 2026-12-29: D50, D51 answered (R80, R81), owner: "start the build". Built: version folders and the signed server list in
   `publish_pack.py`, the patched client jar (four classes), the launcher, the server setup folder. Offline only. Next: the
   in-game command in Creative Common, then the test site and starter zip again in the new layout.
