@@ -24,6 +24,11 @@ Rows: `biomes #34` to `#36`. Open decisions: [plan_continents_decisions.md](plan
 | CNT-13 | "define dunes behavior, id like to see what they look like" | Section 6; whether and which is CNT-D4 | 2026-12-30 | chat 2026-12-30 |
 | CNT-14 | "mountain ranges are placed first. lakes are placed next (increase frequency, moderate variations (few vs many, biome weights/cancels) on their location. rivers and ponds are placed next, rivers start at the ocean and try to connect to another ocean (a minimum distance away) while connecting through lakes at low cost and through mountains at high cost (pathfinding algo needed, simple is better), rivers that fail to meet ocean/lake/river will end in a pond (find best place along branch to place pond). random ponds and lakes still spawn" | Section 7, replaces the wishes of section 5 | 2026-12-30 | chat 2026-12-30 |
 | CNT-15 | "2 dune biomes/biome types should spawn with 1 of the 2 dune types, and these dune biome types should frequently spawn together" | Both kinds of dunes, each with its own biome, as neighbors: section 6; which biomes is CNT-D4 | 2026-12-30 | chat 2026-12-30 |
+| CNT-16 | "actually just cancel the current mountain range placements placement tweaks" | Mountains stay where today's generation puts them; no planned ranges, valleys or links between ranges. This replaces "mountain ranges are placed first" in CNT-14; the rest of CNT-14 stands | 2026-12-30 | chat 2026-12-30 |
+| CNT-17 | "rivers should run into the ocean earlier if their path brings them closer to it than their target. rivers should be curvier, but i like the connection logic. increase pond/river branch and failure rate"; "curves need to be fewer and bigger"; "rivers on small pieces of land should cancel, high terrain should also present a high cost for rivers"; "coast rivers are seen and should cancel as soon as touching the ocean"; "underground rivers should be rare but present" | Section 7, steps 3 to 7 | 2026-12-30 | chat 2026-12-30 |
+| CNT-18 | "id like more river branches that end in ponds. also include rivers that just end, these should be semi common, all of the rivers look too 'correct' now"; "i dont want rivers that dry up to continue either" | Section 7, steps 5 to 7: a dry end is final and keeps clear of other water | 2026-12-30 | chat 2026-12-30 |
+| CNT-19 | "rivers are too close together in some cases, a crossed river should cancel and merge, and rivers that dont cross should avoid turning near other rivers" | Section 7, step 8 | 2026-12-30 | chat 2026-12-30 |
+| CNT-20 | "increase pond frequency at high heights, increase lake frequency on islands"; "ponds seem to clump together, and ive noticed a pond in a lake" | Section 7, steps 2 and 9 | 2026-12-30 | chat 2026-12-30 |
 
 ## 1. What makes the continents
 
@@ -293,26 +298,34 @@ Neither rule reaches most deserts (1.5 % of the map), so the pack needs its own 
 
 Working model outside the game (`continents_src/route.py`). In this order, on the 50-block grid of the links and islands:
 
-1. **Ground:** continents, mountain ranges and hills as now. Today's river valleys are taken out by keeping the ridge value away from zero.
+1. **Ground:** continents, mountains and hills as now (CNT-16). Today's river valleys are taken out by keeping the ridge value away from zero.
 2. **Lakes:** one try per 1,500 x 1,500 blocks, at the lowest of six random places. Chance 62 %, times the biome (swamp 1.6, cold 1.25, most 1, mountains 0.35,
-   savanna 0.3, deserts and badlands 0.06, beaches 0), times a slow random field from 0.25 to 1.9 that makes regions with few and with many. 70 to 260 blocks in radius.
-3. **River mouths:** on every landmass from 2.5 square kilometers, at least 2,600 blocks apart.
-4. **Route:** the cheapest way (Dijkstra) to a coast at least 2,500 blocks away. A step costs 1 on low ground, more with height (about 8 times at 160), 0.15 in
-   lakes, 0.35 along older rivers, and a random share for bends. Of all coasts reached, the one with the lowest cost per distance wins. It ends early where it meets an older river.
-5. **No such coast** below 3.4 times the cost of flat ground: the nearest lake or river. None either: inland as far as is cheap, with a pond at the lowest, flattest
-   place of the last half.
-6. **Ponds:** random, one try per 600 x 600 blocks with 32 %, the biome and the regions as for lakes.
+   savanna 0.3, deserts and badlands 0.06, beaches 0), times a slow random field from 0.25 to 1.9 that makes regions with few and with many. 70 to 260 blocks in
+   radius. Islands of 0.3 to 12 square kilometers get tries of their own, one per 900 x 900 blocks, with a lake that fits the island.
+3. **River mouths:** on every landmass from 9 square kilometers, unevenly spaced: 1,100 to 3,200 blocks apart.
+4. **Route:** the cheapest way (Dijkstra) to a coast at least 3,000 blocks away. A step costs 1 on low ground, more with height (about 40 times at 160), more near the
+   coast, 0.15 in lakes, and a random share for bends. Of all coasts reached, the one with the lowest cost per distance wins.
+   A river that comes closer to another coast than to its target runs out there, and it ends at the first touch of the sea. Rivers along the coast are dropped.
+5. **Failures:** 20 % give up on the sea from the start, as does every river whose way costs more than 4.2 times flat ground: they go to the nearest lake or river, or
+   inland to a pond at the lowest, flattest place of the last half. 36 % of the others stop at 30 to 80 % of their way (22 % of those bound for a lake or river):
+   most dry up, the rest end in a pond.
+6. **Branches:** about every 1,050 blocks, 700 to 1,900 long: to a pond, a lake, or drying up. Half as often, a branch has branches.
+7. **Dry ends:** the river thins out and does not come back. The end stays at least 350 blocks clear of all other water, and nothing branches off its second half.
+8. **Drawn line:** wide curves of 1,300 to 2,400 blocks. A river that reaches another one ends there and merges; a branch that would return to its own river is dropped.
+   Going near another river costs extra, and a curve that turns toward one is drawn again, flatter if needed.
+9. **Ponds:** random, with biome and region as for lakes but a chance that grows with height (3.5 times at 120, 6 times at 170). At least 650 to 1,000 blocks apart, never in or
+   beside a lake.
 
-Measured on the four seeds:
+Measured on the four seeds, inside the picture frames:
 
 | | New | Today |
 |---|---|---|
-| Rivers per square kilometer of land | 0.44 km | about 1.4 km open water (seed 9 part) |
-| Lakes per map | 43 to 62, 1.5 to 3.5 % of the land | few |
-| How rivers end | 38 from sea to sea, 59 join another, none in a lake or pond | rings and dead ends |
-| Under ground higher than 100 / 140 | 10 to 19 % / 2 to 6 % of the length | |
-
-In the picture frames no river failed, because nearly every landmass has a second coast in reach. A lower limit in step 5 gives more ends in lakes and ponds.
+| Rivers per square kilometer of land | 0.36 km (0.27 to 0.49) | about 1.4 km open water (seed 9 part) |
+| How rivers and branches end | 23 from sea to sea, 27 join another, 20 in a lake, 40 in a pond, 14 dry up | rings and dead ends |
+| Under ground higher than 100 / 110 | 9 to 15 % / 7 to 11 % of the length | |
+| Within 320 blocks of another river, away from joins | 0.4 % of the length; no crossings | |
+| Lakes | 51 to 68 per frame, 1.8 to 3.6 % of the land; on 64 of 129 islands of 0.3 to 12 square kilometers (46 before CNT-20) | few |
+| Ponds per square kilometer | 0.81 above 110, 0.28 below (0.16 and 0.28 before CNT-20); the next pond is about 1,040 blocks away (median) | |
 
 In the game:
 
@@ -345,3 +358,4 @@ Land and sea of an 80,000 x 80,000 map take 0.15 seconds outside the game, so st
 - 2026-12-30: CNT-9 to CNT-11: D and strong chosen; 16 new seeds in biome colors (2.6).
 - 2026-12-30: CNT-12, CNT-13: what places the rivers (5), dunes (6).
 - 2026-12-30: CNT-14, CNT-15: rivers as routes between seas, after lakes (7); two dune biomes (6).
+- 2026-12-30: CNT-16 to CNT-20: mountains stay as today; more pond branches, dry ends, merging and spacing of rivers, ponds on high ground, lakes on islands (7).

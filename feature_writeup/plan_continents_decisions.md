@@ -10,12 +10,11 @@ CNT-D1 and CNT-D2 are answered (CNT-9: D and strong).
 
 ## CNT-D3: how many rivers?
 
-The routes give 0.44 km of river per square kilometer of land, about a third of today's open rivers, but long and connected. Pictures: [today and
-new](seed_preview/rivers_compare.png), [four seeds](seed_preview/rivers_new.png).
+With the rules of CNT-17 to CNT-20 there is 0.36 km of river per square kilometer of land, about a quarter of today's open rivers, but long and connected. Pictures:
+[today and new](seed_preview/rivers_compare.png), [four seeds](seed_preview/rivers_new.png).
 
-- **a:** as drawn.
-- **b (rec):** about half again as many: mouths 1,800 instead of 2,600 blocks apart, more side branches, and more that end in a lake or pond.
-- **c:** about twice as many.
+- **a (rec):** as drawn now.
+- **b:** about half again as many. Rivers keep apart, so more of them would be short or join another.
 
 Answer:
 
@@ -30,9 +29,10 @@ Answer:
 
 ## CNT-D5: rivers through high ground?
 
-River water always stands at 63. 10 to 19 % of the river length lies under ground higher than 100, 2 to 6 % higher than 140.
+River water always stands at 63. 9 to 15 % of the river length lies under ground
+higher than 100, 7 to 11 % higher than 110. The pictures show a (dashed).
 
-- **a (rec):** an open valley or gorge up to about 110, a tunnel above that.
+- **a (rec):** an open valley or gorge up to about 110, a tunnel above that. Fits "underground rivers should be rare but present" (CNT-17).
 - **b:** always an open gorge, up to 100 blocks deep and more.
 - **c:** a tunnel from about 80 on, as Tectonic does today.
 
