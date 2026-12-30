@@ -90,7 +90,7 @@ python3 tools/build_deploy.py --snapshot --target server  # only the server was 
 
 ## 7. New world: pregenerate (only when the final server world is created)
 
-Not for updates of an existing world. Do it once, on the new world, before anyone joins (TODO `locate #3`,
+Seed choice, border and Chunky's removal afterwards: feature_writeup/plan_server_world.md. Not for updates of an existing world. Do it once, on the new world, before anyone joins (TODO `locate #3`,
 feature_writeup/briefs/worldgen_locate.md "locate #3").
 
 1. Nobody online. Back up `serverconfig/`. Set `max-tick-time=-1` in `server.properties` for the run (long chunk jobs
@@ -116,5 +116,8 @@ feature_writeup/briefs/worldgen_locate.md "locate #3").
    ```
 
    Nether and End: only with a Creative Worldgen jar whose DH clip is limited to the Overworld (it is from 2026-11-02).
-4. Put `max-tick-time` back, set `continueOnRestart` and `serverGeneration` back to false, restart, run the section 3 checks.
+4. Put `max-tick-time` back, set `continueOnRestart` back to false. `serverGeneration`: with false, players do not receive the terrain just
+   pregenerated (plan_server_world.md section 1). Follow the owner's answer to SW-D1 (feature_writeup/plan_server_world_decisions.md);
+   for "a" leave it true and set `generationCenterChunkX`, `generationCenterChunkZ` and `generationMaxChunkRadius` in the server's
+   `config/DistantHorizons.toml` to the pregenerated area. Restart, run the section 3 checks.
 5. Record the DH pregen wall time and the size of the DH data folder in feature_writeup/locate.md 3.7.
