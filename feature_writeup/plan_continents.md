@@ -35,6 +35,7 @@ Rows: `biomes #34` to `#36`. Open decisions: [plan_continents_decisions.md](plan
 | CNT-24 | "use slightly larger" | Landmasses about 14 % larger than setting D, same places (2.7) (answers CNT-D6) | 2026-12-30 | chat 2026-12-30 |
 | CNT-25 | "blend the shallow to deep sea to be much more gradual so the inner most only is deep, shoot for 35% deep" | Section 2.8; read as 35 % of the sea, not of the map | 2026-12-30 | chat 2026-12-30 |
 | CNT-26 | "im still seeing coastal rivers, and id like river branches to cancel/seperate from each other farther" | Section 7, steps 4, 6 and 8 | 2026-12-30 | chat 2026-12-30 |
+| CNT-27 | "deep sea % can be raised to ~45/50 percent of ocean biomes" | Section 2.8: 47 % on average, counted in ocean biomes; replaces the 35 % of CNT-25 | 2026-12-30 | chat 2026-12-30 |
 
 ## 1. What makes the continents
 
@@ -218,13 +219,14 @@ The split into shallow and deep changed later: section 2.8.
 - The larger the growth, the more the kept sea looks like a canal: at "moderately larger" some islands near a coast lie in ring-shaped channels.
 - The percentages in the pictures are measured on the finished ground and differ by up to 3 points from the table.
 
-### 2.8 A gradual sea (CNT-25)
+### 2.8 A gradual sea (CNT-25, CNT-27)
 
 Today the floor drops in one step: about y 50 near land, about y 8 beyond, and the deep sea often starts 100 to 300 blocks from the coast. About half of the sea was deep
 (44 to 55 % on eight seeds).
 
-- The depth follows the distance to land: 60 at the coast, 53 at 130 blocks, 43 at 300, 32 at 510, 17 at 810, 8 from about 1,200.
-- The deep ocean biomes start at about 510 blocks. That makes 35 % of the sea deep on average over eight seeds, 27 to 43 % by seed: more where the seas are wide.
+- The depth follows the distance to land: 60 at the coast, 53 at 90 blocks, 43 at 220, 32 at 360, 17 at 580, 8 from about 870.
+- The deep ocean biomes start at about 360 blocks. That makes 47 % of the ocean biomes deep on average over eight seeds, 40 to 51 % by seed: more where the seas are wide
+  (`calib.py`). Before CNT-27 they started at 510 blocks: 33 % of the ocean biomes. The pictures of 2.9 and section 7 still show that; land and rivers are the same.
 - The distance is stretched and shrunk by up to 45 % in slow bends, so the lines do not just repeat the coast. Islands count as land; specks under 0.05 square kilometers
   only have a small shallow ring.
 - Warm ocean has no deep kind, so its innermost part stays warm ocean. Ocean monuments need a deep ocean biome: fewer places for them.
@@ -270,7 +272,7 @@ Seed 21 (-6862878977486248364) replaces it, found by a short scan (`scan.py`).
 
 - The continent at 0, 0 has 55 square kilometers, all inside the border, with sea on every side. Two more (31 and 27) lie inside as good as whole. Parts of seven others
   reach in. 65 islands together have 25.
-- Inside the border: 52 % land, 29 % of the sea deep.
+- Inside the border: 52 % land, 42 % of the ocean biomes deep (CNT-27; narrow seas, so less than the average of 47 %).
 - The scan looks for a continent of 50 to 190 square kilometers at 0, 0 with at least 97 % of it inside the border. 4 of 12 random seeds had one, so such seeds are
   common. The best four: -6862878977486248364, -1168686547547086240 (92 square kilometers), -2420808735397926444 (108), -7057207634840124728 (63).
 - One point per 10 blocks (`fine.py`), against 50 on the wide maps. Both agree: the same biome at every shared point, heights apart by 0.6 blocks (median).
@@ -453,3 +455,4 @@ Land and sea of an 80,000 x 80,000 map take 0.15 seconds outside the game, so st
 - 2026-12-30: CNT-16 to CNT-20: mountains stay as today; more pond branches, dry ends, merging and spacing of rivers, ponds on high ground, lakes on islands (7).
 - 2026-12-30: CNT-21 to CNT-23: 1.5 times the rivers, four new seeds as large pictures, larger continents for a check (2.7), dune biomes and tunnels chosen.
 - 2026-12-30: CNT-24 to CNT-26: slightly larger continents chosen, gradual sea with 35 % deep (2.8), no rivers along the coast, branches farther apart (7).
+- 2026-12-30: one seed in detail, seed 21 (2.10). CNT-27: 47 % of the ocean biomes deep (2.8).

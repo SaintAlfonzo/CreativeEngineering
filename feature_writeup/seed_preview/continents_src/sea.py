@@ -1,6 +1,6 @@
 # SPDX-License-Identifier: GPL-3.0-only
 from seeds16 import *; from links import label
-DEEP=507.                                     # blocks from land where the deep sea starts; set so that 35 % of the sea is deep
+DEEP=361.                                     # blocks from land where the deep sea starts; set by calib.py so that 47 % of the ocean biomes are deep ones
 FL=((0,.25,.6,1,1.6,2.4),(60,53,43,32,17,8))  # floor height by distance, in parts of DEEP
 def edt(m,R=80):                               # blocks to the nearest True cell, up to R cells
 	n=len(m); g=np.where(m,0,R*2).astype(np.float32)
