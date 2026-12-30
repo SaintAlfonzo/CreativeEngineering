@@ -527,6 +527,10 @@ whose proxy may drop login messages.
 - 2026-12-29: site repository live with a placeholder page; publish script and starter zip built (steps 6, 7); D28 opened (two resource packs whose copies here match no CurseForge file).
 - 2026-12-29: the two resource packs of D28 compared with their CurseForge files: one file differs in each, both on purpose (R40).
 - 2026-12-29: D28 answered (R41); license notice added to the published pack.
+- 2026-12-29: fourth join test passed (owner: "success!!"): fresh import of starter zip test 3, signed pack, browser
+  files, restart, join; 52 seconds in the world and a normal exit. Same pack without Nock Enough Arrows, so that mod was
+  the cause of the drop. Delivery is proven on Linux with the small pack; next in R54's order: an update to an existing
+  instance, then the pinned invite with the whitelist on.
 - 2026-12-29: third join test (`ce2` jar): delivery worked (browser and folder buttons, 4 manual files verified, restart,
   21 mods loaded), then the client was dropped a second after login. Likely cause, from the jars: Nock Enough Arrows adds
   a recipe book type on the client only ([note](agent_notes/recipe-book-type-desync.md)); the full pack has Creative
