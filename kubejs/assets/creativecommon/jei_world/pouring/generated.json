@@ -1,0 +1,100 @@
+{
+ "_generated_by": "tools/gen_jei_world.py",
+ "rows": [
+  {
+   "requires": [
+    "botanypots"
+   ],
+   "inputs": [
+    {
+     "items": [
+      "minecraft:dirt",
+      "minecraft:coarse_dirt"
+     ]
+    },
+    {
+     "tag": "botanypots:all_botany_pots",
+     "label": "As the soil in the pot"
+    }
+   ],
+   "action": {
+    "item": "minecraft:potion",
+    "nbt": "{Potion:\"minecraft:water\"}"
+   },
+   "outputs": [
+    {
+     "item": "minecraft:mud",
+     "label": "The new soil in the pot"
+    },
+    {
+     "item": "minecraft:glass_bottle"
+    }
+   ],
+   "notes": [
+    "Right-click the pot"
+   ]
+  },
+  {
+   "requires": [
+    "botanypots"
+   ],
+   "inputs": [
+    {
+     "items": [
+      "minecraft:lava_bucket"
+     ]
+    },
+    {
+     "tag": "botanypots:all_botany_pots",
+     "label": "As the soil in the pot"
+    }
+   ],
+   "action": {
+    "items": [
+     "minecraft:water_bucket"
+    ]
+   },
+   "outputs": [
+    {
+     "item": "minecraft:obsidian",
+     "label": "The new soil in the pot"
+    }
+   ],
+   "notes": [
+    "Right-click the pot",
+    "Uses up what you hold"
+   ]
+  },
+  {
+   "requires": [
+    "botanypots"
+   ],
+   "inputs": [
+    {
+     "items": [
+      "minecraft:water_bucket"
+     ]
+    },
+    {
+     "tag": "botanypots:all_botany_pots",
+     "label": "As the soil in the pot"
+    }
+   ],
+   "action": {
+    "items": [
+     "minecraft:lava_bucket"
+    ]
+   },
+   "outputs": [
+    {
+     "item": "minecraft:stone",
+     "label": "The new soil in the pot"
+    }
+   ],
+   "notes": [
+    "Right-click the pot",
+    "Uses up what you hold"
+   ]
+  }
+ ]
+}

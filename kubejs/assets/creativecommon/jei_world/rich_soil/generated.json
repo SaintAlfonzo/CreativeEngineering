@@ -1,0 +1,194 @@
+{
+ "_generated_by": "tools/gen_jei_world.py",
+ "rows": [
+  {
+   "requires": [
+    "creativedelight",
+    "farmersdelight"
+   ],
+   "inputs": [
+    {
+     "block": "farmersdelight:rich_soil_farmland",
+     "label": "Under the plant"
+    }
+   ],
+   "outputs": [
+    {
+     "items": [
+      "minecraft:wheat",
+      "minecraft:carrot",
+      "minecraft:potato",
+      "minecraft:beetroot",
+      "farmersdelight:cabbage",
+      "farmersdelight:onion",
+      "farmersdelight:tomato",
+      "rusticdelight:bell_pepper_red",
+      "rusticdelight:bell_pepper_green",
+      "rusticdelight:bell_pepper_yellow",
+      "rusticdelight:coffee_beans",
+      "rusticdelight:cotton_boll",
+      "the_dirty_stuff:tobacco_leafs",
+      "immersiveengineering:hemp_fiber",
+      "corn_delight:corn",
+      "miners_delight:cave_carrot",
+      "veggiesdelight:broccoli",
+      "veggiesdelight:cauliflower",
+      "veggiesdelight:garlic",
+      "veggiesdelight:sweet_potato",
+      "veggiesdelight:turnip",
+      "veggiesdelight:zucchini",
+      "vintagedelight:cucumber",
+      "vintagedelight:oat",
+      "vintagedelight:peanut"
+     ],
+     "use": true,
+     "label": "Grown on this soil"
+    }
+   ],
+   "notes": [
+    "33% more produce from a ripe plant, on average"
+   ]
+  },
+  {
+   "requires": [
+    "creativedelight",
+    "immersive_weathering"
+   ],
+   "inputs": [
+    {
+     "block": "immersive_weathering:mulch_block",
+     "label": "Under the plant"
+    }
+   ],
+   "outputs": [
+    {
+     "items": [
+      "minecraft:wheat",
+      "minecraft:carrot",
+      "minecraft:potato",
+      "minecraft:beetroot",
+      "farmersdelight:cabbage",
+      "farmersdelight:onion",
+      "farmersdelight:tomato",
+      "farmersdelight:rice_panicle",
+      "rusticdelight:bell_pepper_red",
+      "rusticdelight:bell_pepper_green",
+      "rusticdelight:bell_pepper_yellow",
+      "rusticdelight:coffee_beans",
+      "rusticdelight:cotton_boll",
+      "the_dirty_stuff:tobacco_leafs",
+      "immersiveengineering:hemp_fiber",
+      "corn_delight:corn",
+      "miners_delight:cave_carrot",
+      "veggiesdelight:broccoli",
+      "veggiesdelight:cauliflower",
+      "veggiesdelight:garlic",
+      "veggiesdelight:sweet_potato",
+      "veggiesdelight:turnip",
+      "veggiesdelight:zucchini",
+      "vintagedelight:cucumber",
+      "vintagedelight:oat",
+      "vintagedelight:peanut",
+      "neapolitan:adzuki_beans",
+      "minecraft:sweet_berries",
+      "neapolitan:strawberries",
+      "neapolitan:white_strawberries",
+      "fruitsdelight:blueberry",
+      "fruitsdelight:cranberry",
+      "fruitsdelight:lemon"
+     ],
+     "use": true,
+     "label": "Grown on this soil"
+    }
+   ],
+   "notes": [
+    "66% more produce from a ripe plant, on average"
+   ]
+  },
+  {
+   "requires": [
+    "creativedelight",
+    "farmersdelight"
+   ],
+   "inputs": [
+    {
+     "block": "farmersdelight:rich_soil",
+     "label": "Under the plant"
+    }
+   ],
+   "outputs": [
+    {
+     "items": [
+      "farmersdelight:rice_panicle",
+      "neapolitan:adzuki_beans",
+      "minecraft:sweet_berries",
+      "neapolitan:strawberries",
+      "neapolitan:white_strawberries",
+      "fruitsdelight:blueberry",
+      "fruitsdelight:cranberry",
+      "fruitsdelight:lemon"
+     ],
+     "use": true,
+     "label": "Grown on this soil"
+    }
+   ],
+   "notes": [
+    "33% more produce from a ripe plant, on average"
+   ]
+  },
+  {
+   "requires": [
+    "creativedelight",
+    "nethersdelight"
+   ],
+   "inputs": [
+    {
+     "block": "nethersdelight:rich_soul_soil",
+     "label": "Under the plant"
+    }
+   ],
+   "outputs": [
+    {
+     "items": [
+      "minecraft:nether_wart",
+      "vintagedelight:ghost_pepper",
+      "minecraft:crimson_fungus",
+      "minecraft:warped_fungus"
+     ],
+     "use": true,
+     "label": "Grown on this soil"
+    }
+   ],
+   "notes": [
+    "33% more produce from a ripe plant, on average"
+   ]
+  },
+  {
+   "requires": [
+    "creativedelight",
+    "immersive_weathering"
+   ],
+   "inputs": [
+    {
+     "block": "immersive_weathering:nulch_block",
+     "label": "Under the plant"
+    }
+   ],
+   "outputs": [
+    {
+     "items": [
+      "minecraft:nether_wart",
+      "vintagedelight:ghost_pepper",
+      "minecraft:crimson_fungus",
+      "minecraft:warped_fungus"
+     ],
+     "use": true,
+     "label": "Grown on this soil"
+    }
+   ],
+   "notes": [
+    "66% more produce from a ripe plant, on average"
+   ]
+  }
+ ]
+}

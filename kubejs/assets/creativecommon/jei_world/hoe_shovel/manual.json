@@ -1,0 +1,615 @@
+{
+ "_note": "Hand-written, read in the code: vanilla 1.19.2 HoeItem.TILLABLES and ShovelItem.FLATTENABLES; Botania and Vintage Delight getToolModifiedState; Farmer's Delight RichSoilBlock; Creative Delight hearth TillingEvents (End Stone rule); Vinery slabs; Supplementaries 2.4.20 (raked gravel, FodderBlock); Immersive Weathering 1.2.10 soil blocks, Snowy, Sandy, charred blocks, ModEvents; Neapolitan AdzukiSoilBlock; Old Guns niter bedding; Twigs SiltPotBlock. Mangrove roots mud is in the Stripping tab. Botany Pot rows are generated: tools/jei_world/tab_machines.py.",
+ "rows": [
+  {
+   "inputs": [
+    {
+     "blocks": [
+      "minecraft:grass_block",
+      "minecraft:dirt",
+      "minecraft:dirt_path"
+     ]
+    }
+   ],
+   "action": {
+    "tag": "forge:tools/hoes"
+   },
+   "outputs": [
+    {
+     "block": "minecraft:farmland"
+    }
+   ],
+   "notes": [
+    "Needs air above",
+    "The Tilling enchantment works a whole square while you sneak"
+   ]
+  },
+  {
+   "inputs": [
+    {
+     "block": "minecraft:coarse_dirt"
+    }
+   ],
+   "action": {
+    "tag": "forge:tools/hoes"
+   },
+   "outputs": [
+    {
+     "block": "minecraft:dirt"
+    }
+   ],
+   "notes": [
+    "Right-click with a hoe"
+   ]
+  },
+  {
+   "inputs": [
+    {
+     "block": "minecraft:rooted_dirt"
+    }
+   ],
+   "action": {
+    "tag": "forge:tools/hoes"
+   },
+   "outputs": [
+    {
+     "block": "minecraft:dirt"
+    },
+    {
+     "item": "minecraft:hanging_roots"
+    }
+   ],
+   "notes": [
+    "Right-click with a hoe"
+   ]
+  },
+  {
+   "requires": [
+    "farmersdelight"
+   ],
+   "inputs": [
+    {
+     "block": "farmersdelight:rich_soil"
+    }
+   ],
+   "action": {
+    "tag": "forge:tools/hoes"
+   },
+   "outputs": [
+    {
+     "block": "farmersdelight:rich_soil_farmland"
+    }
+   ],
+   "notes": [
+    "Needs air above",
+    "Never trampled"
+   ]
+  },
+  {
+   "requires": [
+    "vintagedelight",
+    "farmersdelight"
+   ],
+   "inputs": [
+    {
+     "block": "vintagedelight:lush_grass_block"
+    }
+   ],
+   "action": {
+    "tag": "forge:tools/hoes"
+   },
+   "outputs": [
+    {
+     "block": "farmersdelight:rich_soil_farmland"
+    }
+   ],
+   "notes": [
+    "Needs air above"
+   ]
+  },
+  {
+   "requires": [
+    "botania"
+   ],
+   "inputs": [
+    {
+     "blocks": [
+      "botania:dry_grass",
+      "botania:golden_grass",
+      "botania:vivid_grass",
+      "botania:scorched_grass",
+      "botania:infused_grass",
+      "botania:mutated_grass"
+     ]
+    }
+   ],
+   "action": {
+    "tag": "forge:tools/hoes"
+   },
+   "outputs": [
+    {
+     "block": "minecraft:farmland"
+    }
+   ],
+   "notes": [
+    "Needs air above"
+   ]
+  },
+  {
+   "requires": [
+    "endercrop"
+   ],
+   "inputs": [
+    {
+     "block": "minecraft:end_stone"
+    }
+   ],
+   "action": {
+    "item": "minecraft:netherite_hoe",
+    "label": "Or a better hoe"
+   },
+   "outputs": [
+    {
+     "block": "endercrop:tilled_end_stone"
+    }
+   ],
+   "notes": [
+    "Needs air above",
+    "Weaker hoes do nothing"
+   ]
+  },
+  {
+   "requires": [
+    "immersive_weathering"
+   ],
+   "inputs": [
+    {
+     "block": "immersive_weathering:rooted_grass_block"
+    }
+   ],
+   "action": {
+    "tag": "forge:tools/hoes"
+   },
+   "outputs": [
+    {
+     "block": "minecraft:grass_block"
+    },
+    {
+     "item": "minecraft:hanging_roots"
+    }
+   ],
+   "notes": [
+    "Right-click with a hoe"
+   ]
+  },
+  {
+   "requires": [
+    "supplementaries"
+   ],
+   "inputs": [
+    {
+     "block": "minecraft:gravel"
+    }
+   ],
+   "action": {
+    "tag": "forge:tools/hoes"
+   },
+   "outputs": [
+    {
+     "block": "supplementaries:raked_gravel"
+    }
+   ],
+   "notes": [
+    "Right-click with a hoe"
+   ]
+  },
+  {
+   "requires": [
+    "supplementaries"
+   ],
+   "inputs": [
+    {
+     "block": "supplementaries:fodder"
+    }
+   ],
+   "action": {
+    "tag": "forge:tools/hoes"
+   },
+   "outputs": [
+    {
+     "block": "supplementaries:fodder",
+     "label": "One layer lower; the last layer is gone"
+    }
+   ],
+   "notes": [
+    "Takes off one layer, nothing drops"
+   ]
+  },
+  {
+   "inputs": [
+    {
+     "blocks": [
+      "minecraft:grass_block",
+      "minecraft:dirt",
+      "minecraft:podzol",
+      "minecraft:coarse_dirt",
+      "minecraft:mycelium",
+      "minecraft:rooted_dirt"
+     ]
+    }
+   ],
+   "action": {
+    "tag": "forge:tools/shovels"
+   },
+   "outputs": [
+    {
+     "block": "minecraft:dirt_path"
+    }
+   ],
+   "notes": [
+    "Needs air above"
+   ]
+  },
+  {
+   "requires": [
+    "botania"
+   ],
+   "inputs": [
+    {
+     "blocks": [
+      "botania:dry_grass",
+      "botania:golden_grass",
+      "botania:vivid_grass",
+      "botania:scorched_grass",
+      "botania:infused_grass",
+      "botania:mutated_grass"
+     ]
+    }
+   ],
+   "action": {
+    "tag": "forge:tools/shovels"
+   },
+   "outputs": [
+    {
+     "block": "minecraft:dirt_path"
+    }
+   ],
+   "notes": [
+    "Needs air above"
+   ]
+  },
+  {
+   "requires": [
+    "immersive_weathering"
+   ],
+   "inputs": [
+    {
+     "blocks": [
+      "immersive_weathering:humus",
+      "immersive_weathering:cryosol",
+      "immersive_weathering:fluvisol",
+      "immersive_weathering:rooted_grass_block"
+     ]
+    }
+   ],
+   "action": {
+    "tag": "forge:tools/shovels"
+   },
+   "outputs": [
+    {
+     "block": "minecraft:dirt_path"
+    }
+   ],
+   "notes": [
+    "Not while it is soaked or snowy"
+   ]
+  },
+  {
+   "requires": [
+    "vinery"
+   ],
+   "inputs": [
+    {
+     "blocks": [
+      "vinery:dirt_slab",
+      "vinery:grass_slab"
+     ]
+    }
+   ],
+   "action": {
+    "tag": "forge:tools/shovels"
+   },
+   "outputs": [
+    {
+     "block": "vinery:dirt_path_slab"
+    }
+   ],
+   "notes": [
+    "Right-click with a shovel"
+   ]
+  },
+  {
+   "requires": [
+    "immersive_weathering"
+   ],
+   "inputs": [
+    {
+     "blocks": [
+      "immersive_weathering:snowy_stone",
+      "immersive_weathering:snowy_stone_stairs",
+      "immersive_weathering:snowy_stone_slab",
+      "immersive_weathering:snowy_stone_wall",
+      "immersive_weathering:snowy_cobblestone",
+      "immersive_weathering:snowy_cobblestone_stairs",
+      "immersive_weathering:snowy_cobblestone_slab",
+      "immersive_weathering:snowy_cobblestone_wall",
+      "immersive_weathering:snowy_stone_bricks",
+      "immersive_weathering:snowy_chiseled_stone_bricks",
+      "immersive_weathering:snowy_stone_brick_stairs",
+      "immersive_weathering:snowy_stone_brick_slab",
+      "immersive_weathering:snowy_stone_brick_wall"
+     ]
+    }
+   ],
+   "action": {
+    "tag": "forge:tools/shovels"
+   },
+   "outputs": [
+    {
+     "blocks": [
+      "minecraft:stone",
+      "minecraft:stone_stairs",
+      "minecraft:stone_slab",
+      "immersive_weathering:stone_wall",
+      "minecraft:cobblestone",
+      "minecraft:cobblestone_stairs",
+      "minecraft:cobblestone_slab",
+      "minecraft:cobblestone_wall",
+      "minecraft:stone_bricks",
+      "minecraft:chiseled_stone_bricks",
+      "minecraft:stone_brick_stairs",
+      "minecraft:stone_brick_slab",
+      "minecraft:stone_brick_wall"
+     ]
+    },
+    {
+     "item": "minecraft:snowball"
+    }
+   ],
+   "notes": [
+    "Scrapes the snow off"
+   ],
+   "linked": true
+  },
+  {
+   "requires": [
+    "immersive_weathering"
+   ],
+   "inputs": [
+    {
+     "blocks": [
+      "immersive_weathering:sandy_stone",
+      "immersive_weathering:sandy_stone_stairs",
+      "immersive_weathering:sandy_stone_slab",
+      "immersive_weathering:sandy_stone_wall",
+      "immersive_weathering:sandy_cobblestone",
+      "immersive_weathering:sandy_cobblestone_stairs",
+      "immersive_weathering:sandy_cobblestone_slab",
+      "immersive_weathering:sandy_cobblestone_wall",
+      "immersive_weathering:sandy_stone_bricks",
+      "immersive_weathering:sandy_chiseled_stone_bricks",
+      "immersive_weathering:sandy_stone_brick_stairs",
+      "immersive_weathering:sandy_stone_brick_slab",
+      "immersive_weathering:sandy_stone_brick_wall"
+     ]
+    }
+   ],
+   "action": {
+    "tag": "forge:tools/shovels"
+   },
+   "outputs": [
+    {
+     "blocks": [
+      "minecraft:stone",
+      "minecraft:stone_stairs",
+      "minecraft:stone_slab",
+      "immersive_weathering:stone_wall",
+      "minecraft:cobblestone",
+      "minecraft:cobblestone_stairs",
+      "minecraft:cobblestone_slab",
+      "minecraft:cobblestone_wall",
+      "minecraft:stone_bricks",
+      "minecraft:chiseled_stone_bricks",
+      "minecraft:stone_brick_stairs",
+      "minecraft:stone_brick_slab",
+      "minecraft:stone_brick_wall"
+     ]
+    },
+    {
+     "item": "immersive_weathering:sand_layer_block"
+    }
+   ],
+   "notes": [
+    "Scrapes the sand off",
+    "Very sandy blocks take two goes"
+   ],
+   "linked": true
+  },
+  {
+   "requires": [
+    "immersive_weathering"
+   ],
+   "inputs": [
+    {
+     "blocks": [
+      "immersive_weathering:charred_log",
+      "immersive_weathering:charred_planks",
+      "immersive_weathering:charred_slab",
+      "immersive_weathering:charred_vertical_slab",
+      "immersive_weathering:charred_stairs",
+      "immersive_weathering:charred_fence",
+      "immersive_weathering:charred_fence_gate"
+     ],
+     "label": "Smoldering"
+    }
+   ],
+   "action": {
+    "tag": "forge:tools/shovels"
+   },
+   "outputs": [
+    {
+     "blocks": [
+      "immersive_weathering:charred_log",
+      "immersive_weathering:charred_planks",
+      "immersive_weathering:charred_slab",
+      "immersive_weathering:charred_vertical_slab",
+      "immersive_weathering:charred_stairs",
+      "immersive_weathering:charred_fence",
+      "immersive_weathering:charred_fence_gate"
+     ],
+     "label": "Put out"
+    },
+    {
+     "item": "immersive_weathering:ash_layer_block"
+    }
+   ],
+   "notes": [
+    "Puts it out"
+   ],
+   "linked": true
+  },
+  {
+   "requires": [
+    "immersive_weathering"
+   ],
+   "inputs": [
+    {
+     "block_tag": "minecraft:campfires",
+     "label": "Lit"
+    }
+   ],
+   "action": {
+    "tag": "forge:tools/shovels"
+   },
+   "outputs": [
+    {
+     "item": "immersive_weathering:ash_layer_block"
+    }
+   ],
+   "notes": [
+    "Puts the fire out and leaves ash"
+   ]
+  },
+  {
+   "requires": [
+    "neapolitan"
+   ],
+   "inputs": [
+    {
+     "block": "neapolitan:adzuki_soil"
+    }
+   ],
+   "action": {
+    "tag": "forge:tools/shovels"
+   },
+   "outputs": [
+    {
+     "block": "minecraft:dirt"
+    },
+    {
+     "item": "neapolitan:adzuki_beans"
+    }
+   ],
+   "notes": [
+    "Takes the bean back out"
+   ]
+  },
+  {
+   "requires": [
+    "oldguns"
+   ],
+   "inputs": [
+    {
+     "block": "oldguns:niter_bedding",
+     "label": "Full of refuse"
+    }
+   ],
+   "action": {
+    "tag": "forge:tools/shovels"
+   },
+   "outputs": [
+    {
+     "item": "oldguns:nitrate_soil"
+    },
+    {
+     "block": "oldguns:niter_bedding",
+     "label": "Empty, stays in place"
+    }
+   ],
+   "notes": [
+    "Only when it is completely full"
+   ]
+  },
+  {
+   "requires": [
+    "twigs"
+   ],
+   "inputs": [
+    {
+     "blocks": [
+      "twigs:silt_pot",
+      "twigs:white_silt_pot",
+      "twigs:orange_silt_pot",
+      "twigs:magenta_silt_pot",
+      "twigs:light_blue_silt_pot",
+      "twigs:yellow_silt_pot",
+      "twigs:lime_silt_pot",
+      "twigs:pink_silt_pot",
+      "twigs:gray_silt_pot",
+      "twigs:light_gray_silt_pot",
+      "twigs:cyan_silt_pot",
+      "twigs:purple_silt_pot",
+      "twigs:blue_silt_pot",
+      "twigs:brown_silt_pot",
+      "twigs:green_silt_pot",
+      "twigs:red_silt_pot",
+      "twigs:black_silt_pot"
+     ],
+     "label": "Filled with rooted dirt"
+    }
+   ],
+   "action": {
+    "tag": "forge:tools/shovels"
+   },
+   "outputs": [
+    {
+     "blocks": [
+      "twigs:silt_pot",
+      "twigs:white_silt_pot",
+      "twigs:orange_silt_pot",
+      "twigs:magenta_silt_pot",
+      "twigs:light_blue_silt_pot",
+      "twigs:yellow_silt_pot",
+      "twigs:lime_silt_pot",
+      "twigs:pink_silt_pot",
+      "twigs:gray_silt_pot",
+      "twigs:light_gray_silt_pot",
+      "twigs:cyan_silt_pot",
+      "twigs:purple_silt_pot",
+      "twigs:blue_silt_pot",
+      "twigs:brown_silt_pot",
+      "twigs:green_silt_pot",
+      "twigs:red_silt_pot",
+      "twigs:black_silt_pot"
+     ],
+     "label": "Empty"
+    }
+   ],
+   "notes": [
+    "Empties the pot",
+    "Rooted dirt fills it again"
+   ],
+   "linked": true
+  }
+ ]
+}

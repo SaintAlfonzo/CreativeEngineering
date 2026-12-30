@@ -1,0 +1,95 @@
+{
+ "_generated_by": "tools/gen_jei_world.py",
+ "rows": [
+  {
+   "requires": [
+    "immersivepetroleum"
+   ],
+   "inputs": [
+    {
+     "item": "immersivepetroleum:seismic_survey",
+     "label": "Finds it"
+    },
+    {
+     "item": "immersivepetroleum:derrick",
+     "label": "Drills the well"
+    }
+   ],
+   "action": {
+    "item": "immersivepetroleum:pumpjack",
+    "label": "On the finished well"
+   },
+   "outputs": [
+    {
+     "fluid": "immersivepetroleum:crudeoil",
+     "amount": 1000,
+     "label": "Then 6 mB a tick forever"
+    }
+   ],
+   "notes": [
+    "2,500 to 32,500 buckets",
+    "Share of fields: Overworld 40%, Nether 57%"
+   ]
+  },
+  {
+   "requires": [
+    "immersivepetroleum"
+   ],
+   "inputs": [
+    {
+     "item": "immersivepetroleum:seismic_survey",
+     "label": "Finds it"
+    },
+    {
+     "item": "immersivepetroleum:derrick",
+     "label": "Drills the well"
+    }
+   ],
+   "action": {
+    "item": "immersivepetroleum:pumpjack",
+    "label": "On the finished well"
+   },
+   "outputs": [
+    {
+     "fluid": "minecraft:water",
+     "amount": 1000,
+     "label": "Then 25 mB a tick forever"
+    }
+   ],
+   "notes": [
+    "5,000 to 10,000 buckets",
+    "Share of fields: Overworld 30%"
+   ]
+  },
+  {
+   "requires": [
+    "immersivepetroleum"
+   ],
+   "inputs": [
+    {
+     "item": "immersivepetroleum:seismic_survey",
+     "label": "Finds it"
+    },
+    {
+     "item": "immersivepetroleum:derrick",
+     "label": "Drills the well"
+    }
+   ],
+   "action": {
+    "item": "immersivepetroleum:pumpjack",
+    "label": "On the finished well"
+   },
+   "outputs": [
+    {
+     "fluid": "minecraft:lava",
+     "amount": 1000,
+     "label": "Then the well is dry"
+    }
+   ],
+   "notes": [
+    "250 to 1,000 buckets",
+    "Share of fields: Overworld 30%, Nether 43%"
+   ]
+  }
+ ]
+}

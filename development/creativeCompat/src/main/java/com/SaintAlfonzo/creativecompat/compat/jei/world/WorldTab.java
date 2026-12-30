@@ -30,7 +30,13 @@ public enum WorldTab {
 	MOB_TRANSFORMATION("mob_transformation", List.of("minecraft:golden_apple"), List.of()),
 	BURNING("burning", List.of("supplementaries:ash", "minecraft:flint_and_steel"), List.of()),
 	CAMPFIRE("campfire", List.of("minecraft:campfire"), List.of()),
-	BUDDING("budding", List.of("minecraft:budding_amethyst", "minecraft:amethyst_cluster"), List.of());
+	BUDDING("budding", List.of("minecraft:budding_amethyst", "minecraft:amethyst_cluster"), List.of()),
+	HOE_SHOVEL("hoe_shovel", List.of("minecraft:iron_shovel"), List.of("#forge:tools/hoes", "#forge:tools/shovels")),
+	RICH_SOIL("rich_soil", List.of("farmersdelight:rich_soil"), List.of()),
+	POURING("pouring", List.of("minecraft:cauldron"), List.of()),
+	HARVESTING("harvesting", List.of("minecraft:apple"), List.of()),
+	MACHINE_FUEL("machine_fuel", List.of("immersiveengineering:diesel_generator", "minecraft:coal"), List.of()),
+	RESERVOIRS("reservoirs", List.of("immersivepetroleum:pumpjack"), List.of("immersivepetroleum:pumpjack", "immersivepetroleum:derrick"));
 
 	public final String id;
 	public final List<String> icons;

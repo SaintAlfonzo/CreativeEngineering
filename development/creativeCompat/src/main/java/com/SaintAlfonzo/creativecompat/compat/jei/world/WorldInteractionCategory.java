@@ -40,6 +40,7 @@ import net.minecraft.util.FormattedCharSequence;
  *                     [out][out][out]
  * notes, joined into one paragraph and wrapped
  * </pre>
+ * An output marked {@code use} (the machine the inputs go into) is a catalyst slot, so it is found by its uses only.
  * An output under 100% shows its chance under the slot (single output row) and in its tooltip. Effect and "Nothing"
  * slots are drawn here and get their tooltip from {@link #getTooltipStrings}; so do notes cut off after 3 lines.
  */
@@ -109,7 +110,9 @@ public class WorldInteractionCategory implements IRecipeCategory<WorldRow> {
 		}
 		IRecipeSlotBuilder firstOut = null;
 		for (int n = 0; n < row.outputs().size(); n++) {
-			IRecipeSlotBuilder output = slot(builder, RecipeIngredientRole.OUTPUT, outputX(n) + 1, outputY(row, n) + 1, row.outputs().get(n));
+			WorldRow.Ing out = row.outputs().get(n);
+			RecipeIngredientRole role = out.use() ? RecipeIngredientRole.CATALYST : RecipeIngredientRole.OUTPUT;
+			IRecipeSlotBuilder output = slot(builder, role, outputX(n) + 1, outputY(row, n) + 1, out);
 			if (n == 0) firstOut = output;
 		}
 		if (row.linked() && first != null && firstOut != null

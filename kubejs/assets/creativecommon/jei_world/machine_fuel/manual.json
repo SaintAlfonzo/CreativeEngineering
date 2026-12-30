@@ -1,0 +1,210 @@
+{
+ "_note": "Hand-written, read in the code: Create Slice & Dice 2.4.0 sprinkler behaviors; Tempad TempadUpgradeRecipe and WorkstationBlock (tempad:upgrade recipes have no file in a jar's data folder); The Dirty Stuff WorkstationOnTickUpdateProcedure; Cloud Storage BalloonArrowItem and BalloonEntity (80 to 160 ticks). Generated rows: tools/jei_world/tab_machines.py.",
+ "rows": [
+  {
+   "requires": [
+    "sliceanddice"
+   ],
+   "inputs": [
+    {
+     "fluid": "minecraft:water",
+     "amount": 1000
+    }
+   ],
+   "outputs": [
+    {
+     "item": "sliceanddice:sprinkler",
+     "use": true,
+     "label": "5 by 5 blocks, up to 7 below"
+    }
+   ],
+   "notes": [
+    "Works like rain: keeps farmland wet"
+   ]
+  },
+  {
+   "requires": [
+    "sliceanddice"
+   ],
+   "inputs": [
+    {
+     "fluid": "sliceanddice:fertilizer",
+     "amount": 1000
+    }
+   ],
+   "outputs": [
+    {
+     "item": "sliceanddice:sprinkler",
+     "use": true,
+     "label": "5 by 5 blocks, up to 7 below"
+    }
+   ],
+   "notes": [
+    "Works like bone meal, now and then"
+   ]
+  },
+  {
+   "requires": [
+    "sliceanddice"
+   ],
+   "inputs": [
+    {
+     "fluid": "minecraft:lava",
+     "amount": 1000
+    }
+   ],
+   "outputs": [
+    {
+     "item": "sliceanddice:sprinkler",
+     "use": true,
+     "label": "5 by 5 blocks, up to 7 below"
+    }
+   ],
+   "notes": [
+    "Burns every creature below"
+   ]
+  },
+  {
+   "requires": [
+    "sliceanddice",
+    "create"
+   ],
+   "inputs": [
+    {
+     "fluid": "create:potion",
+     "amount": 1000,
+     "nbt": "{Potion:\"minecraft:healing\"}"
+    }
+   ],
+   "outputs": [
+    {
+     "item": "sliceanddice:sprinkler",
+     "use": true,
+     "label": "5 by 5 blocks, up to 7 below"
+    }
+   ],
+   "notes": [
+    "Gives the effects of any potion to creatures below"
+   ]
+  },
+  {
+   "requires": [
+    "tempad"
+   ],
+   "inputs": [
+    {
+     "item": "tempad:tempad",
+     "label": "In the Workstation"
+    },
+    {
+     "item": "tempad:knowledge_repository_upgrade"
+    }
+   ],
+   "action": {
+    "item": "tempad:workstation"
+   },
+   "outputs": [
+    {
+     "item": "tempad:tempad",
+     "label": "With the upgrade"
+    }
+   ],
+   "notes": [
+    "Use the upgrade on the Workstation"
+   ]
+  },
+  {
+   "requires": [
+    "tempad"
+   ],
+   "inputs": [
+    {
+     "item": "tempad:tempad",
+     "label": "In the Workstation"
+    },
+    {
+     "item": "tempad:player_teleport_upgrade"
+    }
+   ],
+   "action": {
+    "item": "tempad:workstation"
+   },
+   "outputs": [
+    {
+     "item": "tempad:tempad",
+     "label": "With the upgrade"
+    }
+   ],
+   "notes": [
+    "Use the upgrade on the Workstation"
+   ]
+  },
+  {
+   "requires": [
+    "the_dirty_stuff"
+   ],
+   "inputs": [
+    {
+     "item": "the_dirty_stuff:tobacco_leafs",
+     "count": 4
+    }
+   ],
+   "action": {
+    "item": "the_dirty_stuff:workstation"
+   },
+   "outputs": [
+    {
+     "item": "the_dirty_stuff:tobacco"
+    }
+   ],
+   "notes": [
+    "10 s",
+    "Needs an empty output, or Tobacco in it"
+   ]
+  },
+  {
+   "requires": [
+    "the_dirty_stuff"
+   ],
+   "inputs": [
+    {
+     "item": "the_dirty_stuff:tobacco_leafs"
+    }
+   ],
+   "action": {
+    "item": "the_dirty_stuff:workstation"
+   },
+   "outputs": [
+    {
+     "item": "the_dirty_stuff:dried_tobacco_leafs"
+    }
+   ],
+   "notes": [
+    "10 s each",
+    "Put in 3 or fewer: 4 make Tobacco"
+   ]
+  },
+  {
+   "requires": [
+    "cloudstorage"
+   ],
+   "inputs": [
+    {
+     "item": "cloudstorage:balloon_arrow"
+    }
+   ],
+   "outputs": [
+    {
+     "items": [
+      "minecraft:bow",
+      "minecraft:crossbow"
+     ],
+     "use": true
+    }
+   ],
+   "notes": [
+    "Lifts what it hits for 4 to 8 s, then drops it"
+   ]
+  }
+ ]
+}

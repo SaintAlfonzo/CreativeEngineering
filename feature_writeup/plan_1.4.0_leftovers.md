@@ -135,3 +135,5 @@ and whether a changelog bullet was added.
 - 2026-12-29: step 5a (Atmosphere, Raspberry Pie, the can line) built and installed: [results](todo/leftovers_1_4_0/step5a_results.md), [void_air.md](void_air.md). Two
   new tips are not in `tip_families.csv` yet (step 6).
 - 2026-12-29: step 5b built and installed; `gear-tuning #14` and `creative-compat-publish #67` were already built. The captures of `interface #32` are not in the pack (LD5).
+- 2026-12-29: step 6a (missing JEI pages) built: [results](todo/leftovers_1_4_0/step6a_results.md). Before the next full `gen_jei_world.py` run a fresh dump is needed: the old one still
+  holds the 80 cut Lightman's blocks.

@@ -1,0 +1,111 @@
+{
+ "_note": "Hand-written, read in the code: Creative Brewing's Vinery port (fruit leaves; the kitchen sink of Vinery is removed). Grape bushes, stems, lattices and shearing them are on the Grape Planting page. Colonies: Farmer's Delight and Nether's Delight MushroomColonyBlock.",
+ "rows": [
+  {
+   "requires": [
+    "vinery"
+   ],
+   "inputs": [
+    {
+     "block": "vinery:apple_leaves",
+     "label": "With ripe fruit"
+    }
+   ],
+   "outputs": [
+    {
+     "item": "minecraft:apple",
+     "label": "1 to 3"
+    }
+   ],
+   "notes": [
+    "Right-click to pick, it grows back",
+    "Only leaves a tree grew bear fruit, in light"
+   ]
+  },
+  {
+   "requires": [
+    "vinery"
+   ],
+   "inputs": [
+    {
+     "block": "vinery:cherry_leaves",
+     "label": "With ripe fruit"
+    }
+   ],
+   "outputs": [
+    {
+     "item": "vinery:cherry",
+     "label": "1 to 3"
+    },
+    {
+     "item": "vinery:rotten_cherry",
+     "chance": 0.15
+    }
+   ],
+   "notes": [
+    "Right-click to pick, it grows back",
+    "Only leaves a tree grew bear fruit, in light"
+   ]
+  },
+  {
+   "requires": [
+    "farmersdelight"
+   ],
+   "inputs": [
+    {
+     "blocks": [
+      "farmersdelight:brown_mushroom_colony",
+      "farmersdelight:red_mushroom_colony",
+      "fungidelight:inky_cap_mushroom_colony",
+      "fungidelight:morel_mushroom_colony"
+     ]
+    }
+   ],
+   "action": {
+    "tag": "forge:shears"
+   },
+   "outputs": [
+    {
+     "items": [
+      "minecraft:brown_mushroom",
+      "minecraft:red_mushroom",
+      "fungidelight:inky_cap_mushroom",
+      "fungidelight:morel_mushroom"
+     ]
+    }
+   ],
+   "notes": [
+    "One mushroom a cut, it grows back"
+   ],
+   "linked": true
+  },
+  {
+   "requires": [
+    "nethersdelight"
+   ],
+   "inputs": [
+    {
+     "blocks": [
+      "nethersdelight:crimson_fungus_colony",
+      "nethersdelight:warped_fungus_colony"
+     ]
+    }
+   ],
+   "action": {
+    "tag": "forge:shears"
+   },
+   "outputs": [
+    {
+     "items": [
+      "minecraft:crimson_fungus",
+      "minecraft:warped_fungus"
+     ]
+    }
+   ],
+   "notes": [
+    "One fungus a cut, it grows back"
+   ],
+   "linked": true
+  }
+ ]
+}

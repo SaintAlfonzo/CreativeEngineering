@@ -1,0 +1,43 @@
+type,page,note
+ae2:matter_cannon,creativecompat:world/machine_fuel,
+ae2:transform,ae2:item_transformation,
+botania:brew,botania:brewery,
+botania:mana_infusion,botania:mana_pool,
+botania:petal_apothecary,botania:petals,
+botanypots:pot_interaction,creativecompat:world/hoe_shovel,the three without a tool are in world/pouring
+brewinandchewin:keg_pouring,creativecompat:world/pouring,fermented drinks and cheeses: brewinandchewin:fermenting and aging
+controlengineering:component_cost,,cost of a panel part; the Engineer's Manual shows it with the part
+controlengineering:server_font_width,,technical: letter widths for panel labels
+create:compacting,create:packing,
+create:cutting,create:sawing,
+create:emptying,create:draining,
+create:filling,create:spout_filling,
+create:haunting,create:fan_haunting,
+create:splashing,create:fan_washing,
+create_dd:freezing,create_dd:fan_freezing,
+create_dd:sanding,create_dd:fan_sanding,
+create_dd:seething,create_dd:fan_seething,
+creativedelight:cauldron_boiling,jei:information,Syrup and Whale Oil pages (hearthandharvest/jei_info.js)
+framedblocks:frame,framedblocks:framing_saw,
+immersiveengineering:fertilizer,creativecompat:world/machine_fuel,
+immersiveengineering:generator_fuel,creativecompat:world/machine_fuel,
+immersiveengineering:mineral_mix,compressedengineering:excavator_veins,
+immersiveengineering:thermoelectric_source,creativecompat:world/machine_fuel,
+immersiveengineering:windmill_biome,creativecompat:world/machine_fuel,
+immersivepetroleum:distillationtower,immersivepetroleum:distillation,
+immersivepetroleum:reservoir,creativecompat:world/reservoirs,
+jeed:effect_provider,jeed:effect_info,
+jeed:potion_provider,jeed:effect_info,
+lightmanscurrency:ticket,lightmanscurrency:ticket_station,
+minecraft:campfire_cooking,minecraft:campfire,
+minecraft:smelting,minecraft:furnace,
+pneumaticcraft:amadron,pneumaticcraft:amadron_trade,
+pneumaticcraft:assembly_drill,pneumaticcraft:assembly,
+pneumaticcraft:assembly_laser,pneumaticcraft:assembly,
+pneumaticcraft:fuel_quality,creativecompat:world/machine_fuel,
+powergrid:magnetization,powergrid:magnetizing,
+tempad:upgrade,creativecompat:world/machine_fuel,
+unknown,,"recipes of a type without a name: Create's mechanical extruder, automatic cutting copies, Architect's Palette warping; each has a page"
+vinery:apple_fermenting,vinery:apple_press_fermenting,
+vinery:apple_mashing,vinery:apple_press_mashing,
+vintageimprovements:auto_upgrade,vintageimprovements:auto_smithing,

@@ -1,0 +1,182 @@
+{
+ "_note": "Hand-written, read in the code: Farmer's Delight RichSoilBlock and RichSoilFarmlandBlock (random tick, 20% boost), Fungi Delight and Supplementaries (planter), Nether's Delight RichSoulSoilBlock (boost off at the pack's chance), Creative Delight dandelion_maturing (config: 10 and 5 random ticks). How the soils are made is on the Decomposition and Composition tabs. Harvest bonus rows are generated: tools/jei_world/tab_soil_yield.py.",
+ "rows": [
+  {
+   "requires": [
+    "farmersdelight"
+   ],
+   "inputs": [
+    {
+     "items": [
+      "minecraft:brown_mushroom",
+      "minecraft:red_mushroom",
+      "fungidelight:inky_cap_mushroom",
+      "fungidelight:morel_mushroom"
+     ]
+    },
+    {
+     "items": [
+      "farmersdelight:rich_soil",
+      "supplementaries:planter_rich"
+     ],
+     "label": "Under the mushroom"
+    }
+   ],
+   "outputs": [
+    {
+     "blocks": [
+      "farmersdelight:brown_mushroom_colony",
+      "farmersdelight:red_mushroom_colony",
+      "fungidelight:inky_cap_mushroom_colony",
+      "fungidelight:morel_mushroom_colony"
+     ]
+    }
+   ],
+   "notes": [
+    "Slowly grows into a colony",
+    "Shears then take one mushroom at a time"
+   ],
+   "linked": true
+  },
+  {
+   "requires": [
+    "nethersdelight"
+   ],
+   "inputs": [
+    {
+     "items": [
+      "minecraft:crimson_fungus",
+      "minecraft:warped_fungus"
+     ]
+    },
+    {
+     "block": "nethersdelight:rich_soul_soil",
+     "label": "Under the fungus"
+    }
+   ],
+   "outputs": [
+    {
+     "blocks": [
+      "nethersdelight:crimson_fungus_colony",
+      "nethersdelight:warped_fungus_colony"
+     ]
+    }
+   ],
+   "notes": [
+    "Slowly grows into a colony"
+   ],
+   "linked": true
+  },
+  {
+   "requires": [
+    "nethersdelight"
+   ],
+   "inputs": [
+    {
+     "block": "nethersdelight:rich_soul_soil",
+     "label": "Dark, with nothing on top"
+    }
+   ],
+   "outputs": [
+    {
+     "block": "nethersdelight:mimicarnation"
+    }
+   ],
+   "notes": [
+    "Rarely sprouts in complete darkness"
+   ]
+  },
+  {
+   "requires": [
+    "veggiesdelight",
+    "farmersdelight"
+   ],
+   "inputs": [
+    {
+     "item": "minecraft:dandelion"
+    },
+    {
+     "blocks": [
+      "farmersdelight:rich_soil",
+      "farmersdelight:rich_soil_farmland"
+     ],
+     "label": "Under the flower"
+    }
+   ],
+   "outputs": [
+    {
+     "block": "veggiesdelight:mature_dandelion"
+    }
+   ],
+   "notes": [
+    "Turns after a while"
+   ]
+  },
+  {
+   "requires": [
+    "veggiesdelight",
+    "immersive_weathering"
+   ],
+   "inputs": [
+    {
+     "item": "minecraft:dandelion"
+    },
+    {
+     "block": "immersive_weathering:mulch_block",
+     "label": "Under the flower"
+    }
+   ],
+   "outputs": [
+    {
+     "block": "veggiesdelight:mature_dandelion"
+    }
+   ],
+   "notes": [
+    "Twice as fast as on Rich Soil"
+   ]
+  },
+  {
+   "requires": [
+    "farmersdelight"
+   ],
+   "inputs": [
+    {
+     "block": "farmersdelight:rich_soil",
+     "label": "Under the plant"
+    }
+   ],
+   "outputs": [
+    {
+     "tag": "minecraft:saplings",
+     "use": true,
+     "label": "And other plants that take bone meal"
+    }
+   ],
+   "notes": [
+    "Sometimes acts as bone meal",
+    "Not for field crops or tall flowers"
+   ]
+  },
+  {
+   "requires": [
+    "farmersdelight"
+   ],
+   "inputs": [
+    {
+     "block": "farmersdelight:rich_soil_farmland",
+     "label": "Under the crop, wet"
+    }
+   ],
+   "outputs": [
+    {
+     "tag": "forge:seeds",
+     "use": true,
+     "label": "Grows faster"
+    }
+   ],
+   "notes": [
+    "Sometimes acts as bone meal while wet"
+   ]
+  }
+ ]
+}

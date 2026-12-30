@@ -121,6 +121,7 @@ TEST_EST = {
 	'test_pack_config': 3,
 	'test_player_settings': 3,
 	'test_jei_order': 3,
+	'test_jei_world': 5,
 	'test_jei_search_cache': 2,
 	'test_shipping_bin': 1,
 	'test_shocked': 1,

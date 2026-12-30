@@ -4,6 +4,8 @@ A module is tools/jei_world/tab_<name>.py with a `build(ctx)` that returns {tab_
 format documented in Creative Common compat/jei/world/WorldRow.java; build them with the small helpers below so the
 JSON stays uniform. Tab ids are the ones in compat/jei/world/WorldTab.java.
 """
+import csv
+import functools
 import json
 import zipfile
 from pathlib import Path
@@ -15,10 +17,27 @@ EXPORTED = ROOT / 'kubejs' / 'exported'
 OUT = ROOT / 'kubejs' / 'assets' / 'creativecommon' / 'jei_world'
 
 
+@functools.lru_cache(maxsize=None)
+def removed_items():
+	"""Ids of the pack's removed and merged items, and every id a swap list replaces or drops: no row names one."""
+	import food_dict
+	import pack_paths
+	key_val = pack_paths.parse_item_dict()[1]
+	out = food_dict.removed_ids(key_val) | pack_paths.jar_removed_ids(key_val)
+	for f in ROOT.glob('development/**/src/main/resources/data/*/swaps/*.json'):
+		if '/build/' in str(f):
+			continue
+		lists = json.loads(f.read_text(encoding='utf-8'))
+		out |= set(lists.get('removed', []))
+		out |= {old for part in ('replaces', 'merges') for olds in lists.get(part, {}).values() for old in olds}
+	return frozenset(out)
+
+
 class Context:
 	"""Read-only view of the pack's data: mod jars with kubejs/data on top, and the /dump* exports."""
 
 	def __init__(self):
+		self._live = None  # recipe type -> ids in the recipe dump
 		self._index = None  # data path -> (jar Path or None for kubejs/data, entry name)
 		self.warnings = []
 
@@ -39,6 +58,18 @@ class Context:
 			for f in KUBEJS_DATA.rglob('*.json'):
 				index[f.relative_to(KUBEJS_DATA).as_posix()] = (None, f)
 		self._index = index
+
+	def data_file(self, path):
+		"""Parsed data/<path>, or None when no jar and no kubejs/data file has it."""
+		if self._index is None:
+			self._build_index()
+		jar, name = self._index.get(path, (None, None))
+		if name is None:
+			return None
+		if jar is None:
+			return json.loads(Path(name).read_text(encoding='utf-8'))
+		with zipfile.ZipFile(jar) as z:
+			return json.loads(z.read(name).decode('utf-8'))
 
 	def data_files(self, subpath):
 		"""{'<ns>/<subpath>/<rest>.json': parsed json} for every data file under data/<ns>/<subpath>/, any namespace.
@@ -62,6 +93,31 @@ class Context:
 			except (ValueError, KeyError, OSError) as e:
 				self.warn(f'{path}: {e}')
 		return out
+
+	def live_recipes(self, type_):
+		"""{recipe id: json} of one recipe type, from the jars and kubejs/data, only ids the recipe dump holds. Warns for
+		dumped ids with no file (made by a script or a nested jar): those need a hand-written row."""
+		if self._live is None:
+			self._live = {}
+			with open(EXPORTED / 'recipes/all.csv', encoding='utf-8', newline='') as f:
+				for r in csv.DictReader(f):
+					self._live.setdefault(r['type'], set()).add(r['id'])
+		out = {}
+		for rid in sorted(self._live.get(type_, ())):
+			ns, rest = rid.split(':', 1)
+			data = self.data_file(f'{ns}/recipes/{rest}.json')
+			if data is not None:
+				out[rid] = data
+		return out, sorted(self._live.get(type_, set()) - set(out))
+
+	def tag_items(self, tag_id):
+		"""Items of an item tag in the dump, without the pack's removed and merged items."""
+		return [i for i in (self.exported('tags/item_tags.json') or {}).get(tag_id.lstrip('#'), []) if i not in removed_items()]
+
+	def tag_fluids(self, tag_id):
+		"""Source fluids of a fluid tag in the dump."""
+		found = (self.exported('tags/fluid_tags.json') or {}).get(tag_id.lstrip('#'), [])
+		return [f for f in found if 'flowing' not in f]
 
 	def exported(self, relpath):
 		"""Parsed kubejs/exported/<relpath>, or None when missing."""
@@ -124,6 +180,15 @@ def block_tag(tag_id, **extra):
 
 def fluid(id_, amount=1000, **extra):
 	return {'fluid': id_, 'amount': amount, **extra}
+
+
+def fluids(ids, amount=1000, **extra):
+	return {'fluids': list(ids), 'amount': amount, **extra}
+
+
+def used_in(ids, **extra):
+	"""An output slot naming the machine the inputs go into (found by its uses, never as a recipe)."""
+	return {'items': list(ids), 'use': True, **extra}
 
 
 def entity(id_, **extra):

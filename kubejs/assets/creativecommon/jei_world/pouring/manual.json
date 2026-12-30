@@ -1,0 +1,452 @@
+{
+ "_note": "Hand-written, read in the code: Neapolitan milk and milkshake cauldrons with config/neapolitan (milk from dripstone on, milking with bottles off), Delightful matcha and salmonberry; Supplementaries 2.4.20 CauldronBehaviorsManager over vanilla's map interaction (Quark's Map Washing is off by its overlap rule, so the map stays filled); Brewin' and Chewin' keg_pouring recipes whose fluid is not a fermented drink (drinks show their container on the Fermenting page); Cooking for Blockheads sink (sinkRequiresWater false). Sap and blubber cauldrons have information pages. Botany Pot rows are generated: tools/jei_world/tab_machines.py.",
+ "rows": [
+  {
+   "requires": [
+    "neapolitan"
+   ],
+   "inputs": [
+    {
+     "item": "minecraft:milk_bucket"
+    },
+    {
+     "block": "minecraft:cauldron"
+    }
+   ],
+   "outputs": [
+    {
+     "block": "neapolitan:milk_cauldron",
+     "label": "Three bottles"
+    },
+    {
+     "item": "minecraft:bucket"
+    }
+   ],
+   "notes": [
+    "A bucket takes it back while full",
+    "Standing in it removes one effect"
+   ]
+  },
+  {
+   "requires": [
+    "neapolitan"
+   ],
+   "inputs": [
+    {
+     "entities": [
+      "minecraft:cow",
+      "minecraft:goat",
+      "minecraft:mooshroom",
+      "moremooblooms:moobloom"
+     ],
+     "label": "Above the dripstone"
+    },
+    {
+     "block": "minecraft:cauldron",
+     "label": "Below the dripstone"
+    }
+   ],
+   "action": {
+    "block": "minecraft:pointed_dripstone"
+   },
+   "outputs": [
+    {
+     "block": "neapolitan:milk_cauldron"
+    }
+   ],
+   "notes": [
+    "Milk drips down slowly"
+   ]
+  },
+  {
+   "requires": [
+    "neapolitan",
+    "farmersdelight"
+   ],
+   "inputs": [
+    {
+     "block": "neapolitan:milk_cauldron"
+    }
+   ],
+   "action": {
+    "item": "minecraft:glass_bottle"
+   },
+   "outputs": [
+    {
+     "item": "farmersdelight:milk_bottle"
+    }
+   ],
+   "notes": [
+    "One bottle per level"
+   ]
+  },
+  {
+   "requires": [
+    "neapolitan"
+   ],
+   "inputs": [
+    {
+     "items": [
+      "neapolitan:vanilla_ice_cream",
+      "neapolitan:chocolate_ice_cream",
+      "neapolitan:strawberry_ice_cream",
+      "neapolitan:banana_ice_cream",
+      "neapolitan:mint_ice_cream",
+      "neapolitan:adzuki_ice_cream",
+      "delightful:matcha_ice_cream",
+      "delightful:salmonberry_ice_cream"
+     ]
+    },
+    {
+     "block": "neapolitan:milk_cauldron"
+    }
+   ],
+   "outputs": [
+    {
+     "blocks": [
+      "neapolitan:vanilla_milkshake_cauldron",
+      "neapolitan:chocolate_milkshake_cauldron",
+      "neapolitan:strawberry_milkshake_cauldron",
+      "neapolitan:banana_milkshake_cauldron",
+      "neapolitan:mint_milkshake_cauldron",
+      "neapolitan:adzuki_milkshake_cauldron",
+      "delightful:matcha_milkshake_cauldron",
+      "delightful:salmonberry_milkshake_cauldron"
+     ]
+    },
+    {
+     "item": "minecraft:bowl"
+    }
+   ],
+   "notes": [
+    "Stir ice cream into the milk"
+   ],
+   "linked": true
+  },
+  {
+   "requires": [
+    "neapolitan"
+   ],
+   "inputs": [
+    {
+     "blocks": [
+      "neapolitan:vanilla_milkshake_cauldron",
+      "neapolitan:chocolate_milkshake_cauldron",
+      "neapolitan:strawberry_milkshake_cauldron",
+      "neapolitan:banana_milkshake_cauldron",
+      "neapolitan:mint_milkshake_cauldron",
+      "neapolitan:adzuki_milkshake_cauldron",
+      "delightful:matcha_milkshake_cauldron",
+      "delightful:salmonberry_milkshake_cauldron"
+     ]
+    }
+   ],
+   "action": {
+    "item": "minecraft:glass_bottle"
+   },
+   "outputs": [
+    {
+     "items": [
+      "neapolitan:vanilla_milkshake",
+      "neapolitan:chocolate_milkshake",
+      "neapolitan:strawberry_milkshake",
+      "neapolitan:banana_milkshake",
+      "neapolitan:mint_milkshake",
+      "neapolitan:adzuki_milkshake",
+      "delightful:matcha_milkshake",
+      "delightful:salmonberry_milkshake"
+     ]
+    }
+   ],
+   "notes": [
+    "One milkshake per level",
+    "A bottle can be poured back in"
+   ],
+   "linked": true
+  },
+  {
+   "requires": [
+    "supplementaries"
+   ],
+   "inputs": [
+    {
+     "item": "minecraft:filled_map"
+    },
+    {
+     "block": "minecraft:water_cauldron"
+    }
+   ],
+   "outputs": [
+    {
+     "item": "minecraft:filled_map",
+     "label": "Without its markers"
+    }
+   ],
+   "notes": [
+    "Washes the banners and markers off",
+    "Uses one level of water, the map stays"
+   ]
+  },
+  {
+   "requires": [
+    "brewinandchewin"
+   ],
+   "inputs": [
+    {
+     "item": "minecraft:glass_bottle"
+    },
+    {
+     "fluid": "minecraft:water",
+     "amount": 250,
+     "label": "In the keg"
+    }
+   ],
+   "action": {
+    "item": "brewinandchewin:keg"
+   },
+   "outputs": [
+    {
+     "item": "minecraft:potion",
+     "nbt": "{Potion:\"minecraft:water\"}"
+    }
+   ],
+   "notes": [
+    "Works the other way too"
+   ]
+  },
+  {
+   "requires": [
+    "brewinandchewin"
+   ],
+   "inputs": [
+    {
+     "item": "minecraft:bucket"
+    },
+    {
+     "fluid": "minecraft:water",
+     "amount": 1000,
+     "label": "In the keg"
+    }
+   ],
+   "action": {
+    "item": "brewinandchewin:keg"
+   },
+   "outputs": [
+    {
+     "item": "minecraft:water_bucket"
+    }
+   ],
+   "notes": [
+    "Works the other way too"
+   ]
+  },
+  {
+   "requires": [
+    "brewinandchewin",
+    "farmersdelight"
+   ],
+   "inputs": [
+    {
+     "item": "minecraft:glass_bottle"
+    },
+    {
+     "fluid": "minecraft:milk",
+     "amount": 250,
+     "label": "In the keg"
+    }
+   ],
+   "action": {
+    "item": "brewinandchewin:keg"
+   },
+   "outputs": [
+    {
+     "item": "farmersdelight:milk_bottle"
+    }
+   ],
+   "notes": [
+    "Works the other way too"
+   ]
+  },
+  {
+   "requires": [
+    "brewinandchewin"
+   ],
+   "inputs": [
+    {
+     "item": "minecraft:bucket"
+    },
+    {
+     "fluid": "minecraft:milk",
+     "amount": 1000,
+     "label": "In the keg"
+    }
+   ],
+   "action": {
+    "item": "brewinandchewin:keg"
+   },
+   "outputs": [
+    {
+     "item": "minecraft:milk_bucket"
+    }
+   ],
+   "notes": [
+    "Works the other way too"
+   ]
+  },
+  {
+   "requires": [
+    "brewinandchewin",
+    "create"
+   ],
+   "inputs": [
+    {
+     "item": "minecraft:glass_bottle"
+    },
+    {
+     "fluid": "create:honey",
+     "amount": 250,
+     "label": "In the keg"
+    }
+   ],
+   "action": {
+    "item": "brewinandchewin:keg"
+   },
+   "outputs": [
+    {
+     "item": "minecraft:honey_bottle"
+    }
+   ],
+   "notes": [
+    "Works the other way too"
+   ]
+  },
+  {
+   "requires": [
+    "brewinandchewin",
+    "create"
+   ],
+   "inputs": [
+    {
+     "item": "minecraft:glass_bottle"
+    },
+    {
+     "fluid": "create:tea",
+     "amount": 250,
+     "label": "In the keg"
+    }
+   ],
+   "action": {
+    "item": "brewinandchewin:keg"
+   },
+   "outputs": [
+    {
+     "item": "create:builders_tea"
+    }
+   ],
+   "notes": [
+    "Works the other way too"
+   ]
+  },
+  {
+   "requires": [
+    "brewinandchewin",
+    "create"
+   ],
+   "inputs": [
+    {
+     "item": "minecraft:glass_bottle"
+    },
+    {
+     "fluid": "create:potion",
+     "amount": 250,
+     "nbt": "{Potion:\"minecraft:healing\"}",
+     "label": "In the keg"
+    }
+   ],
+   "action": {
+    "item": "brewinandchewin:keg"
+   },
+   "outputs": [
+    {
+     "item": "minecraft:potion",
+     "nbt": "{Potion:\"minecraft:healing\"}"
+    }
+   ],
+   "notes": [
+    "Any potion",
+    "Works the other way too"
+   ]
+  },
+  {
+   "requires": [
+    "brewinandchewin",
+    "create_central_kitchen",
+    "creativebrewing"
+   ],
+   "inputs": [
+    {
+     "item": "minecraft:glass_bottle"
+    },
+    {
+     "fluid": "create_central_kitchen:dragon_breath",
+     "amount": 250,
+     "label": "In the keg"
+    }
+   ],
+   "action": {
+    "item": "brewinandchewin:keg"
+   },
+   "outputs": [
+    {
+     "item": "minecraft:dragon_breath"
+    }
+   ],
+   "notes": [
+    "Works the other way too"
+   ]
+  },
+  {
+   "requires": [
+    "cookingforblockheads"
+   ],
+   "inputs": [
+    {
+     "item": "minecraft:glass_bottle"
+    }
+   ],
+   "action": {
+    "item": "cookingforblockheads:sink"
+   },
+   "outputs": [
+    {
+     "item": "minecraft:potion",
+     "nbt": "{Potion:\"minecraft:water\"}"
+    }
+   ],
+   "notes": [
+    "The sink never runs out"
+   ]
+  },
+  {
+   "requires": [
+    "cookingforblockheads"
+   ],
+   "inputs": [
+    {
+     "item": "minecraft:bucket"
+    }
+   ],
+   "action": {
+    "item": "cookingforblockheads:sink"
+   },
+   "outputs": [
+    {
+     "item": "minecraft:water_bucket"
+    }
+   ],
+   "notes": [
+    "The sink never runs out"
+   ]
+  }
+ ]
+}

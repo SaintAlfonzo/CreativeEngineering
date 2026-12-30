@@ -1,0 +1,156 @@
+{
+ "_generated_by": "tools/gen_jei_world.py",
+ "rows": [
+  {
+   "requires": [
+    "botanypots",
+    "farmersdelight"
+   ],
+   "inputs": [
+    {
+     "items": [
+      "farmersdelight:rich_soil"
+     ]
+    },
+    {
+     "tag": "botanypots:all_botany_pots",
+     "label": "As the soil in the pot"
+    }
+   ],
+   "action": {
+    "tag": "bookshelf:hoes"
+   },
+   "outputs": [
+    {
+     "item": "farmersdelight:rich_soil_farmland",
+     "label": "The new soil in the pot"
+    }
+   ],
+   "notes": [
+    "Right-click the pot"
+   ]
+  },
+  {
+   "requires": [
+    "botanypots"
+   ],
+   "inputs": [
+    {
+     "items": [
+      "minecraft:grass_block",
+      "minecraft:dirt",
+      "minecraft:podzol",
+      "minecraft:coarse_dirt",
+      "minecraft:mycelium",
+      "minecraft:rooted_dirt"
+     ]
+    },
+    {
+     "tag": "botanypots:all_botany_pots",
+     "label": "As the soil in the pot"
+    }
+   ],
+   "action": {
+    "tag": "bookshelf:shovels"
+   },
+   "outputs": [
+    {
+     "item": "minecraft:dirt_path",
+     "label": "The new soil in the pot"
+    }
+   ],
+   "notes": [
+    "Right-click the pot"
+   ]
+  },
+  {
+   "requires": [
+    "botanypots"
+   ],
+   "inputs": [
+    {
+     "items": [
+      "minecraft:coarse_dirt"
+     ]
+    },
+    {
+     "tag": "botanypots:all_botany_pots",
+     "label": "As the soil in the pot"
+    }
+   ],
+   "action": {
+    "tag": "bookshelf:hoes"
+   },
+   "outputs": [
+    {
+     "item": "minecraft:dirt",
+     "label": "The new soil in the pot"
+    }
+   ],
+   "notes": [
+    "Right-click the pot"
+   ]
+  },
+  {
+   "requires": [
+    "botanypots"
+   ],
+   "inputs": [
+    {
+     "items": [
+      "minecraft:grass_block",
+      "minecraft:dirt",
+      "minecraft:dirt_path"
+     ]
+    },
+    {
+     "tag": "botanypots:all_botany_pots",
+     "label": "As the soil in the pot"
+    }
+   ],
+   "action": {
+    "tag": "bookshelf:hoes"
+   },
+   "outputs": [
+    {
+     "item": "minecraft:farmland",
+     "label": "The new soil in the pot"
+    }
+   ],
+   "notes": [
+    "Right-click the pot"
+   ]
+  },
+  {
+   "requires": [
+    "botanypots"
+   ],
+   "inputs": [
+    {
+     "items": [
+      "minecraft:rooted_dirt"
+     ]
+    },
+    {
+     "tag": "botanypots:all_botany_pots",
+     "label": "As the soil in the pot"
+    }
+   ],
+   "action": {
+    "tag": "bookshelf:hoes"
+   },
+   "outputs": [
+    {
+     "item": "minecraft:dirt",
+     "label": "The new soil in the pot"
+    },
+    {
+     "item": "minecraft:hanging_roots"
+    }
+   ],
+   "notes": [
+    "Right-click the pot"
+   ]
+  }
+ ]
+}

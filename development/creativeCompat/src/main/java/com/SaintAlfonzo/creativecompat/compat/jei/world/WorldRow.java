@@ -50,9 +50,11 @@ import net.minecraftforge.registries.ForgeRegistries;
  *   "linked":  true                              optional: inputs[0] and outputs[0] cycle together
  * }]}
  * ING: one of {"item": id} {"items": [id, ...]} {"tag": item_tag} {"block": id} {"blocks": [id, ...]}
- *      {"block_tag": block_tag} {"fluid": id, "amount": mB} {"entity": id} {"entities": [id, ...]}
+ *      {"block_tag": block_tag} {"fluid": id, "amount": mB} {"fluids": [id, ...], "amount": mB}
+ *      {"entity": id} {"entities": [id, ...]}
  *      {"effect": mob_effect_id} {"stacks": [{"item": id, "nbt": SNBT}, ...]} (each stack its own NBT)
- *      plus optional "count", "nbt" (SNBT, items or the fluid), "chance" (0..1), "label" (extra tooltip line)
+ *      plus optional "count", "nbt" (SNBT, items or the fluid), "chance" (0..1), "label" (extra tooltip line),
+ *      "use": true (outputs only: the machine or tool the inputs go into. It is found by its uses, never as a recipe)
  * </pre>
  * Blocks with no item (fire, water, lava) fall back to the fluid's bucket or a labeled stand-in, drawn as the block's
  * model where it has one; air is an empty "Nothing" slot; an effect is its icon; entities are their spawn egg (or a
@@ -67,10 +69,11 @@ public record WorldRow(List<Ing> inputs, Ing action, List<Ing> outputs, List<Str
 
 	/**
 	 * One slot: items or fluids (one list is empty), its chance, and extra tooltip lines. With both empty it is a
-	 * drawn-only slot: {@code effect}'s icon, or empty for {@code nothing} (air).
+	 * drawn-only slot: {@code effect}'s icon, or empty for {@code nothing} (air). {@code use}: an output slot that is
+	 * where the inputs go, not something the row makes.
 	 */
 	public record Ing(List<ItemStack> items, List<FluidStack> fluids, MobEffect effect, boolean nothing, float chance,
-					  List<Component> tooltip) {
+					  List<Component> tooltip, boolean use) {
 		boolean drawnOnly() {
 			return items.isEmpty() && fluids.isEmpty();
 		}
@@ -150,10 +153,10 @@ public record WorldRow(List<Ing> inputs, Ing action, List<Ing> outputs, List<Str
 		}
 		boolean nothing = blocks.removeIf(block -> block.defaultBlockState().isAir());
 		for (Block block : blocks) blockStack(items, fluids, block, count);
-		if (json.has("fluid")) {
-			Fluid fluid = ForgeRegistries.FLUIDS.getValue(new ResourceLocation(json.get("fluid").getAsString()));
-			int amount = json.has("amount") ? json.get("amount").getAsInt() : 1000;
-			if (fluid != null && fluid != Fluids.EMPTY) fluids.add(new FluidStack(fluid, amount));
+		int amount = json.has("amount") ? json.get("amount").getAsInt() : 1000;
+		if (json.has("fluid")) addFluid(fluids, json.get("fluid").getAsString(), amount);
+		if (json.has("fluids")) {
+			for (JsonElement id : json.getAsJsonArray("fluids")) addFluid(fluids, id.getAsString(), amount);
 		}
 		if (json.has("entity")) addEntity(items, json.get("entity").getAsString());
 		if (json.has("entities")) {
@@ -180,7 +183,8 @@ public record WorldRow(List<Ing> inputs, Ing action, List<Ing> outputs, List<Str
 		if (chance < 1f) tooltip.add(Component.literal(percent(chance) + " chance").withStyle(ChatFormatting.GOLD));
 
 		if (drawnOnly && effect == null && !nothing) return null;
-		return new Ing(items, fluids, drawnOnly ? effect : null, drawnOnly && nothing, chance, tooltip);
+		return new Ing(items, fluids, drawnOnly ? effect : null, drawnOnly && nothing, chance, tooltip,
+				json.has("use") && json.get("use").getAsBoolean());
 	}
 
 	static String percent(float chance) {
@@ -196,6 +200,11 @@ public record WorldRow(List<Ing> inputs, Ing action, List<Ing> outputs, List<Str
 	private static void addItem(List<ItemStack> items, String id, int count) {
 		Item item = ForgeRegistries.ITEMS.getValue(new ResourceLocation(id));
 		if (item != null && item != Items.AIR) items.add(new ItemStack(item, count));
+	}
+
+	private static void addFluid(List<FluidStack> fluids, String id, int amount) {
+		Fluid fluid = ForgeRegistries.FLUIDS.getValue(new ResourceLocation(id));
+		if (fluid != null && fluid != Fluids.EMPTY) fluids.add(new FluidStack(fluid, amount));
 	}
 
 	private static void addBlock(Set<Block> blocks, String id) {
