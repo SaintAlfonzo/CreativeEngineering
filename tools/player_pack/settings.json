@@ -27,6 +27,11 @@
  "leave_out": {
   "pack_config/towns_and_towers/resources/t_and_t_waystones_patch_1.19.2.zip": "Towns and Towers writes it itself at launch"
  },
+ "server_leave_out": {
+  "LaunchServer.*": "start.sh of the setup folder starts the server (R86)",
+  "perf/*.bat": "the server runs Linux (R88)",
+  "perf/*.ps1": "the server runs Linux (R88)"
+ },
  "may_share": {
   "resourcepacks/Create Tweaks Compats.zip": "MIT (owner, 2026-12-29); notice in resource_pack_notices.txt",
   "resourcepacks/Engineers_GUIs_1.18.2_v.01.0.zip": "MIT (owner, 2026-12-29); notice in resource_pack_notices.txt"

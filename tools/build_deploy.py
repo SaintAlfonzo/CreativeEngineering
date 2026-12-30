@@ -342,6 +342,7 @@ KUBEJS_CLASSES = [
 	('data/*', 'runtime'),
 	('config/*', 'runtime'),
 	('client_scripts/*', 'client'),
+	('assets/creativetips/loading_tips/*', 'runtime'),  # tips in chat, which the server sends (loadingtips/TipSources)
 	('assets/*', 'client'),
 	# generation_scripts/: only what Creative Common or a script reads in-game; the rest is generator input/output
 	('generation_scripts/worldgen/climate/*.json.gz', 'runtime'),      # BiomeLayoutTuner (/dumpclimate samples)

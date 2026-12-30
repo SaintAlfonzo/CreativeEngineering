@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!--
-  CreativeEngineering server recording settings (server/perf/ce-server.jfc), used by LaunchServer.sh/.bat.
+  CreativeEngineering server recording settings (server/perf/ce-server.jfc), used by the start script.
   Based on the JDK 17 "default" preset, changed on purpose:
     jdk.ExecutionSample   10 ms (default 20): finer CPU samples. A/B-tested 2026-09-28 on a scratch server:
                           same boot (51.2 s) and Chunky pregen time (1:34 for 2601 chunks) as no recording.

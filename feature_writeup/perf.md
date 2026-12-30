@@ -14,7 +14,7 @@ Recorder (JFR), built into Java, no mod. When it lags, `perf/dump.sh` on the ser
 | Part | Where | Status |
 |---|---|---|
 | Recording settings | `server/perf/ce-server.jfc` | BUILT; A/B-tested (section 6) |
-| Launch options (+ arg-passing fix) | `server/LaunchServer.sh`, `server/LaunchServer.bat` (`JVMARGS` line) | BUILT; `.sh` tested with the real starter jar; `.bat` untested |
+| Launch options (+ arg-passing fix) | `user_jvm_args.txt` of a server set up by `tools/build_server_setup.py`; `server/LaunchServer.sh`, `.bat` (`JVMARGS` line) for a hand-copied one | BUILT; `.sh` tested with the real starter jar; `.bat` untested |
 | Dump helpers | `server/perf/dump.sh`, `dump.bat` + `dump.ps1` | BUILT; `.sh` tested; Windows untested |
 | Shipping | `tools/build_deploy.py` category `server` -> server root | BUILT; dry run lists the 7 files |
 | Report | `tools/perf/perf_report.py` (+ `PerfParse.java`, `modindex.py`, `report_html.py`) | BUILT; run on scratch recordings |

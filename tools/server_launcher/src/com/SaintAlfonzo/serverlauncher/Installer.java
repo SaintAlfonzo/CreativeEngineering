@@ -22,7 +22,6 @@ import java.util.stream.Stream;
 /** Changes the server's files: plan, back up, apply, put back. Only ever called while the game is stopped, except plan(). */
 final class Installer {
 	private static final Pattern HOST_LINE = Pattern.compile("(?m)^(\\s*advertised-host\\s*=\\s*).*$");
-	private static final Pattern OWN_LINES = Pattern.compile("^(MEMORY|JAVAPATH|set maxmemory|set javapath)=.*");
 	private static final String TOML = "automodpack/server.toml";
 	private final Path server, updater;
 	private final String siteHost;
@@ -79,7 +78,7 @@ final class Installer {
 
 	/** Files an admin may edit: replaced only when the pack changed them. */
 	private static boolean editable(String path) {
-		return path.startsWith("config/") || path.startsWith("defaultconfigs/") || path.startsWith("@world/") || path.startsWith("LaunchServer.");
+		return path.startsWith("config/") || path.startsWith("defaultconfigs/") || path.startsWith("@world/");
 	}
 
 	Plan plan(Pack from, Pack to) throws IOException {
@@ -180,26 +179,11 @@ final class Installer {
 	void apply(Plan plan, Pack to) throws IOException {
 		for (String path : plan.remove) Files.deleteIfExists(place(path));
 		for (var e : plan.write.entrySet()) {
-			Path from = staging().resolve(e.getValue().sha1), target = place(e.getKey());
-			if (e.getKey().startsWith("LaunchServer.") && Files.exists(target)) from = withOwnLines(from, target);
-			Disk.put(from, target);
+			Path target = place(e.getKey());
+			Disk.put(staging().resolve(e.getValue().sha1), target);
 			if (e.getKey().endsWith(".sh")) target.toFile().setExecutable(true);
 		}
 		name(to);
-	}
-
-	/** The start script keeps the server's own memory and Java lines. */
-	private Path withOwnLines(Path fresh, Path old) throws IOException {
-		Map<String, String> own = new LinkedHashMap<>();
-		for (String line : Files.readAllLines(old)) if (OWN_LINES.matcher(line).matches()) own.putIfAbsent(line.substring(0, line.indexOf('=')), line);
-		String text = Files.readString(fresh);
-		StringBuilder out = new StringBuilder();
-		for (String line : text.split("(?<=\n)")) {
-			String bare = line.stripTrailing();
-			String kept = OWN_LINES.matcher(bare).matches() ? own.remove(bare.substring(0, bare.indexOf('='))) : null;
-			out.append(kept == null ? line : kept + line.substring(bare.length()));
-		}
-		return Files.writeString(staging().resolve("start-script"), out);
 	}
 
 	/** Players' games fetch the version whose folder the server names at the join. */

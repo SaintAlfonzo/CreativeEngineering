@@ -520,6 +520,10 @@ whose proxy may drop login messages.
 | R85 | "clearing the test site will be a first step in publishing the 1.4.0 pack to to github, and all test versions will be removed" | First step of the 1.4.0 publish: every test version, test file and test starter zip leaves the site | 2026-12-30 | chat 2026-12-30 |
 | R86 | "use the custom built start script, and strip down the server of files it doesnt need or systems it doesnt use (give me a breakdown first)" | `start.sh` / `start.bat` are the only start scripts of a new server. What else leaves the server list waits for the owner's answer to the breakdown | 2026-12-30 | chat 2026-12-30 |
 | R87 | "the 1.4.0 finished decision will come after 1.4.0+ testing" | 1.4.0 is staged and published only after the owner says so, after the 1.4.0+ tests (adds to R42) | 2026-12-30 | chat 2026-12-30 |
+| R88 | "remove the client art and scripts, unneeded launchserver, any windows scripts" | The server list leaves out `client` files of `kubejs/`, `LaunchServer` and every Windows script; the setup folder is for Linux only (answers R86). Chat tips stay, because the server sends them | 2026-12-30 | chat 2026-12-30 |
+| R89 | "set simple backups freq and storage count as update knobs, these will be tuned soon on the real server" | `world.backups.every`, `world.backups.keep` and `world.backups.space` in the launcher's settings, with the pack's values as the start | 2026-12-30 | chat 2026-12-30 |
+| R90 | "dh needs a server pregen and optimization evaluation"; "chunky will be used once on the real server [...] and chunky removed"; "investigate developing a light tool to generate previews of seed biome/height generation" | Own plan: [plan_server_world.md](plan_server_world.md). Distant Horizons stays on the server; Chunky leaves the pack after the one use | 2026-12-30 | chat 2026-12-30 |
+| R91 | "world edit is enabled" | WorldEdit stays on the server | 2026-12-30 | chat 2026-12-30 |
 
 ## Order
 

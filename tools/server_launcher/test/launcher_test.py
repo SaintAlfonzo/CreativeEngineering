@@ -104,9 +104,9 @@ class Case:
 				  'warn': '1s', 'start.timeout': '20s', 'healthy.after': '1s', 'watch': '4s', 'stop.timeout': '8s', 'hang': '4s', **settings}
 		write(''.join(f'{k}={v}\n' for k, v in values.items()), self.server, 'updater', 'settings.properties')
 
-	def start(self):
+	def start(self, options=('-Xmx64m',)):
 		self.lines = []
-		self.process = subprocess.Popen(['java', '-Xmx128m', '-Dlauncher.linger=2', '-jar', 'updater/launcher.jar', 'java', '-Xmx64m',
+		self.process = subprocess.Popen(['java', '-Xmx128m', '-Dlauncher.linger=2', '-jar', 'updater/launcher.jar', 'java', *options,
 										 '-cp', self.classes, 'FakeGame'], cwd=self.server, text=True, stdin=subprocess.PIPE,
 										stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
 
@@ -158,12 +158,12 @@ class Case:
 
 
 ONE = {'mods/behave.txt': 'ok', 'mods/old.jar': 'old', 'config/kept.toml': 'pack', 'config/changed.toml': 'one', 'config/gone.toml': 'gone',
-	   '@world/serverconfig/s.toml': 'one', 'LaunchServer.sh': '#!/bin/bash\nMEMORY="6G"\nold line\n'}
+	   '@world/serverconfig/s.toml': 'one'}
 
 
 def two(**changes):
 	files = {**ONE, 'mods/new.jar': 'new', 'config/changed.toml': 'two', '@world/serverconfig/s.toml': 'two',
-			 'LaunchServer.sh': '#!/bin/bash\nMEMORY="6G"\nnew line\n', 'updater/launcher.jar': 'next launcher', **changes}
+			 'updater/launcher.jar': 'next launcher', **changes}
 	del files['mods/old.jar'], files['config/gone.toml']
 	return files
 
@@ -172,7 +172,6 @@ def update(c):
 	c.set_up(c.publish('1.0', ONE), ONE)
 	write('mine', c.server, 'mods', 'own.jar')
 	write('edited here', c.server, 'config', 'kept.toml')
-	write('#!/bin/bash\nMEMORY="9G"\nold line\n', c.server, 'LaunchServer.sh')
 	c.start()
 	c.sees('Done (')
 	c.type('/serverpack check')
@@ -196,7 +195,6 @@ def update(c):
 	c.ok('a config the pack changed is replaced, a dropped one goes', read(s, 'config', 'changed.toml') == 'two'
 		 and not os.path.exists(os.path.join(s, 'config', 'gone.toml')))
 	c.ok('world config is updated', read(s, 'world', 'serverconfig', 's.toml') == 'two')
-	c.ok('start script: new, with the own memory line', read(s, 'LaunchServer.sh') == '#!/bin/bash\nMEMORY="9G"\nnew line\n')
 	c.ok('players are sent to the new folder', f'advertised-host = "127.0.0.1/v/{folder}"' in read(s, 'automodpack', 'server.toml'))
 	c.ok('the launcher waits for its next start', read(s, 'updater', 'launcher-next.jar') == 'next launcher')
 	saved = os.path.join(s, 'updater', 'backups', os.listdir(os.path.join(s, 'updater', 'backups'))[0])
@@ -450,7 +448,42 @@ def terminated(c):
 	c.ok('the game was asked to stop', read(c.server, 'world', 'log.txt').endswith('console stop\n'))
 
 
-CASES = [update, new_server, crash_on_start, crash_after_join, refused, by_hand, cut_off, hangs, in_game, crash_loop, nothing_runs, schedule, terminated]
+def settings_file(c):
+	"""Memory, Java options and world backups; changes count from the next start of the game."""
+	c.set_up(c.publish('1.0', ONE), ONE, **{'world.backups.every': '90m', 'world.backups.keep': '4', 'world.backups.space': '5 GB'})
+	conf = lambda: read(c.server, 'config', 'simplebackups-common.toml')
+	write('enabled = true\n#Interval\nfullBackupTimer = 525960\nbackupsToKeep = 10\ntimer = 120\nmaxDiskSize = "25 GB"\n', c.server, 'config', 'simplebackups-common.toml')
+	write('# options\n-Dkept=yes\n', c.server, 'user_jvm_args.txt')
+	for n in range(5):
+		write(str(n), c.server, 'perf', 'exit', f'{n}.jfr')
+		os.utime(os.path.join(c.server, 'perf', 'exit', f'{n}.jfr'), (n, n))
+	settings = os.path.join(c.server, 'updater', 'settings.properties')
+	own = read(settings)
+	options = lambda: [l for l in read(c.server, 'world', 'log.txt').splitlines() if l.startswith('options ')][-1]
+	c.start(['@user_jvm_args.txt'])
+	c.sees('no memory is set')
+	c.exits(1)
+	c.ok('nothing ran without a memory setting', not os.path.exists(os.path.join(c.server, 'world', 'log.txt')))
+	write('# options\n-Dkept=yes\n-Xmx70m\n', c.server, 'user_jvm_args.txt')
+	c.start(['@user_jvm_args.txt'])
+	c.sees('Done (')
+	c.ok('memory from the Java options', '-Dkept=yes' in options() and options().count('-Xmx') == 1)
+	c.ok('world backups set', 'backupsToKeep = 4\ntimer = 90\nmaxDiskSize = "5 GB"' in conf() and 'fullBackupTimer = 525960' in conf())
+	c.ok('three recordings stay', sorted(os.listdir(os.path.join(c.server, 'perf', 'exit'))) == ['2.jfr', '3.jfr', '4.jfr'])
+	write(own + 'memory=80m\nworld.backups.every=3h\nworld.backups.keep=\n', settings)
+	c.type('serverpack restart now')
+	c.sees('Done (', times=2)
+	c.ok('the memory setting comes last and counts', options().rfind('-Xmx80m') > options().rfind('-Xmx70m') > 0)
+	c.ok('new backup time, the emptied one stays as it is', 'backupsToKeep = 4\ntimer = 180\n' in conf())
+	write(own + 'memory=80m\nworld.backups.every=often\n', settings)
+	c.type('serverpack restart now')
+	c.sees('the settings from before stay')
+	c.sees('Done (', times=3)
+	c.ok('a mistake changes nothing', 'timer = 180\n' in conf() and '-Xmx80m' in options())
+	c.stop()
+
+
+CASES = [settings_file, update, new_server, crash_on_start, crash_after_join, refused, by_hand, cut_off, hangs, in_game, crash_loop, nothing_runs, schedule, terminated]
 
 
 def run(root, classes, case):

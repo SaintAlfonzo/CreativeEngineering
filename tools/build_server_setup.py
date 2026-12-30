@@ -3,7 +3,7 @@
 """
 build_server_setup.py - a new game server as a folder to carry to its machine (feature_writeup/design_server_updates.md):
 an archive with a fresh Forge server, the launcher and its settings, AutoModpack's server.toml and the few mods no program
-may download, plus setup.sh / setup.ps1. The setup then has the launcher fetch the signed pack from the site.
+may download, plus setup.sh. Linux only (R88). The setup then has the launcher fetch the signed pack from the site.
 
     python3 tools/build_server_setup.py --home ~/ce_publish_test       signed by the throwaway key: the small test pack
     python3 tools/build_server_setup.py --home ~/ce_publish            the real pack
@@ -50,12 +50,12 @@ if [ -f updater/launcher-next.jar ]; then mv -f updater/launcher-next.jar update
 exec java -Xmx256m -jar updater/launcher.jar java @user_jvm_args.txt @libraries/net/minecraftforge/forge/%(minecraft)s-%(forge)s/unix_args.txt nogui
 '''
 
-START_BAT = '''@echo off
-rem Starts the launcher, which runs the game server. Settings: updater\\settings.properties
-cd /d "%%~dp0"
-if exist updater\\launcher-next.jar move /y updater\\launcher-next.jar updater\\launcher.jar >nul
-java -Xmx256m -jar updater\\launcher.jar java @user_jvm_args.txt @libraries/net/minecraftforge/forge/%(minecraft)s-%(forge)s/win_args.txt nogui
-pause
+# The always-on performance recording (server/perf/README.md); only for a pack that ships its settings.
+RECORDING = '''-XX:FlightRecorderOptions=stackdepth=256,repository=perf/jfr-repo
+-XX:StartFlightRecording=name=ce,settings=perf/ce-server.jfc,disk=true,maxage=30m,maxsize=512m,dumponexit=true,filename=perf/exit
+'''
+
+JAVA_OPTIONS = '''# Java options of the game, one per line. The memory is memory= in updater/settings.properties.
 '''
 
 SERVICE = '''# Runs the server as a system service on Debian and the like. setup.sh fills in the user and the folder.
@@ -84,17 +84,17 @@ WantedBy=multi-user.target
 
 README = '''Creative Engineering 2 server (Minecraft %(minecraft)s, Forge %(forge)s)
 
-The machine needs Java 17 or 21 and internet. Copy this whole folder to it, then, naming a new empty folder:
+The machine needs Linux, Java 17 or 21 and internet. Copy this whole folder to it, then, naming a new empty folder:
 
-  Linux:    sh setup.sh ~/ce2-server
-  Windows:  powershell -ExecutionPolicy Bypass -File setup.ps1 C:\\ce2-server
+  sh setup.sh ~/ce2-server
 
 The script checks Java and the archive, unpacks it, asks about the Minecraft EULA and downloads the newest signed pack
 from %(site)s.
 
-Start:    start.sh (Linux) or start.bat (Windows). Players use TCP port 25565.
+Memory:   set memory= in updater/settings.properties. Other Java options go into user_jvm_args.txt.
+Start:    sh start.sh. Players use TCP port 25565.
 Service:  the new folder holds ce2-server.service; its first lines say how to install it.
-Settings: updater/settings.properties (memory, times for update checks and restarts, how long backups are kept).
+Settings: updater/settings.properties (times for update checks and restarts, world backups, how long backups are kept).
 Commands: type "serverpack" in the console for the list. "serverpack update" installs a new version, with a backup
           before it; a version that crashes is taken back by itself.
 
@@ -123,28 +123,7 @@ case "$answer" in
   y|Y) echo "eula=true" > eula.txt; echo "Done. Start it with: sh $dir/start.sh" ;;
   *) echo "Installed. Set eula=true in $dir/eula.txt before the server will run." ;;
 esac
-'''
-
-SETUP_PS1 = r'''# Installs the server into a new folder: checks Java (17 or 21) and the archive, unpacks, downloads the signed pack.
-#   powershell -ExecutionPolicy Bypass -File setup.ps1 C:\ce2-server
-param([Parameter(Mandatory = $true)][string]$Dir)
-$archive = Join-Path $PSScriptRoot '@archive@'
-if (-not (Get-Command java -ErrorAction SilentlyContinue)) { 'Java is not installed: install Java 17 or 21 first.'; exit 1 }
-if (-not ((& java -version 2>&1 | Out-String) -match 'version "(17|21)[."]')) { 'Java 17 or 21 is needed.'; exit 1 }
-if ((Test-Path -LiteralPath $Dir) -and (Get-ChildItem -LiteralPath $Dir -Force)) { "$Dir is not empty; name a new folder."; exit 1 }
-if ((Get-FileHash -LiteralPath $archive -Algorithm SHA256).Hash.ToLower() -ne '@sha256@') { 'The archive is damaged: copy it again.'; exit 1 }
-New-Item -ItemType Directory -Force -Path $Dir | Out-Null
-tar -xzf $archive -C $Dir
-if ($LASTEXITCODE -ne 0) { 'Unpacking failed.'; exit 1 }
-Push-Location -LiteralPath $Dir
-java -jar updater/launcher.jar --install
-$code = $LASTEXITCODE
-Pop-Location
-if ($code -ne 0) { "The pack is not installed. To try again, in ${Dir}: java -jar updater/launcher.jar --install"; exit 1 }
-if ((Read-Host 'Do you accept the Minecraft EULA (https://aka.ms/MinecraftEULA)? [y/N]') -eq 'y') {
-  Set-Content -LiteralPath (Join-Path $Dir 'eula.txt') -Value 'eula=true'
-  "Done. Start it with start.bat in $Dir"
-} else { "Installed. Set eula=true in $Dir\eula.txt before the server will run." }
+grep -q '^memory=.' updater/settings.properties || echo "First set the server's memory: memory= in $dir/updater/settings.properties, like memory=8G."
 '''
 
 EXPECTED = 'modpack-host=false generate=false require=true self-updater=false mode=HTTP host=%s port=443 validate=false'
@@ -168,13 +147,17 @@ def installer(home, conf):
 	return path
 
 
-def carried(site):
-	"""{name: path} of the newest version's files that no program may download, from this instance."""
+def published(site):
+	"""{path: entry} of the newest version's server list."""
 	local = pp.newest(site)
 	if not pp.versions(site):
 		raise amp.Stop('the site holds no version with a server list yet: publish one first')
 	with open(os.path.join(site, 'objects', pp.pack_files(local)[pp.SERVER_LIST]), encoding='utf8') as f:
-		files = json.load(f)['files']
+		return json.load(f)['files']
+
+
+def carried(files):
+	"""{name: path} of the files that no program may download, from this instance."""
 	out = {}
 	for rel, entry in files.items():
 		if entry.get('hand'):
@@ -188,7 +171,8 @@ def carried(site):
 def build(home, site):
 	settings = amp.settings()
 	conf, url = settings['test_server'], settings['site']['url']
-	fingerprint, by_hand = pp.recorded_fingerprint(home), carried(site)
+	fingerprint, files = pp.recorded_fingerprint(home), published(site)
+	by_hand, recording = carried(files), 'perf/ce-server.jfc' in files
 	jar = installer(home, conf)
 	out = os.path.join(home, 'out', 'server_setup')
 	shutil.rmtree(out, ignore_errors=True)
@@ -201,7 +185,7 @@ def build(home, site):
 							  stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
 		if done.returncode or not os.path.isfile(os.path.join(server, 'run.sh')):
 			raise amp.Stop('the Forge installer failed:\n' + done.stdout[-2000:])
-		for name in ('run.sh', 'run.bat'):      # they would start the game without the launcher
+		for name in ('run.sh', 'run.bat', 'user_jvm_args.txt'):      # the first two would start the game without the launcher
 			os.remove(os.path.join(server, name))
 		toml, host = os.path.join(tmp, 'server.toml'), url.split('//')[1]
 		with open(toml, 'w', encoding='utf8') as f:
@@ -209,27 +193,28 @@ def build(home, site):
 		read = amp.tool(home, 'server-config', toml)   # a misspelled key would leave AutoModpack's default
 		if read != EXPECTED % host:
 			raise amp.Stop(f'AutoModpack reads server.toml as: {read}')
-		files = {'automodpack/server.toml': toml, 'updater/launcher.jar': amp.launcher_jar(home),
+		put = {'automodpack/server.toml': toml, 'updater/launcher.jar': amp.launcher_jar(home),
 				 **{f'updater/lib/{n}': p for n, p in amp.launcher_libs(home).items()},
 				 **{f'updater/drop/{n}': p for n, p in by_hand.items()}}
-		texts = {'start.sh': START_SH % conf, 'start.bat': (START_BAT % conf).replace('\n', '\r\n'), 'ce2-server.service': SERVICE,
-				 'updater/settings.properties': amp.launcher_settings(site=url, fingerprint=fingerprint, memory=f'{conf["max_memory_mb"]}M')}
+		# The real pack's memory is the machine's own business (R84): empty until the owner fills it in.
+		texts = {'start.sh': START_SH % conf, 'ce2-server.service': SERVICE, 'user_jvm_args.txt': JAVA_OPTIONS + (RECORDING if recording else ''),
+				 'updater/settings.properties': amp.launcher_settings(site=url, fingerprint=fingerprint,
+																	 memory='' if recording else f'{conf["max_memory_mb"]}M')}
 		archive = os.path.join(out, ARCHIVE)
 		with tarfile.open(archive, 'w:gz') as z:
 			for name in sorted(os.listdir(server)):
 				z.add(os.path.join(server, name), name, filter=lambda m: None if m.name.endswith('.log') else m)
-			for rel, path in sorted(files.items()):
+			for rel, path in sorted(put.items()):
 				z.add(path, rel)
 			for rel, text in texts.items():
 				info, data = tarfile.TarInfo(rel), text.encode()
 				info.size, info.mode = len(data), 0o755 if rel.endswith('.sh') else 0o644
 				z.addfile(info, io.BytesIO(data))
 	values = {'archive': ARCHIVE, 'sha256': amp.file_hash(archive, 'sha256')}
-	for name, body, newline in (('setup.sh', SETUP_SH, '\n'), ('setup.ps1', SETUP_PS1, '\r\n'),
-								('README.txt', README % {**conf, 'site': url}, '\r\n')):
+	for name, body in (('setup.sh', SETUP_SH), ('README.txt', README % {**conf, 'site': url})):
 		for key, value in values.items():
 			body = body.replace(f'@{key}@', value)
-		with open(os.path.join(out, name), 'w', encoding='utf8', newline=newline) as f:
+		with open(os.path.join(out, name), 'w', encoding='utf8', newline='\n') as f:
 			f.write(body)
 	return out
 

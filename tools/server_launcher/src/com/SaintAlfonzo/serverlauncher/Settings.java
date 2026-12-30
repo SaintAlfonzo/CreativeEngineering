@@ -16,17 +16,19 @@ import java.util.Properties;
 record Settings(
 		String site, String fingerprint, String memory, List<LocalTime> checkTimes, boolean installOnSchedule,
 		List<LocalTime> restartTimes, List<Duration> warnings, Duration startTimeout, Duration healthy, Duration watch,
-		Duration stopTimeout, Duration hang, int keepBackups, Duration keepBackupsFor, int crashLimit, Duration crashWindow) {
+		Duration stopTimeout, Duration hang, int keepBackups, Duration keepBackupsFor, int crashLimit, Duration crashWindow,
+		String worldEvery, String worldKeep, String worldSpace) {
 
 	private static final String DEFAULTS = """
-			# Settings of the server launcher; read when it starts. Times are HH:MM in the machine's time zone, several
+			# Settings of the server launcher. Changes count from the next start of the game ("serverpack restart"); site and
+			# fingerprint from the next start of the launcher. Times are HH:MM in the machine's time zone, several
 			# separated by commas; lengths are like 90s, 10m, 2h or 30d.
 
 			# The pack's download site and the fingerprint of the key that signs it. Nothing else is ever installed.
 			site=https://saintalfonzo.github.io
 			fingerprint=
 
-			# Memory for the game, like 8G. Empty: what the start script says.
+			# Memory for the game, like 8G. Empty: the -Xmx line in user_jvm_args.txt; without one the server does not start.
 			memory=
 
 			# When to look for an update, and whether to install one that is found (after the warnings below) or only to
@@ -55,6 +57,12 @@ record Settings(
 			backups.keep=5
 			backups.days=30d
 
+			# World backups while people play (the Simple Backups mod, in simplebackups/): how often, how many stay, and how much
+			# space they may take; the oldest go first, whichever limit comes first. Empty: what config/simplebackups-common.toml says.
+			world.backups.every=2h
+			world.backups.keep=10
+			world.backups.space=25 GB
+
 			# This many crashes within this time leave the server stopped.
 			crash.limit=3
 			crash.window=30m
@@ -77,7 +85,18 @@ record Settings(
 				Boolean.parseBoolean(text(p, "update.install")), times(p, "restart.at"), List.copyOf(warnings),
 				duration(text(p, "start.timeout")), duration(text(p, "healthy.after")), duration(text(p, "watch")),
 				duration(text(p, "stop.timeout")), duration(text(p, "hang")), Integer.parseInt(text(p, "backups.keep")),
-				duration(text(p, "backups.days")), Integer.parseInt(text(p, "crash.limit")), duration(text(p, "crash.window")));
+				duration(text(p, "backups.days")), Integer.parseInt(text(p, "crash.limit")), duration(text(p, "crash.window")),
+				minutes(text(p, "world.backups.every")), checked(text(p, "world.backups.keep"), "\\d{1,5}"),
+				checked(text(p, "world.backups.space"), "\\d{1,6} (MB|GB|TB)"));
+	}
+
+	private static String minutes(String s) {
+		return s.isEmpty() ? s : Long.toString(Math.max(1, duration(s).toMinutes()));
+	}
+
+	private static String checked(String s, String form) {
+		if (!s.isEmpty() && !s.matches(form)) throw new IllegalArgumentException("not a value for world backups: " + s);
+		return s;
 	}
 
 	private static String text(Properties p, String key) {

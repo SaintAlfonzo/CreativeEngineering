@@ -5,7 +5,8 @@ When it lags, save the last minutes to a file and turn that file into a per-mod 
 
 ## What runs
 
-`LaunchServer.sh` / `LaunchServer.bat` start Java with two extra options (the `JVMARGS` / `jvmargs` line):
+Java starts with two extra options, in `user_jvm_args.txt` (a server started by `start.sh`) or in the `JVMARGS` line of
+`LaunchServer.sh`:
 
 - `-XX:StartFlightRecording=name=ce,settings=perf/ce-server.jfc,disk=true,maxage=30m,maxsize=512m,dumponexit=true,filename=perf/exit`
   keeps the last 30 minutes, at most 512 MB, in `perf/jfr-repo/`, and writes them to `perf/exit/` whenever the
@@ -27,7 +28,7 @@ as usual after the window. Its estimated cost is written into the report.
 **Cost.** A/B-tested 2026-09-28 on a scratch copy of this server: boot took 51.2 s and a 2601-chunk Chunky
 pregen took 1:34 both with and without the recording. The difference was smaller than the run-to-run noise.
 
-To turn it off, delete the two `-XX:` options from the `JVMARGS` line and restart.
+To turn it off, delete the two `-XX:` options there and restart.
 
 ## After a crash or a bad stretch of lag: `perf/report.sh`
 
@@ -49,8 +50,7 @@ python3 tools/perf/ingest_report.py <file>.zip
 
 and open `perf/incoming/<name>/index.html`.
 
-Linux only for now (the pack's server runs Debian). On Windows use `perf\dump.bat` and copy `logs\` and
-`crash-reports\` by hand.
+Linux only (the pack's server runs Debian).
 
 What goes in, from an allow-list only:
 
@@ -77,7 +77,6 @@ copied text file, and player addresses (`/1.2.3.4:5678`) by `/<ip>`.
 perf/dump.sh              # Linux: everything kept (up to 30 minutes)
 perf/dump.sh 10m          # only the last 10 minutes
 perf/dump.sh 10m lagspike # adds a word to the file name
-perf\dump.bat 10m         # Windows, same arguments
 ```
 
 This writes `perf/recordings/server-<date>-<time>.jfr`, tens to a few hundred MB. Dump soon after the lag:
@@ -107,7 +106,7 @@ folder instead: each `.jfr` in it is a valid recording chunk, and `perf_report.p
 `report.sh` picks these up by itself; this is what it looks for.
 
 - **Stop or watchdog crash** (a tick hung for 60 s): the JVM exits normally, and `dumponexit` writes the last
-  30 minutes to `perf/exit/hotspot-pid-<pid>-...jfr`. `LaunchServer.sh`/`.bat` keep the newest 3. The
+  30 minutes to `perf/exit/hotspot-pid-<pid>-...jfr`. The start script keeps the newest 3. The
   `perf/jfr-repo/` run folder is deleted as usual.
 - **Hard kill** (kill -9, the kernel's out-of-memory killer, a JVM crash with an `hs_err_pid*.log`): no exit
   dump, but the run folder under `perf/jfr-repo/` stays, holding the last minutes. Delete old ones by hand

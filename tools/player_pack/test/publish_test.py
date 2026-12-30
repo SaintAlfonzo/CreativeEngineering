@@ -285,6 +285,13 @@ with tempfile.TemporaryDirectory() as t:
 	   {'config/a.txt', 'kubejs/server_scripts/s.js', 'updater/launcher.jar'} <= set(listing) and not any(p.startswith('pack_config/') for p in listing)
 	   and listing[f'mods/{settings["automodpack"]["file"]}']['url'] == settings['automodpack']['url']
 	   and os.path.isfile(os.path.join(site, 'objects', listing['updater/launcher.jar']['sha1'])))
+	record = {'files': {'mods': {'a.jar': 1}, 'client_mods': {'c.jar': 1}, 'server': {'LaunchServer.sh': 1, 'LaunchServer.bat': 1, 'perf/dump.sh': 1, 'perf/dump.ps1': 1},
+						'kubejs': {'assets/x/lang/en_us.json': 1, 'client_scripts/c.js': 1, 'server_scripts/s.js': 1, 'data/x/tags/items/t.json': 1,
+								   'assets/creativetips/loading_tips/tips.json': 1},
+						'pack_config': {pp.BACKUP_CONFIG: 1, 'other.toml': 1}}}
+	ok('server list: no client files, no Windows or unused scripts, backup settings straight in config/',
+	   set(pp.server_files(record)) == {'mods/a.jar', 'perf/dump.sh', 'kubejs/server_scripts/s.js', 'kubejs/data/x/tags/items/t.json',
+										'kubejs/assets/creativetips/loading_tips/tips.json', f'config/{pp.BACKUP_CONFIG}', 'pack_config/other.toml'})
 	# The real launcher reads this real publish (its own cases: tools/test_server_launcher.sh).
 	server = os.path.join(t, 'server')
 	os.makedirs(os.path.join(server, 'updater', 'lib'))
@@ -303,7 +310,7 @@ with tempfile.TemporaryDirectory() as t:
 		f.write(f'site=http://127.0.0.1:{web.server_port}\nfingerprint={fingerprint}\nwarn=1s\nupdate.check=\n')
 	with open(os.path.join(server, 'automodpack', 'server.toml'), 'w') as f:
 		f.write(f'advertised-host = "127.0.0.1/v/{pp.versions(serve)[2]["folder"]}"\n')
-	run = subprocess.Popen(['java', '-jar', 'updater/launcher.jar', 'java', '-cp', os.pathsep.join([classes, amp.classpath(home)]), 'FakeGame'], cwd=server, text=True,
+	run = subprocess.Popen(['java', '-jar', 'updater/launcher.jar', 'java', '-Xmx64m', '-cp', os.pathsep.join([classes, amp.classpath(home)]), 'FakeGame'], cwd=server, text=True,
 						   stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
 	threading.Timer(40, run.kill).start()
 	run.stdin.write('serverpack check\n')

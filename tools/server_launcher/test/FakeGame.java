@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-only
 import java.io.BufferedReader;
 import java.io.InputStreamReader;
+import java.lang.management.ManagementFactory;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.StandardOpenOption;
@@ -13,6 +14,7 @@ public final class FakeGame {
 		String mode = Files.readString(Path.of("mods/behave.txt")).strip();
 		Path world = Files.createDirectories(Path.of("world"));
 		note(world, "start " + mode);
+		note(world, "options " + String.join(" ", ManagementFactory.getRuntimeMXBean().getInputArguments()));
 		if (mode.equals("crash-start")) System.exit(1);
 		if (mode.equals("hang-start")) Thread.sleep(600_000);
 		Files.writeString(world.resolve("level.dat"), "level");

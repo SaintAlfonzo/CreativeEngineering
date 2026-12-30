@@ -22,7 +22,7 @@ built parts work: section 7.
 | Update, health check, rollback | [packctl](https://github.com/sennecools/packctl) (MIT, pre-1.0): staged update and rollback; no world backup, health check, schedule or GitHub source. [beaconsync](https://github.com/RealDoc06/beaconsync) (MIT, alpha): backup and rollback, but its own hub and a Fabric-only companion | None fits; both are young projects. Used as patterns |
 | The same in a script | [Minecraft_moded pull request 172](https://github.com/limanov7kiy/Minecraft_moded/pull/172): the server follows a git tag, copies first, puts back on an error | Closest pattern; no crash check after start |
 | Panels | Pterodactyl, Pelican, Crafty, CubeCoders AMP: schedules, backups, restart after a crash | None documents a signed pack update with rollback. Our launcher has to run under one, not need one |
-| World backups while playing | Simple Backups, already in the pack: every 120 minutes, newest 10, 25 GB | Stays for that. It cannot keep one backup longer or report that one is finished, so update backups are separate |
+| World backups while playing | Simple Backups, already in the pack: every 120 minutes, newest 10, 25 GB | Stays for that; the launcher sets its times and limits (R89). It cannot keep one backup longer or report that one is finished, so update backups are separate |
 | Scheduled and load restarts | [Auto Restart](https://www.curseforge.com/minecraft/mc-mods/auto-restart) 2.0.1 (2022, All Rights Reserved): times with warnings, low TPS restart | Would work, but something outside still has to start the server again, and that part can do the schedule too |
 | Lower load by itself | [ServerCore](https://github.com/Wesley1808/ServerCore) 1.3.6 (2024): lowers random-tick distance, simulation distance, view distance and mob cap when a tick takes over 35 ms; off by default. Its jar changes about 60 game classes (villagers, mob AI range, spawning, chunk ticking) | Good idea, wide overlap with our own changes; decided after the load tests |
 | | Adaptive Performance Tweaks 11.6.1 (2026, MIT): limits items, spawns and game rules by load, no mixins | The same |
@@ -42,17 +42,17 @@ Three parts. The first must be outside the game: a mod cannot restart or roll ba
 
 | Part | Where | Job |
 |---|---|---|
-| Launcher | Small Java program, started by `LaunchServer.sh` in place of the game | Starts and watches the game; checks, downloads, backs up, applies, rolls back; schedules |
+| Launcher | Small Java program, started by `start.sh` in place of the game | Starts and watches the game; checks, downloads, backs up, applies, rolls back; schedules |
 | Server command and load guard | Creative Common | `/serverpack`, warnings to players, load measurements and actions |
 | Publishing | `tools/publish_pack.py` and a job in the site repository | Gives players the new version when the server is ready for it |
 
-Java because every server has it, it runs on Debian and Windows, under a panel or a system service, and AutoModpack's own
+Java because every server has it, it runs under a panel or a system service, and AutoModpack's own
 signature check can be reused. A system service (`Restart=always`) then only has to keep the launcher running.
 
 ### 3.1 One source for server and players
 
 The published site already lists nearly every file a server needs: the only server-only category in `build_deploy.py` is
-nine files (`LaunchServer`, `perf/`), which are public in this repository. So there is no second payload:
+the `server/` folder (`perf/`), which is public in this repository. So there is no second payload:
 
 - `publish_pack.py` adds one signed server list: path, checksum and source of every server file, from the same tables as
   the payload (`mod_sides.md`, `CATEGORIES`). It is a file of the player pack (`kubejs/pack_server_files.json`), so the
@@ -162,19 +162,27 @@ The signing and invite tests of the plan follow (R63).
 |---|---|---|---|
 | R62 to R79 | Goal in section 1; exact words in the plan's rulings table | owner | 2026-12-29 |
 | R80, R81 | A folder per version on the one site; the newest 3 stay | owner | 2026-12-29 |
+| R84, R86, R88, R89 | No memory value of ours; `start.sh` only; no client files or Windows scripts; world backup times in the launcher's settings | owner | 2026-12-30 |
 
 ## 7. How the built parts work
 
 **Publishing** ([publish_pack.py](../tools/publish_pack.py)): each server file in the list is hosted by the site, has a
 Modrinth or CurseForge download address, or is marked as put in by hand (`browser_only` in
-[settings.json](../tools/player_pack/settings.json), and jars that arrived through the browser).
+[settings.json](../tools/player_pack/settings.json), and jars that arrived through the browser). Not in the list (R88):
 
-**Launcher** ([tools/server_launcher/](../tools/server_launcher)): Java 17, started by `start.sh`, `start.bat` or
-`LaunchServer` with the game's start command after it. Everything of its own is in `updater/`:
+- `kubejs/` files of the class `client` in `build_deploy.py` (textures, sounds, texts, client scripts). The chat tips are
+  the exception, because the server sends them.
+- What `server_leave_out` in settings.json names: `LaunchServer`, the Windows scripts in `perf/`.
+
+The 1.4.0 working tree gives 2,050 files and 529 MB for the server (2,924 and 584 MB before), of which the 379 mods are 507 MB.
+Client-only mods were never in it.
+
+**Launcher** ([tools/server_launcher/](../tools/server_launcher)): Java 17, started by `start.sh`
+with the game's start command after it. Everything of its own is in `updater/`:
 
 | Name | What it is |
 |---|---|
-| `settings.properties` | Site, key fingerprint, memory, check and restart times, warnings, backup limits; every setting explained in the file |
+| `settings.properties` | Site, key fingerprint, memory, check and restart times, warnings, backup limits; every setting explained in the file. Read again at every start of the game; a file with a mistake is reported and the settings from before stay |
 | `state.json` | The installed version and the step an update is in, so a power cut in the middle is finished or undone at the next start |
 | `drop/` | Files that have to be put in by hand (R76) |
 | `backups/`, `set_aside/` | Files and world from before an update; worlds put aside by a rollback |
@@ -185,13 +193,20 @@ Modrinth or CurseForge download address, or is marked as put in by hand (`browse
   `world list`, `world restore <name>`.
 - Exit codes: 0 stopped by a command, 3 gave up, 1 could not start.
 - A file an admin edited (`config/`, `defaultconfigs/`, the world's `serverconfig/`) is replaced only when the pack
-  changed it. `LaunchServer` keeps its memory and Java path lines.
+  changed it.
+- World backups: `world.backups.every`, `.keep` and `.space` are written into `config/simplebackups-common.toml` before each
+  start. An empty one leaves that file's value. The server gets this file in `config/`, not `pack_config/`, or
+  Creative Common would put the pack's values back.
+- Memory: `memory=` in the settings, or an `-Xmx` line in `user_jvm_args.txt`. With neither the game is not started. Other Java
+  options are the owner's, in `user_jvm_args.txt`; no update touches it.
+- The newest 3 recordings in `perf/exit/` stay.
 - A crash is a crash line in the console, a new crash report, or a game that ended without being told to. Only the start
   of a console message counts, so players cannot fake one with chat or `/me`.
 
 **New server** ([build_server_setup.py](../tools/build_server_setup.py) `--home <publishing folder>`): writes a folder with
-`setup.sh`, `setup.ps1`, a readme and an archive: Forge, the launcher, its settings, AutoModpack's `server.toml` and the
-mods no program may download. The setup runs `launcher.jar --install`, which fetches the newest signed version. It
+`setup.sh`, a readme and an archive: Forge, the launcher, its settings, AutoModpack's `server.toml` and the
+mods no program may download. Linux only. For the real pack `memory=` is empty and `user_jvm_args.txt` holds the two options of the
+performance recording; the small test pack gets 4 GB. The setup runs `launcher.jar --install`, which fetches the newest signed version. It
 needs internet and Java 17 or 21. `ce2-server.service` in the new folder runs it as a system service.
 
 **In the game** (Creative Common, `serverpack/`): `/serverpack` takes the console's words (permission level 4), admins see
@@ -225,7 +240,7 @@ On the test server and the `Test` client, with the throwaway key. The agent publ
 | 2 Join | Import the new starter zip, join with the invite | The pack downloads; after the restart you are in the world |
 | 3 Update | After a new version is published: `/serverpack update now`, stay online | You are disconnected; joining is refused for about 2 minutes; then your game downloads the new version |
 | 4 Rollback | After a broken version is published: `/serverpack update now` | The server comes back by itself on the version before, with the world, and says so in chat |
-| 5 By itself | Set `update.check` and `restart.at` in `updater/settings.properties` a few minutes ahead, restart the launcher | Warnings appear in chat; the update and the restart happen |
+| 5 By itself | Set `update.check` and `restart.at` in `updater/settings.properties` a few minutes ahead, `serverpack restart now` | Warnings appear in chat; the update and the restart happen |
 | 6 Foreign key | Start the server as set up, run `/automodpack invite <address>`, put what it prints into Edit Server, join | The game shows "Server identity mismatch" and downloads nothing: the server made its own key, the pack is signed by ours |
 | 7 AutoModpack's own invite | Stop the server, copy `~/ce_publish_test/out/invite_test/signing-key` to `automodpack/credentials/signing-key`, start, run the command again, put the result into Edit Server, join | The command prints the same line as `publish_pack.py invite`; the pack syncs |
 

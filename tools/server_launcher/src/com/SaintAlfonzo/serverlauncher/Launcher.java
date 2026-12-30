@@ -40,6 +40,7 @@ public final class Launcher {
 	static final DateTimeFormatter STAMP = DateTimeFormatter.ofPattern("yyyy-MM-dd_HHmmss");
 	private static final DateTimeFormatter TIME = DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss");
 	private static final int GAVE_UP = 3;
+	private static final String JAVA_OPTIONS = "user_jvm_args.txt";
 	private static final String HELP = "serverpack check | update [now|<minutes>] | cancel | rollback | restart [now|<minutes>] | stop | status | "
 			+ "world list | world restore <name>";
 	private static Path logFile;
@@ -76,7 +77,7 @@ public final class Launcher {
 	}
 
 	private final Path server, updater, stateFile, closed;
-	private final Settings settings;
+	private Settings settings;
 	private final Site site;
 	private final Installer installer;
 	private final List<String> command;
@@ -123,10 +124,48 @@ public final class Launcher {
 		installer = new Installer(server, settings.site());
 		state = State.load(stateFile);
 		this.command = new ArrayList<>(command);
+	}
+
+	/** The game's command with the memory setting; it has to come after the file with the Java options to count. */
+	private List<String> gameCommand() throws IOException {
+		List<String> out = new ArrayList<>(command);
+		Path own = server.resolve(JAVA_OPTIONS);
 		if (!settings.memory().isEmpty()) {
-			this.command.removeIf(a -> a.startsWith("-Xmx"));
-			this.command.add(1, "-Xmx" + settings.memory());
+			out.removeIf(a -> a.startsWith("-Xmx"));
+			out.add(out.indexOf("@" + JAVA_OPTIONS) < 0 ? 1 : out.indexOf("@" + JAVA_OPTIONS) + 1, "-Xmx" + settings.memory());
+		} else if (out.stream().noneMatch(a -> a.startsWith("-Xmx"))
+				&& (!Files.exists(own) || Files.readAllLines(own).stream().noneMatch(l -> l.strip().startsWith("-Xmx")))) {
+			throw new IOException("no memory is set for the game: fill in memory= in updater/settings.properties");
 		}
+		return out;
+	}
+
+	/** Before every start: takes in changed settings and gives the world backups their limits. Returns the game's command. */
+	private List<String> prepare() throws IOException {
+		Settings before = settings;
+		List<String> out;
+		try {
+			settings = Settings.load(updater.resolve("settings.properties"));
+			out = gameCommand();
+		} catch (IOException | IllegalArgumentException | java.time.DateTimeException e) {
+			if (game == null) throw e;
+			settings = before;
+			out = gameCommand();
+			log("settings.properties: " + e.getMessage() + "; the settings from before stay");
+		}
+		Path backups = server.resolve("config/simplebackups-common.toml");
+		if (Files.exists(backups)) {
+			String old = Files.readString(backups), text = old;
+			text = value(text, "timer", settings.worldEvery());
+			text = value(text, "backupsToKeep", settings.worldKeep());
+			text = value(text, "maxDiskSize", settings.worldSpace().isEmpty() ? "" : '"' + settings.worldSpace() + '"');
+			if (!text.equals(old)) Files.writeString(backups, text);
+		}
+		return out;
+	}
+
+	private static String value(String toml, String key, String value) {
+		return value.isEmpty() ? toml : toml.replaceAll("(?m)^" + key + " = .*$", key + " = " + value);
 	}
 
 	/** A new server: everything of the newest version. */
@@ -172,7 +211,7 @@ public final class Launcher {
 			setClosed(state.phase == State.Phase.CHECKING);
 			trimRecordings();
 			Files.deleteIfExists(updater.resolve("request.json"));
-			game = new Game(server, command);
+			game = new Game(server, prepare());
 			Job due = watch();
 			if (shuttingDown) {
 				while (true) Game.pause(1000);      // the shutdown hook ends the program
@@ -657,7 +696,7 @@ public final class Launcher {
 		}
 	}
 
-	/** As the start script does: perf/exit/ must exist, and keeps its newest 3 recordings. */
+	/** perf/exit/ must exist, or Java writes the recording to a file of that name; the newest 3 stay. */
 	private void trimRecordings() throws IOException {
 		Path dir = Files.createDirectories(server.resolve("perf/exit"));
 		try (Stream<Path> files = Files.list(dir)) {

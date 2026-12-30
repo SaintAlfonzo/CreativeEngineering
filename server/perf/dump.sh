@@ -9,17 +9,18 @@ SERVER_DIR=$(pwd -P)
 AGE=$1
 TAG=$2
 
-# The server JVM: a java process started with our recording, whose working folder is this server.
+# The server JVM: a java process started with our recording, whose working folder is this server. start.sh keeps the
+# recording options in user_jvm_args.txt; its launcher (updater/launcher.jar) is a java process in the same folder.
 # Only PIDs are printed - a client's full java command line contains its login token.
 PID=
-for p in $(ps -eo pid=,comm=,args= | awk '$2=="java" && /StartFlightRecording=name=ce/ {print $1}'); do
+for p in $(ps -eo pid=,comm=,args= | awk '$2=="java" && !/updater\/launcher\.jar/ && (/StartFlightRecording=name=ce/ || /@user_jvm_args\.txt/) {print $1}'); do
     if [ "$(readlink -f /proc/$p/cwd 2>/dev/null)" = "$SERVER_DIR" ]; then
         PID=$p
     fi
 done
 if [ -z "$PID" ]; then
     echo "No running server with the recording found in $SERVER_DIR."
-    echo "Is it running, and was it started with LaunchServer.sh (JVMARGS has -XX:StartFlightRecording)?"
+    echo "Is it running, and does user_jvm_args.txt (LaunchServer.sh: JVMARGS) have -XX:StartFlightRecording?"
     exit 1
 fi
 

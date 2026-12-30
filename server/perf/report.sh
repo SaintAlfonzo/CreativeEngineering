@@ -39,16 +39,19 @@ TO=; have timeout && TO="timeout 60"
 # --- the server JVM: a java process whose working folder is this server. Only PIDs are printed: a client's
 # full java command line holds its login token.
 PID=
-for p in $(ps -eo pid=,comm= | awk '$2=="java" {print $1}'); do
+for p in $(ps -eo pid=,comm=,args= | awk '$2=="java" && !/updater\/launcher\.jar/ {print $1}'); do      # not start.sh's launcher
     [ "$(readlink -f /proc/$p/cwd 2>/dev/null)" = "$SERVER_DIR" ] && PID=$p
 done
 HAS_JFR=; JCMD=
 if [ -n "$PID" ]; then
-    tr '\0' '\n' < /proc/$PID/cmdline 2>/dev/null | grep -q '^-XX:StartFlightRecording=name=ce' && HAS_JFR=1
+    ARGS=$(tr '\0' '\n' < /proc/$PID/cmdline 2>/dev/null)
+    case "$ARGS" in *@user_jvm_args.txt*) ARGS="$ARGS
+$(cat user_jvm_args.txt)" ;; esac
+    echo "$ARGS" | grep -q '^-XX:StartFlightRecording=name=ce' && HAS_JFR=1
     JCMD="$(dirname "$(readlink -f /proc/$PID/exe)")/jcmd"
     [ -x "$JCMD" ] || JCMD=$(command -v jcmd)
     [ -n "$JCMD" ] || note "No jcmd (the server's Java is a JRE): no live recording dump, no thread dumps."
-    [ -n "$HAS_JFR" ] || note "The server runs without the recording (not started by LaunchServer.sh with the JFR options)."
+    [ -n "$HAS_JFR" ] || note "The server runs without the recording (its options are not in user_jvm_args.txt; LaunchServer.sh: JVMARGS)."
     END=$NOW
     echo "Server running, PID $PID."
 else
@@ -121,8 +124,7 @@ if [ -n "$PID" ] && [ ! -s "$D/recording.jfr" ] && [ -n "$HAS_JFR" ]; then
         [ -d "$r" ] && cp -r "$r" "$D/recording" && note "Copied this run's chunk files ($r) instead of a dump; the newest chunk may be cut off."
     done
 fi
-# the previous run: a stop or a watchdog crash (System.exit) writes perf/exit/<...>.jfr (dumponexit in
-# LaunchServer.sh); a hard kill (kill -9, out of memory, JVM crash) leaves its perf/jfr-repo/ folder behind
+# the previous run: a stop or a watchdog crash (System.exit) writes perf/exit/<...>.jfr (dumponexit); a hard kill (kill -9, out of memory, JVM crash) leaves its perf/jfr-repo/ folder behind
 PREV_EXIT=$(find perf/exit -maxdepth 1 -name '*.jfr' -newermt "@$LOOKBACK" -printf '%T@ %p\n' 2>/dev/null | sort -n | tail -1 | cut -d' ' -f2-)
 LEFTOVER=$(for r in perf/jfr-repo/*/; do
     [ -d "$r" ] || continue

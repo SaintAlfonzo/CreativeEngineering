@@ -32,6 +32,7 @@ import argparse
 import contextlib
 import csv
 import fcntl
+import fnmatch
 import getpass
 import gzip
 import hashlib
@@ -59,6 +60,7 @@ SITE_DEFAULT = '~/pages/SaintAlfonzo.github.io'
 DOCUMENTS = ('head', 'journal', 'head.sig')
 VERSIONS = 'v'                             # on the site: v/<version>-<number>/ holds the documents of one version
 INDEX = 'v/index.json'                     # the versions on the site, newest first; not signed, only says where to look
+BACKUP_CONFIG = 'simplebackups-common.toml'
 KEEP_VERSIONS = 3                          # R81
 SERVER_LIST = 'kubejs/pack_server_files.json'    # in the pack: the server's half, so the pack's signature covers it
 MIN_PASSWORD = 12
@@ -314,17 +316,27 @@ def client_files(record):
 
 
 def server_files(record):
-	"""The same for the server half. "@world/" stands for the server's world folder."""
+	"""The same for the server half, without what only a player's game reads. "@world/" stands for the server's world folder."""
 	import build_deploy as bd
+	unused = amp.settings()['server_leave_out']
+
+	def needed(category, rel, path):
+		if category == 'kubejs' and next((c for pattern, c in bd.KUBEJS_CLASSES if fnmatch.fnmatch(rel, pattern)), '') == 'client':
+			return False
+		return path not in left_out and not any(fnmatch.fnmatch(path, pattern) for pattern in unused)
 	left_out = amp.settings()['leave_out']
 	out = {}
 	for category, files in record['files'].items():
 		targets, folder = (bd.CATEGORIES.get(category) or bd.RETIRED_CATEGORIES[category])
 		if 'server' in targets:
 			out.update({path: (category, rel, sha) for rel, sha in files.items()
-						for path in [f'{folder}/{rel}' if folder else rel] if path not in left_out})
+						for path in [f'{folder}/{rel}' if folder else rel] if needed(category, rel, path)})
 	for name, rel in bd.world_configs({rel: rel for rel in record['files'].get('defaultconfigs', {})}).items():
 		out[f'@world/serverconfig/{name}'] = ('defaultconfigs', rel, record['files']['defaultconfigs'][rel])
+	# Straight into config/, where the launcher sets the server's own backup times: Creative Common would put the pack's back.
+	backups = out.pop(f'pack_config/{BACKUP_CONFIG}', None)
+	if backups:
+		out[f'config/{BACKUP_CONFIG}'] = backups
 	return out
 
 
