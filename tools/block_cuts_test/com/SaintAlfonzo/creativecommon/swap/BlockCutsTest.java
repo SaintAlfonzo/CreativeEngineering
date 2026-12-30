@@ -99,11 +99,13 @@ public final class BlockCutsTest {
 		for (String wood : new String[] {"Rose", "Smoked", "Rubber", "Spirit"}) check("D&D " + wood + " is cut", BlockCuts.isDesiresWoodCut(wood));
 		for (String wood : new String[] {"rose", "smoked", "rubber", "spirit"}) check("D&D " + wood + " track is cut", BlockCuts.isDesiresTrackCut(wood));
 		check("a Biomes O' Plenty track is cut", BlockCuts.isBopTrackCut("fir") && !BlockCuts.isBopTrackCut("oak"));
-		check("Lightman's and Dramatic Doors woods are cut", BlockCuts.isLightmansBopCut() && BlockCuts.isDramaticDoorsBopCut());
+		check("Lightman's and Dramatic Doors woods are cut", BlockCuts.isLightmansModCut("biomesoplenty") && BlockCuts.isLightmansModCut("quark")
+				&& BlockCuts.isDramaticDoorsBopCut());
+		check("Lightman's calls for other mods run", !BlockCuts.isLightmansModCut("ftbchunks") && !BlockCuts.isLightmansModCut("byg") && !BlockCuts.isLightmansModCut(null));
 		for (String kept : new String[] {"create_dd:rubber", "create_dd:raw_rubber", "create_dd:rubber_block", "create_dd:raw_rubber_block",
 				"create_dd:padded_rubber", "myrtrees:rubberwood_planks", "upgrade_aquatic:river_planks"})
 			check(kept + " stays", !BlockCuts.isModCut(kept));
-		check("driftwood traders stay", !BlockCuts.isEveryCompatCut("lc/upgrade_aquatic/shelf_driftwood"));
+		check("driftwood traders go (B160)", BlockCuts.isEveryCompatCut("lc/upgrade_aquatic/shelf_driftwood"));
 		check("cherry and twisted traders go", BlockCuts.isEveryCompatCut("lc/vinery/shelf_cherry") && BlockCuts.isEveryCompatCut("lc/architects_palette/shelf_twisted"));
 	}
 

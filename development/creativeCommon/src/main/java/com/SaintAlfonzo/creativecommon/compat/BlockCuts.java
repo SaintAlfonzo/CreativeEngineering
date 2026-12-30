@@ -21,7 +21,8 @@ import java.util.Set;
  * <p>Whole woods of other mods (TODO {@code performance-and-server #44}, decision DF45): {@code creativecommon/mod_block_cuts.csv}
  * lists every block and item id that goes with a cut wood: Create: Dreams &amp; Desires' own blocks of that wood, the Steam 'n'
  * Rails tracks built on it, and the ids other mods build from its wood type (they vanish with it), and the Biomes O' Plenty
- * woods of Steam 'n' Rails, Lightman's Currency and Dramatic Doors (TODO {@code performance-and-server #53}). The mixins of
+ * woods of Steam 'n' Rails, Lightman's Currency and Dramatic Doors (TODO {@code performance-and-server #53}), and the Quark
+ * woods of Lightman's Currency (TODO {@code wood-recipes #11}). The mixins of
  * those mods read from it which woods to leave out; {@code TagLoaderBlockCutsMixin} and {@code JsonReloadBlockCutsMixin} drop the ids from
  * tag files, recipes and block loot tables, so nothing fails to load. Swaps: {@code data/creativecommon/swaps/mod_block_cuts.json}.
  */
@@ -74,9 +75,10 @@ public final class BlockCuts {
 		return name != null && MOD_IDS.contains("railways:track_biomesoplenty_" + name);
 	}
 
-	/** Lightman's Currency's Biomes O' Plenty woods, all or none: it adds them in one call. */
-	public static boolean isLightmansBopCut() {
-		return MOD_IDS.contains("lightmanscurrency:shelf_biomesoplenty_fir");
+	/** Lightman's Currency's woods of another mod, all or none: it adds them in one call per mod. */
+	public static boolean isLightmansModCut(String modid) {
+		if ("biomesoplenty".equals(modid)) return MOD_IDS.contains("lightmanscurrency:shelf_biomesoplenty_fir");
+		return "quark".equals(modid) && MOD_IDS.contains("lightmanscurrency:shelf_quark_azalea");
 	}
 
 	/** Dramatic Doors' Biomes O' Plenty doors, all or none: it registers them in one call. */

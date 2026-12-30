@@ -21,8 +21,11 @@ ItemEvents.tooltip(e => {
 			[i.rich_soil, ['Crops grow slightly faster; till it into Rich Farmland', col.uncm],['Can cultivate mushroom colonies from mushrooms', col.uncm]],
 			[i.rich_farmland, ['Crops grow slightly faster and it can\'t be trampled!', col.uncm]],
 			[i.fertile_soil, ['Crops grow significantly faster and can\'t be trampled!', col.rare],['Doesn\'t need to be tilled, can be soaked w/ water to increase plant growth', col.rare]],
+			[i.straw, ['Cut from grass with a knife (1 in 5), or from ripe wheat, rice or oats (always)', col.text]],
 			[i.nulch, ['Grows nether crops faster', col.rare],['Can be filled w/ lava, but watch your feet!', col.rare]]
 		);
+		// the tag Farmer's Delight's straw loot asks for, not every knife
+		T.addTooltipTags(e, [i.t_straw_harvesters, ['Cuts straw from grass, ripe wheat, rice and oats', col.hint]]);
 	}
 	e.add(i.rich_farmland, tipLine('Farmer villagers work it like Farmland', 'hint'))
 	if (global.has(i.fertile_soil)) e.add(i.fertile_soil, tipLine('Farmer villagers work it like Farmland', 'hint'))

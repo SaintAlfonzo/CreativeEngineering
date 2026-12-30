@@ -54,6 +54,10 @@
 		"PolymorphRecipeSelectionPacketMixin",
 		"IECraftingTablePolymorphMixin",
 		"PrettyPipesCraftingTerminalPolymorphMixin",
+		"EdFurnacePolymorphMixin",
+		"EdFurnaceMenuPolymorphMixin",
+		"BlueprintMenuPolymorphMixin",
+		"BlueprintEntityRecipeMixin",
 		"BlockItemOwnStackFillMixin",
 		"StructureTemplateBotanistPotMixin",
 		"BotanistWorkbenchPotMixin",
@@ -158,6 +162,8 @@
 		"StrayBareSaveMixin"
 	],
 	"client": [
+		"TitleCubeMapMixin",
+		"BlueprintOverlayRecipeMixin",
 		"WaystoneListHeightMixin",
 		"FtbChunksClaimsMixin",
 		"XaeroHighlighterRegistryMixin",

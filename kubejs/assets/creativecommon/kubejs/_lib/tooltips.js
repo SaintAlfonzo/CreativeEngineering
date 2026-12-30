@@ -82,6 +82,21 @@ function addTooltipPattern(e, pattern) {
 	console.log('[addTooltipPattern] ' + pattern + ' -> ' + matchCount + ' matches (excluded ' + excludeIds.length + ')');
 }
 
+// Lines on every item in a tag, tested per tooltip: item tags reach a client only when it joins a world, after e.add()
+// has resolved its own. One handler per call, so give it every rule at once.
+//   addTooltipTags(e, ['#some:tag', ['text', col.text], ...], ...)
+function addTooltipTags(e) {
+	var rules = Array.prototype.slice.call(arguments, 1).map(function(rule) {
+		return { tag: String(rule[0]).replace(/^#/, ''), lines: rule.slice(1).map(buildTooltipLine) };
+	});
+	e.addAdvancedToAll(function(item, advanced, text) {
+		for (var r = 0; r < rules.length; r++) {
+			if (!item.hasTag(rules[r].tag)) continue;
+			for (var l = 0; l < rules[r].lines.length; l++) text.add(Text.of(rules[r].lines[l]));
+		}
+	});
+}
+
 function removeTooltips(e) {
 	var ids = Array.prototype.slice.call(arguments, 1);
 	for (var i = 0; i < ids.length; i++) {
@@ -194,6 +209,7 @@ global.tooltips = {
 	buildTooltipLine: buildTooltipLine,
 	addTooltips: addTooltips,
 	addTooltipPattern: addTooltipPattern,
+	addTooltipTags: addTooltipTags,
 	removeTooltips: removeTooltips,
 	removeTooltipKey: removeTooltipKey,
 	stripTooltipKeys: stripTooltipKeys,

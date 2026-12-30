@@ -11,6 +11,11 @@ ItemEvents.tooltip(e => {
 
 // ############################## Misc Mods ##############################
 
+	// Chalk (Chalk 1.6.4 ChalkItem.useOn; every symbol is unlocked, fixes_compat.md 2.27)
+	T.addTooltipTags(e, [i.t_chalks,
+		['Use on a block to draw a dot, or an arrow near its edges', col.hint],
+		['Sneak and use to pick another symbol', col.hint]]);
+
 	// Chimes
 	addTooltipPattern(e, 'chimes:*_chimes', ['They sound nice', 'gray']);
 
@@ -23,6 +28,14 @@ ItemEvents.tooltip(e => {
 	addTooltips(e,
 		[i.explorers_compass, ['Points to any structure!', col.leg], ['Creative only', col.warn]],
 		[i.natures_compass, ['Points to any biome!', col.epic]]
+	);
+
+	// Pretty Pipes (WrenchItem.useOn): the mod's own lines sit under Shift
+	addTooltips(e,
+		[i.pp_pipe, ['Hold a block in the off hand and use the Item Pipe Wrench to cover it', col.hint]],
+		[i.pp_wrench,
+			['Covers a pipe with the block in your off hand', col.hint],
+			['Sneak and use to take the cover off, or an uncovered pipe down', col.hint]]
 	);
 
 	//Domestic Innovation

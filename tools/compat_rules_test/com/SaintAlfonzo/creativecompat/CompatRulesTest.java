@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-only
 package com.SaintAlfonzo.creativecompat;
 
+import com.SaintAlfonzo.creativecompat.client.title.TitlePanoramaTest;
 import com.SaintAlfonzo.creativecompat.compat.FuelTooltipTest;
 import com.SaintAlfonzo.creativecompat.compat.GoggleRulesTest;
 import com.SaintAlfonzo.creativecompat.compat.WaystoneBreakingTest;
@@ -27,6 +28,7 @@ public final class CompatRulesTest {
 		CorpseHitTest.run();
 		EndDeathLineTest.run();
 		WaystoneBreakingTest.run();
+		TitlePanoramaTest.run();
 		Checks.end();
 	}
 }

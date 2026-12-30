@@ -132,6 +132,8 @@
 	vineBlockShear = true
 	#Sign text not drawn far from the camera (client).
 	signTextDistance = true
+	#A title screen panorama picked at random at each game start (client).
+	titleCubeMap = true
 	#Sweet berries and glow berries listed in the creative tabs and JEI again.
 	blockItemOwnStackFill = true
 	#Iron golem farm cooldown ([golems]).

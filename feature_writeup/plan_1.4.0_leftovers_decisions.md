@@ -7,7 +7,11 @@ owner.
 Answer by id in chat or after `Answer:`; "rec" takes the recommended option. An answered item becomes a ruling in the
 plan and leaves this file. When it is empty it stays, with a note saying so, for reuse by testing and fixes.
 
-No open questions (2026-12-29): every question is a ruling L2 to L33 in the plan. This file stays for reuse.
+Open (2026-12-29):
+
+| Id | Row | Question | Options | Answer |
+|---|---|---|---|---|
+| LD5 | `interface #32` (L19) | At what size do the eight title panoramas ship? They are 4096 x 4096 a side, 459 MB. Shrinking them needs your OK for an ordinary smooth picture scaler. [Sheet](renders/panorama_picks_2026-12-29.png) | **1024 a side, 46 MB (rec)**, the size of Minecraft's own. 2048, 156 MB. Fewer pictures. Keep today's static picture for 1.4.0 (applies until answered) | |
 
 ## Agent defaults (unconfirmed)
 
@@ -23,3 +27,5 @@ No open questions (2026-12-29): every question is a ruling L2 to L33 in the plan
 - `misc-gameplay #7`: Nether starts at Y 128 (on top of the roof); Nether and Overworld do half a heart every 2 s after 30 s; End void
   hits below Y 0 are vanilla's 2 hearts. Create: Gravity's own End oxygen rule is off where void air applies.
 - `food-tuning #91`: a removed food that was already eaten stays in the eaten list.
+- `ui/tooltips #2`: the new lines ship as drafts; every text is listed in [step5b_results.md](todo/leftovers_1_4_0/step5b_results.md).
+- `items/storage-and-item-loss #5`: a hung Crafting Blueprint now crafts what its icon shows, not the first matching recipe.

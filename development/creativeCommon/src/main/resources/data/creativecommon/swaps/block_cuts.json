@@ -650,6 +650,7 @@
       "everycomp:lc/domum_ornamentum/auction_stand_cactus",
       "everycomp:lc/domum_ornamentum/auction_stand_cactus_extra",
       "everycomp:lc/myrtrees/auction_stand_rubberwood",
+      "everycomp:lc/upgrade_aquatic/auction_stand_driftwood",
       "everycomp:lc/upgrade_aquatic/auction_stand_river",
       "everycomp:lc/vinery/auction_stand_cherry"
     ],
@@ -664,6 +665,7 @@
       "everycomp:lc/domum_ornamentum/bookshelf_trader_cactus",
       "everycomp:lc/domum_ornamentum/bookshelf_trader_cactus_extra",
       "everycomp:lc/myrtrees/bookshelf_trader_rubberwood",
+      "everycomp:lc/upgrade_aquatic/bookshelf_trader_driftwood",
       "everycomp:lc/upgrade_aquatic/bookshelf_trader_river",
       "everycomp:lc/vinery/bookshelf_trader_cherry"
     ],
@@ -675,6 +677,7 @@
       "everycomp:lc/create_dd/shelf_2x2_rubber",
       "everycomp:lc/create_dd/shelf_2x2_smoked",
       "everycomp:lc/create_dd/shelf_2x2_spirit",
+      "everycomp:lc/upgrade_aquatic/shelf_2x2_driftwood",
       "everycomp:lc/upgrade_aquatic/shelf_2x2_river",
       "everycomp:lc/vinery/shelf_2x2_cherry"
     ],
@@ -686,6 +689,7 @@
       "everycomp:lc/create_dd/shelf_rubber",
       "everycomp:lc/create_dd/shelf_smoked",
       "everycomp:lc/create_dd/shelf_spirit",
+      "everycomp:lc/upgrade_aquatic/shelf_driftwood",
       "everycomp:lc/upgrade_aquatic/shelf_river",
       "everycomp:lc/vinery/shelf_cherry"
     ],

@@ -29,7 +29,7 @@
     "DesiresWoodTypeCutMixin",
     "RailwaysDesiresTrackCutMixin",
     "RailwaysBopTrackCutMixin",
-    "LightmansBopCutMixin",
+    "LightmansWoodCutMixin",
     "DramaticDoorsBopCutMixin",
     "TrackMaterialCutMixin",
     "BlockEntityRetypeMixin",

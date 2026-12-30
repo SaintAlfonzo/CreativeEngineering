@@ -86,7 +86,7 @@ public class CommonMixinPlugin extends GatedMixinPlugin {
 			Map.entry("RailwaysDesiresTrackCutMixin", List.of("railways")),
 			// the Biomes O' Plenty woods of three mods, and the curves of cut tracks (performance-and-server #53)
 			Map.entry("RailwaysBopTrackCutMixin", List.of("railways")),
-			Map.entry("LightmansBopCutMixin", List.of("lightmanscurrency")),
+			Map.entry("LightmansWoodCutMixin", List.of("lightmanscurrency")),
 			Map.entry("DramaticDoorsBopCutMixin", List.of("dramaticdoors")),
 			Map.entry("TrackMaterialCutMixin", List.of("create")),
 			// [perf] dimension limit (W2-4); low gravity and the server start fix are Creative Compat's

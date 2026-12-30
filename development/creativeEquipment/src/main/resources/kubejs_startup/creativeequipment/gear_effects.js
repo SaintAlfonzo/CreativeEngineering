@@ -102,13 +102,12 @@
 	// Echo tools and the echo sword share one row. Create: Deep Dark's own sword effects and tooltip lines are off
 	// (mixin/EchoSwordEffectProcedureMixin, EchoSwordTooltipMixin). Weakness, Darkness and Blindness hinder players;
 	// Slowness is there for mobs, which Darkness and Blindness do nothing to.
-	// Darkness is given at level II; its cap below shows and applies level I until that entry is taken out.
 	// Single-level effects (CommonConfig [effects] levelCaps =1: Darkness, Nausea, Trippy, Earthquake, Fear, Soul Cross,
 	// Slow Falling) are given at amplifier 0: the cap shows and applies level I anyway, and a 1 here only made the
 	// tooltip say II (ruling DF4, gear-tuning #3).
 	var echoHit = [
 		{ effect: ef.weakness, amplifier: 1, duration: 100 },
-		{ effect: ef.darkness, amplifier: 1, duration: 100 },
+		{ effect: ef.darkness, amplifier: 0, duration: 100 },
 		{ effect: ef.blindness, amplifier: 0, duration: 100 },
 		{ effect: ef.slowness, amplifier: 1, duration: 60 },
 	]

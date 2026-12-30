@@ -55,6 +55,7 @@ public final class CDConfig {
 	/** QoL switch ids (creative_delight.md 8). QoL-3 ({@code foodTypes}) gets its key when it moves. */
 	public static final String REMAINDER_BUFFER = "remainderBuffer";
 	public static final String PLACEABLE_TOOLTIPS = "placeableTooltips";
+	public static final String FOOD_TYPE_TOOLTIP = "foodTypeTooltip";
 	public static final String COMPOST = "compost";
 	public static final String MANUAL_ONLY_ROUTES = "manualOnlyRoutes";
 	public static final String WTHIT_CROP_LINE = "wthitCropLine";
@@ -151,6 +152,7 @@ public final class CDConfig {
 				"pot and the Farmer's Respite kettle (two take-only slots). Off: they are thrown out as in the original mods.",
 				"The stall and recycle dials are [cooking] below; the oven is its own block there.");
 		qolSwitch(b, PLACEABLE_TOOLTIPS, "QoL-2: the 'Placeable' / 'Placeable on plate' tooltip lines, in place of the mods' own.");
+		qolSwitch(b, FOOD_TYPE_TOOLTIP, "The food type line on foods: 'Feast', 'Sweets', 'Fruit' and so on.");
 		qolSwitch(b, COMPOST, "QoL-4: Creative Delight's composter chances for member foods. Off: those foods fall to the pack's",
 				"compost rules.");
 		qolSwitch(b, MANUAL_ONLY_ROUTES, "QoL-5: grid meals on cooked food re-made as manual-only crafts, heatless routes for pot",

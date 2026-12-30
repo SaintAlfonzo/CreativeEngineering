@@ -417,13 +417,17 @@ public final class ModRuntime extends URLClassLoader {
 	private int redirect(ClassNode target, MethodNode t, MethodNode handler, AnnotationNode at) {
 		if (!"INVOKE".equals(value(at, "value"))) throw new IllegalStateException("not handled: redirect at " + value(at, "value"));
 		String wanted = value(at, "target").toString();
-		String owner = wanted.substring(1, wanted.indexOf(';'));
-		String name = wanted.substring(wanted.indexOf(';') + 1, wanted.indexOf('('));
+		// a target without an owner, for a mixin on several classes that call their own method: the class woven into
+		boolean anyOwner = wanted.indexOf(';') > wanted.indexOf('(');
+		String owner = anyOwner ? target.name : wanted.substring(1, wanted.indexOf(';'));
+		String name = wanted.substring(anyOwner ? 0 : wanted.indexOf(';') + 1, wanted.indexOf('('));
 		String desc = wanted.substring(wanted.indexOf('('));
 		name = names.getOrDefault(name, name);
+		int only = value(at, "ordinal") instanceof Integer n ? n : -1, seen = 0;
 		int done = 0;
 		for (AbstractInsnNode i : t.instructions.toArray()) {
 			if (!(i instanceof MethodInsnNode call) || !call.owner.equals(owner) || !call.name.equals(name) || !call.desc.equals(desc)) continue;
+			if (only >= 0 && seen++ != only) continue;
 			if ((handler.access & Opcodes.ACC_STATIC) == 0) {
 				// "this" comes last on the stack, so a static bridge puts it first
 				Type[] args = Type.getArgumentTypes(handler.desc);

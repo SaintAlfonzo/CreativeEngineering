@@ -2,8 +2,11 @@ package com.SaintAlfonzo.creativecompat.compat;
 
 import com.SaintAlfonzo.creativecompat.CompatConfig;
 import com.SaintAlfonzo.creativecompat.CreativeCompat;
+import com.SaintAlfonzo.creativecompat.fog.FogRules;
 import com.seibel.distanthorizons.api.DhApi;
+import com.seibel.distanthorizons.api.enums.rendering.EDhApiFogColorMode;
 import com.seibel.distanthorizons.api.enums.rendering.EDhApiFogFalloff;
+import com.seibel.distanthorizons.api.enums.rendering.EDhApiHeightFogMixMode;
 import com.seibel.distanthorizons.api.interfaces.config.IDhApiConfig;
 import com.seibel.distanthorizons.api.interfaces.config.IDhApiConfigValue;
 import com.seibel.distanthorizons.api.interfaces.config.client.IDhApiFarFogConfig;
@@ -26,7 +29,9 @@ import net.minecraftforge.eventbus.api.SubscribeEvent;
  *
  * The far-fog distances are fractions of the LOD radius. With [fog] nether off, the shorter radius pulls the fog in by
  * itself and the fog is pinned on (end 1.0 = the LOD edge, max thickness 1.0), so the cutoff is never a hard edge. With it
- * on, DH either draws no fog or continues the terrain's: linear, between the same two distances.
+ * on, DH either draws no fog or the same fog as near terrain (ruling B164): between the same two distances from the
+ * camera in all directions, along the game's curve ({@code FogRules.FAR_DENSITY}), in the world's fog color, which DH asks
+ * {@code FogRenderer} for each frame, so [fog] colors and the blend between biomes apply.
  */
 public final class DhDimensionView {
 
@@ -78,16 +83,23 @@ public final class DhDimensionView {
 				farFog.farFogMinThickness().clearValue();
 				farFog.farFogMaxThickness().clearValue();
 				farFog.farFogFalloff().clearValue();
+				farFog.farFogDensity().clearValue();
+				graphics.fog().heightFog().heightFogMixMode().clearValue();
+				graphics.fog().color().clearValue();
 			} else if (ours.nether.get()) {
 				int chunks = ours.netherFarTerrain.get();
 				float radius = chunks * 16.0F;
+				float limit = 1.41F; // DH takes no distance past 1.414 of the radius
 				set(graphics.chunkRenderDistance(), chunks);
 				set(graphics.fog().enableDhFog(), ours.netherFarTerrainFog.get());
-				set(farFog.farFogStartDistance(), Math.min(ours.netherStart.get(), ours.netherEnd.get() - 1) / radius);
-				set(farFog.farFogEndDistance(), ours.netherEnd.get() / radius);
+				set(farFog.farFogStartDistance(), Math.min(Math.min(ours.netherStart.get(), ours.netherEnd.get() - 1) / radius, limit - 0.01F));
+				set(farFog.farFogEndDistance(), Math.min(ours.netherEnd.get() / radius, limit));
 				set(farFog.farFogMinThickness(), 0.0F);
-				set(farFog.farFogMaxThickness(), 1.0F);
-				set(farFog.farFogFalloff(), EDhApiFogFalloff.LINEAR);
+				set(farFog.farFogMaxThickness(), FogRules.FAR_THICKNESS);
+				set(farFog.farFogFalloff(), EDhApiFogFalloff.EXPONENTIAL_SQUARED);
+				set(farFog.farFogDensity(), FogRules.FAR_DENSITY);
+				set(graphics.fog().heightFog().heightFogMixMode(), EDhApiHeightFogMixMode.SPHERICAL);
+				set(graphics.fog().color(), EDhApiFogColorMode.USE_WORLD_FOG_COLOR);
 			} else {
 				set(graphics.chunkRenderDistance(), DhDimensions.NETHER_LOD_RADIUS);
 				set(graphics.fog().enableDhFog(), true);

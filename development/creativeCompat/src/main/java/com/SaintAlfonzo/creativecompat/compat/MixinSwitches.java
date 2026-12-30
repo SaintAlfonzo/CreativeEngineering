@@ -44,6 +44,7 @@ public final class MixinSwitches {
 		put("BiomeFogColorMixin", "Fog colors per biome ([fog] colors, client).");
 		put("NetherFogMixin", "Fog distance in the Nether ([fog], client).");
 		put("SignTextDistanceMixin", "Sign text not drawn far from the camera (client).");
+		put("TitleCubeMapMixin", "A title screen panorama picked at random at each game start (client).");
 	}
 
 	private MixinSwitches() {}

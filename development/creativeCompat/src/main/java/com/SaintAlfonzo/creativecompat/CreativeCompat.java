@@ -2,6 +2,8 @@ package com.SaintAlfonzo.creativecompat;
 
 import com.SaintAlfonzo.creativecompat.block.VineShearing;
 import com.SaintAlfonzo.creativecompat.compat.BotanistPot;
+import com.SaintAlfonzo.creativecompat.compat.BlueprintPolymorphClient;
+import com.SaintAlfonzo.creativecompat.compat.BlueprintPolymorphCompat;
 import com.SaintAlfonzo.creativecompat.compat.CraftingMenuPolymorphClient;
 import com.SaintAlfonzo.creativecompat.compat.CraftingMenuPolymorphCompat;
 import com.SaintAlfonzo.creativecompat.compat.JarFluidPipes;
@@ -9,6 +11,8 @@ import com.SaintAlfonzo.creativecompat.compat.JarMixing;
 import com.SaintAlfonzo.creativecompat.compat.PlantBoxModels;
 import com.SaintAlfonzo.creativecompat.compat.PlantBoxModelsClient;
 import com.SaintAlfonzo.creativecompat.compat.SackBundle;
+import com.SaintAlfonzo.creativecompat.compat.EdFurnacePolymorphClient;
+import com.SaintAlfonzo.creativecompat.compat.EdFurnacePolymorphCompat;
 import com.SaintAlfonzo.creativecompat.compat.SophisticatedPolymorphClient;
 import com.SaintAlfonzo.creativecompat.compat.SophisticatedPolymorphCompat;
 import com.SaintAlfonzo.creativecompat.compat.TrashSlotCompat;
@@ -180,12 +184,19 @@ public class CreativeCompat {
 			// Jars and goblets take Forge fluid pipes (Create pumps): compat.JarFluidPipes, mixed_jars.md 10.
 			JarFluidPipes.register();
 		}
-		// Polymorph recipe selection in the IE Engineer's Crafting Table and the Pretty Pipes Crafting Terminal, and in
-		// the Sophisticated crafting upgrade (server half; the client half is ClientModEvents).
+		// Polymorph recipe selection in the IE Engineer's Crafting Table and the Pretty Pipes Crafting Terminal, in the
+		// Sophisticated crafting upgrade, in Create's Crafting Blueprint and in Engineer's Decor's two furnaces (server
+		// half; the client half is ClientModEvents).
 		if (ModList.get().isLoaded("polymorph")) {
 			MinecraftForge.EVENT_BUS.register(CraftingMenuPolymorphCompat.class);
 			if (ModList.get().isLoaded("sophisticatedcore")) {
 				MinecraftForge.EVENT_BUS.register(SophisticatedPolymorphCompat.class);
+			}
+			if (ModList.get().isLoaded("create")) {
+				MinecraftForge.EVENT_BUS.register(BlueprintPolymorphCompat.class);
+			}
+			if (ModList.get().isLoaded("engineersdecor")) {
+				modEventBus.addListener((FMLCommonSetupEvent event) -> event.enqueueWork(EdFurnacePolymorphCompat::register));
 			}
 		}
 		// Immersive Paintings ([paintings]): every modded painting variant on its Datapacks page, built from the
@@ -310,6 +321,12 @@ public class CreativeCompat {
 				CraftingMenuPolymorphClient.register();
 				if (ModList.get().isLoaded("sophisticatedcore")) {
 					SophisticatedPolymorphClient.register();
+				}
+				if (ModList.get().isLoaded("create")) {
+					BlueprintPolymorphClient.register();
+				}
+				if (ModList.get().isLoaded("engineersdecor")) {
+					EdFurnacePolymorphClient.register();
 				}
 			}
 		}

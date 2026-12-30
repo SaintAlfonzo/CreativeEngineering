@@ -38,6 +38,9 @@ public class CompatMixinPlugin extends GatedMixinPlugin {
 			Map.entry("HandcraftedNightstandUseMixin", HANDCRAFTED),
 			// Create: Dreams & Desires jetpack tooltip null-level guard
 			Map.entry("JetpackItemTooltipMixin", List.of("create_dd")),
+			// a hung Crafting Blueprint crafts the recipe its icon shows (compat/BlueprintPolymorphCompat)
+			Map.entry("BlueprintEntityRecipeMixin", List.of("create")),
+			Map.entry("BlueprintOverlayRecipeMixin", List.of("create")),
 			Map.entry("SupplementariesDyeBlocksMixin", SUPPLEMENTARIES),
 			// soap gives the undyed look for color sets with no base (DF2, compat/UndyedLook)
 			Map.entry("SupplementariesSoapUndyedMixin", SUPPLEMENTARIES),
@@ -382,6 +385,10 @@ public class CompatMixinPlugin extends GatedMixinPlugin {
 			Map.entry("WthitGoggleLinesMixin", List.of("wthit", "create")),
 			Map.entry("WthitItemModNameMixin", List.of("wthit", "modnametooltip")),
 			Map.entry("PrettyPipesCraftingTerminalPolymorphMixin", List.of("polymorph", "prettypipes")),
+			// Polymorph in Engineer's Decor's two furnaces and Create's Crafting Blueprint (storage-and-item-loss #5)
+			Map.entry("EdFurnacePolymorphMixin", List.of("polymorph", "engineersdecor")),
+			Map.entry("EdFurnaceMenuPolymorphMixin", List.of("polymorph", "engineersdecor")),
+			Map.entry("BlueprintMenuPolymorphMixin", List.of("polymorph", "create")),
 			// Create's breaker target, Quark's monster box
 			Map.entry("CreateBreakerMonsterBoxMixin", List.of("create", "quark")),
 			// Immersive Weathering's azalea flowers place Twigs' azalea flowers block (item_merges.md 2.21)

@@ -163,6 +163,8 @@
 	wthitCropLine = true
 	#QoL-2: the 'Placeable' / 'Placeable on plate' tooltip lines, in place of the mods' own.
 	placeableTooltips = true
+	#The food type line on foods: 'Feast', 'Sweets', 'Fruit' and so on.
+	foodTypeTooltip = true
 	#QoL-4: Creative Delight's composter chances for member foods. Off: those foods fall to the pack's
 	#compost rules.
 	compost = true

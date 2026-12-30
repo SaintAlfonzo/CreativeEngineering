@@ -40,6 +40,26 @@ public final class FogRules {
 		return new Span(Math.max(from, 0), full);
 	}
 
+	/**
+	 * Distant Horizons' "exponential squared" fog with these two values stays within 1% of the game's own curve (a
+	 * smoothstep from start to end, in vanilla's and Rubidium's terrain shaders); its linear fog is up to 10% off, which
+	 * shows as a step at the render distance.
+	 */
+	public static final float FAR_DENSITY = 1.54F;
+	public static final float FAR_THICKNESS = 1.14F;
+
+	/** How much fog the game's shaders put on near terrain at a distance, 0 to 1. */
+	public static float near(Span span, float distance) {
+		float x = Math.min(Math.max((distance - span.start()) / (span.end() - span.start()), 0), 1);
+		return x * x * (3 - 2 * x);
+	}
+
+	/** How much fog Distant Horizons' shader (3.4.1, fog.frag) puts on distant terrain with the values above, 0 to 1. */
+	public static float far(Span span, float distance) {
+		double x = Math.max((distance - span.start()) / (span.end() - span.start()), 0) * FAR_DENSITY;
+		return (float) Math.min(FAR_THICKNESS - FAR_THICKNESS / Math.exp(x * x), 1);
+	}
+
 	/** Vanilla's thick fog, which the Nether has: full at half the render distance, at most at 96 blocks. */
 	public static float vanillaEnd(float renderDistance) {
 		return Math.min(renderDistance, 192.0F) * 0.5F;

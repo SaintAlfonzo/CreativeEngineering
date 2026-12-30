@@ -63,8 +63,17 @@ def every_cut_is_swapped():
 	bad = [o for o in want if o not in cut and not o.startswith('creativedelight:')]
 	check('each is in the list its mixin reads', not bad, str(bad[:5]))
 	keep = re.compile(r'driftwood|treated_wood|padded|^create_dd:(raw_)?rubber(_block)?$|^myrtrees:')
-	bad = [o for o in want if keep.search(o)]
+	bad = [o for o in want if keep.search(o) and not o.startswith('everycomp:lc/')]
 	check('rubber items, driftwood, treated wood and Myrtrees rubberwood stay', not bad, str(bad))
+	woods = 'oak|spruce|birch|jungle|acacia|dark_oak|mangrove|crimson|warped'
+	kind = re.compile(r'(?:auction_stand|bookshelf_trader|card_display|shelf_2x2|shelf)_(.+)$')
+	left = []
+	for mod in ('lightmanscurrency', 'everycomp'):
+		for rid in G.dumped_ids(mod) or ():
+			m = kind.match(rid.split(':', 1)[1].split('/')[-1]) if mod == 'lightmanscurrency' or ':lc/' in rid else None
+			if m and rid not in cut and not (mod == 'lightmanscurrency' and re.match(rf'(?:{woods})(?:_[a-z_]+)?$', m.group(1))):
+				left.append(rid)
+	check("Lightman's Currency keeps the nine vanilla woods only (B160)", not left, str(left[:5]))
 	entities = json.loads(read(G.OUT_SWAPS))['block_entities']
 	olds = [o for v in entities.values() for o in v]
 	check('no block entity type is listed twice or on both sides', len(olds) == len(set(olds)) and not set(olds) & set(entities))
@@ -74,7 +83,7 @@ def dict_keys():
 	"""Every `i.<key>` / `item.<key>` a script reads that no dict file assigns, limited to keys a cut wood had."""
 	gone = re.compile(r"\b(?:i|item|global\.item)\.((?:smoked_(?!ham|salmon|dragon|bat|pork|bacon)|cdd_(?:stripped_)?(?:rubber|spirit|smoked)_|t_smokable_|t_unsmoked_|"
 					  r"track_(?:incomplete_)?create_dd_|create_dd_\w+_bark|(?:hanging_sign|sign_post|item_shelf)_(?:river|rubber|spirit|smoked)|"
-					  r"(?:auction_stand|bookshelf_trader|shelf_2x2|shelf)_(?:twisted|cherry)\b|(?:river|rubber|spirit|smoked|dreamwood|livingwood|bamboo)_board\b|"
+					  r"(?:auction_stand|bookshelf_trader|shelf_2x2|shelf)_(?:twisted|cherry)\b|(?:auction_stand|bookshelf_trader|card_display|shelf_2x2|shelf)_quark_|(?:river|rubber|spirit|smoked|dreamwood|livingwood|bamboo)_board\b|"
 					  r"upgrade_aquatic_river_bark)\w*)|\bglobal\.(removedWoodTracks)\b")
 	defined = set(re.findall(r'^\s*i\.([\w$]+)\s*=', read(DICTS / 'item_dict.js'), re.M))
 	trees = [ROOT / s for s in SCRIPTS] + sorted(ROOT.glob('development/**/src/main/resources/kubejs_startup'))
