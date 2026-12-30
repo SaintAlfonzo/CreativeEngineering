@@ -295,14 +295,15 @@ with tempfile.TemporaryDirectory() as t:
 	shutil.copyfile(amp.launcher_jar(home), os.path.join(server, 'updater', 'launcher.jar'))
 	for name, path in amp.launcher_libs(home).items():
 		shutil.copyfile(path, os.path.join(server, 'updater', 'lib', name))
-	subprocess.run(['javac', '-proc:none', '-d', classes, os.path.join(TOOLS, 'server_launcher', 'test', 'FakeGame.java')], check=True)
+	subprocess.run(['javac', '-proc:none', '-cp', amp.classpath(home), '-d', classes, os.path.join(TOOLS, 'server_launcher', 'test', 'FakeGame.java'),
+					amp.LAUNCHER_LINK], check=True)
 	web = http.server.ThreadingHTTPServer(('127.0.0.1', 0), functools.partial(http.server.SimpleHTTPRequestHandler, directory=serve))
 	threading.Thread(target=web.serve_forever, daemon=True).start()
 	with open(os.path.join(server, 'updater', 'settings.properties'), 'w') as f:
 		f.write(f'site=http://127.0.0.1:{web.server_port}\nfingerprint={fingerprint}\nwarn=1s\nupdate.check=\n')
 	with open(os.path.join(server, 'automodpack', 'server.toml'), 'w') as f:
 		f.write(f'advertised-host = "127.0.0.1/v/{pp.versions(serve)[2]["folder"]}"\n')
-	run = subprocess.Popen(['java', '-jar', 'updater/launcher.jar', 'java', '-cp', classes, 'FakeGame'], cwd=server, text=True,
+	run = subprocess.Popen(['java', '-jar', 'updater/launcher.jar', 'java', '-cp', os.pathsep.join([classes, amp.classpath(home)]), 'FakeGame'], cwd=server, text=True,
 						   stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
 	threading.Timer(40, run.kill).start()
 	run.stdin.write('serverpack check\n')

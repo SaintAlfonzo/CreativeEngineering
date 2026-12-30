@@ -186,23 +186,30 @@ Modrinth or CurseForge download address, or is marked as put in by hand (`browse
 - Exit codes: 0 stopped by a command, 3 gave up, 1 could not start.
 - A file an admin edited (`config/`, `defaultconfigs/`, the world's `serverconfig/`) is replaced only when the pack
   changed it. `LaunchServer` keeps its memory and Java path lines.
-- A crash is a crash line in the console, a new crash report, or a game that ended without being told to.
+- A crash is a crash line in the console, a new crash report, or a game that ended without being told to. Only the start
+  of a console message counts, so players cannot fake one with chat or `/me`.
 
 **New server** ([build_server_setup.py](../tools/build_server_setup.py) `--home <publishing folder>`): writes a folder with
 `setup.sh`, `setup.ps1`, a readme and an archive: Forge, the launcher, its settings, AutoModpack's `server.toml` and the
 mods no program may download. The setup runs `launcher.jar --install`, which fetches the newest signed version. It
 needs internet and Java 17 or 21. `ce2-server.service` in the new folder runs it as a system service.
 
-**For part C (Creative Common).** The game and the launcher talk through files in `updater/`:
+**Part C (Creative Common)** is written but not in the mod yet: a test run (r1229) rebuilds jars until
+[RUNNER.md](testing/RUNNER.md) says idle. Then: move `tools/server_launcher/creative_common/com/` into
+`development/creativeCommon/src/main/java/`, `git apply tools/server_launcher/creative_common/wiring.patch`, delete
+the folder, point `LAUNCHER_LINK` in `tools/player_pack/amp.py` at the new place, build. `/serverpack` takes the console's words, permission level 4.
+
+The game and the launcher talk through files in `updater/`:
 
 | File | Written by | Meaning |
 |---|---|---|
 | `request.json` | game | `{"command", "by"}`: a `serverpack` command from chat; written under another name and renamed |
-| `status.json` | launcher | `number, message, installed, phase`; a new number is a new message for admins |
-| `closed` | launcher | While it exists, joins are refused; its text is the reason |
+| `status.json` | launcher | `installed`, `phase` and the last 20 `messages` (`at` in milliseconds, `text`) for admins |
+| `closed` | launcher | While it exists, joins are refused at the first login packet, before AutoModpack hands out the new version |
 | `heartbeat` | game | Touched from the main thread every few seconds; too old means the game hangs |
 
-Until part C exists: commands work in the console only, joins stay open during the 2-minute check, and a hang is noticed
+The launcher starts the game with the environment variable `CE_SERVER_LAUNCHER`, so a game started without it does not wait
+for answers. Until part C exists: commands work in the console only, joins stay open during the 2-minute check, and a hang is noticed
 only by the watchdog.
 
 **Tests without the game:** `bash tools/test_server_launcher.sh` (a stand-in game that crashes, hangs and ends on

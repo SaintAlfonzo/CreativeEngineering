@@ -21,6 +21,8 @@ import java.util.stream.Stream;
 /** One run of the game: its console, and what can be told from outside about how it is doing. */
 final class Game {
 	private static final Pattern READY = Pattern.compile("Done \\([\\d.,]+s\\)! For help");
+	private static final Pattern STOPPING = Pattern.compile("(\\[[^\\]]+: )?Stopping the server\\]?");
+	private static final Pattern COLORS = Pattern.compile("\u001B\\[[\\d;]*m");
 	private static final Duration LINGER = Duration.ofSeconds(Integer.getInteger("launcher.linger", 60));
 
 	private final Path server;
@@ -38,7 +40,9 @@ final class Game {
 	Game(Path server, List<String> command) throws IOException {
 		this.server = server;
 		oldReports = crashReports();
-		process = new ProcessBuilder(command).directory(server.toFile()).redirectErrorStream(true).start();
+		ProcessBuilder start = new ProcessBuilder(command).directory(server.toFile()).redirectErrorStream(true);
+		start.environment().put("CE_SERVER_LAUNCHER", "1");      // tells Creative Common that commands have a reader
+		process = start.start();
 		reader = new Thread(this::read, "game output");
 		reader.setDaemon(true);
 		reader.start();
@@ -48,14 +52,17 @@ final class Game {
 		try (BufferedReader in = new BufferedReader(new InputStreamReader(process.getInputStream(), Charset.defaultCharset()))) {
 			for (String line; (line = in.readLine()) != null;) {
 				System.out.println(line);
-				// Chat is logged as "<name> text": players must not be able to fake these lines.
-				if (line.contains("]: <") || line.contains("] <")) continue;
-				if (readyAt == 0 && READY.matcher(line).find()) readyAt = System.nanoTime();
-				if (line.contains("Stopping the server")) stoppedByCommand = true;
-				if (line.contains("This crash report has been saved to")) crashLine = true;
-				if (line.contains("joined the game")) someoneJoined = true;
-				if (line.contains("players online")) answeredAt = System.nanoTime();
-				if (endingAt == 0 && (crashLine || line.contains("All dimensions are saved"))) endingAt = System.nanoTime();
+				// Only how a message begins counts: chat, /me and item names carry players' words, but never at the start.
+				line = COLORS.matcher(line).replaceAll("");
+				int start = line.indexOf("]: ");
+				if (start < 0) continue;
+				String text = line.substring(start + 3);
+				if (readyAt == 0 && READY.matcher(text).lookingAt()) readyAt = System.nanoTime();
+				if (STOPPING.matcher(text).matches()) stoppedByCommand = true;
+				if (text.startsWith("This crash report has been saved to")) crashLine = true;
+				if (text.endsWith(" joined the game")) someoneJoined = true;
+				if (text.startsWith("There are ") && text.contains("players online")) answeredAt = System.nanoTime();
+				if (endingAt == 0 && (crashLine || text.startsWith("ThreadedAnvilChunkStorage: All dimensions are saved"))) endingAt = System.nanoTime();
 			}
 		} catch (IOException ignored) {
 			// the game ended
@@ -102,7 +109,7 @@ final class Game {
 
 	/** Creative Common touches updater/heartbeat every few seconds from the game's main thread. */
 	boolean hanging(Duration limit) {
-		if (readyAt == 0 || stopRequested) return false;
+		if (readyAt == 0 || stopRequested || stoppedByCommand) return false;      // saving may take long
 		try {
 			FileTime beat = Files.getLastModifiedTime(server.resolve("updater/heartbeat"));
 			return beat.toMillis() > startedAt && System.currentTimeMillis() - beat.toMillis() > limit.toMillis();

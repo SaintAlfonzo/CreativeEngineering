@@ -376,6 +376,28 @@ def hangs(c):
 	c.stop()
 
 
+def in_game(c):
+	"""Commands from chat, answers to the admins, joins and the sign of life, with the class the game uses."""
+	linked = {**ONE, 'mods/behave.txt': 'linked'}
+	c.set_up(c.publish('1.0', linked), linked)
+	c.start()
+	c.sees('[admin joins] nothing (open)')
+	c.type('chat check')
+	c.sees('[admins] up to date')
+	c.type('chat world list')
+	c.sees('[admins] no world is set aside')
+	c.publish('1.1', two(**{'mods/behave.txt': 'linked'}))
+	c.type('chat update now')
+	c.sees('(closed)')
+	c.sees('[joins] open')
+	c.sees('[admins] now running 1.1')
+	c.type('freeze')
+	c.sees('it has not answered for 4 seconds')
+	c.sees('[admin joins]', times=3)
+	c.type('chat stop')
+	c.exits(0)
+
+
 def crash_loop(c):
 	files = {**ONE, 'mods/behave.txt': 'crash-after'}
 	c.set_up(c.publish('1.0', files), files)
@@ -428,7 +450,7 @@ def terminated(c):
 	c.ok('the game was asked to stop', read(c.server, 'world', 'log.txt').endswith('console stop\n'))
 
 
-CASES = [update, new_server, crash_on_start, crash_after_join, refused, by_hand, cut_off, hangs, crash_loop, nothing_runs, schedule, terminated]
+CASES = [update, new_server, crash_on_start, crash_after_join, refused, by_hand, cut_off, hangs, in_game, crash_loop, nothing_runs, schedule, terminated]
 
 
 def run(root, classes, case):
@@ -448,7 +470,7 @@ def main():
 	with tempfile.TemporaryDirectory(prefix='ce-launcher-test-') as root:
 		classes = os.path.join(root, 'classes')
 		subprocess.run(['javac', '-proc:none', '-cp', amp.classpath(HOME), '-d', classes, os.path.join(HERE, 'FakeGame.java'),
-						os.path.join(HERE, 'SignTool.java')], check=True)
+						os.path.join(HERE, 'SignTool.java'), amp.LAUNCHER_LINK], check=True)
 		classes += os.pathsep + amp.classpath(HOME)
 		with concurrent.futures.ThreadPoolExecutor(len(CASES)) as pool:
 			done = list(pool.map(lambda case: run(root, classes, case), wanted))

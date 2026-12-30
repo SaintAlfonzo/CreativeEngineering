@@ -5,6 +5,8 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.StandardOpenOption;
 
+import com.SaintAlfonzo.creativecommon.serverpack.LauncherLink;
+
 /** Stands in for the server: behaves as the "mod" mods/behave.txt says, and prints the console lines the launcher reads. */
 public final class FakeGame {
 	public static void main(String[] args) throws Exception {
@@ -15,14 +17,21 @@ public final class FakeGame {
 		if (mode.equals("hang-start")) Thread.sleep(600_000);
 		Files.writeString(world.resolve("level.dat"), "level");
 		System.out.println("[Server thread/INFO] [minecraft/DedicatedServer]: Done (1.234s)! For help, type \"help\"");
-		// Chat that imitates a crash must not count.
-		System.out.println("[Server thread/INFO] [minecraft/MinecraftServer]: <Bob> This crash report has been saved to: x");
+		// Players' words that imitate a crash or a stop must not count.
+		for (String words : new String[] {"This crash report has been saved to: x", "ThreadedAnvilChunkStorage: All dimensions are saved",
+				"[Bob: Stopping the server]", "]: This crash report has been saved to: x"}) {
+			System.out.println("[Server thread/INFO] [minecraft/MinecraftServer]: <Bob> " + words);
+			System.out.println("[Server thread/INFO] [minecraft/MinecraftServer]: * Bob " + words);
+		}
+		if (mode.equals("linked")) link();
 		if (mode.equals("crash-after")) crashIn(1500);
 		if (mode.equals("crash-later")) crashIn(5000);
 		BufferedReader in = new BufferedReader(new InputStreamReader(System.in));
 		for (String line; (line = in.readLine()) != null;) {
 			note(world, "console " + line);
 			if (line.equals("list") && !mode.equals("deaf")) System.out.println("[Server thread/INFO]: There are 0 of a max of 20 players online: ");
+			if (line.startsWith("chat ")) link.request(line.substring(5), "Bob");
+			if (line.equals("freeze")) frozen = true;
 			if (line.equals("join")) System.out.println("[Server thread/INFO]: Bob joined the game");
 			if (line.equals("stop") || line.equals("ingame-stop")) {
 				if (line.equals("ingame-stop")) System.out.println("[Server thread/INFO]: [Bob: Stopping the server]");
@@ -31,6 +40,33 @@ public final class FakeGame {
 				System.exit(0);
 			}
 		}
+	}
+
+	private static LauncherLink link;
+	private static volatile boolean frozen;
+
+	/** Does what Creative Common does on the main thread, with its own class. */
+	private static void link() {
+		if (!LauncherLink.present()) throw new IllegalStateException("the launcher does not say that it is there");
+		link = new LauncherLink(Path.of(""));
+		link.news();
+		LauncherLink.Message m = link.latest(60_000);
+		System.out.println("[admin joins] " + (m == null ? "nothing" : m.text()) + (link.closed() ? " (closed)" : " (open)"));
+		Thread t = new Thread(() -> {
+			boolean closed = link.closed();
+			while (!frozen) {
+				link.beat();
+				for (LauncherLink.Message n : link.news()) System.out.println("[admins] " + n.text());
+				if (closed != link.closed()) System.out.println("[joins] " + ((closed = link.closed()) ? "closed" : "open"));
+				try {
+					Thread.sleep(100);
+				} catch (InterruptedException e) {
+					return;
+				}
+			}
+		});
+		t.setDaemon(true);
+		t.start();
 	}
 
 	private static void crashIn(long millis) {

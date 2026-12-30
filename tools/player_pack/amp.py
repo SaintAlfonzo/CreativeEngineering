@@ -24,6 +24,8 @@ CLASSPATH = [
 		'netty-transport-classes-epoll', 'netty-transport-native-unix-common')),
 ]
 
+# The game's side of the files it shares with the launcher, run by the tests. Waits here to move into Creative Common.
+LAUNCHER_LINK = os.path.join(ROOT, 'tools/server_launcher/creative_common/com/SaintAlfonzo/creativecommon/serverpack/LauncherLink.java')
 LAUNCHER_LIBS = ('automodpack.jar', 'gson.jar')      # in updater/lib/ on the server
 
 

@@ -24,6 +24,7 @@ import java.util.concurrent.ConcurrentLinkedQueue;
 import java.util.concurrent.TimeUnit;
 import java.util.stream.Stream;
 
+import com.google.gson.JsonArray;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
 
@@ -89,8 +90,8 @@ public final class Launcher {
 	private Job job;
 	private boolean trialAfterRollback;       // the old version was just put back: if it fails too, give up
 	private LocalDateTime lastTick = LocalDateTime.now();
-	private String message = "";
-	private long messageNumber;
+	private final JsonArray messages = new JsonArray();
+	private long messageAt;
 
 	public static void main(String[] args) throws Exception {
 		Path server = Path.of("").toAbsolutePath();
@@ -603,14 +604,17 @@ public final class Launcher {
 	/** For the admins: the log, the console, and updater/status.json for the in-game command. */
 	private void tell(String text) {
 		log(text);
-		message = text;
-		messageNumber++;
+		messageAt = Math.max(messageAt + 1, System.currentTimeMillis());
+		JsonObject m = new JsonObject();
+		m.addProperty("at", messageAt);
+		m.addProperty("text", text);
+		messages.add(m);
+		if (messages.size() > 20) messages.remove(0);
 		try {
 			JsonObject s = new JsonObject();
-			s.addProperty("number", messageNumber);
-			s.addProperty("message", message);
 			s.addProperty("installed", state.installed == null ? "" : state.installed.version);
 			s.addProperty("phase", state.phase.name());
+			s.add("messages", messages);
 			State.write(updater.resolve("status.json"), s);
 		} catch (IOException e) {
 			log("status.json: " + e.getMessage());
