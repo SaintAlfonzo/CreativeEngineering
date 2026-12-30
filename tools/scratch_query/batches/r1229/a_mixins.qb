@@ -1,0 +1,532 @@
+# SPDX-License-Identifier: GPL-3.0-only
+# 1.4.0 leftovers, step 8 (2026-12-29): the new mixins that never ran, first of all rows. World group A (superflat, ground y -61), a NEW
+# world: EDL-33 needs an End where no dragon was killed and comes first. /zeg is dragon_probe.js, which qrun copies in.
+# Section 1: End around 0, 0. Section 2: void air; the End and the Nether at x and z 400 to 511, Overworld x 330000 to 330047.
+# A bot is exempt from void air like the capture player until it has the tag ce_temp_on and is vulnerable. No row has run.
+
+@@section 1
+@@title 1.4.0 leftovers step 4a: a dragon egg after every kill
+@@family server/end/entities
+@@feature ends_delight
+@@phase server
+@@date 2026-12-29
+@@reviewed 2026-12-29
+@@prep difficulty=normal spawn-monsters=true spawn-animals=true spawn-npcs=false
+@@jars creativedelight creativeworldgen creativecommon creativedevtools
+@@sources feature_writeup/todo/leftovers_1_4_0/step4a_results.md
+@@code development/creativeDelight/src/main development/creativeDelight/members
+
+## EDL-33 | Dragon egg after every kill: first dragon, a respawned second with the egg taken, a third with the egg left
+@group A
+@commands a creative bot at the island starts the fight; three dragons die by health 0 (their real death of 200 ticks); the second and third are respawned with four End Crystals through the fight itself; the eggs around the exit portal are counted after each
+@pass one egg on the exit portal after each death, also after the third, whose egg found the old one there; no egg as an item; the second and third dragon leave about 500 experience, never 12000; PreviouslyKilled still true
+@fails DragonEggEachKillMixin (EnderDragon.tickDeath), EndDragonFightFlagMixin. "dragon late" after `crystals`: the respawn did not start, a rig fault: send `zeg crystals near` by hand and run the row again. "dead ... late": the dragon did not die of health 0, a rig fault
+@odds orbs that fall into the void or merge while they are read make xp a little low; 400 to 600 is accepted
+@from feature_writeup/todo/leftovers_1_4_0/step4a_results.md tests Egg, second kill and Egg, not taken; VOID-12 (dragon, crystals and exit portal as always) in part
+pace 0.4
+> gamerule doMobSpawning false
+> execute in minecraft:the_end run forceload add -48 -48 47 47
+sleep 10
+> execute in minecraft:the_end run setblock 12 139 4 minecraft:glass
+> pbot spawn edl33 12.5 140 4.5 minecraft:the_end creative
+waitlog \[starter-kit\] .* kit given to edl33 30
+sleep 1
+> clear edl33
+> effect clear edl33
+> pbot pickup edl33 off
+> zeg await 300
+waitlog \[zeg\] dragon (alive|late) 320
+expect \[zeg\] dragon alive
+sleep 5
+> zeg state k0
+> zeg slay k1
+waitlog \[zeg\] dead k1 90
+> zeg state k1
+expect \[zeg\] state k1 portal=-?\d+,\d+,-?\d+ dragons=0 previously=true eggs=1 egg_items=0
+> zeg take
+expect \[zeg\] take taken=1
+# the bot may have been knocked off its glass
+> execute in minecraft:the_end run tp edl33 12.5 140 4.5
+sleep 2
+> zeg crystals
+sleep 5
+> zeg await 240
+waitlog \[zeg\] dragon (alive|late) 260
+sleep 5
+> zeg slay k2
+waitlog \[zeg\] dead k2 90
+> zeg state k2
+expect \[zeg\] state k2 portal=-?\d+,\d+,-?\d+ dragons=0 previously=true eggs=1 egg_items=0
+expect \[zeg\] dead k2 xp=([45]\d\d|600)\b
+> execute in minecraft:the_end run tp edl33 12.5 140 4.5
+sleep 2
+> zeg crystals
+sleep 5
+> zeg await 240
+waitlog \[zeg\] dragon (alive|late) 260
+sleep 5
+> zeg slay k3
+waitlog \[zeg\] dead k3 90
+> zeg state k3
+expect \[zeg\] state k3 portal=-?\d+,\d+,-?\d+ dragons=0 previously=true eggs=1 egg_items=0
+expect \[zeg\] dead k3 xp=([45]\d\d|600)\b
+reject \[zeg\] (dragon late|dead k\d late)
+bootreject (?i)mixin.*(DragonEggEachKill|EndDragonFightFlag).*(fail|error|could not)
+> pbot remove edl33
+> execute in minecraft:the_end run setblock 12 139 4 minecraft:air
+> execute in minecraft:the_end run forceload remove -48 -48 47 47
+reject (\[cdevtest\] .*(done=0|error=|placed=false)|\[(c3|zpwg9c|zeg)\] (error|no player|unknown)|Unknown (item|block|block type|entity|or incomplete command)|Incorrect argument for command|That position is not loaded|No player was found|no such bot|no such item)
+
+@@section 2
+@@title 1.4.0 leftovers step 5a: void air (void_air.md section 5) and the shrapnel cap
+@@family server/player/gameplay
+@@feature void_air
+@@phase server
+@@date 2026-12-29
+@@reviewed 2026-12-29
+@@prep difficulty=normal spawn-monsters=true spawn-animals=true spawn-npcs=false
+@@jars creativeatmosphere creativecommon creativedevtools
+@@sources feature_writeup/todo/leftovers_1_4_0/step5a_results.md feature_writeup/void_air.md
+@@code development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/voidair
+
+## VOID-01 | Nether roof: 30 seconds of air, then 1 damage every 2 seconds; one block under the roof the air comes back
+@group A
+@family server/nether/player
+@commands a survival bot on the roof at y 128; its air after 10 s, each hit over 45 s, then its air in a room below the roof
+@pass air about 200 of 300 after 10 s; hits of 1 with the source creativeatmosphere.void_air, 40 ticks apart; air 300 again under the roof
+@fails VoidAir.java, VoidRules.java, VoidAirRefillMixin. Air stays 300 for every bot: the tag ce_temp_on or `pbot vulnerable` is missing (rig)
+@from void_air.md VOID-01
+pace 0.4
+> gamerule doMobSpawning false
+> execute in minecraft:the_nether run forceload add 400 400 415 415
+sleep 10
+> execute in minecraft:the_nether run fill 400 127 400 415 127 415 minecraft:bedrock
+> execute in minecraft:the_nether run fill 400 128 400 415 131 415 minecraft:air
+> execute in minecraft:the_nether run fill 400 118 400 415 118 415 minecraft:netherrack
+> execute in minecraft:the_nether run fill 400 119 400 415 122 415 minecraft:air
+> pbot spawn v01 406.5 128 406.5 minecraft:the_nether survival
+waitlog \[starter-kit\] .* kit given to v01 30
+sleep 1
+> clear v01
+> effect clear v01
+> pbot pickup v01 off
+> tag v01 add ce_temp_on
+> pbot vulnerable v01 on
+sleep 10
+> cdevtest player v01
+expect verb=player name=v01 .*y=128\b.*air=(1[4-9]\d|2[0-3]\d)\b
+> cdevtest hurts v01 900
+waitlog verb=hurts end=done 60
+count verb=hurts who=v01 .*source=creativeatmosphere\.void_air amount=1(\.0)?\b >= 8
+reject verb=hurts who=v01 .*source=creativeatmosphere\.void_air amount=(?!1(\.0)?\b)
+look the t= values of the void_air hits: 40 ticks apart
+> execute in minecraft:the_nether run tp v01 406.5 119 406.5
+sleep 6
+> cdevtest player v01
+expect verb=player name=v01 .*y=119\b.*air=300\b
+> pbot remove v01
+> execute in minecraft:the_nether run forceload remove 400 400 415 415
+reject (\[cdevtest\] .*(done=0|error=|placed=false)|\[(c3|zpwg9c|zeg)\] (error|no player|unknown)|Unknown (item|block|block type|entity|or incomplete command)|Incorrect argument for command|That position is not loaded|No player was found|no such bot|no such item)
+
+## VOID-02 | Overworld: air runs down below the world, goes on after the return to the top, and refills after the landing
+@group A
+@commands a survival bot dropped through a hole in the bottom, the hole closed behind it; its place and air read 40 times on the way
+@pass air under 300 below y -64, still going down high over the world, 300 after the landing
+@fails VoidAir.java, VoidRules.java, VoidAirRefillMixin. Air stays 300 for every bot: the tag ce_temp_on or `pbot vulnerable` is missing (rig). No reading over y 100: Forgiving Void did not send it up (rig)
+@from void_air.md VOID-02
+pace 0.4
+> gamerule doMobSpawning false
+> forceload add 330000 31000 330031 31031
+sleep 3
+> fill 330014 -64 31014 330018 -61 31018 minecraft:air
+> setblock 330016 -61 31016 minecraft:glass
+> pbot spawn v02 330016.5 -60 31016.5 minecraft:overworld survival
+waitlog \[starter-kit\] .* kit given to v02 30
+sleep 1
+> clear v02
+> effect clear v02
+> pbot pickup v02 off
+> tag v02 add ce_temp_on
+> pbot vulnerable v02 on
+> effect give v02 minecraft:resistance 120 4 true
+sleep 1
+> setblock 330016 -61 31016 minecraft:air
+sleep 2
+> fill 330014 -61 31014 330018 -61 31018 minecraft:grass_block
+pace 0.2
+repeat 40
+> cdevtest player v02
+end
+pace 0.4
+sleep 6
+> cdevtest player v02
+expect verb=player name=v02 .*y=-(6[5-9]|[7-9]\d|1\d\d)\b.*air=(1\d\d|2\d\d)\b
+expect verb=player name=v02 .*y=[1-9]\d\d\b.*air=(\d|\d\d|1\d\d|2\d\d)\b
+expect verb=player name=v02 .*y=-60\b.*air=300\b
+> pbot remove v02
+> fill 330000 -60 31000 330031 -52 31031 minecraft:air
+> forceload remove 330000 31000 330031 31031
+reject (\[cdevtest\] .*(done=0|error=|placed=false)|\[(c3|zpwg9c|zeg)\] (error|no player|unknown)|Unknown (item|block|block type|entity|or incomplete command)|Incorrect argument for command|That position is not loaded|No player was found|no such bot|no such item)
+
+## VOID-03 | End: 45 seconds of air on an island, then 2 damage every 3 seconds; leaving the End ends it (VOID-11 in part)
+@group A
+@family server/end/player
+@commands a survival bot on a platform in the End; its air after 10 s, each hit over 65 s; then sent to the Overworld with no air left
+@pass air about 230 after 10 s; hits of 2, 60 ticks apart; no hit and air 300 after the arrival
+@fails VoidAir.java, VoidRules.java, VoidAirRefillMixin. Air stays 300 for every bot: the tag ce_temp_on or `pbot vulnerable` is missing (rig)
+@from void_air.md VOID-03, VOID-11 (pearl, gateway and Immersive Portals stay for a player)
+pace 0.4
+> gamerule doMobSpawning false
+> execute in minecraft:the_end run forceload add 400 400 447 447
+sleep 6
+> execute in minecraft:the_end run fill 400 70 400 431 70 431 minecraft:end_stone
+> execute in minecraft:the_end run fill 400 71 400 431 76 431 minecraft:air
+> pbot spawn v03 406.5 71 406.5 minecraft:the_end survival
+waitlog \[starter-kit\] .* kit given to v03 30
+sleep 1
+> clear v03
+> effect clear v03
+> pbot pickup v03 off
+> tag v03 add ce_temp_on
+> pbot vulnerable v03 on
+sleep 10
+> cdevtest player v03
+expect verb=player name=v03 .*air=(1[89]\d|2[0-5]\d)\b
+> cdevtest hurts v03 1300
+waitlog verb=hurts end=done 80
+count verb=hurts who=v03 .*source=creativeatmosphere\.void_air amount=2(\.0)?\b >= 4
+reject verb=hurts who=v03 .*source=creativeatmosphere\.void_air amount=(?!2(\.0)?\b)
+look the t= values of the void_air hits: 60 ticks apart, the first one 60 ticks after the air is gone
+> forceload add 330000 31000 330031 31031
+sleep 3
+> execute in minecraft:overworld run tp v03 330006.5 -60 31006.5
+sleep 3
+> cdevtest hurts v03 160
+waitlog verb=hurts end=done .* n=0\b 20
+> cdevtest player v03
+expect verb=player name=v03 dim=minecraft:overworld .*air=300\b
+> pbot remove v03
+> fill 330000 -60 31000 330031 -52 31031 minecraft:air
+> forceload remove 330000 31000 330031 31031
+> execute in minecraft:the_end run forceload remove 400 400 447 447
+reject (\[cdevtest\] .*(done=0|error=|placed=false)|\[(c3|zpwg9c|zeg)\] (error|no player|unknown)|Unknown (item|block|block type|entity|or incomplete command)|Incorrect argument for command|That position is not loaded|No player was found|no such bot|no such item)
+
+## VOID-04 | End void: no damage above y 0, 4 a hit below it
+@group A
+@family server/end/player
+@commands a bot with 1000 health falls from y 60 beside the platform; health and place read on the way, hits listed
+@pass full health in every reading above y 0; hits of 4 with the source outOfWorld
+@fails [void_air] endVoidY, VoidAir.onPlayerTick. No hit at all: Forgiving Void took it up before y 0, or the fall was slower than the readings
+@from void_air.md VOID-04
+pace 0.4
+> gamerule doMobSpawning false
+> execute in minecraft:the_end run forceload add 400 400 447 447
+sleep 6
+> execute in minecraft:the_end run fill 400 70 400 431 70 431 minecraft:end_stone
+> execute in minecraft:the_end run fill 400 71 400 431 76 431 minecraft:air
+> execute in minecraft:the_end run setblock 440 60 440 minecraft:glass
+> pbot spawn v04 440.5 61 440.5 minecraft:the_end survival
+waitlog \[starter-kit\] .* kit given to v04 30
+sleep 1
+> clear v04
+> effect clear v04
+> pbot pickup v04 off
+> tag v04 add ce_temp_on
+> pbot vulnerable v04 on
+> attribute v04 minecraft:generic.max_health base set 1000
+> effect give v04 minecraft:instant_health 1 8 true
+sleep 2
+> cdevtest player v04
+expect verb=player name=v04 .*y=61\b.*health=1000\b
+> cdevtest hurts v04 200
+> execute in minecraft:the_end run setblock 440 60 440 minecraft:air
+pace 0.15
+repeat 24
+> cdevtest player v04
+end
+pace 0.4
+waitlog verb=hurts end=done 20
+expect verb=hurts who=v04 .*source=outOfWorld amount=4(\.0)?\b
+look the health first drops in a reading with y under 0 (y=-...), never above it
+> execute in minecraft:the_end run tp v04 406.5 71 406.5
+> pbot remove v04
+> execute in minecraft:the_end run forceload remove 400 400 447 447
+reject (\[cdevtest\] .*(done=0|error=|placed=false)|\[(c3|zpwg9c|zeg)\] (error|no player|unknown)|Unknown (item|block|block type|entity|or incomplete command)|Incorrect argument for command|That position is not loaded|No player was found|no such bot|no such item)
+
+## VOID-05 | Create gear in the End: helmet and filled backtank keep the air, one unit a second; one piece alone or an empty tank does not
+@group A
+@family server/end/player
+@commands four bots: both pieces with 900 air, helmet only, backtank only, both with an empty tank; air and tank read after 12 s
+@pass the first keeps 300 and its tank holds about 888; the other three lose air
+@fails VoidAirGear.java
+@odds Create's timer on the screen is VOID-14
+@from void_air.md VOID-05
+pace 0.4
+> gamerule doMobSpawning false
+> execute in minecraft:the_end run forceload add 400 400 447 447
+sleep 6
+> execute in minecraft:the_end run fill 400 70 400 431 70 431 minecraft:end_stone
+> execute in minecraft:the_end run fill 400 71 400 431 76 431 minecraft:air
+> pbot spawn v05a 404.5 71 406.5 minecraft:the_end survival
+waitlog \[starter-kit\] .* kit given to v05a 30
+sleep 1
+> clear v05a
+> effect clear v05a
+> pbot pickup v05a off
+> pbot spawn v05b 408.5 71 406.5 minecraft:the_end survival
+waitlog \[starter-kit\] .* kit given to v05b 30
+sleep 1
+> clear v05b
+> effect clear v05b
+> pbot pickup v05b off
+> pbot spawn v05c 412.5 71 406.5 minecraft:the_end survival
+waitlog \[starter-kit\] .* kit given to v05c 30
+sleep 1
+> clear v05c
+> effect clear v05c
+> pbot pickup v05c off
+> pbot spawn v05d 416.5 71 406.5 minecraft:the_end survival
+waitlog \[starter-kit\] .* kit given to v05d 30
+sleep 1
+> clear v05d
+> effect clear v05d
+> pbot pickup v05d off
+> item replace entity v05a armor.head with create:copper_diving_helmet
+> item replace entity v05a armor.chest with create:copper_backtank{Air:900}
+> item replace entity v05b armor.head with create:copper_diving_helmet
+> item replace entity v05c armor.chest with create:copper_backtank{Air:900}
+> item replace entity v05d armor.head with create:copper_diving_helmet
+> item replace entity v05d armor.chest with create:copper_backtank{Air:0}
+pace 0.1
+> tag v05a add ce_temp_on
+> tag v05b add ce_temp_on
+> tag v05c add ce_temp_on
+> tag v05d add ce_temp_on
+> pbot vulnerable v05a on
+> pbot vulnerable v05b on
+> pbot vulnerable v05c on
+> pbot vulnerable v05d on
+sleep 12
+> cdevtest player v05a
+> cdevtest player v05b
+> cdevtest player v05c
+> cdevtest player v05d
+> data get entity v05a Inventory[{Slot:102b}].tag.Air
+pace 0.4
+expect verb=player name=v05a .*air=300\b
+expect verb=player name=v05b .*air=(1\d\d|2[0-5]\d)\b
+expect verb=player name=v05c .*air=(1\d\d|2[0-5]\d)\b
+expect verb=player name=v05d .*air=(1\d\d|2[0-5]\d)\b
+expect v05a has the following entity data: 8[78]\d
+> pbot remove v05a
+> pbot remove v05b
+> pbot remove v05c
+> pbot remove v05d
+> execute in minecraft:the_end run forceload remove 400 400 447 447
+reject (\[cdevtest\] .*(done=0|error=|placed=false)|\[(c3|zpwg9c|zeg)\] (error|no player|unknown)|Unknown (item|block|block type|entity|or incomplete command)|Incorrect argument for command|That position is not loaded|No player was found|no such bot|no such item)
+
+## VOID-07 | Water Breathing does not help in the End; creative and spectator lose no air (VOID-09)
+@group A
+@family server/end/player
+@commands three bots in the End for 12 s: survival with Water Breathing, creative, spectator
+@pass air under 260 for the first, 300 for the other two
+@fails VoidAir.java, VoidRules.java, VoidAirRefillMixin. Air stays 300 for every bot: the tag ce_temp_on or `pbot vulnerable` is missing (rig)
+@from void_air.md VOID-07, VOID-09
+pace 0.4
+> gamerule doMobSpawning false
+> execute in minecraft:the_end run forceload add 400 400 447 447
+sleep 6
+> execute in minecraft:the_end run fill 400 70 400 431 70 431 minecraft:end_stone
+> execute in minecraft:the_end run fill 400 71 400 431 76 431 minecraft:air
+> pbot spawn v07a 404.5 71 406.5 minecraft:the_end survival
+waitlog \[starter-kit\] .* kit given to v07a 30
+sleep 1
+> clear v07a
+> effect clear v07a
+> pbot pickup v07a off
+> tag v07a add ce_temp_on
+> pbot vulnerable v07a on
+> effect give v07a minecraft:water_breathing 60 0 true
+> pbot spawn v07b 408.5 71 406.5 minecraft:the_end creative
+waitlog \[starter-kit\] .* kit given to v07b 30
+sleep 1
+> clear v07b
+> effect clear v07b
+> pbot pickup v07b off
+> tag v07b add ce_temp_on
+> pbot vulnerable v07b on
+> pbot spawn v07c 412.5 71 406.5 minecraft:the_end creative
+waitlog \[starter-kit\] .* kit given to v07c 30
+sleep 1
+> clear v07c
+> effect clear v07c
+> pbot pickup v07c off
+> tag v07c add ce_temp_on
+> pbot vulnerable v07c on
+> gamemode spectator v07c
+sleep 12
+> cdevtest player v07a
+> cdevtest player v07b
+> cdevtest player v07c
+expect verb=player name=v07a effects=\S*water_breathing
+expect verb=player name=v07a .*air=(-?\d\d?|1\d\d|2[0-5]\d)\b
+expect verb=player name=v07b .*air=300\b.*mode=creative
+expect verb=player name=v07c .*air=300\b.*mode=spectator
+> pbot remove v07a
+> pbot remove v07b
+> pbot remove v07c
+> execute in minecraft:the_end run forceload remove 400 400 447 447
+reject (\[cdevtest\] .*(done=0|error=|placed=false)|\[(c3|zpwg9c|zeg)\] (error|no player|unknown)|Unknown (item|block|block type|entity|or incomplete command)|Incorrect argument for command|That position is not loaded|No player was found|no such bot|no such item)
+
+## VOID-08 | Water in the End: vanilla drowning runs the bar, and out of the water the count goes on from the same air
+@group A
+@family server/end/player
+@commands a bot with its head in a glass tank of water for 6 s, then beside it; its air before, after 3 s and after 3 s more
+@pass the air falls under water and is not refilled on the way out
+@fails VoidAir.drowning, VoidAirRefillMixin
+@odds one bar on the screen: VOID-14
+@from void_air.md VOID-08
+pace 0.4
+> gamerule doMobSpawning false
+> execute in minecraft:the_end run forceload add 400 400 447 447
+sleep 6
+> execute in minecraft:the_end run fill 400 70 400 431 70 431 minecraft:end_stone
+> execute in minecraft:the_end run fill 400 71 400 431 76 431 minecraft:air
+> execute in minecraft:the_end run fill 409 71 409 411 73 411 minecraft:glass
+> execute in minecraft:the_end run fill 410 71 410 410 72 410 minecraft:water
+> pbot spawn v08 404.5 71 406.5 minecraft:the_end survival
+waitlog \[starter-kit\] .* kit given to v08 30
+sleep 1
+> clear v08
+> effect clear v08
+> pbot pickup v08 off
+> tag v08 add ce_temp_on
+> pbot vulnerable v08 on
+> execute in minecraft:the_end run tp v08 410.5 71 410.5
+sleep 6
+> cdevtest player v08
+capture WET verb=player name=v08 .*air=(-?\d+)
+> execute in minecraft:the_end run tp v08 404.5 71 406.5
+sleep 3
+> cdevtest player v08
+capture DRY verb=player name=v08 .*air=(-?\d+)
+expect verb=player name=v08 .*air=\d
+shell echo "in water {WET}, 3 s later beside it {DRY}"; test {WET} -lt 240 && test {DRY} -le {WET}
+> pbot remove v08
+> execute in minecraft:the_end run fill 409 71 409 411 73 411 minecraft:air
+> execute in minecraft:the_end run forceload remove 400 400 447 447
+reject (\[cdevtest\] .*(done=0|error=|placed=false)|\[(c3|zpwg9c|zeg)\] (error|no player|unknown)|Unknown (item|block|block type|entity|or incomplete command)|Incorrect argument for command|That position is not loaded|No player was found|no such bot|no such item)
+
+## VOID-10 | Full air after a login and after a respawn in the End; the death message names the void
+@group A
+@family server/end/player
+@commands a bot with little air logs out and in; then, with 2 health left, it dies of the void and comes back
+@pass air near 300 right after both; "v10 ran out of air in the void" in the log
+@fails VoidAir.freshAir (login, respawn); lang death.attack.creativeatmosphere.void_air
+@from void_air.md VOID-10, VOID-01 (message)
+pace 0.4
+> gamerule doMobSpawning false
+> execute in minecraft:the_end run forceload add 400 400 447 447
+sleep 6
+> execute in minecraft:the_end run fill 400 70 400 431 70 431 minecraft:end_stone
+> execute in minecraft:the_end run fill 400 71 400 431 76 431 minecraft:air
+> pbot spawn v10 406.5 71 406.5 minecraft:the_end survival
+waitlog \[starter-kit\] .* kit given to v10 30
+sleep 1
+> clear v10
+> effect clear v10
+> pbot pickup v10 off
+> tag v10 add ce_temp_on
+> pbot vulnerable v10 on
+sleep 15
+> cdevtest player v10
+capture LOW verb=player name=v10 .*air=(-?\d+)
+> pbot remove v10
+sleep 2
+> pbot spawn v10 406.5 71 406.5 minecraft:the_end survival
+> cdevtest player v10
+capture BACK verb=player name=v10 .*air=(-?\d+)
+> tag v10 add ce_temp_on
+> pbot vulnerable v10 on
+> attribute v10 minecraft:generic.max_health base set 2
+waitlog v10 ran out of air in the void 120
+sleep 1
+> cdevtest player v10
+capture ALIVE verb=player name=v10 .*air=(-?\d+)
+expect verb=player name=v10 .*air=\d
+shell echo "low {LOW}, after login {BACK}, after respawn {ALIVE}"; test {LOW} -lt 240 && test {BACK} -ge 280 && test {ALIVE} -ge 270
+> execute as @e[type=corpse:corpse] run kill @s
+> pbot remove v10
+> execute in minecraft:the_end run forceload remove 400 400 447 447
+reject (\[cdevtest\] .*(done=0|error=|placed=false)|\[(c3|zpwg9c|zeg)\] (error|no player|unknown)|Unknown (item|block|block type|entity|or incomplete command)|Incorrect argument for command|That position is not loaded|No player was found|no such bot|no such item)
+
+## VOID-13 | Void air off by config: no loss of air in the End; on again it counts
+@group A
+@family server/end/player
+@commands `[void_air] enabled` written false and reloaded; a bot in the End for 12 s; the same with true
+@pass air 300 while off, under 260 when on again
+@fails VoidAir.on; the reload (`/cdevreload creativeatmosphere` prints its own line)
+@odds whether another End oxygen rule is back depends on Create: Gravity, which step 5d removes, so this row does not look at it
+@from void_air.md VOID-13
+pace 0.4
+> gamerule doMobSpawning false
+> execute in minecraft:the_end run forceload add 400 400 447 447
+sleep 6
+> execute in minecraft:the_end run fill 400 70 400 431 70 431 minecraft:end_stone
+> execute in minecraft:the_end run fill 400 71 400 431 76 431 minecraft:air
+shell python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeatmosphere-common.toml void_air enabled false
+> cdevreload creativeatmosphere
+sleep 3
+> pbot spawn v13 406.5 71 406.5 minecraft:the_end survival
+waitlog \[starter-kit\] .* kit given to v13 30
+sleep 1
+> clear v13
+> effect clear v13
+> pbot pickup v13 off
+> tag v13 add ce_temp_on
+> pbot vulnerable v13 on
+sleep 12
+> cdevtest player v13
+capture OFF verb=player name=v13 .*air=(-?\d+)
+shell python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeatmosphere-common.toml void_air enabled true
+> cdevreload creativeatmosphere
+sleep 12
+> cdevtest player v13
+capture ON verb=player name=v13 .*air=(-?\d+)
+expect verb=player name=v13 .*air=300\b
+shell echo "off {OFF}, on {ON}"; test {OFF} -eq 300 && test {ON} -lt 260
+> pbot remove v13
+> execute in minecraft:the_end run forceload remove 400 400 447 447
+reject (\[cdevtest\] .*(done=0|error=|placed=false)|\[(c3|zpwg9c|zeg)\] (error|no player|unknown)|Unknown (item|block|block type|entity|or incomplete command)|Incorrect argument for command|That position is not loaded|No player was found|no such bot|no such item)
+
+## TN-15 | Shrapnel cap 64: five TNT going off together fly more than 32 pieces and never more than 64
+@group A
+@family server/jarsets/gameplay
+@feature tnt_shrapnel
+@commands five primed TNT in one tick 20 blocks up; the flying pieces counted 120 times
+@pass every count 64 or fewer, at least one over 32
+@fails [shrapnel] maxNearby (64, in config/creativeatmosphere-common.toml, carried over from creativeelements-common.toml)
+@from feature_writeup/todo/leftovers_1_4_0/step5a_results.md test shrapnel; SQ-TN-12 with the old cap of 32
+@code development/creativeAtmosphere/src/main/java
+> gamerule doMobSpawning false
+> forceload add 330016 30968 330111 31063
+sleep 4
+> summon minecraft:armor_stand 330064.5 -40 31016.5 {NoGravity:1b,Invisible:1b,Tags:["tn15"]}
+> summon minecraft:armor_stand 330074.5 -40 31016.5 {NoGravity:1b,Invisible:1b,Tags:["tn15"]}
+> summon minecraft:armor_stand 330054.5 -40 31016.5 {NoGravity:1b,Invisible:1b,Tags:["tn15"]}
+> summon minecraft:armor_stand 330064.5 -40 31026.5 {NoGravity:1b,Invisible:1b,Tags:["tn15"]}
+> summon minecraft:armor_stand 330064.5 -40 31006.5 {NoGravity:1b,Invisible:1b,Tags:["tn15"]}
+sleep 1
+pace 0
+> execute as @e[type=minecraft:armor_stand,tag=tn15] at @s run summon minecraft:tnt ~ ~ ~ {Fuse:4}
+repeat 120
+> execute if entity @e[type=creativeatmosphere:shrapnel]
+end
+pace 2
+sleep 2
+count Summoned new Primed TNT == 5
+reject Test passed, count: (6[5-9]|[7-9]\d|\d{3,})$
+count Test passed, count: (3[3-9]|[45]\d|6[0-4])$ >= 1
+> kill @e[type=!minecraft:player,x=330016,y=-64,z=30968,dx=95,dy=90,dz=95]
+> forceload remove 330016 30968 330111 31063
+reject (\[cdevtest\] .*(done=0|error=|placed=false)|\[(c3|zpwg9c|zeg)\] (error|no player|unknown)|Unknown (item|block|block type|entity|or incomplete command)|Incorrect argument for command|That position is not loaded|No player was found|no such bot|no such item)

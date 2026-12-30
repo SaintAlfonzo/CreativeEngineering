@@ -1,0 +1,81 @@
+# SPDX-License-Identifier: GPL-3.0-only
+# 1.4.0 leftovers, step 8 (2026-12-29): the BEFORE boot of the old world: Lightman's Currency blocks and traders of the 84 cut
+# ids, the old Mulberry Bread and its can. Old jars (jar_archive/pre_3c/) and the scripts and configs of commit 0cdd02ed5, put into the
+# throwaway server by wood_prep.sh; the live tree is only read. A new world.
+# World group A (superflat, ground y -61), area x 332000 to 332047, z 31000 to 31031. Saved world: perf/runs/r1229/old_world. No row has run.
+
+@@section 1
+@@title 1.4.0 leftovers steps 4a and 5b, before boot: cut Lightman's woods and merged bread saved for o_old_after
+@@family server/jarsets/pack
+@@feature item_merges
+@@phase server
+@@date 2026-12-29
+@@reviewed 2026-12-29
+@@prep NOSWAP=1
+@@prep difficulty=normal spawn-monsters=false spawn-animals=false spawn-npcs=true
+@@prep run bash "$INST/feature_writeup/todo/build_1_4_0/tests_draft/wood_prep.sh" before
+@@jars creativecommon creativedelight creativedevtools
+@@sources feature_writeup/todo/leftovers_1_4_0/step5b_results.md feature_writeup/todo/leftovers_1_4_0/step4a_results.md
+@@code development/creativeCommon/src/main/resources/data/creativecommon/swaps development/creativeDelight/src/main/resources/data/creativedelight/swaps development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/swap
+
+## SWP-37 | Old world, before: ten cut Lightman's blocks, eight of them stocked traders, and a chest with the old bread, its can and an opened can
+@group A
+@commands eight traders with stock, a trade and money, two auction stands and a chest placed by their old ids, read once, the world saved and copied
+@pass every old id stands, seven filled slots, eight traders in the trader data; the copy is in perf/runs/r1229/old_world
+@fails an unknown id: the jars of pre_3c are not in srv/mods (the prep did not run). A trader missing: its NBT was refused (rig, as in wood_world.py)
+@from feature_writeup/todo/leftovers_1_4_0/step5b_results.md test Old Lightman's woods; step4a_results.md tests Mulberry Bread, Old bayberry can
+@absent creativedelight:canned_mulberry_bread everycomp:lc/upgrade_aquatic/auction_stand_driftwood everycomp:lc/upgrade_aquatic/bookshelf_trader_driftwood everycomp:lc/upgrade_aquatic/shelf_2x2_driftwood everycomp:lc/upgrade_aquatic/shelf_driftwood lightmanscurrency:auction_stand_quark_azalea lightmanscurrency:bookshelf_trader_quark_azalea lightmanscurrency:card_display_quark_azalea lightmanscurrency:card_display_quark_azalea_blue lightmanscurrency:card_display_quark_azalea_yellow lightmanscurrency:shelf_2x2_quark_azalea lightmanscurrency:shelf_quark_azalea upgrade_aquatic:mulberry_bread (old ids, written on purpose)
+pace 0.4
+> gamerule doMobSpawning false
+> forceload add 332000 31000 332047 31031
+sleep 3
+> setblock 332003 -60 31004 lightmanscurrency:shelf_quark_azalea{CustomTrader:{Type:"lightmanscurrency:item_trader",TraderBlock:"lightmanscurrency:shelf_quark_azalea",Name:"R1229 trader 0",ItemStorage:[{id:"minecraft:bread",Count:100}],Trades:[{Items:[{id:"minecraft:bread",Count:2b,Slot:0b}],TradeDirection:"SALE",CustomName1:"",CustomName2:"",Price:{type:"lightmanscurrency:coins",Chain:"main",Value:[{Coin:"lightmanscurrency:coin_iron",Amount:2}]}}],StoredMoney:[{type:"lightmanscurrency:coins",Chain:"main",Value:[{Coin:"lightmanscurrency:coin_gold",Amount:3}]}]}}
+> setblock 332007 -60 31004 lightmanscurrency:shelf_2x2_quark_azalea{CustomTrader:{Type:"lightmanscurrency:item_trader",TraderBlock:"lightmanscurrency:shelf_2x2_quark_azalea",Name:"R1229 trader 1",ItemStorage:[{id:"minecraft:bread",Count:101}],Trades:[{Items:[{id:"minecraft:bread",Count:2b,Slot:0b}],TradeDirection:"SALE",CustomName1:"",CustomName2:"",Price:{type:"lightmanscurrency:coins",Chain:"main",Value:[{Coin:"lightmanscurrency:coin_iron",Amount:3}]}}],StoredMoney:[{type:"lightmanscurrency:coins",Chain:"main",Value:[{Coin:"lightmanscurrency:coin_gold",Amount:3}]}]}}
+> setblock 332011 -60 31004 lightmanscurrency:card_display_quark_azalea{CustomTrader:{Type:"lightmanscurrency:item_trader",TraderBlock:"lightmanscurrency:card_display_quark_azalea",Name:"R1229 trader 2",ItemStorage:[{id:"minecraft:bread",Count:102}],Trades:[{Items:[{id:"minecraft:bread",Count:2b,Slot:0b}],TradeDirection:"SALE",CustomName1:"",CustomName2:"",Price:{type:"lightmanscurrency:coins",Chain:"main",Value:[{Coin:"lightmanscurrency:coin_iron",Amount:4}]}}],StoredMoney:[{type:"lightmanscurrency:coins",Chain:"main",Value:[{Coin:"lightmanscurrency:coin_gold",Amount:3}]}]}}
+> setblock 332015 -60 31004 lightmanscurrency:card_display_quark_azalea_blue{CustomTrader:{Type:"lightmanscurrency:item_trader",TraderBlock:"lightmanscurrency:card_display_quark_azalea_blue",Name:"R1229 trader 3",ItemStorage:[{id:"minecraft:bread",Count:103}],Trades:[{Items:[{id:"minecraft:bread",Count:2b,Slot:0b}],TradeDirection:"SALE",CustomName1:"",CustomName2:"",Price:{type:"lightmanscurrency:coins",Chain:"main",Value:[{Coin:"lightmanscurrency:coin_iron",Amount:2}]}}],StoredMoney:[{type:"lightmanscurrency:coins",Chain:"main",Value:[{Coin:"lightmanscurrency:coin_gold",Amount:3}]}]}}
+> setblock 332019 -60 31004 lightmanscurrency:bookshelf_trader_quark_azalea{CustomTrader:{Type:"lightmanscurrency:item_trader_book",TraderBlock:"lightmanscurrency:bookshelf_trader_quark_azalea",Name:"R1229 trader 4",ItemStorage:[{id:"minecraft:book",Count:104}],Trades:[{Items:[{id:"minecraft:book",Count:2b,Slot:0b}],TradeDirection:"SALE",CustomName1:"",CustomName2:"",Price:{type:"lightmanscurrency:coins",Chain:"main",Value:[{Coin:"lightmanscurrency:coin_iron",Amount:3}]}}],StoredMoney:[{type:"lightmanscurrency:coins",Chain:"main",Value:[{Coin:"lightmanscurrency:coin_gold",Amount:3}]}]}}
+> setblock 332023 -60 31004 everycomp:lc/upgrade_aquatic/shelf_driftwood{CustomTrader:{Type:"lightmanscurrency:item_trader",TraderBlock:"everycomp:lc/upgrade_aquatic/shelf_driftwood",Name:"R1229 trader 5",ItemStorage:[{id:"minecraft:bread",Count:105}],Trades:[{Items:[{id:"minecraft:bread",Count:2b,Slot:0b}],TradeDirection:"SALE",CustomName1:"",CustomName2:"",Price:{type:"lightmanscurrency:coins",Chain:"main",Value:[{Coin:"lightmanscurrency:coin_iron",Amount:4}]}}],StoredMoney:[{type:"lightmanscurrency:coins",Chain:"main",Value:[{Coin:"lightmanscurrency:coin_gold",Amount:3}]}]}}
+> setblock 332027 -60 31004 everycomp:lc/upgrade_aquatic/shelf_2x2_driftwood{CustomTrader:{Type:"lightmanscurrency:item_trader",TraderBlock:"everycomp:lc/upgrade_aquatic/shelf_2x2_driftwood",Name:"R1229 trader 6",ItemStorage:[{id:"minecraft:bread",Count:106}],Trades:[{Items:[{id:"minecraft:bread",Count:2b,Slot:0b}],TradeDirection:"SALE",CustomName1:"",CustomName2:"",Price:{type:"lightmanscurrency:coins",Chain:"main",Value:[{Coin:"lightmanscurrency:coin_iron",Amount:2}]}}],StoredMoney:[{type:"lightmanscurrency:coins",Chain:"main",Value:[{Coin:"lightmanscurrency:coin_gold",Amount:3}]}]}}
+> setblock 332031 -60 31004 everycomp:lc/upgrade_aquatic/bookshelf_trader_driftwood{CustomTrader:{Type:"lightmanscurrency:item_trader_book",TraderBlock:"everycomp:lc/upgrade_aquatic/bookshelf_trader_driftwood",Name:"R1229 trader 7",ItemStorage:[{id:"minecraft:book",Count:107}],Trades:[{Items:[{id:"minecraft:book",Count:2b,Slot:0b}],TradeDirection:"SALE",CustomName1:"",CustomName2:"",Price:{type:"lightmanscurrency:coins",Chain:"main",Value:[{Coin:"lightmanscurrency:coin_iron",Amount:3}]}}],StoredMoney:[{type:"lightmanscurrency:coins",Chain:"main",Value:[{Coin:"lightmanscurrency:coin_gold",Amount:3}]}]}}
+> setblock 332003 -60 31010 lightmanscurrency:auction_stand_quark_azalea
+> setblock 332007 -60 31010 everycomp:lc/upgrade_aquatic/auction_stand_driftwood
+> setblock 332003 -60 31016 minecraft:chest{Items:[{Slot:0b,id:"lightmanscurrency:shelf_quark_azalea",Count:5b},{Slot:1b,id:"lightmanscurrency:card_display_quark_azalea_yellow",Count:3b},{Slot:2b,id:"everycomp:lc/upgrade_aquatic/bookshelf_trader_driftwood",Count:2b},{Slot:3b,id:"upgrade_aquatic:mulberry_bread",Count:7b},{Slot:4b,id:"creativedelight:canned_mulberry_bread",Count:4b},{Slot:5b,id:"creativedelight:canned_bayberry_soup",Count:1b,tag:{CanServings:7}},{Slot:6b,id:"minecraft:diamond",Count:3b}]}
+sleep 3
+> cdevtest state 332003 -60 31004
+expect verb=state pos=332003,-60,31004 state="?lightmanscurrency:shelf_quark_azalea\b
+> cdevtest state 332007 -60 31004
+expect verb=state pos=332007,-60,31004 state="?lightmanscurrency:shelf_2x2_quark_azalea\b
+> cdevtest state 332011 -60 31004
+expect verb=state pos=332011,-60,31004 state="?lightmanscurrency:card_display_quark_azalea\b
+> cdevtest state 332015 -60 31004
+expect verb=state pos=332015,-60,31004 state="?lightmanscurrency:card_display_quark_azalea_blue\b
+> cdevtest state 332019 -60 31004
+expect verb=state pos=332019,-60,31004 state="?lightmanscurrency:bookshelf_trader_quark_azalea\b
+> cdevtest state 332023 -60 31004
+expect verb=state pos=332023,-60,31004 state="?everycomp:lc/upgrade_aquatic/shelf_driftwood\b
+> cdevtest state 332027 -60 31004
+expect verb=state pos=332027,-60,31004 state="?everycomp:lc/upgrade_aquatic/shelf_2x2_driftwood\b
+> cdevtest state 332031 -60 31004
+expect verb=state pos=332031,-60,31004 state="?everycomp:lc/upgrade_aquatic/bookshelf_trader_driftwood\b
+> cdevtest state 332003 -60 31010
+expect verb=state pos=332003,-60,31010 state="?lightmanscurrency:auction_stand_quark_azalea\b
+> cdevtest state 332007 -60 31010
+expect verb=state pos=332007,-60,31010 state="?everycomp:lc/upgrade_aquatic/auction_stand_driftwood\b
+> cdevtest inv 332003 -60 31016
+expect verb=inv slot=0 item="?lightmanscurrency:shelf_quark_azalea(\{[^}]*\})?\*5\b
+expect verb=inv slot=1 item="?lightmanscurrency:card_display_quark_azalea_yellow(\{[^}]*\})?\*3\b
+expect verb=inv slot=2 item="?everycomp:lc/upgrade_aquatic/bookshelf_trader_driftwood(\{[^}]*\})?\*2\b
+expect verb=inv slot=3 item="?upgrade_aquatic:mulberry_bread(\{[^}]*\})?\*7\b
+expect verb=inv slot=4 item="?creativedelight:canned_mulberry_bread(\{[^}]*\})?\*4\b
+expect verb=inv slot=5 item=.*creativedelight:canned_bayberry_soup
+expect verb=inv slot=6 item="?minecraft:diamond(\{[^}]*\})?\*3\b
+> cdevtest be 332003 -60 31004
+expect verb=be be=lightmanscurrency:item_trader nbt=.*TraderID:\d+L
+> lcadmin traderdata search R1229 trader
+> save-off
+> save-all flush
+waitlog Saved the game 180
+shell W=$(sed -n s/^level-name=//p server.properties); D="$INST/perf/runs/r1229/old_world"; mkdir -p "$INST/perf/runs/r1229" && rm -rf "$D" && cp -a "$W" "$D" && rm -f "$D/session.lock" && test -d "$D/region" && python3 -I -c "import gzip,sys; b=gzip.open(sys.argv[1]).read(); print(b.count(b'R1229 trader'), b.count(b'quark_azalea')); assert b.count(b'R1229 trader') >= 8" "$D/data/lightmanscurrency_trader_data.dat"
+> save-on
+look the search lists the traders 0 to 7
+reject (\[cdevtest\] .*(done=0|error=|placed=false)|\[(c3|zpwg9c|zeg)\] (error|no player|unknown)|Unknown (item|block|block type|entity|or incomplete command)|Incorrect argument for command|That position is not loaded|No player was found|no such bot|no such item|The target block is not a block entity)

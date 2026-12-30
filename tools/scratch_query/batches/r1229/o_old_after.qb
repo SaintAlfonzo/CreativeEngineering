@@ -1,0 +1,79 @@
+# SPDX-License-Identifier: GPL-3.0-only
+# 1.4.0 leftovers, step 8 (2026-12-29): the AFTER boot of the old world that o_old_before.qb saved, with the installed jars. The
+# prep line copies that world into the level folder, so a rerun starts from the same save.
+# World group A (superflat, ground y -61), area x 332000 to 332047, z 31000 to 31031. Saved world: perf/runs/r1229/old_world. No row has run.
+
+@@section 1
+@@title 1.4.0 leftovers steps 4a and 5b, after boot: the cut woods are oak, the traders keep their goods, the bread is merged
+@@family server/jarsets/pack
+@@feature item_merges
+@@phase server
+@@date 2026-12-29
+@@reviewed 2026-12-29
+@@prep difficulty=normal spawn-monsters=false spawn-animals=false spawn-npcs=true
+@@prep run W=$(sed -n s/^level-name=//p server.properties); S="$INST/perf/runs/r1229/old_world"; [ -d "$S/region" ] || exit 1; rm -rf "./${W:?}" && cp -a "$S" "./$W" && rm -f "./$W/session.lock"
+@@jars creativecommon creativedelight creativedevtools
+@@sources feature_writeup/todo/leftovers_1_4_0/step5b_results.md feature_writeup/todo/leftovers_1_4_0/step4a_results.md
+@@code development/creativeCommon/src/main/resources/data/creativecommon/swaps development/creativeDelight/src/main/resources/data/creativedelight/swaps development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/swap
+
+## SWP-38 | Old world, after: azalea and driftwood shelves, displays, stands and traders are oak and still stocked; the old bread and its can are the merged ones
+@group A
+@commands blocks, chest and trader data read in the world saved by the before boot; one serving drunk from the can that says 7 left
+@pass oak at every place with the same kind and color; counts 5, 3, 2, 7, 4, 1, 3 kept as shelf, yellow display, book trader, Bread with Jam, Canned Bread, juice, diamonds; eight traders with goods, no old id in the trader file; the can has 3 servings after the bite
+@fails mod_block_cuts.json, block_cuts.json, merges_upgrade_aquatic_bread.json, cans.json, the trader rewrite in creativecommon/swap
+@odds the trader id in the file is written when its chunk is saved again: an old id left there with a right block is judged by a second boot
+@from feature_writeup/todo/leftovers_1_4_0/step5b_results.md test Old Lightman's woods (wood-recipes #11); step4a_results.md tests Mulberry Bread, Old bayberry can
+@needs SWP-37
+pace 0.4
+> forceload add 332000 31000 332047 31031
+sleep 6
+> cdevtest state 332003 -60 31004
+expect verb=state pos=332003,-60,31004 state="?lightmanscurrency:shelf_oak\[
+> cdevtest state 332007 -60 31004
+expect verb=state pos=332007,-60,31004 state="?lightmanscurrency:shelf_2x2_oak\[
+> cdevtest state 332011 -60 31004
+expect verb=state pos=332011,-60,31004 state="?lightmanscurrency:card_display_oak\[
+> cdevtest state 332015 -60 31004
+expect verb=state pos=332015,-60,31004 state="?lightmanscurrency:card_display_oak_blue\[
+> cdevtest state 332019 -60 31004
+expect verb=state pos=332019,-60,31004 state="?lightmanscurrency:bookshelf_trader_oak\[
+> cdevtest state 332023 -60 31004
+expect verb=state pos=332023,-60,31004 state="?lightmanscurrency:shelf_oak\[
+> cdevtest state 332027 -60 31004
+expect verb=state pos=332027,-60,31004 state="?lightmanscurrency:shelf_2x2_oak\[
+> cdevtest state 332031 -60 31004
+expect verb=state pos=332031,-60,31004 state="?lightmanscurrency:bookshelf_trader_oak\[
+> cdevtest state 332003 -60 31010
+expect verb=state pos=332003,-60,31010 state="?lightmanscurrency:auction_stand_oak\[
+> cdevtest state 332007 -60 31010
+expect verb=state pos=332007,-60,31010 state="?lightmanscurrency:auction_stand_oak\[
+> cdevtest inv 332003 -60 31016
+expect verb=inv slot=0 item="?lightmanscurrency:shelf_oak(\{[^}]*\})?\*5\b
+expect verb=inv slot=1 item="?lightmanscurrency:card_display_oak_yellow(\{[^}]*\})?\*3\b
+expect verb=inv slot=2 item="?lightmanscurrency:bookshelf_trader_oak(\{[^}]*\})?\*2\b
+expect verb=inv slot=3 item="?fruitsdelight:jelly_bread(\{[^}]*\})?\*7\b
+expect verb=inv slot=4 item="?canned_goods:canned_bread(\{[^}]*\})?\*4\b
+expect verb=inv slot=5 item=.*creativedelight:canned_bayberry_soup
+expect verb=inv slot=6 item="?minecraft:diamond(\{[^}]*\})?\*3\b
+> cdevtest be 332003 -60 31004
+> cdevtest be 332023 -60 31004
+count verb=be be=lightmanscurrency:item_trader nbt=.*TraderID:\d+L == 2
+> lcadmin traderdata search R1229 trader
+look the search lists the traders 0 to 7
+> pbot spawn swp38 332024.5 -60 31020.5 minecraft:overworld survival
+waitlog \[starter-kit\] .* kit given to swp38 30
+sleep 1
+> clear swp38
+> effect clear swp38
+> pbot pickup swp38 off
+> item replace entity swp38 weapon.mainhand from block 332003 -60 31016 container.5
+> pbot eat swp38 main
+waitlog verb=pbot\.useitem bot=swp38 end=finish item=creativedelight:canned_bayberry_soup 20
+> data get entity swp38 SelectedItem
+expect swp38 has the following entity data: (?=.*creativedelight:canned_bayberry_soup)(?=.*CanServings: 3\b)
+> pbot remove swp38
+> save-all flush
+waitlog Saved the game 180
+shell W=$(sed -n s/^level-name=//p server.properties); python3 -I -c "import gzip,sys; b=gzip.open(sys.argv[1]).read(); print(b.count(b'R1229 trader'), b.count(b'quark_azalea'), b.count(b'driftwood')); assert b.count(b'R1229 trader') >= 8 and b'quark_azalea' not in b and b'_driftwood' not in b and b.count(b'minecraft:bread') >= 8" "$W/data/lightmanscurrency_trader_data.dat"
+bootreject (Skipping BlockEntity|Failed to load data for block entity|could not properly load it's custom trader)
+reject (\[cdevtest\] .*(done=0|error=|placed=false)|\[(c3|zpwg9c|zeg)\] (error|no player|unknown)|Unknown (item|block|block type|entity|or incomplete command)|Incorrect argument for command|That position is not loaded|No player was found|no such bot|no such item)

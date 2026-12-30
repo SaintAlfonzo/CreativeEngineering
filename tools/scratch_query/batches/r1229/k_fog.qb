@@ -1,0 +1,94 @@
+# SPDX-License-Identifier: GPL-3.0-only
+# 1.4.0 leftovers, step 8 (2026-12-29): distant Nether fog (step 5b, creative-compat-publish #66), a launch of its own WITH Distant
+# Horizons: README.md, boot C2 (--dh, render distance 8, tweaks_probe.js for /zct). Steps from CQ-CMP-98 of r1228b/k_client.qb, now with
+# netherFarTerrainFog as shipped (on). No row has run.
+
+@@section 1
+@@title 1.4.0 leftovers step 5b: distant Nether fog without a seam (own launch)
+@@family client/world/worldgen
+@@feature creative_compat
+@@phase client
+@@date 2026-12-29
+@@reviewed 2026-12-29
+@@jars creativecompat creativecommon creativedevtools
+@@sources feature_writeup/todo/leftovers_1_4_0/step5b_results.md
+@@code development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/fog development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/compat/DhDimensionView.java
+
+## CMP-107 | Distant Nether fog: no seam between near and distant terrain in five biomes
+@group client
+@client true
+@commands render distance 8, Distant Horizons on; a spectator in each vanilla Nether biome at the spot with the longest free view, one shot each
+@pass the vista lines name the five biomes; LOOK: no seam in color or density
+@fails BiomeFog, DhDimensionView.apply. No distant terrain: Distant Horizons is not in the launch or had no time to build it. free under 60: a closed spot, no FAIL
+@from feature_writeup/todo/leftovers_1_4_0/step5b_results.md test Distant fog (creative-compat-publish #66)
+do [{"screen": "close"}, {"wait": 3}]
+do {"macro": "clean_shot"}
+> gamemode spectator @s
+> gamerule doMobSpawning false
+> effect clear @s
+> execute in minecraft:the_nether positioned 0 70 0 run locate biome minecraft:nether_wastes
+waitlog The nearest minecraft:nether_wastes 300
+capture A The nearest minecraft:nether_wastes is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
+> execute in minecraft:the_nether run tp @s {A1} 70 {A3} 0 0
+do {"wait": "chunks"}
+do {"wait": 200}
+> zct vista *
+waitlog \[zct\] (vista|error) 60
+do {"wait": "chunks"}
+do {"wait": 500}
+shot nether_wastes hide=hud
+expect \[zct\] vista biome=minecraft:nether_wastes free=
+> execute in minecraft:the_nether positioned 0 70 0 run locate biome minecraft:basalt_deltas
+waitlog The nearest minecraft:basalt_deltas 300
+capture B The nearest minecraft:basalt_deltas is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
+> execute in minecraft:the_nether run tp @s {B1} 70 {B3} 0 0
+do {"wait": "chunks"}
+do {"wait": 200}
+> zct vista *
+waitlog \[zct\] (vista|error) 60
+do {"wait": "chunks"}
+do {"wait": 500}
+shot basalt_deltas hide=hud
+expect \[zct\] vista biome=minecraft:basalt_deltas free=
+> execute in minecraft:the_nether positioned 0 70 0 run locate biome minecraft:crimson_forest
+waitlog The nearest minecraft:crimson_forest 300
+capture C The nearest minecraft:crimson_forest is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
+> execute in minecraft:the_nether run tp @s {C1} 70 {C3} 0 0
+do {"wait": "chunks"}
+do {"wait": 200}
+> zct vista *
+waitlog \[zct\] (vista|error) 60
+do {"wait": "chunks"}
+do {"wait": 500}
+shot crimson_forest hide=hud
+expect \[zct\] vista biome=minecraft:crimson_forest free=
+> execute in minecraft:the_nether positioned 0 70 0 run locate biome minecraft:warped_forest
+waitlog The nearest minecraft:warped_forest 300
+capture D The nearest minecraft:warped_forest is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
+> execute in minecraft:the_nether run tp @s {D1} 70 {D3} 0 0
+do {"wait": "chunks"}
+do {"wait": 200}
+> zct vista *
+waitlog \[zct\] (vista|error) 60
+do {"wait": "chunks"}
+do {"wait": 500}
+shot warped_forest hide=hud
+expect \[zct\] vista biome=minecraft:warped_forest free=
+> execute in minecraft:the_nether positioned 0 70 0 run locate biome minecraft:soul_sand_valley
+waitlog The nearest minecraft:soul_sand_valley 300
+capture E The nearest minecraft:soul_sand_valley is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
+> execute in minecraft:the_nether run tp @s {E1} 70 {E3} 0 0
+do {"wait": "chunks"}
+do {"wait": 200}
+> zct vista *
+waitlog \[zct\] (vista|error) 60
+do {"wait": "chunks"}
+do {"wait": 500}
+shot soul_sand_valley hide=hud
+expect \[zct\] vista biome=minecraft:soul_sand_valley free=
+> execute in minecraft:overworld run tp @s 0 121 0 0 0
+do {"wait": "chunks"}
+> gamemode creative @s
+do {"macro": "clean_shot_end"}
+look each biome from 6 to 12 chunks: the near terrain fades into the distant one with no ring, step or change of color where one ends and the other begins; colors as before: wastes dark red, deltas black-gray, crimson orange-red, warped teal, soul sand valley brown
+reject (\[zct\] error|Unknown (item|block|block type|entity|or incomplete command)|Incorrect argument for command|That position is not loaded|No player was found)

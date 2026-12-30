@@ -1,0 +1,325 @@
+# SPDX-License-Identifier: GPL-3.0-only
+# 1.4.0 leftovers, step 8 (2026-12-29): one client joined to its own dedicated server (qrun.py pair). Section 1, the new packet mixin of
+# the creative menu, needs a client launched with that menu on: `--config config/creativecommon-common.toml:creative_menu:disabled=false`
+# (README.md, boot P). Its first row has the id LB-25 of r1228b/f_pair.qb, where a loss was still accepted; now it must keep the food.
+# Platform at y 119, x 99840 to 99855, z 0 to 15; void air in the End at 400 to 415. No row has run.
+
+@@section 1
+@@title 1.4.0 leftovers step 4b: a filled lunchbox in the creative and survival menus on a dedicated server
+@@family client/screens/food
+@@feature lunchboxes
+@@phase client
+@@date 2026-12-29
+@@reviewed 2026-12-29
+@@jars creativedelight creativecommon creativedevtools
+@@sources feature_writeup/todo/leftovers_1_4_0/step4b_results.md
+@@code development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/lunchbox development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/mixin
+
+## LB-25 | A filled lunchbox moved in the creative menu on a dedicated server keeps its food
+@group pair
+@client true
+@commands a box with 2 apples and 1 bread moved one hotbar slot in the creative menu; the server's inventory read before and after
+@pass one box, 2 apples and 1 bread before and after
+@fails the fix of ServerboundSetCreativeModeSlotPacket (LunchboxSync and its packet mixin). InventoryScreen instead of the menu: the launch option is missing (batch fault). Slots 45 to 53 are the hotbar on an item tab
+@from feature_writeup/todo/leftovers_1_4_0/step4b_results.md test LB-25
+@code development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/lunchbox development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/mixin
+srv> op @a
+srv> gamerule randomTickSpeed 0
+srv> gamerule doMobSpawning false
+srv> forceload add 99840 0 99855 15
+sleep 3
+srv> fill 99840 120 0 99855 127 15 minecraft:air
+srv> fill 99840 119 0 99855 119 15 minecraft:grass_block
+srv> clear @a
+srv> gamemode survival @a
+srv> difficulty easy
+srv> tp @a 99848.5 120 4.5 0 -30
+srv> effect clear @a
+srv> execute as @a run solapplepie clear @s
+srv> effect give @a minecraft:saturation 2 20 true
+sleep 4
+do {"wait": "chunks"}
+# a join asks "Save your settings on this server?" on top of everything until it is answered
+sleep 5
+do [{"screen": "close"}, {"wait": 10}]
+do {"fly": false}
+do {"slot": 0}
+srv> setblock 99842 120 12 minecraft:chest{Items:[{Slot:0b,id:"solapplepie:lunchbox",Count:1b,ForgeCaps:{Parent:{Size:9,Items:[{Slot:1,id:"minecraft:apple",Count:2b},{Slot:4,id:"minecraft:bread",Count:1b}]}}}]}
+srv> item replace entity @a weapon.mainhand from block 99842 120 12 container.0
+sleep 2
+srv> say LB25 BEFORE
+srv> execute as @a run data get entity @s Inventory
+srv> gamemode creative @a
+sleep 1
+do [{"screen": "inventory"}, {"wait": 20}, {"screen_info": true, "expect": "CreativeModeInventoryScreen"}]
+shot creative_menu
+do [{"click_slot": 45}, {"wait": 5}, {"click_slot": 46}, {"wait": 10}]
+do [{"screen": "close"}, {"wait": 5}]
+sleep 1
+do {"slot": 1}
+do {"held": true, "expect": "solapplepie:lunchbox"}
+srv> say LB25 AFTER
+srv> execute as @a run data get entity @s Inventory
+sleep 1
+do {"tooltip_text": "held", "expect": "Next: Apple"}
+srv:count has the following entity data: (?=.*solapplepie:lunchbox)(?=.*(id: "minecraft:apple", Count: 2b|Count: 2b, id: "minecraft:apple"))(?=.*(id: "minecraft:bread", Count: 1b|Count: 1b, id: "minecraft:bread")) == 2
+srv:reject has the following entity data: .*solapplepie:lunchbox.*solapplepie:lunchbox
+srv:reject (?i)---- Minecraft Crash Report
+cli:reject (?i)---- Minecraft Crash Report
+srv> clear @a
+srv> effect clear @a
+srv> gamemode creative @a
+srv> gamerule randomTickSpeed 3
+srv> fill 99840 120 0 99855 127 15 minecraft:air
+srv> forceload remove 99840 0 99855 15
+srv:reject (Unknown (item|block|block type|entity|or incomplete command)|Incorrect argument for command|That position is not loaded|No player was found)
+
+## LB-26 | The same with a named, dyed box in random order: food, name, color and order stay
+@group pair
+@client true
+@commands the dressed box moved one hotbar slot in the creative menu
+@pass before and after the server has the food, the name Red Box, color 11546150 and the order random
+@fails the fix of ServerboundSetCreativeModeSlotPacket (LunchboxSync and its packet mixin). InventoryScreen instead of the menu: the launch option is missing (batch fault). Slots 45 to 53 are the hotbar on an item tab
+@from feature_writeup/todo/leftovers_1_4_0/step4b_results.md test LB-25, dressed
+@code development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/lunchbox development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/mixin
+srv> op @a
+srv> gamerule randomTickSpeed 0
+srv> gamerule doMobSpawning false
+srv> forceload add 99840 0 99855 15
+sleep 3
+srv> fill 99840 120 0 99855 127 15 minecraft:air
+srv> fill 99840 119 0 99855 119 15 minecraft:grass_block
+srv> clear @a
+srv> gamemode survival @a
+srv> difficulty easy
+srv> tp @a 99848.5 120 4.5 0 -30
+srv> effect clear @a
+srv> execute as @a run solapplepie clear @s
+srv> effect give @a minecraft:saturation 2 20 true
+sleep 4
+do {"wait": "chunks"}
+# a join asks "Save your settings on this server?" on top of everything until it is answered
+sleep 5
+do [{"screen": "close"}, {"wait": 10}]
+do {"fly": false}
+do {"slot": 0}
+srv> setblock 99842 120 12 minecraft:chest{Items:[{Slot:0b,id:"solapplepie:lunchbox",Count:1b,tag:{CELunchboxOrder:"random",display:{Name:'{"text":"Red Box"}',color:11546150}},ForgeCaps:{Parent:{Size:9,Items:[{Slot:1,id:"minecraft:apple",Count:2b},{Slot:4,id:"minecraft:bread",Count:1b}]}}}]}
+srv> item replace entity @a weapon.mainhand from block 99842 120 12 container.0
+sleep 2
+srv> say LB26 BEFORE
+srv> execute as @a run data get entity @s Inventory
+srv> gamemode creative @a
+sleep 1
+do [{"screen": "inventory"}, {"wait": 20}, {"screen_info": true, "expect": "CreativeModeInventoryScreen"}]
+do [{"click_slot": 45}, {"wait": 5}, {"click_slot": 46}, {"wait": 10}]
+do [{"screen": "close"}, {"wait": 5}]
+sleep 1
+do {"slot": 1}
+do {"held": true, "expect": "solapplepie:lunchbox"}
+srv> say LB26 AFTER
+srv> execute as @a run data get entity @s Inventory
+sleep 1
+do {"tooltip_text": "held", "expect": "Red Box"}
+srv:count has the following entity data: (?=.*solapplepie:lunchbox)(?=.*Red Box)(?=.*color: 11546150\b)(?=.*CELunchboxOrder: "random")(?=.*(id: "minecraft:apple", Count: 2b|Count: 2b, id: "minecraft:apple"))(?=.*(id: "minecraft:bread", Count: 1b|Count: 1b, id: "minecraft:bread")) == 2
+srv:reject has the following entity data: .*solapplepie:lunchbox.*solapplepie:lunchbox
+srv:reject (?i)---- Minecraft Crash Report
+cli:reject (?i)---- Minecraft Crash Report
+srv> clear @a
+srv> effect clear @a
+srv> gamemode creative @a
+srv> gamerule randomTickSpeed 3
+srv> fill 99840 120 0 99855 127 15 minecraft:air
+srv> forceload remove 99840 0 99855 15
+srv:reject (Unknown (item|block|block type|entity|or incomplete command)|Incorrect argument for command|That position is not loaded|No player was found)
+
+## LB-27 | A box copied with the middle button and one dropped from the creative menu each hold the food
+@group pair
+@client true
+@commands middle click on the box, the copy put in the next slot; then the copy picked up and dropped outside the menu
+@pass the server has two boxes with 2 apples and 1 bread each; the dropped one lies there with the same food
+@fails the fix of ServerboundSetCreativeModeSlotPacket (LunchboxSync and its packet mixin). InventoryScreen instead of the menu: the launch option is missing (batch fault). Slots 45 to 53 are the hotbar on an item tab
+@odds a copy is full on purpose: a creative copy of an item copies its contents
+@from feature_writeup/todo/leftovers_1_4_0/step4b_results.md test LB-25, copy
+@code development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/lunchbox development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/mixin
+srv> op @a
+srv> gamerule randomTickSpeed 0
+srv> gamerule doMobSpawning false
+srv> forceload add 99840 0 99855 15
+sleep 3
+srv> fill 99840 120 0 99855 127 15 minecraft:air
+srv> fill 99840 119 0 99855 119 15 minecraft:grass_block
+srv> clear @a
+srv> gamemode survival @a
+srv> difficulty easy
+srv> tp @a 99848.5 120 4.5 0 -30
+srv> effect clear @a
+srv> execute as @a run solapplepie clear @s
+srv> effect give @a minecraft:saturation 2 20 true
+sleep 4
+do {"wait": "chunks"}
+# a join asks "Save your settings on this server?" on top of everything until it is answered
+sleep 5
+do [{"screen": "close"}, {"wait": 10}]
+do {"fly": false}
+do {"slot": 0}
+srv> kill @e[type=minecraft:item]
+srv> setblock 99842 120 12 minecraft:chest{Items:[{Slot:0b,id:"solapplepie:lunchbox",Count:1b,ForgeCaps:{Parent:{Size:9,Items:[{Slot:1,id:"minecraft:apple",Count:2b},{Slot:4,id:"minecraft:bread",Count:1b}]}}}]}
+srv> item replace entity @a weapon.mainhand from block 99842 120 12 container.0
+sleep 2
+srv> gamemode creative @a
+sleep 1
+do [{"screen": "inventory"}, {"wait": 20}, {"screen_info": true, "expect": "CreativeModeInventoryScreen"}]
+do [{"click_slot": 45, "button": 2}, {"wait": 5}, {"click_slot": 47}, {"wait": 10}]
+srv> say LB27 COPIED
+srv> execute as @a run data get entity @s Inventory
+shot copied
+do [{"click_slot": 47}, {"wait": 5}, {"click": {"x": 4, "y": 4}}, {"wait": 20}]
+do [{"screen": "close"}, {"wait": 5}]
+sleep 1
+srv> execute as @e[type=minecraft:item,limit=1] run data get entity @s Item
+sleep 1
+srv:expect has the following entity data: \[.*(solapplepie:lunchbox.*minecraft:apple.*solapplepie:lunchbox.*minecraft:apple|minecraft:apple.*solapplepie:lunchbox.*minecraft:apple.*solapplepie:lunchbox)
+srv:expect has the following entity data: \{(?=.*solapplepie:lunchbox)(?=.*(id: "minecraft:apple", Count: 2b|Count: 2b, id: "minecraft:apple"))(?=.*(id: "minecraft:bread", Count: 1b|Count: 1b, id: "minecraft:bread"))
+look the Inventory line after LB27 COPIED: two boxes, 2 apples and 1 bread in each
+srv> kill @e[type=minecraft:item]
+srv:reject (?i)---- Minecraft Crash Report
+cli:reject (?i)---- Minecraft Crash Report
+srv> clear @a
+srv> effect clear @a
+srv> gamemode creative @a
+srv> gamerule randomTickSpeed 3
+srv> fill 99840 120 0 99855 127 15 minecraft:air
+srv> forceload remove 99840 0 99855 15
+srv:reject (Unknown (item|block|block type|entity|or incomplete command)|Incorrect argument for command|That position is not loaded|No player was found)
+
+## LB-28 | Survival: a filled box moved in the inventory and through a chest is unchanged and never doubled
+@group pair
+@client true
+@commands the box moved from hotbar slot 1 to 2 in the inventory, then into a chest and back out
+@pass the food is the same after each step, one box in all
+@fails LunchboxSync
+@from feature_writeup/todo/leftovers_1_4_0/step4b_results.md test Survival
+@code development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/lunchbox development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/mixin
+srv> op @a
+srv> gamerule randomTickSpeed 0
+srv> gamerule doMobSpawning false
+srv> forceload add 99840 0 99855 15
+sleep 3
+srv> fill 99840 120 0 99855 127 15 minecraft:air
+srv> fill 99840 119 0 99855 119 15 minecraft:grass_block
+srv> clear @a
+srv> gamemode survival @a
+srv> difficulty easy
+srv> tp @a 99848.5 120 4.5 0 -30
+srv> effect clear @a
+srv> execute as @a run solapplepie clear @s
+srv> effect give @a minecraft:saturation 2 20 true
+sleep 4
+do {"wait": "chunks"}
+# a join asks "Save your settings on this server?" on top of everything until it is answered
+sleep 5
+do [{"screen": "close"}, {"wait": 10}]
+do {"fly": false}
+do {"slot": 0}
+srv> setblock 99842 120 12 minecraft:chest{Items:[{Slot:0b,id:"solapplepie:lunchbox",Count:1b,ForgeCaps:{Parent:{Size:9,Items:[{Slot:1,id:"minecraft:apple",Count:2b},{Slot:4,id:"minecraft:bread",Count:1b}]}}}]}
+srv> item replace entity @a weapon.mainhand from block 99842 120 12 container.0
+sleep 2
+srv> setblock 99848 120 7 minecraft:chest
+srv> say LB28 BEFORE
+srv> execute as @a run data get entity @s Inventory
+do [{"screen": "inventory"}, {"wait": 10}, {"screen_info": true, "expect": "InventoryScreen"}, {"click_slot": 36}, {"wait": 5}, {"click_slot": 37}, {"wait": 5}]
+do [{"screen": "close"}, {"wait": 5}]
+sleep 1
+srv> say LB28 MOVED
+srv> execute as @a run data get entity @s Inventory
+do [{"look": {"from": "99848.5 121.65 4.5", "at": "99848.5 120.5 7.5"}}, {"wait": 10}, {"use": "block"}, {"wait": "screen:ContainerScreen"}, {"wait": 5}, {"click_slot": 55}, {"wait": 5}, {"click_slot": 0}, {"wait": 10}]
+srv> say LB28 IN THE CHEST
+srv> data get block 99848 120 7 Items
+do [{"click_slot": 0}, {"wait": 5}, {"click_slot": 54}, {"wait": 10}]
+do [{"screen": "close"}, {"wait": 5}]
+sleep 1
+srv> say LB28 BACK
+srv> execute as @a run data get entity @s Inventory
+srv> data get block 99848 120 7 Items
+sleep 1
+srv:count has the following entity data: (?=.*solapplepie:lunchbox)(?=.*(id: "minecraft:apple", Count: 2b|Count: 2b, id: "minecraft:apple"))(?=.*(id: "minecraft:bread", Count: 1b|Count: 1b, id: "minecraft:bread")) == 3
+srv:expect 99848, 120, 7 has the following block data: (?=.*solapplepie:lunchbox)(?=.*(id: "minecraft:apple", Count: 2b|Count: 2b, id: "minecraft:apple"))(?=.*(id: "minecraft:bread", Count: 1b|Count: 1b, id: "minecraft:bread"))
+srv:expect 99848, 120, 7 has the following block data: \[\]
+srv:reject has the following entity data: .*solapplepie:lunchbox.*solapplepie:lunchbox
+srv:reject (?i)---- Minecraft Crash Report
+cli:reject (?i)---- Minecraft Crash Report
+srv> clear @a
+srv> effect clear @a
+srv> gamemode creative @a
+srv> gamerule randomTickSpeed 3
+srv> fill 99840 120 0 99855 127 15 minecraft:air
+srv> forceload remove 99840 0 99855 15
+srv:reject (Unknown (item|block|block type|entity|or incomplete command)|Incorrect argument for command|That position is not loaded|No player was found)
+
+@@section 2
+@@title 1.4.0 leftovers step 5a: void bubbles sent by a dedicated server
+@@family client/screens/gameplay
+@@feature void_air
+@@phase client
+@@date 2026-12-29
+@@reviewed 2026-12-29
+@@jars creativeatmosphere creativecommon creativedevtools
+@@sources feature_writeup/todo/leftovers_1_4_0/step5a_results.md
+@@code development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/voidair
+
+## VOID-15 | Void bubbles on a dedicated server: they show in the End and are gone after leaving it
+@group pair
+@client true
+@commands a survival player in the End of a dedicated server, one shot after 20 s, one back in the Overworld
+@pass air under 260 on the server; LOOK: void bubbles in the End, none after it
+@fails VoidAirSync (the state packet)
+@from void_air.md VOID-01, VOID-03 on a dedicated server
+srv> op @a
+srv> gamerule randomTickSpeed 0
+srv> gamerule doMobSpawning false
+srv> forceload add 99840 0 99855 15
+sleep 3
+srv> fill 99840 120 0 99855 127 15 minecraft:air
+srv> fill 99840 119 0 99855 119 15 minecraft:grass_block
+srv> clear @a
+srv> gamemode survival @a
+srv> difficulty easy
+srv> tp @a 99848.5 120 4.5 0 -30
+srv> effect clear @a
+srv> execute as @a run solapplepie clear @s
+srv> effect give @a minecraft:saturation 2 20 true
+sleep 4
+do {"wait": "chunks"}
+# a join asks "Save your settings on this server?" on top of everything until it is answered
+sleep 5
+do [{"screen": "close"}, {"wait": 10}]
+do {"fly": false}
+do {"slot": 0}
+srv> execute in minecraft:the_end run forceload add 400 400 415 415
+sleep 6
+srv> execute in minecraft:the_end run fill 400 70 400 415 70 415 minecraft:end_stone
+srv> execute in minecraft:the_end run fill 400 71 400 415 78 415 minecraft:air
+srv> tag @a add ce_temp_on
+srv> execute in minecraft:the_end run tp @a 407.5 71 404.5 0 0
+do {"wait": "chunks"}
+sleep 20
+shot end_bubbles hide=hand,crosshair
+srv> execute as @a run data get entity @s Air
+sleep 1
+srv:expect has the following entity data: (-?\d\d?|1\d\d|2[0-5]\d)s
+srv> execute in minecraft:overworld run tp @a 99848.5 120 4.5 0 0
+do {"wait": "chunks"}
+sleep 5
+shot overworld_none hide=hand,crosshair
+srv> tag @a remove ce_temp_on
+srv> execute in minecraft:the_end run forceload remove 400 400 415 415
+look end_bubbles: a row of void bubbles, some gone; overworld_none: no bubbles
+srv:reject (?i)---- Minecraft Crash Report
+cli:reject (?i)---- Minecraft Crash Report
+srv> clear @a
+srv> effect clear @a
+srv> gamemode creative @a
+srv> gamerule randomTickSpeed 3
+srv> fill 99840 120 0 99855 127 15 minecraft:air
+srv> forceload remove 99840 0 99855 15
+srv:reject (Unknown (item|block|block type|entity|or incomplete command)|Incorrect argument for command|That position is not loaded|No player was found)

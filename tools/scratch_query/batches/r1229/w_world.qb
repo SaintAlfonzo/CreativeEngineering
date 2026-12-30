@@ -1,0 +1,164 @@
+# SPDX-License-Identifier: GPL-3.0-only
+# 1.4.0 leftovers, step 8 (2026-12-29): new-world rows of steps 2 and 5c and the lick beside ice. World group B: a NEW normal world, seed
+# 8675309. Run in order: ST-344 reads the starts that the census of ST-214 saved. No probe is used here: the /reload that brings one in
+# would drop Chunky's and other late commands. No row has run.
+
+@@section 1
+@@title 1.4.0 leftovers steps 2 and 5c: underground groups, bunkers, located dungeons
+@@family server/worldgen/structures
+@@feature structure_tuning
+@@phase worldgen
+@@date 2026-12-29
+@@reviewed 2026-12-29
+@@prep difficulty=normal spawn-monsters=false spawn-animals=false spawn-npcs=false level-seed=8675309
+@@jars creativeworldgen creativecommon creativedevtools
+@@sources feature_writeup/todo/leftovers_1_4_0/step2_results.md feature_writeup/todo/leftovers_1_4_0/step5c_results.md feature_writeup/todo/leftovers_1_4_0/underground_rates.md
+@@code development/creativeWorldgen/src/main kubejs/generation_scripts/worldgen kubejs/data/creativeworldgen/kubejs/worldgen
+
+## ST-346 | Structure groups load: 20 groups, 293 ranked structures, the bunker's ground rule
+@group B, fresh world
+@family server/load/worldgen
+@commands the boot log
+@pass the three lines, no warning of the surface rule
+@fails structure_groups.json, structure_overrides.js, StructureBiomeRules.java. 21 groups or another count: a later step changed the file, compare with its results
+@from feature_writeup/todo/leftovers_1_4_0/step2_results.md test Groups load; step5c_results.md L35
+> say ST346 boot log read
+sleep 1
+bootexpect \[structure-tuning\] 20 groups\b
+bootexpect 293 ranked structure\(s\)
+bootexpect \[structure-biome-rules\] surface_min: underground_bunkers:underground_bunker starts under ground at y 100 or higher, under lower dry ground with chance 0\.15
+bootreject \[structure-biome-rules\] surface_min: .*(skipped|not registered)
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found|no such bot|no such item)
+
+## ST-214 | Census of 257 x 257 chunks around 0 0: ancient dungeons and deepslate cabins at the new rates, oak cabins and cave witch huts rarer
+@group B, fresh world
+@commands `/cwglocate census 128 0 0`, `r1229_check.py census`; 14 to 15 minutes
+@pass ancient dungeon 722 to 978 (about 850), deepslate cabin 671 to 909 (about 790), oak cabin 15 to 110, cave witch hut 30 to 180, bunker 5 to 75, 0 false negatives
+@fails structure_groups.json. A false negative: generation and /locate disagree (StructureBiomeRules.surfaceAllows)
+@odds oak cabin and witch hut follow the share of lush caves: a value just outside its range is judged by hand
+@from feature_writeup/todo/leftovers_1_4_0/step2_results.md test Rates (ST-214)
+shell rm -f kubejs/exported/worldgen/locate_census.json
+> cwglocate census 128 0 0
+waitlog \[cwglocate\] census done 2700
+> save-all flush
+waitlog Saved the game 300
+shell python3 "$INST/tools/scratch_query/batches/r1229/r1229_check.py" census first
+bootexpect \[cwglocate\] census done
+look the lines of the shell output: each count beside its range, and the bunker's miss reasons
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found|no such bot|no such item)
+
+## ST-347 | Census of 257 x 257 chunks around 4000 4000: ancient dungeons and deepslate cabins at the new rates, oak cabins and cave witch huts rarer
+@group B, fresh world
+@commands `/cwglocate census 128 4000 4000`, `r1229_check.py census`; 14 to 15 minutes
+@pass ancient dungeon 722 to 978 (about 850), deepslate cabin 671 to 909 (about 790), oak cabin 15 to 110, cave witch hut 30 to 180, bunker 5 to 75, 0 false negatives
+@fails structure_groups.json. A false negative: generation and /locate disagree (StructureBiomeRules.surfaceAllows)
+@odds oak cabin and witch hut follow the share of lush caves: a value just outside its range is judged by hand
+@from feature_writeup/todo/leftovers_1_4_0/step2_results.md test Rates (ST-214)
+shell rm -f kubejs/exported/worldgen/locate_census.json
+> cwglocate census 128 4000 4000
+waitlog \[cwglocate\] census done 2700
+> save-all flush
+waitlog Saved the game 300
+shell python3 "$INST/tools/scratch_query/batches/r1229/r1229_check.py" census second
+bootexpect \[cwglocate\] census done
+look the lines of the shell output: each count beside its range, and the bunker's miss reasons
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found|no such bot|no such item)
+
+## ST-344 | Underground bunkers of both squares: about 3 of 4 under ground at y 100 or higher, the rest under y 63 to 99, none lower
+@group B, fresh world
+@commands `r1229_check.py bunkers` reads every bunker start the two censuses saved, force loads its chunk through the console and reads the real ground over the first piece
+@pass every ground height 60 or more (63 with 3 blocks of slack); 45% or more at y 98 or higher
+@fails `surface_min` in structure_groups.json, StructureBiomeRules.surfaceMin
+@odds the share follows the land: 71% in the widest saved world, 8% in an all-lowland square
+@from feature_writeup/todo/leftovers_1_4_0/step5c_results.md test Bunker (L35)
+@needs ST-214 and ST-347 in the same boot
+shell rm -f r1229_bunkers.json
+shell python3 "$INST/tools/scratch_query/batches/r1229/r1229_check.py" bunkers 0 0 128 --secs 900
+shell python3 "$INST/tools/scratch_query/batches/r1229/r1229_check.py" bunkers 250 250 128 --secs 900
+shell python3 "$INST/tools/scratch_query/batches/r1229/r1229_check.py" bunkers-sum
+> forceload query
+sleep 1
+expect (No force loaded chunks|force loaded chunks? )
+look the list of heights in the shell output
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found|no such bot|no such item)
+
+## ST-345 | /locate finds an underground bunker, and it stands there
+@group B, fresh world
+@commands `/locate structure underground_bunkers:underground_bunker` from 0 0 and from 9000 -9000; the first one's chunk loaded and its start read
+@pass an answer within 120 s both times; the start is saved in that chunk
+@fails LocatePrediction, surfaceAllows
+@from feature_writeup/todo/leftovers_1_4_0/step5c_results.md test Bunker, /locate
+> execute positioned 0 70 0 run locate structure underground_bunkers:underground_bunker
+waitlog The nearest underground_bunkers:underground_bunker is at 125
+capture U The nearest underground_bunkers:underground_bunker is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
+> execute positioned 9000 70 -9000 run locate structure underground_bunkers:underground_bunker
+waitlog The nearest underground_bunkers:underground_bunker is at 125
+> forceload add {U1} {U3}
+sleep 20
+> execute if loaded {U1} 0 {U3} run say ST345 loaded
+waitlog ST345 loaded 30
+> execute positioned {U1} 0 {U3} run locate structure underground_bunkers:underground_bunker
+waitlog The nearest underground_bunkers:underground_bunker is at \[{U1}, 125
+> forceload remove {U1} {U3}
+reject (Could not find a structure|cannot be found)
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found|no such bot|no such item)
+
+## ST-213 | /locate answers for the skeleton dungeon and the bone dungeon
+@group B, fresh world
+@commands `/locate structure` for both from 0 0
+@pass both answer within 120 s
+@fails their start height or group rank
+@from feature_writeup/todo/leftovers_1_4_0/step2_results.md test ST-213
+> execute positioned 0 70 0 run locate structure betterdungeons:skeleton_dungeon
+waitlog The nearest betterdungeons:skeleton_dungeon is at 125
+> execute positioned 0 70 0 run locate structure philipsruins:bone_dungeon
+waitlog The nearest philipsruins:bone_dungeon is at 125
+expect The nearest philipsruins:bone_dungeon is at \[
+reject (Could not find a structure|cannot be found)
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found|no such bot|no such item)
+
+## HNH-109 | A Salt Lick melts no ice, packed ice or snow in a cold biome; a Salt Block at the same place does
+@group B, fresh world
+@family server/blocks/gameplay
+@feature salt
+@commands a platform at y 199 in Snowy Plains, a lick and a Salt Block each with ice, packed ice and snow around it, 500 random ticks a block (far over 5 minutes)
+@pass all four blocks around the lick are left; ice beside the Salt Block is gone
+@fails the lick is back in creativeatmosphere:melting/salt or extraRandomTickBlocks
+@from feature_writeup/todo/leftovers_1_4_0/step4a_results.md test Lick, ice
+@code development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/melting development/creativeDelight/members/hearth/src/main
+> gamerule doMobSpawning false
+> execute positioned 0 70 0 run locate biome minecraft:snowy_plains
+waitlog The nearest minecraft:snowy_plains 300
+capture I The nearest minecraft:snowy_plains is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
+> forceload add {I1} {I3} {I1+31} {I3+15}
+sleep 25
+> weather clear 1000000
+> fill {I1} 199 {I3} {I1+31} 199 {I3+15} minecraft:stone
+> fill {I1} 200 {I3} {I1+31} 203 {I3+15} minecraft:air
+> setblock {I1+5} 200 {I3+7} hearthandharvest:salt_lick
+> setblock {I1+4} 200 {I3+7} minecraft:ice
+> setblock {I1+6} 200 {I3+7} minecraft:packed_ice
+> setblock {I1+5} 200 {I3+6} minecraft:snow_block
+> setblock {I1+5} 200 {I3+8} minecraft:ice
+> setblock {I1+21} 200 {I3+7} salt:salt_block
+> setblock {I1+20} 200 {I3+7} minecraft:ice
+> setblock {I1+22} 200 {I3+7} minecraft:packed_ice
+> setblock {I1+21} 200 {I3+6} minecraft:snow_block
+> setblock {I1+21} 200 {I3+8} minecraft:ice
+> cdevtest randomtick {I1} 200 {I3} {I1+31} 200 {I3+15} 500 nofluids
+sleep 2
+> say HNH109 beside the lick
+> cdevtest count {I1} 200 {I3} {I1+10} 200 {I3+15} minecraft:ice
+> cdevtest count {I1} 200 {I3} {I1+10} 200 {I3+15} minecraft:packed_ice
+> cdevtest count {I1} 200 {I3} {I1+10} 200 {I3+15} minecraft:snow_block
+expect verb=count block=minecraft:ice n=2\b
+expect verb=count block=minecraft:packed_ice n=1\b
+expect verb=count block=minecraft:snow_block n=1\b
+> say HNH109 beside the salt block
+> cdevtest count {I1+16} 200 {I3} {I1+31} 200 {I3+15} minecraft:ice
+look the last count is under 2: a Salt Block, which is still in melting/salt, melted ice at the same place. Still 2: the rig melts nothing here and the lick's lines prove little
+> cdevtest state {I1+5} 200 {I3+7}
+expect verb=state .*state="?hearthandharvest:salt_lick\[layers=3
+> fill {I1} 199 {I3} {I1+31} 203 {I3+15} minecraft:air
+> forceload remove {I1} {I3} {I1+31} {I3+15}
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found|no such bot|no such item)

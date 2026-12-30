@@ -1,0 +1,675 @@
+# SPDX-License-Identifier: GPL-3.0-only
+# 1.4.0 leftovers, step 8 (2026-12-29): client rows of steps 2 to 6a on the shared launch (full pack, void capture world, creative menu
+# disabled as shipped). Item searches only in JEI. Own platforms at y 119, x 102400 to 102800 in steps of 48, z 0 to 15; void air in the
+# End at 400 to 415. Every look is a named screenshot. No row has run.
+
+@@section 1
+@@title 1.4.0 leftovers steps 4a, 4b, 5a, 5b, 5c: tooltips of cans, foods, tools and potions
+@@family client/tooltips/interface
+@@feature tooltips
+@@phase client
+@@date 2026-12-29
+@@reviewed 2026-12-29
+@@jars creativedelight creativecommon creativecompat creativebrewing creativedevtools
+@@sources feature_writeup/todo/leftovers_1_4_0/step4b_results.md feature_writeup/todo/leftovers_1_4_0/step5b_results.md feature_writeup/todo/leftovers_1_4_0/step5a_results.md feature_writeup/todo/leftovers_1_4_0/step3_results.md
+@@code kubejs/assets development/creativeDelight/src/main
+
+## CP-36 | Can tooltips: servings, then effects or what a serving does
+@group client
+@client true
+@feature cans
+@commands tooltip text of 15 cans, five of them shot in JEI
+@pass the texts of step4b_results.md; "a long way" on the golden and gilded chorus can; LOOK: the shots
+@fails the tooltip of CanActs, can_types.js
+@from feature_writeup/todo/leftovers_1_4_0/step4b_results.md test Tooltips; step5c_results.md test Chorus can tooltips
+@code development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/food
+do [{"screen": "close"}, {"wait": 3}]
+do {"macro": "clean_shot"}
+do {"wait": "jei"}
+do {"tooltip_text": "canned_goods:canned_suspicious_stew", "expect": "3 random effects, good or bad", "reject": "(tooltip|creativedelight|item|effect)\\.[a-z_]+\\.[a-z_.]+"}
+do {"tooltip_text": "canned_goods:canned_chorus_fruits", "expect": "Teleports you a short way", "reject": "(tooltip|creativedelight|item|effect)\\.[a-z_]+\\.[a-z_.]+"}
+do {"tooltip_text": "creativedelight:canned_golden_chorus_fruit", "expect": "Teleports you a long way", "reject": "(tooltip|creativedelight|item|effect)\\.[a-z_]+\\.[a-z_.]+"}
+do {"tooltip_text": "creativedelight:canned_enchanted_golden_chorus_fruit", "expect": "Teleports you a long way", "reject": "(tooltip|creativedelight|item|effect)\\.[a-z_]+\\.[a-z_.]+"}
+do {"tooltip_text": "canned_goods:canned_pufferfishs", "expect": "Nausea(?! II)", "reject": "(tooltip|creativedelight|item|effect)\\.[a-z_]+\\.[a-z_.]+"}
+do {"tooltip_text": "canned_goods:canned_golden_apples", "expect": "Regeneration II", "reject": "(tooltip|creativedelight|item|effect)\\.[a-z_]+\\.[a-z_.]+"}
+do {"tooltip_text": "creativedelight:canned_enchanted_golden_apple", "expect": "Regeneration III", "reject": "(tooltip|creativedelight|item|effect)\\.[a-z_]+\\.[a-z_.]+"}
+do {"tooltip_text": "canned_goods:canned_honey_bottles", "expect": "Clears Poison", "reject": "(tooltip|creativedelight|item|effect)\\.[a-z_]+\\.[a-z_.]+"}
+do {"tooltip_text": "creativedelight:canned_powdered_milk", "expect": "Clears all effects", "reject": "(tooltip|creativedelight|item|effect)\\.[a-z_]+\\.[a-z_.]+"}
+do {"tooltip_text": "creativedelight:canned_strawberry", "expect": "Heals 1 hearts?", "reject": "(tooltip|creativedelight|item|effect)\\.[a-z_]+\\.[a-z_.]+"}
+do {"tooltip_text": "creativedelight:canned_white_strawberry", "expect": "Heals 2 hearts", "reject": "(tooltip|creativedelight|item|effect)\\.[a-z_]+\\.[a-z_.]+"}
+do {"tooltip_text": "creativedelight:canned_ancient_fruit", "expect": "Gives 10 experience", "reject": "(tooltip|creativedelight|item|effect)\\.[a-z_]+\\.[a-z_.]+"}
+do {"tooltip_text": "creativedelight:canned_boiled_blue_pickerelweed", "expect": "Gives 5 seconds of air", "reject": "(tooltip|creativedelight|item|effect)\\.[a-z_]+\\.[a-z_.]+"}
+do {"tooltip_text": "creativedelight:canned_miso_with_bamboo_sprouts", "expect": "Comfort", "reject": "(tooltip|creativedelight|item|effect)\\.[a-z_]+\\.[a-z_.]+"}
+do {"tooltip_text": "creativedelight:canned_bayberry_soup", "expect": "Servings: 4 ?/ ?4"}
+do {"tooltip_text": "creativedelight:canned_bayberry_soup", "nbt": "{CanServings:3}", "expect": "Servings: 3 ?/ ?4"}
+> clear @s
+shot can_stew hover=jei:canned_goods:canned_suspicious_stew
+shot can_pufferfish hover=jei:canned_goods:canned_pufferfishs
+shot can_golden_chorus hover=jei:creativedelight:canned_golden_chorus_fruit
+shot can_soup hover=jei:creativedelight:canned_bayberry_soup
+shot can_milk hover=jei:creativedelight:canned_powdered_milk
+do [{"screen": "close"}, {"wait": 3}]
+look each: the line "Servings", then effects with level and time or what the can does; no raw key, no line twice, nothing cut off
+reject (Unknown (item|block|block type|entity|or incomplete command)|Incorrect argument for command|That position is not loaded|No player was found)
+
+## TT-46 | Shank rows: one serving and "x4" on cans, yellow shanks on alcohol
+@group client
+@client true
+@family client/tooltips/food
+@feature tooltips raspberry_pie
+@commands six foods in the hotbar of the survival inventory, each hovered and shot
+@pass LOOK: as the look lines say
+@fails the shank mixins of Creative Delight and Raspberry Pie (step5a_results.md)
+@from feature_writeup/todo/leftovers_1_4_0/step5a_results.md tests alcohol shanks, can row
+@code development/creativeDelight/src/main development/solRaspberryPie/src/main
+do [{"screen": "close"}, {"wait": 3}]
+do {"macro": "clean_shot"}
+do {"wait": "jei"}
+> gamemode survival @s
+> item replace entity @s hotbar.0 with creativedelight:canned_bayberry_soup
+> item replace entity @s hotbar.1 with creativedelight:canned_bayberry_soup{CanServings:2}
+> item replace entity @s hotbar.2 with creativedelight:canned_bayberry_soup{CanServings:1}
+> item replace entity @s hotbar.4 with brewinandchewin:egg_grog
+> item replace entity @s hotbar.5 with brewinandchewin:dread_nog
+> item replace entity @s hotbar.6 with minecraft:bread
+do [{"screen": "inventory"}, {"wait": 10}]
+shot can_full_x4 hover=gui:16,150
+shot can_x2 hover=gui:34,150
+shot can_last hover=gui:52,150
+shot egg_grog hover=gui:88,150
+shot dread_nog hover=gui:106,150
+shot bread hover=gui:124,150
+do [{"screen": "close"}, {"wait": 3}]
+look can_full_x4: the shanks of one serving, then "x4"; can_x2 the same with "x2"; can_last no number; the saturation row beside or under it, nothing overlapped
+look egg_grog and dread_nog: yellow intoxication shanks; bread: plain ones; the saturation icons look the same on all three
+> clear @s
+> gamemode creative @s
+reject (Unknown (item|block|block type|entity|or incomplete command)|Incorrect argument for command|That position is not loaded|No player was found)
+
+## TT-47 | New tooltip lines: straw, knives, chalk, pipes, food types, dragon eggs, Salt Lick
+@group client
+@client true
+@feature tooltips
+@commands tooltip texts read, eight shot in JEI
+@pass every text as drafted, one type line on each food
+@fails the tooltip scripts under kubejs/assets; food_type_tooltip.js. A type read fails when the line carries another color code: read the READ line first
+@from feature_writeup/todo/leftovers_1_4_0/step5b_results.md test Tooltips; step4a_results.md test Tooltips
+@owner the wording is the owner's to mark
+do [{"screen": "close"}, {"wait": 3}]
+do {"macro": "clean_shot"}
+do {"wait": "jei"}
+do {"tooltip_text": "farmersdelight:straw", "expect": "Cut from grass with a knife \\(1 in 5\\), or from ripe wheat, rice or oats \\(always\\)"}
+do {"tooltip_text": "farmersdelight:iron_knife", "expect": "Cuts straw from grass, ripe wheat, rice and oats"}
+do {"tooltip_text": "chalk:red_chalk", "expect": "Use on a block to draw a dot, or an arrow near its edges"}
+do {"tooltip_text": "chalk:white_chalk", "expect": "Sneak and use to pick another symbol"}
+do {"tooltip_text": "prettypipes:pipe", "expect": "Hold a block in the off hand and use the Item Pipe Wrench to cover it"}
+do {"tooltip_text": "prettypipes:wrench", "expect": "Covers a pipe with the block in your off hand"}
+do {"tooltip_text": "prettypipes:wrench", "expect": "Sneak and use to take the cover off, or an uncovered pipe down"}
+do {"tooltip_text": "minecraft:bread", "expect": ": *(\u00a7.)*Baked *(\u00a7.)*$"}
+do {"tooltip_text": "minecraft:apple", "expect": ": *(\u00a7.)*Fruit *(\u00a7.)*$"}
+do {"tooltip_text": "minecraft:carrot", "expect": ": *(\u00a7.)*Raw Vegetable *(\u00a7.)*$"}
+do {"tooltip_text": "minecraft:beef", "expect": ": *(\u00a7.)*Raw Meat *(\u00a7.)*$"}
+do {"tooltip_text": "minecraft:cooked_beef", "expect": ": *(\u00a7.)*Cooked Meat *(\u00a7.)*$"}
+do {"tooltip_text": "minecraft:cod", "expect": ": *(\u00a7.)*Raw Fish *(\u00a7.)*$"}
+do {"tooltip_text": "minecraft:cooked_cod", "expect": ": *(\u00a7.)*Cooked Fish *(\u00a7.)*$"}
+do {"tooltip_text": "minecraft:golden_apple", "expect": ": *(\u00a7.)*Golden Food *(\u00a7.)*$"}
+do {"tooltip_text": "minecraft:mushroom_stew", "expect": ": *(\u00a7.)*Soup *(\u00a7.)*$"}
+do {"tooltip_text": "minecraft:dragon_egg", "expect": "Can be cut with a Nether Star"}
+do {"tooltip_text": "ends_delight:non_hatchable_dragon_egg", "expect": "Can be cut with a Nether Star"}
+do {"tooltip_text": "hearthandharvest:salt_lick", "expect": "Refill: Rock Salt or a Rock Salt Block adds one layer"}
+shot straw hover=jei:farmersdelight:straw
+shot knife hover=jei:farmersdelight:iron_knife
+shot chalk hover=jei:chalk:red_chalk
+shot pipe hover=jei:prettypipes:pipe
+shot wrench hover=jei:prettypipes:wrench
+shot beef_type hover=jei:minecraft:cooked_beef
+shot dragon_egg hover=jei:minecraft:dragon_egg
+shot salt_lick hover=jei:hearthandharvest:salt_lick
+do [{"screen": "close"}, {"wait": 3}]
+look wording, color and place of the new lines: drafts for the owner to mark (step5b_results.md, New texts); one food type line each
+reject (Unknown (item|block|block type|entity|or incomplete command)|Incorrect argument for command|That position is not loaded|No player was found)
+
+## PO-47 | Names and times of the four new potions, all bottle kinds; their JEI brewing pages
+@group client
+@client true
+@family client/tooltips/effects
+@feature potions
+@commands 26 tooltip texts, the JEI uses of the four reagents
+@pass no raw key; 3:00, 8:00, level II 1:30; LOOK: the brewing pages
+@fails creativecommon en_us.json, CommonPotions
+@from feature_writeup/todo/leftovers_1_4_0/step3_results.md tests Names, JEI pages
+@absent creativecommon:water_walker creativecommon:long_water_walker creativecommon:lava_walker creativecommon:long_lava_walker creativecommon:magnet creativecommon:long_magnet creativecommon:strong_magnet creativecommon:experience creativecommon:long_experience creativecommon:strong_experience (new in step 3, not in the registry dump yet)
+@code development/creativeCommon/src/main/resources/assets/creativecommon/lang/en_us.json development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/effect
+do [{"screen": "close"}, {"wait": 3}]
+do {"macro": "clean_shot"}
+do {"wait": "jei"}
+do {"tooltip_text": "minecraft:potion", "nbt": "{Potion:\"creativecommon:water_walker\"}", "expect": "Potion of Water Walker", "reject": "effect\\."}
+do {"tooltip_text": "minecraft:splash_potion", "nbt": "{Potion:\"creativecommon:water_walker\"}", "expect": "Splash Potion of Water Walker", "reject": "effect\\."}
+do {"tooltip_text": "minecraft:lingering_potion", "nbt": "{Potion:\"creativecommon:water_walker\"}", "expect": "Lingering Potion of Water Walker", "reject": "effect\\."}
+do {"tooltip_text": "minecraft:tipped_arrow", "nbt": "{Potion:\"creativecommon:water_walker\"}", "expect": "Arrow of Water Walker", "reject": "effect\\."}
+do {"tooltip_text": "minecraft:potion", "nbt": "{Potion:\"creativecommon:water_walker\"}", "expect": "3:00"}
+do {"tooltip_text": "minecraft:potion", "nbt": "{Potion:\"creativecommon:long_water_walker\"}", "expect": "8:00"}
+do {"tooltip_text": "minecraft:potion", "nbt": "{Potion:\"creativecommon:lava_walker\"}", "expect": "Potion of Lava Walker", "reject": "effect\\."}
+do {"tooltip_text": "minecraft:splash_potion", "nbt": "{Potion:\"creativecommon:lava_walker\"}", "expect": "Splash Potion of Lava Walker", "reject": "effect\\."}
+do {"tooltip_text": "minecraft:lingering_potion", "nbt": "{Potion:\"creativecommon:lava_walker\"}", "expect": "Lingering Potion of Lava Walker", "reject": "effect\\."}
+do {"tooltip_text": "minecraft:tipped_arrow", "nbt": "{Potion:\"creativecommon:lava_walker\"}", "expect": "Arrow of Lava Walker", "reject": "effect\\."}
+do {"tooltip_text": "minecraft:potion", "nbt": "{Potion:\"creativecommon:lava_walker\"}", "expect": "3:00"}
+do {"tooltip_text": "minecraft:potion", "nbt": "{Potion:\"creativecommon:long_lava_walker\"}", "expect": "8:00"}
+do {"tooltip_text": "minecraft:potion", "nbt": "{Potion:\"creativecommon:magnet\"}", "expect": "Potion of Magnet", "reject": "effect\\."}
+do {"tooltip_text": "minecraft:splash_potion", "nbt": "{Potion:\"creativecommon:magnet\"}", "expect": "Splash Potion of Magnet", "reject": "effect\\."}
+do {"tooltip_text": "minecraft:lingering_potion", "nbt": "{Potion:\"creativecommon:magnet\"}", "expect": "Lingering Potion of Magnet", "reject": "effect\\."}
+do {"tooltip_text": "minecraft:tipped_arrow", "nbt": "{Potion:\"creativecommon:magnet\"}", "expect": "Arrow of Magnet", "reject": "effect\\."}
+do {"tooltip_text": "minecraft:potion", "nbt": "{Potion:\"creativecommon:magnet\"}", "expect": "3:00"}
+do {"tooltip_text": "minecraft:potion", "nbt": "{Potion:\"creativecommon:long_magnet\"}", "expect": "8:00"}
+do {"tooltip_text": "minecraft:potion", "nbt": "{Potion:\"creativecommon:strong_magnet\"}", "expect": "II.*1:30"}
+do {"tooltip_text": "minecraft:potion", "nbt": "{Potion:\"creativecommon:experience\"}", "expect": "Potion of Experience", "reject": "effect\\."}
+do {"tooltip_text": "minecraft:splash_potion", "nbt": "{Potion:\"creativecommon:experience\"}", "expect": "Splash Potion of Experience", "reject": "effect\\."}
+do {"tooltip_text": "minecraft:lingering_potion", "nbt": "{Potion:\"creativecommon:experience\"}", "expect": "Lingering Potion of Experience", "reject": "effect\\."}
+do {"tooltip_text": "minecraft:tipped_arrow", "nbt": "{Potion:\"creativecommon:experience\"}", "expect": "Arrow of Experience", "reject": "effect\\."}
+do {"tooltip_text": "minecraft:potion", "nbt": "{Potion:\"creativecommon:experience\"}", "expect": "3:00"}
+do {"tooltip_text": "minecraft:potion", "nbt": "{Potion:\"creativecommon:long_experience\"}", "expect": "8:00"}
+do {"tooltip_text": "minecraft:potion", "nbt": "{Potion:\"creativecommon:strong_experience\"}", "expect": "II.*1:30"}
+do [{"screen": "jei_uses:minecraft:lily_pad"}, {"wait": 5}, {"jei_tab": "minecraft:brewing"}, {"wait": 5}]
+shot brew_lily_pad
+do [{"screen": "jei_uses:minecraft:fermented_spider_eye"}, {"wait": 5}, {"jei_tab": "minecraft:brewing"}, {"wait": 5}]
+shot brew_spider_eye
+do [{"screen": "jei_uses:minecraft:iron_block"}, {"wait": 5}, {"jei_tab": "minecraft:brewing"}, {"wait": 5}]
+shot brew_iron_block
+do [{"screen": "jei_uses:minecraft:experience_bottle"}, {"wait": 5}, {"jei_tab": "minecraft:brewing"}, {"wait": 5}]
+shot brew_exp_bottle
+do [{"screen": "close"}, {"wait": 3}]
+look brew_lily_pad: Awkward -> Water Walker; brew_spider_eye: a page with Water Walker -> Lava Walker (turn pages by hand if it is not the first); brew_iron_block: Thick -> Magnet and Awkward -> Resistance; brew_exp_bottle: Awkward -> Experience
+reject (Unknown (item|block|block type|entity|or incomplete command)|Incorrect argument for command|That position is not loaded|No player was found)
+
+@@section 2
+@@title 1.4.0 leftovers steps 2, 4a, 4b, 6a: the new JEI pages and what JEI lists
+@@family client/jei/interface
+@@feature jei_world_tabs jei_coverage
+@@phase client
+@@date 2026-12-29
+@@reviewed 2026-12-29
+@@jars creativedelight creativecommon creativecompat creativebrewing creativedevtools
+@@sources feature_writeup/todo/leftovers_1_4_0/step6a_results.md feature_writeup/todo/leftovers_1_4_0/step2_results.md feature_writeup/todo/leftovers_1_4_0/step4a_results.md
+@@code kubejs/assets/creativecommon/jei_world
+
+## JW-29 | The six new JEI tabs open: titles, icons, rows
+@group client
+@client true
+@commands each category opened and shot, a second page of the three long ones
+@pass every tab answers with its uid; LOOK: rows complete
+@fails jei_world tab files, the category of Creative Compat
+@from feature_writeup/todo/leftovers_1_4_0/step6a_results.md JW-29
+do [{"screen": "close"}, {"wait": 3}]
+do {"macro": "clean_shot"}
+do {"wait": "jei"}
+do [{"screen": "jei_category:creativecompat:world/hoe_shovel"}, {"wait": 10}, {"jei_tab": "creativecompat:world/hoe_shovel", "expect": "jei_tab creativecompat:world/hoe_shovel page 1/"}, {"wait": 5}]
+shot tab_hoe_shovel
+do [{"screen": "jei_category:creativecompat:world/rich_soil"}, {"wait": 10}, {"jei_tab": "creativecompat:world/rich_soil", "expect": "jei_tab creativecompat:world/rich_soil page 1/"}, {"wait": 5}]
+shot tab_rich_soil
+do [{"screen": "jei_category:creativecompat:world/pouring"}, {"wait": 10}, {"jei_tab": "creativecompat:world/pouring", "expect": "jei_tab creativecompat:world/pouring page 1/"}, {"wait": 5}]
+shot tab_pouring
+do [{"screen": "jei_category:creativecompat:world/harvesting"}, {"wait": 10}, {"jei_tab": "creativecompat:world/harvesting", "expect": "jei_tab creativecompat:world/harvesting page 1/"}, {"wait": 5}]
+shot tab_harvesting
+do [{"screen": "jei_category:creativecompat:world/machine_fuel"}, {"wait": 10}, {"jei_tab": "creativecompat:world/machine_fuel", "expect": "jei_tab creativecompat:world/machine_fuel page 1/"}, {"wait": 5}]
+shot tab_machine_fuel
+do [{"screen": "jei_category:creativecompat:world/reservoirs"}, {"wait": 10}, {"jei_tab": "creativecompat:world/reservoirs", "expect": "jei_tab creativecompat:world/reservoirs page 1/"}, {"wait": 5}]
+shot tab_reservoirs
+do [{"screen": "jei_category:creativecompat:world/hoe_shovel"}, {"wait": 5}, {"jei_tab": "creativecompat:world/hoe_shovel", "page": 2}, {"wait": 5}]
+shot tab_hoe_shovel_p2
+do [{"screen": "jei_category:creativecompat:world/pouring"}, {"wait": 5}, {"jei_tab": "creativecompat:world/pouring", "page": 2}, {"wait": 5}]
+shot tab_pouring_p2
+do [{"screen": "jei_category:creativecompat:world/machine_fuel"}, {"wait": 5}, {"jei_tab": "creativecompat:world/machine_fuel", "page": 2}, {"wait": 5}]
+shot tab_machine_fuel_p2
+do [{"screen": "close"}, {"wait": 3}]
+look titles: Hoe and Shovel Use, Rich Soil, Filling and Pouring, Harvesting by Hand, Fuel, Ammo and Upgrades, Underground Fluids; an icon on each tab, every row drawn, no empty slot, no text cut off
+reject (Unknown (item|block|block type|entity|or incomplete command)|Incorrect argument for command|That position is not loaded|No player was found)
+
+## JW-30 | Uses of the Diesel Generator, Garden Cloche, Matter Cannon and Sprinkler show the fuel tab; their recipe does not
+@group client
+@client true
+@commands uses, then recipes of each
+@pass the fuel tab in uses only; LOOK: the rows are of that machine
+@fails the catalyst or the action slot of machine_fuel. A recipe screen that does not open: the machine has no recipe page, a batch fault
+@from feature_writeup/todo/leftovers_1_4_0/step6a_results.md JW-30
+do [{"screen": "close"}, {"wait": 3}]
+do {"macro": "clean_shot"}
+do {"wait": "jei"}
+do [{"screen": "jei_uses:immersiveengineering:diesel_generator"}, {"wait": 5}, {"jei_tab": "creativecompat:world/machine_fuel"}, {"wait": 5}]
+shot uses_diesel_generator
+do [{"screen": "close"}, {"wait": 3}, {"screen": "jei_recipes:immersiveengineering:diesel_generator"}, {"wait": 5}, {"jei_tab": true, "reject": "world/machine_fuel"}, {"screen": "close"}, {"wait": 3}]
+do [{"screen": "jei_uses:immersiveengineering:cloche"}, {"wait": 5}, {"jei_tab": "creativecompat:world/machine_fuel"}, {"wait": 5}]
+shot uses_cloche
+do [{"screen": "close"}, {"wait": 3}, {"screen": "jei_recipes:immersiveengineering:cloche"}, {"wait": 5}, {"jei_tab": true, "reject": "world/machine_fuel"}, {"screen": "close"}, {"wait": 3}]
+do [{"screen": "jei_uses:ae2:matter_cannon"}, {"wait": 5}, {"jei_tab": "creativecompat:world/machine_fuel"}, {"wait": 5}]
+shot uses_matter_cannon
+do [{"screen": "close"}, {"wait": 3}, {"screen": "jei_recipes:ae2:matter_cannon"}, {"wait": 5}, {"jei_tab": true, "reject": "world/machine_fuel"}, {"screen": "close"}, {"wait": 3}]
+do [{"screen": "jei_uses:sliceanddice:sprinkler"}, {"wait": 5}, {"jei_tab": "creativecompat:world/machine_fuel"}, {"wait": 5}]
+shot uses_sprinkler
+do [{"screen": "close"}, {"wait": 3}, {"screen": "jei_recipes:sliceanddice:sprinkler"}, {"wait": 5}, {"jei_tab": true, "reject": "world/machine_fuel"}, {"screen": "close"}, {"wait": 3}]
+look each uses shot lists that machine's own rows
+reject (Unknown (item|block|block type|entity|or incomplete command)|Incorrect argument for command|That position is not loaded|No player was found)
+
+## JW-31 | Hoe and Shovel Use from a Netherite Hoe and from Tilled End Stone, Dirt Path Slab and the Ash Pile
+@group client
+@client true
+@commands uses of the hoe, recipes of the three
+@pass the tab is there each time; LOOK: the right rows
+@fails jei_world/hoe_shovel
+@from feature_writeup/todo/leftovers_1_4_0/step6a_results.md JW-31
+do [{"screen": "close"}, {"wait": 3}]
+do {"macro": "clean_shot"}
+do {"wait": "jei"}
+do [{"screen": "jei_uses:minecraft:netherite_hoe"}, {"wait": 5}, {"jei_tab": "creativecompat:world/hoe_shovel"}, {"wait": 5}]
+shot uses_netherite_hoe
+do [{"screen": "jei_recipes:endercrop:tilled_end_stone"}, {"wait": 5}, {"jei_tab": "creativecompat:world/hoe_shovel"}, {"wait": 5}]
+shot recipe_tilled_end_stone
+do [{"screen": "jei_recipes:vinery:dirt_path_slab"}, {"wait": 5}, {"jei_tab": "creativecompat:world/hoe_shovel"}, {"wait": 5}]
+shot recipe_dirt_path_slab
+do [{"screen": "jei_recipes:supplementaries:ash"}, {"wait": 5}, {"jei_tab": "creativecompat:world/hoe_shovel"}, {"wait": 5}]
+shot recipe_ash
+do [{"screen": "close"}, {"wait": 3}]
+look the hoe page has the End Stone row; each recipe page shows the tool and the block before it
+reject (Unknown (item|block|block type|entity|or incomplete command)|Incorrect argument for command|That position is not loaded|No player was found)
+
+## JW-32 | Strawberry Milkshake: ice cream and cauldron rows of one flavor; Brown Mushroom has one Rich Soil row (JW-38)
+@group client
+@client true
+@commands recipes of the milkshake, two shots 3 s apart as the slots cycle; uses of the mushroom
+@pass one page for the mushroom; LOOK: as the look lines say
+@fails jei_world/pouring (linked slots), jei_world/rich_soil
+@from feature_writeup/todo/leftovers_1_4_0/step6a_results.md JW-32, JW-38
+do [{"screen": "close"}, {"wait": 3}]
+do {"macro": "clean_shot"}
+do {"wait": "jei"}
+do [{"screen": "jei_recipes:neapolitan:strawberry_milkshake"}, {"wait": 5}, {"jei_tab": "creativecompat:world/pouring"}, {"wait": 5}]
+shot milkshake_1
+do {"wait": 60}
+shot milkshake_2
+do [{"screen": "jei_uses:minecraft:brown_mushroom"}, {"wait": 5}, {"jei_tab": "creativecompat:world/rich_soil", "expect": "page 1/1 "}, {"wait": 5}]
+shot rich_soil_mushroom
+do [{"screen": "close"}, {"wait": 3}]
+look milkshake_1 and _2: cauldrons drawn as blocks, the same flavor on both sides of a row at any moment
+look rich_soil_mushroom: one row, no "Mushroom colonies" text
+reject (Unknown (item|block|block type|entity|or incomplete command)|Incorrect argument for command|That position is not loaded|No player was found)
+
+## JC-37 | JEI: Salt Dust melting rows, Salt Lick note, Shrimp Fried Rice, Bread with Jam, no Mulberry Bread, the huge mushroom blocks
+@group client
+@client true
+@feature jei_coverage
+@commands pages opened and shot; two searches
+@pass the old Mulberry Bread is not listed; LOOK: as the look lines say
+@fails jei_world/salt/manual.json, the JEI scripts of kubejs
+@from feature_writeup/todo/leftovers_1_4_0/step2_results.md test seasoning #40; step4a_results.md test JEI
+do [{"screen": "close"}, {"wait": 3}]
+do {"macro": "clean_shot"}
+do {"wait": "jei"}
+do [{"screen": "jei_uses:vintagedelight:salt_dust"}, {"wait": 5}, {"jei_tab": "creativecompat:world/salt"}, {"wait": 5}]
+shot salt_dust
+do {"jei_search": "Mulberry Bread", "reject": "upgrade_aquatic:mulberry_bread"}
+do {"jei_search": "Salt Lick", "expect": "hearthandharvest:salt_lick"}
+do {"jei_search": ""}
+do [{"screen": "jei_uses:hearthandharvest:salt_lick"}, {"wait": 10}]
+shot lick_info
+do [{"screen": "jei_recipes:alexsmobs:shrimp_fried_rice"}, {"wait": 10}]
+shot shrimp_rice
+do [{"screen": "jei_recipes:fruitsdelight:jelly_bread"}, {"wait": 10}]
+shot jam_bread
+do [{"screen": "close"}, {"wait": 3}]
+do [{"jei_search": "mushroom block"}, {"wait": 5}]
+do [{"screen": "inventory"}, {"wait": 10}]
+shot mushroom_blocks
+do {"jei_search": ""}
+do [{"screen": "close"}, {"wait": 3}]
+look salt_dust: a hand row and a dispenser row that melt ice and snow; lick_info: the refill note; shrimp_rice: the mantis shrimp page or note; jam_bread: bread and a jam jar; mushroom_blocks: the Fungi blocks beside the vanilla ones
+reject (Unknown (item|block|block type|entity|or incomplete command)|Incorrect argument for command|That position is not loaded|No player was found)
+
+## JC-36 | Creative Energy is in JEI in creative and not in survival
+@group client
+@client true
+@feature jei_coverage
+@commands one search in each game mode
+@pass listed in creative only
+@fails removed_items.js, the tag jei_creative_only. Listed in survival: the capture player has operator rights, so read how the switch decides (survival without cheats is what the test asks) before calling it a FAIL
+@odds Create Additions' creative tab stays an owner look: the pack disables the creative menu
+@from feature_writeup/todo/leftovers_1_4_0/step2_results.md test jei-coverage #34
+@code kubejs/startup_scripts/removed/removed_items.js
+do [{"screen": "close"}, {"wait": 3}]
+do {"macro": "clean_shot"}
+do {"wait": "jei"}
+> gamemode creative @s
+do {"wait": 20}
+do {"jei_search": "creative energy", "expect": "createaddition:creative_energy"}
+> gamemode survival @s
+do {"wait": 40}
+do {"jei_search": "creative energy", "reject": "createaddition:creative_energy"}
+do {"jei_search": ""}
+> gamemode creative @s
+reject (Unknown (item|block|block type|entity|or incomplete command)|Incorrect argument for command|That position is not loaded|No player was found)
+
+## EF-67 | JEED: the hazard cans are listed under Poison
+@group client
+@client true
+@family client/jei/effects
+@feature effects
+@commands the uses of a hazard can and the Poison icon in the inventory
+@pass LOOK: the can is on the Poison page
+@fails the can's effects are not food effects (can_types.js)
+@from feature_writeup/todo/leftovers_1_4_0/step4b_results.md test JEED
+@owner a click on the Poison icon opens the full page: by hand if the shot does not show it
+@code development/creativeDelight/src/main/resources/kubejs_startup
+do [{"screen": "close"}, {"wait": 3}]
+do {"macro": "clean_shot"}
+do {"wait": "jei"}
+do {"jei_search": "Canned Spider Eyes", "expect": "canned_goods:canned_spider_eyes"}
+do {"jei_search": ""}
+do [{"screen": "jei_uses:canned_goods:canned_spider_eyes"}, {"wait": 5}, {"jei_tab": true}, {"wait": 5}]
+shot spider_eye_can
+do [{"screen": "close"}, {"wait": 3}]
+> effect give @s minecraft:poison 60 0
+do [{"screen": "inventory"}, {"wait": 10}, {"hover": {"effect": 0}}, {"wait": 10}]
+shot poison_icon
+> effect clear @s
+do [{"screen": "close"}, {"wait": 3}]
+look spider_eye_can: tabs and page with the Poison effect of JEED, the hazard cans listed beside spider eyes
+reject (Unknown (item|block|block type|entity|or incomplete command)|Incorrect argument for command|That position is not loaded|No player was found)
+
+@@section 3
+@@title 1.4.0 leftovers steps 4a, 5c, 6a: watering cans, walker bottles, the washed map
+@@family client/world/food
+@@feature food
+@@phase client
+@@date 2026-12-29
+@@reviewed 2026-12-29
+@@jars creativedelight creativecommon creativecompat creativebrewing creativedevtools
+@@sources feature_writeup/todo/leftovers_1_4_0/step4a_results.md feature_writeup/todo/leftovers_1_4_0/step5c_results.md
+@@code development/creativeDelight/members/hearth/src/main/resources/assets
+
+## HNH-110 | Looks: the six watering cans, in frames and in the hand
+@group client
+@client true
+@feature hearth_and_harvest
+@commands six item frames in one shot, one held shot per can
+@pass LOOK: six different cans
+@fails the item models and textures of hearthandharvest
+@from feature_writeup/todo/leftovers_1_4_0/step4a_results.md test Cans
+do [{"screen": "close"}, {"wait": 3}]
+do {"macro": "clean_shot"}
+do {"wait": "jei"}
+> season set MID_SPRING
+> time set noon
+> forceload add 102400 0 102415 15
+do {"wait": 20}
+> fill 102400 120 0 102415 127 15 minecraft:air
+> fill 102400 119 0 102415 119 15 minecraft:smooth_stone
+> tp @s 102407.5 120 2.5 0 0
+do {"wait": "chunks"}
+> fill 102400 120 8 102415 121 8 minecraft:smooth_stone
+> summon minecraft:item_frame 102412 121 7 {Facing:2b,Fixed:1b,Item:{id:"hearthandharvest:watering_can",Count:1b}}
+> summon minecraft:item_frame 102410 121 7 {Facing:2b,Fixed:1b,Item:{id:"hearthandharvest:iron_watering_can",Count:1b}}
+> summon minecraft:item_frame 102408 121 7 {Facing:2b,Fixed:1b,Item:{id:"hearthandharvest:golden_watering_can",Count:1b}}
+> summon minecraft:item_frame 102406 121 7 {Facing:2b,Fixed:1b,Item:{id:"hearthandharvest:diamond_watering_can",Count:1b}}
+> summon minecraft:item_frame 102404 121 7 {Facing:2b,Fixed:1b,Item:{id:"hearthandharvest:netherite_watering_can",Count:1b}}
+> summon minecraft:item_frame 102402 121 7 {Facing:2b,Fixed:1b,Item:{id:"hearthandharvest:dragon_watering_can",Count:1b}}
+do {"look": {"from": "102407.5 121.6 3.2", "at": "102407.5 121.5 8.0"}}
+do {"wait": 20}
+shot frames hide=hand,crosshair
+> kill @e[type=minecraft:item_frame,distance=..32]
+> item replace entity @s weapon.mainhand with hearthandharvest:watering_can
+do {"wait": 10}
+shot held_watering_can hide=crosshair
+> item replace entity @s weapon.mainhand with hearthandharvest:iron_watering_can
+do {"wait": 10}
+shot held_iron_watering_can hide=crosshair
+> item replace entity @s weapon.mainhand with hearthandharvest:golden_watering_can
+do {"wait": 10}
+shot held_golden_watering_can hide=crosshair
+> item replace entity @s weapon.mainhand with hearthandharvest:diamond_watering_can
+do {"wait": 10}
+shot held_diamond_watering_can hide=crosshair
+> item replace entity @s weapon.mainhand with hearthandharvest:netherite_watering_can
+do {"wait": 10}
+shot held_netherite_watering_can hide=crosshair
+> item replace entity @s weapon.mainhand with hearthandharvest:dragon_watering_can
+do {"wait": 10}
+shot held_dragon_watering_can hide=crosshair
+look frames, left to right: watering_can, iron_watering_can, golden_watering_can, diamond_watering_can, netherite_watering_can, dragon_watering_can: own art for each tier, no missing texture; each held shot shows the same can in the hand
+> clear @s
+> gamemode creative @s
+> fill 102400 119 0 102415 127 15 minecraft:air
+> forceload remove 102400 0 102415 15
+do {"macro": "clean_shot_end"}
+reject (Unknown (item|block|block type|entity|or incomplete command)|Incorrect argument for command|That position is not loaded|No player was found)
+
+## PO-48 | Colors: Water Walker is blue, Lava Walker orange-red: bottles, splash, lingering, arrow, tank, particles
+@group client
+@client true
+@family client/world/effects
+@feature potions
+@commands eight item frames, two Create tanks and two clouds
+@pass LOOK: blue 3296E6 against orange-red CC3300 everywhere
+@fails WaterWalkerEffect
+@odds an empty tank: its NBT was refused (rig)
+@from feature_writeup/todo/leftovers_1_4_0/step3_results.md test Colors; step5c_results.md test Water Walker
+@absent creativecommon:water_walker creativecommon:lava_walker (new in step 3, not in the registry dump yet)
+@code development/creativeBrewing/members/vinery/src/main/java
+do [{"screen": "close"}, {"wait": 3}]
+do {"macro": "clean_shot"}
+do {"wait": "jei"}
+> time set noon
+> forceload add 102448 0 102463 15
+do {"wait": 20}
+> fill 102448 120 0 102463 127 15 minecraft:air
+> fill 102448 119 0 102463 119 15 minecraft:smooth_stone
+> tp @s 102455.5 120 2.5 0 0
+do {"wait": "chunks"}
+> fill 102448 120 8 102463 122 8 minecraft:smooth_stone
+> summon minecraft:item_frame 102459 122 7 {Facing:2b,Fixed:1b,Item:{id:"minecraft:potion",Count:1b,tag:{Potion:"creativecommon:water_walker"}}}
+> summon minecraft:item_frame 102457 122 7 {Facing:2b,Fixed:1b,Item:{id:"minecraft:splash_potion",Count:1b,tag:{Potion:"creativecommon:water_walker"}}}
+> summon minecraft:item_frame 102455 122 7 {Facing:2b,Fixed:1b,Item:{id:"minecraft:lingering_potion",Count:1b,tag:{Potion:"creativecommon:water_walker"}}}
+> summon minecraft:item_frame 102453 122 7 {Facing:2b,Fixed:1b,Item:{id:"minecraft:tipped_arrow",Count:1b,tag:{Potion:"creativecommon:water_walker"}}}
+> summon minecraft:item_frame 102459 121 7 {Facing:2b,Fixed:1b,Item:{id:"minecraft:potion",Count:1b,tag:{Potion:"creativecommon:lava_walker"}}}
+> summon minecraft:item_frame 102457 121 7 {Facing:2b,Fixed:1b,Item:{id:"minecraft:splash_potion",Count:1b,tag:{Potion:"creativecommon:lava_walker"}}}
+> summon minecraft:item_frame 102455 121 7 {Facing:2b,Fixed:1b,Item:{id:"minecraft:lingering_potion",Count:1b,tag:{Potion:"creativecommon:lava_walker"}}}
+> summon minecraft:item_frame 102453 121 7 {Facing:2b,Fixed:1b,Item:{id:"minecraft:tipped_arrow",Count:1b,tag:{Potion:"creativecommon:lava_walker"}}}
+> setblock 102461 120 5 create:fluid_tank{TankContent:{FluidName:"create:potion",Amount:8000,Tag:{Potion:"creativecommon:water_walker",Bottle:"REGULAR"}}}
+> setblock 102450 120 5 create:fluid_tank{TankContent:{FluidName:"create:potion",Amount:8000,Tag:{Potion:"creativecommon:lava_walker",Bottle:"REGULAR"}}}
+do {"look": {"from": "102455.5 121.8 2.6", "at": "102455.5 121.4 8.0"}}
+do {"wait": 30}
+shot bottles_arrow_tank hide=hand,crosshair
+> kill @e[type=minecraft:item_frame,distance=..32]
+> summon minecraft:area_effect_cloud 102459 120 6 {Potion:"creativecommon:water_walker",Radius:1.5f,Duration:400,WaitTime:0}
+> summon minecraft:area_effect_cloud 102452 120 6 {Potion:"creativecommon:lava_walker",Radius:1.5f,Duration:400,WaitTime:0}
+do {"wait": 20}
+shot particles hide=hand,crosshair
+look bottles_arrow_tank: top row and left tank (Water Walker) blue, bottom row and right tank (Lava Walker) orange-red, told apart at a glance; particles: left cloud blue, right cloud orange-red
+> clear @s
+> gamemode creative @s
+> fill 102448 119 0 102463 127 15 minecraft:air
+> forceload remove 102448 0 102463 15
+do {"macro": "clean_shot_end"}
+reject (Unknown (item|block|block type|entity|or incomplete command)|Incorrect argument for command|That position is not loaded|No player was found)
+
+## CQ-JW-33 | A marked map washed in a cauldron: the marker is gone, the map stays drawn
+@group client
+@client true
+@family client/world/gameplay
+@feature jei_world_tabs
+@commands a map with a banner marker used on a water cauldron, shot before and after
+@pass one level used; LOOK: marker gone, map kept
+@fails Supplementaries' map washing
+@from feature_writeup/todo/leftovers_1_4_0/step6a_results.md JW-33
+@code kubejs/assets/creativecommon/jei_world
+do [{"screen": "close"}, {"wait": 3}]
+do {"macro": "clean_shot"}
+do {"wait": "jei"}
+> forceload add 102496 0 102511 15
+do {"wait": 20}
+> fill 102496 120 0 102511 127 15 minecraft:air
+> fill 102496 119 0 102511 119 15 minecraft:smooth_stone
+> tp @s 102503.5 120 2.5 0 0
+do {"wait": "chunks"}
+> setblock 102503 120 9 minecraft:red_banner
+> setblock 102506 120 6 minecraft:water_cauldron[level=3]
+> item replace entity @s weapon.mainhand with minecraft:map
+do [{"look": {"from": "102503.5 121.65 4.5", "at": "102503.5 135 5.5"}}, {"wait": 10}, {"use": "item"}, {"wait": 40}]
+do [{"look": {"from": "102503.5 121.65 6.5", "at": "102503.5 120.8 9.5"}}, {"wait": 10}, {"use": "block"}, {"wait": 20}]
+do [{"look": {"from": "102503.5 121.65 4.5", "at": "102503.5 119.5 5.6"}}, {"wait": 20}]
+shot map_marked hide=crosshair
+do [{"look": {"from": "102506.5 121.65 4.0", "at": "102506.5 120.9 6.5"}}, {"wait": 10}, {"use": "block"}, {"wait": 20}]
+do [{"look": {"from": "102503.5 121.65 4.5", "at": "102503.5 119.5 5.6"}}, {"wait": 20}]
+shot map_washed hide=crosshair
+do {"held": true, "expect": "minecraft:filled_map"}
+> execute if block 102506 120 6 minecraft:water_cauldron[level=2] run say JW33 one level used
+expect JW33 one level used
+look map_marked has the banner marker, map_washed not, and its ground is still drawn
+> clear @s
+> gamemode creative @s
+> fill 102496 119 0 102511 127 15 minecraft:air
+> forceload remove 102496 0 102511 15
+do {"macro": "clean_shot_end"}
+reject (Unknown (item|block|block type|entity|or incomplete command)|Incorrect argument for command|That position is not loaded|No player was found)
+
+@@section 4
+@@title 1.4.0 leftovers steps 5a, 5b, 5c: void bubbles, recipe choice buttons, the Food Dictionary
+@@family client/screens/gameplay
+@@feature void_air
+@@phase client
+@@date 2026-12-29
+@@reviewed 2026-12-29
+@@jars creativedelight creativecommon creativecompat creativebrewing creativedevtools creativeatmosphere
+@@sources feature_writeup/todo/leftovers_1_4_0/step5a_results.md feature_writeup/todo/leftovers_1_4_0/step5b_results.md feature_writeup/todo/leftovers_1_4_0/step5c_results.md
+@@code development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/voidair
+
+## VOID-14 | Void bubbles on the screen: running out in the End, with Create gear, under water, in creative
+@group client
+@client true
+@commands a survival player in the End, shots after 15 and 30 s, with helmet and backtank, in water, in creative
+@pass LOOK: as the look line says
+@fails client/VoidAirHud, CreateAirDisplayMixin, VoidAirSync
+@from void_air.md VOID-01, VOID-05, VOID-08, VOID-09 (their screen halves)
+@owner the art of the bubbles; PneumaticCraft's scuba upgrade (VOID-06) stays by hand: its upgrade is switched on by the helmet's own screen
+do [{"screen": "close"}, {"wait": 3}]
+do {"macro": "clean_shot"}
+do {"wait": "jei"}
+> gamerule doMobSpawning false
+> gamerule fallDamage false
+> execute in minecraft:the_end run forceload add 400 400 415 415
+do {"wait": 40}
+> execute in minecraft:the_end run fill 400 70 400 415 70 415 minecraft:end_stone
+> execute in minecraft:the_end run fill 400 71 400 415 78 415 minecraft:air
+> execute in minecraft:the_end run tp @s 407.5 71 404.5 0 0
+do {"wait": "chunks"}
+> tag @s add ce_temp_on
+> gamemode survival @s
+sleep 15
+shot end_15s hide=hand,crosshair
+sleep 15
+shot end_30s hide=hand,crosshair
+> item replace entity @s armor.head with create:copper_diving_helmet
+> item replace entity @s armor.chest with create:copper_backtank{Air:900}
+sleep 6
+shot end_with_gear hide=hand,crosshair
+> item replace entity @s armor.head with minecraft:air
+> item replace entity @s armor.chest with minecraft:air
+> execute in minecraft:the_end run fill 406 71 406 408 74 408 minecraft:glass
+> execute in minecraft:the_end run fill 407 71 407 407 73 407 minecraft:water
+> execute in minecraft:the_end run tp @s 407.5 71 407.5 0 0
+sleep 5
+shot end_in_water hide=hand,crosshair
+> gamemode creative @s
+sleep 2
+shot end_creative hide=hand,crosshair
+> tag @s remove ce_temp_on
+> execute in minecraft:the_end run fill 400 70 400 415 78 415 minecraft:air
+> execute in minecraft:overworld run tp @s 0.5 121 0.5 0 0
+> execute in minecraft:the_end run forceload remove 400 400 415 415
+do {"macro": "clean_shot_end"}
+look end_15s: a row of dark void bubbles over the food bar, some gone; end_30s: fewer; end_with_gear: Create's air timer, the bubbles full or gone; end_in_water: the vanilla blue bubbles only, never two rows; end_creative: no row
+reject (Unknown (item|block|block type|entity|or incomplete command)|Incorrect argument for command|That position is not loaded|No player was found)
+
+## RC-209 | Lab furnace with Bricks: the recipe choice button
+@group client
+@client true
+@family client/screens/tech
+@feature creative_compat
+@commands both furnaces of Engineer's Decor with Bricks, opened and shot, their widgets listed
+@pass LOOK: the choice button is there
+@fails the Polymorph rule of Creative Compat. An empty input slot: the slot number of the rig
+@from feature_writeup/todo/leftovers_1_4_0/step5b_results.md test Lab furnace; tools/test_polymorph.sh proves the smelted pick
+@owner pressing it, and that the pick is smelted and kept, by hand: the button is drawn by Polymorph and is not in the widget list for sure; read the widgets line, and if it is there press it with click_widget
+@code development/creativeCompat/src/main
+do [{"screen": "close"}, {"wait": 3}]
+do {"macro": "clean_shot"}
+do {"wait": "jei"}
+> forceload add 102544 0 102559 15
+do {"wait": 20}
+> fill 102544 120 0 102559 127 15 minecraft:air
+> fill 102544 119 0 102559 119 15 minecraft:smooth_stone
+> tp @s 102551.5 120 2.5 0 0
+do {"wait": "chunks"}
+> setblock 102549 120 6 engineersdecor:small_lab_furnace[facing=north]
+> item replace block 102549 120 6 container.0 with minecraft:bricks 8
+> setblock 102553 120 6 engineersdecor:small_electrical_furnace[facing=north]
+> item replace block 102553 120 6 container.0 with minecraft:bricks 8
+> item replace block 102549 120 6 container.1 with minecraft:coal 8
+> gamemode survival @s
+do [{"look": {"from": "102549.5 121.65 4.0", "at": "102549.5 120.6 6.5"}}, {"wait": 10}, {"use": "block"}, {"wait": 20}, {"widgets": true}]
+shot lab_furnace
+do [{"screen": "close"}, {"wait": 5}]
+do [{"look": {"from": "102553.5 121.65 4.0", "at": "102553.5 120.6 6.5"}}, {"wait": 10}, {"use": "block"}, {"wait": 20}, {"widgets": true}]
+shot electric_furnace
+do [{"screen": "close"}, {"wait": 5}]
+> execute if block 102549 120 6 engineersdecor:small_lab_furnace run data get block 102549 120 6
+look lab_furnace: a small recipe button above the result while Bricks lie in it, as on a vanilla furnace; electric_furnace: the button only while it has power (none here)
+> clear @s
+> gamemode creative @s
+> fill 102544 119 0 102559 127 15 minecraft:air
+> forceload remove 102544 0 102559 15
+do {"macro": "clean_shot_end"}
+reject (Unknown (item|block|block type|entity|or incomplete command)|Incorrect argument for command|That position is not loaded|No player was found)
+
+## FDI-11 | Food Dictionary after eating a removed food: it counts and lists 2 of 3, the saved record keeps 3
+@group client
+@client true
+@family client/screens/food
+@feature food_dictionary
+@commands Kippers (removed), an apple and bread eaten; `/foodlist size`; the book opened and shot
+@pass the record says 3; LOOK: 2 foods tasted and no Kippers
+@fails CarrotFoodItemsMixin, TastedCount
+@odds Kippers that cannot be eaten because the item is taken away: rig, `foodlist size` then says 2
+@from feature_writeup/todo/leftovers_1_4_0/step5c_results.md tests Removed foods, Record kept; step5a_results.md test removed foods
+@owner the uneaten and eaten pages and the sort button set to Custom (JEI's food order), by hand; the page buttons were never driven
+@code development/solRaspberryPie/src/main/java
+do [{"screen": "close"}, {"wait": 3}]
+do {"macro": "clean_shot"}
+do {"wait": "jei"}
+> gamemode survival @s
+> foodlist clear
+> give @s solcarrot:food_book
+> effect give @s minecraft:hunger 20 60 true
+do {"wait": 200}
+> effect clear @s
+> item replace entity @s weapon.offhand with minecraft:air
+> item replace entity @s hotbar.4 with brewinandchewin:kippers
+do [{"slot": 4}, {"wait": 5}, {"eat": true}, {"wait": 10}]
+> item replace entity @s weapon.offhand with minecraft:air
+> item replace entity @s hotbar.4 with minecraft:apple
+do [{"slot": 4}, {"wait": 5}, {"eat": true}, {"wait": 10}]
+> item replace entity @s weapon.offhand with minecraft:air
+> item replace entity @s hotbar.4 with minecraft:bread
+do [{"slot": 4}, {"wait": 5}, {"eat": true}, {"wait": 10}]
+> foodlist size
+sleep 2
+expect (?i)\[CHAT\].*\b3\b
+> item replace entity @s hotbar.4 with solcarrot:food_book
+do [{"slot": 4}, {"wait": 5}, {"use": "item"}, {"wait": "screen:FoodBookScreen"}, {"wait": 10}, {"widgets": true}]
+shot stats_page
+do [{"press": "key.right"}, {"wait": 10}, {"widgets": true}]
+shot next_page
+do [{"screen": "close"}, {"wait": 5}]
+> foodlist size
+look stats_page: "foods tasted" shows 2, not 3; the eaten pages list Apple and Bread only, no Kippers; the book opened without a crash
+> clear @s
+> gamemode creative @s
+reject (?i)---- Minecraft Crash Report
+reject (Unknown (item|block|block type|entity|or incomplete command)|Incorrect argument for command|That position is not loaded|No player was found)

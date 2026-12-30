@@ -1,0 +1,127 @@
+# SPDX-License-Identifier: GPL-3.0-only
+# 1.4.0 leftovers, step 8 (2026-12-29): the title picture picked at each game start (step 5b, interface #32). Four launches, one section
+# each, with `serve --keep local/creativecompat/title_panorama.json`, so the record of the last picture lives on. The picks are kept in
+# perf/runs/r1229/title_picks.txt. No panorama.dat in the game folder. No row has run.
+
+@@section 1
+@@title 1.4.0 leftovers step 5b: title picture, launch 1 of 4
+@@family client/screens/interface
+@@feature creative_compat
+@@phase client
+@@date 2026-12-29
+@@reviewed 2026-12-29
+@@jars creativecompat creativedevtools
+@@sources feature_writeup/todo/leftovers_1_4_0/step5b_results.md
+@@code development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/client/title
+
+## CMP-108 | Title picture, launch 1: a picture of the pack is picked, not the End one
+@group client
+@client true
+@commands the log line of the pick, compared with the last launch; back to the title and one shot
+@pass one pick, not the one before, not the End one; LOOK: the shot
+@fails PanoramaSets.pick, VisitRecord. The same picture twice: --keep was left out (rig)
+@from feature_writeup/todo/leftovers_1_4_0/step5b_results.md tests Title and Title, End
+@needs a game folder without a title_panorama.json
+do [{"screen": "close"}, {"wait": 3}]
+bootexpect \[title panorama\] \S+ of [2-9]\d* sets: (always|nether|end)
+bootreject \[title panorama\] (no pick|.*not readable|.*not written)
+shell test ! -e panorama.dat && test ! -e config/panorama.dat
+shell python3 -I -c "import os,re; m=re.findall(r'\[title panorama\] (\S+) of (\d+) sets: (\S+)', open('logs/latest.log', errors='replace').read()); print(m); assert len(m)==1; p=os.environ['INST']+'/perf/runs/r1229/title_picks.txt'; old=open(p).read().split() if False else []; assert not old or old[-1]!=m[0][0], 'same picture twice'; open(p,'w').write(' '.join(old+[m[0][0]])); assert m[0][2]!='end', 'End picture before the End was visited'"
+do [{"screen": "close"}, {"wait": 5}, {"press": "escape"}, {"wait": "screen:PauseScreen"}, {"click_widget": "Save and Quit to Title"}, {"wait": "screen:TitleScreen"}, {"wait": 60}]
+shot title_1
+look title_1 is the picture the log names, whole and sharp, no vanilla panorama
+reject (Unknown (item|block|block type|entity|or incomplete command)|Incorrect argument for command|That position is not loaded|No player was found)
+
+@@section 2
+@@title 1.4.0 leftovers step 5b: title picture, launch 2 of 4
+@@family client/screens/interface
+@@feature creative_compat
+@@phase client
+@@date 2026-12-29
+@@reviewed 2026-12-29
+@@jars creativecompat creativedevtools
+@@sources feature_writeup/todo/leftovers_1_4_0/step5b_results.md
+@@code development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/client/title
+
+## CMP-109 | Title picture, launch 2: another one than at the last start
+@group client
+@client true
+@commands the log line of the pick, compared with the last launch; back to the title and one shot
+@pass one pick, not the one before, not the End one; LOOK: the shot
+@fails PanoramaSets.pick, VisitRecord. The same picture twice: --keep was left out (rig)
+@from feature_writeup/todo/leftovers_1_4_0/step5b_results.md tests Title and Title, End
+@needs the launch before, same game folder
+do [{"screen": "close"}, {"wait": 3}]
+bootexpect \[title panorama\] \S+ of [2-9]\d* sets: (always|nether|end)
+bootreject \[title panorama\] (no pick|.*not readable|.*not written)
+shell test ! -e panorama.dat && test ! -e config/panorama.dat
+shell python3 -I -c "import os,re; m=re.findall(r'\[title panorama\] (\S+) of (\d+) sets: (\S+)', open('logs/latest.log', errors='replace').read()); print(m); assert len(m)==1; p=os.environ['INST']+'/perf/runs/r1229/title_picks.txt'; old=open(p).read().split() if True else []; assert not old or old[-1]!=m[0][0], 'same picture twice'; open(p,'w').write(' '.join(old+[m[0][0]])); assert m[0][2]!='end', 'End picture before the End was visited'"
+do [{"screen": "close"}, {"wait": 5}, {"press": "escape"}, {"wait": "screen:PauseScreen"}, {"click_widget": "Save and Quit to Title"}, {"wait": "screen:TitleScreen"}, {"wait": 60}]
+shot title_2
+look title_2 is the picture the log names, whole and sharp, no vanilla panorama
+reject (Unknown (item|block|block type|entity|or incomplete command)|Incorrect argument for command|That position is not loaded|No player was found)
+
+@@section 3
+@@title 1.4.0 leftovers step 5b: title picture, launch 3 of 4
+@@family client/screens/interface
+@@feature creative_compat
+@@phase client
+@@date 2026-12-29
+@@reviewed 2026-12-29
+@@jars creativecompat creativedevtools
+@@sources feature_writeup/todo/leftovers_1_4_0/step5b_results.md
+@@code development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/client/title
+
+## CMP-110 | Title picture, launch 3: another one again; then the End is visited
+@group client
+@client true
+@commands the log line of the pick, compared with the last launch; back to the title and one shot
+@pass one pick, not the one before, not the End one; LOOK: the shot
+@fails PanoramaSets.pick, VisitRecord. The same picture twice: --keep was left out (rig)
+@from feature_writeup/todo/leftovers_1_4_0/step5b_results.md tests Title and Title, End
+@needs the launch before, same game folder
+do [{"screen": "close"}, {"wait": 3}]
+bootexpect \[title panorama\] \S+ of [2-9]\d* sets: (always|nether|end)
+bootreject \[title panorama\] (no pick|.*not readable|.*not written)
+shell test ! -e panorama.dat && test ! -e config/panorama.dat
+shell python3 -I -c "import os,re; m=re.findall(r'\[title panorama\] (\S+) of (\d+) sets: (\S+)', open('logs/latest.log', errors='replace').read()); print(m); assert len(m)==1; p=os.environ['INST']+'/perf/runs/r1229/title_picks.txt'; old=open(p).read().split() if True else []; assert not old or old[-1]!=m[0][0], 'same picture twice'; open(p,'w').write(' '.join(old+[m[0][0]])); assert m[0][2]!='end', 'End picture before the End was visited'"
+> gamemode creative @s
+> execute in minecraft:the_end run tp @s 100.5 80 0.5 0 0
+do {"wait": "chunks"}
+do {"wait": 60}
+> execute in minecraft:overworld run tp @s 0.5 121 0.5 0 0
+do {"wait": "chunks"}
+shell grep -q the_end local/creativecompat/title_panorama.json || grep -qi '"end"' local/creativecompat/title_panorama.json
+do [{"screen": "close"}, {"wait": 5}, {"press": "escape"}, {"wait": "screen:PauseScreen"}, {"click_widget": "Save and Quit to Title"}, {"wait": "screen:TitleScreen"}, {"wait": 60}]
+shot title_3
+look title_3 is the picture the log names, whole and sharp, no vanilla panorama
+reject (Unknown (item|block|block type|entity|or incomplete command)|Incorrect argument for command|That position is not loaded|No player was found)
+
+@@section 4
+@@title 1.4.0 leftovers step 5b: title picture, launch 4 of 4
+@@family client/screens/interface
+@@feature creative_compat
+@@phase client
+@@date 2026-12-29
+@@reviewed 2026-12-29
+@@jars creativecompat creativedevtools
+@@sources feature_writeup/todo/leftovers_1_4_0/step5b_results.md
+@@code development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/client/title
+
+## CMP-111 | Title picture, launch 4: another one again, the End one allowed
+@group client
+@client true
+@commands the log line of the pick, compared with the last launch; back to the title and one shot
+@pass one pick, not the one before; LOOK: the shot
+@fails PanoramaSets.pick, VisitRecord. The same picture twice: --keep was left out (rig)
+@from feature_writeup/todo/leftovers_1_4_0/step5b_results.md tests Title and Title, End
+@needs the launch before, same game folder
+do [{"screen": "close"}, {"wait": 3}]
+bootexpect \[title panorama\] \S+ of [2-9]\d* sets: (always|nether|end)
+bootreject \[title panorama\] (no pick|.*not readable|.*not written)
+shell test ! -e panorama.dat && test ! -e config/panorama.dat
+shell python3 -I -c "import os,re; m=re.findall(r'\[title panorama\] (\S+) of (\d+) sets: (\S+)', open('logs/latest.log', errors='replace').read()); print(m); assert len(m)==1; p=os.environ['INST']+'/perf/runs/r1229/title_picks.txt'; old=open(p).read().split() if True else []; assert not old or old[-1]!=m[0][0], 'same picture twice'; open(p,'w').write(' '.join(old+[m[0][0]])); assert True, 'End picture before the End was visited'"
+do [{"screen": "close"}, {"wait": 5}, {"press": "escape"}, {"wait": "screen:PauseScreen"}, {"click_widget": "Save and Quit to Title"}, {"wait": "screen:TitleScreen"}, {"wait": 60}]
+shot title_4
+look title_4 is the picture the log names, whole and sharp, no vanilla panorama; after the visit of the End in launch 3 its picture may come up
+reject (Unknown (item|block|block type|entity|or incomplete command)|Incorrect argument for command|That position is not loaded|No player was found)

@@ -1,0 +1,165 @@
+# SPDX-License-Identifier: GPL-3.0-only
+# 1.4.0 leftovers, step 8 (2026-12-29): plants that were missing and the witch village, in scratch dimensions zztest:BIOME (overworld
+# terrain, one biome everywhere). World group B: a NEW world, seed 8675309, a boot of its own: the prep adds six dimensions.
+# 1681 chunks a dimension for the plants (Chunky radius 320 around 1700 1500, as in r1228b/b_crops.qb). No probe is used here (a
+# /reload drops Chunky's commands). No row has run.
+
+@@section 1
+@@title 1.4.0 leftovers step 2: mint, driftwood and Inky Caps in new chunks, the witch village on hills
+@@family server/worldgen/features
+@@feature crops creative_worldgen
+@@phase worldgen
+@@date 2026-12-29
+@@reviewed 2026-12-29
+@@prep difficulty=peaceful spawn-monsters=false spawn-animals=false spawn-npcs=false level-seed=8675309
+@@prep B: run mkdir -p kubejs/data/zztest/dimension && for b in terralith:forested_highlands minecraft:river minecraft:beach minecraft:dark_forest minecraft:swamp minecraft:ocean; do printf '{"type":"minecraft:overworld","generator":{"type":"minecraft:noise","settings":"minecraft:overworld","biome_source":{"type":"minecraft:fixed","biome":"%s"}}}' "$b" > "kubejs/data/zztest/dimension/${b#*:}.json"; done
+@@jars creativeworldgen creativedelight creativecommon creativedevtools
+@@sources feature_writeup/todo/leftovers_1_4_0/step2_results.md
+@@code development/creativeWorldgen/src/main/resources development/creativeWorldgen/src/main/java
+
+## CR-131 | Mint ponds in Forested Highlands and Huge Inky Caps in Dark Forest: at least 4 of 1681 chunks each
+@group B, fresh world
+@commands Chunky radius 320 in two one-biome dimensions; `r1229_check.py chunks`
+@pass mint in 4 or more chunks (about 17 expected), inky cap blocks in 4 or more (20 to 34 expected)
+@fails Creative Worldgen's mint pond (1 try in 4 chunks) and Fungi's inky cap step (fluid_springs, before the trees); a dimension missing: the prep line (batch fault)
+@from feature_writeup/todo/leftovers_1_4_0/step2_results.md test wild-crops #28
+> gamerule doMobSpawning false
+> chunky cancel
+> chunky world zztest:forested_highlands
+> chunky shape square
+> chunky center 1700 1500
+> chunky radius 320
+> chunky start
+waitlog Task finished for zztest:forested_highlands 3600
+> chunky cancel
+> chunky world zztest:dark_forest
+> chunky shape square
+> chunky center 1700 1500
+> chunky radius 320
+> chunky start
+waitlog Task finished for zztest:dark_forest 3600
+> save-all flush
+waitlog Saved the game 300
+shell python3 "$INST/tools/scratch_query/batches/r1229/r1229_check.py" chunks forested_highlands neapolitan:mint 4 --box 1380 1180 2020 1820
+shell python3 "$INST/tools/scratch_query/batches/r1229/r1229_check.py" chunks dark_forest fungidelight:inky_cap_mushroom_block 4 --box 1380 1180 2020 1820
+look the two lines: chunks of 1000 beside the estimates 10 (2 to 15) and 12 to 20
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found|no such bot|no such item)
+
+## WG-44 | Driftwood: three tries a chunk on rivers, two on beaches; both biomes have it again
+@group B, fresh world
+@feature creative_worldgen structure_tuning
+@commands the placement of the five driftwood features in the installed jar; Chunky radius 320 in river and beach; `r1229_check.py chunks`
+@pass river count 3 and beach count 2 without a rarity, ocean 1 in 512, swamp and rainforest basin 1 in 2; driftwood in 4 or more of 1681 chunks of each (about 22 and 17 expected)
+@fails packs/upgrade_aquatic in the Creative Worldgen jar not loaded
+@from feature_writeup/todo/leftovers_1_4_0/step2_results.md test wild-crops #28 and its table; the old values were tested by WG-44 in r1228b/b_world.qb
+@code development/creativeWorldgen/src/main/resources/packs/upgrade_aquatic/data/upgrade_aquatic/worldgen/placed_feature
+shell for p in ocean:chance:512 beach:count:2 river:count:3 swamp:chance:2 extra:chance:2; do IFS=: read -r n k v <<< "$p"; unzip -p "$(ls mods/creativeworldgen-*.jar | tail -1)" packs/upgrade_aquatic/data/upgrade_aquatic/worldgen/placed_feature/driftwood_$n.json | N=$n K=$k V=$v python3 -I -c "import json,os,sys; p=json.load(sys.stdin)['placement']; got={q: [m[q] for m in p if q in m] for q in ('chance','count')}; e=os.environ; print(e['N'], got); assert got[e['K']]==[int(e['V'])] and not got['count' if e['K']=='chance' else 'chance']" || exit 1; done
+bootexpect mod data packs on: .*[ \[]upgrade_aquatic[,\]]
+> chunky cancel
+> chunky world zztest:river
+> chunky shape square
+> chunky center 1700 1500
+> chunky radius 320
+> chunky start
+waitlog Task finished for zztest:river 3600
+> chunky cancel
+> chunky world zztest:beach
+> chunky shape square
+> chunky center 1700 1500
+> chunky radius 320
+> chunky start
+waitlog Task finished for zztest:beach 3600
+> save-all flush
+waitlog Saved the game 300
+shell python3 "$INST/tools/scratch_query/batches/r1229/r1229_check.py" chunks river upgrade_aquatic:driftwood_log,upgrade_aquatic:driftwood,upgrade_aquatic:stripped_driftwood_log,upgrade_aquatic:stripped_driftwood 4 --box 1380 1180 2020 1820
+shell python3 "$INST/tools/scratch_query/batches/r1229/r1229_check.py" chunks beach upgrade_aquatic:driftwood_log,upgrade_aquatic:driftwood,upgrade_aquatic:stripped_driftwood_log,upgrade_aquatic:stripped_driftwood 4 --box 1380 1180 2020 1820
+look the two lines: chunks of 1000 beside the estimates 13 and 10; the beach count leaves the dry-land driftwood in
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found|no such bot|no such item)
+
+## ST-348 | Witch villages on new swamp chunks leave the hills around them whole
+@group B, fresh world
+@family server/worldgen/structures
+@feature creative_worldgen structure_tuning
+@commands four witch villages located in a swamp-only dimension and generated, the same places generated in an ocean-only dimension of the same seed and terrain, where no village stands; `r1229_check.py hills` compares the ground of the columns within 12 blocks outside the pieces
+@pass of the columns with ground at y 72 or higher, 8% at most are 3 or more blocks lower than without the village (nearly all, down to y 68, before)
+@fails the data pack that replaces the mod's structure file (adaptation none) is not loaded
+@odds the comparison by a second dimension was never tried; both biomes must give the same noise terrain, which holds for a fixed biome source
+@from feature_writeup/todo/leftovers_1_4_0/step2_results.md test terrain #8
+> gamerule doMobSpawning false
+> say ST348 origin VA
+> execute in zztest:swamp positioned 0 70 0 run locate structure villagesandpillages:village_witch
+waitlog The nearest villagesandpillages:village_witch is at 125
+capture VA The nearest villagesandpillages:village_witch is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
+> say ST348 origin VB
+> execute in zztest:swamp positioned 6000 70 0 run locate structure villagesandpillages:village_witch
+waitlog The nearest villagesandpillages:village_witch is at 125
+capture VB The nearest villagesandpillages:village_witch is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
+> say ST348 origin VC
+> execute in zztest:swamp positioned 0 70 6000 run locate structure villagesandpillages:village_witch
+waitlog The nearest villagesandpillages:village_witch is at 125
+capture VC The nearest villagesandpillages:village_witch is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
+> say ST348 origin VD
+> execute in zztest:swamp positioned -6000 70 -6000 run locate structure villagesandpillages:village_witch
+waitlog The nearest villagesandpillages:village_witch is at 125
+capture VD The nearest villagesandpillages:village_witch is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
+> chunky cancel
+> chunky world zztest:swamp
+> chunky shape square
+> chunky center {VA1} {VA3}
+> chunky radius 128
+> chunky start
+waitlog Task finished for zztest:swamp 900
+> chunky cancel
+> chunky world zztest:ocean
+> chunky shape square
+> chunky center {VA1} {VA3}
+> chunky radius 128
+> chunky start
+waitlog Task finished for zztest:ocean 900
+> chunky cancel
+> chunky world zztest:swamp
+> chunky shape square
+> chunky center {VB1} {VB3}
+> chunky radius 128
+> chunky start
+waitlog Task finished for zztest:swamp 900
+> chunky cancel
+> chunky world zztest:ocean
+> chunky shape square
+> chunky center {VB1} {VB3}
+> chunky radius 128
+> chunky start
+waitlog Task finished for zztest:ocean 900
+> chunky cancel
+> chunky world zztest:swamp
+> chunky shape square
+> chunky center {VC1} {VC3}
+> chunky radius 128
+> chunky start
+waitlog Task finished for zztest:swamp 900
+> chunky cancel
+> chunky world zztest:ocean
+> chunky shape square
+> chunky center {VC1} {VC3}
+> chunky radius 128
+> chunky start
+waitlog Task finished for zztest:ocean 900
+> chunky cancel
+> chunky world zztest:swamp
+> chunky shape square
+> chunky center {VD1} {VD3}
+> chunky radius 128
+> chunky start
+waitlog Task finished for zztest:swamp 900
+> chunky cancel
+> chunky world zztest:ocean
+> chunky shape square
+> chunky center {VD1} {VD3}
+> chunky radius 128
+> chunky start
+waitlog Task finished for zztest:ocean 900
+> save-all flush
+waitlog Saved the game 300
+shell python3 "$INST/tools/scratch_query/batches/r1229/r1229_check.py" hills swamp ocean
+look the share of lowered hill columns and the five deepest; "wanted 200" too few hills: other origins, a rig fault
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found|no such bot|no such item)
