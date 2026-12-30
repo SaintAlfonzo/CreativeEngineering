@@ -145,3 +145,82 @@ look sneak + use with an item on the label, glow ink and the note's writer line 
 do [{"screen": "close"}, {"wait": 5}]
 do {"macro": "clean_shot_end"}
 reject (Unknown (item|block|block type|entity|or incomplete command)|Incorrect argument for command|That position is not loaded|No player was found)
+
+## LTP-69 | An armor stand takes an item in each hand; a player's rope arrow hangs a rope
+@group client
+@client true
+@commands a click with a sword, then a shield, on the hands of an armor stand placed from its item; a crossbow loaded with a rope arrow shot at a wall 9 blocks away
+@pass both items are in HandItems; rope blocks hang at the wall. The server rows LTP-48 and LTP-57 cannot test these: a bot's click has no hit height and a bot takes its own rope arrow back at once
+@fails quark or supplementaries armor stand arms; supplementaries RopeArrowEntity
+@from interface #46; tips OT-131 creativeequipment:torch_arrows_light_dark_spots_from_afar
+do [{"screen": "close"}, {"wait": 3}]
+do {"macro": "clean_shot"}
+do {"wait": "jei"}
+> time set noon
+> clear @s
+> forceload add 101232 0 101263 15
+do {"wait": 20}
+> fill 101232 119 0 101263 119 15 minecraft:stone
+> fill 101232 120 0 101263 127 15 minecraft:air
+> tp @s 101240.5 120 1.5 0 0
+do {"wait": "chunks"}
+> item replace entity @s weapon.mainhand with minecraft:armor_stand
+do [{"wait": 10}, {"look": {"from": "101240.5 121.65 1.8", "at": "101240.5 120.0 4.0"}}, {"wait": 5}, {"use": "block"}, {"wait": 10}]
+> execute as @e[type=minecraft:armor_stand,x=101238,y=119,z=2,dx=5,dy=3,dz=5] run data merge entity @s {Rotation:[180.0f,0.0f]}
+> item replace entity @s weapon.mainhand with minecraft:iron_sword
+do [{"wait": 10}, {"look": {"from": "101240.5 121.65 2.4", "at": "101240.5 121.0 4.5"}}, {"wait": 5}, {"use": "entity"}, {"wait": 10}]
+> item replace entity @s weapon.mainhand with minecraft:shield
+do [{"wait": 10}, {"look": {"from": "101240.5 121.65 2.4", "at": "101240.5 121.0 4.5"}}, {"wait": 5}, {"use": "entity"}, {"wait": 10}]
+> execute as @e[type=minecraft:armor_stand,x=101238,y=119,z=2,dx=5,dy=3,dz=5] run data get entity @s HandItems
+expect entity data: \[.*iron_sword.*shield|entity data: \[.*shield.*iron_sword
+shot armor_stand
+> fill 101248 120 12 101256 126 12 minecraft:stone
+> item replace entity @s weapon.mainhand with minecraft:crossbow{Charged:1b,ChargedProjectiles:[{id:"supplementaries:rope_arrow",Count:1b}]}
+do [{"wait": 10}, {"look": {"from": "101252.5 121.65 3.0", "at": "101252.5 125.0 12.0"}}, {"wait": 5}, {"use": "item"}, {"wait": 60}]
+> cdevtest count 101248 119 9 101256 127 11 supplementaries:rope
+expect verb=count block=supplementaries:rope n=[1-9]
+shot rope_arrow
+> kill @e[type=!minecraft:player,x=101232,y=118,z=0,dx=32,dy=12,dz=16]
+> clear @s
+> fill 101232 119 0 101263 127 15 minecraft:air
+> forceload remove 101232 0 101263 15
+do [{"screen": "close"}, {"wait": 5}]
+do {"macro": "clean_shot_end"}
+reject (Unknown (item|block|block type|entity|or incomplete command)|Incorrect argument for command|That position is not loaded|No player was found)
+
+## LTP-70 | Two matchmaker's rings marry two unmarried villagers
+@group client
+@client true
+@commands the Gift button of Minecraft Comes Alive's villager screen with two matchmaker's rings in the hand, another unmarried villager 3 blocks away
+@pass the rings are used up. LTP-29 cannot test it: a bot has no screen
+@fails MatchmakersRingItem; both villagers must be adults and unmarried. No Gift button or no click after it: the rig, look at the shot
+@from interface #46; tips creativecompat:hold_two_matchmakers_rings_and_use_one_on_a
+do [{"screen": "close"}, {"wait": 3}]
+do {"macro": "clean_shot"}
+do {"wait": "jei"}
+> time set noon
+> clear @s
+> forceload add 101232 0 101263 15
+do {"wait": 20}
+> fill 101232 119 0 101263 119 15 minecraft:stone
+> fill 101232 120 0 101263 127 15 minecraft:air
+> tp @s 101240.5 120 1.5 0 0
+do {"wait": "chunks"}
+> summon mca:male_villager 101240.5 120 4.5 {NoAI:1b,Age:0,PersistenceRequired:1b,Tags:["ltp70"]}
+> summon mca:female_villager 101243.5 120 4.5 {NoAI:1b,Age:0,PersistenceRequired:1b,Tags:["ltp70b"]}
+> item replace entity @s weapon.mainhand with mca:matchmakers_ring 2
+do [{"wait": 20}, {"look": {"from": "101240.5 121.65 2.0", "at": "101240.5 121.2 4.5"}}, {"wait": 5}, {"use": "entity"}, {"wait": "screen:InteractScreen"}, {"wait": 10}, {"click_widget": "Interact"}, {"wait": 10}]
+shot rings_menu
+do [{"click_widget": "Gift"}, {"wait": 10}, {"click": {"x": 200, "y": 60}, "button": 1}, {"wait": 30}]
+shot rings_after
+do [{"screen": "close"}, {"wait": 5}]
+> cdevtest player @s
+> execute unless entity @s[nbt={SelectedItem:{id:"mca:matchmakers_ring",Count:2b}}] run say LTP-70 rings used
+expect LTP-70 rings used
+> kill @e[type=!minecraft:player,x=101232,y=118,z=0,dx=32,dy=12,dz=16]
+> clear @s
+> fill 101232 119 0 101263 127 15 minecraft:air
+> forceload remove 101232 0 101263 15
+do [{"screen": "close"}, {"wait": 5}]
+do {"macro": "clean_shot_end"}
+reject (Unknown (item|block|block type|entity|or incomplete command)|Incorrect argument for command|That position is not loaded|No player was found)

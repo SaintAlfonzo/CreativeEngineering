@@ -315,8 +315,8 @@ ToolAction maps at runtime plus hand-written rows. The generic row alone covers 
 | Myrtrees | tree tap on rubberwood + bucket -> latex | hardcoded |
 | Well | well slowly fills, bucket out | hardcoded |
 
-Built on the Filling and Pouring tab: Neapolitan cauldrons, map washing (Quark's is on; Supplementaries washes
-markers off), kitchen sink, keg and Botany Pot pouring.
+Built on the Filling and Pouring tab: Neapolitan cauldrons, map washing (Supplementaries washes markers
+off; Quark's gives way to it, so the map stays filled), kitchen sink, keg and Botany Pot pouring.
 
 Suggested: "Cauldron and container" category (container + block or fluid -> filled item); the Supplementaries soft
 fluids can be generated from their JSON.

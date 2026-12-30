@@ -76,6 +76,7 @@ ServerEvents.tags('block', e => {
 	t.addMatching(e, runner.concrete, [
 		item.t_concrete, 'immersiveengineering:*concrete*', 'engineersdecor:*rebar_concrete*',
 		'immersiveengineering:*hempcrete*', 'dustrial_decor:*cinder*',
+		'pneumaticcraft:smooth_plastic_brick_*',   // "Great for running on!" (owner, 2026-12-30)
 	])
 
 	t.addMatching(e, runner.slippery, [
@@ -83,6 +84,8 @@ ServerEvents.tags('block', e => {
 		item.thin_ice,
 		// Frostbitten's packed ice brick shapes walk like its packed ice bricks (#minecraft:ice) (SQ-BRA-03)
 		item.packed_ice_brick_slab, item.packed_ice_brick_stairs, item.packed_ice_brick_wall,
+		// blocks that slide by their own friction (owner, 2026-12-30)
+		item.crystallized_honey_block, '/^philipsruins:frozen_(dark_prismarine|prismarine|prismarine_bricks|sea_lantern)$/',
 	])
 
 	t.addMatching(e, runner.constructed_smooth, [
@@ -124,7 +127,7 @@ ServerEvents.tags('block', e => {
 		'/^twigs:polished_(?![a-z_]*brick)[a-z_]+$/', item.cut_amethyst, 'twigs:*_column',
 		'/^pneumaticcraft:(compressed|reinforced)_stone(_slab)?$/', 'geode:smooth_end_stone*', item.clayworks_glazed_terracotta,
 		'cookingforblockheads:*_kitchen_floor', item.station_platform, item.stone_pillar,
-		item.dark_prismarine_wall, item.frozen_dark_prismarine, item.redstone_block_off,
+		item.dark_prismarine_wall, item.redstone_block_off,
 		'/^davebuildingmod:(cut_)?laboratory_block$/', item.duroplast,
 	], { except: ['minecraft:polished_*brick*', item.iron_pillar, 'quark:polished_*brick*'] })
 
@@ -193,13 +196,13 @@ ServerEvents.tags('block', e => {
 		'/^' + palette + '(cut|small)_[a-z_]+_brick(s|_slab|_stairs|_wall)$/', 'create:*rose_quartz_tiles',
 		// modded bricks, tiles and roof shingles
 		'architects_palette:*brick*', 'architects_palette:*_tile*', item.moonshale_flagstone,
-		'botania:*brick*', 'ae2:*brick*', 'clayworks:*brick*', 'createdeco:*brick*', 'pneumaticcraft:*brick*',
+		'botania:*brick*', 'ae2:*brick*', 'clayworks:*brick*', 'createdeco:*brick*', '/^pneumaticcraft:(?!smooth_plastic_)[a-z_]*brick[a-z_]*$/',
 		'twigs:*brick*', 'twigs:*shingle*', 'design_decor:*castel*', 'design_decor:*stone_tiles', '@mosaic_masonry',
 		'vintagedelight:*brick*',   // Vintage Delight salt bricks and mixed salt bricks
 		'/^immersiveengineering:(slab_)?(alloybrick|blastbrick|blastbrick_reinforced|cokebrick)$/',
 		'engineersdecor:clinker_brick_*', 'engineersdecor:slag_brick_*', 'engineersdecor:dark_shingle_roof*',
 		'/^buzzier_bees:(chiseled_)?honeycomb_(brick|tile)[a-z_]*$/', '/^securitycraft:(reinforced_)?crystal_quartz_bricks$/',
-		'philipsruins:*brick*', 'philipsruins:*_tiles', item.frozen_prismarine,
+		'/^philipsruins:(?!frozen_)[a-z_]*brick[a-z_]*$/', 'philipsruins:*_tiles',
 		'/^sootychimneys:(dirty_)?[a-z_]*brick_chimney$/',
 	])
 
@@ -274,7 +277,7 @@ ServerEvents.tags('block', e => {
 		'createframed:*_glass_trapdoor', 'create_crystal_clear:*glass_encased*', item.steel_framed_window,
 		item.metro_window, item.window, item.window_block, item.industrial_iron_window, item.industrial_iron_window_pane,
 		'/^immersive_weathering:(vitrified_sand|frosty_glass)$/',
-		'/^buzzier_bees:crystallized_(clover_)?honey_block$/', item.crystalized_banana_slug_mucus,
+		'/^buzzier_bees:crystallized_clover_honey_block$/', item.crystalized_banana_slug_mucus,
 	])
 
 	t.addMatching(e, runner.natural_rough, [
@@ -497,7 +500,7 @@ ServerEvents.tags('block', e => {
 		'@flowerpatch', '@bushierflowers', '/^farmersrespite:coffee_stem[a-z_]*$/', item.sea_pickle,
 	], auditLeft(runner.flora))
 	// Create: Framed's glass doors and panes walk like glass (the doors' 1.00 too)
-	t.addMatching(e, runner.glass, ['@createframed', '/^philipsruins:frozen_sea_lantern$/'], auditLeft(runner.glass))
+	t.addMatching(e, runner.glass, ['@createframed'], auditLeft(runner.glass))
 	t.addMatching(e, runner.machinery, [
 		'@create', '@create_dd', '@createaddition', '@vintageimprovements', '@extendedgears', '@create_things_and_misc',
 		'@create_enchantment_industry', '@create_power_loader', '@creategoggles', '@sliceanddice', '@create_mechanical_extruder',

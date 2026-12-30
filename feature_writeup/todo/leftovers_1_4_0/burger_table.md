@@ -6,6 +6,8 @@ Rows `merges/dishes #10` and `#13`, [plan](../../plan_1.4.0_leftovers.md) step 7
 the merges in game. Data: `kubejs/exported/food/` (2026-12-29) and the pack's one sandwich table,
 `kubejs/data/creativedelight/kubejs/creativedelight/sandwiches.js`. All columns: [burger_table.csv](burger_table.csv).
 
+**Pinned 2026-12-30** (owner, plan L50): the merges and the Cheeseburger values wait for the food additions. Nothing merges in 1.4.0.
+
 ## 1. Totals
 
 | | Now | After the proposed merges | With the optional ones too |

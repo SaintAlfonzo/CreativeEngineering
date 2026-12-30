@@ -33,11 +33,16 @@ number and order the owner sets.
 | `baking/baked-goods #32` | plan_food_farming.md | 2026-12-28 |
 | `baking/baked-goods #36` | plan_food_farming.md | 2026-12-28 |
 | `baking/baked-goods #12` | plan_food_farming.md | 2026-12-28 |
+| `merges/dishes #10` | plan_food_farming.md | 2026-12-30 |
+| `merges/dishes #13` | plan_food_farming.md | 2026-12-30 |
 
 ## Notes
 
 - `dairy-fats-and-batter #14` (owner, 2026-12-28): Vintage Delight's cheese leaves the pack in 1.4.0 (`#13`). Reevaluate it
   here as a use for Cheese Curds.
+- Burger and patty merges (`merges/dishes #10`, `#13`) and the Cheeseburger values (`food-tuning #93`): proposal in
+  [burger_table.md](todo/leftovers_1_4_0/burger_table.md) (owner, 2026-12-30: "pin these to food additions").
+- Jello, jam, ice and the other slippery blocks are reviewed together: `blockrunner #46` (owner, 2026-12-30).
 
 ## Order
 

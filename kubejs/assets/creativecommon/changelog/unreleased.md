@@ -351,6 +351,8 @@
 - **Fixed:** Snow drifts no longer form walls taller than a block or sit on permafrost in shallow piles.
 
 - **Fixed:** Mobs in the Nether drop their loot [dropped nothing].
+- **Changed:** Chocolate and caramel bricks, Permafrost and Rainbow Glass no longer slide. Polished, chiseled and pillar Packed Ice slide like Packed Ice; Paraffin Wax slides like ice at 0.85x speed [1.68x].
+- **Changed:** Crystallized Honey and Frozen Sea Lanterns walk at ice speed (1.25x) [1.00x], smooth plastic bricks at concrete speed (1.40x) [1.25x]; you jump normally from a Hazard Block [lower].
 
 ## Performance <!-- icon: minecraft:elytra -->
 

@@ -580,7 +580,9 @@ expect verb=player name=cp36a .*health=14(\.0)?\b
 > item replace entity cp36a weapon.mainhand with creativedelight:canned_strawberry
 > pbot eat cp36a main
 waitlog verb=pbot\.useitem bot=cp36a end=finish item=creativedelight:canned_strawberry 20
-expect verb=pbot\.useitem bot=cp36a end=finish .*health=16(\.0)?\b
+sleep 1
+> cdevtest player cp36a
+expect verb=player name=cp36a .*health=16(\.0)?\b
 > pbot spawn cp36b 330492.5 -60 31016.5 minecraft:overworld survival
 waitlog \[starter-kit\] .* kit given to cp36b 30
 sleep 1
@@ -596,7 +598,9 @@ expect verb=player name=cp36b .*health=14(\.0)?\b
 > item replace entity cp36b weapon.mainhand with creativedelight:canned_white_strawberry
 > pbot eat cp36b main
 waitlog verb=pbot\.useitem bot=cp36b end=finish item=creativedelight:canned_white_strawberry 20
-expect verb=pbot\.useitem bot=cp36b end=finish .*health=18(\.0)?\b
+sleep 1
+> cdevtest player cp36b
+expect verb=player name=cp36b .*health=18(\.0)?\b
 > pbot spawn cp36c 330498.5 -60 31016.5 minecraft:overworld survival
 waitlog \[starter-kit\] .* kit given to cp36c 30
 sleep 1

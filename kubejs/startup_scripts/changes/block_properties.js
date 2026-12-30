@@ -15,6 +15,31 @@ BlockEvents.modification(e => {
 		})
 	})
 
+	// Outliers the owner marked 2026-12-30 (feature_writeup/todo/leftovers_1_4_0/blockrunner_outliers.md, blockrunner.md 3.5):
+	// the block's own grip goes back to its look-alikes', the tier gives the speed.
+	var item = global.item
+	var friction = (ids, value) => ids.forEach(id => e.modify(id, block => { block.setFriction(value) }))
+	// plain grip: Create: Confectionery's bricks (own 0.8), permafrost (own 1.0), rainbow glass (own 0.97)
+	friction([
+		item.black_chocolate_bricks, item.black_chocolate_bricks_slab, item.black_chocolate_bricks_stairs,
+		item.caramel_bricks, item.caramel_bricks_slab, item.caramel_bricks_stairs,
+		item.chocolate_bricks, item.chocolate_bricks_slab, item.chocolate_bricks_stairs,
+		item.ruby_chocolate_bricks, item.ruby_chocolate_brick_slab, item.ruby_chocolate_brick_stairs,
+		item.white_chocolate_bricks, item.white_chocolate_bricks_slab, item.white_chocolate_bricks_stairs,
+		item.immersive_weathering_permafrost, item.rainbow_glass,
+	], 0.6)
+	// ice grip: Architects' Palette's packed ice shapes slide like Packed Ice (own 0.8), paraffin wax like ice (own 1.05)
+	friction([
+		item.chiseled_packed_ice, item.packed_ice_pillar, item.polished_packed_ice, item.polished_packed_ice_slab,
+		item.polished_packed_ice_stairs, item.polished_packed_ice_vertical_slab, item.polished_packed_ice_wall,
+		item.paraffin_wax_block,
+	], 0.98)
+	// D&D hazard block: normal jumps (own 0.8); its own slowdown was hidden by the tier
+	e.modify(item.create_dd_hazard_block, block => {
+		block.setJumpFactor(1.0)
+		block.setSpeedFactor(1.0)
+	})
+
 	// Visceral Heap porous flesh (very sticky tier): honey's jump factor 0.5, so it grips like honey
 	// rather than feeling like slime. Only with Creative Flesh, which turns the Heap on (plan_creative_flesh.md A3).
 	if (Platform.isLoaded('biomesoplenty') && Platform.isLoaded('creativeflesh')) {

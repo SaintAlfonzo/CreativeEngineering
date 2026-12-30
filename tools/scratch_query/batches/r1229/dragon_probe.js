@@ -55,12 +55,19 @@
 		return hits
 	}
 	function saved(e) { return e.saveWithoutId(new $ETag()) }
+	// Clumps saves a merged orb as clumpedMap {value: count}; without it an orb is Value times Count
+	function orb(t) {
+		if (!t.contains('clumpedMap')) return t.getShort('Value') * Math.max(1, t.getInt('Count'))
+		var map = t.getCompound('clumpedMap'), sum = 0
+		map.getAllKeys().forEach(k => { sum += parseInt(String(k)) * map.getInt(k) })
+		return sum
+	}
 	function sums(level) {
 		var xp = 0, items = 0
 		level.getAllEntities().forEach(e => {
 			if (e == null) return
 			var type = String(e.getType())
-			if (type.indexOf('experience_orb') >= 0) { var t = saved(e); xp += t.getShort('Value') * Math.max(1, t.getInt('Count')) }
+			if (type.indexOf('experience_orb') >= 0) { xp += orb(saved(e)) }
 			if (type == 'minecraft:item' && String(saved(e).getCompound('Item').getString('id')) == EGG) items++
 		})
 		return { xp: xp, items: items }

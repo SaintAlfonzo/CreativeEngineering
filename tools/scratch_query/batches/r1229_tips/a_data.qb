@@ -157,7 +157,7 @@ expect verb=kill drops=\S*minecraft:cooked_beef:
 expect verb=kill drops=\S*minecraft:cooked_porkchop:
 expect verb=kill drops=\S*minecraft:cooked_chicken:
 expect verb=kill drops=\S*minecraft:cooked_mutton:
-expect verb=kill drops=\S*(roe|caviar)
+expect verb=kill drops=\S*(roe|caviar|salmon_eggs)
 expect verb=kill drops=(?=\S*elder_guardian_slab)(?=\S*elder_guardian_eye)
 reject verb=kill drops=\S*_wool
 reject verb=kill drops=\S*minecraft:(beef|porkchop):

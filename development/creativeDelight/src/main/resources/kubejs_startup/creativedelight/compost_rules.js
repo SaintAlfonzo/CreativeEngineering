@@ -99,7 +99,7 @@
 	// Bulk plant matter: hay, straw, thatch, bark, mulch, sawdust, mushroom blocks, packed plant blocks.
 	C.category('plant_matter', 'medium', {
 		tags: [i.t_straw, i.any_bark],
-		ids: [/:(.*_)?(sawdust|mulch|bark|straw|hay|thatch)(_|$)/, /(kelp|pickerelweed|flax|sugar_cane|cactus|vanilla_pod|wart)_block$/],
+		ids: [new RegExp('^' + i.sawdust + '$'), /:(.*_)?(sawdust|mulch|bark|straw|hay|thatch)(_|$)/, /(kelp|pickerelweed|flax|sugar_cane|cactus|vanilla_pod|wart)_block$/],
 		blocks: ['HayBlock', 'HugeMushroomBlock', 'MossBlock'],
 		except: [/_hat/, /creosote/, /hay_nest/, /reinforced/],
 	})

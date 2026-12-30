@@ -68,6 +68,9 @@ docs; nothing was run. Check each premise again before editing.
 | L45 | same row, the guard patches for Create: Gravity | "delete, fail to start game if create gravity and creative atmosphere are both loaded, leave log note about creative atmosphere implementing and being incompatible with create gravity" | 2026-12-29 | owner, relayed by session "Coordinator" |
 | L46 | `dishes/jams #3`, bread cans (completes L41) | "all but golden, gilded adzuki and sweet roll", read as: Golden, Gilded, Adzuki Bun and Sweet Roll cans stay; Garlic, Cauliflower, Cantaloupe, Banana, Honey, Cornbread, Sourdough and Nether Sourdough cans become Canned Bread. The breads themselves are unchanged | 2026-12-29 | owner, relayed by session "Coordinator" |
 | L47 | loading tips, `interface #46`, `tooltips #29` | "Wait for my notes": no tip changes until the notes in [loading_tips.md](investigations_1.4.0/loading_tips.md) are finished, the 8 wrong tips included; the book is generated again then. The noted potion bucket and loading tooltips: "Later" (was LD7) | 2026-12-29 | owner, relayed by session "Coordinator" |
+| L48 | `gameplay/blockrunner #5`, outlier groups 1 to 9 | "apply them too": all nine recommended changes. Group 2: "packed ice should follow current packed ice", read as Packed Ice's own friction 0.98 | 2026-12-30 | owner, relayed by session "Coordinator" |
+| L49 | same list, group 10 (Jello) | "keep for now, mark this as a food additions row"; "mark ice and other slippery runspeed features as needing a review with the jello/jam review". Groups 11 to 23 stay as recommended | 2026-12-30 | owner, relayed by session "Coordinator" |
+| L50 | `merges/dishes #10`, `#13`, burger table | Merges: "pin these to food additions"; Cheeseburger values: "pinned". Nothing merges in 1.4.0 | 2026-12-30 | owner, relayed by session "Coordinator" |
 
 ## Premise results for the build rows
 

@@ -38,3 +38,16 @@ Step 8 of [plan_1.4.0_leftovers.md](../plan_1.4.0_leftovers.md), authorized by t
 - BF-FIX LTP-33: jelly sticks to the ground like slime -> two blocks higher; the sparking flint block is Supplementaries', not Architects Palette's. BF-FIX LTP-35: the bot stood
   12 blocks from the cows, wheat draws them from 10.
 - 23:16 paused for the update pipeline session (`releases #15`), on the owner's word to that session. Server A is down; LTP-36 to LTP-59 have not run.
+- 2026-12-29 23:46 A2 up (new superflat, `spawn-npcs=true`, all four fixed jars), no new error; `/serverpack` and the login mixin of the update pipeline load clean.
+- 2026-12-30 00:13 A2 done: 43 rows, 23 PASS on the first go. All product fixes of A1 hold: VOID-02, EF-66, LB-29, LTP-26. VOID-03, VOID-04, LTP-53, LTP-59 judged PASS from
+  the log.
+- BF-FIX EDL-33: eggs right after all three dragons, but the probe counted experience as value times count, which is wrong for orbs merged by Clumps -> it reads Clumps' own map.
+- **Product gap, fixed:** LTP-49, composters took straw and bark but not Immersive Engineering's sawdust (`dust_wood`); the rule only matched ids with "sawdust" in them.
+- Two more false tips, both noted in `tip_tests.csv` for `tooltips #45`: OT-014 (one cobweb only softens a fall, the pack's own rule) and OT-064 (a cauldron does not
+  wipe a map: Quark's Map Washing gives way to Supplementaries, which washes markers off).
+- BF-FIX LTP-58: only dreamwood **logs** stop a cart off a spectral rail (Botania's `ghost_rail_barrier` tag); the frame's key is `IsGlowing`. The tip says "dreamwood", which is loose.
+- BF-FIX LTP-57: a bot takes its own rope arrow back in the tick it leaves the bow (`RopeArrowEntity` asks for no ground) -> summoned here, shot by a player in LTP-69. Nock Enough
+  Arrows' torch arrow is hidden, the row uses Quark's.
+- LTP-29 and the hands of LTP-48 need a client: new rows LTP-69 and LTP-70 (K1).
+- BF-FIX CP-35 (health read before the heal), ATM-85 (husks not frozen this time: 1 and 4), LTP-23 (caviar is `salmon_eggs`), LTP-36 (the shulker box goes to the hand), LTP-39 (the
+  cow died of the spikes), LTP-41 (dirt may turn to grass), LTP-46 (limit 260), LTP-51 (zombies ignore invulnerable villagers), LTP-54 (the second fruit waits 10 game minutes).
