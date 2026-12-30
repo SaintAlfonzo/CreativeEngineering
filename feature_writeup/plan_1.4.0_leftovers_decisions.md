@@ -9,6 +9,12 @@ plan and leaves this file. When it is empty it stays, with a note saying so, for
 
 No question blocks a step (2026-12-29); rulings are L2 to L40 in the plan. This file stays for reuse.
 
+## Open, blocks nothing
+
+| Id | Row | Question | Options | Answer |
+|---|---|---|---|---|
+| LD6 | Remove Create: Gravity (L37), [report](investigations_1.4.0/create_gravity_removal.md) | Its rules are already done by Creative Atmosphere, but 7 low gravity rules for items, arrows, TNT and boats load only while the mod is there. Remove it? | **In 1.4.0 (rec):** about 10 lines in Creative Atmosphere, then the jar goes; one more End test. After 1.4.0. Keep it. Cost of removing: with void air switched off in the config, the End has no air rule at all | |
+
 ## Agent defaults waiting on the owner (more detail was asked for)
 
 - `dishes/jams #3`: the Mulberry Bread can becomes Canned Bread (10 / 12 per serving, was 18 / 14.4), because the pack has no can
