@@ -31,6 +31,7 @@ earlier runs.
 | K2 | [k_fog.qb](k_fog.qb) | client with Distant Horizons | CMP-107 | 10 to 35 |
 | O1 | [o_old_before.qb](o_old_before.qb) | server, new superflat, old jars | SWP-39, SWP-37 | 10 |
 | O2 | [o_old_after.qb](o_old_after.qb) | server, world saved by O1, installed jars | SWP-38, SWP-40 | 10 |
+| O2 | [s_speed.qb](s_speed.qb), then `r1229_tips/a_live.qb --rows LTP-49` | same boot | BR-113, LTP-49 | 3 |
 | W1 | [w_world.qb](w_world.qb) | server, new normal world, seed 8675309 | ST-346, ST-214, ST-347, ST-344, ST-345, ST-213, HNH-109 | 50 to 75 |
 | W2 | [w_biomes.qb](w_biomes.qb) | server, new world, seed 8675309, six one-biome dimensions | CR-131, WG-44, ST-348 | 30 to 60 |
 | Z | by hand, below | the server folder of any boot, last; one client launch | the refusal beside Create: Gravity | 5 to 10 |

@@ -173,10 +173,11 @@ do [{"click_slot": 45, "button": 2}, {"wait": 5}, {"click_slot": 47}, {"wait": 1
 srv> say LB27 COPIED
 srv> execute as @a run data get entity @s Inventory
 shot copied
-do [{"click_slot": 47}, {"wait": 5}, {"click": {"x": 4, "y": 4}}, {"wait": 20}]
-do [{"screen": "close"}, {"wait": 5}]
-sleep 1
+# below the menu, away from the lists of JEI; the item is read before it can be picked up
+do [{"click_slot": 47}, {"wait": 5}, {"click": {"x": 480, "y": 450}}, {"wait": 5}]
 srv> execute as @e[type=minecraft:item,limit=1] run data get entity @s Item
+shot dropped
+do [{"screen": "close"}, {"wait": 5}]
 sleep 1
 srv:expect has the following entity data: \[.*(solapplepie:lunchbox.*minecraft:apple.*solapplepie:lunchbox.*minecraft:apple|minecraft:apple.*solapplepie:lunchbox.*minecraft:apple.*solapplepie:lunchbox)
 srv:expect has the following entity data: \{(?=.*solapplepie:lunchbox)(?=.*(id: "minecraft:apple", Count: 2b|Count: 2b, id: "minecraft:apple"))(?=.*(id: "minecraft:bread", Count: 1b|Count: 1b, id: "minecraft:bread"))
@@ -255,6 +256,34 @@ srv> gamerule randomTickSpeed 3
 srv> fill 99840 120 0 99855 127 15 minecraft:air
 srv> forceload remove 99840 0 99855 15
 srv:reject (Unknown (item|block|block type|entity|or incomplete command)|Incorrect argument for command|That position is not loaded|No player was found)
+
+## JC-36 | The Creative Generator is in JEI in creative and for operators, not in survival
+@group pair
+@client true
+@feature jei_coverage
+@family client/jei/interface
+@commands one JEI search in creative, one in survival with operator rights, one in survival without
+@pass listed, listed, not listed
+@fails OperatorOnlyJEI of Creative Atmosphere, the tag physics/jei_creative_only
+@odds Create Additions' creative tab stays an owner look: the pack disables the creative menu
+@from feature_writeup/todo/leftovers_1_4_0/step2_results.md test jei-coverage #34
+@code development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/compat/jei
+srv> op @a
+srv> gamemode creative @a
+do [{"screen": "close"}, {"wait": 10}]
+do {"wait": "jei"}
+do {"wait": 40}
+do {"jei_search": "creative generator", "expect": "createaddition:creative_energy"}
+srv> gamemode survival @a
+do {"wait": 60}
+do {"jei_search": "creative generator", "expect": "createaddition:creative_energy"}
+srv> deop @a
+do {"wait": 60}
+do {"jei_search": "creative generator", "reject": "createaddition:creative_energy"}
+do {"jei_search": ""}
+srv> op @a
+srv> gamemode creative @a
+srv:reject (Unknown (item|block|block type|entity|or incomplete command)|Incorrect argument for command|No player was found)
 
 @@section 2
 @@title 1.4.0 leftovers step 5a: void bubbles sent by a dedicated server

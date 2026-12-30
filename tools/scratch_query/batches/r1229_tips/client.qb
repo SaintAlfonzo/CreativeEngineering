@@ -67,7 +67,9 @@ do {"wait": 20}
 > setblock 101204 120 10 minecraft:beacon
 > setblock 101212 120 10 minecraft:beacon
 > setblock 101220 120 10 minecraft:beacon
-> setblock 101212 124 10 quark:red_corundum_cluster[facing=east]
+# a beam sent sideways only shows when another cluster turns it up again within 64 blocks
+> setblock 101212 124 10 quark:red_corundum_cluster[facing=west]
+> setblock 101208 124 10 quark:red_corundum_cluster[facing=up]
 > setblock 101220 124 10 minecraft:tinted_glass
 > tp @s 101212.5 120 1.5 0 0
 do {"wait": "chunks"}
@@ -92,8 +94,8 @@ shot glint hide=hand,crosshair
 > kill @e[type=minecraft:item_frame,x=101200,y=118,z=0,dx=32,dy=10,dz=16]
 > fill 101200 119 0 101231 135 15 minecraft:air
 > forceload remove 101200 0 101231 15
-look beams: the middle beam bends sideways at the cluster and is red after it, the right one is fainter above the glass, the left one is plain
-look wthit_glass: the tooltip says that glass needs Silk Touch (or what it drops); glint: the right sword shines red, the left purple
+look beams: the middle beam bends to the right at the first cluster, up again at the second and is red after it; the left one is fainter above the glass, the right one is plain
+look wthit_glass: the tooltip says that glass needs Silk Touch (or what it drops); glint: the left sword shines red, the right purple
 do [{"screen": "close"}, {"wait": 5}]
 do {"macro": "clean_shot_end"}
 reject (Unknown (item|block|block type|entity|or incomplete command)|Incorrect argument for command|That position is not loaded|No player was found)

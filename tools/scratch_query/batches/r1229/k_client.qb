@@ -202,17 +202,17 @@ reject (Unknown (item|block|block type|entity|or incomplete command)|Incorrect a
 do [{"screen": "close"}, {"wait": 3}]
 do {"macro": "clean_shot"}
 do {"wait": "jei"}
-do [{"screen": "jei_category:creativecompat:world/hoe_shovel"}, {"wait": 10}, {"jei_tab": "creativecompat:world/hoe_shovel", "expect": "jei_tab creativecompat:world/hoe_shovel page 1/"}, {"wait": 5}]
+do [{"screen": "jei_category:creativecompat:world/hoe_shovel"}, {"wait": 10}, {"jei_tab": "creativecompat:world/hoe_shovel", "expect": "creativecompat:world/hoe_shovel page 1/"}, {"wait": 5}]
 shot tab_hoe_shovel
-do [{"screen": "jei_category:creativecompat:world/rich_soil"}, {"wait": 10}, {"jei_tab": "creativecompat:world/rich_soil", "expect": "jei_tab creativecompat:world/rich_soil page 1/"}, {"wait": 5}]
+do [{"screen": "jei_category:creativecompat:world/rich_soil"}, {"wait": 10}, {"jei_tab": "creativecompat:world/rich_soil", "expect": "creativecompat:world/rich_soil page 1/"}, {"wait": 5}]
 shot tab_rich_soil
-do [{"screen": "jei_category:creativecompat:world/pouring"}, {"wait": 10}, {"jei_tab": "creativecompat:world/pouring", "expect": "jei_tab creativecompat:world/pouring page 1/"}, {"wait": 5}]
+do [{"screen": "jei_category:creativecompat:world/pouring"}, {"wait": 10}, {"jei_tab": "creativecompat:world/pouring", "expect": "creativecompat:world/pouring page 1/"}, {"wait": 5}]
 shot tab_pouring
-do [{"screen": "jei_category:creativecompat:world/harvesting"}, {"wait": 10}, {"jei_tab": "creativecompat:world/harvesting", "expect": "jei_tab creativecompat:world/harvesting page 1/"}, {"wait": 5}]
+do [{"screen": "jei_category:creativecompat:world/harvesting"}, {"wait": 10}, {"jei_tab": "creativecompat:world/harvesting", "expect": "creativecompat:world/harvesting page 1/"}, {"wait": 5}]
 shot tab_harvesting
-do [{"screen": "jei_category:creativecompat:world/machine_fuel"}, {"wait": 10}, {"jei_tab": "creativecompat:world/machine_fuel", "expect": "jei_tab creativecompat:world/machine_fuel page 1/"}, {"wait": 5}]
+do [{"screen": "jei_category:creativecompat:world/machine_fuel"}, {"wait": 10}, {"jei_tab": "creativecompat:world/machine_fuel", "expect": "creativecompat:world/machine_fuel page 1/"}, {"wait": 5}]
 shot tab_machine_fuel
-do [{"screen": "jei_category:creativecompat:world/reservoirs"}, {"wait": 10}, {"jei_tab": "creativecompat:world/reservoirs", "expect": "jei_tab creativecompat:world/reservoirs page 1/"}, {"wait": 5}]
+do [{"screen": "jei_category:creativecompat:world/reservoirs"}, {"wait": 10}, {"jei_tab": "creativecompat:world/reservoirs", "expect": "creativecompat:world/reservoirs page 1/"}, {"wait": 5}]
 shot tab_reservoirs
 do [{"screen": "jei_category:creativecompat:world/hoe_shovel"}, {"wait": 5}, {"jei_tab": "creativecompat:world/hoe_shovel", "page": 2}, {"wait": 5}]
 shot tab_hoe_shovel_p2
@@ -265,7 +265,7 @@ do [{"screen": "jei_recipes:endercrop:tilled_end_stone"}, {"wait": 5}, {"jei_tab
 shot recipe_tilled_end_stone
 do [{"screen": "jei_recipes:vinery:dirt_path_slab"}, {"wait": 5}, {"jei_tab": "creativecompat:world/hoe_shovel"}, {"wait": 5}]
 shot recipe_dirt_path_slab
-do [{"screen": "jei_recipes:supplementaries:ash"}, {"wait": 5}, {"jei_tab": "creativecompat:world/hoe_shovel"}, {"wait": 5}]
+do [{"screen": "jei_recipes:immersive_weathering:ash_layer_block"}, {"wait": 5}, {"jei_tab": "creativecompat:world/hoe_shovel"}, {"wait": 5}]
 shot recipe_ash
 do [{"screen": "close"}, {"wait": 3}]
 look the hoe page has the End Stone row; each recipe page shows the tool and the block before it
@@ -308,7 +308,7 @@ shot salt_dust
 do {"jei_search": "Mulberry Bread", "reject": "upgrade_aquatic:mulberry_bread"}
 do {"jei_search": "Salt Lick", "expect": "hearthandharvest:salt_lick"}
 do {"jei_search": ""}
-do [{"screen": "jei_uses:hearthandharvest:salt_lick"}, {"wait": 10}]
+do [{"screen": "jei_uses:hearthandharvest:salt_lick"}, {"wait": 10}, {"jei_tab": "jei:information"}, {"wait": 5}]
 shot lick_info
 do [{"screen": "jei_recipes:alexsmobs:shrimp_fried_rice"}, {"wait": 10}]
 shot shrimp_rice
@@ -321,29 +321,6 @@ shot mushroom_blocks
 do {"jei_search": ""}
 do [{"screen": "close"}, {"wait": 3}]
 look salt_dust: a hand row and a dispenser row that melt ice and snow; lick_info: the refill note; shrimp_rice: the mantis shrimp page or note; jam_bread: bread and a jam jar; mushroom_blocks: the Fungi blocks beside the vanilla ones
-reject (Unknown (item|block|block type|entity|or incomplete command)|Incorrect argument for command|That position is not loaded|No player was found)
-
-## JC-36 | Creative Energy is in JEI in creative and not in survival
-@group client
-@client true
-@feature jei_coverage
-@commands one search in each game mode
-@pass listed in creative only
-@fails removed_items.js, the tag jei_creative_only. Listed in survival: the capture player has operator rights, so read how the switch decides (survival without cheats is what the test asks) before calling it a FAIL
-@odds Create Additions' creative tab stays an owner look: the pack disables the creative menu
-@from feature_writeup/todo/leftovers_1_4_0/step2_results.md test jei-coverage #34
-@code kubejs/startup_scripts/removed/removed_items.js
-do [{"screen": "close"}, {"wait": 3}]
-do {"macro": "clean_shot"}
-do {"wait": "jei"}
-> gamemode creative @s
-do {"wait": 20}
-do {"jei_search": "creative energy", "expect": "createaddition:creative_energy"}
-> gamemode survival @s
-do {"wait": 40}
-do {"jei_search": "creative energy", "reject": "createaddition:creative_energy"}
-do {"jei_search": ""}
-> gamemode creative @s
 reject (Unknown (item|block|block type|entity|or incomplete command)|Incorrect argument for command|That position is not loaded|No player was found)
 
 ## EF-67 | JEED: the hazard cans are listed under Poison
@@ -360,7 +337,7 @@ reject (Unknown (item|block|block type|entity|or incomplete command)|Incorrect a
 do [{"screen": "close"}, {"wait": 3}]
 do {"macro": "clean_shot"}
 do {"wait": "jei"}
-do {"jei_search": "Canned Spider Eyes", "expect": "canned_goods:canned_spider_eyes"}
+do {"jei_search": "Canned Night Berries", "expect": "canned_goods:canned_spider_eyes"}
 do {"jei_search": ""}
 do [{"screen": "jei_uses:canned_goods:canned_spider_eyes"}, {"wait": 5}, {"jei_tab": true}, {"wait": 5}]
 shot spider_eye_can
@@ -510,6 +487,8 @@ do {"wait": 20}
 do {"wait": "chunks"}
 > setblock 102503 120 9 minecraft:red_banner
 > setblock 102506 120 6 minecraft:water_cauldron[level=3]
+# in creative the empty map stays in the hand
+> gamemode survival @s
 > item replace entity @s weapon.mainhand with minecraft:map
 do [{"look": {"from": "102503.5 121.65 4.5", "at": "102503.5 135 5.5"}}, {"wait": 10}, {"use": "item"}, {"wait": 40}]
 do [{"look": {"from": "102503.5 121.65 6.5", "at": "102503.5 120.8 9.5"}}, {"wait": 10}, {"use": "block"}, {"wait": 20}]
@@ -607,11 +586,8 @@ do {"wait": 20}
 > fill 102544 119 0 102559 119 15 minecraft:smooth_stone
 > tp @s 102551.5 120 2.5 0 0
 do {"wait": "chunks"}
-> setblock 102549 120 6 engineersdecor:small_lab_furnace[facing=north]
-> item replace block 102549 120 6 container.0 with minecraft:bricks 8
-> setblock 102553 120 6 engineersdecor:small_electrical_furnace[facing=north]
-> item replace block 102553 120 6 container.0 with minecraft:bricks 8
-> item replace block 102549 120 6 container.1 with minecraft:coal 8
+> setblock 102549 120 6 engineersdecor:small_lab_furnace[facing=north]{Items:[{Slot:0b,id:"minecraft:bricks",Count:8b},{Slot:1b,id:"minecraft:coal",Count:8b}]}
+> setblock 102553 120 6 engineersdecor:small_electrical_furnace[facing=north]{Items:[{Slot:0b,id:"minecraft:bricks",Count:8b}]}
 > gamemode survival @s
 do [{"look": {"from": "102549.5 121.65 4.0", "at": "102549.5 120.6 6.5"}}, {"wait": 10}, {"use": "block"}, {"wait": 20}, {"widgets": true}]
 shot lab_furnace
@@ -660,11 +636,11 @@ do [{"slot": 4}, {"wait": 5}, {"eat": true}, {"wait": 10}]
 do [{"slot": 4}, {"wait": 5}, {"eat": true}, {"wait": 10}]
 > foodlist size
 sleep 2
-expect (?i)\[CHAT\].*\b3\b
+expect eaten 3 unique foods
 > item replace entity @s hotbar.4 with solcarrot:food_book
 do [{"slot": 4}, {"wait": 5}, {"use": "item"}, {"wait": "screen:FoodBookScreen"}, {"wait": 10}, {"widgets": true}]
 shot stats_page
-do [{"press": "key.right"}, {"wait": 10}, {"widgets": true}]
+do [{"click_widget": {"class": "PageFlipButton", "n": 1}}, {"wait": 10}, {"widgets": true}]
 shot next_page
 do [{"screen": "close"}, {"wait": 5}]
 > foodlist size

@@ -58,3 +58,10 @@ Step 8 of [plan_1.4.0_leftovers.md](../plan_1.4.0_leftovers.md), authorized by t
 - LTP-58: a cart leaves dreamwood logs on the far side but no longer floats: stone behind them stops it.
 - Owner marks for the block speed outliers built (plan L48): BR-113 joins boot O2, with LTP-49 (sawdust).
 - 00:41 server A2 down; Creative Delight and Creative Atmosphere built.
+- 2026-12-30 00:58 paired server and client (P): LB-25, LB-26, LB-28 and VOID-15 run; the lunchbox keeps its food through the creative menu on a server.
+- 01:14 client (K0, K1): 27 rows, no crash. Faults of the rows, corrected: LTP-66 to LTP-68 (a page turn is a step of its own in Patchouli's history), CP-39 (Canned Cornbread Stuffing is
+  another food), EF-67 (the can is named Canned Night Berries), JW-29 (expect), JW-31 (the ash of the row is Immersive Weathering's), CQ-JW-33 (in creative the empty map stays in
+  the hand), FDI-11 (the reply is no chat line), RC-209 (`item replace block` does not reach Engineer's Decor furnaces), LTP-61 (Quark drops a beam that is sent sideways and never
+  turned up again), LB-27 (the click outside the menu landed on JEI's side).
+- JC-36 moved to the paired launch: operators see creative items in JEI on purpose, and the player of a single-player capture is always one.
+- LTP-70 stays with live play: villagers summoned without data are babies.

@@ -2148,22 +2148,22 @@ Looks:
 
 ## Client block r1229, 1.4.0 leftovers (2026-12-29)
 
-Batches: [r1229](../../tools/scratch_query/batches/r1229/README.md). No row has run.
+Batches: [r1229](../../tools/scratch_query/batches/r1229/README.md), run 2026-12-30. "Read" is what the pictures show; the look itself is yours to mark.
 
 Looks:
 
-- **VOID-14** Void air bubbles in the End, with Create gear, under water and in creative -> one bar of void bubbles; the Create backtank timer with gear; the vanilla bar only under water; none in creative | `misc-gameplay #7`
-- **HNH-110** Watering cans in item frames and in the hand -> six different cans | `farming/crops #46`
-- **PO-48** Water Walker and Lava Walker as bottle, splash, lingering, arrow, in a Create tank and as particles -> blue against orange-red | `potions/potions #7`
-- **PO-47** Names, times and JEI brewing pages of Water Walker, Lava Walker, Magnet and Experience -> no raw key, pages readable | `potions/potions #7`
+- **VOID-14** Void air bubbles in the End, with Create gear, under water and in creative -> one bar of void bubbles; the Create backtank timer with gear; the vanilla bar only under water; none in creative | `misc-gameplay #7` | [void](../../test_captures/judgement/r1229_sheets/void.png), read: 7 bubbles after 15 s, 4 after 30 s, the timer alone with gear, blue bubbles only under water, none in creative
+- **HNH-110** Watering cans in item frames and in the hand -> six different cans | `farming/crops #46` | [watering](../../test_captures/judgement/r1229_sheets/watering.png), read: six different cans, the same in the hand
+- **PO-48** Water Walker and Lava Walker as bottle, splash, lingering, arrow, in a Create tank and as particles -> blue against orange-red | `potions/potions #7` | [potions](../../test_captures/judgement/r1229_sheets/potions.png), read: arrows and particles are blue against orange-red; the Lava Walker bottles look magenta under the enchantment shine; the tanks are outside the picture
+- **PO-47** Names, times and JEI brewing pages of Water Walker, Lava Walker, Magnet and Experience -> no raw key, pages readable | `potions/potions #7` | [brewing](../../test_captures/judgement/r1229_sheets/brewing.png), read: Water Walker, Magnet and Experience pages right; Water Walker + spider eye -> Lava Walker is one of 15 pages, turn to it by hand
 - **CMP-108** to **CMP-111** Title screen over four starts, with no `panorama.dat` in the game folder -> another picture of the pack each start; the End one only after visiting the End | `interface #32`
 - **CMP-107** Distant Nether terrain with Distant Horizons in five biomes -> no seam in color or density | `creative-compat-publish #66`
-- **JW-29** to **JW-32** The six new JEI tabs -> titles and icons right, no empty slot, nothing cut off | `jei/jei-coverage #2`
+- **JW-29** to **JW-32** The six new JEI tabs -> titles and icons right, no empty slot, nothing cut off | `jei/jei-coverage #2` | [jei2](../../test_captures/judgement/r1229_sheets/jei2.png), [fuel](../../test_captures/judgement/r1229_sheets/fuel.png), [jei_misc](../../test_captures/judgement/r1229_sheets/jei_misc.png)
 - **LTP-66** Book of Tips: landing page at the pack's GUI scale, a family and a page -> readable, nothing cut off | `tooltips #29`
 - **LTP-67** Book of Tips with a feature switched off -> the Disabled tips page reads right | `tooltips #29`
 - **TT-47** New tooltip lines of straw, knives, chalk, pipes and food types (drafts, mark them), dragon eggs and Salt Lick -> wording as wanted | `ui/tooltips #2`
-- **TT-46** Hunger bar rows on cans and alcohol -> one serving's shanks then "x4", yellow intoxication shanks, nothing overlapped | `ui/tooltips #2`, `tooltips #42`
-- **CP-36** Tooltips of the stew, pufferfish, golden, soup and milk cans, the longest ones too -> "Servings", then effects or acts; the box fits the screen | `cans/canning #20`
+- **TT-46** Hunger bar rows on cans and alcohol -> one serving's shanks then "x4", yellow intoxication shanks, nothing overlapped | `ui/tooltips #2`, `tooltips #42` | [cans](../../test_captures/judgement/r1229_sheets/cans.png), read: x4, x2 and no number; yellow on Egg Grog and Dread Nog, plain on bread
+- **CP-36** Tooltips of the stew, pufferfish, golden, soup and milk cans, the longest ones too -> "Servings", then effects or acts; the box fits the screen | `cans/canning #20` | texts PASSED from the log 2026-12-30, the box size is yours
 - **ST-348** A witch village in a normal world -> the hills around it are whole, the houses do not look buried | `structures/terrain #8`
 - **Armor trims** Trim copper, echo and felsic armor at a smithing table and wear it -> the trim pattern is drawn and the rest of the suit keeps its own color | `gear-tuning #12`
 

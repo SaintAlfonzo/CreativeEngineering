@@ -66,7 +66,8 @@ do [{"click_widget": "Creative Atmosphere"}, {"wait": "screen:GuiBookEntry"}, {"
 shot entry
 do [{"scroll": -1}, {"wait": 10}]
 shot entry_next
-do [{"press": "backspace"}, {"wait": 5}, {"press": "backspace"}, {"wait": 5}, {"assert_screen": "GuiBookLanding"}, {"screen": "close"}, {"wait": 5}]
+# a page turn is a step of its own in the history of Patchouli
+do [{"press": "backspace"}, {"wait": 5}, {"press": "backspace"}, {"wait": 5}, {"press": "backspace"}, {"wait": 5}, {"assert_screen": "GuiBookLanding"}, {"screen": "close"}, {"wait": 5}]
 > execute in minecraft:the_nether run tp @s 0.5 100 0.5 0 0
 do {"wait": "chunks"}
 sleep 3
@@ -154,7 +155,8 @@ do [{"press": "backspace"}, {"wait": 5}, {"press": "backspace"}, {"wait": 5}, {"
 do {"macro": "clean_shot_end"}
 look before, after_f3t and after_reload show the same two tips
 reject (?i)---- Minecraft Crash Report
-reject (Unknown (item|block|block type|entity|or incomplete command)|Incorrect argument for command|That position is not loaded|No player was found)
+# a book of another mod names two icons that do not exist; the reload logs them
+reject ((?<!Invalid icon item stack: )Unknown (item|block|block type|entity|or incomplete command)|Incorrect argument for command|That position is not loaded|No player was found)
 
 ## CP-39 | Canned Bread in JEI: one recipe with nine breads; the eight old bread cans are gone
 @group client
@@ -176,7 +178,7 @@ do [{"screen": "close"}, {"wait": 3}, {"screen": "inventory"}, {"wait": 10}]
 do {"jei_search": "Canned Banana Bread", "expect": "n 0"}
 do {"jei_search": "Canned Cantaloupe Bread", "expect": "n 0"}
 do {"jei_search": "Canned Cauliflower Bread", "expect": "n 0"}
-do {"jei_search": "Canned Cornbread", "expect": "n 0"}
+do {"jei_search": "Canned Cornbread", "expect": "n 1 first canned_goods:canned_cornbread_stuffing"}
 do {"jei_search": "Canned Garlic Bread", "expect": "n 0"}
 do {"jei_search": "Canned Honey Bread", "expect": "n 0"}
 do {"jei_search": "Canned Sourdough", "expect": "n 0"}

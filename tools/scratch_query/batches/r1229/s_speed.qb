@@ -1,0 +1,26 @@
+# SPDX-License-Identifier: GPL-3.0-only
+# 1.4.0 leftovers (2026-12-30): the block speed outliers the owner marked (plan L48). Read from the server's own /dumpsurface, so any
+# world does. Run it on boot O2, after o_old_after.qb, together with LTP-49 of r1229_tips/a_live.qb.
+
+@@section 1
+@@title 1.4.0 leftovers step 7: grip and tiers of the marked blocks
+@@family server/data/gameplay
+@@feature blockrunner
+@@phase server
+@@date 2026-12-30
+@@reviewed 2026-12-30
+@@prep difficulty=normal spawn-monsters=false spawn-animals=false spawn-npcs=true
+@@jars creativeatmosphere creativecommon creativedevtools
+@@sources feature_writeup/todo/leftovers_1_4_0/blockrunner_outliers.md feature_writeup/blockrunner.md
+@@code kubejs/startup_scripts/changes/block_properties.js kubejs/data/creativeatmosphere/kubejs/tags/surface_tags.js
+
+## BR-113 | Marked outliers: grip, jump and tier of 47 blocks; the other groups keep theirs
+@group A
+@commands /dumpsurface, then every block of the marked list compared with the values it should have now
+@pass groups 1 to 9 have the new friction, jump, speed or tier; groups 10 to 23 the values of the list
+@fails block_properties.js (startup script), surface_tags.js; a block that is missing: the list is older than the mod
+@from gameplay/blockrunner #5
+> dumpsurface
+sleep 15
+shell python3 -I "$INST/tools/scratch_query/batches/r1229/r1229_speed.py" "$INST/feature_writeup/todo/leftovers_1_4_0/blockrunner_outliers.csv" kubejs/exported/surface_audit.json
+bootexpect BlockRunner tier overlaps checked: \d+ ids, 0 overlap
