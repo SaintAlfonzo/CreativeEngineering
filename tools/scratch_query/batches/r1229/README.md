@@ -37,7 +37,7 @@ earlier runs.
 
 Together about 4 to 6 hours of machine time without reruns.
 
-- A1 to A3: `boot.sh prep OUT world a_mixins:1`, then `up` and `run`. All ten sections have the same prep. EDL-33 must be the first
+- A1 to A3: `boot.sh prep OUT world a_mixins:1`, then `up` and `run`. A boot that also runs r1229_tips needs `spawn-npcs=true` in `server.properties` (LTP-29). All ten sections have the same prep. EDL-33 must be the first
   row: it needs an End where no dragon died.
 - W1: keep the row order, ST-344 reads what the census rows save. W1 and W2 use no probe, because the `/reload` that brings one in
   drops Chunky's commands.

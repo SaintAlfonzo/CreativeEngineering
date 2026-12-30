@@ -188,7 +188,7 @@ reject (\[cdevtest\] .*(done=0|error=|placed=false)|Unknown (item|block|block ty
 @group A
 @commands a bot with two rings uses them on a male villager, a female one stands 3 blocks away; then a pair 12 blocks apart
 @pass the rings of the first pair are used up; the second pair keeps both rings
-@fails Minecraft Comes Alive MatchmakersRingItem; both villagers must be adults and unmarried (setup)
+@fails Minecraft Comes Alive MatchmakersRingItem; both villagers must be adults and unmarried; the server needs spawn-npcs=true, or villagers vanish at once (setup)
 @from interface #46; tips creativecompat:hold_two_matchmakers_rings_and_use_one_on_a
 @family server/entities/mobs
 pace 0.4
@@ -545,7 +545,7 @@ reject (\[cdevtest\] .*(done=0|error=|placed=false)|Unknown (item|block|block ty
 @group A
 @commands each piston gets a redstone block; the chest holds a diamond; the chain joins two stones; apple jelly pushed with apple jello on top, and with banana jam on top; flint passes an iron block six times
 @pass chest and diamond one block on; both stones moved; the apple jello moved and the banana jam stayed; fire beside the flint; stone above the dispenser
-@fails quark Pistons Move Tile Entities, Chains Connect Blocks, Dispensers Place Blocks; the jam stick rule of Creative Delight; architects_palette flint
+@fails quark Pistons Move Tile Entities, Chains Connect Blocks, Dispensers Place Blocks; the jam stick rule of Creative Delight; supplementaries flint_block
 @from interface #46; tips creativecompat:pistons_can_push_chests_and_other_storage creativeengineering:quark_chains_hold_blocks_together_when_a creativedelight:jam_and_jello_blocks_of_the_same_fruit_stick creativecompat:push_a_flint_block_past_an_iron_block_with_a
 pace 0.4
 > forceload add 310496 42000 310527 42031
@@ -559,19 +559,19 @@ sleep 2
 > setblock 310501 -60 42009 minecraft:chain[axis=z]
 > setblock 310501 -60 42010 minecraft:stone
 > setblock 310499 -60 42008 minecraft:redstone_block
-> setblock 310500 -60 42014 minecraft:piston[facing=east]
-> setblock 310501 -60 42014 fruitsdelight:apple_jelly_block
-> setblock 310501 -59 42014 fruitsdelight:apple_jello_block
-> setblock 310499 -60 42014 minecraft:redstone_block
-> setblock 310500 -60 42018 minecraft:piston[facing=east]
-> setblock 310501 -60 42018 fruitsdelight:apple_jelly_block
-> setblock 310501 -59 42018 vintagedelight:banana_jam_block
-> setblock 310499 -60 42018 minecraft:redstone_block
+> setblock 310500 -58 42014 minecraft:piston[facing=east]
+> setblock 310501 -58 42014 fruitsdelight:apple_jelly_block
+> setblock 310501 -57 42014 fruitsdelight:apple_jello_block
+> setblock 310499 -58 42014 minecraft:redstone_block
+> setblock 310500 -58 42018 minecraft:piston[facing=east]
+> setblock 310501 -58 42018 fruitsdelight:apple_jelly_block
+> setblock 310501 -57 42018 vintagedelight:banana_jam_block
+> setblock 310499 -58 42018 minecraft:redstone_block
 > setblock 310516 -60 42004 minecraft:dispenser[facing=up]{Items:[{Slot:0b,id:"minecraft:stone",Count:4b}]}
 > setblock 310515 -60 42004 minecraft:redstone_block
 > fill 310514 -61 42012 310524 -61 42020 minecraft:netherrack
 > setblock 310516 -60 42016 minecraft:sticky_piston[facing=east]
-> setblock 310517 -60 42016 architects_palette:flint_block
+> setblock 310517 -60 42016 supplementaries:flint_block
 > setblock 310518 -60 42017 minecraft:iron_block
 > setblock 310517 -60 42017 minecraft:iron_block
 repeat 6
@@ -585,18 +585,18 @@ sleep 2
 > cdevtest inv 310502 -60 42004
 > cdevtest state 310502 -60 42008
 > cdevtest state 310502 -60 42010
-> cdevtest state 310502 -59 42014
-> cdevtest state 310502 -60 42018
-> cdevtest state 310501 -59 42018
+> cdevtest state 310502 -57 42014
+> cdevtest state 310502 -58 42018
+> cdevtest state 310501 -57 42018
 > cdevtest state 310516 -59 42004
 > cdevtest count 310512 -60 42010 310526 -58 42022 minecraft:fire
 expect verb=state pos=310502,-60,42004 state="?minecraft:chest
 expect verb=inv slot=0 item=minecraft:diamond\*3
 expect verb=state pos=310502,-60,42008 state="?minecraft:stone\b
 expect verb=state pos=310502,-60,42010 state="?minecraft:stone\b
-expect verb=state pos=310502,-59,42014 state="?fruitsdelight:apple_jello_block
-expect verb=state pos=310502,-60,42018 state="?fruitsdelight:apple_jelly_block
-expect verb=state pos=310501,-59,42018 state="?vintagedelight:banana_jam_block
+expect verb=state pos=310502,-57,42014 state="?fruitsdelight:apple_jello_block
+expect verb=state pos=310502,-58,42018 state="?fruitsdelight:apple_jelly_block
+expect verb=state pos=310501,-57,42018 state="?vintagedelight:banana_jam_block
 expect verb=state pos=310516,-59,42004 state="?minecraft:stone\b
 expect verb=count block=minecraft:fire n=[1-9]
 > kill @e[type=!minecraft:player,x=310496,y=-64,z=42000,dx=31,dy=40,dz=31]
@@ -704,14 +704,14 @@ shell python3 -I "$INST/tools/scratch_query/batches/r1229_tips/ltp_check.py" LTP
 > fill 310599 -61 42014 310600 -61 42016 quark:grate
 > fill 310602 -61 42014 310603 -61 42016 minecraft:stone
 > fill 310599 -63 42014 310600 -62 42016 minecraft:air
-> summon minecraft:cow 310600 -60 42010.5 {PersistenceRequired:1b,Tags:["l294g"]}
-> summon minecraft:cow 310603 -60 42010.5 {PersistenceRequired:1b,Tags:["l294s"]}
+> summon minecraft:cow 310600 -60 42011.5 {PersistenceRequired:1b,Tags:["l294g"]}
+> summon minecraft:cow 310603 -60 42011.5 {PersistenceRequired:1b,Tags:["l294s"]}
 > pbot spawn l294 310601.5 -60 42019.5 minecraft:overworld survival
 waitlog \[starter-kit\] .* kit given to l294 30
 > clear l294
 > effect clear l294
 > pbot pickup l294 off
-> tp l294 310601.5 -60 42022.5
+> tp l294 310601.5 -60 42020.8
 > pbot hold l294 minecraft:wheat 1
 sleep 25
 > execute as @e[tag=l294s] at @s if entity @s[x=310598,y=-62,z=42017,dx=7,dy=5,dz=8] run say LTP-35 stone lane crossed

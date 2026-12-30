@@ -137,6 +137,10 @@ public class CreativeCommon
 		MinecraftForge.EVENT_BUS.register(com.SaintAlfonzo.creativecommon.playersettings.PlayerSettings.class);
 		if (FMLEnvironment.dist == Dist.CLIENT)
 			MinecraftForge.EVENT_BUS.register(com.SaintAlfonzo.creativecommon.playersettings.client.PlayerSettingsClient.class);
+		// /serverpack: updates, restarts and rollbacks by the launcher outside the game (serverpack/;
+		// design_server_updates.md 7)
+		if (FMLEnvironment.dist == Dist.DEDICATED_SERVER)
+			MinecraftForge.EVENT_BUS.register(com.SaintAlfonzo.creativecommon.serverpack.ServerPack.class);
 		// Tips in chat, from the loading screens' files (loadingtips/; [chat_tips]; TODO ui/loadingtips #2)
 		MinecraftForge.EVENT_BUS.register(com.SaintAlfonzo.creativecommon.loadingtips.ChatTips.class);
 		// Gear-held effects marked for the client (armor and tool scripts -> effect/GearEffectMarks), so the inventory

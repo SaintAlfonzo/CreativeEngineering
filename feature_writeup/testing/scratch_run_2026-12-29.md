@@ -28,3 +28,13 @@ Step 8 of [plan_1.4.0_leftovers.md](../plan_1.4.0_leftovers.md), authorized by t
 - BF-FIX JW-37: the leaves were placed unripe -> age 3. JW-33: a map without markers also uses a level of water. JW-34: a Milk Bottle does not pour back into a milk cauldron.
 - Our End gravity replaces Create: Gravity one to one: nine object types fall at 0.500 of the Overworld pull (ATM-84), the pull at the main island is unchanged (ATM-83).
 - BF-FIX ATM-85: husks freeze in the End, so cold takes 60 % off their fall damage: 0.4 and 1.6 stand for 1 and 4.
+- BF-FIX LTP-23: ancient debris drops `raw_debris`, which the pattern left out; redstone's Fortune III is only 1.33 times -> limit 1.15. All ten ores multiply.
+- LTP-25: pigs refuse golden carrots, so tip OT-015 is false; the row now expects that. The text waits for the owner's tip notes (`tooltips #45`), with seven other false tips of
+  `tip_tests.csv`.
+- **Product bug, fixed:** LTP-26, a sinister carrot (and any item, name tags too) did nothing on a zombie horse: Survivality's rideable zombie horses take the click first. The item
+  goes first now (`ZombieHorseItems` in Creative Compat).
+- Setup fault LTP-29: the server ran with `spawn-npcs=false` (settings of `a_mixins`), which removes villagers at once -> boots with tips rows take `spawn-npcs=true`.
+- LTP-32 failed through the runner's own probe batch, whose end released all loaded chunks: never run a second `qrun.py` on a server while a batch runs.
+- BF-FIX LTP-33: jelly sticks to the ground like slime -> two blocks higher; the sparking flint block is Supplementaries', not Architects Palette's. BF-FIX LTP-35: the bot stood
+  12 blocks from the cows, wheat draws them from 10.
+- 23:16 paused for the update pipeline session (`releases #15`), on the owner's word to that session. Server A is down; LTP-36 to LTP-59 have not run.

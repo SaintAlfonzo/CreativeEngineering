@@ -35,6 +35,7 @@
     "BlockEntityRetypeMixin",
     "TagLoaderBlockCutsMixin",
     "JsonReloadBlockCutsMixin",
+    "ServerLoginClosedMixin",
     "ServerAdvancementManagerMixin",
     "PlayerAdvancementsNullGuardMixin",
     "RandomizableContainerLootMixin",

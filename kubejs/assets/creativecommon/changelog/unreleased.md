@@ -432,6 +432,7 @@
 - **Fixed:** Steady is a beneficial effect [harmful].
 - **Fixed:** Honey, wool and other blocks of the same sink depth meet without a lip.
 - **Fixed:** Mobs read open air from head height.
+- **Fixed:** Sinister carrots and name tags did nothing on zombie horses.
 - **Fixed:** `/reload` no longer keeps the recipes of earlier reloads in memory [about 430 MB each time].
 - **Fixed:** Two effects of Biomancy and three blocks of Cold Sweat have names.
 - **Fixed:** The Altimeter icon turned black after a change of language or resource pack.
@@ -487,8 +488,8 @@
 - **Changed:** Canned Golden Apples give Regeneration II, Speed II and Nourishment, enchanted ones Regeneration III, Speed III and Nourishment [Regeneration III and Absorption, enchanted ones also Resistance and Fire Resistance].
 - **Changed:** Canned Glow Berries give Glowing for 15 seconds [Glowing II for 3 seconds].
 - **Changed:** Canned Chorus Fruit teleports [dropped a random block]; golden ones up to 24 blocks and gilded ones up to 40.
-- **Changed:** An opened can eaten from a lunchbox stays in its slot [moved to the inventory].
 - **Fixed:** Many cans lacked the special effect of their food.
+- **Fixed:** The last can in a lunchbox slot vanished after its first serving.
 
 ## Dough and Bread <!-- icon: minecraft:bread -->
 
