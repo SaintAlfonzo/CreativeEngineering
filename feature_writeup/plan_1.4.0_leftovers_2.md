@@ -43,12 +43,13 @@ All 2026-12-30, owner, in the coordinator session (AskUserQuestion).
 | M25 | `pack/release #2`: "pin to food additions, with wine aging tied in" | Moved |
 | M26 | Kept 1.4.0 rows: "should be noted already" | They stay on their TODO rows as `1.4.0`; not added as plan steps |
 | M27 | "pin seasoning icons to 1.4.0 release, at least for the existing built seasonings", then "grilled and the seasonings already from bbq delight should get icons, pin the rest to food additions"; "Salt shape, item colors" | Amends M24: grilled, cumin, pepper, chili, honey mustard, buffalo and barbeque stay on and get icons before 1.4.0 ships (`food/seasoning #20`). Ghost pepper, ice, chorus, glowing, blazing and relish move to `food_additions`, switched off until then. [Previews](../test_captures/judgement/decisions_2026-12-30/seasoning_icons.png), not approved yet |
+| M28 | "swap grilled and pepper, keep all flavor icons on top left for now" | Seven icons installed with pepper and grilled colors swapped; all 12 flavor overlays and the salted overlay moved top left (`seasoning #41`). Jars not built. [Installed](../test_captures/judgement/decisions_2026-12-30/seasoning_icons_installed.png) |
 
 ## Order
 
 | Step | Rows | Who | Built | Run state | Blocker |
 |---|---|---|---|---|---|
-| 1 Data and scripts | Six flavors off (M24, M27, AD4), seven icons `food/seasoning #20` (M27); `cooking-recipes #4` (M2, M3; agent default AD2), `soups-salads-and-sandwiches #1`, `jei-ordering #18`, mushroom rates on `wild-crops #27` (M10), book recipe on `tooltips #29` (M5), `canning #30` (M6) | agent | no | not run | none |
+| 1 Data and scripts | Six flavors off (M24, M27, AD4), seven icons installed (`food/seasoning #20`, M28); `cooking-recipes #4` (M2, M3; agent default AD2), `soups-salads-and-sandwiches #1`, `jei-ordering #18`, mushroom rates on `wild-crops #27` (M10), book recipe on `tooltips #29` (M5), `canning #30` (M6) | agent | no | not run | none |
 | 2 Java | `temperature #191` (M7), effect lines on `hostile-delight #10` (M1), `effects #26` (M20), `storage-and-item-loss #23` quivers, then the Immersive Engineering items (design first) | agent | no | not run | none |
 | 3 Distant view | `creative-compat-publish #68` (M8). `creative-compat-publish #69` (M9): first find out whether the installed Distant Horizons can send server terrain to clients, then build; record pregen time and disk size | agent | no | not run | none |
 | 4 Tips | `tooltips #45` (M11): notes at the top of and inside [loading_tips.md](investigations_1.4.0/loading_tips.md), side-by-side view (item tips joined onto loading tips, several per loading tip where they match), book generated again; show the owner a shot of the view before writing tests | agent | no | not run | AD3 |
