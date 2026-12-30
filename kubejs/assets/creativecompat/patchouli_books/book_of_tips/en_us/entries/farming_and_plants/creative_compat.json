@@ -1,0 +1,20 @@
+{
+	"name": "Creative Compat",
+	"icon": "minecraft:chain",
+	"category": "creativecompat:farming_and_plants",
+	"sortnum": 1,
+	"read_by_default": true,
+	"flag": "tip_on_creativecompat:shear_a_vine_to_stop_it_from_growing",
+	"pages": [
+		{
+			"type": "patchouli:empty",
+			"flag": "!mod:patchouli"
+		},
+		{
+			"type": "patchouli:text",
+			"flag": "tip_on_creativecompat:shear_a_vine_to_stop_it_from_growing",
+			"title": "Creative Compat",
+			"text": "Shear a vine to stop it from growing"
+		}
+	]
+}

@@ -1,0 +1,26 @@
+{
+	"name": "Creative Common",
+	"icon": "minecraft:book",
+	"category": "creativecompat:tips_by_mod",
+	"sortnum": 1,
+	"read_by_default": true,
+	"flag": "|tip_on_creativecommon:a_green_line_under_an_items_name_means_it,tip_on_creativecommon:an_item_marked_removed_item_in_red_is_left",
+	"pages": [
+		{
+			"type": "patchouli:empty",
+			"flag": "!mod:patchouli"
+		},
+		{
+			"type": "patchouli:text",
+			"flag": "tip_on_creativecommon:a_green_line_under_an_items_name_means_it",
+			"title": "Basics and Interface",
+			"text": "A green line under an item's name means it can be planted, and says what kind of plant it is"
+		},
+		{
+			"type": "patchouli:text",
+			"flag": "tip_on_creativecommon:an_item_marked_removed_item_in_red_is_left",
+			"title": "Basics and Interface",
+			"text": "An item marked REMOVED ITEM in red is left over from an old version; don't use it!"
+		}
+	]
+}

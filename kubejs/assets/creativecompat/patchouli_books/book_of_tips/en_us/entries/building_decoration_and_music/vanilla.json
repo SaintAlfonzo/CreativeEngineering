@@ -1,0 +1,104 @@
+{
+	"name": "Vanilla",
+	"icon": "minecraft:grass_block",
+	"category": "creativecompat:building_decoration_and_music",
+	"sortnum": 0,
+	"read_by_default": true,
+	"flag": "|tip_on_loading_tips:you_can_use_an_axe_to_scrape_oxidation_off,tip_on_loading_tips:scaffolding_is_great_for_building,tip_on_loading_tips:stonecutters_save_stairs_and_slabs,tip_on_loading_tips:loom_tables_make_custom_banner_designs,tip_on_loading_tips:trapdoors_can_be_used_as_ladders,tip_on_loading_tips:stairs_can_be_waterlogged,tip_on_loading_tips:fences_connect_to_most_solid_blocks,tip_on_loading_tips:sand_falls_if_there_is_no_block_below,tip_on_loading_tips:concrete_is_made_by_wetting_powder,tip_on_loading_tips:item_frames_can_be_placed_on_floors,tip_on_loading_tips:soul_torches_give_off_low_light,tip_on_loading_tips:armor_stands_can_hold_any_item,tip_on_loading_tips:glow_ink_sacs_make_sign_text_glow_in_the_dark,tip_on_loading_tips:note_blocks_play_different_sounds_depending_on,tip_on_loading_tips:tinted_glass_blocks_light_but_is_still",
+	"pages": [
+		{
+			"type": "patchouli:empty",
+			"flag": "!mod:patchouli"
+		},
+		{
+			"type": "patchouli:text",
+			"flag": "tip_on_loading_tips:you_can_use_an_axe_to_scrape_oxidation_off",
+			"title": "Vanilla",
+			"text": "Copper turns green over time; honeycomb wax stops it, and an axe scrapes off the wax or one stage of rust"
+		},
+		{
+			"type": "patchouli:text",
+			"flag": "tip_on_loading_tips:scaffolding_is_great_for_building",
+			"title": "Vanilla",
+			"text": "Scaffolding can be climbed, reaches 6 blocks out from a support, and breaks all at once from the bottom"
+		},
+		{
+			"type": "patchouli:text",
+			"flag": "tip_on_loading_tips:stonecutters_save_stairs_and_slabs",
+			"title": "Vanilla",
+			"text": "A stonecutter turns one block into stairs, walls or two slabs with no waste"
+		},
+		{
+			"type": "patchouli:text",
+			"flag": "tip_on_loading_tips:loom_tables_make_custom_banner_designs",
+			"title": "Vanilla",
+			"text": "Looms put patterns on banners; banner pattern items unlock the rare ones"
+		},
+		{
+			"type": "patchouli:text",
+			"flag": "tip_on_loading_tips:trapdoors_can_be_used_as_ladders",
+			"title": "Vanilla",
+			"text": "An open trapdoor above a ladder can be climbed like one"
+		},
+		{
+			"type": "patchouli:text",
+			"flag": "tip_on_loading_tips:stairs_can_be_waterlogged",
+			"title": "Vanilla",
+			"text": "Stairs, slabs, fences, walls, panes and many other partial blocks can hold water"
+		},
+		{
+			"type": "patchouli:text",
+			"flag": "tip_on_loading_tips:fences_connect_to_most_solid_blocks",
+			"title": "Vanilla",
+			"text": "Fences connect to solid blocks and are too high to jump, and fence gates in them open either way"
+		},
+		{
+			"type": "patchouli:text",
+			"flag": "tip_on_loading_tips:sand_falls_if_there_is_no_block_below",
+			"title": "Vanilla",
+			"text": "Sand, gravel and concrete powder fall with nothing below; a falling anvil or pointed dripstone hurts what it hits"
+		},
+		{
+			"type": "patchouli:text",
+			"flag": "tip_on_loading_tips:concrete_is_made_by_wetting_powder",
+			"title": "Vanilla",
+			"text": "Concrete powder hardens into concrete when it touches water"
+		},
+		{
+			"type": "patchouli:text",
+			"flag": "tip_on_loading_tips:item_frames_can_be_placed_on_floors",
+			"title": "Vanilla",
+			"text": "Item frames go on any face, floors and ceilings included; a glass item frame hides its frame"
+		},
+		{
+			"type": "patchouli:text",
+			"flag": "tip_on_loading_tips:soul_torches_give_off_low_light",
+			"title": "Vanilla",
+			"text": "Soul torches give less light than torches but do not melt snow or ice"
+		},
+		{
+			"type": "patchouli:text",
+			"flag": "tip_on_loading_tips:armor_stands_can_hold_any_item",
+			"title": "Vanilla",
+			"text": "Armor stands have arms and can hold an item in each hand"
+		},
+		{
+			"type": "patchouli:text",
+			"flag": "tip_on_loading_tips:glow_ink_sacs_make_sign_text_glow_in_the_dark",
+			"title": "Vanilla",
+			"text": "Glow ink sacs from Glow Squids make sign text glow and craft glowing wool and carpet; an ink sac clears sign glow"
+		},
+		{
+			"type": "patchouli:text",
+			"flag": "tip_on_loading_tips:note_blocks_play_different_sounds_depending_on",
+			"title": "Vanilla",
+			"text": "Note blocks play different sounds depending on the block below"
+		},
+		{
+			"type": "patchouli:text",
+			"flag": "tip_on_loading_tips:tinted_glass_blocks_light_but_is_still",
+			"title": "Vanilla",
+			"text": "Tinted glass blocks light but is still transparent"
+		}
+	]
+}

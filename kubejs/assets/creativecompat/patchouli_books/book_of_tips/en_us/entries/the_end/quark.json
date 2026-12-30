@@ -1,0 +1,26 @@
+{
+	"name": "Quark",
+	"icon": "minecraft:redstone",
+	"category": "creativecompat:the_end",
+	"sortnum": 1,
+	"read_by_default": true,
+	"flag": "|tip_on_creativecompat:glide_over_a_campfire_on_a_hay_bale_coal_or,tip_on_creativecompat:hold_shulker_shells_in_both_hands_and_sneak",
+	"pages": [
+		{
+			"type": "patchouli:empty",
+			"flag": "!mod:patchouli"
+		},
+		{
+			"type": "patchouli:text",
+			"flag": "tip_on_creativecompat:glide_over_a_campfire_on_a_hay_bale_coal_or",
+			"title": "Quark",
+			"text": "Glide over a campfire on a hay bale, coal or charcoal block for a lift; a soul campfire on one pulls you down"
+		},
+		{
+			"type": "patchouli:text",
+			"flag": "tip_on_creativecompat:hold_shulker_shells_in_both_hands_and_sneak",
+			"title": "Quark",
+			"text": "Hold shulker shells in both hands and [$(k:key.sneak)] + right-click a chest to pack it, items and all, into a shulker box"
+		}
+	]
+}

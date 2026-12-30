@@ -1,0 +1,20 @@
+{
+	"name": "Immersive Engineering",
+	"icon": "minecraft:lightning_rod",
+	"category": "creativecompat:tips_by_mod",
+	"sortnum": 1,
+	"read_by_default": true,
+	"flag": "tip_on_creativeengineering:program_a_precision_sawblade_in_an",
+	"pages": [
+		{
+			"type": "patchouli:empty",
+			"flag": "!mod:patchouli"
+		},
+		{
+			"type": "patchouli:text",
+			"flag": "tip_on_creativeengineering:program_a_precision_sawblade_in_an",
+			"title": "Redstone and Machines",
+			"text": "Program a precision sawblade in an engineer's workbench with a blueprint to cut a specific shape in the sawmill"
+		}
+	]
+}

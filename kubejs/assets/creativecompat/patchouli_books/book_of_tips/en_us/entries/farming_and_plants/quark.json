@@ -1,0 +1,20 @@
+{
+	"name": "Quark",
+	"icon": "minecraft:redstone",
+	"category": "creativecompat:farming_and_plants",
+	"sortnum": 1,
+	"read_by_default": true,
+	"flag": "tip_on_creativedelight:a_dispenser_plants_the_seeds_of_a_seed_pouch",
+	"pages": [
+		{
+			"type": "patchouli:empty",
+			"flag": "!mod:patchouli"
+		},
+		{
+			"type": "patchouli:text",
+			"flag": "tip_on_creativedelight:a_dispenser_plants_the_seeds_of_a_seed_pouch",
+			"title": "Quark",
+			"text": "A dispenser plants the seeds of a seed pouch in a 5x5 area in front of it"
+		}
+	]
+}

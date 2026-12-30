@@ -1,0 +1,20 @@
+{
+	"name": "Farmer's Delight",
+	"icon": "minecraft:carrot",
+	"category": "creativecompat:storage_jars_and_labels",
+	"sortnum": 1,
+	"read_by_default": true,
+	"flag": "tip_on_creativedelight:a_basket_picks_up_items_dropped_in_front_of",
+	"pages": [
+		{
+			"type": "patchouli:empty",
+			"flag": "!mod:patchouli"
+		},
+		{
+			"type": "patchouli:text",
+			"flag": "tip_on_creativedelight:a_basket_picks_up_items_dropped_in_front_of",
+			"title": "Farmer's Delight",
+			"text": "A basket picks up items dropped in front of its opening, even on its side"
+		}
+	]
+}

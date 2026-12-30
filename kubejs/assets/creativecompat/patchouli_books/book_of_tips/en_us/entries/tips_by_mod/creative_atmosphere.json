@@ -1,0 +1,164 @@
+{
+	"name": "Creative Atmosphere",
+	"icon": "minecraft:clock",
+	"category": "creativecompat:tips_by_mod",
+	"sortnum": 1,
+	"read_by_default": true,
+	"flag": "|tip_on_creativeatmosphere:a_seeds_tooltip_names_its_fertile_season,tip_on_creativeatmosphere:glass_within_16_blocks_above_a_crop_stops,tip_on_creativeatmosphere:grapes_follow_climate_not_seasons_each,tip_on_creativeatmosphere:cave_crops_grow_best_below_y_0_and_slowly,tip_on_creativeatmosphere:hover_over_a_calendar_to_see_the_date_the,tip_on_creativeatmosphere:hard_smooth_ground_is_faster_to_walk_on,tip_on_creativeatmosphere:framed_and_copycat_blocks_walk_like_the,tip_on_creativeatmosphere:a_sticky_piston_only_slows_you_when_its,tip_on_creativeatmosphere:biome_season_weather_height_water_and,tip_on_creativeatmosphere:you_cant_sleep_while_hot_burning_cold_or,tip_on_creativeatmosphere:sew_insulation_into_armor_at_a_sewing,tip_on_creativeatmosphere:a_closed_room_keeps_out_weather_and_night,tip_on_creativeatmosphere:soul_fire_soul_torches_and_soul_campfires,tip_on_creativeatmosphere:a_filled_waterskin_gives_4_drinks_hardens,tip_on_creativeatmosphere:hot_food_warms_you_and_cold_food_cools_you,tip_on_creativeatmosphere:water_and_rain_leave_you_wet_and_being_wet,tip_on_creativeatmosphere:right_click_a_wall_with_a_thermometer_to,tip_on_creativeatmosphere:a_day_lasts_45_minutes_and_a_night_15_a,tip_on_creativeatmosphere:storms_pile_snow_up_deep_you_sink_in_and,tip_on_creativeatmosphere:salt_and_salt_melt_also_melt_packed_ice,tip_on_creativeatmosphere:the_end_has_half_gravity_you_jump_higher,tip_on_creativeatmosphere:there_is_no_air_above_the_nether_roof,tip_on_creativeatmosphere:the_end_has_no_air_your_breath_lasts,tip_on_creativeatmosphere:dropped_wood_burns_after_1_second_in_fire,tip_on_creativeatmosphere:drop_a_worn_tool_in_fire_to_get_some_of",
+	"pages": [
+		{
+			"type": "patchouli:empty",
+			"flag": "!mod:patchouli"
+		},
+		{
+			"type": "patchouli:text",
+			"flag": "tip_on_creativeatmosphere:a_seeds_tooltip_names_its_fertile_season",
+			"title": "Seasons and Weather",
+			"text": "A seed's tooltip names its fertile season; crops grow faster in season and slower out of it, and bone meal always works"
+		},
+		{
+			"type": "patchouli:text",
+			"flag": "tip_on_creativeatmosphere:glass_within_16_blocks_above_a_crop_stops",
+			"title": "Seasons and Weather",
+			"text": "Glass within 16 blocks above a crop stops its out-of-season slowdown, but also its in-season boost; cover every crop"
+		},
+		{
+			"type": "patchouli:text",
+			"flag": "tip_on_creativeatmosphere:grapes_follow_climate_not_seasons_each",
+			"title": "Seasons and Weather",
+			"text": "Grapes follow climate, not seasons: each variety grows best in its own kind of biome"
+		},
+		{
+			"type": "patchouli:text",
+			"flag": "tip_on_creativeatmosphere:cave_crops_grow_best_below_y_0_and_slowly",
+			"title": "Seasons and Weather",
+			"text": "Cave crops grow best below y 0 and slowly above y 64; Nether and End crops grow best in their own dimension and slowly elsewhere"
+		},
+		{
+			"type": "patchouli:text",
+			"flag": "tip_on_creativeatmosphere:hover_over_a_calendar_to_see_the_date_the",
+			"title": "Seasons and Weather",
+			"text": "Hover over a calendar to see the date, the next season and the days until it arrives; hold it to keep the date on screen"
+		},
+		{
+			"type": "patchouli:text",
+			"flag": "tip_on_creativeatmosphere:hard_smooth_ground_is_faster_to_walk_on",
+			"title": "Travel and Maps",
+			"text": "Hard, smooth ground is faster to walk on, soft, dusty or sticky ground slower; carpet and thin snow count as the block below"
+		},
+		{
+			"type": "patchouli:text",
+			"flag": "tip_on_creativeatmosphere:framed_and_copycat_blocks_walk_like_the",
+			"title": "Travel and Maps",
+			"text": "Framed and copycat blocks walk like the block inside them"
+		},
+		{
+			"type": "patchouli:text",
+			"flag": "tip_on_creativeatmosphere:a_sticky_piston_only_slows_you_when_its",
+			"title": "Travel and Maps",
+			"text": "A sticky piston only slows you when its sticky face points up"
+		},
+		{
+			"type": "patchouli:text",
+			"flag": "tip_on_creativeatmosphere:biome_season_weather_height_water_and",
+			"title": "Seasons and Weather",
+			"text": "Biome, season, weather, height, water and nearby heat affect your body temperature; too hot or too cold slows and then hurts you"
+		},
+		{
+			"type": "patchouli:text",
+			"flag": "tip_on_creativeatmosphere:you_cant_sleep_while_hot_burning_cold_or",
+			"title": "Seasons and Weather",
+			"text": "You can't sleep while hot, burning, cold or freezing; warm up or cool down first"
+		},
+		{
+			"type": "patchouli:text",
+			"flag": "tip_on_creativeatmosphere:sew_insulation_into_armor_at_a_sewing",
+			"title": "Seasons and Weather",
+			"text": "Sew insulation into armor at a sewing table: 2 pieces, 4 for a chestplate; put the armor back in to take it out again"
+		},
+		{
+			"type": "patchouli:text",
+			"flag": "tip_on_creativeatmosphere:a_closed_room_keeps_out_weather_and_night",
+			"title": "Seasons and Weather",
+			"text": "A closed room keeps out weather and night chill, and a campfire or furnace heats it; leaves and gaps don't close a room, doors do"
+		},
+		{
+			"type": "patchouli:text",
+			"flag": "tip_on_creativeatmosphere:soul_fire_soul_torches_and_soul_campfires",
+			"title": "Seasons and Weather",
+			"text": "Soul fire, soul torches and soul campfires burn strangely; they cool you down in hot places and warm you in cold ones"
+		},
+		{
+			"type": "patchouli:text",
+			"flag": "tip_on_creativeatmosphere:a_filled_waterskin_gives_4_drinks_hardens",
+			"title": "Seasons and Weather",
+			"text": "A filled waterskin gives 4 drinks, hardens lava you use it on, and can be poured on yourself to change body temperature"
+		},
+		{
+			"type": "patchouli:text",
+			"flag": "tip_on_creativeatmosphere:hot_food_warms_you_and_cold_food_cools_you",
+			"title": "Seasons and Weather",
+			"text": "Hot food warms you and cold food cools you for 3 minutes; spicy food burns you a little but shields you from fire and lava"
+		},
+		{
+			"type": "patchouli:text",
+			"flag": "tip_on_creativeatmosphere:water_and_rain_leave_you_wet_and_being_wet",
+			"title": "Seasons and Weather",
+			"text": "Water and rain leave you wet, and getting wet holds on to the water's temperature; fire, magma or a dry sponge dries you at once"
+		},
+		{
+			"type": "patchouli:text",
+			"flag": "tip_on_creativeatmosphere:right_click_a_wall_with_a_thermometer_to",
+			"title": "Seasons and Weather",
+			"text": "Right-click a wall with a thermometer to hang it; look at it to read the temperature there"
+		},
+		{
+			"type": "patchouli:text",
+			"flag": "tip_on_creativeatmosphere:a_day_lasts_45_minutes_and_a_night_15_a",
+			"title": "Seasons and Weather",
+			"text": "A day lasts 45 minutes and a night 15; a season has three parts of 8 days each"
+		},
+		{
+			"type": "patchouli:text",
+			"flag": "tip_on_creativeatmosphere:storms_pile_snow_up_deep_you_sink_in_and",
+			"title": "Seasons and Weather",
+			"text": "Storms pile snow up deep; you sink in and slow down, so dig a way through with a shovel"
+		},
+		{
+			"type": "patchouli:text",
+			"flag": "tip_on_creativeatmosphere:salt_and_salt_melt_also_melt_packed_ice",
+			"title": "Seasons and Weather",
+			"text": "Salt and salt melt also melt packed ice; blue ice melts only while it touches lava"
+		},
+		{
+			"type": "patchouli:text",
+			"flag": "tip_on_creativeatmosphere:the_end_has_half_gravity_you_jump_higher",
+			"title": "The End",
+			"text": "The End has half gravity: you jump higher and fall damage starts at twice the height, but not while gliding"
+		},
+		{
+			"type": "patchouli:text",
+			"flag": "tip_on_creativeatmosphere:there_is_no_air_above_the_nether_roof",
+			"title": "Travel and Maps",
+			"text": "There is no air above the Nether roof or below the Overworld; a diving helmet and a filled backtank let you breathe"
+		},
+		{
+			"type": "patchouli:text",
+			"flag": "tip_on_creativeatmosphere:the_end_has_no_air_your_breath_lasts",
+			"title": "The End",
+			"text": "The End has no air: your breath lasts 45 seconds, then it hurts. Bring a diving helmet and a filled backtank; potions do not help"
+		},
+		{
+			"type": "patchouli:text",
+			"flag": "tip_on_creativeatmosphere:dropped_wood_burns_after_1_second_in_fire",
+			"title": "Seasons and Weather",
+			"text": "Dropped wood burns after 1 second in fire, drinks after 3 and glass after 5; enchanted items survive fire and lava"
+		},
+		{
+			"type": "patchouli:text",
+			"flag": "tip_on_creativeatmosphere:drop_a_worn_tool_in_fire_to_get_some_of",
+			"title": "Seasons and Weather",
+			"text": "Drop a worn tool in fire to get some of its material back; diamond tools need lava, wooden ones leave ash"
+		}
+	]
+}

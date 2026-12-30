@@ -39,15 +39,26 @@ public record Tip(String id, String text, int weight, boolean admin, List<String
 		return !id.startsWith(UPSTREAM);
 	}
 
-	/** A switch that cannot be read counts as on. */
 	public boolean shows(Reader reader) {
-		if (admin && !reader.operator()) return false;
-		if (dimension != null && !reader.visited(dimension)) return false;
+		return meantFor(reader) && switchedOn(reader) && textFor(reader) != null;
+	}
+
+	/** Hidden only because a config switch is off: the Book of Tips lists these under Disabled tips. */
+	public boolean switchedOff(Reader reader) {
+		return meantFor(reader) && !switchedOn(reader);
+	}
+
+	private boolean meantFor(Reader reader) {
+		return (!admin || reader.operator()) && (dimension == null || reader.visited(dimension));
+	}
+
+	/** A switch that cannot be read counts as on. */
+	private boolean switchedOn(Reader reader) {
 		for (String key : config) {
 			Object value = reader.config(key);
 			if (Boolean.FALSE.equals(value) || value instanceof Number n && n.doubleValue() <= 0) return false;
 		}
-		return textFor(reader) != null;
+		return true;
 	}
 
 	/** The text with its config values filled in; null when one is unreadable and there is no fallback. */

@@ -1,0 +1,32 @@
+{
+	"name": "Creative Equipment",
+	"icon": "minecraft:iron_sword",
+	"category": "creativecompat:travel_and_maps",
+	"sortnum": 1,
+	"read_by_default": true,
+	"flag": "|tip_on_creativeequipment:wear_a_stepstool_stand_still_and_hold,tip_on_creativeequipment:use_an_air_brake_to_slow_down_while,tip_on_creativeequipment:craft_an_elytra_with_dyes_or_a_banner_to",
+	"pages": [
+		{
+			"type": "patchouli:empty",
+			"flag": "!mod:patchouli"
+		},
+		{
+			"type": "patchouli:text",
+			"flag": "tip_on_creativeequipment:wear_a_stepstool_stand_still_and_hold",
+			"title": "Creative Equipment",
+			"text": "Wear a stepstool, stand still and hold [$(k:key.sprint) + $(k:key.jump)] to step up onto it"
+		},
+		{
+			"type": "patchouli:text",
+			"flag": "tip_on_creativeequipment:use_an_air_brake_to_slow_down_while",
+			"title": "Creative Equipment",
+			"text": "Use an air brake to slow down while gliding; go too slow and you stall"
+		},
+		{
+			"type": "patchouli:text",
+			"flag": "tip_on_creativeequipment:craft_an_elytra_with_dyes_or_a_banner_to",
+			"title": "Creative Equipment",
+			"text": "Craft an elytra with dyes or a banner to style it; the wings can be split and styled one at a time"
+		}
+	]
+}

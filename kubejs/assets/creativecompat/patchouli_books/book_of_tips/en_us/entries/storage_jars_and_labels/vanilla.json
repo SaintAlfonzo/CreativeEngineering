@@ -1,0 +1,20 @@
+{
+	"name": "Vanilla",
+	"icon": "minecraft:grass_block",
+	"category": "creativecompat:storage_jars_and_labels",
+	"sortnum": 0,
+	"read_by_default": true,
+	"flag": "tip_on_loading_tips:barrels_are_cheaper_than_chests",
+	"pages": [
+		{
+			"type": "patchouli:empty",
+			"flag": "!mod:patchouli"
+		},
+		{
+			"type": "patchouli:text",
+			"flag": "tip_on_loading_tips:barrels_are_cheaper_than_chests",
+			"title": "Vanilla",
+			"text": "Barrels cost less than chests and open with a block on top, but cannot join into a double chest"
+		}
+	]
+}

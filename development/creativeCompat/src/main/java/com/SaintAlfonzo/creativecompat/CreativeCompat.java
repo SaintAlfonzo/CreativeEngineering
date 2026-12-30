@@ -231,6 +231,10 @@ public class CreativeCompat {
 			com.SaintAlfonzo.creativecompat.villagers.VillagerInventoryMenus.register(modEventBus);
 			if (FMLEnvironment.dist == Dist.CLIENT) com.SaintAlfonzo.creativecompat.client.VillagerClothesRender.register(modEventBus);
 		}
+		// the Book of Tips: which of its pages show, and its reloads (tooltips #29)
+		if (FMLEnvironment.dist == Dist.CLIENT && ModList.get().isLoaded("patchouli")) {
+			com.SaintAlfonzo.creativecompat.client.TipBook.register();
+		}
 		// tamed cats nap about half their idle time ([cats] sleepShare)
 		MinecraftForge.EVENT_BUS.addListener(com.SaintAlfonzo.creativecompat.cats.CatSleepGoal::onJoin);
 		MinecraftForge.EVENT_BUS.addListener(com.SaintAlfonzo.creativecompat.cats.CatSleepGoal::onSound);

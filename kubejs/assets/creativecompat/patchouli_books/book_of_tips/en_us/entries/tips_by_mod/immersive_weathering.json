@@ -1,0 +1,38 @@
+{
+	"name": "Immersive Weathering",
+	"icon": "minecraft:vine",
+	"category": "creativecompat:tips_by_mod",
+	"sortnum": 1,
+	"read_by_default": true,
+	"flag": "|tip_on_creativecompat:shear_a_grass_block_to_stop_it_spreading_or,tip_on_creativecompat:light_crying_obsidian_for_a_soul_fire_that,tip_on_creativecompat:honeycomb_and_tallow_wax_copper_iron_and,tip_on_creativedelight:fertile_soil_needs_no_tilling_and_cant_be",
+	"pages": [
+		{
+			"type": "patchouli:empty",
+			"flag": "!mod:patchouli"
+		},
+		{
+			"type": "patchouli:text",
+			"flag": "tip_on_creativecompat:shear_a_grass_block_to_stop_it_spreading_or",
+			"title": "Farming and Plants",
+			"text": "Shear a grass block to stop it spreading or turning to dirt; bone meal undoes it, but not on lush grass or grass slabs"
+		},
+		{
+			"type": "patchouli:text",
+			"flag": "tip_on_creativecompat:light_crying_obsidian_for_a_soul_fire_that",
+			"title": "Building and Music",
+			"text": "Light crying obsidian for a soul fire that never goes out"
+		},
+		{
+			"type": "patchouli:text",
+			"flag": "tip_on_creativecompat:honeycomb_and_tallow_wax_copper_iron_and",
+			"title": "Building and Music",
+			"text": "Honeycomb and tallow wax copper, iron and glass; steel wool scrubs rust, oxidation and wax off metal"
+		},
+		{
+			"type": "patchouli:text",
+			"flag": "tip_on_creativedelight:fertile_soil_needs_no_tilling_and_cant_be",
+			"title": "Farming and Plants",
+			"text": "Fertile soil needs no tilling and can't be trampled; soak it with a water bucket to make its crops grow faster"
+		}
+	]
+}

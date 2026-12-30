@@ -1,0 +1,32 @@
+{
+	"name": "Off: Hearth and Harvest",
+	"icon": "minecraft:egg",
+	"category": "creativecompat:disabled_tips",
+	"sortnum": 1,
+	"read_by_default": true,
+	"flag": "|tip_off_creativedelight:breed_pigs_with_truffles_for_a_chance_at,tip_off_creativedelight:crows_eat_crops_and_steal_shiny_items_a,tip_off_creativedelight:sneak_and_right_click_a_chicken_to_pluck_a",
+	"pages": [
+		{
+			"type": "patchouli:empty",
+			"flag": "!mod:patchouli"
+		},
+		{
+			"type": "patchouli:text",
+			"flag": "tip_off_creativedelight:breed_pigs_with_truffles_for_a_chance_at",
+			"title": "Switched off",
+			"text": "$(#a00)Off:$() Breed pigs with truffles for a chance at extra piglets$(br2)Its switch: $(o)[animals] truffleLitterBoost$() in hearthandharvest-common.toml"
+		},
+		{
+			"type": "patchouli:text",
+			"flag": "tip_off_creativedelight:crows_eat_crops_and_steal_shiny_items_a",
+			"title": "Switched off",
+			"text": "$(#a00)Off:$() Crows eat crops and steal shiny items; a scarecrow, carved pumpkin or jack o'lantern keeps them 6 blocks away$(br2)Its switch: $(o)[crow] eatCrops$() in hearthandharvest-common.toml"
+		},
+		{
+			"type": "patchouli:text",
+			"flag": "tip_off_creativedelight:sneak_and_right_click_a_chicken_to_pluck_a",
+			"title": "Switched off",
+			"text": "$(#a00)Off:$() [$(k:key.sneak)] + right-click a chicken to pluck a feather, once every 30 seconds$(br2)Its switch: $(o)[animals] chickenPlucking$() in hearthandharvest-common.toml"
+		}
+	]
+}

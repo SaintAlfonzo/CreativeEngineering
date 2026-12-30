@@ -1,0 +1,20 @@
+{
+	"name": "Barbeque's Delight",
+	"icon": "minecraft:cooked_beef",
+	"category": "creativecompat:tips_by_mod",
+	"sortnum": 1,
+	"read_by_default": true,
+	"flag": "tip_on_creativedelight:cook_skewers_of_meat_fish_or_vegetables_on_a",
+	"pages": [
+		{
+			"type": "patchouli:empty",
+			"flag": "!mod:patchouli"
+		},
+		{
+			"type": "patchouli:text",
+			"flag": "tip_on_creativedelight:cook_skewers_of_meat_fish_or_vegetables_on_a",
+			"title": "Cooking and Food",
+			"text": "Cook skewers or any raw meat or fish on a grill; flip them halfway and take them off before they burn"
+		}
+	]
+}

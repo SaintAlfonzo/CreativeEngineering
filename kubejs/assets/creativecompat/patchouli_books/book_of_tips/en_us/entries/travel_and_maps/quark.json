@@ -1,0 +1,26 @@
+{
+	"name": "Quark",
+	"icon": "minecraft:redstone",
+	"category": "creativecompat:travel_and_maps",
+	"sortnum": 1,
+	"read_by_default": true,
+	"flag": "|tip_on_creativecompat:right_click_a_ladder_with_another_ladder_to,tip_on_creativecompat:sneak_in_front_of_a_hollow_log_to_crawl",
+	"pages": [
+		{
+			"type": "patchouli:empty",
+			"flag": "!mod:patchouli"
+		},
+		{
+			"type": "patchouli:text",
+			"flag": "tip_on_creativecompat:right_click_a_ladder_with_another_ladder_to",
+			"title": "Quark",
+			"text": "Right-click a ladder with another ladder to extend it downward"
+		},
+		{
+			"type": "patchouli:text",
+			"flag": "tip_on_creativecompat:sneak_in_front_of_a_hollow_log_to_crawl",
+			"title": "Quark",
+			"text": "Hold [$(k:key.sneak)] in front of a hollow log to crawl through it"
+		}
+	]
+}

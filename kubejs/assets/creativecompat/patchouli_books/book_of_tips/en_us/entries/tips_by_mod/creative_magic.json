@@ -1,0 +1,20 @@
+{
+	"name": "Creative Magic",
+	"icon": "minecraft:ender_eye",
+	"category": "creativecompat:tips_by_mod",
+	"sortnum": 1,
+	"read_by_default": true,
+	"flag": "tip_on_creativemagic:only_dark_fire_lights_a_nether_portal_make",
+	"pages": [
+		{
+			"type": "patchouli:empty",
+			"flag": "!mod:patchouli"
+		},
+		{
+			"type": "patchouli:text",
+			"flag": "tip_on_creativemagic:only_dark_fire_lights_a_nether_portal_make",
+			"title": "The Nether",
+			"text": "Only Dark Fire lights a Nether portal: make a flint and terrasteel; any other fire ruins the obsidian frame"
+		}
+	]
+}

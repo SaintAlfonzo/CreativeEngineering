@@ -1,0 +1,259 @@
+# SPDX-License-Identifier: GPL-3.0-only
+# 1.4.0 leftovers, step 8 (2026-12-29): live server rows of step 5d (Create: Gravity removed, one bread can) and step 6b (Book of Tips),
+# on the superflat boot of a_mixins.qb, after b_server.qb. The jar of Create: Gravity must be out of mods/. End at 0 to 18 and at 4000
+# to 4015; Overworld x 331296 to 331391, z 31000 to 31031 (ground y -61). /zgv is tools/scratch_query/cge_probe.js, /zc3 is
+# c3_probe.js; qrun copies both in. No row has run.
+
+@@section 1
+@@title 1.4.0 leftovers step 5d: the End at half gravity without Create: Gravity
+@@family server/end/blocks
+@@feature creative_atmosphere
+@@phase server
+@@date 2026-12-29
+@@reviewed 2026-12-29
+@@prep difficulty=normal spawn-monsters=true spawn-animals=true spawn-npcs=false
+@@jars creativeatmosphere creativecommon creativecompat creativedevtools
+@@sources feature_writeup/todo/leftovers_1_4_0/step5d_results.md
+@@code development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/gravity development/creativeAtmosphere/src/main/resources/creativeatmosphere.mixins.json
+
+## ATM-83 | The server starts without Create: Gravity: no mixin error, no trace of the mod
+@group A
+@commands the mods folder and the boot log read
+@pass no Create: Gravity jar, no refusal line, no mixin error of the End gravity
+@fails AtmosphereMixinPlugin, creativeatmosphere.mixins.json; a jar still in mods/: the install left it there (rig)
+@from feature_writeup/todo/leftovers_1_4_0/step5d_results.md test Without the jar
+shell ! ls mods | grep -i create_gravity
+bootexpect Done \(
+bootreject Unsupported installed optional dependencies
+bootreject (?i)mixin.*(LowGravity|EndGravity|EndFall|CreateGravity).*(fail|error|could not|not found)
+bootreject (?i)(Unknown|Missing|not found).*create_gravity
+
+## ATM-84 | Nine kinds of falling things take half the pull in the End, all of it in the Overworld, without Create: Gravity
+@group A
+@commands `[gravity] end` read from creativeatmosphere-common.toml; `/zgv dropall the_end 0 120 0`, `/zgv dropall overworld 0 120 0`; End/overworld ratio per type at t=40
+@pass `end = 0.5`; 9 entities each; every type 0.45 to 0.55 of its Overworld drop
+@fails that type's `LowGravity*Mixin` (Creative Atmosphere); `LowGravity.pullScale`; `[gravity] end`
+@from batches/r1201d/rows/CGE.qb SQ-CGE-08; step5d_results.md test End pull
+@code development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/gravity development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/mixin development/creativeAtmosphere/src/main/resources/creativeatmosphere.mixins.json
+> execute in minecraft:the_end run forceload add 0 0 6 18
+> forceload add 0 0 6 18
+# judge-5, 2026-11-18: the first End summon right after forceload found 0 entities (chunk not loaded yet, r1118 s34/s35)
+sleep 5
+> zgv cfg the_end 0 70 0
+> zgv dropall the_end 0 120 0
+waitlog \[zgv\] drop done dim=minecraft:the_end 20
+> zgv dropall overworld 0 120 0
+waitlog \[zgv\] drop done dim=minecraft:overworld 20
+expect \[zgv\] start dim=minecraft:the_end entities=9
+expect \[zgv\] start dim=minecraft:overworld entities=9
+shell grep -nA 12 '^\[gravity\]' config/creativeatmosphere-common.toml | grep 'end = 0.5'
+shell python3 -I -c "import re,sys; L=open('logs/latest.log',errors='replace').read().split(chr(10)); S=lambda d: max(i for i,l in enumerate(L) if '[zgv] start dim=minecraft:'+d+' ' in l); B=lambda d: [l for l in L[S(d)+1:] if '[zgv] t=40 dim=minecraft:'+d+' ' in l][:9]; D=lambda d: {m.group(1): float(m.group(2)) for m in (re.search(r'type=(\S+) .*drop=(-?[0-9.]+)', l) for l in B(d)) if m}; e,o=D('the_end'),D('overworld'); q={k: round(e[k]/o[k],3) for k in o if k in e and o[k]}; print('End/overworld drop at t=40', q, 'want 0.5 each'); sys.exit(0 if q and len(q)==len(o) and all(0.45<=v<=0.55 for v in q.values()) else 1)"
+look shell.txt: 9 types (falling_block, item, tnt, experience_orb, arrow, snowball, boat, minecart, llama_spit), ratio 0.5 each (End falling block about 12.285 of 24.570)
+
+## ATM-85 | Falls in the End count half for husks and a horse; diving boots keep Overworld falls, without Create: Gravity
+@group A
+@commands gravity attribute of a husk and a horse in the End; husks fall 5.5, 7.5 and 13.5 blocks onto end stone, a horse 13.5, a husk in Create's copper diving boots 7.5
+@pass attribute 0.04 on husk and horse, 0.08 with the boots; damage: husks 0, 1 and 4 (half the height counts: ceil(distance / 2 - 3)), the horse 1 (its own rule, ceil(6.75 / 2 - 3)), the husk with boots 4 (an Overworld fall: vanilla leaves out the landing tick, so 6.57 of the 7.5 blocks count); no mixin error naming EndFallMixin or CreateGravityFallMixin (CA-35, 2026-12-18: Create: Gravity's own End cut is off, so only the 50% rule counts)
+@fails EndGravity (attribute, boots tag `creativeatmosphere:diving/boots`), EndFallMixin (fall distance), `[gravity] end`
+@from batches/r1217/run2_server.qb SQ-ATM-28; step5d_results.md test Falls
+@absent forge:entity_gravity (Forge attribute; the registry dump lists no attributes of Forge)
+pace 0.5
+> difficulty normal
+> season set MID_SPRING
+> time set noon
+> weather clear
+shell grep -nA 12 '^\[gravity\]' config/creativeatmosphere-common.toml | grep 'end = 0.5'
+> execute in minecraft:the_end run forceload add 4000 4000 4015 4015
+sleep 8
+> execute in minecraft:the_end run fill 4000 99 4000 4015 100 4015 minecraft:end_stone
+> execute in minecraft:the_end run fill 4000 101 4000 4015 122 4015 minecraft:air
+> execute in minecraft:the_end run summon minecraft:husk 4002.5 106.5 4004.5 {Tags:["ea"],PersistenceRequired:1b,Health:20f,IsBaby:0b,Attributes:[{Name:"generic.movement_speed",Base:0.0d}]}
+> execute in minecraft:the_end run summon minecraft:husk 4005.5 108.5 4004.5 {Tags:["eb"],PersistenceRequired:1b,Health:20f,IsBaby:0b,Attributes:[{Name:"generic.movement_speed",Base:0.0d}]}
+> execute in minecraft:the_end run summon minecraft:husk 4008.5 114.5 4004.5 {Tags:["ec"],PersistenceRequired:1b,Health:20f,IsBaby:0b,Attributes:[{Name:"generic.movement_speed",Base:0.0d}]}
+> execute in minecraft:the_end run summon minecraft:horse 4005.5 114.5 4010.5 {Tags:["eh"],PersistenceRequired:1b,Health:30f,Attributes:[{Name:"generic.max_health",Base:30.0d},{Name:"generic.movement_speed",Base:0.0d}]}
+> execute in minecraft:the_end run summon minecraft:husk 4012.5 108.5 4004.5 {Tags:["ed"],PersistenceRequired:1b,Health:20f,IsBaby:0b,ArmorItems:[{id:"create:copper_diving_boots",Count:1b},{},{},{}],Attributes:[{Name:"generic.movement_speed",Base:0.0d}]}
+sleep 3
+> say ENDFALL health
+> data get entity @e[tag=ea,limit=1] Health
+> data get entity @e[tag=eb,limit=1] Health
+> data get entity @e[tag=ec,limit=1] Health
+> data get entity @e[tag=eh,limit=1] Health
+> data get entity @e[tag=ed,limit=1] Health
+> say ENDFALL ground
+> data get entity @e[tag=ec,limit=1] OnGround
+> data get entity @e[tag=eh,limit=1] OnGround
+> attribute @e[tag=ea,limit=1] forge:entity_gravity get
+> attribute @e[tag=eh,limit=1] forge:entity_gravity get
+> attribute @e[tag=ed,limit=1] forge:entity_gravity get
+sleep 1
+shell python3 -I -c "import re,sys; t=open('logs/latest.log',errors='replace').read().rsplit('ENDFALL health',1)[-1]; h=[float(v) for v in re.findall(r'has the following entity data: (-?[0-9.]+)f',t)][:5]; g=[round(float(v),4) for v in re.findall(r'(?i)value of attribute .* is (-?[0-9.]+)',t)][:3]; w=[20.0,19.0,16.0,29.0,16.0]; print('SQ-ATM-28 health',h,'want',w,'gravity',g,'want',[0.04,0.04,0.08]); sys.exit(0 if h==w and g==[0.04,0.04,0.08] else 1)"
+count has the following entity data: 1b >= 2
+reject (Mixin apply.*EndFallMixin|Unknown or incomplete command)
+> kill @e[tag=ea]
+> kill @e[tag=eb]
+> kill @e[tag=ec]
+> kill @e[tag=ed]
+> kill @e[tag=eh]
+> execute in minecraft:the_end run forceload remove all
+
+@@section 2
+@@title 1.4.0 leftovers step 5d: one Canned Bread from nine breads
+@@family server/data/food
+@@feature cans
+@@phase server
+@@date 2026-12-29
+@@reviewed 2026-12-29
+@@prep difficulty=normal spawn-monsters=true spawn-animals=true spawn-npcs=false
+@@jars creativedelight creativecommon creativedevtools
+@@sources feature_writeup/todo/leftovers_1_4_0/step5d_results.md
+@@code development/creativeDelight/src/main kubejs/generation_scripts/food/can_types.json kubejs/data/creativedelight/kubejs/creativedelight/canning.js
+
+## CP-37 | Canned Bread: any six of the nine breads and an empty can make one can of four servings
+@group A
+@commands two mixes that cover all nine breads, six of one kind, five breads only; one serving eaten
+@pass three times 1 Canned Bread, five breads make nothing; 3 servings are left after the bite
+@fails can_types.js (generated), canning.js. "no such item" names a bread whose mod is gone
+@from feature_writeup/todo/leftovers_1_4_0/step5d_results.md test Mixed bread can; tools/test_bread_can.sh proves every mix
+pace 0.4
+> gamerule doMobSpawning false
+> forceload add 331296 31000 331327 31031
+sleep 3
+> pbot spawn cp37 331312.5 -60 31016.5 minecraft:overworld survival
+waitlog \[starter-kit\] .* kit given to cp37 30
+sleep 1
+> clear cp37
+> effect clear cp37
+> pbot pickup cp37 off
+> zc3 craft cp37 canned_goods:empty_can|neapolitan:banana_bread|delightful:cantaloupe_bread|veggiesdelight:cauliflower_bread|corn_delight:cornbread|veggiesdelight:garlic_bread|buzzier_bees:honey_bread|-|-
+> zc3 craft cp37 canned_goods:empty_can|corn_delight:cornbread|veggiesdelight:garlic_bread|buzzier_bees:honey_bread|minecraft:bread|creativedelight:nether_sourdough_loaf|pneumaticcraft:sourdough_bread|-|-
+> zc3 craft cp37 canned_goods:empty_can|corn_delight:cornbread|corn_delight:cornbread|corn_delight:cornbread|corn_delight:cornbread|corn_delight:cornbread|corn_delight:cornbread|-|-
+> zc3 craft cp37 canned_goods:empty_can|neapolitan:banana_bread|delightful:cantaloupe_bread|veggiesdelight:cauliflower_bread|corn_delight:cornbread|veggiesdelight:garlic_bread|-|-|-
+> item replace entity cp37 weapon.mainhand with canned_goods:canned_bread
+> pbot hunger cp37 6 0
+> pbot eat cp37 main
+waitlog verb=pbot\.useitem bot=cp37 end=finish item=canned_goods:canned_bread 20
+> data get entity cp37 SelectedItem
+count \[c3\] craft: recipe \S+ -> 1 canned_goods:canned_bread == 3
+count \[c3\] craft: no recipe == 1
+expect cp37 has the following entity data: (?=.*canned_goods:canned_bread)(?=.*CanServings: 3\b)
+> pbot remove cp37
+> forceload remove 331296 31000 331327 31031
+reject (\[cdevtest\] .*(done=0|error=|placed=false)|\[(c3|zpwg9c|zeg)\] (error|no player|unknown)|Unknown (item|block|block type|entity|or incomplete command)|Incorrect argument for command|That position is not loaded|No player was found|no such bot|no such item)
+
+## CP-38 | The cans that stay: Sweet Roll, Adzuki Bun, Golden and Gilded Bread keep their own recipe
+@group A
+@commands the four recipes in a crafting grid; the servings of a Golden and a Sweet Roll can after one bite
+@pass each recipe makes its own can; 9 servings left of ten, 3 of four
+@fails can_types.json, can_servings.js
+@from feature_writeup/todo/leftovers_1_4_0/step5d_results.md test Cans that stay
+pace 0.4
+> gamerule doMobSpawning false
+> forceload add 331328 31000 331359 31031
+sleep 3
+> pbot spawn cp38 331344.5 -60 31016.5 minecraft:overworld survival
+waitlog \[starter-kit\] .* kit given to cp38 30
+sleep 1
+> clear cp38
+> effect clear cp38
+> pbot pickup cp38 off
+> zc3 craft cp38 canned_goods:empty_can|create:sweet_roll|create:sweet_roll|create:sweet_roll|create:sweet_roll|create:sweet_roll|create:sweet_roll|-|-
+> zc3 craft cp38 canned_goods:empty_can|neapolitan:adzuki_bun|neapolitan:adzuki_bun|neapolitan:adzuki_bun|neapolitan:adzuki_bun|neapolitan:adzuki_bun|neapolitan:adzuki_bun|-|-
+> zc3 craft cp38 canned_goods:empty_can|goldenfood:golden_bread|goldenfood:golden_bread|minecraft:honey_bottle|-|-|-|-|-
+> zc3 craft cp38 canned_goods:empty_can|goldenfood:enchanted_golden_bread|goldenfood:enchanted_golden_bread|minecraft:honey_bottle|-|-|-|-|-
+> item replace entity cp38 weapon.mainhand with creativedelight:canned_golden_bread
+> pbot hunger cp38 6 0
+> pbot eat cp38 main
+waitlog verb=pbot\.useitem bot=cp38 end=finish item=creativedelight:canned_golden_bread 20
+> data get entity cp38 SelectedItem
+> item replace entity cp38 weapon.mainhand with creativedelight:canned_sweet_roll
+> pbot hunger cp38 6 0
+> pbot eat cp38 main
+waitlog verb=pbot\.useitem bot=cp38 end=finish item=creativedelight:canned_sweet_roll 20
+> data get entity cp38 SelectedItem
+expect \[c3\] craft: recipe \S+ -> 1 creativedelight:canned_sweet_roll\b
+expect \[c3\] craft: recipe \S+ -> 1 creativedelight:canned_adzuki_bun\b
+expect \[c3\] craft: recipe \S+ -> 1 creativedelight:canned_golden_bread\b
+expect \[c3\] craft: recipe \S+ -> 1 creativedelight:canned_enchanted_golden_bread\b
+expect cp38 has the following entity data: (?=.*creativedelight:canned_golden_bread)(?=.*CanServings: 9\b)
+expect cp38 has the following entity data: (?=.*creativedelight:canned_sweet_roll)(?=.*CanServings: 3\b)
+> pbot remove cp38
+> forceload remove 331328 31000 331359 31031
+reject (\[cdevtest\] .*(done=0|error=|placed=false)|\[(c3|zpwg9c|zeg)\] (error|no player|unknown)|Unknown (item|block|block type|entity|or incomplete command)|Incorrect argument for command|That position is not loaded|No player was found|no such bot|no such item)
+
+@@section 3
+@@title 1.4.0 leftovers step 6b: the Book of Tips, recipe and loot
+@@family server/data/loot
+@@feature loading_tips
+@@phase server
+@@date 2026-12-29
+@@reviewed 2026-12-29
+@@prep difficulty=normal spawn-monsters=true spawn-animals=true spawn-npcs=false
+@@jars creativecompat creativeloot creativedevtools
+@@sources feature_writeup/todo/leftovers_1_4_0/step6b_results.md
+@@code kubejs/server_scripts/other/misc_mods.js kubejs/data/creativeloot/kubejs/loot/07_rules.js
+
+## LTP-63 | Book of Tips: a book, two lapis and a diamond on the two diagonals
+@group A
+@commands the pattern, the same without the diamond, a plain Book of another shape
+@pass one Patchouli guide book that carries the book's id; no recipe for the other two
+@fails misc_mods.js (creativecompat:shaped/book_of_tips)
+@from feature_writeup/todo/leftovers_1_4_0/step6b_results.md test Recipe
+pace 0.4
+> gamerule doMobSpawning false
+> forceload add 331360 31000 331391 31031
+sleep 3
+> pbot spawn ltp63 331376.5 -60 31016.5 minecraft:overworld survival
+waitlog \[starter-kit\] .* kit given to ltp63 30
+sleep 1
+> clear ltp63
+> effect clear ltp63
+> pbot pickup ltp63 off
+> zc3 craft ltp63 minecraft:lapis_lazuli|-|minecraft:diamond|-|minecraft:book|-|-|-|minecraft:lapis_lazuli
+> zc3 craft ltp63 minecraft:lapis_lazuli|-|-|-|minecraft:book|-|-|-|minecraft:lapis_lazuli
+> zc3 craft ltp63 minecraft:book|minecraft:lapis_lazuli|minecraft:lapis_lazuli|minecraft:diamond|-|-|-|-|-
+count \[c3\] craft: recipe creativecompat:shaped/book_of_tips -> 1 patchouli:guide_book nbt .*creativecompat:book_of_tips == 1
+count \[c3\] craft: no recipe == 2
+> pbot remove ltp63
+> forceload remove 331360 31000 331391 31031
+reject (\[cdevtest\] .*(done=0|error=|placed=false)|\[(c3|zpwg9c|zeg)\] (error|no player|unknown)|Unknown (item|block|block type|entity|or incomplete command)|Incorrect argument for command|That position is not loaded|No player was found|no such bot|no such item)
+
+## LTP-64 | Book of Tips in chests: 20% in libraries, 30% in librarian houses, 2% in dungeons, none elsewhere
+@group A
+@commands 5000 rolls of 13 chest tables with the book and two without
+@pass 880 to 1119, 1370 to 1629 and 60 to 139 books; none in a mineshaft or a village smith
+@fails 07_rules.js (book of tips pools)
+@odds each range is four standard deviations wide: a miss by chance in about 1 of 1000 runs
+@from feature_writeup/todo/leftovers_1_4_0/step6b_results.md test Loot; the item's book id is read offline by tools/loot_tuning_sim.js
+pace 1
+> cdevtest lootroll minecraft:chests/stronghold_library 5000
+> cdevtest lootroll betterstrongholds:chests/grand_library 5000
+> cdevtest lootroll betterstrongholds:chests/library_md 5000
+> cdevtest lootroll betterdeserttemples:chests/library 5000
+> cdevtest lootroll terralith:village/desert/library 5000
+> cdevtest lootroll terralith:village/fortified/library 5000
+> cdevtest lootroll mes:houses_books 5000
+> cdevtest lootroll minecraft:chests/simple_dungeon 5000
+> cdevtest lootroll betterdungeons:zombie_dungeon/chests/common 5000
+> cdevtest lootroll philipsruins:chest/bone_dungeon_loot 5000
+> cdevtest lootroll minecraft:chests/stronghold_corridor 5000
+> cdevtest lootroll minecraft:chests/stronghold_crossing 5000
+> cdevtest lootroll betterstrongholds:chests/common 5000
+> cdevtest lootroll minecraft:chests/abandoned_mineshaft 5000
+> cdevtest lootroll minecraft:chests/village/village_weaponsmith 5000
+sleep 3
+expect verb=lootroll table=minecraft:chests/stronghold_library .*patchouli:guide_book:(8[89]\d|9\d\d|10\d\d|11[01]\d)\b
+expect verb=lootroll table=betterstrongholds:chests/grand_library .*patchouli:guide_book:(8[89]\d|9\d\d|10\d\d|11[01]\d)\b
+expect verb=lootroll table=betterstrongholds:chests/library_md .*patchouli:guide_book:(8[89]\d|9\d\d|10\d\d|11[01]\d)\b
+expect verb=lootroll table=betterdeserttemples:chests/library .*patchouli:guide_book:(8[89]\d|9\d\d|10\d\d|11[01]\d)\b
+expect verb=lootroll table=terralith:village/desert/library .*patchouli:guide_book:(13[7-9]\d|1[45]\d\d|16[0-2]\d)\b
+expect verb=lootroll table=terralith:village/fortified/library .*patchouli:guide_book:(13[7-9]\d|1[45]\d\d|16[0-2]\d)\b
+expect verb=lootroll table=mes:houses_books .*patchouli:guide_book:(13[7-9]\d|1[45]\d\d|16[0-2]\d)\b
+expect verb=lootroll table=minecraft:chests/simple_dungeon .*patchouli:guide_book:([6-9]\d|1[0-3]\d)\b
+expect verb=lootroll table=betterdungeons:zombie_dungeon/chests/common .*patchouli:guide_book:([6-9]\d|1[0-3]\d)\b
+expect verb=lootroll table=philipsruins:chest/bone_dungeon_loot .*patchouli:guide_book:([6-9]\d|1[0-3]\d)\b
+expect verb=lootroll table=minecraft:chests/stronghold_corridor .*patchouli:guide_book:([6-9]\d|1[0-3]\d)\b
+expect verb=lootroll table=minecraft:chests/stronghold_crossing .*patchouli:guide_book:([6-9]\d|1[0-3]\d)\b
+expect verb=lootroll table=betterstrongholds:chests/common .*patchouli:guide_book:([6-9]\d|1[0-3]\d)\b
+count verb=lootroll table=minecraft:chests/(abandoned_mineshaft|village/village_weaponsmith) == 2
+reject verb=lootroll table=minecraft:chests/(abandoned_mineshaft|village/village_weaponsmith) .*patchouli:guide_book
+reject (\[cdevtest\] .*(done=0|error=|placed=false)|\[(c3|zpwg9c|zeg)\] (error|no player|unknown)|Unknown (item|block|block type|entity|or incomplete command)|Incorrect argument for command|That position is not loaded|No player was found|no such bot|no such item)

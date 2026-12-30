@@ -1,0 +1,26 @@
+{
+	"name": "Creative Engineering",
+	"icon": "minecraft:iron_block",
+	"category": "creativecompat:the_nether",
+	"sortnum": 1,
+	"read_by_default": true,
+	"flag": "|tip_on_creativeengineering:netherite_shards_cant_be_crafted_by_hand,tip_on_creativeengineering:cinder_flour_is_a_volatile_reagent_the",
+	"pages": [
+		{
+			"type": "patchouli:empty",
+			"flag": "!mod:patchouli"
+		},
+		{
+			"type": "patchouli:text",
+			"flag": "tip_on_creativeengineering:netherite_shards_cant_be_crafted_by_hand",
+			"title": "Creative Engineering",
+			"text": "Netherite shards can't be crafted by hand: put a netherite ingot through Crushing Wheels"
+		},
+		{
+			"type": "patchouli:text",
+			"flag": "tip_on_creativeengineering:cinder_flour_is_a_volatile_reagent_the",
+			"title": "Creative Engineering",
+			"text": "Cinder flour is a volatile reagent: the right potion turns it into something new, such as redstone or glowstone"
+		}
+	]
+}

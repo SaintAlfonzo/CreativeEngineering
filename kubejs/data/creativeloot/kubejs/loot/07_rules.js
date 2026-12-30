@@ -154,6 +154,30 @@
 		], fortuneHorseshoe(0.03), { name: 'fortune horseshoe (ruins)' })
 	}
 
+	// ── Book of Tips (tooltips #29, ruling L33) ───────────────────────────────────────────────
+	// One extra pool per chest: often in libraries and librarians' houses (few of those have a chest), rarely in dungeons.
+	if (Platform.isLoaded('patchouli')) {
+		var tipBook = function (chance) {
+			return {
+				rolls: 1,
+				conditions: [{ condition: 'minecraft:random_chance', chance: chance }],
+				entries: [{ type: 'minecraft:item', name: i.guide_book,
+					functions: [{ function: 'minecraft:set_nbt', tag: '{"patchouli:book":"creativecompat:book_of_tips"}' }] }],
+			}
+		}
+		L.addPool([
+			'minecraft:chests/stronghold_library', 'betterstrongholds:chests/grand_library', 'betterstrongholds:chests/library_md',
+			'betterdeserttemples:chests/library',
+		], tipBook(0.2), { name: 'book of tips (libraries)' })
+		L.addPool([
+			'terralith:village/desert/library', 'terralith:village/fortified/library', 'mes:houses_books',
+		], tipBook(0.3), { name: 'book of tips (librarian houses)' })
+		L.addPool([
+			'minecraft:chests/simple_dungeon', /^betterdungeons:/, /^philipsruins:chest\/.*dungeon/,
+			'minecraft:chests/stronghold_corridor', 'minecraft:chests/stronghold_crossing', 'betterstrongholds:chests/common',
+		], tipBook(0.02), { name: 'book of tips (dungeons)' })
+	}
+
 	// ── clothing by biome temperature (plan_cold_sweat.md CS-101, CS-111, CS-160; row loot-tables #6) ──
 	// One extra pool per chest of a cold or hot structure. Cold: one roll of the cold equipment table (a warm piece and
 	// cold supplies, the frozen corpse's table). Hot: one warm-weather clothing piece or sun hat, worn. Base chance by

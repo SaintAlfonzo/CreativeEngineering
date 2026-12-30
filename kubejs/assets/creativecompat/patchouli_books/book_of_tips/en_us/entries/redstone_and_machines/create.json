@@ -1,0 +1,20 @@
+{
+	"name": "Create",
+	"icon": "minecraft:piston",
+	"category": "creativecompat:redstone_and_machines",
+	"sortnum": 1,
+	"read_by_default": true,
+	"flag": "tip_on_creativeengineering:mechanical_crafters_need_gold_not_brass",
+	"pages": [
+		{
+			"type": "patchouli:empty",
+			"flag": "!mod:patchouli"
+		},
+		{
+			"type": "patchouli:text",
+			"flag": "tip_on_creativeengineering:mechanical_crafters_need_gold_not_brass",
+			"title": "Create",
+			"text": "Mechanical crafters need gold, not brass"
+		}
+	]
+}

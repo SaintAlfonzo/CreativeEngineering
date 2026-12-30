@@ -1,0 +1,20 @@
+{
+	"name": "Spice of Life: Apple Pie",
+	"icon": "minecraft:apple",
+	"category": "creativecompat:cooking_and_food",
+	"sortnum": 1,
+	"read_by_default": true,
+	"flag": "tip_on_creativedelight:a_lunchbox_feeds_you_its_food_slot_by_slot",
+	"pages": [
+		{
+			"type": "patchouli:empty",
+			"flag": "!mod:patchouli"
+		},
+		{
+			"type": "patchouli:text",
+			"flag": "tip_on_creativedelight:a_lunchbox_feeds_you_its_food_slot_by_slot",
+			"title": "Spice of Life: Apple Pie",
+			"text": "A lunchbox feeds you its food slot by slot, and a button on it sets another order; bigger ones have more slots"
+		}
+	]
+}

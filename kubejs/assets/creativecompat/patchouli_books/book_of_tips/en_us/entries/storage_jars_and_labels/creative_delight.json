@@ -1,0 +1,20 @@
+{
+	"name": "Creative Delight",
+	"icon": "minecraft:pumpkin_pie",
+	"category": "creativecompat:storage_jars_and_labels",
+	"sortnum": 1,
+	"read_by_default": true,
+	"flag": "tip_on_creativedelight:a_wooden_bucket_needs_only_3_planks_and",
+	"pages": [
+		{
+			"type": "patchouli:empty",
+			"flag": "!mod:patchouli"
+		},
+		{
+			"type": "patchouli:text",
+			"flag": "tip_on_creativedelight:a_wooden_bucket_needs_only_3_planks_and",
+			"title": "Creative Delight",
+			"text": "A wooden bucket needs only 3 planks and carries water, milk, honey and sap, but not lava"
+		}
+	]
+}

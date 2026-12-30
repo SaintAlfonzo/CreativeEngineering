@@ -1,0 +1,20 @@
+{
+	"name": "Another Furniture",
+	"icon": "minecraft:oak_stairs",
+	"category": "creativecompat:tips_by_mod",
+	"sortnum": 1,
+	"read_by_default": true,
+	"flag": "tip_on_creativecompat:flower_boxes_can_hang_on_walls",
+	"pages": [
+		{
+			"type": "patchouli:empty",
+			"flag": "!mod:patchouli"
+		},
+		{
+			"type": "patchouli:text",
+			"flag": "tip_on_creativecompat:flower_boxes_can_hang_on_walls",
+			"title": "Building and Music",
+			"text": "Flower boxes can hang on walls"
+		}
+	]
+}

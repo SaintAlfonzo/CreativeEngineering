@@ -8,6 +8,12 @@
 	#Range: 2 ~ 120
 	cycleSeconds = 10
 
+#Book of Tips: the loading screen tips as a book. Needs Patchouli and Creative Compat.
+[tip_book]
+	#List the tips of features that are switched off in the configs under "Disabled tips", each
+	#with its switch. false: leave them out.
+	showDisabled = true
+
 #Chat reporting and Mojang's user API.
 [privacy]
 	#true: the game uses Mojang's offline user API. It never gets a chat signing key, so nothing you

@@ -1,0 +1,20 @@
+{
+	"name": "Vintage Delight",
+	"icon": "minecraft:cooked_porkchop",
+	"category": "creativecompat:the_nether",
+	"sortnum": 1,
+	"read_by_default": true,
+	"flag": "tip_on_creativedelight:ghost_peppers_grow_only_on_soul_soil_rich",
+	"pages": [
+		{
+			"type": "patchouli:empty",
+			"flag": "!mod:patchouli"
+		},
+		{
+			"type": "patchouli:text",
+			"flag": "tip_on_creativedelight:ghost_peppers_grow_only_on_soul_soil_rich",
+			"title": "Vintage Delight",
+			"text": "Ghost peppers grow only on soul soil, rich soul soil, nulch and crimson or warped nylium"
+		}
+	]
+}

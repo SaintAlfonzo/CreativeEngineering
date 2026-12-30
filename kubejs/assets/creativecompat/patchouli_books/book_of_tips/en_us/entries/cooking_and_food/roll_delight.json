@@ -1,0 +1,20 @@
+{
+	"name": "Roll Delight",
+	"icon": "minecraft:dried_kelp",
+	"category": "creativecompat:cooking_and_food",
+	"sortnum": 1,
+	"read_by_default": true,
+	"flag": "tip_on_creativedelight:hold_chopsticks_and_eat_a_roll_or_fish_dish",
+	"pages": [
+		{
+			"type": "patchouli:empty",
+			"flag": "!mod:patchouli"
+		},
+		{
+			"type": "patchouli:text",
+			"flag": "tip_on_creativedelight:hold_chopsticks_and_eat_a_roll_or_fish_dish",
+			"title": "Roll Delight",
+			"text": "Hold chopsticks and eat a roll or fish dish from your off hand to make its effects last longer"
+		}
+	]
+}

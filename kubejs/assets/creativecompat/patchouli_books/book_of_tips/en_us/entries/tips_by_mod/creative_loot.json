@@ -1,0 +1,20 @@
+{
+	"name": "Creative Loot",
+	"icon": "minecraft:chest",
+	"category": "creativecompat:tips_by_mod",
+	"sortnum": 1,
+	"read_by_default": true,
+	"flag": "tip_on_creativeloot:look_for_old_skeletons_on_cave_floors_and",
+	"pages": [
+		{
+			"type": "patchouli:empty",
+			"flag": "!mod:patchouli"
+		},
+		{
+			"type": "patchouli:text",
+			"flag": "tip_on_creativeloot:look_for_old_skeletons_on_cave_floors_and",
+			"title": "Travel and Maps",
+			"text": "Look for old skeletons on cave floors and the sea bed: they may hold armor, tools and other loot"
+		}
+	]
+}

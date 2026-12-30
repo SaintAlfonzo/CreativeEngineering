@@ -1,449 +1,451 @@
-id,source,family,config
-creativeatmosphere:a_seeds_tooltip_names_its_fertile_season,Creative Atmosphere,"Seasons, Weather and Temperature",creativeatmosphere-common:crop_seasons.enabled
-creativeatmosphere:glass_within_16_blocks_above_a_crop_stops,Creative Atmosphere,"Seasons, Weather and Temperature",creativeatmosphere-common:crop_seasons.enabled;creativeatmosphere-common:crop_seasons.greenhouse
-creativeatmosphere:grapes_follow_climate_not_seasons_each,Creative Atmosphere,"Seasons, Weather and Temperature",creativeatmosphere-common:crop_seasons.enabled
-creativeatmosphere:cave_crops_grow_best_below_y_0_and_slowly,Creative Atmosphere,"Seasons, Weather and Temperature",creativeatmosphere-common:crop_seasons.enabled
-creativeatmosphere:hover_over_a_calendar_to_see_the_date_the,Creative Atmosphere,"Seasons, Weather and Temperature",
-creativeatmosphere:hard_smooth_ground_is_faster_to_walk_on,Creative Atmosphere,Travel and Maps,
-creativeatmosphere:framed_and_copycat_blocks_walk_like_the,Creative Atmosphere,Travel and Maps,creativeatmosphere-common:surface.camouflage.copyCamo
-creativeatmosphere:a_sticky_piston_only_slows_you_when_its,Creative Atmosphere,Travel and Maps,
-creativeatmosphere:biome_season_weather_height_water_and,Creative Atmosphere,"Seasons, Weather and Temperature",creativeatmosphere-common:temperature.enabled
-creativeatmosphere:you_cant_sleep_while_hot_burning_cold_or,Creative Atmosphere,"Seasons, Weather and Temperature",creativeatmosphere-common:temperature.enabled;creativeatmosphere-common:temperature.effects.enabled
-creativeatmosphere:sew_insulation_into_armor_at_a_sewing,Creative Atmosphere,"Seasons, Weather and Temperature",creativeatmosphere-common:temperature.enabled
-creativeatmosphere:a_closed_room_keeps_out_weather_and_night,Creative Atmosphere,"Seasons, Weather and Temperature",creativeatmosphere-common:temperature.enabled;creativeatmosphere-common:temperature.sources.enabled
-creativeatmosphere:soul_fire_soul_torches_and_soul_campfires,Creative Atmosphere,"Seasons, Weather and Temperature",creativeatmosphere-common:temperature.enabled;creativeatmosphere-common:temperature.sources.enabled
-creativeatmosphere:a_filled_waterskin_gives_4_drinks_hardens,Creative Atmosphere,"Seasons, Weather and Temperature",creativeatmosphere-common:temperature.enabled
-creativeatmosphere:hot_food_warms_you_and_cold_food_cools_you,Creative Atmosphere,"Seasons, Weather and Temperature",creativeatmosphere-common:temperature.enabled
-creativeatmosphere:water_and_rain_leave_you_wet_and_being_wet,Creative Atmosphere,"Seasons, Weather and Temperature",creativeatmosphere-common:temperature.enabled;creativeatmosphere-common:temperature.wetness.enabled
-creativeatmosphere:right_click_a_wall_with_a_thermometer_to,Creative Atmosphere,"Seasons, Weather and Temperature",creativeatmosphere-common:temperature.enabled
-creativeatmosphere:a_day_lasts_45_minutes_and_a_night_15_a,Creative Atmosphere,"Seasons, Weather and Temperature",creativeatmosphere-common:time.enabled
-creativeatmosphere:storms_pile_snow_up_deep_you_sink_in_and,Creative Atmosphere,"Seasons, Weather and Temperature",creativeatmosphere-common:snow.ownSnowfall
-creativeatmosphere:salt_and_salt_melt_also_melt_packed_ice,Creative Atmosphere,"Seasons, Weather and Temperature",creativeatmosphere-common:melting.enabled
-creativeatmosphere:the_end_has_half_gravity_you_jump_higher,Creative Atmosphere,The End,
-creativeatmosphere:dropped_wood_burns_after_1_second_in_fire,Creative Atmosphere,"Seasons, Weather and Temperature",creativeatmosphere-common:item_physics.timedBurn
-creativeatmosphere:drop_a_worn_tool_in_fire_to_get_some_of,Creative Atmosphere,"Seasons, Weather and Temperature",creativeatmosphere-common:item_physics.toolSalvage
-creativebrewing:hot_or_cold_blocks_warm_or_cool_a_keg_it,Creative Brewing,Potions and Brewing,
-creativebrewing:an_intoxicating_drink_makes_you_tipsy_or,Creative Brewing,Potions and Brewing,
-creativebrewing:wine_ages_faster_in_dark_cold_storage_and,Creative Brewing,Potions and Brewing,
-creativebrewing:wine_bottles_come_in_three_sizes_and_each,Creative Brewing,Potions and Brewing,
-creativebrewing:mash_apples_in_the_apple_press_then_add_a,Creative Brewing,Potions and Brewing,
-creativebrewing:a_cask_takes_one_kind_of_juice_at_a_time,Creative Brewing,Potions and Brewing,
-creativebrewing:plant_grape_seeds_on_a_grapevine_stem_and,Creative Brewing,Potions and Brewing,
-creativebrewing:potions_also_come_by_the_bucket_as_plain,Creative Brewing,Potions and Brewing,
-creativebrewing:dread_nog_raises_your_bad_omen_level_so,Creative Brewing,Potions and Brewing,
-creativebrewing:chorus_wine_takes_you_somewhere_unexpected,Creative Brewing,Potions and Brewing,
-creativebrewing:plant_hops_on_the_side_of_a_log_or_on_a,Creative Brewing,Potions and Brewing,
-creativebrewing:brew_mint_leaves_into_a_mundane_potion_for,Creative Brewing,Potions and Brewing,
-creativecommon:a_green_line_under_an_items_name_means_it,Creative Common,Basics and Interface,
-creativecommon:an_item_marked_removed_item_in_red_is_left,Creative Common,Basics and Interface,
-creativecompat:fill_a_silt_pot_with_rooted_dirt_and_any,Twigs,Farming and Plants,
-creativecompat:flower_boxes_can_hang_on_walls,Another Furniture,"Building, Decoration and Music",
-creativecompat:shear_a_vine_to_stop_it_from_growing,Creative Compat,Farming and Plants,creativecompat-common:vine_shearing.enabled
-creativecompat:operators_can_look_at_barriers_structure,Creative Compat,Basics and Interface,creativecompat-common:wthit.operatorBlocks
-creativecompat:glide_over_a_campfire_on_a_hay_bale_coal_or,Quark,The End,
-creativecompat:animals_have_no_sex_or_gender_so_any_two_of,Creative Compat,Animals and Pets,
-creativecompat:a_poisonous_potato_has_a_1_in_10_chance_to,Quark,Animals and Pets,
-creativecompat:shear_a_grass_block_to_stop_it_spreading_or,Immersive Weathering,Farming and Plants,
-creativecompat:some_blocks_drop_nothing_or_something_else,Creative Compat,Basics and Interface,creativecompat-common:wthit.silkTouch
-creativecompat:an_me_kitchen_station_must_be_linked_to_an,Applied Cooking,Cooking and Food,
-creativecompat:stack_up_to_8_pancakes_and_top_them_with,Supplementaries,Cooking and Food,
-creativecompat:a_quiver_holds_up_to_9_kinds_of_arrow_hold_r,Supplementaries,Combat and Armor,
-creativecompat:corundum_clusters_bend_and_tint_beacon_beams,Quark,"Building, Decoration and Music",
-creativecompat:right_click_a_ladder_with_another_ladder_to,Quark,Travel and Maps,
-creativecompat:sneak_in_front_of_a_hollow_log_to_crawl,Quark,Travel and Maps,
-creativecompat:you_can_place_a_sponge_straight_onto_water,Quark,Caves and Oceans,
-creativecompat:mud_brick_lattices_hold_water_without,Quark,"Building, Decoration and Music",
-creativecompat:land_on_a_feather_block_to_take_no_fall,Supplementaries,Basics and Interface,
-creativecompat:light_crying_obsidian_for_a_soul_fire_that,Immersive Weathering,"Building, Decoration and Music",
-creativecompat:put_a_creeper_skeleton_or_zombie_head_on_a,Quark,Monsters and Raids,
-creativecompat:dye_item_frames_quivers_books_lunchboxes_and,Creative Compat,"Building, Decoration and Music",
-creativecompat:a_sleeping_bag_skips_the_night_without,Comforts,Basics and Interface,
-creativecompat:a_natures_compass_guides_you_to_any_biome,Nature's Compass,Travel and Maps,
-creativecompat:pet_modes,Domestication Innovation,Animals and Pets,
-creativecompat:give_your_pet_a_pet_bed_if_it_dies_it_comes,Domestication Innovation,Animals and Pets,
-creativecompat:use_a_deed_of_ownership_on_your_pet_then_let,Domestication Innovation,Animals and Pets,
-creativecompat:hook_a_mob_with_a_feather_on_a_stick_and,Domestication Innovation,Animals and Pets,creativecompat-common:cats.featherHooksMobs
-creativecompat:a_rotten_apple_turns_a_horse_into_a_zombie,Domestication Innovation,Animals and Pets,
-creativecompat:bind_a_flute_to_your_horse_and_play_it_to,Supplementaries,Animals and Pets,
-creativecompat:piles_of_books_near_an_enchanting_table,Supplementaries,"Tools, Enchanting and Magic",
-creativecompat:an_end_crystal_on_a_pedestal_where_a,Supplementaries,The End,
-creativecompat:make_your_own_music_discs_at_the_etching,Etched,"Building, Decoration and Music",
-creativecompat:an_album_cover_holds_nine_discs_and_an_album,Etched,"Building, Decoration and Music",
-creativecompat:a_boombox_plays_its_disc_while_you_carry_it,Etched,"Building, Decoration and Music",
-creativecompat:lay_gunpowder_as_a_fuse_trail_to_set_off_tnt,Supplementaries,Redstone and Machines,
-creativecompat:honeycomb_and_tallow_wax_copper_iron_and,Immersive Weathering,"Building, Decoration and Music",
-creativecompat:hold_two_matchmakers_rings_and_use_one_on_a,Minecraft Comes Alive,Villages and Trading,
-creativecompat:catch_a_small_slime_in_a_bucket_it_jiggles,Quark,Animals and Pets,
-creativecompat:a_storage_crate_holds_640_items_of_any_kind,Quark,"Storage, Jars and Labels",
-creativecompat:fill_a_feeding_trough_and_nearby_animals,Quark,Animals and Pets,
-creativecompat:pistons_can_push_chests_and_other_storage,Quark,Redstone and Machines,
-creativecompat:obsidian_pressure_plates_only_trigger_for,Quark,Redstone and Machines,
-creativecompat:an_ender_watcher_gives_a_redstone_signal,Quark,Redstone and Machines,
-creativecompat:animals_wont_cross_grates_and_items_fall,Quark,Animals and Pets,
-creativecompat:cog_blocks_carry_analog_redstone_signals_in,Supplementaries,Redstone and Machines,
-creativecompat:a_powered_gold_door_or_trapdoor_locks_as_it,Supplementaries,Redstone and Machines,
-creativecompat:hold_shulker_shells_in_both_hands_and_sneak,Quark,The End,
-creativecompat:wrap_items_in_a_present_with_a_note_only_the,Supplementaries,"Storage, Jars and Labels",
-creativecompat:sacks_keep_their_contents_when_picked_up_but,Supplementaries,"Storage, Jars and Labels",
-creativecompat:rename_a_key_to_set_its_code_then_lock_safes,Supplementaries,"Storage, Jars and Labels",
-creativecompat:a_faucet_empties_the_cauldron_jar_tank_hive,Supplementaries,"Storage, Jars and Labels",
-creativecompat:bellows_speed_up_furnaces_smokers_kilns_and,Supplementaries,Redstone and Machines,
-creativecompat:soap_washes_dye_wax_rust_and_oxidation_off,Supplementaries,"Building, Decoration and Music",
-creativecompat:right_click_bamboo_spikes_with_a_lingering,Supplementaries,Combat and Armor,
-creativecompat:right_click_a_globe_to_read_your_x_and_z,Supplementaries,"Building, Decoration and Music",supplementaries-client:blocks.globe.show_coordinates
-creativecompat:catch_small_animals_and_most_babies_in_a,Supplementaries,Animals and Pets,
-creativecompat:push_a_flint_block_past_an_iron_block_with_a,Supplementaries,Redstone and Machines,
-creativecompat:bombs_hurt_mobs_but_break_only_fragile,Supplementaries,Combat and Armor,
-creativecompat:a_trowel_places_a_random_block_from_your,Quark,"Building, Decoration and Music",
-creativecompat:a_warp_stone_teleports_you_to_your_waystones,Waystones,Travel and Maps,
-creativecompat:when_you_die_your_corpse_keeps_your_items,Creative Compat,Basics and Interface,creativecompat-common:corpses.enabled
-creativecompat:a_village_that_loses_5_iron_golems_within_10,Creative Compat,Villages and Trading,creativecompat-common:golems.enabled
-creativecompat:kill_everything_a_monster_box_spawns_for_a,Quark,Monsters and Raids,creativecompat-common:monster_box.vaultMode
-creativecompat:drop_an_item_on_the_trash_slot_beside_your,Creative Compat,Basics and Interface,
-creativecompat:press_shift_t_over_an_item_or_while_looking,Creative Compat,Basics and Interface,
-creativecompat:lost_a_pet_or_its_bed_place_wear_or_hold_a,Domestication Innovation,Animals and Pets,
-creativecompat:banners_can_hang_under_blocks_and_from_rope,Supplementaries,"Building, Decoration and Music",
-creativecompat:right_click_a_belt_sail_seat_toolbox_fridge,Creative Compat,"Building, Decoration and Music",
-creativecompat:a_faucet_on_a_water_source_or_a_waterlogged,Supplementaries,"Storage, Jars and Labels",
-creativecompat:blow_air_through_a_wet_sponge_next_to_soap,Creative Compat,"Building, Decoration and Music",
-creativecompat:mix_treats_of_one_family_in_a_jar_such_as,Creative Compat,"Storage, Jars and Labels",
-creativecompat:feed_a_horse_sugar_cubes_for_30_seconds_of,Supplementaries,Animals and Pets,
-creativecompat:jar_capacity,Supplementaries,"Storage, Jars and Labels",
-creativedelight:a_placeable_line_on_a_food_means_it_can_go,Creative Delight,Cooking and Food,creativedelight-common:qol.placeableTooltips
-creativedelight:a_food_takes_up_to_two_flavors_seasonings_or,Creative Delight,Cooking and Food,
-creativedelight:a_can_holds_several_servings_its_tooltip,Creative Delight,Cooking and Food,creativedelight-common:canning.enabled
-creativedelight:cooking_stations_put_empty_bottles_bowls_and,Creative Delight,Cooking and Food,creativedelight-common:cooking.stallWhenFull;creativedelight-common:cooking.remainderBuffer
-creativedelight:left_click_a_cooking_pot_or_kettle_with_an,Creative Delight,Cooking and Food,
-creativedelight:cooking_pots_kettles_jars_sacks_safes,Creative Delight,Cooking and Food,creativedelight-common:qol.cookwareKeepContents
-creativedelight:hold_chopsticks_and_eat_a_roll_or_fish_dish,Roll Delight,Cooking and Food,
-creativedelight:farmer_villagers_tend_crops_on_rich_farmland,Creative Delight,Farming and Plants,
-creativedelight:use_a_fishing_net_on_kelp_or_seagrass_shrimp,Oceanic Delight,Caves and Oceans,
-creativedelight:jam_and_jello_blocks_of_the_same_fruit_stick,Creative Delight,Redstone and Machines,
-creativedelight:up_to_four_mason_jars_of_the_same_kind_place,Vintage Delight,"Storage, Jars and Labels",
-creativedelight:salt_grows_on_a_salt_dust_block_beside_water,Vintage Delight,Cooking and Food,
-creativedelight:frogspawn_can_only_be_picked_up_by_breaking,Creative Delight,Animals and Pets,
-creativedelight:ghost_peppers_grow_only_on_soul_soil_rich,Vintage Delight,The Nether,
-creativedelight:right_click_ripe_crops_to_harvest_and,Creative Delight,Farming and Plants,
-creativedelight:watering_cans_come_in_six_tiers_copper_to,Creative Delight,Farming and Plants,
-creativedelight:load_fertilizer_from_your_off_hand_into_a,Creative Delight,Farming and Plants,
-creativedelight:refill_a_watering_can_from_any_water_source,Creative Delight,Farming and Plants,
-creativedelight:rain_puts_a_campfire_out_unless_coal,Creative Delight,Cooking and Food,creativedelight-common:campfire.rainDouses
-creativedelight:soul_campfires_keep_burning_in_the_rain,Creative Delight,Cooking and Food,
-creativedelight:kill_mobs_with_a_knife_for_extra_drops_ender,Creative Delight,The End,
-creativedelight:kill_sheep_with_a_knife_for_a_chance_at_a,Large Meals,Cooking and Food,
-creativedelight:guardians_drop_a_shell_you_can_cut_into,Creative Delight,Caves and Oceans,
-creativedelight:wild_sea_grapes_grow_on_the_floor_of_warm,Creative Delight,Caves and Oceans,
-creativedelight:place_a_mushroom_on_rich_soil_and_it_slowly,Farmer's Delight,Farming and Plants,
-creativedelight:pigs_dig_truffles_out_of_podzol_mud_rooted,Hearth and Harvest,Animals and Pets,
-creativedelight:breed_pigs_with_truffles_for_a_chance_at,Hearth and Harvest,Animals and Pets,hearthandharvest-common:animals.truffleLitterBoost
-creativedelight:inky_cap_dishes_give_weak_stomach_for_a,Creative Delight,Cooking and Food,
-creativedelight:fertile_soil_needs_no_tilling_and_cant_be,Immersive Weathering,Farming and Plants,
-creativedelight:a_basket_picks_up_items_dropped_in_front_of,Farmer's Delight,"Storage, Jars and Labels",
-creativedelight:some_foods_taste_so_good_that_you,Creative Delight,Cooking and Food,
-creativedelight:mixed_seeds_grow_into_a_random_crop,Vintage Delight,Farming and Plants,
-creativedelight:strawberries_grown_above_y_192_turn_white,Neapolitan,Farming and Plants,
-creativedelight:cook_skewers_of_meat_fish_or_vegetables_on_a,Barbeque's Delight,Cooking and Food,
-creativedelight:a_kitchen_sink_is_an_endless_water_source,Cooking for Blockheads,Cooking and Food,
-creativedelight:light_a_campfire_with_flint_and_steel_a_fire,Creative Delight,Cooking and Food,creativedelight-common:campfire.torchLights
-creativedelight:rest_within_3_blocks_of_a_lit_campfire_to,Creative Delight,Cooking and Food,creativedelight-common:campfire.comfort
-creativedelight:crops_give_about_a_third_more_on_rich_soil,Creative Delight,Farming and Plants,
-creativedelight:melon_pumpkin_and_cantaloupe_stems_can_carry,Creative Delight,Farming and Plants,creativedelight-common:stem_fruit.enabled
-creativedelight:fill_a_shipping_bin_with_crops_to_sell_them,Farming for Blockheads,Villages and Trading,
-creativedelight:leave_a_rabbit_trap_alone_for_20_minutes_and,Farming for Blockheads,Animals and Pets,
-creativedelight:a_lunchbox_feeds_you_its_food_slot_by_slot,Spice of Life: Apple Pie,Cooking and Food,
-creativedelight:the_brick_oven_needs_a_fire_campfire_lava_or,Creative Delight,Cooking and Food,
-creativedelight:a_whale_oil_lamp_burns_through_a_full_tank,Creative Delight,"Building, Decoration and Music",
-creativedelight:a_field_sprinkler_waters_farmland_within_7,Hearth and Harvest,Farming and Plants,
-creativedelight:fill_a_water_trough_with_water_and_nearby,Hearth and Harvest,Animals and Pets,
-creativedelight:crows_eat_crops_and_steal_shiny_items_a,Hearth and Harvest,Farming and Plants,hearthandharvest-common:crow.eatCrops
-creativedelight:put_a_tree_tapper_on_a_spruce_birch_or_dark,Hearth and Harvest,Farming and Plants,
-creativedelight:sneak_and_right_click_a_chicken_to_pluck_a,Hearth and Harvest,Animals and Pets,hearthandharvest-common:animals.chickenPlucking
-creativedelight:with_the_tilling_enchantment_sneak_and_use_a,Creative Delight,Farming and Plants,
-creativedelight:a_wooden_bucket_needs_only_3_planks_and,Creative Delight,"Storage, Jars and Labels",
-creativedelight:smoothies_ice_cream_and_other_cold_foods,Creative Delight,Cooking and Food,creativecommon-common:brain_freeze.enabled
-creativedelight:a_dispenser_plants_the_seeds_of_a_seed_pouch,Quark,Farming and Plants,
-creativedelight:kill_salmon_with_a_knife_for_a_chance_at,Creative Delight,Caves and Oceans,
-creativedelight:kill_an_elder_guardian_with_a_knife_to_get_a,Creative Delight,Caves and Oceans,
-creativedelight:soul_torches_light_only_soul_campfires_and,Creative Delight,The End,creativedelight-common:campfire.soulflameRule;creativedelight-common:campfire.endUnlightable
-creativedelight:put_food_in_a_water_trough_instead_of_water,Hearth and Harvest,Animals and Pets,
-creativedelight:jump_into_a_stomping_basin,Hearth and Harvest,Potions and Brewing,
-creativedelight:fruit_tree_branches,Creative Delight,Farming and Plants,
-creativeengineering:program_a_precision_sawblade_in_an,Immersive Engineering,Redstone and Machines,
-creativeengineering:soak_sawdust_in_creosote_oil_with_a_spout,Creative Engineering,Redstone and Machines,
-creativeengineering:tough_fabric_works_in_place_of_wool_in,Creative Engineering,Redstone and Machines,
-creativeengineering:mechanical_crafters_need_gold_not_brass,Create,Redstone and Machines,
-creativeengineering:netherite_shards_cant_be_crafted_by_hand,Creative Engineering,The Nether,
-creativeengineering:quark_chains_hold_blocks_together_when_a,Quark,Redstone and Machines,
-creativeengineering:power_a_speaker_block_with_redstone_to,Supplementaries,Redstone and Machines,
-creativeengineering:cinder_flour_is_a_volatile_reagent_the,Creative Engineering,The Nether,
-creativeengineering:copper_or_lead_wire_works_as_solder_in_the,Creative Engineering,Redstone and Machines,
-creativeengineering:caught_by_a_live_wire_jump_or_crouch_to,Creative Engineering,Redstone and Machines,
-creativeengineering:a_copper_coating_spray_waxes_copper_and_an,Creative Oxidation,"Building, Decoration and Music",creativeoxidation-common:oxidation.enabled
-creativeengineering:weathered_and_oxidized_copper_cauldrons,Creative Oxidation,"Building, Decoration and Music",creativeoxidation-common:oxidation.enabled
-creativeengineering:brass_hands_take_gold_plates_not_brass,Creative Engineering,Redstone and Machines,
-creativeequipment:full_armor_sets_give_bonuses_diamond_gives,Creative Equipment,Combat and Armor,
-creativeequipment:full_iron_copper_gold_or_rose_gold_armor,Creative Equipment,Combat and Armor,
-creativeequipment:a_full_set_of_felsic_armor_gives_longer,Creative Equipment,Combat and Armor,
-creativeequipment:full_dragon_armor_stacks_resistances,Creative Equipment,The End,
-creativeequipment:dragon_horse_armor_gives_your_horse,Creative Equipment,The End,
-creativeequipment:felsic_gear_can_be_bound_to_dragon_scale,Creative Equipment,The End,
-creativeequipment:each_dragon_tool_has_its_own_effect_the,Creative Equipment,The End,
-creativeequipment:a_hit_from_a_dragon_shovel_leaves_the,Creative Equipment,The End,
-creativeequipment:holding_a_dragon_bow_turns_you_invisible,Creative Equipment,The End,
-creativeequipment:a_dragon_hoe_can_refund_the_bone_meal_held,Creative Equipment,The End,creativeequipment-common:bonemeal_charm.enabled
-creativeequipment:a_full_set_of_echo_armor_gives_night,Creative Equipment,Combat and Armor,
-creativeequipment:echo_tools_defend_too_a_hit_gives_the,Creative Equipment,Combat and Armor,
-creativeequipment:better_shields_copper_to_dragon_block_more,Creative Equipment,Combat and Armor,creativeequipment-common:shields.enabled
-creativeequipment:wear_a_stepstool_stand_still_and_hold,Creative Equipment,Travel and Maps,creativeequipment-common:stepstool.enabled
-creativeequipment:use_an_air_brake_to_slow_down_while,Creative Equipment,Travel and Maps,creativeequipment-common:air_brake.enabled
-creativeequipment:craft_an_elytra_with_a_dragon_scale_to_get,Creative Equipment,The End,
-creativeequipment:torch_arrows_light_dark_spots_from_afar,Creative Equipment,Combat and Armor,
-creativeequipment:seeker_arrows_home_in_drill_arrows_break_a,Creative Equipment,Combat and Armor,
-creativeequipment:wandering_traders_sometimes_sell_arrows,Creative Equipment,Combat and Armor,
-creativeequipment:rename_a_message_arrow_and_fire_it_your,Creative Equipment,Combat and Armor,
-creativeequipment:a_dragon_anvil_never_breaks_from_use,Creative Equipment,The End,
-creativeequipment:craft_an_elytra_with_dyes_or_a_banner_to,Creative Equipment,Travel and Maps,
-creativeequipment:copper_gear_you_wear_or_carry_can_poison,Creative Equipment,Combat and Armor,creativeequipment-common:copper_poisoning.enabled
-creativeequipment:use_a_glass_bottle_underwater_for_a_breath,Creative Equipment,Caves and Oceans,creativeequipment-common:bottled_air.enabled
-creativeequipment:dragon_gear_slowly_repairs_itself,Creative Equipment,The End,creativeequipment-common:dragon_gear.autorepair.enabled
-creativeflesh:dont_let_villagers_stand_on_flesh_in_the,Creative Flesh,Monsters and Raids,creativeflesh-common:conversion.standingConversion
-creativeflesh:flesh_mobs_take_triple_damage_from_fire,Creative Flesh,Monsters and Raids,
-creativeframes:tool_guide,Creative Frames,"Building, Decoration and Music",
-creativeframes:second_piece,Creative Frames,"Building, Decoration and Music",
-creativeframes:schematics_keep_the_block_inside,Creative Frames,"Building, Decoration and Music",
-creativelabels:labels_dont_block_the_container_they_sit,Creative Labels,"Storage, Jars and Labels",
-creativelabels:sneak_and_right_click_a_placed_label_with,Creative Labels,"Storage, Jars and Labels",
-creativelabels:sticky_notes_keep_their_text_when_you_pick,Creative Labels,"Storage, Jars and Labels",
-creativeloot:look_for_old_skeletons_on_cave_floors_and,Creative Loot,Travel and Maps,
-creativemagic:a_botania_trinket_case_holds_any_item_like,Botania,"Tools, Enchanting and Magic",creativemagic-common:botania.trinketCaseAnyItem
-creativemagic:throw_a_vine_ball_at_a_wall_to_cover_it_in,Botania,"Tools, Enchanting and Magic",
-creativemagic:combine_enchanted_gear_with_a_color_rune,Quark,"Tools, Enchanting and Magic",
-creativemagic:minecarts_launched_off_a_spectral_rail,Botania,"Tools, Enchanting and Magic",
-creativemagic:only_dark_fire_lights_a_nether_portal_make,Creative Magic,The Nether,
-creativeworldgen:wrappist_geodes_grow_in_the_outer_end_the,Creative Worldgen,The End,
-creativeworldgen:feed_a_cow_the_right_flower_for_a_small,More Mooblooms,Animals and Pets,
-creativeworldgen:shear_a_moobloom_for_its_flowers_it_grows,More Mooblooms,Animals and Pets,
-creativeworldgen:mooblooms_breed_on_their_own_flowers_not,More Mooblooms,Animals and Pets,
-creativeworldgen:fall_into_the_void_and_you_drop_back_out,Forgiving Void,Travel and Maps,
-exposure:right_click_a_camera_with_a_lens_film_or,Exposure,"Building, Decoration and Music",
-exposure:print_red_green_and_blue_layers_on_a,Exposure,"Building, Decoration and Music",
-exposure:photograph_frames_come_in_three_sizes_go,Exposure,"Building, Decoration and Music",
-loading_tips:you_can_use_an_axe_to_scrape_oxidation_off,Vanilla,"Building, Decoration and Music",
-loading_tips:crouch_to_avoid_falling_off_ledges,Vanilla,Basics and Interface,
-loading_tips:gold_tools_are_faster_but_break_easily,Vanilla,"Tools, Enchanting and Magic",
-loading_tips:beds_explode_in_the_nether,Vanilla,Basics and Interface,
-loading_tips:endermen_hate_water,Vanilla,Monsters and Raids,
-loading_tips:use_a_silk_touch_pickaxe_for_glass,Vanilla,"Tools, Enchanting and Magic",
-loading_tips:axes_disable_shields,Vanilla,Combat and Armor,
-loading_tips:fortune_works_on_coal_diamonds_lapis_copper_and,Vanilla,"Tools, Enchanting and Magic",
-loading_tips:torches_prevent_monster_spawns,Vanilla,Basics and Interface,
-loading_tips:sprinting_makes_you_hungrier,Vanilla,Basics and Interface,
-loading_tips:villagers_love_emeralds,Vanilla,Villages and Trading,
-loading_tips:zombies_burn_in_sunlight,Vanilla,Monsters and Raids,
-loading_tips:creepers_are_afraid_of_cats,Vanilla,Monsters and Raids,
-loading_tips:water_buckets_negate_fall_damage,Vanilla,Basics and Interface,
-loading_tips:pigs_love_carrots,Vanilla,Animals and Pets,
-loading_tips:wolves_love_bones_to_tame_and_meat_to_heal,Vanilla,Animals and Pets,
-loading_tips:shear_sheep_for_more_wool,Vanilla,Animals and Pets,
-loading_tips:milk_removes_all_potion_effects,Vanilla,Potions and Brewing,
-loading_tips:looting_increases_mob_drops,Vanilla,"Tools, Enchanting and Magic",
-loading_tips:fire_aspect_cooks_meat_instantly,Vanilla,Cooking and Food,
-loading_tips:blazes_are_weak_to_snowballs,Vanilla,The Nether,
-loading_tips:soul_sand_slows_you_down,Vanilla,The Nether,
-loading_tips:scaffolding_is_great_for_building,Vanilla,"Building, Decoration and Music",
-loading_tips:composters_turn_food_into_bone_meal,Vanilla,Farming and Plants,
-loading_tips:barrels_are_cheaper_than_chests,Vanilla,"Storage, Jars and Labels",
-loading_tips:smokers_cook_food_twice_as_fast,Vanilla,Redstone and Machines,
-loading_tips:anvils_can_rename_your_items,Vanilla,"Tools, Enchanting and Magic",
-loading_tips:grindstones_remove_enchantments,Vanilla,"Tools, Enchanting and Magic",
-loading_tips:lecterns_hold_books_for_reading,Vanilla,Redstone and Machines,
-loading_tips:stonecutters_save_stairs_and_slabs,Vanilla,"Building, Decoration and Music",
-loading_tips:hoppers_move_items_between_containers,Vanilla,Redstone and Machines,
-loading_tips:comparators_detect_container_fullness_compare,Vanilla,Redstone and Machines,
-loading_tips:axolotls_help_fight_guardians_and_grant,Vanilla,Animals and Pets,
-loading_tips:bees_produce_honey_and_wax,Vanilla,Animals and Pets,
-loading_tips:spyglasses_zoom_in_on_the_horizon,Vanilla,Travel and Maps,
-loading_tips:goats_can_ram_you_off_cliffs,Vanilla,Animals and Pets,
-loading_tips:frogs_eat_small_slimes_and_magma_cubes,Vanilla,Animals and Pets,
-loading_tips:mud_is_made_from_dirt_and_water,Vanilla,Caves and Oceans,
-loading_tips:mangrove_trees_grow_in_water,Vanilla,Farming and Plants,
-loading_tips:sugar_cane_grows_on_sand_or_dirt,Vanilla,Farming and Plants,
-loading_tips:pumpkins_need_space_to_grow,Vanilla,Farming and Plants,
-loading_tips:campfires_can_cook_four_items,Vanilla,Cooking and Food,
-loading_tips:bells_alert_villagers_to_raids,Vanilla,Villages and Trading,
-loading_tips:mending_repairs_gear_using_xp_orbs,Vanilla,"Tools, Enchanting and Magic",
-loading_tips:unbreaking_iii_makes_gear_last_longer,Vanilla,"Tools, Enchanting and Magic",
-loading_tips:silk_touch_collects_beehives_with_bees_inside,Vanilla,"Tools, Enchanting and Magic",
-loading_tips:feather_falling_iv_reduces_fall_damage,Vanilla,"Tools, Enchanting and Magic",
-loading_tips:blast_protection_reduces_explosion_damage_and,Vanilla,Combat and Armor,
-loading_tips:thorns_damage_enemies_who_hit_you,Vanilla,Combat and Armor,
-loading_tips:respiration_iii_lets_you_breathe_longer,Vanilla,Caves and Oceans,
-loading_tips:ender_pearls_teleport_you_instantly,Vanilla,Travel and Maps,
-loading_tips:chorus_fruit_teleports_you_randomly,Vanilla,The End,
-loading_tips:gold_apples_give_extra_health_hearts,Vanilla,Cooking and Food,
-loading_tips:potions_of_speed_make_you_run_faster,Vanilla,Potions and Brewing,
-loading_tips:potions_of_strength_increase_melee_damage,Vanilla,Potions and Brewing,
-loading_tips:potions_of_haste_speed_up_mining,Vanilla,Potions and Brewing,
-loading_tips:potions_of_invisibility_greatly_reduce_mob,Vanilla,Potions and Brewing,
-loading_tips:potions_of_night_vision_see_in_the_dark,Vanilla,Potions and Brewing,
-loading_tips:potions_of_fire_resistance_stop_lava_damage,Vanilla,Potions and Brewing,
-loading_tips:potions_of_water_breathing_are_for_diving,Vanilla,Potions and Brewing,
-loading_tips:lingering_potions_create_effect_clouds,Vanilla,Potions and Brewing,
-loading_tips:splash_potions_affect_multiple_entities,Vanilla,Potions and Brewing,
-loading_tips:spectral_arrows_highlight_enemies,Vanilla,Combat and Armor,
-loading_tips:weakness_potions_help_cure_zombie_villagers,Vanilla,Villages and Trading,
-loading_tips:cartography_tables_zoom_out_your_maps,Vanilla,Travel and Maps,
-loading_tips:loom_tables_make_custom_banner_designs,Vanilla,"Building, Decoration and Music",
-loading_tips:fireballs_can_be_hit_back_at_ghasts,Vanilla,The Nether,
-loading_tips:magma_blocks_deal_damage_when_stepped_on,Vanilla,Basics and Interface,
-loading_tips:ice_blocks_melt_near_light_sources,Vanilla,"Seasons, Weather and Temperature",
-loading_tips:blue_ice_is_the_slipperiest_block,Vanilla,Travel and Maps,
-loading_tips:lava_flows_further_in_the_nether,Vanilla,The Nether,
-loading_tips:water_cannot_be_placed_in_the_nether,Vanilla,The Nether,
-loading_tips:sponge_blocks_soak_up_nearby_water,Vanilla,Caves and Oceans,
-loading_tips:conduits_require_a_prismarine_frame,Vanilla,Caves and Oceans,
-loading_tips:beacons_require_a_pyramid_base,Vanilla,Potions and Brewing,
-loading_tips:elytra_let_you_glide_through_the_sky,Vanilla,The End,
-loading_tips:fireworks_boost_your_elytra_flight,Vanilla,The End,
-loading_tips:shulker_boxes_are_portable_chests,Vanilla,The End,
-loading_tips:end_crystals_respawn_the_ender_dragon,Vanilla,The End,
-loading_tips:silverfish_spawn_from_infested_blocks_and,Vanilla,Monsters and Raids,
-loading_tips:wandering_traders_offer_exotic_items,Vanilla,Villages and Trading,
-loading_tips:lead_animals_to_move_them_easily,Vanilla,Animals and Pets,
-loading_tips:name_tags_prevent_mobs_from_despawning,Vanilla,Animals and Pets,
-loading_tips:saddles_let_you_ride_horses_and_pigs,Vanilla,Animals and Pets,
-loading_tips:horse_armor_protects_your_mount,Vanilla,Animals and Pets,
-loading_tips:llamas_can_carry_chests_for_storage,Vanilla,Animals and Pets,
-loading_tips:mules_are_a_cross_between_horses_and_donkeys,Vanilla,Animals and Pets,
-loading_tips:ravagers_can_be_stunned_by_shields,Vanilla,Monsters and Raids,
-loading_tips:vindicators_are_fast_and_dangerous,Vanilla,Monsters and Raids,
-loading_tips:pillager_outposts_hold_trapped_allays,Vanilla,Travel and Maps,
-loading_tips:villagers_change_jobs_based_on_blocks,Vanilla,Villages and Trading,
-loading_tips:snow_golems_leave_a_trail_of_snow,Vanilla,Animals and Pets,
-loading_tips:suspicious_stew_gives_random_effects,Vanilla,Potions and Brewing,
-loading_tips:lava_buckets_are_the_best_furnace_fuel,Vanilla,Redstone and Machines,
-loading_tips:wooden_buttons_have_a_longer_signal,Vanilla,Redstone and Machines,
-loading_tips:iron_doors_require_a_redstone_signal,Vanilla,Redstone and Machines,
-loading_tips:trapdoors_can_be_used_as_ladders,Vanilla,"Building, Decoration and Music",
-loading_tips:stairs_can_be_waterlogged,Vanilla,"Building, Decoration and Music",
-loading_tips:fences_connect_to_most_solid_blocks,Vanilla,"Building, Decoration and Music",
-loading_tips:pointed_dripstone_fills_cauldrons,Vanilla,Caves and Oceans,
-loading_tips:leather_boots_let_you_walk_on_snow,Vanilla,"Seasons, Weather and Temperature",
-loading_tips:magma_cubes_are_immune_to_fire,Vanilla,The Nether,
-loading_tips:piglin_brutes_never_barter,Vanilla,The Nether,
-loading_tips:hoglins_are_afraid_of_warped_fungus_nether,Vanilla,The Nether,
-loading_tips:bastions_are_full_of_gold_blocks,Vanilla,The Nether,
-loading_tips:compasses_point_to_world_spawn,Vanilla,Travel and Maps,
-loading_tips:clocks_show_the_time_of_day_but_dont_work_in_the,Vanilla,Travel and Maps,
-loading_tips:daylight_detectors_activate_when_exposed_to,Vanilla,Redstone and Machines,
-loading_tips:sand_falls_if_there_is_no_block_below,Vanilla,"Building, Decoration and Music",
-loading_tips:concrete_is_made_by_wetting_powder,Vanilla,"Building, Decoration and Music",
-loading_tips:item_frames_can_be_placed_on_floors,Vanilla,"Building, Decoration and Music",
-loading_tips:honey_bottles_remove_poison,Vanilla,Potions and Brewing,
-loading_tips:sugar_speeds_up_baby_horses,Vanilla,Animals and Pets,
-loading_tips:raw_fish_heals_injured_cats,Vanilla,Animals and Pets,
-loading_tips:zombies_can_break_wooden_doors,Vanilla,Monsters and Raids,
-loading_tips:skeleton_horses_spawn_during_storms,Vanilla,Monsters and Raids,
-loading_tips:slimes_only_spawn_in_certain_chunks,Vanilla,Monsters and Raids,
-loading_tips:witches_use_potions_to_heal,Vanilla,Monsters and Raids,
-loading_tips:big_dripleaves_collapse_under_weight,Vanilla,Farming and Plants,
-loading_tips:glow_berries_provide_light_and_food,Vanilla,Farming and Plants,
-loading_tips:sculk_catalysts_create_sculk_blocks,Vanilla,Caves and Oceans,
-loading_tips:soul_torches_give_off_low_light,Vanilla,"Building, Decoration and Music",
-loading_tips:nether_gold_ore_drops_nuggets,Vanilla,The Nether,
-loading_tips:twisting_vines_grow_upward,Vanilla,The Nether,
-loading_tips:basalt_forms_from_blue_ice_and_lava,Vanilla,The Nether,
-loading_tips:cobblestone_forms_from_water_and_lava,Vanilla,Caves and Oceans,
-loading_tips:obsidian_forms_when_water_hits_source_lava,Vanilla,Caves and Oceans,
-loading_tips:crying_obsidian_cannot_be_moved_by_pistons,Vanilla,Redstone and Machines,
-loading_tips:strongholds_have_libraries_full_of_books,Vanilla,Travel and Maps,
-loading_tips:eyes_of_ender_lead_to_the_portal,Vanilla,Travel and Maps,
-loading_tips:shulkers_fire_levitation_bullets,Vanilla,The End,
-loading_tips:end_ships_hold_the_elytra,Vanilla,The End,
-loading_tips:armor_stands_can_hold_any_item,Vanilla,"Building, Decoration and Music",
-loading_tips:pistons_can_push_up_to_12_blocks,Vanilla,Redstone and Machines,
-loading_tips:redstone_torches_invert_signals,Vanilla,Redstone and Machines,
-loading_tips:tnt_can_be_lit_with_fire_charges,Vanilla,Redstone and Machines,
-loading_tips:the_recovery_compass_points_to_where_you_last,Vanilla,Travel and Maps,
-loading_tips:ancient_cities_are_the_only_place_to_find_swift,Vanilla,"Tools, Enchanting and Magic",
-loading_tips:the_warden_is_completely_blind_but_has,Vanilla,Monsters and Raids,
-loading_tips:wool_blocks_dampen_vibrations_making_you,Vanilla,Monsters and Raids,
-loading_tips:allay_mobs_will_collect_items_for_you_if_you,Vanilla,Animals and Pets,
-loading_tips:glow_ink_sacs_make_sign_text_glow_in_the_dark,Vanilla,"Building, Decoration and Music",
-loading_tips:firework_rockets_with_stars_deal_blast_damage,Vanilla,Combat and Armor,
-loading_tips:multishot_crossbows_fire_three_arrows_for_the,Vanilla,Combat and Armor,
-loading_tips:sweeping_edge_increases_the_damage_of_your,Vanilla,Combat and Armor,
-loading_tips:knockback_is_great_for_keeping_creepers_at_a,Vanilla,Combat and Armor,
-loading_tips:smite_deals_massive_damage_to_undead_mobs_like,Vanilla,Combat and Armor,
-loading_tips:impaling_tridents_deal_extra_damage_to_all,Vanilla,Combat and Armor,
-loading_tips:loyalty_tridents_fly_back_to_your_hand_after,Vanilla,Combat and Armor,
-loading_tips:infinity_bows_never_run_out_of_arrows_as_long_as,Vanilla,Combat and Armor,
-loading_tips:tipped_arrows_can_apply_potion_effects_from_a,Vanilla,Combat and Armor,
-loading_tips:observers_detect_block_updates_in_front_of_them,Vanilla,Redstone and Machines,
-loading_tips:target_blocks_give_a_stronger_redstone_signal_if,Vanilla,Redstone and Machines,
-loading_tips:note_blocks_play_different_sounds_depending_on,Vanilla,"Building, Decoration and Music",
-loading_tips:trapped_chests_give_off_a_redstone_signal_when,Vanilla,Redstone and Machines,
-loading_tips:redstone_repeaters_can_delay_signals_up_to_0_4,Vanilla,Redstone and Machines,
-loading_tips:droppers_move_items_while_dispensers_use_them,Vanilla,Redstone and Machines,
-loading_tips:dispensers_can_equip_armor_onto_players_and,Vanilla,Redstone and Machines,
-loading_tips:powered_rails_can_be_used_to_launch_minecarts_up,Vanilla,Redstone and Machines,
-loading_tips:redstone_dust_can_travel_up_transparent_blocks,Vanilla,Redstone and Machines,
-loading_tips:slime_blocks_bounce_entities_high_into_the_air,Vanilla,Redstone and Machines,
-loading_tips:sweet_berry_bushes_slow_you_down_and_deal_damage,Vanilla,Farming and Plants,
-loading_tips:foxes_will_pick_up_and_use_any_item_you_drop,Vanilla,Animals and Pets,
-loading_tips:polar_bears_are_peaceful_unless_you_get_near,Vanilla,Animals and Pets,
-loading_tips:pandas_have_different_personalities_based_on,Vanilla,Animals and Pets,
-loading_tips:parrots_mimic_the_sounds_of_nearby_hostile_mobs,Vanilla,Animals and Pets,
-loading_tips:curing_a_zombie_villager_gives_you_massive_trade,Vanilla,Villages and Trading,
-loading_tips:iron_golems_spawn_in_villages_to_protect_against,Vanilla,Villages and Trading,
-loading_tips:vindicators_named_johnny_will_attack_every,Vanilla,Monsters and Raids,
-loading_tips:totems_of_undying_must_be_held_to_save_you_from,Vanilla,Combat and Armor,
-loading_tips:vexes_are_summoned_by_evokers_and_can_fly,Vanilla,Monsters and Raids,
-loading_tips:phantoms_spawn_if_you_havent_slept_for_three,Vanilla,Monsters and Raids,
-loading_tips:slow_falling_potions_are_made_using_phantom,Vanilla,Potions and Brewing,
-loading_tips:drowned_mobs_can_spawn_with_tridents_and,Vanilla,Caves and Oceans,
-loading_tips:scutes_are_dropped_when_baby_turtles_grow_into,Vanilla,Animals and Pets,
-loading_tips:dolphins_will_lead_you_to_shipwrecks_if_you_feed,Vanilla,Caves and Oceans,
-loading_tips:soul_sand_underwater_creates_bubble_columns_that,Vanilla,Caves and Oceans,
-loading_tips:kelp_can_be_smelted_into_dried_kelp_for_a_quick,Vanilla,Caves and Oceans,
-loading_tips:sea_pickles_provide_light_when_placed_underwater,Vanilla,Caves and Oceans,
-loading_tips:coral_fans_must_stay_in_water_or_they_will_turn,Vanilla,Caves and Oceans,
-loading_tips:tropical_fish_can_be_carried_in_buckets,Vanilla,Caves and Oceans,
-loading_tips:pufferfish_deal_poison_damage_if_you_touch_them,Vanilla,Caves and Oceans,
-loading_tips:lush_caves_are_filled_with_moss_glow_berries_and,Vanilla,Caves and Oceans,
-loading_tips:pointed_dripstone_can_be_used_to_create_infinite,Vanilla,Caves and Oceans,
-loading_tips:azalea_trees_mark_the_location_of_a_lush_cave,Vanilla,Caves and Oceans,
-loading_tips:lightning_rods_protect_your_wooden_roofs_from,Vanilla,"Seasons, Weather and Temperature",
-loading_tips:tinted_glass_blocks_light_but_is_still,Vanilla,"Building, Decoration and Music",
-loading_tips:amethyst_geodes_are_found_deep_underground_in,Vanilla,Caves and Oceans,
-loading_tips:deepslate_is_tougher_than_stone_and_takes_longer,Vanilla,Caves and Oceans,
-loading_tips:end_crystal_beams_can_be_blocked_with_blocks_to,Vanilla,The End,
-loading_tips:the_dragon_breath_can_be_collected_in_glass,Vanilla,The End,
-loading_tips:lingering_potions_are_made_using_dragon_breath,Vanilla,The End,
-loading_tips:wither_skeletons_only_spawn_in_nether_fortresses,Vanilla,The Nether,
-loading_tips:wither_skulls_are_needed_to_summon_the_wither,Vanilla,The Nether,
-loading_tips:netherite_armor_is_fireproof_and_wont_burn_in,Vanilla,The Nether,
-loading_tips:ancient_debris_is_most_common_at_y_level_15_in,Vanilla,The Nether,
-loading_tips:lodestones_allow_compasses_to_point_to_a,Vanilla,Travel and Maps,
-loading_tips:piglins_love_gold_and_will_barter_with_you_for,Vanilla,The Nether,
-loading_tips:wear_gold_armor_to_stop_piglins_from_attacking,Vanilla,The Nether,
-loading_tips:piglin_brutes_protect_bastions_and_cannot_be,Vanilla,The Nether,
-loading_tips:zombified_piglins_are_neutral_until_you_attack,Vanilla,The Nether,
-loading_tips:ghast_tears_are_used_to_brew_regeneration,Vanilla,The Nether,
-loading_tips:magma_cream_is_used_for_fire_resistance_potions,Vanilla,The Nether,
-loading_tips:ruined_portals_appear_in_both_the_overworld_and,Vanilla,Travel and Maps,
-loading_tips:respawn_anchors_allow_you_to_set_your_spawn_in,Vanilla,The Nether,
-loading_tips:blackstone_can_be_used_as_a_substitute_for,Vanilla,The Nether,
-loading_tips:basalt_deltas_are_home_to_magma_cubes_and_ash,Vanilla,The Nether,
-loading_tips:spiders_climb_walls_by_treating_block_sides_as,Vanilla,Monsters and Raids,
-loading_tips:crafting_coal_into_a_block_of_coal_gives_you_8,Vanilla,Redstone and Machines,
-loading_tips:frost_walker_boots_let_you_walk_on_water_and,Vanilla,Travel and Maps,
-loading_tips:place_lava_or_water_above_pointed_dripstone_to,Vanilla,Caves and Oceans,
-loading_tips:babymobs_now_have_unique_models_instead_of,Vanilla,Animals and Pets,
-solraspberrypie:eat_many_different_foods_to_gain_hearts,Spice of Life: Raspberry Pie,Cooking and Food,
-solraspberrypie:the_food_dictionary_lists_the_foods_you,Spice of Life: Raspberry Pie,Cooking and Food,
-creativetips:jei_search_prefixes,Just Enough Items,Basics and Interface,
-creativetips:jei_search_combined,Just Enough Items,Basics and Interface,
-creativetips:grindstone_repair,Creative Equipment,"Tools, Enchanting and Magic",
-creativetips:grindstone_repair_material,Creative Equipment,"Tools, Enchanting and Magic",
-creativetips:grindstone_repair_deployer,Creative Equipment,"Tools, Enchanting and Magic",
+id,source,family
+creativeatmosphere:a_seeds_tooltip_names_its_fertile_season,Creative Atmosphere,"Seasons, Weather and Temperature"
+creativeatmosphere:glass_within_16_blocks_above_a_crop_stops,Creative Atmosphere,"Seasons, Weather and Temperature"
+creativeatmosphere:grapes_follow_climate_not_seasons_each,Creative Atmosphere,"Seasons, Weather and Temperature"
+creativeatmosphere:cave_crops_grow_best_below_y_0_and_slowly,Creative Atmosphere,"Seasons, Weather and Temperature"
+creativeatmosphere:hover_over_a_calendar_to_see_the_date_the,Creative Atmosphere,"Seasons, Weather and Temperature"
+creativeatmosphere:hard_smooth_ground_is_faster_to_walk_on,Creative Atmosphere,Travel and Maps
+creativeatmosphere:framed_and_copycat_blocks_walk_like_the,Creative Atmosphere,Travel and Maps
+creativeatmosphere:a_sticky_piston_only_slows_you_when_its,Creative Atmosphere,Travel and Maps
+creativeatmosphere:biome_season_weather_height_water_and,Creative Atmosphere,"Seasons, Weather and Temperature"
+creativeatmosphere:you_cant_sleep_while_hot_burning_cold_or,Creative Atmosphere,"Seasons, Weather and Temperature"
+creativeatmosphere:sew_insulation_into_armor_at_a_sewing,Creative Atmosphere,"Seasons, Weather and Temperature"
+creativeatmosphere:a_closed_room_keeps_out_weather_and_night,Creative Atmosphere,"Seasons, Weather and Temperature"
+creativeatmosphere:soul_fire_soul_torches_and_soul_campfires,Creative Atmosphere,"Seasons, Weather and Temperature"
+creativeatmosphere:a_filled_waterskin_gives_4_drinks_hardens,Creative Atmosphere,"Seasons, Weather and Temperature"
+creativeatmosphere:hot_food_warms_you_and_cold_food_cools_you,Creative Atmosphere,"Seasons, Weather and Temperature"
+creativeatmosphere:water_and_rain_leave_you_wet_and_being_wet,Creative Atmosphere,"Seasons, Weather and Temperature"
+creativeatmosphere:right_click_a_wall_with_a_thermometer_to,Creative Atmosphere,"Seasons, Weather and Temperature"
+creativeatmosphere:a_day_lasts_45_minutes_and_a_night_15_a,Creative Atmosphere,"Seasons, Weather and Temperature"
+creativeatmosphere:storms_pile_snow_up_deep_you_sink_in_and,Creative Atmosphere,"Seasons, Weather and Temperature"
+creativeatmosphere:salt_and_salt_melt_also_melt_packed_ice,Creative Atmosphere,"Seasons, Weather and Temperature"
+creativeatmosphere:the_end_has_half_gravity_you_jump_higher,Creative Atmosphere,The End
+creativeatmosphere:dropped_wood_burns_after_1_second_in_fire,Creative Atmosphere,"Seasons, Weather and Temperature"
+creativeatmosphere:drop_a_worn_tool_in_fire_to_get_some_of,Creative Atmosphere,"Seasons, Weather and Temperature"
+creativeatmosphere:there_is_no_air_above_the_nether_roof,Creative Atmosphere,Travel and Maps
+creativeatmosphere:the_end_has_no_air_your_breath_lasts,Creative Atmosphere,The End
+creativebrewing:hot_or_cold_blocks_warm_or_cool_a_keg_it,Creative Brewing,Potions and Brewing
+creativebrewing:an_intoxicating_drink_makes_you_tipsy_or,Creative Brewing,Potions and Brewing
+creativebrewing:wine_ages_faster_in_dark_cold_storage_and,Creative Brewing,Potions and Brewing
+creativebrewing:wine_bottles_come_in_three_sizes_and_each,Creative Brewing,Potions and Brewing
+creativebrewing:mash_apples_in_the_apple_press_then_add_a,Creative Brewing,Potions and Brewing
+creativebrewing:a_cask_takes_one_kind_of_juice_at_a_time,Creative Brewing,Potions and Brewing
+creativebrewing:plant_grape_seeds_on_a_grapevine_stem_and,Creative Brewing,Potions and Brewing
+creativebrewing:potions_also_come_by_the_bucket_as_plain,Creative Brewing,Potions and Brewing
+creativebrewing:dread_nog_raises_your_bad_omen_level_so,Creative Brewing,Potions and Brewing
+creativebrewing:chorus_wine_takes_you_somewhere_unexpected,Creative Brewing,Potions and Brewing
+creativebrewing:plant_hops_on_the_side_of_a_log_or_on_a,Creative Brewing,Potions and Brewing
+creativebrewing:brew_mint_leaves_into_a_mundane_potion_for,Creative Brewing,Potions and Brewing
+creativecommon:a_green_line_under_an_items_name_means_it,Creative Common,Basics and Interface
+creativecommon:an_item_marked_removed_item_in_red_is_left,Creative Common,Basics and Interface
+creativecompat:fill_a_silt_pot_with_rooted_dirt_and_any,Twigs,Farming and Plants
+creativecompat:flower_boxes_can_hang_on_walls,Another Furniture,"Building, Decoration and Music"
+creativecompat:shear_a_vine_to_stop_it_from_growing,Creative Compat,Farming and Plants
+creativecompat:operators_can_look_at_barriers_structure,Creative Compat,Basics and Interface
+creativecompat:glide_over_a_campfire_on_a_hay_bale_coal_or,Quark,The End
+creativecompat:animals_have_no_sex_or_gender_so_any_two_of,Creative Compat,Animals and Pets
+creativecompat:a_poisonous_potato_has_a_1_in_10_chance_to,Quark,Animals and Pets
+creativecompat:shear_a_grass_block_to_stop_it_spreading_or,Immersive Weathering,Farming and Plants
+creativecompat:some_blocks_drop_nothing_or_something_else,Creative Compat,Basics and Interface
+creativecompat:an_me_kitchen_station_must_be_linked_to_an,Applied Cooking,Cooking and Food
+creativecompat:stack_up_to_8_pancakes_and_top_them_with,Supplementaries,Cooking and Food
+creativecompat:a_quiver_holds_up_to_9_kinds_of_arrow_hold_r,Supplementaries,Combat and Armor
+creativecompat:corundum_clusters_bend_and_tint_beacon_beams,Quark,"Building, Decoration and Music"
+creativecompat:right_click_a_ladder_with_another_ladder_to,Quark,Travel and Maps
+creativecompat:sneak_in_front_of_a_hollow_log_to_crawl,Quark,Travel and Maps
+creativecompat:you_can_place_a_sponge_straight_onto_water,Quark,Caves and Oceans
+creativecompat:mud_brick_lattices_hold_water_without,Quark,"Building, Decoration and Music"
+creativecompat:land_on_a_feather_block_to_take_no_fall,Supplementaries,Basics and Interface
+creativecompat:light_crying_obsidian_for_a_soul_fire_that,Immersive Weathering,"Building, Decoration and Music"
+creativecompat:put_a_creeper_skeleton_or_zombie_head_on_a,Quark,Monsters and Raids
+creativecompat:dye_item_frames_quivers_books_lunchboxes_and,Creative Compat,"Building, Decoration and Music"
+creativecompat:a_sleeping_bag_skips_the_night_without,Comforts,Basics and Interface
+creativecompat:a_natures_compass_guides_you_to_any_biome,Nature's Compass,Travel and Maps
+creativecompat:pet_modes,Domestication Innovation,Animals and Pets
+creativecompat:give_your_pet_a_pet_bed_if_it_dies_it_comes,Domestication Innovation,Animals and Pets
+creativecompat:use_a_deed_of_ownership_on_your_pet_then_let,Domestication Innovation,Animals and Pets
+creativecompat:hook_a_mob_with_a_feather_on_a_stick_and,Domestication Innovation,Animals and Pets
+creativecompat:a_rotten_apple_turns_a_horse_into_a_zombie,Domestication Innovation,Animals and Pets
+creativecompat:bind_a_flute_to_your_horse_and_play_it_to,Supplementaries,Animals and Pets
+creativecompat:piles_of_books_near_an_enchanting_table,Supplementaries,"Tools, Enchanting and Magic"
+creativecompat:an_end_crystal_on_a_pedestal_where_a,Supplementaries,The End
+creativecompat:make_your_own_music_discs_at_the_etching,Etched,"Building, Decoration and Music"
+creativecompat:an_album_cover_holds_nine_discs_and_an_album,Etched,"Building, Decoration and Music"
+creativecompat:a_boombox_plays_its_disc_while_you_carry_it,Etched,"Building, Decoration and Music"
+creativecompat:lay_gunpowder_as_a_fuse_trail_to_set_off_tnt,Supplementaries,Redstone and Machines
+creativecompat:honeycomb_and_tallow_wax_copper_iron_and,Immersive Weathering,"Building, Decoration and Music"
+creativecompat:hold_two_matchmakers_rings_and_use_one_on_a,Minecraft Comes Alive,Villages and Trading
+creativecompat:catch_a_small_slime_in_a_bucket_it_jiggles,Quark,Animals and Pets
+creativecompat:a_storage_crate_holds_640_items_of_any_kind,Quark,"Storage, Jars and Labels"
+creativecompat:fill_a_feeding_trough_and_nearby_animals,Quark,Animals and Pets
+creativecompat:pistons_can_push_chests_and_other_storage,Quark,Redstone and Machines
+creativecompat:obsidian_pressure_plates_only_trigger_for,Quark,Redstone and Machines
+creativecompat:an_ender_watcher_gives_a_redstone_signal,Quark,Redstone and Machines
+creativecompat:animals_wont_cross_grates_and_items_fall,Quark,Animals and Pets
+creativecompat:cog_blocks_carry_analog_redstone_signals_in,Supplementaries,Redstone and Machines
+creativecompat:a_powered_gold_door_or_trapdoor_locks_as_it,Supplementaries,Redstone and Machines
+creativecompat:hold_shulker_shells_in_both_hands_and_sneak,Quark,The End
+creativecompat:wrap_items_in_a_present_with_a_note_only_the,Supplementaries,"Storage, Jars and Labels"
+creativecompat:sacks_keep_their_contents_when_picked_up_but,Supplementaries,"Storage, Jars and Labels"
+creativecompat:rename_a_key_to_set_its_code_then_lock_safes,Supplementaries,"Storage, Jars and Labels"
+creativecompat:a_faucet_empties_the_cauldron_jar_tank_hive,Supplementaries,"Storage, Jars and Labels"
+creativecompat:bellows_speed_up_furnaces_smokers_kilns_and,Supplementaries,Redstone and Machines
+creativecompat:soap_washes_dye_wax_rust_and_oxidation_off,Supplementaries,"Building, Decoration and Music"
+creativecompat:right_click_bamboo_spikes_with_a_lingering,Supplementaries,Combat and Armor
+creativecompat:right_click_a_globe_to_read_your_x_and_z,Supplementaries,"Building, Decoration and Music"
+creativecompat:catch_small_animals_and_most_babies_in_a,Supplementaries,Animals and Pets
+creativecompat:push_a_flint_block_past_an_iron_block_with_a,Supplementaries,Redstone and Machines
+creativecompat:bombs_hurt_mobs_but_break_only_fragile,Supplementaries,Combat and Armor
+creativecompat:a_trowel_places_a_random_block_from_your,Quark,"Building, Decoration and Music"
+creativecompat:a_warp_stone_teleports_you_to_your_waystones,Waystones,Travel and Maps
+creativecompat:when_you_die_your_corpse_keeps_your_items,Creative Compat,Basics and Interface
+creativecompat:a_village_that_loses_5_iron_golems_within_10,Creative Compat,Villages and Trading
+creativecompat:kill_everything_a_monster_box_spawns_for_a,Quark,Monsters and Raids
+creativecompat:drop_an_item_on_the_trash_slot_beside_your,Creative Compat,Basics and Interface
+creativecompat:press_shift_t_over_an_item_or_while_looking,Creative Compat,Basics and Interface
+creativecompat:lost_a_pet_or_its_bed_place_wear_or_hold_a,Domestication Innovation,Animals and Pets
+creativecompat:banners_can_hang_under_blocks_and_from_rope,Supplementaries,"Building, Decoration and Music"
+creativecompat:right_click_a_belt_sail_seat_toolbox_fridge,Creative Compat,"Building, Decoration and Music"
+creativecompat:a_faucet_on_a_water_source_or_a_waterlogged,Supplementaries,"Storage, Jars and Labels"
+creativecompat:blow_air_through_a_wet_sponge_next_to_soap,Creative Compat,"Building, Decoration and Music"
+creativecompat:mix_treats_of_one_family_in_a_jar_such_as,Creative Compat,"Storage, Jars and Labels"
+creativecompat:feed_a_horse_sugar_cubes_for_30_seconds_of,Supplementaries,Animals and Pets
+creativecompat:jar_capacity,Supplementaries,"Storage, Jars and Labels"
+creativedelight:a_placeable_line_on_a_food_means_it_can_go,Creative Delight,Cooking and Food
+creativedelight:a_food_takes_up_to_two_flavors_seasonings_or,Creative Delight,Cooking and Food
+creativedelight:a_can_holds_several_servings_its_tooltip,Creative Delight,Cooking and Food
+creativedelight:cooking_stations_put_empty_bottles_bowls_and,Creative Delight,Cooking and Food
+creativedelight:left_click_a_cooking_pot_or_kettle_with_an,Creative Delight,Cooking and Food
+creativedelight:cooking_pots_kettles_jars_sacks_safes,Creative Delight,Cooking and Food
+creativedelight:hold_chopsticks_and_eat_a_roll_or_fish_dish,Roll Delight,Cooking and Food
+creativedelight:farmer_villagers_tend_crops_on_rich_farmland,Creative Delight,Farming and Plants
+creativedelight:use_a_fishing_net_on_kelp_or_seagrass_shrimp,Oceanic Delight,Caves and Oceans
+creativedelight:jam_and_jello_blocks_of_the_same_fruit_stick,Creative Delight,Redstone and Machines
+creativedelight:up_to_four_mason_jars_of_the_same_kind_place,Vintage Delight,"Storage, Jars and Labels"
+creativedelight:salt_grows_on_a_salt_dust_block_beside_water,Vintage Delight,Cooking and Food
+creativedelight:frogspawn_can_only_be_picked_up_by_breaking,Creative Delight,Animals and Pets
+creativedelight:ghost_peppers_grow_only_on_soul_soil_rich,Vintage Delight,The Nether
+creativedelight:right_click_ripe_crops_to_harvest_and,Creative Delight,Farming and Plants
+creativedelight:watering_cans_come_in_six_tiers_copper_to,Creative Delight,Farming and Plants
+creativedelight:load_fertilizer_from_your_off_hand_into_a,Creative Delight,Farming and Plants
+creativedelight:refill_a_watering_can_from_any_water_source,Creative Delight,Farming and Plants
+creativedelight:rain_puts_a_campfire_out_unless_coal,Creative Delight,Cooking and Food
+creativedelight:soul_campfires_keep_burning_in_the_rain,Creative Delight,Cooking and Food
+creativedelight:kill_mobs_with_a_knife_for_extra_drops_ender,Creative Delight,The End
+creativedelight:kill_sheep_with_a_knife_for_a_chance_at_a,Large Meals,Cooking and Food
+creativedelight:guardians_drop_a_shell_you_can_cut_into,Creative Delight,Caves and Oceans
+creativedelight:wild_sea_grapes_grow_on_the_floor_of_warm,Creative Delight,Caves and Oceans
+creativedelight:place_a_mushroom_on_rich_soil_and_it_slowly,Farmer's Delight,Farming and Plants
+creativedelight:pigs_dig_truffles_out_of_podzol_mud_rooted,Hearth and Harvest,Animals and Pets
+creativedelight:breed_pigs_with_truffles_for_a_chance_at,Hearth and Harvest,Animals and Pets
+creativedelight:inky_cap_dishes_give_weak_stomach_for_a,Creative Delight,Cooking and Food
+creativedelight:fertile_soil_needs_no_tilling_and_cant_be,Immersive Weathering,Farming and Plants
+creativedelight:a_basket_picks_up_items_dropped_in_front_of,Farmer's Delight,"Storage, Jars and Labels"
+creativedelight:some_foods_taste_so_good_that_you,Creative Delight,Cooking and Food
+creativedelight:mixed_seeds_grow_into_a_random_crop,Vintage Delight,Farming and Plants
+creativedelight:strawberries_grown_above_y_192_turn_white,Neapolitan,Farming and Plants
+creativedelight:cook_skewers_of_meat_fish_or_vegetables_on_a,Barbeque's Delight,Cooking and Food
+creativedelight:a_kitchen_sink_is_an_endless_water_source,Cooking for Blockheads,Cooking and Food
+creativedelight:light_a_campfire_with_flint_and_steel_a_fire,Creative Delight,Cooking and Food
+creativedelight:rest_within_3_blocks_of_a_lit_campfire_to,Creative Delight,Cooking and Food
+creativedelight:crops_give_about_a_third_more_on_rich_soil,Creative Delight,Farming and Plants
+creativedelight:melon_pumpkin_and_cantaloupe_stems_can_carry,Creative Delight,Farming and Plants
+creativedelight:fill_a_shipping_bin_with_crops_to_sell_them,Farming for Blockheads,Villages and Trading
+creativedelight:leave_a_rabbit_trap_alone_for_20_minutes_and,Farming for Blockheads,Animals and Pets
+creativedelight:a_lunchbox_feeds_you_its_food_slot_by_slot,Spice of Life: Apple Pie,Cooking and Food
+creativedelight:the_brick_oven_needs_a_fire_campfire_lava_or,Creative Delight,Cooking and Food
+creativedelight:a_whale_oil_lamp_burns_through_a_full_tank,Creative Delight,"Building, Decoration and Music"
+creativedelight:a_field_sprinkler_waters_farmland_within_7,Hearth and Harvest,Farming and Plants
+creativedelight:fill_a_water_trough_with_water_and_nearby,Hearth and Harvest,Animals and Pets
+creativedelight:crows_eat_crops_and_steal_shiny_items_a,Hearth and Harvest,Farming and Plants
+creativedelight:put_a_tree_tapper_on_a_spruce_birch_or_dark,Hearth and Harvest,Farming and Plants
+creativedelight:sneak_and_right_click_a_chicken_to_pluck_a,Hearth and Harvest,Animals and Pets
+creativedelight:with_the_tilling_enchantment_sneak_and_use_a,Creative Delight,Farming and Plants
+creativedelight:a_wooden_bucket_needs_only_3_planks_and,Creative Delight,"Storage, Jars and Labels"
+creativedelight:smoothies_ice_cream_and_other_cold_foods,Creative Delight,Cooking and Food
+creativedelight:a_dispenser_plants_the_seeds_of_a_seed_pouch,Quark,Farming and Plants
+creativedelight:kill_salmon_with_a_knife_for_a_chance_at,Creative Delight,Caves and Oceans
+creativedelight:kill_an_elder_guardian_with_a_knife_to_get_a,Creative Delight,Caves and Oceans
+creativedelight:soul_torches_light_only_soul_campfires_and,Creative Delight,The End
+creativedelight:put_food_in_a_water_trough_instead_of_water,Hearth and Harvest,Animals and Pets
+creativedelight:jump_into_a_stomping_basin,Hearth and Harvest,Potions and Brewing
+creativedelight:fruit_tree_branches,Creative Delight,Farming and Plants
+creativeengineering:program_a_precision_sawblade_in_an,Immersive Engineering,Redstone and Machines
+creativeengineering:soak_sawdust_in_creosote_oil_with_a_spout,Creative Engineering,Redstone and Machines
+creativeengineering:tough_fabric_works_in_place_of_wool_in,Creative Engineering,Redstone and Machines
+creativeengineering:mechanical_crafters_need_gold_not_brass,Create,Redstone and Machines
+creativeengineering:netherite_shards_cant_be_crafted_by_hand,Creative Engineering,The Nether
+creativeengineering:quark_chains_hold_blocks_together_when_a,Quark,Redstone and Machines
+creativeengineering:power_a_speaker_block_with_redstone_to,Supplementaries,Redstone and Machines
+creativeengineering:cinder_flour_is_a_volatile_reagent_the,Creative Engineering,The Nether
+creativeengineering:copper_or_lead_wire_works_as_solder_in_the,Creative Engineering,Redstone and Machines
+creativeengineering:caught_by_a_live_wire_jump_or_crouch_to,Creative Engineering,Redstone and Machines
+creativeengineering:a_copper_coating_spray_waxes_copper_and_an,Creative Oxidation,"Building, Decoration and Music"
+creativeengineering:weathered_and_oxidized_copper_cauldrons,Creative Oxidation,"Building, Decoration and Music"
+creativeengineering:brass_hands_take_gold_plates_not_brass,Creative Engineering,Redstone and Machines
+creativeequipment:full_armor_sets_give_bonuses_diamond_gives,Creative Equipment,Combat and Armor
+creativeequipment:full_iron_copper_gold_or_rose_gold_armor,Creative Equipment,Combat and Armor
+creativeequipment:a_full_set_of_felsic_armor_gives_longer,Creative Equipment,Combat and Armor
+creativeequipment:full_dragon_armor_stacks_resistances,Creative Equipment,The End
+creativeequipment:dragon_horse_armor_gives_your_horse,Creative Equipment,The End
+creativeequipment:felsic_gear_can_be_bound_to_dragon_scale,Creative Equipment,The End
+creativeequipment:each_dragon_tool_has_its_own_effect_the,Creative Equipment,The End
+creativeequipment:a_hit_from_a_dragon_shovel_leaves_the,Creative Equipment,The End
+creativeequipment:holding_a_dragon_bow_turns_you_invisible,Creative Equipment,The End
+creativeequipment:a_dragon_hoe_can_refund_the_bone_meal_held,Creative Equipment,The End
+creativeequipment:a_full_set_of_echo_armor_gives_night,Creative Equipment,Combat and Armor
+creativeequipment:echo_tools_defend_too_a_hit_gives_the,Creative Equipment,Combat and Armor
+creativeequipment:better_shields_copper_to_dragon_block_more,Creative Equipment,Combat and Armor
+creativeequipment:wear_a_stepstool_stand_still_and_hold,Creative Equipment,Travel and Maps
+creativeequipment:use_an_air_brake_to_slow_down_while,Creative Equipment,Travel and Maps
+creativeequipment:craft_an_elytra_with_a_dragon_scale_to_get,Creative Equipment,The End
+creativeequipment:torch_arrows_light_dark_spots_from_afar,Creative Equipment,Combat and Armor
+creativeequipment:seeker_arrows_home_in_drill_arrows_break_a,Creative Equipment,Combat and Armor
+creativeequipment:wandering_traders_sometimes_sell_arrows,Creative Equipment,Combat and Armor
+creativeequipment:rename_a_message_arrow_and_fire_it_your,Creative Equipment,Combat and Armor
+creativeequipment:a_dragon_anvil_never_breaks_from_use,Creative Equipment,The End
+creativeequipment:craft_an_elytra_with_dyes_or_a_banner_to,Creative Equipment,Travel and Maps
+creativeequipment:copper_gear_you_wear_or_carry_can_poison,Creative Equipment,Combat and Armor
+creativeequipment:use_a_glass_bottle_underwater_for_a_breath,Creative Equipment,Caves and Oceans
+creativeequipment:dragon_gear_slowly_repairs_itself,Creative Equipment,The End
+creativeflesh:dont_let_villagers_stand_on_flesh_in_the,Creative Flesh,Monsters and Raids
+creativeflesh:flesh_mobs_take_triple_damage_from_fire,Creative Flesh,Monsters and Raids
+creativeframes:tool_guide,Creative Frames,"Building, Decoration and Music"
+creativeframes:second_piece,Creative Frames,"Building, Decoration and Music"
+creativeframes:schematics_keep_the_block_inside,Creative Frames,"Building, Decoration and Music"
+creativelabels:labels_dont_block_the_container_they_sit,Creative Labels,"Storage, Jars and Labels"
+creativelabels:sneak_and_right_click_a_placed_label_with,Creative Labels,"Storage, Jars and Labels"
+creativelabels:sticky_notes_keep_their_text_when_you_pick,Creative Labels,"Storage, Jars and Labels"
+creativeloot:look_for_old_skeletons_on_cave_floors_and,Creative Loot,Travel and Maps
+creativemagic:a_botania_trinket_case_holds_any_item_like,Botania,"Tools, Enchanting and Magic"
+creativemagic:throw_a_vine_ball_at_a_wall_to_cover_it_in,Botania,"Tools, Enchanting and Magic"
+creativemagic:combine_enchanted_gear_with_a_color_rune,Quark,"Tools, Enchanting and Magic"
+creativemagic:minecarts_launched_off_a_spectral_rail,Botania,"Tools, Enchanting and Magic"
+creativemagic:only_dark_fire_lights_a_nether_portal_make,Creative Magic,The Nether
+creativeworldgen:wrappist_geodes_grow_in_the_outer_end_the,Creative Worldgen,The End
+creativeworldgen:feed_a_cow_the_right_flower_for_a_small,More Mooblooms,Animals and Pets
+creativeworldgen:shear_a_moobloom_for_its_flowers_it_grows,More Mooblooms,Animals and Pets
+creativeworldgen:mooblooms_breed_on_their_own_flowers_not,More Mooblooms,Animals and Pets
+creativeworldgen:fall_into_the_void_and_you_drop_back_out,Forgiving Void,Travel and Maps
+exposure:right_click_a_camera_with_a_lens_film_or,Exposure,"Building, Decoration and Music"
+exposure:print_red_green_and_blue_layers_on_a,Exposure,"Building, Decoration and Music"
+exposure:photograph_frames_come_in_three_sizes_go,Exposure,"Building, Decoration and Music"
+loading_tips:you_can_use_an_axe_to_scrape_oxidation_off,Vanilla,"Building, Decoration and Music"
+loading_tips:crouch_to_avoid_falling_off_ledges,Vanilla,Basics and Interface
+loading_tips:gold_tools_are_faster_but_break_easily,Vanilla,"Tools, Enchanting and Magic"
+loading_tips:beds_explode_in_the_nether,Vanilla,Basics and Interface
+loading_tips:endermen_hate_water,Vanilla,Monsters and Raids
+loading_tips:use_a_silk_touch_pickaxe_for_glass,Vanilla,"Tools, Enchanting and Magic"
+loading_tips:axes_disable_shields,Vanilla,Combat and Armor
+loading_tips:fortune_works_on_coal_diamonds_lapis_copper_and,Vanilla,"Tools, Enchanting and Magic"
+loading_tips:torches_prevent_monster_spawns,Vanilla,Basics and Interface
+loading_tips:sprinting_makes_you_hungrier,Vanilla,Basics and Interface
+loading_tips:villagers_love_emeralds,Vanilla,Villages and Trading
+loading_tips:zombies_burn_in_sunlight,Vanilla,Monsters and Raids
+loading_tips:creepers_are_afraid_of_cats,Vanilla,Monsters and Raids
+loading_tips:water_buckets_negate_fall_damage,Vanilla,Basics and Interface
+loading_tips:pigs_love_carrots,Vanilla,Animals and Pets
+loading_tips:wolves_love_bones_to_tame_and_meat_to_heal,Vanilla,Animals and Pets
+loading_tips:shear_sheep_for_more_wool,Vanilla,Animals and Pets
+loading_tips:milk_removes_all_potion_effects,Vanilla,Potions and Brewing
+loading_tips:looting_increases_mob_drops,Vanilla,"Tools, Enchanting and Magic"
+loading_tips:fire_aspect_cooks_meat_instantly,Vanilla,Cooking and Food
+loading_tips:blazes_are_weak_to_snowballs,Vanilla,The Nether
+loading_tips:soul_sand_slows_you_down,Vanilla,The Nether
+loading_tips:scaffolding_is_great_for_building,Vanilla,"Building, Decoration and Music"
+loading_tips:composters_turn_food_into_bone_meal,Vanilla,Farming and Plants
+loading_tips:barrels_are_cheaper_than_chests,Vanilla,"Storage, Jars and Labels"
+loading_tips:smokers_cook_food_twice_as_fast,Vanilla,Redstone and Machines
+loading_tips:anvils_can_rename_your_items,Vanilla,"Tools, Enchanting and Magic"
+loading_tips:grindstones_remove_enchantments,Vanilla,"Tools, Enchanting and Magic"
+loading_tips:lecterns_hold_books_for_reading,Vanilla,Redstone and Machines
+loading_tips:stonecutters_save_stairs_and_slabs,Vanilla,"Building, Decoration and Music"
+loading_tips:hoppers_move_items_between_containers,Vanilla,Redstone and Machines
+loading_tips:comparators_detect_container_fullness_compare,Vanilla,Redstone and Machines
+loading_tips:axolotls_help_fight_guardians_and_grant,Vanilla,Animals and Pets
+loading_tips:bees_produce_honey_and_wax,Vanilla,Animals and Pets
+loading_tips:spyglasses_zoom_in_on_the_horizon,Vanilla,Travel and Maps
+loading_tips:goats_can_ram_you_off_cliffs,Vanilla,Animals and Pets
+loading_tips:frogs_eat_small_slimes_and_magma_cubes,Vanilla,Animals and Pets
+loading_tips:mud_is_made_from_dirt_and_water,Vanilla,Caves and Oceans
+loading_tips:mangrove_trees_grow_in_water,Vanilla,Farming and Plants
+loading_tips:sugar_cane_grows_on_sand_or_dirt,Vanilla,Farming and Plants
+loading_tips:pumpkins_need_space_to_grow,Vanilla,Farming and Plants
+loading_tips:campfires_can_cook_four_items,Vanilla,Cooking and Food
+loading_tips:bells_alert_villagers_to_raids,Vanilla,Villages and Trading
+loading_tips:mending_repairs_gear_using_xp_orbs,Vanilla,"Tools, Enchanting and Magic"
+loading_tips:unbreaking_iii_makes_gear_last_longer,Vanilla,"Tools, Enchanting and Magic"
+loading_tips:silk_touch_collects_beehives_with_bees_inside,Vanilla,"Tools, Enchanting and Magic"
+loading_tips:feather_falling_iv_reduces_fall_damage,Vanilla,"Tools, Enchanting and Magic"
+loading_tips:blast_protection_reduces_explosion_damage_and,Vanilla,Combat and Armor
+loading_tips:thorns_damage_enemies_who_hit_you,Vanilla,Combat and Armor
+loading_tips:respiration_iii_lets_you_breathe_longer,Vanilla,Caves and Oceans
+loading_tips:ender_pearls_teleport_you_instantly,Vanilla,Travel and Maps
+loading_tips:chorus_fruit_teleports_you_randomly,Vanilla,The End
+loading_tips:gold_apples_give_extra_health_hearts,Vanilla,Cooking and Food
+loading_tips:potions_of_speed_make_you_run_faster,Vanilla,Potions and Brewing
+loading_tips:potions_of_strength_increase_melee_damage,Vanilla,Potions and Brewing
+loading_tips:potions_of_haste_speed_up_mining,Vanilla,Potions and Brewing
+loading_tips:potions_of_invisibility_greatly_reduce_mob,Vanilla,Potions and Brewing
+loading_tips:potions_of_night_vision_see_in_the_dark,Vanilla,Potions and Brewing
+loading_tips:potions_of_fire_resistance_stop_lava_damage,Vanilla,Potions and Brewing
+loading_tips:potions_of_water_breathing_are_for_diving,Vanilla,Potions and Brewing
+loading_tips:lingering_potions_create_effect_clouds,Vanilla,Potions and Brewing
+loading_tips:splash_potions_affect_multiple_entities,Vanilla,Potions and Brewing
+loading_tips:spectral_arrows_highlight_enemies,Vanilla,Combat and Armor
+loading_tips:weakness_potions_help_cure_zombie_villagers,Vanilla,Villages and Trading
+loading_tips:cartography_tables_zoom_out_your_maps,Vanilla,Travel and Maps
+loading_tips:loom_tables_make_custom_banner_designs,Vanilla,"Building, Decoration and Music"
+loading_tips:fireballs_can_be_hit_back_at_ghasts,Vanilla,The Nether
+loading_tips:magma_blocks_deal_damage_when_stepped_on,Vanilla,Basics and Interface
+loading_tips:ice_blocks_melt_near_light_sources,Vanilla,"Seasons, Weather and Temperature"
+loading_tips:blue_ice_is_the_slipperiest_block,Vanilla,Travel and Maps
+loading_tips:lava_flows_further_in_the_nether,Vanilla,The Nether
+loading_tips:water_cannot_be_placed_in_the_nether,Vanilla,The Nether
+loading_tips:sponge_blocks_soak_up_nearby_water,Vanilla,Caves and Oceans
+loading_tips:conduits_require_a_prismarine_frame,Vanilla,Caves and Oceans
+loading_tips:beacons_require_a_pyramid_base,Vanilla,Potions and Brewing
+loading_tips:elytra_let_you_glide_through_the_sky,Vanilla,The End
+loading_tips:fireworks_boost_your_elytra_flight,Vanilla,The End
+loading_tips:shulker_boxes_are_portable_chests,Vanilla,The End
+loading_tips:end_crystals_respawn_the_ender_dragon,Vanilla,The End
+loading_tips:silverfish_spawn_from_infested_blocks_and,Vanilla,Monsters and Raids
+loading_tips:wandering_traders_offer_exotic_items,Vanilla,Villages and Trading
+loading_tips:lead_animals_to_move_them_easily,Vanilla,Animals and Pets
+loading_tips:name_tags_prevent_mobs_from_despawning,Vanilla,Animals and Pets
+loading_tips:saddles_let_you_ride_horses_and_pigs,Vanilla,Animals and Pets
+loading_tips:horse_armor_protects_your_mount,Vanilla,Animals and Pets
+loading_tips:llamas_can_carry_chests_for_storage,Vanilla,Animals and Pets
+loading_tips:mules_are_a_cross_between_horses_and_donkeys,Vanilla,Animals and Pets
+loading_tips:ravagers_can_be_stunned_by_shields,Vanilla,Monsters and Raids
+loading_tips:vindicators_are_fast_and_dangerous,Vanilla,Monsters and Raids
+loading_tips:pillager_outposts_hold_trapped_allays,Vanilla,Travel and Maps
+loading_tips:villagers_change_jobs_based_on_blocks,Vanilla,Villages and Trading
+loading_tips:snow_golems_leave_a_trail_of_snow,Vanilla,Animals and Pets
+loading_tips:suspicious_stew_gives_random_effects,Vanilla,Potions and Brewing
+loading_tips:lava_buckets_are_the_best_furnace_fuel,Vanilla,Redstone and Machines
+loading_tips:wooden_buttons_have_a_longer_signal,Vanilla,Redstone and Machines
+loading_tips:iron_doors_require_a_redstone_signal,Vanilla,Redstone and Machines
+loading_tips:trapdoors_can_be_used_as_ladders,Vanilla,"Building, Decoration and Music"
+loading_tips:stairs_can_be_waterlogged,Vanilla,"Building, Decoration and Music"
+loading_tips:fences_connect_to_most_solid_blocks,Vanilla,"Building, Decoration and Music"
+loading_tips:pointed_dripstone_fills_cauldrons,Vanilla,Caves and Oceans
+loading_tips:leather_boots_let_you_walk_on_snow,Vanilla,"Seasons, Weather and Temperature"
+loading_tips:magma_cubes_are_immune_to_fire,Vanilla,The Nether
+loading_tips:piglin_brutes_never_barter,Vanilla,The Nether
+loading_tips:hoglins_are_afraid_of_warped_fungus_nether,Vanilla,The Nether
+loading_tips:bastions_are_full_of_gold_blocks,Vanilla,The Nether
+loading_tips:compasses_point_to_world_spawn,Vanilla,Travel and Maps
+loading_tips:clocks_show_the_time_of_day_but_dont_work_in_the,Vanilla,Travel and Maps
+loading_tips:daylight_detectors_activate_when_exposed_to,Vanilla,Redstone and Machines
+loading_tips:sand_falls_if_there_is_no_block_below,Vanilla,"Building, Decoration and Music"
+loading_tips:concrete_is_made_by_wetting_powder,Vanilla,"Building, Decoration and Music"
+loading_tips:item_frames_can_be_placed_on_floors,Vanilla,"Building, Decoration and Music"
+loading_tips:honey_bottles_remove_poison,Vanilla,Potions and Brewing
+loading_tips:sugar_speeds_up_baby_horses,Vanilla,Animals and Pets
+loading_tips:raw_fish_heals_injured_cats,Vanilla,Animals and Pets
+loading_tips:zombies_can_break_wooden_doors,Vanilla,Monsters and Raids
+loading_tips:skeleton_horses_spawn_during_storms,Vanilla,Monsters and Raids
+loading_tips:slimes_only_spawn_in_certain_chunks,Vanilla,Monsters and Raids
+loading_tips:witches_use_potions_to_heal,Vanilla,Monsters and Raids
+loading_tips:big_dripleaves_collapse_under_weight,Vanilla,Farming and Plants
+loading_tips:glow_berries_provide_light_and_food,Vanilla,Farming and Plants
+loading_tips:sculk_catalysts_create_sculk_blocks,Vanilla,Caves and Oceans
+loading_tips:soul_torches_give_off_low_light,Vanilla,"Building, Decoration and Music"
+loading_tips:nether_gold_ore_drops_nuggets,Vanilla,The Nether
+loading_tips:twisting_vines_grow_upward,Vanilla,The Nether
+loading_tips:basalt_forms_from_blue_ice_and_lava,Vanilla,The Nether
+loading_tips:cobblestone_forms_from_water_and_lava,Vanilla,Caves and Oceans
+loading_tips:obsidian_forms_when_water_hits_source_lava,Vanilla,Caves and Oceans
+loading_tips:crying_obsidian_cannot_be_moved_by_pistons,Vanilla,Redstone and Machines
+loading_tips:strongholds_have_libraries_full_of_books,Vanilla,Travel and Maps
+loading_tips:eyes_of_ender_lead_to_the_portal,Vanilla,Travel and Maps
+loading_tips:shulkers_fire_levitation_bullets,Vanilla,The End
+loading_tips:end_ships_hold_the_elytra,Vanilla,The End
+loading_tips:armor_stands_can_hold_any_item,Vanilla,"Building, Decoration and Music"
+loading_tips:pistons_can_push_up_to_12_blocks,Vanilla,Redstone and Machines
+loading_tips:redstone_torches_invert_signals,Vanilla,Redstone and Machines
+loading_tips:tnt_can_be_lit_with_fire_charges,Vanilla,Redstone and Machines
+loading_tips:the_recovery_compass_points_to_where_you_last,Vanilla,Travel and Maps
+loading_tips:ancient_cities_are_the_only_place_to_find_swift,Vanilla,"Tools, Enchanting and Magic"
+loading_tips:the_warden_is_completely_blind_but_has,Vanilla,Monsters and Raids
+loading_tips:wool_blocks_dampen_vibrations_making_you,Vanilla,Monsters and Raids
+loading_tips:allay_mobs_will_collect_items_for_you_if_you,Vanilla,Animals and Pets
+loading_tips:glow_ink_sacs_make_sign_text_glow_in_the_dark,Vanilla,"Building, Decoration and Music"
+loading_tips:firework_rockets_with_stars_deal_blast_damage,Vanilla,Combat and Armor
+loading_tips:multishot_crossbows_fire_three_arrows_for_the,Vanilla,Combat and Armor
+loading_tips:sweeping_edge_increases_the_damage_of_your,Vanilla,Combat and Armor
+loading_tips:knockback_is_great_for_keeping_creepers_at_a,Vanilla,Combat and Armor
+loading_tips:smite_deals_massive_damage_to_undead_mobs_like,Vanilla,Combat and Armor
+loading_tips:impaling_tridents_deal_extra_damage_to_all,Vanilla,Combat and Armor
+loading_tips:loyalty_tridents_fly_back_to_your_hand_after,Vanilla,Combat and Armor
+loading_tips:infinity_bows_never_run_out_of_arrows_as_long_as,Vanilla,Combat and Armor
+loading_tips:tipped_arrows_can_apply_potion_effects_from_a,Vanilla,Combat and Armor
+loading_tips:observers_detect_block_updates_in_front_of_them,Vanilla,Redstone and Machines
+loading_tips:target_blocks_give_a_stronger_redstone_signal_if,Vanilla,Redstone and Machines
+loading_tips:note_blocks_play_different_sounds_depending_on,Vanilla,"Building, Decoration and Music"
+loading_tips:trapped_chests_give_off_a_redstone_signal_when,Vanilla,Redstone and Machines
+loading_tips:redstone_repeaters_can_delay_signals_up_to_0_4,Vanilla,Redstone and Machines
+loading_tips:droppers_move_items_while_dispensers_use_them,Vanilla,Redstone and Machines
+loading_tips:dispensers_can_equip_armor_onto_players_and,Vanilla,Redstone and Machines
+loading_tips:powered_rails_can_be_used_to_launch_minecarts_up,Vanilla,Redstone and Machines
+loading_tips:redstone_dust_can_travel_up_transparent_blocks,Vanilla,Redstone and Machines
+loading_tips:slime_blocks_bounce_entities_high_into_the_air,Vanilla,Redstone and Machines
+loading_tips:sweet_berry_bushes_slow_you_down_and_deal_damage,Vanilla,Farming and Plants
+loading_tips:foxes_will_pick_up_and_use_any_item_you_drop,Vanilla,Animals and Pets
+loading_tips:polar_bears_are_peaceful_unless_you_get_near,Vanilla,Animals and Pets
+loading_tips:pandas_have_different_personalities_based_on,Vanilla,Animals and Pets
+loading_tips:parrots_mimic_the_sounds_of_nearby_hostile_mobs,Vanilla,Animals and Pets
+loading_tips:curing_a_zombie_villager_gives_you_massive_trade,Vanilla,Villages and Trading
+loading_tips:iron_golems_spawn_in_villages_to_protect_against,Vanilla,Villages and Trading
+loading_tips:vindicators_named_johnny_will_attack_every,Vanilla,Monsters and Raids
+loading_tips:totems_of_undying_must_be_held_to_save_you_from,Vanilla,Combat and Armor
+loading_tips:vexes_are_summoned_by_evokers_and_can_fly,Vanilla,Monsters and Raids
+loading_tips:phantoms_spawn_if_you_havent_slept_for_three,Vanilla,Monsters and Raids
+loading_tips:slow_falling_potions_are_made_using_phantom,Vanilla,Potions and Brewing
+loading_tips:drowned_mobs_can_spawn_with_tridents_and,Vanilla,Caves and Oceans
+loading_tips:scutes_are_dropped_when_baby_turtles_grow_into,Vanilla,Animals and Pets
+loading_tips:dolphins_will_lead_you_to_shipwrecks_if_you_feed,Vanilla,Caves and Oceans
+loading_tips:soul_sand_underwater_creates_bubble_columns_that,Vanilla,Caves and Oceans
+loading_tips:kelp_can_be_smelted_into_dried_kelp_for_a_quick,Vanilla,Caves and Oceans
+loading_tips:sea_pickles_provide_light_when_placed_underwater,Vanilla,Caves and Oceans
+loading_tips:coral_fans_must_stay_in_water_or_they_will_turn,Vanilla,Caves and Oceans
+loading_tips:tropical_fish_can_be_carried_in_buckets,Vanilla,Caves and Oceans
+loading_tips:pufferfish_deal_poison_damage_if_you_touch_them,Vanilla,Caves and Oceans
+loading_tips:lush_caves_are_filled_with_moss_glow_berries_and,Vanilla,Caves and Oceans
+loading_tips:pointed_dripstone_can_be_used_to_create_infinite,Vanilla,Caves and Oceans
+loading_tips:azalea_trees_mark_the_location_of_a_lush_cave,Vanilla,Caves and Oceans
+loading_tips:lightning_rods_protect_your_wooden_roofs_from,Vanilla,"Seasons, Weather and Temperature"
+loading_tips:tinted_glass_blocks_light_but_is_still,Vanilla,"Building, Decoration and Music"
+loading_tips:amethyst_geodes_are_found_deep_underground_in,Vanilla,Caves and Oceans
+loading_tips:deepslate_is_tougher_than_stone_and_takes_longer,Vanilla,Caves and Oceans
+loading_tips:end_crystal_beams_can_be_blocked_with_blocks_to,Vanilla,The End
+loading_tips:the_dragon_breath_can_be_collected_in_glass,Vanilla,The End
+loading_tips:lingering_potions_are_made_using_dragon_breath,Vanilla,The End
+loading_tips:wither_skeletons_only_spawn_in_nether_fortresses,Vanilla,The Nether
+loading_tips:wither_skulls_are_needed_to_summon_the_wither,Vanilla,The Nether
+loading_tips:netherite_armor_is_fireproof_and_wont_burn_in,Vanilla,The Nether
+loading_tips:ancient_debris_is_most_common_at_y_level_15_in,Vanilla,The Nether
+loading_tips:lodestones_allow_compasses_to_point_to_a,Vanilla,Travel and Maps
+loading_tips:piglins_love_gold_and_will_barter_with_you_for,Vanilla,The Nether
+loading_tips:wear_gold_armor_to_stop_piglins_from_attacking,Vanilla,The Nether
+loading_tips:piglin_brutes_protect_bastions_and_cannot_be,Vanilla,The Nether
+loading_tips:zombified_piglins_are_neutral_until_you_attack,Vanilla,The Nether
+loading_tips:ghast_tears_are_used_to_brew_regeneration,Vanilla,The Nether
+loading_tips:magma_cream_is_used_for_fire_resistance_potions,Vanilla,The Nether
+loading_tips:ruined_portals_appear_in_both_the_overworld_and,Vanilla,Travel and Maps
+loading_tips:respawn_anchors_allow_you_to_set_your_spawn_in,Vanilla,The Nether
+loading_tips:blackstone_can_be_used_as_a_substitute_for,Vanilla,The Nether
+loading_tips:basalt_deltas_are_home_to_magma_cubes_and_ash,Vanilla,The Nether
+loading_tips:spiders_climb_walls_by_treating_block_sides_as,Vanilla,Monsters and Raids
+loading_tips:crafting_coal_into_a_block_of_coal_gives_you_8,Vanilla,Redstone and Machines
+loading_tips:frost_walker_boots_let_you_walk_on_water_and,Vanilla,Travel and Maps
+loading_tips:place_lava_or_water_above_pointed_dripstone_to,Vanilla,Caves and Oceans
+loading_tips:babymobs_now_have_unique_models_instead_of,Vanilla,Animals and Pets
+solraspberrypie:eat_many_different_foods_to_gain_hearts,Spice of Life: Raspberry Pie,Cooking and Food
+solraspberrypie:the_food_dictionary_lists_the_foods_you,Spice of Life: Raspberry Pie,Cooking and Food
+creativetips:jei_search_prefixes,Just Enough Items,Basics and Interface
+creativetips:jei_search_combined,Just Enough Items,Basics and Interface
+creativetips:grindstone_repair,Creative Equipment,"Tools, Enchanting and Magic"
+creativetips:grindstone_repair_material,Creative Equipment,"Tools, Enchanting and Magic"
+creativetips:grindstone_repair_deployer,Creative Equipment,"Tools, Enchanting and Magic"

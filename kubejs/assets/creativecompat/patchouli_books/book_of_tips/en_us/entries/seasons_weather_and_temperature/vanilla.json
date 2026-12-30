@@ -1,0 +1,32 @@
+{
+	"name": "Vanilla",
+	"icon": "minecraft:grass_block",
+	"category": "creativecompat:seasons_weather_and_temperature",
+	"sortnum": 0,
+	"read_by_default": true,
+	"flag": "|tip_on_loading_tips:ice_blocks_melt_near_light_sources,tip_on_loading_tips:leather_boots_let_you_walk_on_snow,tip_on_loading_tips:lightning_rods_protect_your_wooden_roofs_from",
+	"pages": [
+		{
+			"type": "patchouli:empty",
+			"flag": "!mod:patchouli"
+		},
+		{
+			"type": "patchouli:text",
+			"flag": "tip_on_loading_tips:ice_blocks_melt_near_light_sources",
+			"title": "Vanilla",
+			"text": "Ice melts near bright light, packed ice near lava or magma, and blue ice only where lava touches it"
+		},
+		{
+			"type": "patchouli:text",
+			"flag": "tip_on_loading_tips:leather_boots_let_you_walk_on_snow",
+			"title": "Vanilla",
+			"text": "Powder snow freezes anyone who sinks into it; leather boots let you walk on top"
+		},
+		{
+			"type": "patchouli:text",
+			"flag": "tip_on_loading_tips:lightning_rods_protect_your_wooden_roofs_from",
+			"title": "Vanilla",
+			"text": "Lightning rods protect your wooden roofs from fire"
+		}
+	]
+}

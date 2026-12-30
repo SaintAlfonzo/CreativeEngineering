@@ -1,0 +1,20 @@
+{
+	"name": "Oceanic Delight",
+	"icon": "minecraft:cod",
+	"category": "creativecompat:tips_by_mod",
+	"sortnum": 1,
+	"read_by_default": true,
+	"flag": "tip_on_creativedelight:use_a_fishing_net_on_kelp_or_seagrass_shrimp",
+	"pages": [
+		{
+			"type": "patchouli:empty",
+			"flag": "!mod:patchouli"
+		},
+		{
+			"type": "patchouli:text",
+			"flag": "tip_on_creativedelight:use_a_fishing_net_on_kelp_or_seagrass_shrimp",
+			"title": "Caves and Oceans",
+			"text": "Use a fishing net on kelp or seagrass: shrimp outside cold oceans, coral in warm ones, caviar in rivers, rarely a heart of the sea"
+		}
+	]
+}

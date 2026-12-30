@@ -1,0 +1,189 @@
+# SPDX-License-Identifier: GPL-3.0-only
+# 1.4.0 leftovers, step 8 (2026-12-29): client rows of step 6b (Book of Tips) and the JEI row of step 5d, on the shared launch of
+# k_client.qb and BEFORE it: LTP-66 needs a player who was never in the Nether or the End, and VOID-14 of k_client.qb goes there. The
+# record is config/creativecommon/loading_tips_seen.csv of the game folder. Item searches only in JEI. No row has run.
+
+@@section 1
+@@title 1.4.0 leftovers steps 5d and 6b: the Book of Tips on the screen, Canned Bread in JEI
+@@family client/screens/interface
+@@feature loading_tips
+@@phase client
+@@date 2026-12-29
+@@reviewed 2026-12-29
+@@jars creativecompat creativecommon creativedelight creativedevtools
+@@sources feature_writeup/todo/leftovers_1_4_0/step6b_results.md feature_writeup/todo/leftovers_1_4_0/step5d_results.md
+@@code development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/client/TipBook.java kubejs/assets/creativecompat/patchouli_books
+
+## LTP-65 | Book of Tips in JEI: found by name, its recipe shown
+@group client
+@client true
+@commands JEI search for the name, its tooltip read, its recipe page opened from the list
+@pass one entry named Book of Tips, no raw key; LOOK: the recipe
+@fails jeichanges.js (JEIEvents.addItems), book.json. The recipe page not opening: the key press over the JEI list is untried (rig)
+@from feature_writeup/todo/leftovers_1_4_0/step6b_results.md test JEI
+do [{"screen": "close"}, {"wait": 3}]
+do {"macro": "clean_shot"}
+do {"wait": "jei"}
+do {"screen": "inventory"}
+do {"wait": 10}
+do [{"jei_search": "Book of Tips", "expect": "n 1 first patchouli:guide_book"}, {"wait": 10}, {"hover": {"jei": "patchouli:guide_book"}}, {"wait": 5}, {"tooltip_text": "jei", "expect": "Book of Tips", "reject": "(item|book)\\.[a-z_]+\\.[a-z_.]+"}]
+shot jei_entry hover=jei:patchouli:guide_book
+do [{"hover": {"jei": "patchouli:guide_book"}}, {"wait": 5}, {"press": "key.jei.showRecipe"}, {"wait": 20}, {"screen_info": true}]
+shot jei_recipe
+do {"screen": "close"}
+do {"wait": 5}
+do {"screen": "inventory"}
+do {"wait": 10}
+do {"jei_search": ""}
+do [{"screen": "close"}, {"wait": 3}]
+do {"macro": "clean_shot_end"}
+look jei_entry: a blue Patchouli book; jei_recipe: lapis top left and bottom right, the diamond top right, the book in the middle, the result named Book of Tips
+reject (Unknown (item|block|block type|entity|or incomplete command)|Incorrect argument for command|That position is not loaded|No player was found)
+
+## LTP-66 | Book of Tips opened: landing page, a family, its pages; Nether tips only after the first visit
+@group client
+@client true
+@commands the book used from the hand, a category and an entry clicked, a page turned; the Nether visited; the book again
+@pass The Nether, The End and Disabled tips are not listed at first; after the visit The Nether is, The End is not; no crash; LOOK: the shots
+@fails TipBook (flags, reload), gen_tip_book.py (layout). The first shell line failing: the game folder already has a record of a visit, delete the file before the launch (rig)
+@from feature_writeup/todo/leftovers_1_4_0/step6b_results.md tests Landing page, Family, First visit
+@needs a game folder where nobody was in the Nether or the End
+@owner the look and the size of the text at the pack's GUI scale
+do [{"screen": "close"}, {"wait": 3}]
+do {"macro": "clean_shot"}
+do {"wait": "jei"}
+shell ! grep -E '^dimension,minecraft:the_(nether|end)' config/creativecommon/loading_tips_seen.csv
+> gamemode creative @s
+> item replace entity @s hotbar.4 with patchouli:guide_book{"patchouli:book":"creativecompat:book_of_tips"}
+do [{"slot": 4}, {"wait": 5}, {"use": "item"}, {"wait": "screen:GuiBookLanding"}, {"wait": 10}]
+do [{"screen_info": true, "expect": "Book of Tips"}, {"widgets": true, "reject": "\"(The Nether|The End|Disabled tips)\""}]
+do {"widgets": true, "expect": "\"Travel and Maps\""}
+do {"widgets": true, "expect": "\"Tips by mod\""}
+shot landing
+do [{"click_widget": "Travel and Maps"}, {"wait": "screen:GuiBookCategory"}, {"wait": 10}, {"widgets": true, "expect": "\"Creative Atmosphere\""}]
+shot family
+do [{"click_widget": "Creative Atmosphere"}, {"wait": "screen:GuiBookEntry"}, {"wait": 10}]
+shot entry
+do [{"scroll": -1}, {"wait": 10}]
+shot entry_next
+do [{"press": "backspace"}, {"wait": 5}, {"press": "backspace"}, {"wait": 5}, {"assert_screen": "GuiBookLanding"}, {"screen": "close"}, {"wait": 5}]
+> execute in minecraft:the_nether run tp @s 0.5 100 0.5 0 0
+do {"wait": "chunks"}
+sleep 3
+shell grep '^dimension,minecraft:the_nether' config/creativecommon/loading_tips_seen.csv
+> execute in minecraft:overworld run tp @s 0.5 121 0.5 0 0
+do {"wait": "chunks"}
+sleep 3
+do [{"slot": 4}, {"wait": 5}, {"use": "item"}, {"wait": "screen:GuiBookLanding"}, {"wait": 10}]
+do [{"widgets": true, "expect": "\"The Nether\"", "reject": "\"(The End|Disabled tips)\""}]
+shot landing_nether
+do [{"click_widget": "The Nether"}, {"wait": "screen:GuiBookCategory"}, {"wait": 10}, {"click_widget": "Vanilla"}, {"wait": "screen:GuiBookEntry"}, {"wait": 10}]
+shot nether_entry
+do [{"press": "backspace"}, {"wait": 5}, {"press": "backspace"}, {"wait": 5}, {"assert_screen": "GuiBookLanding"}, {"screen": "close"}, {"wait": 5}]
+> clear @s
+do {"macro": "clean_shot_end"}
+look landing: the text fits above the icons, 17 icons in rows of four, none past the page edge, no missing icon; family: the description and the list of mods, nothing cut off
+look entry, entry_next, nether_entry: one tip a page under the mod's name, first page not blank, text inside the page, page numbers below
+reject (?i)---- Minecraft Crash Report
+reject (?i)(Error (loading|while loading).*book_of_tips|Queried for unknown config flag)
+reject (Unknown (item|block|block type|entity|or incomplete command)|Incorrect argument for command|That position is not loaded|No player was found)
+
+## LTP-67 | A switch off: its tip moves to Disabled tips while the book is open; showDisabled off hides them
+@group client
+@client true
+@commands `[vine_shearing] enabled` written false with the landing page open, the Disabled tips read, `[tip_book] showDisabled` false and true, the switch back on
+@pass Disabled tips is listed within 4 seconds, with one entry, Off: Creative Compat; gone with showDisabled off; gone with the switch on; LOOK: the page
+@fails TipBook.updateFlags, Tip.switchedOff; Creative Common's config watcher (the files are read again by it)
+@from feature_writeup/todo/leftovers_1_4_0/step6b_results.md tests Disabled tips, showDisabled
+do [{"screen": "close"}, {"wait": 3}]
+do {"macro": "clean_shot"}
+do {"wait": "jei"}
+> gamemode creative @s
+> item replace entity @s hotbar.4 with patchouli:guide_book{"patchouli:book":"creativecompat:book_of_tips"}
+do [{"slot": 4}, {"wait": 5}, {"use": "item"}, {"wait": "screen:GuiBookLanding"}, {"wait": 10}]
+do {"widgets": true, "reject": "\"Disabled tips\""}
+shell python3 "$INST/tools/scratch_query/qrun.py" toml config/creativecompat-common.toml vine_shearing enabled false
+sleep 4
+do [{"assert_screen": "GuiBookLanding"}, {"widgets": true, "expect": "\"Disabled tips\""}]
+shot landing_disabled
+do [{"click_widget": "Disabled tips"}, {"wait": "screen:GuiBookCategory"}, {"wait": 10}, {"widgets": true, "expect": "\"Off: Creative Compat\"", "reject": "\"Off: (?!Creative Compat)"}]
+shot disabled_list
+do [{"click_widget": "Off: Creative Compat"}, {"wait": "screen:GuiBookEntry"}, {"wait": 10}]
+shot disabled_entry
+shell python3 "$INST/tools/scratch_query/qrun.py" toml config/creativecommon-client.toml tip_book showDisabled false
+sleep 4
+do [{"assert_screen": "GuiBookLanding"}, {"widgets": true, "reject": "\"Disabled tips\""}]
+shell python3 "$INST/tools/scratch_query/qrun.py" toml config/creativecommon-client.toml tip_book showDisabled true
+sleep 4
+do {"widgets": true, "expect": "\"Disabled tips\""}
+shell python3 "$INST/tools/scratch_query/qrun.py" toml config/creativecompat-common.toml vine_shearing enabled true
+sleep 4
+do {"widgets": true, "reject": "\"Disabled tips\""}
+do [{"press": "backspace"}, {"wait": 5}, {"press": "backspace"}, {"wait": 5}, {"assert_screen": "GuiBookLanding"}, {"screen": "close"}, {"wait": 5}]
+> clear @s
+do {"macro": "clean_shot_end"}
+shell python3 "$INST/tools/scratch_query/qrun.py" toml config/creativecompat-common.toml vine_shearing enabled true; python3 "$INST/tools/scratch_query/qrun.py" toml config/creativecommon-client.toml tip_book showDisabled true
+look disabled_list: Disabled tips stands last on the landing page; disabled_entry: a red "Off:", the tip, then its switch [vine_shearing] enabled in creativecompat-common.toml, nothing cut off
+reject (?i)---- Minecraft Crash Report
+reject (Unknown (item|block|block type|entity|or incomplete command)|Incorrect argument for command|That position is not loaded|No player was found)
+
+## LTP-68 | F3+T and /reload with the book open on a page: the same page stays, with its text
+@group client
+@client true
+@commands the second page pair of an entry opened, F3+T, `/reload`; then one step back at a time
+@pass the entry is still open after both; back leads to its category and to the landing page; LOOK: three equal shots
+@fails TipBook.reopen; Patchouli's own reload leaves an open book on contents that are gone
+@from feature_writeup/todo/leftovers_1_4_0/step6b_results.md test Reload
+do [{"screen": "close"}, {"wait": 3}]
+do {"macro": "clean_shot"}
+do {"wait": "jei"}
+> gamemode creative @s
+> item replace entity @s hotbar.4 with patchouli:guide_book{"patchouli:book":"creativecompat:book_of_tips"}
+do [{"slot": 4}, {"wait": 5}, {"use": "item"}, {"wait": "screen:GuiBookLanding"}, {"wait": 10}]
+do [{"click_widget": "Animals and Pets"}, {"wait": "screen:GuiBookCategory"}, {"wait": 10}, {"click_widget": "Vanilla"}, {"wait": "screen:GuiBookEntry"}, {"wait": 10}, {"scroll": -1}, {"wait": 10}]
+shot before
+do [{"reload": true}, {"wait": 60}, {"assert_screen": "GuiBookEntry"}, {"screen_info": true, "expect": "Vanilla"}]
+shot after_f3t
+> reload
+do {"wait": 200}
+do [{"assert_screen": "GuiBookEntry"}, {"screen_info": true, "expect": "Vanilla"}]
+shot after_reload
+do [{"press": "backspace"}, {"wait": 5}, {"assert_screen": "GuiBookCategory"}, {"screen_info": true, "expect": "Animals and Pets"}]
+do [{"press": "backspace"}, {"wait": 5}, {"press": "backspace"}, {"wait": 5}, {"assert_screen": "GuiBookLanding"}, {"screen": "close"}, {"wait": 5}]
+> clear @s
+do {"macro": "clean_shot_end"}
+look before, after_f3t and after_reload show the same two tips
+reject (?i)---- Minecraft Crash Report
+reject (Unknown (item|block|block type|entity|or incomplete command)|Incorrect argument for command|That position is not loaded|No player was found)
+
+## CP-39 | Canned Bread in JEI: one recipe with nine breads; the eight old bread cans are gone
+@group client
+@client true
+@family client/tooltips/interface
+@feature cans
+@commands the recipe page of Canned Bread; JEI searches for the eight old names
+@pass no search finds a can; LOOK: the recipe
+@fails can_types.js, swaps/cans.json, the item registration of Creative Delight
+@from feature_writeup/todo/leftovers_1_4_0/step5d_results.md test JEI
+do [{"screen": "close"}, {"wait": 3}]
+do {"macro": "clean_shot"}
+do {"wait": "jei"}
+do [{"screen": "jei_recipes:canned_goods:canned_bread"}, {"wait": 20}]
+shot canned_bread
+sleep 2
+shot canned_bread_later
+do [{"screen": "close"}, {"wait": 3}, {"screen": "inventory"}, {"wait": 10}]
+do {"jei_search": "Canned Banana Bread", "expect": "n 0"}
+do {"jei_search": "Canned Cantaloupe Bread", "expect": "n 0"}
+do {"jei_search": "Canned Cauliflower Bread", "expect": "n 0"}
+do {"jei_search": "Canned Cornbread", "expect": "n 0"}
+do {"jei_search": "Canned Garlic Bread", "expect": "n 0"}
+do {"jei_search": "Canned Honey Bread", "expect": "n 0"}
+do {"jei_search": "Canned Sourdough", "expect": "n 0"}
+do {"jei_search": "Canned Nether Sourdough", "expect": "n 0"}
+do {"jei_search": "Canned Bread", "expect": "canned_goods:canned_bread"}
+do {"jei_search": ""}
+do [{"screen": "close"}, {"wait": 3}]
+do {"macro": "clean_shot_end"}
+look canned_bread and canned_bread_later: one recipe, an empty can and six slots that show other breads in the second shot
+reject (Unknown (item|block|block type|entity|or incomplete command)|Incorrect argument for command|That position is not loaded|No player was found)

@@ -1,0 +1,20 @@
+{
+	"name": "Minecraft Comes Alive",
+	"icon": "minecraft:poppy",
+	"category": "creativecompat:tips_by_mod",
+	"sortnum": 1,
+	"read_by_default": true,
+	"flag": "tip_on_creativecompat:hold_two_matchmakers_rings_and_use_one_on_a",
+	"pages": [
+		{
+			"type": "patchouli:empty",
+			"flag": "!mod:patchouli"
+		},
+		{
+			"type": "patchouli:text",
+			"flag": "tip_on_creativecompat:hold_two_matchmakers_rings_and_use_one_on_a",
+			"title": "Villages and Trading",
+			"text": "Hold two matchmaker's rings and use one on a villager to marry it to another unmarried villager within 5 blocks"
+		}
+	]
+}

@@ -184,6 +184,13 @@ LINTS = {
 					   'feature_writeup/creative_frames_blocks.csv', 'kubejs/data/',
 					   'development/creativeFrames/src/main/resources/creativeframes/',
 					   'development/creativeCommon/src/main/resources/kubejs_startup/creativecommon/'], 8, False),
+	# the Book of Tips' pages match the tips and their families; every tip has one (tooltips #29)
+	'tip_book': (['python3', 'tools/gen_tip_book.py', '--check'],
+				 ['tools/gen_tip_book.py', 'tools/loading_tips_md.py', 'feature_writeup/todo/leftovers_1_4_0/tip_families.csv',
+				  'kubejs/assets/creativecompat/patchouli_books/', 'kubejs/assets/creativetips/',
+				  'development/creativeCommon/src/main/resources/resourcepacks/']
+				 + sorted({str(p.relative_to(ROOT)) for p in ROOT.glob('development/*/src/main/resources/assets/*/loading_tips')}),
+				 1, False),
 	'unclean_blocks': (['python3', 'tools/gen_unclean_blocks.py', '--check'],
 					   ['tools/gen_unclean_blocks.py', 'kubejs/exported/display_names.json',
 						'development/creativeCompat/src/main/resources/data/creativecompat/dyeing/'], 1, False),

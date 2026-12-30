@@ -1,0 +1,20 @@
+{
+	"name": "Neapolitan",
+	"icon": "minecraft:cocoa_beans",
+	"category": "creativecompat:farming_and_plants",
+	"sortnum": 1,
+	"read_by_default": true,
+	"flag": "tip_on_creativedelight:strawberries_grown_above_y_192_turn_white",
+	"pages": [
+		{
+			"type": "patchouli:empty",
+			"flag": "!mod:patchouli"
+		},
+		{
+			"type": "patchouli:text",
+			"flag": "tip_on_creativedelight:strawberries_grown_above_y_192_turn_white",
+			"title": "Neapolitan",
+			"text": "Strawberries grown above y 192 turn white"
+		}
+	]
+}

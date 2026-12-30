@@ -1,0 +1,26 @@
+{
+	"name": "Farmer's Delight",
+	"icon": "minecraft:carrot",
+	"category": "creativecompat:tips_by_mod",
+	"sortnum": 1,
+	"read_by_default": true,
+	"flag": "|tip_on_creativedelight:place_a_mushroom_on_rich_soil_and_it_slowly,tip_on_creativedelight:a_basket_picks_up_items_dropped_in_front_of",
+	"pages": [
+		{
+			"type": "patchouli:empty",
+			"flag": "!mod:patchouli"
+		},
+		{
+			"type": "patchouli:text",
+			"flag": "tip_on_creativedelight:place_a_mushroom_on_rich_soil_and_it_slowly",
+			"title": "Farming and Plants",
+			"text": "Place a mushroom on rich soil and it slowly grows into a colony you can harvest"
+		},
+		{
+			"type": "patchouli:text",
+			"flag": "tip_on_creativedelight:a_basket_picks_up_items_dropped_in_front_of",
+			"title": "Storage and Labels",
+			"text": "A basket picks up items dropped in front of its opening, even on its side"
+		}
+	]
+}

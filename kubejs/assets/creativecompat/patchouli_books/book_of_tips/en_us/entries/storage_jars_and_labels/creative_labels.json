@@ -1,0 +1,32 @@
+{
+	"name": "Creative Labels",
+	"icon": "minecraft:name_tag",
+	"category": "creativecompat:storage_jars_and_labels",
+	"sortnum": 1,
+	"read_by_default": true,
+	"flag": "|tip_on_creativelabels:labels_dont_block_the_container_they_sit,tip_on_creativelabels:sneak_and_right_click_a_placed_label_with,tip_on_creativelabels:sticky_notes_keep_their_text_when_you_pick",
+	"pages": [
+		{
+			"type": "patchouli:empty",
+			"flag": "!mod:patchouli"
+		},
+		{
+			"type": "patchouli:text",
+			"flag": "tip_on_creativelabels:labels_dont_block_the_container_they_sit",
+			"title": "Creative Labels",
+			"text": "Labels don't block the container they sit on; right-click an item with a written sticky note to label it, an eraser removes it"
+		},
+		{
+			"type": "patchouli:text",
+			"flag": "tip_on_creativelabels:sneak_and_right_click_a_placed_label_with",
+			"title": "Creative Labels",
+			"text": "[$(k:key.sneak)] + right-click a placed label with an item to show it; glow ink makes the label glow"
+		},
+		{
+			"type": "patchouli:text",
+			"flag": "tip_on_creativelabels:sticky_notes_keep_their_text_when_you_pick",
+			"title": "Creative Labels",
+			"text": "Sticky notes keep their text when you pick them up, and a placed one remembers who put it up and when"
+		}
+	]
+}

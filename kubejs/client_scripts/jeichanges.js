@@ -25,6 +25,15 @@ JEIEvents.hideItems(e => {
 });
 
 // ============================================================
+// JEI add
+// ============================================================
+// Book of Tips (tooltips #29): its book.json makes no book item of its own, so Creative Compat without the pack's pages
+// lists no empty book
+JEIEvents.addItems(e => {
+	if (Platform.isLoaded('patchouli')) e.add(Item.of(global.item.guide_book, 1, { 'patchouli:book': 'creativecompat:book_of_tips' }));
+});
+
+// ============================================================
 // Tooltip flag
 // ============================================================
 function tagRemovedItems(e) {

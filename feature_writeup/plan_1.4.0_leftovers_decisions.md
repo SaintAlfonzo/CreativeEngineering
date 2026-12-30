@@ -11,4 +11,9 @@ No open questions (2026-12-29): every question is a ruling L2 to L47 in the plan
 
 ## Agent defaults (unconfirmed)
 
-None open.
+Taken in step 6b (Book of Tips, 2026-12-29); say so to change one:
+
+- **LA1** The book is in JEI but not in the creative menu.
+- **LA2** Recipe layout: the book in the middle, lapis top left and bottom right, the diamond top right.
+- **LA3** Four family names are shortened on the page: Seasons and Weather, Tools and Magic, Storage and Labels, Building and Music.
+- **LA4** Tips of switched off features are listed under "Disabled tips"; the client option `[tip_book] showDisabled` (default on) hides them.

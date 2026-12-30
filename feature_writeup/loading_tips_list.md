@@ -6,15 +6,27 @@ tips in `kubejs/assets/`.
 Do not edit by hand: edit the pack's
 `tips.json` and run the script again. How the tips are shown: [loading_tips.md](loading_tips.md).
 
-Effective list: **352 tips**. In a pack that others override, a tip marked *replaced* shows the
+Effective list: **450 tips**. In a pack that others override, a tip marked *replaced* shows the
 overriding text and *removed* does not show.
 
 | Pack | Folder | Tips in file |
 |---|---|---|
 | Loading Tips | `loading_tips` | 532 |
+| Creative Atmosphere | `development/creativeAtmosphere/src/main/resources` | 25 |
+| Creative Brewing | `development/creativeBrewing/src/main/resources` | 12 |
+| Creative Common | `development/creativeCommon/src/main/resources` | 2 |
 | Creative Compat | `development/creativeCompat/src/main/resources` | 73 |
 | Creative Delight | `development/creativeDelight/src/main/resources` | 59 |
+| Creative Engineering | `development/creativeEngineering/src/main/resources` | 13 |
+| Creative Equipment | `development/creativeEquipment/src/main/resources` | 25 |
+| Creative Flesh | `development/creativeFlesh/src/main/resources` | 2 |
 | Creative Frames | `development/creativeFrames/src/main/resources` | 3 |
+| Creative Labels | `development/creativeLabels/src/main/resources` | 3 |
+| Creative Loot | `development/creativeLoot/src/main/resources` | 1 |
+| Creative Magic | `development/creativeMagic/src/main/resources` | 5 |
+| Creative Worldgen | `development/creativeWorldgen/src/main/resources` | 5 |
+| Creative exposureBackport | `development/exposureBackport/src/main/resources` | 3 |
+| Creative solRaspberryPie | `development/solRaspberryPie/src/main/resources` | 2 |
 | Creative Tips | `kubejs` | 214 |
 
 ## Loading Tips
@@ -701,6 +713,66 @@ Removes:
 - `loading_tips:ravagers_are_afraid_of_rabbits_for_some_reason`
 - `loading_tips:ocelots_are_passive_in_minecraft_but_cant_spawn`
 
+## Creative Atmosphere
+
+Creative Atmosphere: the jar's own tips, shown while it is installed
+
+`assets/creativeatmosphere/loading_tips/tips.json`, priority 0, 25 tips
+
+1. `creativeatmosphere:a_seeds_tooltip_names_its_fertile_season` A seed's tooltip names its fertile season; crops grow faster in season and slower out of it, and bone meal always works *(while `creativeatmosphere-common:crop_seasons.enabled` is on)*
+2. `creativeatmosphere:glass_within_16_blocks_above_a_crop_stops` Glass within 16 blocks above a crop stops its out-of-season slowdown, but also its in-season boost; cover every crop *(while `creativeatmosphere-common:crop_seasons.enabled` is on; while `creativeatmosphere-common:crop_seasons.greenhouse` is on)*
+3. `creativeatmosphere:grapes_follow_climate_not_seasons_each` Grapes follow climate, not seasons: each variety grows best in its own kind of biome *(while `creativeatmosphere-common:crop_seasons.enabled` is on)*
+4. `creativeatmosphere:cave_crops_grow_best_below_y_0_and_slowly` Cave crops grow best below y 0 and slowly above y 64; Nether and End crops grow best in their own dimension and slowly elsewhere *(while `creativeatmosphere-common:crop_seasons.enabled` is on)*
+5. `creativeatmosphere:hover_over_a_calendar_to_see_the_date_the` Hover over a calendar to see the date, the next season and the days until it arrives; hold it to keep the date on screen
+6. `creativeatmosphere:hard_smooth_ground_is_faster_to_walk_on` Hard, smooth ground is faster to walk on, soft, dusty or sticky ground slower; carpet and thin snow count as the block below
+7. `creativeatmosphere:framed_and_copycat_blocks_walk_like_the` Framed and copycat blocks walk like the block inside them *(while `creativeatmosphere-common:surface.camouflage.copyCamo` is on)*
+8. `creativeatmosphere:a_sticky_piston_only_slows_you_when_its` A sticky piston only slows you when its sticky face points up
+9. `creativeatmosphere:biome_season_weather_height_water_and` Biome, season, weather, height, water and nearby heat affect your body temperature; too hot or too cold slows and then hurts you *(while `creativeatmosphere-common:temperature.enabled` is on)*
+10. `creativeatmosphere:you_cant_sleep_while_hot_burning_cold_or` You can't sleep while hot, burning, cold or freezing; warm up or cool down first *(while `creativeatmosphere-common:temperature.enabled` is on; while `creativeatmosphere-common:temperature.effects.enabled` is on)*
+11. `creativeatmosphere:sew_insulation_into_armor_at_a_sewing` Sew insulation into armor at a sewing table: 2 pieces, 4 for a chestplate; put the armor back in to take it out again *(while `creativeatmosphere-common:temperature.enabled` is on)*
+12. `creativeatmosphere:a_closed_room_keeps_out_weather_and_night` A closed room keeps out weather and night chill, and a campfire or furnace heats it; leaves and gaps don't close a room, doors do *(while `creativeatmosphere-common:temperature.enabled` is on; while `creativeatmosphere-common:temperature.sources.enabled` is on)*
+13. `creativeatmosphere:soul_fire_soul_torches_and_soul_campfires` Soul fire, soul torches and soul campfires burn strangely; they cool you down in hot places and warm you in cold ones *(while `creativeatmosphere-common:temperature.enabled` is on; while `creativeatmosphere-common:temperature.sources.enabled` is on)*
+14. `creativeatmosphere:a_filled_waterskin_gives_4_drinks_hardens` A filled waterskin gives 4 drinks, hardens lava you use it on, and can be poured on yourself to change body temperature *(while `creativeatmosphere-common:temperature.enabled` is on)*
+15. `creativeatmosphere:hot_food_warms_you_and_cold_food_cools_you` Hot food warms you and cold food cools you for 3 minutes; spicy food burns you a little but shields you from fire and lava *(while `creativeatmosphere-common:temperature.enabled` is on)*
+16. `creativeatmosphere:water_and_rain_leave_you_wet_and_being_wet` Water and rain leave you wet, and getting wet holds on to the water's temperature; fire, magma or a dry sponge dries you at once *(while `creativeatmosphere-common:temperature.enabled` is on; while `creativeatmosphere-common:temperature.wetness.enabled` is on)*
+17. `creativeatmosphere:right_click_a_wall_with_a_thermometer_to` Right-click a wall with a thermometer to hang it; look at it to read the temperature there *(while `creativeatmosphere-common:temperature.enabled` is on)*
+18. `creativeatmosphere:a_day_lasts_45_minutes_and_a_night_15_a` A day lasts 45 minutes and a night 15; a season has three parts of 8 days each *(while `creativeatmosphere-common:time.enabled` is on)*
+19. `creativeatmosphere:storms_pile_snow_up_deep_you_sink_in_and` Storms pile snow up deep; you sink in and slow down, so dig a way through with a shovel *(while `creativeatmosphere-common:snow.ownSnowfall` is on)*
+20. `creativeatmosphere:salt_and_salt_melt_also_melt_packed_ice` Salt and salt melt also melt packed ice; blue ice melts only while it touches lava *(while `creativeatmosphere-common:melting.enabled` is on)*
+21. `creativeatmosphere:the_end_has_half_gravity_you_jump_higher` The End has half gravity: you jump higher and fall damage starts at twice the height, but not while gliding *(after the first visit to `minecraft:the_end`)*
+22. `creativeatmosphere:there_is_no_air_above_the_nether_roof` There is no air above the Nether roof or below the Overworld; a diving helmet and a filled backtank let you breathe *(while `creativeatmosphere-common:void_air.enabled` is on)*
+23. `creativeatmosphere:the_end_has_no_air_your_breath_lasts` The End has no air: your breath lasts 45 seconds, then it hurts. Bring a diving helmet and a filled backtank; potions do not help *(after the first visit to `minecraft:the_end`; while `creativeatmosphere-common:void_air.enabled` is on)*
+24. `creativeatmosphere:dropped_wood_burns_after_1_second_in_fire` Dropped wood burns after 1 second in fire, drinks after 3 and glass after 5; enchanted items survive fire and lava *(while `creativeatmosphere-common:item_physics.timedBurn` is on)*
+25. `creativeatmosphere:drop_a_worn_tool_in_fire_to_get_some_of` Drop a worn tool in fire to get some of its material back; diamond tools need lava, wooden ones leave ash *(while `creativeatmosphere-common:item_physics.toolSalvage` is on)*
+
+## Creative Brewing
+
+Creative Brewing: the jar's own tips, shown while it is installed
+
+`assets/creativebrewing/loading_tips/tips.json`, priority 0, 12 tips
+
+1. `creativebrewing:hot_or_cold_blocks_warm_or_cool_a_keg_it` Hot or cold blocks warm or cool a keg; it ferments only at its recipe's temperature, and pipes drain it only once done
+2. `creativebrewing:an_intoxicating_drink_makes_you_tipsy_or` An Intoxicating Drink makes you tipsy or nauseous, and food gives no saturation while it lasts
+3. `creativebrewing:wine_ages_faster_in_dark_cold_storage_and` Wine ages faster in dark, cold storage and slower in warm spots
+4. `creativebrewing:wine_bottles_come_in_three_sizes_and_each` Wine bottles come in three sizes, and each size fits only certain racks
+5. `creativebrewing:mash_apples_in_the_apple_press_then_add_a` Mash apples in the apple press, then add a wine bottle to make apple juice
+6. `creativebrewing:a_cask_takes_one_kind_of_juice_at_a_time` A cask takes one kind of juice at a time; [{key:key.sneak}] + right-click it empty-handed to pour the juice out
+7. `creativebrewing:plant_grape_seeds_on_a_grapevine_stem_and` Plant grape seeds on a grapevine stem and jungle grape seeds on a lattice; shears give the seed back, breaking the plant loses it
+8. `creativebrewing:potions_also_come_by_the_bucket_as_plain` Potions also come by the bucket, as plain, splash and lingering
+9. `creativebrewing:dread_nog_raises_your_bad_omen_level_so` Dread nog raises your Bad Omen level, so expect a bigger raid
+10. `creativebrewing:chorus_wine_takes_you_somewhere_unexpected` Chorus wine takes you somewhere unexpected
+11. `creativebrewing:plant_hops_on_the_side_of_a_log_or_on_a` Plant hops on the side of a log or on a lattice, not on farmland; pick ripe vines with a right-click
+12. `creativebrewing:brew_mint_leaves_into_a_mundane_potion_for` Brew mint leaves into a mundane potion for Frost Immunity: no freezing and a body that stays warm enough
+
+## Creative Common
+
+Creative Common: the jar's own tips, shown while it is installed
+
+`assets/creativecommon/loading_tips/tips.json`, priority 0, 2 tips
+
+1. `creativecommon:a_green_line_under_an_items_name_means_it` A green line under an item's name means it can be planted, and says what kind of plant it is
+2. `creativecommon:an_item_marked_removed_item_in_red_is_left` An item marked REMOVED ITEM in red is left over from an old version; don't use it!
+
 ## Creative Compat
 
 Creative Compat: the jar's own tips, shown while it is installed
@@ -847,6 +919,67 @@ Creative Delight: the jar's own tips, shown while it is installed
 58. `creativedelight:jump_into_a_stomping_basin` Jump into a stomping basin to press the fruit inside, faster in heavy armor; four basins in a square join into one
 59. `creativedelight:fruit_tree_branches` Fruit trees grow a new branch every {rate} days, so leave them room *(without the config value: Fruit trees slowly grow new branches, so leave them room)*
 
+## Creative Engineering
+
+Creative Engineering: the jar's own tips, shown while it is installed
+
+`assets/creativeengineering/loading_tips/tips.json`, priority 0, 13 tips
+
+1. `creativeengineering:program_a_precision_sawblade_in_an` Program a precision sawblade in an engineer's workbench with a blueprint to cut a specific shape in the sawmill
+2. `creativeengineering:soak_sawdust_in_creosote_oil_with_a_spout` Soak sawdust in creosote oil with a spout or bottling machine, then craft it with plain sawdust into wood pellets
+3. `creativeengineering:tough_fabric_works_in_place_of_wool_in` Tough fabric works in place of wool in Create's filters and nozzle, in sleeping bags and in many cushions and curtains
+4. `creativeengineering:mechanical_crafters_need_gold_not_brass` Mechanical crafters need gold, not brass
+5. `creativeengineering:netherite_shards_cant_be_crafted_by_hand` Netherite shards can't be crafted by hand: put a netherite ingot through Crushing Wheels *(after the first visit to `minecraft:the_nether`)*
+6. `creativeengineering:quark_chains_hold_blocks_together_when_a` Quark chains hold blocks together when a piston moves them, no glue needed
+7. `creativeengineering:power_a_speaker_block_with_redstone_to` Power a speaker block with redstone to send your text as chat, a status or title message, or narration
+8. `creativeengineering:cinder_flour_is_a_volatile_reagent_the` Cinder flour is a volatile reagent: the right potion turns it into something new, such as redstone or glowstone *(after the first visit to `minecraft:the_nether`)*
+9. `creativeengineering:copper_or_lead_wire_works_as_solder_in_the` Copper or lead wire works as solder in the engineer's circuit table
+10. `creativeengineering:caught_by_a_live_wire_jump_or_crouch_to` Caught by a live wire? Jump or crouch to break free at low and medium voltage; Faraday boots and leggings prevent it
+11. `creativeengineering:a_copper_coating_spray_waxes_copper_and_an` A copper coating spray waxes copper and an oxidizer spray ages it; hold one in your off hand to treat blocks as you place them *(while `creativeoxidation-common:oxidation.enabled` is on)*
+12. `creativeengineering:weathered_and_oxidized_copper_cauldrons` Weathered and oxidized copper cauldrons leak water and hold less; wax one to stop it *(while `creativeoxidation-common:oxidation.enabled` is on)*
+13. `creativeengineering:brass_hands_take_gold_plates_not_brass` Brass hands take gold plates, not brass: make one with andesite alloy at the engineer's workbench
+
+## Creative Equipment
+
+Creative Equipment: the jar's own tips, shown while it is installed
+
+`assets/creativeequipment/loading_tips/tips.json`, priority 0, 25 tips
+
+1. `creativeequipment:full_armor_sets_give_bonuses_diamond_gives` Full armor sets give bonuses: diamond gives Speed, gold gives Luck, netherite gives Fire Immunity
+2. `creativeequipment:full_iron_copper_gold_or_rose_gold_armor` Full iron, copper, gold or rose gold armor makes shocks hurt more, wooden armor makes fire hurt more; full Faraday armor blocks shocks
+3. `creativeequipment:a_full_set_of_felsic_armor_gives_longer` A full set of felsic armor gives longer reach, higher jumps and resistance to magic damage
+4. `creativeequipment:full_dragon_armor_stacks_resistances` Full dragon armor stacks resistances, removes fall damage and extends your reach *(after the first visit to `minecraft:the_end`)*
+5. `creativeequipment:dragon_horse_armor_gives_your_horse` Dragon horse armor gives your horse Regeneration, extra health and Resistance *(after the first visit to `minecraft:the_end`)*
+6. `creativeequipment:felsic_gear_can_be_bound_to_dragon_scale` Felsic gear can be bound to dragon scale to upgrade it into dragon gear *(after the first visit to `minecraft:the_end`)*
+7. `creativeequipment:each_dragon_tool_has_its_own_effect_the` Each dragon tool has its own effect: the sword drains life from kills and the axe makes targets float *(after the first visit to `minecraft:the_end`)*
+8. `creativeequipment:a_hit_from_a_dragon_shovel_leaves_the` A hit from a dragon shovel leaves the target disoriented and confused *(after the first visit to `minecraft:the_end`)*
+9. `creativeequipment:holding_a_dragon_bow_turns_you_invisible` Holding a dragon bow turns you invisible; its arrows slow targets and make them glow *(after the first visit to `minecraft:the_end`)*
+10. `creativeequipment:a_dragon_hoe_can_refund_the_bone_meal_held` A dragon hoe can refund the bone meal held in your off hand *(after the first visit to `minecraft:the_end`; while `creativeequipment-common:bonemeal_charm.enabled` is on)*
+11. `creativeequipment:a_full_set_of_echo_armor_gives_night` A full set of echo armor gives Night Vision and keeps phantoms away
+12. `creativeequipment:echo_tools_defend_too_a_hit_gives_the` Echo tools defend too: a hit gives the target Weakness II and Darkness for 5 seconds
+13. `creativeequipment:better_shields_copper_to_dragon_block_more` Better shields, copper to dragon, block more of each hit; echo, felsic and dragon ones also buff you; hold [Shift] for stats *(while `creativeequipment-common:shields.enabled` is on)*
+14. `creativeequipment:wear_a_stepstool_stand_still_and_hold` Wear a stepstool, stand still and hold [{key:key.sprint} + {key:key.jump}] to step up onto it *(while `creativeequipment-common:stepstool.enabled` is on)*
+15. `creativeequipment:use_an_air_brake_to_slow_down_while` Use an air brake to slow down while gliding; go too slow and you stall *(while `creativeequipment-common:air_brake.enabled` is on)*
+16. `creativeequipment:craft_an_elytra_with_a_dragon_scale_to_get` Craft an elytra with a dragon scale to get a second elytra. The Ender Dragon drops the scales *(after the first visit to `minecraft:the_end`)*
+17. `creativeequipment:torch_arrows_light_dark_spots_from_afar` Torch arrows light dark spots from afar; rope arrows hang a climbable rope where they land
+18. `creativeequipment:seeker_arrows_home_in_drill_arrows_break_a` Seeker arrows home in, drill arrows break a block, and teleportation arrows take you where they land
+19. `creativeequipment:wandering_traders_sometimes_sell_arrows` Wandering traders sometimes sell arrows you can't craft, like ethereal and cupid arrows
+20. `creativeequipment:rename_a_message_arrow_and_fire_it_your` Rename a message arrow and fire it: your message shows wherever it lands
+21. `creativeequipment:a_dragon_anvil_never_breaks_from_use` A dragon anvil never breaks from use *(after the first visit to `minecraft:the_end`)*
+22. `creativeequipment:craft_an_elytra_with_dyes_or_a_banner_to` Craft an elytra with dyes or a banner to style it; the wings can be split and styled one at a time
+23. `creativeequipment:copper_gear_you_wear_or_carry_can_poison` Copper gear you wear or carry can poison you once it is fully oxidized; wax it with honeycomb to stop that *(while `creativeequipment-common:copper_poisoning.enabled` is on)*
+24. `creativeequipment:use_a_glass_bottle_underwater_for_a_breath` Use a glass bottle underwater for a breath of air *(while `creativeequipment-common:bottled_air.enabled` is on)*
+25. `creativeequipment:dragon_gear_slowly_repairs_itself` Dragon gear slowly repairs itself *(after the first visit to `minecraft:the_end`; while `creativeequipment-common:dragon_gear.autorepair.enabled` is on)*
+
+## Creative Flesh
+
+Creative Flesh: the jar's own tips, shown while it is installed
+
+`assets/creativeflesh/loading_tips/tips.json`, priority 0, 2 tips
+
+1. `creativeflesh:dont_let_villagers_stand_on_flesh_in_the` Don't let villagers stand on flesh in the Visceral Heap: after 10 seconds they turn into flesh mobs *(while `creativeflesh-common:conversion.standingConversion` is on)*
+2. `creativeflesh:flesh_mobs_take_triple_damage_from_fire` Flesh mobs take triple damage from fire, and Smite works on them
+
 ## Creative Frames
 
 Creative Frames: the jar's own tips, shown while it is installed
@@ -856,6 +989,67 @@ Creative Frames: the jar's own tips, shown while it is installed
 1. `creativeframes:tool_guide` Framed blocks: the Create wrench turns them, the Engineer's Hammer empties them, the Engineer's Screwdriver turns the texture
 2. `creativeframes:second_piece` Place a second framed slab, step or slope into the free part of the first to keep two different blocks in one space
 3. `creativeframes:schematics_keep_the_block_inside` Create schematics keep the block inside framed blocks and list it with the materials
+
+## Creative Labels
+
+Creative Labels: the jar's own tips, shown while it is installed
+
+`assets/creativelabels/loading_tips/tips.json`, priority 0, 3 tips
+
+1. `creativelabels:labels_dont_block_the_container_they_sit` Labels don't block the container they sit on; right-click an item with a written sticky note to label it, an eraser removes it
+2. `creativelabels:sneak_and_right_click_a_placed_label_with` [{key:key.sneak}] + right-click a placed label with an item to show it; glow ink makes the label glow
+3. `creativelabels:sticky_notes_keep_their_text_when_you_pick` Sticky notes keep their text when you pick them up, and a placed one remembers who put it up and when
+
+## Creative Loot
+
+Creative Loot: the jar's own tips, shown while it is installed
+
+`assets/creativeloot/loading_tips/tips.json`, priority 0, 1 tips
+
+1. `creativeloot:look_for_old_skeletons_on_cave_floors_and` Look for old skeletons on cave floors and the sea bed: they may hold armor, tools and other loot
+
+## Creative Magic
+
+Creative Magic: the jar's own tips, shown while it is installed
+
+`assets/creativemagic/loading_tips/tips.json`, priority 0, 5 tips
+
+1. `creativemagic:a_botania_trinket_case_holds_any_item_like` A Botania trinket case holds any item like a small chest, and lets you swap your worn trinkets quickly *(while `creativemagic-common:botania.trinketCaseAnyItem` is on)*
+2. `creativemagic:throw_a_vine_ball_at_a_wall_to_cover_it_in` Throw a vine ball at a wall to cover it in climbable vines
+3. `creativemagic:combine_enchanted_gear_with_a_color_rune` Combine enchanted gear with a color rune to change the color of its glint
+4. `creativemagic:minecarts_launched_off_a_spectral_rail` Minecarts launched off a spectral rail float a short way and pass through walls, until they hit dreamwood or a rail
+5. `creativemagic:only_dark_fire_lights_a_nether_portal_make` Only Dark Fire lights a Nether portal: make a flint and terrasteel; any other fire ruins the obsidian frame *(after the first visit to `minecraft:the_nether`)*
+
+## Creative Worldgen
+
+Creative Worldgen: the jar's own tips, shown while it is installed
+
+`assets/creativeworldgen/loading_tips/tips.json`, priority 0, 5 tips
+
+1. `creativeworldgen:wrappist_geodes_grow_in_the_outer_end_the` Wrappist geodes grow in the outer End; the shard brews into a potion of Long Reach *(after the first visit to `minecraft:the_end`)*
+2. `creativeworldgen:feed_a_cow_the_right_flower_for_a_small` Feed a cow the right flower for a small chance of a moobloom; shear it for flowers, or bare to get the cow back
+3. `creativeworldgen:shear_a_moobloom_for_its_flowers_it_grows` Shear a moobloom for its flowers; it grows them back by eating grass
+4. `creativeworldgen:mooblooms_breed_on_their_own_flowers_not` Mooblooms breed on their own flowers, not wheat
+5. `creativeworldgen:fall_into_the_void_and_you_drop_back_out` Fall into the void and you drop back out of the sky; try to land in water, because the ground takes 15 hearts
+
+## Creative exposureBackport
+
+Creative exposureBackport: the jar's own tips, shown while it is installed
+
+`assets/exposure/loading_tips/tips.json`, priority 0, 3 tips
+
+1. `exposure:right_click_a_camera_with_a_lens_film_or` Right-click a camera with a lens, film or filter to swap it in
+2. `exposure:print_red_green_and_blue_layers_on_a` Print red, green and blue layers on a chromatic sheet for a full-color photo; retro films and filters give Game Boy or NES looks
+3. `exposure:photograph_frames_come_in_three_sizes_go` Photograph frames come in three sizes, go on floors and ceilings, and glow with a glow ink sac
+
+## Creative solRaspberryPie
+
+Creative solRaspberryPie: the jar's own tips, shown while it is installed
+
+`assets/solraspberrypie/loading_tips/tips.json`, priority 0, 2 tips
+
+1. `solraspberrypie:eat_many_different_foods_to_gain_hearts` Eat many different foods to gain hearts, bonuses and effects you choose in the Diet Log
+2. `solraspberrypie:the_food_dictionary_lists_the_foods_you` The Food Dictionary lists the foods you haven't tried yet; craft it from a book and a carrot
 
 ## Creative Tips
 

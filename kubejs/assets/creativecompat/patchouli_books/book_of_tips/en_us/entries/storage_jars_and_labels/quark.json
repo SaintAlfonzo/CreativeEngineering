@@ -1,0 +1,20 @@
+{
+	"name": "Quark",
+	"icon": "minecraft:redstone",
+	"category": "creativecompat:storage_jars_and_labels",
+	"sortnum": 1,
+	"read_by_default": true,
+	"flag": "tip_on_creativecompat:a_storage_crate_holds_640_items_of_any_kind",
+	"pages": [
+		{
+			"type": "patchouli:empty",
+			"flag": "!mod:patchouli"
+		},
+		{
+			"type": "patchouli:text",
+			"flag": "tip_on_creativecompat:a_storage_crate_holds_640_items_of_any_kind",
+			"title": "Quark",
+			"text": "A storage crate holds 640 items of any kind, whatever their stack size"
+		}
+	]
+}

@@ -1,0 +1,164 @@
+{
+	"name": "Supplementaries",
+	"icon": "minecraft:lantern",
+	"category": "creativecompat:tips_by_mod",
+	"sortnum": 1,
+	"read_by_default": true,
+	"flag": "|tip_on_creativecompat:stack_up_to_8_pancakes_and_top_them_with,tip_on_creativecompat:a_quiver_holds_up_to_9_kinds_of_arrow_hold_r,tip_on_creativecompat:land_on_a_feather_block_to_take_no_fall,tip_on_creativecompat:bind_a_flute_to_your_horse_and_play_it_to,tip_on_creativecompat:piles_of_books_near_an_enchanting_table,tip_on_creativecompat:an_end_crystal_on_a_pedestal_where_a,tip_on_creativecompat:lay_gunpowder_as_a_fuse_trail_to_set_off_tnt,tip_on_creativecompat:cog_blocks_carry_analog_redstone_signals_in,tip_on_creativecompat:a_powered_gold_door_or_trapdoor_locks_as_it,tip_on_creativecompat:wrap_items_in_a_present_with_a_note_only_the,tip_on_creativecompat:sacks_keep_their_contents_when_picked_up_but,tip_on_creativecompat:rename_a_key_to_set_its_code_then_lock_safes,tip_on_creativecompat:a_faucet_empties_the_cauldron_jar_tank_hive,tip_on_creativecompat:bellows_speed_up_furnaces_smokers_kilns_and,tip_on_creativecompat:soap_washes_dye_wax_rust_and_oxidation_off,tip_on_creativecompat:right_click_bamboo_spikes_with_a_lingering,tip_on_creativecompat:right_click_a_globe_to_read_your_x_and_z,tip_on_creativecompat:catch_small_animals_and_most_babies_in_a,tip_on_creativecompat:push_a_flint_block_past_an_iron_block_with_a,tip_on_creativecompat:bombs_hurt_mobs_but_break_only_fragile,tip_on_creativecompat:banners_can_hang_under_blocks_and_from_rope,tip_on_creativecompat:a_faucet_on_a_water_source_or_a_waterlogged,tip_on_creativecompat:feed_a_horse_sugar_cubes_for_30_seconds_of,tip_on_creativecompat:jar_capacity,tip_on_creativeengineering:power_a_speaker_block_with_redstone_to",
+	"pages": [
+		{
+			"type": "patchouli:empty",
+			"flag": "!mod:patchouli"
+		},
+		{
+			"type": "patchouli:text",
+			"flag": "tip_on_creativecompat:stack_up_to_8_pancakes_and_top_them_with",
+			"title": "Cooking and Food",
+			"text": "Stack up to 8 pancakes and top them with honey or chocolate"
+		},
+		{
+			"type": "patchouli:text",
+			"flag": "tip_on_creativecompat:a_quiver_holds_up_to_9_kinds_of_arrow_hold_r",
+			"title": "Combat and Armor",
+			"text": "A quiver holds up to 9 kinds of arrow; hold [$(k:supplementaries.keybind.quiver)] and scroll to choose one"
+		},
+		{
+			"type": "patchouli:text",
+			"flag": "tip_on_creativecompat:land_on_a_feather_block_to_take_no_fall",
+			"title": "Basics and Interface",
+			"text": "Land on a feather block to take no fall damage"
+		},
+		{
+			"type": "patchouli:text",
+			"flag": "tip_on_creativecompat:bind_a_flute_to_your_horse_and_play_it_to",
+			"title": "Animals and Pets",
+			"text": "Bind a flute to your horse and play it to call the horse to you"
+		},
+		{
+			"type": "patchouli:text",
+			"flag": "tip_on_creativecompat:piles_of_books_near_an_enchanting_table",
+			"title": "Tools and Magic",
+			"text": "Piles of books near an enchanting table count: four books, or three enchanted books, are worth one bookshelf"
+		},
+		{
+			"type": "patchouli:text",
+			"flag": "tip_on_creativecompat:an_end_crystal_on_a_pedestal_where_a",
+			"title": "The End",
+			"text": "An end crystal on a pedestal where a bookshelf would stand gives an enchanting table 3 bookshelves of power"
+		},
+		{
+			"type": "patchouli:text",
+			"flag": "tip_on_creativecompat:lay_gunpowder_as_a_fuse_trail_to_set_off_tnt",
+			"title": "Redstone and Machines",
+			"text": "Lay gunpowder as a fuse trail to set off TNT from a distance"
+		},
+		{
+			"type": "patchouli:text",
+			"flag": "tip_on_creativecompat:cog_blocks_carry_analog_redstone_signals_in",
+			"title": "Redstone and Machines",
+			"text": "Cog blocks carry analog redstone signals in every direction, up and down too, one level weaker per block"
+		},
+		{
+			"type": "patchouli:text",
+			"flag": "tip_on_creativecompat:a_powered_gold_door_or_trapdoor_locks_as_it",
+			"title": "Redstone and Machines",
+			"text": "A powered gold door or trapdoor locks as it is, open or closed: no hand can move it"
+		},
+		{
+			"type": "patchouli:text",
+			"flag": "tip_on_creativecompat:wrap_items_in_a_present_with_a_note_only_the",
+			"title": "Storage and Labels",
+			"text": "Wrap items in a present with a note; only the named player can open it"
+		},
+		{
+			"type": "patchouli:text",
+			"flag": "tip_on_creativecompat:sacks_keep_their_contents_when_picked_up_but",
+			"title": "Storage and Labels",
+			"text": "Sacks keep their contents when picked up, but carrying more than three filled ones slows you down"
+		},
+		{
+			"type": "patchouli:text",
+			"flag": "tip_on_creativecompat:rename_a_key_to_set_its_code_then_lock_safes",
+			"title": "Storage and Labels",
+			"text": "Rename a key to set its code, then lock safes and netherite doors with it"
+		},
+		{
+			"type": "patchouli:text",
+			"flag": "tip_on_creativecompat:a_faucet_empties_the_cauldron_jar_tank_hive",
+			"title": "Storage and Labels",
+			"text": "A faucet empties the cauldron, jar, tank, hive or chest behind it into what is below; open it by hand or with redstone"
+		},
+		{
+			"type": "patchouli:text",
+			"flag": "tip_on_creativecompat:bellows_speed_up_furnaces_smokers_kilns_and",
+			"title": "Redstone and Machines",
+			"text": "Bellows speed up furnaces, smokers, kilns and campfires; press them by hand, by jumping on them or with redstone"
+		},
+		{
+			"type": "patchouli:text",
+			"flag": "tip_on_creativecompat:soap_washes_dye_wax_rust_and_oxidation_off",
+			"title": "Building and Music",
+			"text": "Soap washes dye, wax, rust and oxidation off blocks, and dye off sheep, dog collars and items"
+		},
+		{
+			"type": "patchouli:text",
+			"flag": "tip_on_creativecompat:right_click_bamboo_spikes_with_a_lingering",
+			"title": "Combat and Armor",
+			"text": "Right-click bamboo spikes with a lingering potion and they pass its effect on, 16 times"
+		},
+		{
+			"type": "patchouli:text",
+			"flag": "tip_on_creativecompat:right_click_a_globe_to_read_your_x_and_z",
+			"title": "Building and Music",
+			"text": "Right-click a globe to read your X and Z coordinates, and an altimeter to read your height"
+		},
+		{
+			"type": "patchouli:text",
+			"flag": "tip_on_creativecompat:catch_small_animals_and_most_babies_in_a",
+			"title": "Animals and Pets",
+			"text": "Catch small animals and most babies in a cage; bees, slimes and other tiny mobs also fit in a jar"
+		},
+		{
+			"type": "patchouli:text",
+			"flag": "tip_on_creativecompat:push_a_flint_block_past_an_iron_block_with_a",
+			"title": "Redstone and Machines",
+			"text": "Push a flint block past an iron block with a piston to strike fire"
+		},
+		{
+			"type": "patchouli:text",
+			"flag": "tip_on_creativecompat:bombs_hurt_mobs_but_break_only_fragile",
+			"title": "Combat and Armor",
+			"text": "Bombs hurt mobs but break only fragile blocks such as plants, and they set off TNT; blue bombs set off nearby Creepers"
+		},
+		{
+			"type": "patchouli:text",
+			"flag": "tip_on_creativecompat:banners_can_hang_under_blocks_and_from_rope",
+			"title": "Building and Music",
+			"text": "Banners can hang under blocks and from rope"
+		},
+		{
+			"type": "patchouli:text",
+			"flag": "tip_on_creativecompat:a_faucet_on_a_water_source_or_a_waterlogged",
+			"title": "Storage and Labels",
+			"text": "A faucet on a water source or a waterlogged block never runs dry"
+		},
+		{
+			"type": "patchouli:text",
+			"flag": "tip_on_creativecompat:feed_a_horse_sugar_cubes_for_30_seconds_of",
+			"title": "Animals and Pets",
+			"text": "Feed a horse sugar cubes for 30 seconds of extra speed; a block of sugar cubes dissolves in water"
+		},
+		{
+			"type": "patchouli:text",
+			"flag": "tip_on_creativecompat:jar_capacity",
+			"title": "Storage and Labels",
+			"text": "A jar holds 12 bottles of a fluid, 12 treats or 36 of a dust, and keeps them when you break it"
+		},
+		{
+			"type": "patchouli:text",
+			"flag": "tip_on_creativeengineering:power_a_speaker_block_with_redstone_to",
+			"title": "Redstone and Machines",
+			"text": "Power a speaker block with redstone to send your text as chat, a status or title message, or narration"
+		}
+	]
+}

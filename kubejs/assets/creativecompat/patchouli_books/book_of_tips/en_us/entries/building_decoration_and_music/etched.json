@@ -1,0 +1,32 @@
+{
+	"name": "Etched",
+	"icon": "minecraft:jukebox",
+	"category": "creativecompat:building_decoration_and_music",
+	"sortnum": 1,
+	"read_by_default": true,
+	"flag": "|tip_on_creativecompat:make_your_own_music_discs_at_the_etching,tip_on_creativecompat:an_album_cover_holds_nine_discs_and_an_album,tip_on_creativecompat:a_boombox_plays_its_disc_while_you_carry_it",
+	"pages": [
+		{
+			"type": "patchouli:empty",
+			"flag": "!mod:patchouli"
+		},
+		{
+			"type": "patchouli:text",
+			"flag": "tip_on_creativecompat:make_your_own_music_discs_at_the_etching",
+			"title": "Etched",
+			"text": "Make your own music discs at the etching table from blank discs and music labels"
+		},
+		{
+			"type": "patchouli:text",
+			"flag": "tip_on_creativecompat:an_album_cover_holds_nine_discs_and_an_album",
+			"title": "Etched",
+			"text": "An album cover holds nine discs, and an album jukebox plays them in order"
+		},
+		{
+			"type": "patchouli:text",
+			"flag": "tip_on_creativecompat:a_boombox_plays_its_disc_while_you_carry_it",
+			"title": "Etched",
+			"text": "A boombox plays its disc while you carry it; others hear it only while you hold it, and [$(k:key.sneak)] + right-click pauses it"
+		}
+	]
+}

@@ -1,0 +1,32 @@
+{
+	"name": "Exposure",
+	"icon": "minecraft:spyglass",
+	"category": "creativecompat:building_decoration_and_music",
+	"sortnum": 1,
+	"read_by_default": true,
+	"flag": "|tip_on_exposure:right_click_a_camera_with_a_lens_film_or,tip_on_exposure:print_red_green_and_blue_layers_on_a,tip_on_exposure:photograph_frames_come_in_three_sizes_go",
+	"pages": [
+		{
+			"type": "patchouli:empty",
+			"flag": "!mod:patchouli"
+		},
+		{
+			"type": "patchouli:text",
+			"flag": "tip_on_exposure:right_click_a_camera_with_a_lens_film_or",
+			"title": "Exposure",
+			"text": "Right-click a camera with a lens, film or filter to swap it in"
+		},
+		{
+			"type": "patchouli:text",
+			"flag": "tip_on_exposure:print_red_green_and_blue_layers_on_a",
+			"title": "Exposure",
+			"text": "Print red, green and blue layers on a chromatic sheet for a full-color photo; retro films and filters give Game Boy or NES looks"
+		},
+		{
+			"type": "patchouli:text",
+			"flag": "tip_on_exposure:photograph_frames_come_in_three_sizes_go",
+			"title": "Exposure",
+			"text": "Photograph frames come in three sizes, go on floors and ceilings, and glow with a glow ink sac"
+		}
+	]
+}

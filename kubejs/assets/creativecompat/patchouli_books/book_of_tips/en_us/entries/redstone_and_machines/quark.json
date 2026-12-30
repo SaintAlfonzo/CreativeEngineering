@@ -1,0 +1,38 @@
+{
+	"name": "Quark",
+	"icon": "minecraft:redstone",
+	"category": "creativecompat:redstone_and_machines",
+	"sortnum": 1,
+	"read_by_default": true,
+	"flag": "|tip_on_creativecompat:pistons_can_push_chests_and_other_storage,tip_on_creativecompat:obsidian_pressure_plates_only_trigger_for,tip_on_creativecompat:an_ender_watcher_gives_a_redstone_signal,tip_on_creativeengineering:quark_chains_hold_blocks_together_when_a",
+	"pages": [
+		{
+			"type": "patchouli:empty",
+			"flag": "!mod:patchouli"
+		},
+		{
+			"type": "patchouli:text",
+			"flag": "tip_on_creativecompat:pistons_can_push_chests_and_other_storage",
+			"title": "Quark",
+			"text": "Pistons can push chests and other storage blocks, and dispensers can place blocks"
+		},
+		{
+			"type": "patchouli:text",
+			"flag": "tip_on_creativecompat:obsidian_pressure_plates_only_trigger_for",
+			"title": "Quark",
+			"text": "Obsidian pressure plates only trigger for players"
+		},
+		{
+			"type": "patchouli:text",
+			"flag": "tip_on_creativecompat:an_ender_watcher_gives_a_redstone_signal",
+			"title": "Quark",
+			"text": "An ender watcher gives a redstone signal when a player looks at it, stronger near its center"
+		},
+		{
+			"type": "patchouli:text",
+			"flag": "tip_on_creativeengineering:quark_chains_hold_blocks_together_when_a",
+			"title": "Quark",
+			"text": "Quark chains hold blocks together when a piston moves them, no glue needed"
+		}
+	]
+}

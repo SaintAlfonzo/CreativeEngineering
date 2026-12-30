@@ -11,6 +11,7 @@ public final class CommonClientConfig {
 
 	public static final ForgeConfigSpec CLIENT_SPEC;
 	public static final LoadingTips LOADING_TIPS;
+	public static final TipBook TIP_BOOK;
 	public static final Privacy PRIVACY;
 	public static final ShockedView SHOCKED;
 	public static final Window WINDOW;
@@ -18,6 +19,7 @@ public final class CommonClientConfig {
 	static {
 		ForgeConfigSpec.Builder builder = new ForgeConfigSpec.Builder();
 		LOADING_TIPS = new LoadingTips(builder);
+		TIP_BOOK = new TipBook(builder);
 		PRIVACY = new Privacy(builder);
 		SHOCKED = new ShockedView(builder);
 		WINDOW = new Window(builder);
@@ -42,6 +44,18 @@ public final class CommonClientConfig {
 					.defineInRange("cycleSeconds", 10, 2, 120);
 
 			b.pop(); // loading_tips
+		}
+	}
+
+	/** The Book of Tips (Creative Compat's {@code client.TipBook}, feature_writeup/loading_tips.md). */
+	public static final class TipBook {
+		public final ForgeConfigSpec.BooleanValue showDisabled;
+
+		private TipBook(ForgeConfigSpec.Builder b) {
+			b.comment("Book of Tips: the loading screen tips as a book. Needs Patchouli and Creative Compat.").push("tip_book");
+			showDisabled = b.comment("List the tips of features that are switched off in the configs under \"Disabled tips\", each",
+					"with its switch. false: leave them out.").define("showDisabled", true);
+			b.pop(); // tip_book
 		}
 	}
 

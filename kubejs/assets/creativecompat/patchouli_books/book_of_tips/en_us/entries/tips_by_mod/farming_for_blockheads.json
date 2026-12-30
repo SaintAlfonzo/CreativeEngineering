@@ -1,0 +1,26 @@
+{
+	"name": "Farming for Blockheads",
+	"icon": "minecraft:wheat_seeds",
+	"category": "creativecompat:tips_by_mod",
+	"sortnum": 1,
+	"read_by_default": true,
+	"flag": "|tip_on_creativedelight:fill_a_shipping_bin_with_crops_to_sell_them,tip_on_creativedelight:leave_a_rabbit_trap_alone_for_20_minutes_and",
+	"pages": [
+		{
+			"type": "patchouli:empty",
+			"flag": "!mod:patchouli"
+		},
+		{
+			"type": "patchouli:text",
+			"flag": "tip_on_creativedelight:fill_a_shipping_bin_with_crops_to_sell_them",
+			"title": "Villages and Trading",
+			"text": "Fill a shipping bin with crops to sell them for emeralds; a courier or a balloon picks up each full load"
+		},
+		{
+			"type": "patchouli:text",
+			"flag": "tip_on_creativedelight:leave_a_rabbit_trap_alone_for_20_minutes_and",
+			"title": "Animals and Pets",
+			"text": "Leave a rabbit trap alone for 20 minutes and it may catch a small animal; keep traps more than 8 blocks apart"
+		}
+	]
+}

@@ -1,0 +1,32 @@
+{
+	"name": "Supplementaries",
+	"icon": "minecraft:lantern",
+	"category": "creativecompat:combat_and_armor",
+	"sortnum": 1,
+	"read_by_default": true,
+	"flag": "|tip_on_creativecompat:a_quiver_holds_up_to_9_kinds_of_arrow_hold_r,tip_on_creativecompat:right_click_bamboo_spikes_with_a_lingering,tip_on_creativecompat:bombs_hurt_mobs_but_break_only_fragile",
+	"pages": [
+		{
+			"type": "patchouli:empty",
+			"flag": "!mod:patchouli"
+		},
+		{
+			"type": "patchouli:text",
+			"flag": "tip_on_creativecompat:a_quiver_holds_up_to_9_kinds_of_arrow_hold_r",
+			"title": "Supplementaries",
+			"text": "A quiver holds up to 9 kinds of arrow; hold [$(k:supplementaries.keybind.quiver)] and scroll to choose one"
+		},
+		{
+			"type": "patchouli:text",
+			"flag": "tip_on_creativecompat:right_click_bamboo_spikes_with_a_lingering",
+			"title": "Supplementaries",
+			"text": "Right-click bamboo spikes with a lingering potion and they pass its effect on, 16 times"
+		},
+		{
+			"type": "patchouli:text",
+			"flag": "tip_on_creativecompat:bombs_hurt_mobs_but_break_only_fragile",
+			"title": "Supplementaries",
+			"text": "Bombs hurt mobs but break only fragile blocks such as plants, and they set off TNT; blue bombs set off nearby Creepers"
+		}
+	]
+}

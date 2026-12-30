@@ -1,0 +1,20 @@
+{
+	"name": "Quark",
+	"icon": "minecraft:redstone",
+	"category": "creativecompat:tools_enchanting_and_magic",
+	"sortnum": 1,
+	"read_by_default": true,
+	"flag": "tip_on_creativemagic:combine_enchanted_gear_with_a_color_rune",
+	"pages": [
+		{
+			"type": "patchouli:empty",
+			"flag": "!mod:patchouli"
+		},
+		{
+			"type": "patchouli:text",
+			"flag": "tip_on_creativemagic:combine_enchanted_gear_with_a_color_rune",
+			"title": "Quark",
+			"text": "Combine enchanted gear with a color rune to change the color of its glint"
+		}
+	]
+}

@@ -1,0 +1,20 @@
+{
+	"name": "Twigs",
+	"icon": "minecraft:stick",
+	"category": "creativecompat:farming_and_plants",
+	"sortnum": 1,
+	"read_by_default": true,
+	"flag": "tip_on_creativecompat:fill_a_silt_pot_with_rooted_dirt_and_any",
+	"pages": [
+		{
+			"type": "patchouli:empty",
+			"flag": "!mod:patchouli"
+		},
+		{
+			"type": "patchouli:text",
+			"flag": "tip_on_creativecompat:fill_a_silt_pot_with_rooted_dirt_and_any",
+			"title": "Twigs",
+			"text": "Fill a silt pot with rooted dirt and any plant will grow in it"
+		}
+	]
+}

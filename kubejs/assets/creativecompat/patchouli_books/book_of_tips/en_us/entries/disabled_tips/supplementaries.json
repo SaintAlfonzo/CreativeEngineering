@@ -1,0 +1,20 @@
+{
+	"name": "Off: Supplementaries",
+	"icon": "minecraft:lantern",
+	"category": "creativecompat:disabled_tips",
+	"sortnum": 1,
+	"read_by_default": true,
+	"flag": "tip_off_creativecompat:right_click_a_globe_to_read_your_x_and_z",
+	"pages": [
+		{
+			"type": "patchouli:empty",
+			"flag": "!mod:patchouli"
+		},
+		{
+			"type": "patchouli:text",
+			"flag": "tip_off_creativecompat:right_click_a_globe_to_read_your_x_and_z",
+			"title": "Switched off",
+			"text": "$(#a00)Off:$() Right-click a globe to read your X and Z coordinates, and an altimeter to read your height$(br2)Its switch: $(o)[blocks.globe] show_coordinates$() in supplementaries-client.toml"
+		}
+	]
+}

@@ -1,0 +1,32 @@
+{
+	"name": "Creative Frames",
+	"icon": "minecraft:item_frame",
+	"category": "creativecompat:building_decoration_and_music",
+	"sortnum": 1,
+	"read_by_default": true,
+	"flag": "|tip_on_creativeframes:tool_guide,tip_on_creativeframes:second_piece,tip_on_creativeframes:schematics_keep_the_block_inside",
+	"pages": [
+		{
+			"type": "patchouli:empty",
+			"flag": "!mod:patchouli"
+		},
+		{
+			"type": "patchouli:text",
+			"flag": "tip_on_creativeframes:tool_guide",
+			"title": "Creative Frames",
+			"text": "Framed blocks: the Create wrench turns them, the Engineer's Hammer empties them, the Engineer's Screwdriver turns the texture"
+		},
+		{
+			"type": "patchouli:text",
+			"flag": "tip_on_creativeframes:second_piece",
+			"title": "Creative Frames",
+			"text": "Place a second framed slab, step or slope into the free part of the first to keep two different blocks in one space"
+		},
+		{
+			"type": "patchouli:text",
+			"flag": "tip_on_creativeframes:schematics_keep_the_block_inside",
+			"title": "Creative Frames",
+			"text": "Create schematics keep the block inside framed blocks and list it with the materials"
+		}
+	]
+}

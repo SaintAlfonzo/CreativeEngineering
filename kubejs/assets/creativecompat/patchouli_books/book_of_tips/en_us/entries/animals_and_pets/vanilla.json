@@ -1,0 +1,152 @@
+{
+	"name": "Vanilla",
+	"icon": "minecraft:grass_block",
+	"category": "creativecompat:animals_and_pets",
+	"sortnum": 0,
+	"read_by_default": true,
+	"flag": "|tip_on_loading_tips:pigs_love_carrots,tip_on_loading_tips:wolves_love_bones_to_tame_and_meat_to_heal,tip_on_loading_tips:shear_sheep_for_more_wool,tip_on_loading_tips:axolotls_help_fight_guardians_and_grant,tip_on_loading_tips:bees_produce_honey_and_wax,tip_on_loading_tips:goats_can_ram_you_off_cliffs,tip_on_loading_tips:frogs_eat_small_slimes_and_magma_cubes,tip_on_loading_tips:lead_animals_to_move_them_easily,tip_on_loading_tips:name_tags_prevent_mobs_from_despawning,tip_on_loading_tips:saddles_let_you_ride_horses_and_pigs,tip_on_loading_tips:horse_armor_protects_your_mount,tip_on_loading_tips:llamas_can_carry_chests_for_storage,tip_on_loading_tips:mules_are_a_cross_between_horses_and_donkeys,tip_on_loading_tips:snow_golems_leave_a_trail_of_snow,tip_on_loading_tips:sugar_speeds_up_baby_horses,tip_on_loading_tips:raw_fish_heals_injured_cats,tip_on_loading_tips:allay_mobs_will_collect_items_for_you_if_you,tip_on_loading_tips:foxes_will_pick_up_and_use_any_item_you_drop,tip_on_loading_tips:polar_bears_are_peaceful_unless_you_get_near,tip_on_loading_tips:pandas_have_different_personalities_based_on,tip_on_loading_tips:parrots_mimic_the_sounds_of_nearby_hostile_mobs,tip_on_loading_tips:scutes_are_dropped_when_baby_turtles_grow_into,tip_on_loading_tips:babymobs_now_have_unique_models_instead_of",
+	"pages": [
+		{
+			"type": "patchouli:empty",
+			"flag": "!mod:patchouli"
+		},
+		{
+			"type": "patchouli:text",
+			"flag": "tip_on_loading_tips:pigs_love_carrots",
+			"title": "Vanilla",
+			"text": "Pigs breed with carrots, potatoes, beetroot or golden carrots, and have litters of 1 to 3 piglets"
+		},
+		{
+			"type": "patchouli:text",
+			"flag": "tip_on_loading_tips:wolves_love_bones_to_tame_and_meat_to_heal",
+			"title": "Vanilla",
+			"text": "Tame wolves with bones and heal them with any meat, rotten flesh included"
+		},
+		{
+			"type": "patchouli:text",
+			"flag": "tip_on_loading_tips:shear_sheep_for_more_wool",
+			"title": "Vanilla",
+			"text": "Shear sheep for wool: a killed sheep drops none"
+		},
+		{
+			"type": "patchouli:text",
+			"flag": "tip_on_loading_tips:axolotls_help_fight_guardians_and_grant",
+			"title": "Vanilla",
+			"text": "Axolotls play dead to heal, and killing a mob one is fighting gives you Regeneration"
+		},
+		{
+			"type": "patchouli:text",
+			"flag": "tip_on_loading_tips:bees_produce_honey_and_wax",
+			"title": "Vanilla",
+			"text": "Bees fill hives with honey; take it with a bottle, or honeycomb with shears, and keep a campfire below to calm them"
+		},
+		{
+			"type": "patchouli:text",
+			"flag": "tip_on_loading_tips:goats_can_ram_you_off_cliffs",
+			"title": "Vanilla",
+			"text": "Goats can ram you off cliffs, and a Goat that rams a hard block drops a goat horn"
+		},
+		{
+			"type": "patchouli:text",
+			"flag": "tip_on_loading_tips:frogs_eat_small_slimes_and_magma_cubes",
+			"title": "Vanilla",
+			"text": "Frogs eat small Slimes for slimeballs and small Magma Cubes for froglight in the Frog's color, set by its biome"
+		},
+		{
+			"type": "patchouli:text",
+			"flag": "tip_on_loading_tips:lead_animals_to_move_them_easily",
+			"title": "Vanilla",
+			"text": "Leads let you walk animals and tie them to fences"
+		},
+		{
+			"type": "patchouli:text",
+			"flag": "tip_on_loading_tips:name_tags_prevent_mobs_from_despawning",
+			"title": "Vanilla",
+			"text": "Name tags prevent mobs from despawning"
+		},
+		{
+			"type": "patchouli:text",
+			"flag": "tip_on_loading_tips:saddles_let_you_ride_horses_and_pigs",
+			"title": "Vanilla",
+			"text": "Saddle a horse, pig or lava-walking Strider to ride it; steer pigs with a carrot on a stick, Striders with a warped fungus on one"
+		},
+		{
+			"type": "patchouli:text",
+			"flag": "tip_on_loading_tips:horse_armor_protects_your_mount",
+			"title": "Vanilla",
+			"text": "Horse armor protects your mount"
+		},
+		{
+			"type": "patchouli:text",
+			"flag": "tip_on_loading_tips:llamas_can_carry_chests_for_storage",
+			"title": "Vanilla",
+			"text": "Llamas can carry chests for storage"
+		},
+		{
+			"type": "patchouli:text",
+			"flag": "tip_on_loading_tips:mules_are_a_cross_between_horses_and_donkeys",
+			"title": "Vanilla",
+			"text": "Mules are a cross between horses and donkeys"
+		},
+		{
+			"type": "patchouli:text",
+			"flag": "tip_on_loading_tips:snow_golems_leave_a_trail_of_snow",
+			"title": "Vanilla",
+			"text": "Snow Golems leave snow trails and throw snowballs; shear off the pumpkin to see their face"
+		},
+		{
+			"type": "patchouli:text",
+			"flag": "tip_on_loading_tips:sugar_speeds_up_baby_horses",
+			"title": "Vanilla",
+			"text": "Feed baby horses sugar, wheat, apples or hay to make them grow faster"
+		},
+		{
+			"type": "patchouli:text",
+			"flag": "tip_on_loading_tips:raw_fish_heals_injured_cats",
+			"title": "Vanilla",
+			"text": "Raw fish heals injured cats"
+		},
+		{
+			"type": "patchouli:text",
+			"flag": "tip_on_loading_tips:allay_mobs_will_collect_items_for_you_if_you",
+			"title": "Vanilla",
+			"text": "Allays fetch items matching the one you give them, and one dancing to a jukebox duplicates when given an amethyst shard"
+		},
+		{
+			"type": "patchouli:text",
+			"flag": "tip_on_loading_tips:foxes_will_pick_up_and_use_any_item_you_drop",
+			"title": "Vanilla",
+			"text": "Foxes pick up and use dropped items, so a Fox holding a Fire Aspect sword can set you alight"
+		},
+		{
+			"type": "patchouli:text",
+			"flag": "tip_on_loading_tips:polar_bears_are_peaceful_unless_you_get_near",
+			"title": "Vanilla",
+			"text": "Polar Bears are peaceful unless you get near their cubs"
+		},
+		{
+			"type": "patchouli:text",
+			"flag": "tip_on_loading_tips:pandas_have_different_personalities_based_on",
+			"title": "Vanilla",
+			"text": "Pandas have personalities set by their genes, and a sneezing baby Panda can drop slimeballs"
+		},
+		{
+			"type": "patchouli:text",
+			"flag": "tip_on_loading_tips:parrots_mimic_the_sounds_of_nearby_hostile_mobs",
+			"title": "Vanilla",
+			"text": "Parrots imitate nearby hostile mobs, and cookies poison them"
+		},
+		{
+			"type": "patchouli:text",
+			"flag": "tip_on_loading_tips:scutes_are_dropped_when_baby_turtles_grow_into",
+			"title": "Vanilla",
+			"text": "Scutes are dropped when baby Turtles grow into adults"
+		},
+		{
+			"type": "patchouli:text",
+			"flag": "tip_on_loading_tips:babymobs_now_have_unique_models_instead_of",
+			"title": "Vanilla",
+			"text": "Baby mobs have their own models instead of being shrunken adults"
+		}
+	]
+}

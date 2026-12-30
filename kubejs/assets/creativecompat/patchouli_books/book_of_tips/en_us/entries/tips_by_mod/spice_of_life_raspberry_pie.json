@@ -1,0 +1,26 @@
+{
+	"name": "SoL: Raspberry Pie",
+	"icon": "minecraft:sweet_berries",
+	"category": "creativecompat:tips_by_mod",
+	"sortnum": 1,
+	"read_by_default": true,
+	"flag": "|tip_on_solraspberrypie:eat_many_different_foods_to_gain_hearts,tip_on_solraspberrypie:the_food_dictionary_lists_the_foods_you",
+	"pages": [
+		{
+			"type": "patchouli:empty",
+			"flag": "!mod:patchouli"
+		},
+		{
+			"type": "patchouli:text",
+			"flag": "tip_on_solraspberrypie:eat_many_different_foods_to_gain_hearts",
+			"title": "Cooking and Food",
+			"text": "Eat many different foods to gain hearts, bonuses and effects you choose in the Diet Log"
+		},
+		{
+			"type": "patchouli:text",
+			"flag": "tip_on_solraspberrypie:the_food_dictionary_lists_the_foods_you",
+			"title": "Cooking and Food",
+			"text": "The Food Dictionary lists the foods you haven't tried yet; craft it from a book and a carrot"
+		}
+	]
+}

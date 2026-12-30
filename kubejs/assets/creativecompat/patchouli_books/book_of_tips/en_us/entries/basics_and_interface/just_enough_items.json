@@ -1,0 +1,26 @@
+{
+	"name": "Just Enough Items",
+	"icon": "minecraft:crafting_table",
+	"category": "creativecompat:basics_and_interface",
+	"sortnum": 1,
+	"read_by_default": true,
+	"flag": "|tip_on_creativetips:jei_search_prefixes,tip_on_creativetips:jei_search_combined",
+	"pages": [
+		{
+			"type": "patchouli:empty",
+			"flag": "!mod:patchouli"
+		},
+		{
+			"type": "patchouli:text",
+			"flag": "tip_on_creativetips:jei_search_prefixes",
+			"title": "Just Enough Items",
+			"text": "In the JEI search, @ finds a mod, # tooltip text, $ a tag and ^ a color, as in @create, $logs or ^red"
+		},
+		{
+			"type": "patchouli:text",
+			"flag": "tip_on_creativetips:jei_search_combined",
+			"title": "Just Enough Items",
+			"text": "Search words in JEI add up: @create ^red shows red Create items, and a minus leaves items out, as in ^red -@create"
+		}
+	]
+}

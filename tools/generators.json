@@ -41,6 +41,7 @@
 		"  hand workflows run with --check first: gen_can_types.py (rewrites item_dict.js and the can tables; its outRoot entry",
 		"    is in the top-level handRun list, which /cdevgen does not read),",
 		"    gen_cfb_racks.py (Cooking for Blockheads wood racks and fridge fill, Creative Delight's Cooking for Blockheads compartment; jar rebuild)",
+		"    gen_tip_book.py (the Book of Tips' pages, run after any loading tip edit; F3+T applies them)",
 		"  checks that print and write nothing: effect_audit, shield_check, check_moobloom_data, check_worldgen_json,",
 		"    crop_growth_coverage, wthit_icon_audit, structure_biome_coverage, leaf_path_scan, changelog_lint",
 		"  libraries and tests: pack_paths (shared paths, item_dict parser, lenient json, jar locator), lang_index, gen_out,",

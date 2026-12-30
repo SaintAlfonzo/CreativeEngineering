@@ -1,0 +1,183 @@
+// SPDX-License-Identifier: GPL-3.0-only
+package com.SaintAlfonzo.serverlauncher;
+
+import java.io.BufferedReader;
+import java.io.IOException;
+import java.io.InputStreamReader;
+import java.io.OutputStream;
+import java.nio.charset.Charset;
+import java.nio.charset.StandardCharsets;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.nio.file.attribute.FileTime;
+import java.time.Duration;
+import java.util.List;
+import java.util.concurrent.TimeUnit;
+import java.util.regex.Pattern;
+import java.util.stream.Stream;
+
+/** One run of the game: its console, and what can be told from outside about how it is doing. */
+final class Game {
+	private static final Pattern READY = Pattern.compile("Done \\([\\d.,]+s\\)! For help");
+	private static final Duration LINGER = Duration.ofSeconds(60);
+
+	private final Path server;
+	private final Process process;
+	private final long started = System.nanoTime();
+	private final FileTime startedAt = FileTime.fromMillis(System.currentTimeMillis() - 1000);
+	private volatile long readyAt;
+	private volatile long endingAt;        // saved or crashed: only the program itself still has to end
+	private volatile boolean stoppedByCommand, crashLine, someoneJoined;
+	private volatile long answeredAt;
+	private boolean stopRequested, killed;
+	private Thread reader;
+
+	Game(Path server, List<String> command) throws IOException {
+		this.server = server;
+		process = new ProcessBuilder(command).directory(server.toFile()).redirectErrorStream(true).start();
+		reader = new Thread(this::read, "game output");
+		reader.setDaemon(true);
+		reader.start();
+	}
+
+	private void read() {
+		try (BufferedReader in = new BufferedReader(new InputStreamReader(process.getInputStream(), Charset.defaultCharset()))) {
+			for (String line; (line = in.readLine()) != null;) {
+				System.out.println(line);
+				// Chat is logged as "<name> text": players must not be able to fake these lines.
+				if (line.contains("]: <") || line.contains("] <")) continue;
+				if (readyAt == 0 && READY.matcher(line).find()) readyAt = System.nanoTime();
+				if (line.contains("Stopping the server")) stoppedByCommand = true;
+				if (line.contains("This crash report has been saved to")) crashLine = true;
+				if (line.contains("joined the game")) someoneJoined = true;
+				if (line.contains("players online")) answeredAt = System.nanoTime();
+				if (endingAt == 0 && (crashLine || line.contains("All dimensions are saved"))) endingAt = System.nanoTime();
+			}
+		} catch (IOException ignored) {
+			// the game ended
+		}
+	}
+
+	void command(String line) {
+		try {
+			OutputStream out = process.getOutputStream();
+			synchronized (this) {
+				out.write((line + "\n").getBytes(StandardCharsets.UTF_8));
+				out.flush();
+			}
+		} catch (IOException ignored) {
+			// ended meanwhile; the main loop sees that
+		}
+	}
+
+	boolean running() {
+		// After a crash or a finished save some mods keep the program alive for good.
+		if (process.isAlive() && endingAt != 0 && since(endingAt).compareTo(LINGER) > 0) kill("it has finished but does not end");
+		return process.isAlive();
+	}
+
+	boolean ready() {
+		return readyAt != 0;
+	}
+
+	Duration uptime() {
+		return since(started);
+	}
+
+	Duration readyFor() {
+		return readyAt == 0 ? Duration.ZERO : since(readyAt);
+	}
+
+	boolean answeredSince(long nanos) {
+		return answeredAt != 0 && answeredAt - nanos > 0;
+	}
+
+	boolean someoneJoined() {
+		return someoneJoined;
+	}
+
+	/** Creative Common touches updater/heartbeat every few seconds from the game's main thread. */
+	boolean hanging(Duration limit) {
+		if (readyAt == 0 || stopRequested) return false;
+		try {
+			FileTime beat = Files.getLastModifiedTime(server.resolve("updater/heartbeat"));
+			return beat.compareTo(startedAt) > 0 && System.currentTimeMillis() - beat.toMillis() > limit.toMillis();
+		} catch (IOException e) {
+			return false;
+		}
+	}
+
+	/** Asks the game to stop and waits; true when it saved and ended by itself. */
+	boolean stop(Duration timeout) {
+		stopRequested = true;
+		command("stop");
+		long asked = System.nanoTime();
+		while (running() && since(asked).compareTo(timeout) < 0) pause(200);
+		if (process.isAlive()) kill("it did not stop in " + Settings.words(timeout));
+		finish();
+		return endingAt != 0 && !crashed() || !killed && !crashed();
+	}
+
+	void kill(String why) {
+		killed = true;
+		Launcher.log("ending the game: " + why);
+		threadDump();
+		process.descendants().forEach(ProcessHandle::destroyForcibly);
+		process.destroyForcibly();
+		try {
+			process.waitFor(30, TimeUnit.SECONDS);
+		} catch (InterruptedException e) {
+			Thread.currentThread().interrupt();
+		}
+	}
+
+	private void threadDump() {
+		try {
+			Path file = server.resolve("updater/threads_" + Launcher.stamp() + ".txt");
+			Process p = new ProcessBuilder(Path.of(System.getProperty("java.home"), "bin", "jcmd").toString(),
+					Long.toString(process.pid()), "Thread.print").redirectErrorStream(true).redirectOutput(file.toFile()).start();
+			if (!p.waitFor(20, TimeUnit.SECONDS)) p.destroyForcibly();
+		} catch (IOException e) {
+			Launcher.log("no thread dump: " + e.getMessage());
+		} catch (InterruptedException e) {
+			Thread.currentThread().interrupt();
+		}
+	}
+
+	/** After the end: did it crash? The exit code alone does not say, 1.19.2 ends a crash in the tick loop with 0. */
+	boolean crashed() {
+		finish();
+		if (crashLine || newCrashReport()) return true;
+		if (stopRequested) return false;
+		return killed || !stoppedByCommand || process.exitValue() != 0;
+	}
+
+	private void finish() {
+		try {
+			reader.join(5000);
+		} catch (InterruptedException e) {
+			Thread.currentThread().interrupt();
+		}
+	}
+
+	private boolean newCrashReport() {
+		try (Stream<Path> files = Files.list(server.resolve("crash-reports"))) {
+			for (Path f : files.toList()) if (Files.getLastModifiedTime(f).compareTo(startedAt) > 0) return true;
+		} catch (IOException ignored) {
+			// no such folder: no reports
+		}
+		return false;
+	}
+
+	static Duration since(long nanos) {
+		return Duration.ofNanos(System.nanoTime() - nanos);
+	}
+
+	static void pause(long millis) {
+		try {
+			Thread.sleep(millis);
+		} catch (InterruptedException e) {
+			Thread.currentThread().interrupt();
+		}
+	}
+}

@@ -1,0 +1,20 @@
+{
+	"name": "Creative Compat",
+	"icon": "minecraft:chain",
+	"category": "creativecompat:storage_jars_and_labels",
+	"sortnum": 1,
+	"read_by_default": true,
+	"flag": "tip_on_creativecompat:mix_treats_of_one_family_in_a_jar_such_as",
+	"pages": [
+		{
+			"type": "patchouli:empty",
+			"flag": "!mod:patchouli"
+		},
+		{
+			"type": "patchouli:text",
+			"flag": "tip_on_creativecompat:mix_treats_of_one_family_in_a_jar_such_as",
+			"title": "Creative Compat",
+			"text": "Mix treats of one family in a jar, such as cookies, candies or berries; the top one comes out first"
+		}
+	]
+}

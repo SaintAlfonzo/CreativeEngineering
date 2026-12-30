@@ -60,8 +60,8 @@ def pack_tips(pack):
 	return out
 
 
-def effective(all_files):
-	"""The loader's rules (LoadingTips.apply): priority, then file id; override replaces, adds, removes."""
+def effective_tips(all_files):
+	"""The loader's rules (TipFiles.read): priority, then file id; override replaces, adds, removes. id -> tip object."""
 	out = {}
 	for _, fid, data, tips in sorted(all_files, key=lambda f: (f[2].get("priority", 0), f[1])):
 		if data.get("replace"):
@@ -70,19 +70,23 @@ def effective(all_files):
 		if override:
 			for rid in data.get("remove", []):
 				out.pop(rid, None)
-		for tid, text, _ in tips:
+		for (tid, text, _), raw in zip(tips, data.get("tips", [])):
 			if text.strip() and (override or tid not in out):
-				out[tid] = text.strip()
+				out[tid] = {**(raw if isinstance(raw, dict) else {}), "id": tid, "text": text.strip()}
 	return out
 
 
-def main():
+def load_packs():
+	"""[(folder, description, files)] of every shipped tip pack, in the order of the list."""
 	packs = [(p, json.loads((p / "pack.mcmeta").read_text(encoding="utf-8"))["pack"]["description"])
 			 for p in sorted(PACKS.iterdir()) if (p / "pack.mcmeta").is_file()]
-	packs += [*jar_packs(), PACK_HELD]
-	loaded = [(pack, desc, pack_tips(pack)) for pack, desc in packs]
+	return [(pack, desc, pack_tips(pack)) for pack, desc in [*packs, *jar_packs(), PACK_HELD]]
+
+
+def main():
+	loaded = load_packs()
 	all_files = [f for _, _, files in loaded for f in files]
-	final = effective(all_files)
+	final = effective_tips(all_files)
 	replaced, removed = {}, {}
 	for _, fid, data, tips in all_files:
 		if data.get("override"):
@@ -135,7 +139,7 @@ def main():
 	lines += ["| Pack | Folder | Tips in file |", "|---|---|---|", *summary, ""]
 	lines += body
 	OUT.write_text("\n".join(lines).rstrip("\n") + "\n", encoding="utf-8")
-	print(f"wrote {OUT.relative_to(ROOT)}: {len(packs)} packs, {len(final)} effective tips")
+	print(f"wrote {OUT.relative_to(ROOT)}: {len(loaded)} packs, {len(final)} effective tips")
 
 
 if __name__ == "__main__":

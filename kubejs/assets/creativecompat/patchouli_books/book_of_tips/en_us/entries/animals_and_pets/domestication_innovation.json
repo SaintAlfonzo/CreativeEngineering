@@ -1,0 +1,50 @@
+{
+	"name": "Domestication Innovation",
+	"icon": "minecraft:bone",
+	"category": "creativecompat:animals_and_pets",
+	"sortnum": 1,
+	"read_by_default": true,
+	"flag": "|tip_on_creativecompat:pet_modes,tip_on_creativecompat:give_your_pet_a_pet_bed_if_it_dies_it_comes,tip_on_creativecompat:use_a_deed_of_ownership_on_your_pet_then_let,tip_on_creativecompat:hook_a_mob_with_a_feather_on_a_stick_and,tip_on_creativecompat:a_rotten_apple_turns_a_horse_into_a_zombie,tip_on_creativecompat:lost_a_pet_or_its_bed_place_wear_or_hold_a",
+	"pages": [
+		{
+			"type": "patchouli:empty",
+			"flag": "!mod:patchouli"
+		},
+		{
+			"type": "patchouli:text",
+			"flag": "tip_on_creativecompat:pet_modes",
+			"title": "Domestication Innovation",
+			"text": "Right-click your pet with an empty hand to make it stay or follow; once it has slept in a pet bed it can also wander and guard"
+		},
+		{
+			"type": "patchouli:text",
+			"flag": "tip_on_creativecompat:give_your_pet_a_pet_bed_if_it_dies_it_comes",
+			"title": "Domestication Innovation",
+			"text": "Give your pet a pet bed: if it dies, it comes back there the next morning"
+		},
+		{
+			"type": "patchouli:text",
+			"flag": "tip_on_creativecompat:use_a_deed_of_ownership_on_your_pet_then_let",
+			"title": "Domestication Innovation",
+			"text": "Use a deed of ownership on your pet, then let another player use it on the pet to make it theirs"
+		},
+		{
+			"type": "patchouli:text",
+			"flag": "tip_on_creativecompat:hook_a_mob_with_a_feather_on_a_stick_and",
+			"title": "Domestication Innovation",
+			"text": "Hook a mob with a feather on a stick and your cats nearby attack it, stronger and tougher for 10 seconds"
+		},
+		{
+			"type": "patchouli:text",
+			"flag": "tip_on_creativecompat:a_rotten_apple_turns_a_horse_into_a_zombie",
+			"title": "Domestication Innovation",
+			"text": "A rotten apple turns a horse into a zombie horse, and a sinister carrot turns that into a skeleton horse"
+		},
+		{
+			"type": "patchouli:text",
+			"flag": "tip_on_creativecompat:lost_a_pet_or_its_bed_place_wear_or_hold_a",
+			"title": "Domestication Innovation",
+			"text": "Lost a pet, or its bed? Place, wear or hold a wayward lantern and it finds its way back to you"
+		}
+	]
+}

@@ -1,0 +1,50 @@
+{
+	"name": "Supplementaries",
+	"icon": "minecraft:lantern",
+	"category": "creativecompat:storage_jars_and_labels",
+	"sortnum": 1,
+	"read_by_default": true,
+	"flag": "|tip_on_creativecompat:wrap_items_in_a_present_with_a_note_only_the,tip_on_creativecompat:sacks_keep_their_contents_when_picked_up_but,tip_on_creativecompat:rename_a_key_to_set_its_code_then_lock_safes,tip_on_creativecompat:a_faucet_empties_the_cauldron_jar_tank_hive,tip_on_creativecompat:a_faucet_on_a_water_source_or_a_waterlogged,tip_on_creativecompat:jar_capacity",
+	"pages": [
+		{
+			"type": "patchouli:empty",
+			"flag": "!mod:patchouli"
+		},
+		{
+			"type": "patchouli:text",
+			"flag": "tip_on_creativecompat:wrap_items_in_a_present_with_a_note_only_the",
+			"title": "Supplementaries",
+			"text": "Wrap items in a present with a note; only the named player can open it"
+		},
+		{
+			"type": "patchouli:text",
+			"flag": "tip_on_creativecompat:sacks_keep_their_contents_when_picked_up_but",
+			"title": "Supplementaries",
+			"text": "Sacks keep their contents when picked up, but carrying more than three filled ones slows you down"
+		},
+		{
+			"type": "patchouli:text",
+			"flag": "tip_on_creativecompat:rename_a_key_to_set_its_code_then_lock_safes",
+			"title": "Supplementaries",
+			"text": "Rename a key to set its code, then lock safes and netherite doors with it"
+		},
+		{
+			"type": "patchouli:text",
+			"flag": "tip_on_creativecompat:a_faucet_empties_the_cauldron_jar_tank_hive",
+			"title": "Supplementaries",
+			"text": "A faucet empties the cauldron, jar, tank, hive or chest behind it into what is below; open it by hand or with redstone"
+		},
+		{
+			"type": "patchouli:text",
+			"flag": "tip_on_creativecompat:a_faucet_on_a_water_source_or_a_waterlogged",
+			"title": "Supplementaries",
+			"text": "A faucet on a water source or a waterlogged block never runs dry"
+		},
+		{
+			"type": "patchouli:text",
+			"flag": "tip_on_creativecompat:jar_capacity",
+			"title": "Supplementaries",
+			"text": "A jar holds 12 bottles of a fluid, 12 treats or 36 of a dust, and keeps them when you break it"
+		}
+	]
+}

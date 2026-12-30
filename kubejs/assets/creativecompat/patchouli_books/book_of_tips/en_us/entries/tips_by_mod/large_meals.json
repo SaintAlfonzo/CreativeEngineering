@@ -1,0 +1,20 @@
+{
+	"name": "Large Meals",
+	"icon": "minecraft:cake",
+	"category": "creativecompat:tips_by_mod",
+	"sortnum": 1,
+	"read_by_default": true,
+	"flag": "tip_on_creativedelight:kill_sheep_with_a_knife_for_a_chance_at_a",
+	"pages": [
+		{
+			"type": "patchouli:empty",
+			"flag": "!mod:patchouli"
+		},
+		{
+			"type": "patchouli:text",
+			"flag": "tip_on_creativedelight:kill_sheep_with_a_knife_for_a_chance_at_a",
+			"title": "Cooking and Food",
+			"text": "Kill sheep with a knife for a chance at a rack of mutton; Looting helps, fire cooks it"
+		}
+	]
+}

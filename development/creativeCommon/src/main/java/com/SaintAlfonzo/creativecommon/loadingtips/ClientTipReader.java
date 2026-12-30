@@ -52,6 +52,11 @@ public final class ClientTipReader implements Tip.Reader {
 		}
 	}
 
+	/** This player, for the Book of Tips (Creative Compat), which hides the same tips as the loading screens. */
+	public static Tip.Reader get() {
+		return INSTANCE;
+	}
+
 	private static Path file() {
 		return FMLPaths.GAMEDIR.get().resolve(STATE);
 	}

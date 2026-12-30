@@ -1,0 +1,20 @@
+{
+	"name": "Farming for Blockheads",
+	"icon": "minecraft:wheat_seeds",
+	"category": "creativecompat:villages_and_trading",
+	"sortnum": 1,
+	"read_by_default": true,
+	"flag": "tip_on_creativedelight:fill_a_shipping_bin_with_crops_to_sell_them",
+	"pages": [
+		{
+			"type": "patchouli:empty",
+			"flag": "!mod:patchouli"
+		},
+		{
+			"type": "patchouli:text",
+			"flag": "tip_on_creativedelight:fill_a_shipping_bin_with_crops_to_sell_them",
+			"title": "Farming for Blockheads",
+			"text": "Fill a shipping bin with crops to sell them for emeralds; a courier or a balloon picks up each full load"
+		}
+	]
+}

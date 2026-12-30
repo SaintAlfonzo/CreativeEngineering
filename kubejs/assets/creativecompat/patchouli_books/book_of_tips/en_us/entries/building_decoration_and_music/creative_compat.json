@@ -1,0 +1,32 @@
+{
+	"name": "Creative Compat",
+	"icon": "minecraft:chain",
+	"category": "creativecompat:building_decoration_and_music",
+	"sortnum": 1,
+	"read_by_default": true,
+	"flag": "|tip_on_creativecompat:dye_item_frames_quivers_books_lunchboxes_and,tip_on_creativecompat:right_click_a_belt_sail_seat_toolbox_fridge,tip_on_creativecompat:blow_air_through_a_wet_sponge_next_to_soap",
+	"pages": [
+		{
+			"type": "patchouli:empty",
+			"flag": "!mod:patchouli"
+		},
+		{
+			"type": "patchouli:text",
+			"flag": "tip_on_creativecompat:dye_item_frames_quivers_books_lunchboxes_and",
+			"title": "Creative Compat",
+			"text": "Dye item frames, quivers, books, lunchboxes and goggles any color in the crafting grid, mixing dyes as for leather"
+		},
+		{
+			"type": "patchouli:text",
+			"flag": "tip_on_creativecompat:right_click_a_belt_sail_seat_toolbox_fridge",
+			"title": "Creative Compat",
+			"text": "Right-click a belt, sail, seat, toolbox, fridge, kitchen counter or smokestack with a dye to color it in place"
+		},
+		{
+			"type": "patchouli:text",
+			"flag": "tip_on_creativecompat:blow_air_through_a_wet_sponge_next_to_soap",
+			"title": "Creative Compat",
+			"text": "Blow air through a wet sponge next to soap with a bellows or fan to wash dye off items and blocks"
+		}
+	]
+}

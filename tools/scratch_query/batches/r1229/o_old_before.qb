@@ -1,6 +1,6 @@
 # SPDX-License-Identifier: GPL-3.0-only
 # 1.4.0 leftovers, step 8 (2026-12-29): the BEFORE boot of the old world: Lightman's Currency blocks and traders of the 84 cut
-# ids, the old Mulberry Bread and its can. Old jars (jar_archive/pre_3c/) and the scripts and configs of commit 0cdd02ed5, put into the
+# ids, the old Mulberry Bread and its can, the eight bread cans of step 5d. Old jars (jar_archive/pre_3c/) and the scripts and configs of commit 0cdd02ed5, put into the
 # throwaway server by wood_prep.sh; the live tree is only read. A new world.
 # World group A (superflat, ground y -61), area x 332000 to 332047, z 31000 to 31031. Saved world: perf/runs/r1229/old_world. No row has run.
 
@@ -15,8 +15,37 @@
 @@prep difficulty=normal spawn-monsters=false spawn-animals=false spawn-npcs=true
 @@prep run bash "$INST/feature_writeup/todo/build_1_4_0/tests_draft/wood_prep.sh" before
 @@jars creativecommon creativedelight creativedevtools
-@@sources feature_writeup/todo/leftovers_1_4_0/step5b_results.md feature_writeup/todo/leftovers_1_4_0/step4a_results.md
+@@sources feature_writeup/todo/leftovers_1_4_0/step5b_results.md feature_writeup/todo/leftovers_1_4_0/step4a_results.md feature_writeup/todo/leftovers_1_4_0/step5d_results.md
 @@code development/creativeCommon/src/main/resources/data/creativecommon/swaps development/creativeDelight/src/main/resources/data/creativedelight/swaps development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/swap
+
+## SWP-39 | Old world, before: the eight bread cans in a chest, one opened, one in an item frame
+@group A
+@commands a chest and an item frame filled with the old ids, read once; SWP-37 after it saves the world
+@pass every old can stands with its count; the opened one has 2 servings
+@fails an unknown id: the jars of pre_3c are not in srv/mods (the prep did not run)
+@from feature_writeup/todo/leftovers_1_4_0/step5d_results.md test Old cans
+@absent creativedelight:canned_banana_bread creativedelight:canned_cantaloupe_bread creativedelight:canned_cauliflower_bread creativedelight:canned_cornbread creativedelight:canned_garlic_bread creativedelight:canned_honey_bread creativedelight:canned_sourdough_bread creativedelight:canned_nether_wart_sourdough
+pace 0.4
+> forceload add 332000 31000 332047 31031
+sleep 3
+> setblock 332011 -60 31016 minecraft:chest{Items:[{Slot:0b,id:"creativedelight:canned_banana_bread",Count:1b},{Slot:1b,id:"creativedelight:canned_cantaloupe_bread",Count:2b},{Slot:2b,id:"creativedelight:canned_cauliflower_bread",Count:3b},{Slot:3b,id:"creativedelight:canned_cornbread",Count:4b},{Slot:4b,id:"creativedelight:canned_garlic_bread",Count:5b},{Slot:5b,id:"creativedelight:canned_honey_bread",Count:6b},{Slot:6b,id:"creativedelight:canned_sourdough_bread",Count:7b},{Slot:7b,id:"creativedelight:canned_nether_wart_sourdough",Count:8b},{Slot:8b,id:"creativedelight:canned_honey_bread",Count:1b,tag:{CanServings:2}}]}
+> setblock 332015 -60 31016 minecraft:smooth_stone
+> summon minecraft:item_frame 332015 -59 31016 {Tags:["swp39"],Facing:1b,Fixed:1b,Item:{id:"creativedelight:canned_garlic_bread",Count:1b}}
+sleep 2
+> cdevtest inv 332011 -60 31016
+expect verb=inv slot=0 item="?creativedelight:canned_banana_bread(\{[^}]*\})?\*1\b
+expect verb=inv slot=1 item="?creativedelight:canned_cantaloupe_bread(\{[^}]*\})?\*2\b
+expect verb=inv slot=2 item="?creativedelight:canned_cauliflower_bread(\{[^}]*\})?\*3\b
+expect verb=inv slot=3 item="?creativedelight:canned_cornbread(\{[^}]*\})?\*4\b
+expect verb=inv slot=4 item="?creativedelight:canned_garlic_bread(\{[^}]*\})?\*5\b
+expect verb=inv slot=5 item="?creativedelight:canned_honey_bread(\{[^}]*\})?\*6\b
+expect verb=inv slot=6 item="?creativedelight:canned_sourdough_bread(\{[^}]*\})?\*7\b
+expect verb=inv slot=7 item="?creativedelight:canned_nether_wart_sourdough(\{[^}]*\})?\*8\b
+> data get block 332011 -60 31016 Items[8]
+expect has the following block data: (?=.*creativedelight:canned_honey_bread)(?=.*CanServings: 2\b)
+> data get entity @e[type=minecraft:item_frame,tag=swp39,limit=1] Item
+expect has the following entity data: .*creativedelight:canned_garlic_bread
+reject (\[cdevtest\] .*(done=0|error=|placed=false)|\[(c3|zpwg9c|zeg)\] (error|no player|unknown)|Unknown (item|block|block type|entity|or incomplete command)|Incorrect argument for command|That position is not loaded|No player was found|no such bot|no such item)
 
 ## SWP-37 | Old world, before: ten cut Lightman's blocks, eight of them stocked traders, and a chest with the old bread, its can and an opened can
 @group A

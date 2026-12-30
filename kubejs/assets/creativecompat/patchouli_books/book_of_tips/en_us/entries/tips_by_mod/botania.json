@@ -1,0 +1,32 @@
+{
+	"name": "Botania",
+	"icon": "minecraft:allium",
+	"category": "creativecompat:tips_by_mod",
+	"sortnum": 1,
+	"read_by_default": true,
+	"flag": "|tip_on_creativemagic:a_botania_trinket_case_holds_any_item_like,tip_on_creativemagic:throw_a_vine_ball_at_a_wall_to_cover_it_in,tip_on_creativemagic:minecarts_launched_off_a_spectral_rail",
+	"pages": [
+		{
+			"type": "patchouli:empty",
+			"flag": "!mod:patchouli"
+		},
+		{
+			"type": "patchouli:text",
+			"flag": "tip_on_creativemagic:a_botania_trinket_case_holds_any_item_like",
+			"title": "Tools and Magic",
+			"text": "A Botania trinket case holds any item like a small chest, and lets you swap your worn trinkets quickly"
+		},
+		{
+			"type": "patchouli:text",
+			"flag": "tip_on_creativemagic:throw_a_vine_ball_at_a_wall_to_cover_it_in",
+			"title": "Tools and Magic",
+			"text": "Throw a vine ball at a wall to cover it in climbable vines"
+		},
+		{
+			"type": "patchouli:text",
+			"flag": "tip_on_creativemagic:minecarts_launched_off_a_spectral_rail",
+			"title": "Tools and Magic",
+			"text": "Minecarts launched off a spectral rail float a short way and pass through walls, until they hit dreamwood or a rail"
+		}
+	]
+}

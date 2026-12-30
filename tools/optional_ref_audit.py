@@ -91,6 +91,8 @@ ALLOW = [
 	 "the folder is a data pack that loads only with Rare Ice (mod id rare_ice, namespace rare-ice), which left the pack in 1.4.0"),
 	("development/creativeFrames/src/main/resources/creativeframes/blocks.json",
 	 "the block table (table/FrameTable): plain ids, looked up with ForgeRegistries containsKey; an absent id is skipped"),
+	("development/creativeCompat/src/main/resources/data/creativecompat/patchouli_books/",
+	 "only Patchouli reads the patchouli_books folder, so its book model is always there when the file is read"),
 ]
 # Namespaces that are not mods: tag-only or id-shaped strings in our data.
 NOT_MODS = {

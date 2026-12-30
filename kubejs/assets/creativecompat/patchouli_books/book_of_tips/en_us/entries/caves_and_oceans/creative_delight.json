@@ -1,0 +1,38 @@
+{
+	"name": "Creative Delight",
+	"icon": "minecraft:pumpkin_pie",
+	"category": "creativecompat:caves_and_oceans",
+	"sortnum": 1,
+	"read_by_default": true,
+	"flag": "|tip_on_creativedelight:guardians_drop_a_shell_you_can_cut_into,tip_on_creativedelight:wild_sea_grapes_grow_on_the_floor_of_warm,tip_on_creativedelight:kill_salmon_with_a_knife_for_a_chance_at,tip_on_creativedelight:kill_an_elder_guardian_with_a_knife_to_get_a",
+	"pages": [
+		{
+			"type": "patchouli:empty",
+			"flag": "!mod:patchouli"
+		},
+		{
+			"type": "patchouli:text",
+			"flag": "tip_on_creativedelight:guardians_drop_a_shell_you_can_cut_into",
+			"title": "Creative Delight",
+			"text": "Guardians drop a shell you can cut into fillets; squid drop whole, and a cutting board turns them into calamari and ink"
+		},
+		{
+			"type": "patchouli:text",
+			"flag": "tip_on_creativedelight:wild_sea_grapes_grow_on_the_floor_of_warm",
+			"title": "Creative Delight",
+			"text": "Wild sea grapes grow on the floor of warm and lukewarm oceans"
+		},
+		{
+			"type": "patchouli:text",
+			"flag": "tip_on_creativedelight:kill_salmon_with_a_knife_for_a_chance_at",
+			"title": "Creative Delight",
+			"text": "Kill salmon with a knife for a chance at caviar; cut cod and salmon into slices on a cutting board"
+		},
+		{
+			"type": "patchouli:text",
+			"flag": "tip_on_creativedelight:kill_an_elder_guardian_with_a_knife_to_get_a",
+			"title": "Creative Delight",
+			"text": "Kill an Elder Guardian with a knife to get a slab of its meat and its eye"
+		}
+	]
+}

@@ -1,0 +1,20 @@
+{
+	"name": "Creative Delight",
+	"icon": "minecraft:pumpkin_pie",
+	"category": "creativecompat:building_decoration_and_music",
+	"sortnum": 1,
+	"read_by_default": true,
+	"flag": "tip_on_creativedelight:a_whale_oil_lamp_burns_through_a_full_tank",
+	"pages": [
+		{
+			"type": "patchouli:empty",
+			"flag": "!mod:patchouli"
+		},
+		{
+			"type": "patchouli:text",
+			"flag": "tip_on_creativedelight:a_whale_oil_lamp_burns_through_a_full_tank",
+			"title": "Creative Delight",
+			"text": "A whale oil lamp burns through a full tank in 20 minutes, so refill it with a bottle of whale oil"
+		}
+	]
+}

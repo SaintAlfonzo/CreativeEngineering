@@ -77,3 +77,29 @@ waitlog Saved the game 180
 shell W=$(sed -n s/^level-name=//p server.properties); python3 -I -c "import gzip,sys; b=gzip.open(sys.argv[1]).read(); print(b.count(b'R1229 trader'), b.count(b'quark_azalea'), b.count(b'driftwood')); assert b.count(b'R1229 trader') >= 8 and b'quark_azalea' not in b and b'_driftwood' not in b and b.count(b'minecraft:bread') >= 8" "$W/data/lightmanscurrency_trader_data.dat"
 bootreject (Skipping BlockEntity|Failed to load data for block entity|could not properly load it's custom trader)
 reject (\[cdevtest\] .*(done=0|error=|placed=false)|\[(c3|zpwg9c|zeg)\] (error|no player|unknown)|Unknown (item|block|block type|entity|or incomplete command)|Incorrect argument for command|That position is not loaded|No player was found|no such bot|no such item)
+
+## SWP-40 | Old world, after: all eight bread cans are Canned Bread, the opened one keeps its servings
+@group A
+@commands the chest and the item frame of SWP-39 read in the saved world
+@pass eight stacks of 1 to 8 Canned Bread, the opened can with 2 servings, Canned Bread in the frame
+@fails swaps/cans.json, SwapLists. A count of 0: the swap did not know the id and the item is lost
+@from feature_writeup/todo/leftovers_1_4_0/step5d_results.md test Old cans; the eight ids of the namespace before the split are only tested by tools/test_bread_can.sh
+@needs SWP-39
+pace 0.4
+> forceload add 332000 31000 332047 31031
+sleep 6
+> cdevtest inv 332011 -60 31016
+expect verb=inv slot=0 item="?canned_goods:canned_bread(\{[^}]*\})?\*1\b
+expect verb=inv slot=1 item="?canned_goods:canned_bread(\{[^}]*\})?\*2\b
+expect verb=inv slot=2 item="?canned_goods:canned_bread(\{[^}]*\})?\*3\b
+expect verb=inv slot=3 item="?canned_goods:canned_bread(\{[^}]*\})?\*4\b
+expect verb=inv slot=4 item="?canned_goods:canned_bread(\{[^}]*\})?\*5\b
+expect verb=inv slot=5 item="?canned_goods:canned_bread(\{[^}]*\})?\*6\b
+expect verb=inv slot=6 item="?canned_goods:canned_bread(\{[^}]*\})?\*7\b
+expect verb=inv slot=7 item="?canned_goods:canned_bread(\{[^}]*\})?\*8\b
+> data get block 332011 -60 31016 Items[8]
+expect has the following block data: (?=.*canned_goods:canned_bread)(?=.*CanServings: 2\b)
+> data get entity @e[type=minecraft:item_frame,tag=swp39,limit=1] Item
+expect has the following entity data: .*canned_goods:canned_bread
+> forceload remove 332000 31000 332047 31031
+reject (\[cdevtest\] .*(done=0|error=|placed=false)|\[(c3|zpwg9c|zeg)\] (error|no player|unknown)|Unknown (item|block|block type|entity|or incomplete command)|Incorrect argument for command|That position is not loaded|No player was found|no such bot|no such item)

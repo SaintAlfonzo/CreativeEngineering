@@ -1,0 +1,32 @@
+{
+	"name": "Quark",
+	"icon": "minecraft:redstone",
+	"category": "creativecompat:building_decoration_and_music",
+	"sortnum": 1,
+	"read_by_default": true,
+	"flag": "|tip_on_creativecompat:corundum_clusters_bend_and_tint_beacon_beams,tip_on_creativecompat:mud_brick_lattices_hold_water_without,tip_on_creativecompat:a_trowel_places_a_random_block_from_your",
+	"pages": [
+		{
+			"type": "patchouli:empty",
+			"flag": "!mod:patchouli"
+		},
+		{
+			"type": "patchouli:text",
+			"flag": "tip_on_creativecompat:corundum_clusters_bend_and_tint_beacon_beams",
+			"title": "Quark",
+			"text": "Corundum clusters bend and tint beacon beams; tinted glass dims them"
+		},
+		{
+			"type": "patchouli:text",
+			"flag": "tip_on_creativecompat:mud_brick_lattices_hold_water_without",
+			"title": "Quark",
+			"text": "Mud brick lattices hold water without spilling it"
+		},
+		{
+			"type": "patchouli:text",
+			"flag": "tip_on_creativecompat:a_trowel_places_a_random_block_from_your",
+			"title": "Quark",
+			"text": "A trowel places a random block from your hotbar, good for blending floors, walls and paths"
+		}
+	]
+}

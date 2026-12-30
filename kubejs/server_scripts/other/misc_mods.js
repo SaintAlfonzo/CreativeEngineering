@@ -189,5 +189,15 @@ R.replaceInput({ id: 'yuushya:sprouting_dirt' }, i.oak_leaves, i.t_leaves, e)
 R.replaceInput({ id: 'yuushya:sprouting_dirt' }, i.birch_leaves, i.t_leaves, e)
 R.replaceInput({ id: 'botania:redstone_root' }, i.fern, [i.t_grass_like, i.t_tall_grass_like], e)
 
+// ============================================================
+// Book of Tips (tooltips #29): the loading screen tips as a Patchouli book (tools/gen_tip_book.py)
+// ============================================================
+
+// The book in the middle of an X; with four items the X lacks one end
+if (Platform.isLoaded('patchouli')) {
+	R.shaped(Item.of(i.guide_book, 1, { 'patchouli:book': 'creativecompat:book_of_tips' }), ['L D', ' B ', '  L'],
+		{ L: i.lapis, D: i.diamond, B: i.book }, e, 'book_of_tips')
+}
+
 console.log('misc mods finished')
 })

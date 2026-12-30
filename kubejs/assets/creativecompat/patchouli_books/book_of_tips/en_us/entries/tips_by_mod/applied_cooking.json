@@ -1,0 +1,20 @@
+{
+	"name": "Applied Cooking",
+	"icon": "minecraft:smoker",
+	"category": "creativecompat:tips_by_mod",
+	"sortnum": 1,
+	"read_by_default": true,
+	"flag": "tip_on_creativecompat:an_me_kitchen_station_must_be_linked_to_an",
+	"pages": [
+		{
+			"type": "patchouli:empty",
+			"flag": "!mod:patchouli"
+		},
+		{
+			"type": "patchouli:text",
+			"flag": "tip_on_creativecompat:an_me_kitchen_station_must_be_linked_to_an",
+			"title": "Cooking and Food",
+			"text": "An ME kitchen station must be linked to an ME security terminal to work"
+		}
+	]
+}

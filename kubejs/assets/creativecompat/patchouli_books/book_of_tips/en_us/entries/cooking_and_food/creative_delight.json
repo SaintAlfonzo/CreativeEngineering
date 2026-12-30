@@ -1,0 +1,98 @@
+{
+	"name": "Creative Delight",
+	"icon": "minecraft:pumpkin_pie",
+	"category": "creativecompat:cooking_and_food",
+	"sortnum": 1,
+	"read_by_default": true,
+	"flag": "|tip_on_creativedelight:a_placeable_line_on_a_food_means_it_can_go,tip_on_creativedelight:a_food_takes_up_to_two_flavors_seasonings_or,tip_on_creativedelight:a_can_holds_several_servings_its_tooltip,tip_on_creativedelight:cooking_stations_put_empty_bottles_bowls_and,tip_on_creativedelight:left_click_a_cooking_pot_or_kettle_with_an,tip_on_creativedelight:cooking_pots_kettles_jars_sacks_safes,tip_on_creativedelight:rain_puts_a_campfire_out_unless_coal,tip_on_creativedelight:soul_campfires_keep_burning_in_the_rain,tip_on_creativedelight:inky_cap_dishes_give_weak_stomach_for_a,tip_on_creativedelight:some_foods_taste_so_good_that_you,tip_on_creativedelight:light_a_campfire_with_flint_and_steel_a_fire,tip_on_creativedelight:rest_within_3_blocks_of_a_lit_campfire_to,tip_on_creativedelight:the_brick_oven_needs_a_fire_campfire_lava_or,tip_on_creativedelight:smoothies_ice_cream_and_other_cold_foods",
+	"pages": [
+		{
+			"type": "patchouli:empty",
+			"flag": "!mod:patchouli"
+		},
+		{
+			"type": "patchouli:text",
+			"flag": "tip_on_creativedelight:a_placeable_line_on_a_food_means_it_can_go",
+			"title": "Creative Delight",
+			"text": "A \"Placeable\" line on a food means it can go on a table, a plate or a coaster"
+		},
+		{
+			"type": "patchouli:text",
+			"flag": "tip_on_creativedelight:a_food_takes_up_to_two_flavors_seasonings_or",
+			"title": "Creative Delight",
+			"text": "A food holds one flavor (a seasoning, a sauce or salt) and grilled food three; each adds saturation, and most an effect"
+		},
+		{
+			"type": "patchouli:text",
+			"flag": "tip_on_creativedelight:a_can_holds_several_servings_its_tooltip",
+			"title": "Creative Delight",
+			"text": "A can holds several servings; its tooltip shows how many are left"
+		},
+		{
+			"type": "patchouli:text",
+			"flag": "tip_on_creativedelight:cooking_stations_put_empty_bottles_bowls_and",
+			"title": "Creative Delight",
+			"text": "Cooking stations put empty bottles, bowls and buckets in leftover slots, and cooking pauses while those are full"
+		},
+		{
+			"type": "patchouli:text",
+			"flag": "tip_on_creativedelight:left_click_a_cooking_pot_or_kettle_with_an",
+			"title": "Creative Delight",
+			"text": "Press [$(k:key.attack)] on a cooking pot or kettle with an empty hand to toggle its handle or lid instead of breaking it"
+		},
+		{
+			"type": "patchouli:text",
+			"flag": "tip_on_creativedelight:cooking_pots_kettles_jars_sacks_safes",
+			"title": "Creative Delight",
+			"text": "Cooking pots, kettles, jars, sacks, safes, toolboxes and backpacks keep their contents when broken; kegs keep only the drink"
+		},
+		{
+			"type": "patchouli:text",
+			"flag": "tip_on_creativedelight:rain_puts_a_campfire_out_unless_coal",
+			"title": "Creative Delight",
+			"text": "Rain puts a campfire out unless coal, charcoal, a hay bale or another fuel block is under it; that fuel also sends smoke up high"
+		},
+		{
+			"type": "patchouli:text",
+			"flag": "tip_on_creativedelight:soul_campfires_keep_burning_in_the_rain",
+			"title": "Creative Delight",
+			"text": "Soul campfires keep burning in the rain"
+		},
+		{
+			"type": "patchouli:text",
+			"flag": "tip_on_creativedelight:inky_cap_dishes_give_weak_stomach_for_a",
+			"title": "Creative Delight",
+			"text": "Inky cap dishes give Weak Stomach for a minute: alcohol or a potion then brings Nausea, Poison and Weakness"
+		},
+		{
+			"type": "patchouli:text",
+			"flag": "tip_on_creativedelight:some_foods_taste_so_good_that_you",
+			"title": "Creative Delight",
+			"text": "Some foods taste so good that you accidentally eat the bowl. Be sure to keep extras"
+		},
+		{
+			"type": "patchouli:text",
+			"flag": "tip_on_creativedelight:light_a_campfire_with_flint_and_steel_a_fire",
+			"title": "Creative Delight",
+			"text": "Light a campfire with flint and steel, a fire charge, a burning arrow or a torch; torches fail in the rain"
+		},
+		{
+			"type": "patchouli:text",
+			"flag": "tip_on_creativedelight:rest_within_3_blocks_of_a_lit_campfire_to",
+			"title": "Creative Delight",
+			"text": "Rest within 3 blocks of a lit campfire to get Comfort"
+		},
+		{
+			"type": "patchouli:text",
+			"flag": "tip_on_creativedelight:the_brick_oven_needs_a_fire_campfire_lava_or",
+			"title": "Creative Delight",
+			"text": "The Oven needs a fire, campfire, lava or magma block below it, and most bakes need a tray, tin or pan"
+		},
+		{
+			"type": "patchouli:text",
+			"flag": "tip_on_creativedelight:smoothies_ice_cream_and_other_cold_foods",
+			"title": "Creative Delight",
+			"text": "Smoothies, ice cream and other cold foods less than a minute apart can give you brain freeze"
+		}
+	]
+}

@@ -1,0 +1,26 @@
+{
+	"name": "Creative Delight",
+	"icon": "minecraft:pumpkin_pie",
+	"category": "creativecompat:the_end",
+	"sortnum": 1,
+	"read_by_default": true,
+	"flag": "|tip_on_creativedelight:kill_mobs_with_a_knife_for_extra_drops_ender,tip_on_creativedelight:soul_torches_light_only_soul_campfires_and",
+	"pages": [
+		{
+			"type": "patchouli:empty",
+			"flag": "!mod:patchouli"
+		},
+		{
+			"type": "patchouli:text",
+			"flag": "tip_on_creativedelight:kill_mobs_with_a_knife_for_extra_drops_ender",
+			"title": "Creative Delight",
+			"text": "Kill mobs with a knife for extra drops: Ender Dragon meat and teeth, Shulker meat, bat wings and spider legs"
+		},
+		{
+			"type": "patchouli:text",
+			"flag": "tip_on_creativedelight:soul_torches_light_only_soul_campfires_and",
+			"title": "Creative Delight",
+			"text": "Soul torches light only soul campfires, and in the End no other campfire burns"
+		}
+	]
+}

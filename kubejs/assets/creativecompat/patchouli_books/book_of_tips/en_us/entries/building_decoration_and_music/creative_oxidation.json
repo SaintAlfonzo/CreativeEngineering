@@ -1,0 +1,26 @@
+{
+	"name": "Creative Oxidation",
+	"icon": "minecraft:copper_block",
+	"category": "creativecompat:building_decoration_and_music",
+	"sortnum": 1,
+	"read_by_default": true,
+	"flag": "|tip_on_creativeengineering:a_copper_coating_spray_waxes_copper_and_an,tip_on_creativeengineering:weathered_and_oxidized_copper_cauldrons",
+	"pages": [
+		{
+			"type": "patchouli:empty",
+			"flag": "!mod:patchouli"
+		},
+		{
+			"type": "patchouli:text",
+			"flag": "tip_on_creativeengineering:a_copper_coating_spray_waxes_copper_and_an",
+			"title": "Creative Oxidation",
+			"text": "A copper coating spray waxes copper and an oxidizer spray ages it; hold one in your off hand to treat blocks as you place them"
+		},
+		{
+			"type": "patchouli:text",
+			"flag": "tip_on_creativeengineering:weathered_and_oxidized_copper_cauldrons",
+			"title": "Creative Oxidation",
+			"text": "Weathered and oxidized copper cauldrons leak water and hold less; wax one to stop it"
+		}
+	]
+}

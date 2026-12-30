@@ -465,8 +465,7 @@ reject (\[cdevtest\] .*(done=0|error=|placed=false)|\[(c3|zpwg9c|zeg)\] (error|n
 @family server/end/player
 @commands `[void_air] enabled` written false and reloaded; a bot in the End for 12 s; the same with true
 @pass air 300 while off, under 260 when on again
-@fails VoidAir.on; the reload (`/cdevreload creativeatmosphere` prints its own line)
-@odds whether another End oxygen rule is back depends on Create: Gravity, which step 5d removes, so this row does not look at it
+@fails VoidAir.on; the reload (`/cdevreload elements` prints its own line)
 @from void_air.md VOID-13
 pace 0.4
 > gamerule doMobSpawning false
@@ -475,7 +474,7 @@ sleep 6
 > execute in minecraft:the_end run fill 400 70 400 431 70 431 minecraft:end_stone
 > execute in minecraft:the_end run fill 400 71 400 431 76 431 minecraft:air
 shell python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeatmosphere-common.toml void_air enabled false
-> cdevreload creativeatmosphere
+> cdevreload elements
 sleep 3
 > pbot spawn v13 406.5 71 406.5 minecraft:the_end survival
 waitlog \[starter-kit\] .* kit given to v13 30
@@ -489,7 +488,7 @@ sleep 12
 > cdevtest player v13
 capture OFF verb=player name=v13 .*air=(-?\d+)
 shell python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeatmosphere-common.toml void_air enabled true
-> cdevreload creativeatmosphere
+> cdevreload elements
 sleep 12
 > cdevtest player v13
 capture ON verb=player name=v13 .*air=(-?\d+)

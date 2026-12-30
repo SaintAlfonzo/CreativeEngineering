@@ -108,9 +108,9 @@ public final class LoadingTipsTest {
 		Tip gated = one("'text':'t','config':'x-common:a.b'");
 		check("an unreadable switch shows the tip", gated.shows(r));
 		r.config.put("x-common:a.b", true);
-		check("switch on", gated.shows(r));
+		check("switch on", gated.shows(r) && !gated.switchedOff(r));
 		r.config.put("x-common:a.b", false);
-		check("switch off", !gated.shows(r));
+		check("switch off", !gated.shows(r) && gated.switchedOff(r));
 		r.config.put("x-common:a.b", 0.0);
 		check("a number of 0 is off", !gated.shows(r));
 		r.config.put("x-common:a.b", 3);
@@ -130,6 +130,12 @@ public final class LoadingTipsTest {
 		check("Nether tip after the End only", !nether.shows(r));
 		r.visited.add("minecraft:the_nether");
 		check("Nether tip after", nether.shows(r));
+
+		// the Book of Tips' Disabled tips: only what the switch alone hides
+		Tip both = one("'text':'t','dimension':'minecraft:the_aether','config':'x-common:c'");
+		check("off and not visited is not listed as disabled", !both.switchedOff(r) && !both.shows(r));
+		r.visited.add("minecraft:the_aether");
+		check("off and visited is", both.switchedOff(r));
 
 		Tip value = one("'text':'every {rate} days','values':{'rate':'x-common:rate'},'fallback':'slowly'");
 		same("no config value", "slowly", value.textFor(r));

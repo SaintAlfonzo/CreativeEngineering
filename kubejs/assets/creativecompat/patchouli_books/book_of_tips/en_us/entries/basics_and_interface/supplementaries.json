@@ -1,0 +1,20 @@
+{
+	"name": "Supplementaries",
+	"icon": "minecraft:lantern",
+	"category": "creativecompat:basics_and_interface",
+	"sortnum": 1,
+	"read_by_default": true,
+	"flag": "tip_on_creativecompat:land_on_a_feather_block_to_take_no_fall",
+	"pages": [
+		{
+			"type": "patchouli:empty",
+			"flag": "!mod:patchouli"
+		},
+		{
+			"type": "patchouli:text",
+			"flag": "tip_on_creativecompat:land_on_a_feather_block_to_take_no_fall",
+			"title": "Supplementaries",
+			"text": "Land on a feather block to take no fall damage"
+		}
+	]
+}
