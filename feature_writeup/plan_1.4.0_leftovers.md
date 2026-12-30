@@ -67,6 +67,7 @@ docs; nothing was run. Check each premise again before editing.
 | L44 | `misc-gameplay #20` | Create: Gravity is removed "In 1.4.0": the low gravity rules in Creative Atmosphere stop depending on it, then the jar goes (was LD6). With void air switched off the End has no air rule: accepted | 2026-12-29 | owner, relayed by session "Coordinator" |
 | L45 | same row, the guard patches for Create: Gravity | "delete, fail to start game if create gravity and creative atmosphere are both loaded, leave log note about creative atmosphere implementing and being incompatible with create gravity" | 2026-12-29 | owner, relayed by session "Coordinator" |
 | L46 | `dishes/jams #3`, bread cans (completes L41) | "all but golden, gilded adzuki and sweet roll", read as: Golden, Gilded, Adzuki Bun and Sweet Roll cans stay; Garlic, Cauliflower, Cantaloupe, Banana, Honey, Cornbread, Sourdough and Nether Sourdough cans become Canned Bread. The breads themselves are unchanged | 2026-12-29 | owner, relayed by session "Coordinator" |
+| L47 | loading tips, `interface #46`, `tooltips #29` | "Wait for my notes": no tip changes until the notes in [loading_tips.md](investigations_1.4.0/loading_tips.md) are finished, the 8 wrong tips included; the book is generated again then. The noted potion bucket and loading tooltips: "Later" (was LD7) | 2026-12-29 | owner, relayed by session "Coordinator" |
 
 ## Premise results for the build rows
 
