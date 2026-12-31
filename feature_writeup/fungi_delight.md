@@ -330,7 +330,9 @@ kept as a floor and not placed. Not yet counted in a new world: SQ-FGD-13 reruns
 The rates above are the later ones of `wild-crops #27`; the history in this paragraph used the old ones. In saved worlds
 almost no cave colony stands on stone: the likely cause (not proved in a game) is the colony's light limit while a chunk
 generates, open question L2-D1 of
-[plan_1.4.0_leftovers_2_decisions.md](plan_1.4.0_leftovers_2_decisions.md). Counted by FGD-43.
+[plan_1.4.0_leftovers_2_decisions.md](plan_1.4.0_leftovers_2_decisions.md). Counted by FGD-43 in 12,996 new chunks
+(5,571 with lush caves): cave colonies in 9 chunks (brown and red) and 53 (inky cap and morel), lush cave colonies in 26 and 8; 1,955 chunks with
+a cave carrot patch.
 
 Open values: pairing by color instead of the mean (inky 1/1024, morel 1/2048 singles); swamp morel colonies borrow
 the dark-forest 1/60 (swamps have no FD colony); cave count 8 and 16-block scan are guesses, and `crops_by_biome.md`

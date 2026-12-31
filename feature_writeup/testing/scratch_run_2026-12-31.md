@@ -113,11 +113,14 @@ Reruns of the same day (`a_rerun`, `k_rerun`, `f_rerun`; Creative Delight reinst
 | RC-223, CSW-254, HTD-52 | PASS | - |
 | HTD-53 | PASS | 0 raw level names after `potion.potency.6` to `.9` were added; the fault below is fixed |
 | CMP-98 | PASS | Fog 96, 64, 93, 96, 74 to 128; five long views, each closed at 8 chunks, no distant terrain. The owner's look stays in user_checks |
-| CMP-125 | BATCH-FAULT | Distances pass; the wastes shot came 3 s after arrival, with chunks missing. Now waits 25 s |
-| CSW-252 | BATCH-FAULT | 8 of 9 kinds 0.4; the zombies had pushed the bot out of the arrow's line. They go before the arrow now |
-| CSW-253 | BATCH-FAULT | All 7 kinds 1.0. The frost hit never came: an effect given by command does not cool the body. The hit is given directly now |
-| PTH-31 | open | 8 of 9 web and wire lanes pass; 0 of 3 spiders set off toward the reinforced cobweb. The row now asks each for its target, sight and path |
-| TP-17 | stopped | Twice under 1.5 GB of free memory (client 5 GB and server 4, then 3 GB): both games stopped. Next try 4.5 and 2.6 GB |
+| CMP-125 | PASS | `k_rerun2`: both views closed at 8 chunks, colors as in CMP-98 (`k_rerun` was shot 3 s after arrival, with chunks missing; the row now waits 25 s) |
+| CSW-252 | PASS | `a_rerun2`: 9 kinds 0.4 (before, the zombies had pushed the bot out of the arrow's line) |
+| CSW-253 | PASS | `a_rerun2`: 8 kinds 1.0, frost damage given directly (an effect given by command does not cool the body) |
+| PTH-31 | PASS | `a_rerun2`: every web and wire lane crossed, reinforced cobweb 2 of 3 at the speed of the open lane; its zombie part passed too. 0 of 3 in `a_rerun` was the rig: most spiders do not see the golem under the low ceiling |
+| CMP-113, CMP-114, CMP-115 | PASS | Boot P with 4.5 and 2.6 GB heaps |
+| TP-17 | BATCH-FAULT | Twice stopped under 1.5 GB of free memory (client 5 GB, server 4, then 3). Third time: marker, chronomark and twister open, the looks pass; the metronome was uncharged (opens nothing by design) and the workstation stood one block nearer than the row read |
+| FGD-42, FGD-43 | PASS | 12,996 chunks of a normal world; counts in the [decisions doc](../plan_1.4.0_leftovers_2_decisions.md), L2-D1 |
+| FTW-01 | FAIL | 1 glow berry and 1 glow berry pip in one of three caves: a cave vine under a washed-out piece breaks one tick later. Fixed in Creative Worldgen (`FirstTickWater.onSchedule`), installed 09:20 |
 
 **Product FAIL, fixed (HTD-53).** `CanServingsTooltip.line`
 (`development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/food/CanServingsTooltip.java:52`) builds the level as
