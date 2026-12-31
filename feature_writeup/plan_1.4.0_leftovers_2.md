@@ -122,7 +122,8 @@ CLAUDE.md, the plan (rulings M1 to M33, Order, "Coordinated run") and its decisi
    minutes.
 4. After each step: log the rows with tools/todo.py, commit that step's files by path, push with
    git push origin HEAD:agent_staging, and update the Order table and Running changes. Never stage another session's
-   files. If the push is not a fast-forward, stop pushing and tell me.
+   files. Commit with git commit -- <paths>: the index may hold other sessions' staged changes, which a plain commit
+   would take along. If the push is not a fast-forward, stop pushing and tell me.
 5. Testing (step 7): write rows for everything built. Throwaway servers and clients are authorized, one game JVM at a
    time, following skill scratch-test and its gotchas. Fix each FAIL and rerun until none is left. Keep 8 GB of disk
    free. Looks and choices of mine stay open in feature_writeup/testing/user_checks.md with a screenshot link.
