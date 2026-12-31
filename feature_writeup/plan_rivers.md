@@ -27,6 +27,21 @@ Row: `biomes #35`. Open decisions: [plan_rivers_decisions.md](plan_rivers_decisi
 | RIV-16 | "drop the color from the topo for now, draw high line granularity so steep portions are much darker with obvious contrast between steepnesses" | Section 1; replaces the coloring of RIV-14 | 2026-12-31 | chat 2026-12-31 |
 | RIV-17 | "dont include dark every 20, draw to every 2 blocks with very thin lines and only darken local peaks", "increase resolution if needed" | Section 1. Read as: the tops of hills and ranges are dark, everything else has even thin lines | 2026-12-31 | chat 2026-12-31 |
 | RIV-18 | "try every 3 blocks for the render" | A line every 3 blocks instead of 2 | 2026-12-31 | chat 2026-12-31 |
+| RIV-19 | "id like to use the streams reflowing design for flowing water" | Section 7. A height planned for every column, ordinary spilling over steps, banks and pools. Design from its public docs, changelogs and the paper it names; its jar is not read (section 4). Answers RIV-D2 | 2026-12-31 | chat 2026-12-31 |
+| RIV-20 | "the stream/water mod will ultimately be its own that implements sea level rivers, underground rivers, flowing streams, flowing rivers, elevated static rivers (can still have current, but water blocks not flowing), waterfalls, and lake/pond/spring sources. each of the features i listed should be built on its own in the mod, and look to the other mods for guidance/understanding if needed" | A mod of its own, Creative Streams. Answers RIV-D3 | 2026-12-31 | chat 2026-12-31 |
+| RIV-21 | "rivers and streams will be a multistep process, starting with drawing the sea level rivers, and high lake and pond sources" | Order, step 4 | 2026-12-31 | chat 2026-12-31 |
+| RIV-22 | "moving surface and push. only sea level rivers should be still for now" | Flowing water moves visibly and pushes, on level ground too. Read together with RIV-25: sea level rivers have a still surface and the weakest push | 2026-12-31 | AskUserQuestion 2026-12-31 |
+| RIV-23 | "every tweak to water blocks in this mod should be implemented in their own water block, river or stream water (identical to water in as many ways as possible, always converted to vanilla water on pickup) to avoid integration issues with other mods using water" | Section 7 | 2026-12-31 | AskUserQuestion 2026-12-31 |
+| RIV-24 | "elevated flat rivers with current are ok, but flowing rivers at shallowest curve should be more common w/ the downward carve flowing rivers get" | On nearly level ground a river gets a gentle fall of its own by cutting its bed down along the way; dead level stretches are the exception | 2026-12-31 | AskUserQuestion 2026-12-31 |
+| RIV-25 | "sea level rivers have smallest current, these rivers flow towards spawn when possible. elevated rivers have current based on height and size. lakes have current near their outlet, and ponds have the same to a smaller effect" | Section 7. RIV-15 (north to south) stays for water above sea level | 2026-12-31 | AskUserQuestion 2026-12-31 |
+| RIV-26 | "underground rivers should have strong currents that slow boat travel significantly in 1 direction, these should follow mountain ranges instead of toward spawn, split offs to create enterances and exits to coasts and sea level rivers are common" | Section 7, with RIV-13 | 2026-12-31 | AskUserQuestion 2026-12-31 |
+| RIV-27 | "flowing water should push bobbers, increase bite chance based on speed, and change fish bubble behavior to follow; stardew fishing freezes bobber in place for minigame" | Section 7 | 2026-12-31 | AskUserQuestion 2026-12-31 |
+| RIV-28 | "every water with current, based on current speed, extend to ie waterwheel. mark a note to integrate ie waterwheel as a latergame electricity wheel and update its texture to look more advanced and require more metal" | Create and Immersive Engineering wheels turn by the speed of the current. The later wheel: `engineering-recipes #9` | 2026-12-31 | AskUserQuestion 2026-12-31 |
+| RIV-29 | "pack world, open interface, endless generation made later by cutting and simplifying logic that wont be adapted from the pack world" | Section 7 | 2026-12-31 | AskUserQuestion 2026-12-31 |
+| RIV-30 | "y 95" | Sea level rivers: open valley up to there, tunnel from there up. Replaces y 110 of CNT-23 | 2026-12-31 | AskUserQuestion 2026-12-31 |
+| RIV-31 | "Mixed by terrain" | Valley sides 1 in 4 on open plains, up to 1 in 2 near hills and forest | 2026-12-31 | AskUserQuestion 2026-12-31 |
+| RIV-32 | "give me 20, 30 and 40 k renders, in several different rolls (3x3)" | Section 6; the number itself is RIV-D8 | 2026-12-31 | AskUserQuestion 2026-12-31 |
+| RIV-33 | "Natural hollows, deepened" | High lakes and ponds; section 6 | 2026-12-31 | AskUserQuestion 2026-12-31 |
 
 ## 1. The evaluation area
 
@@ -84,12 +99,14 @@ Read in source on 2026-12-31; all rules, constants and links: [river_mods.md](br
 | Mod | License, versions | What it does | For us |
 |---|---|---|---|
 | **Dynamic Waters** 15.1 | MPL-2.0 (9 files EUPL-1.2, 2 MIT); Forge from 1.20.1 | Fills hollows and sends water downhill on the real terrain, streams merge into rivers 2.5 to 13 blocks wide; lakes in hollows; lowland rivers at the height of the land in flat steps; vanilla water, sealed banks, currents, falls and rapids | Open and works on any terrain. The part that places and seals the water can be ported |
-| **Streams Reflowing** 2.17 | All Rights Reserved; from 1.20.1 | Same idea, planned per 768 blocks; lakes, cascades | Idea only |
+| **Streams Reflowing** 2.17 | All Rights Reserved; from 1.20.1 | Same idea, planned per 768 blocks; lakes, cascades | Design for flowing water (RIV-19), from public sources only |
 | **Streams** 0.4.9 (1.12) and 1.0 beta (26.2) | MIT, Scala | Old: own water blocks with a real slope. New: main rivers at sea level, side streams in steps | Idea only |
 | **FreeTerraForged** | MIT; 1.21.1 | Solves a whole continent at once, no seams | Same unit as our plan; needs its own terrain |
 | **TerraFirmaCraft** | EUPL-1.2 | River network with currents, sea level only | Idea only |
 | **Tectonic 3** | MIT; 1.20.1 and up | Tunnel shapes for underground rivers | Shapes only |
 
+- **The jar of Streams Reflowing stays closed.** Its license gives no permission to decompile it for reuse, and its notice says that will never be given. It also says that ideas are free, and names
+  the paper behind its core: [Plate-Local River Generation](https://arxiv.org/abs/2610.00301). Sources: that paper, the [public docs](https://github.com/nice-john/SR-Public), the changelogs.
 - "Geolithic" streams: no mod of that name was found.
 - **None of those read does this:** streams that leave a river and end elsewhere (water only merges); rivers from coast to coast through lakes; a tunnel that is
   chosen because it costs less than a valley. These three stay our own work.
@@ -111,18 +128,60 @@ Read in source on 2026-12-31; all rules, constants and links: [river_mods.md](br
 
 Water never runs uphill: every arm that leaves a river has to end at the same height or lower. Strengths and numbers come from the trial.
 
+## 6. Trial: sea level rivers, high lakes and ponds
+
+![Nine maps of seed 34](seed_preview/sea_rivers_34_count.png)
+
+One river per 20, 30 or 40 km2 of a landmass (rows), three random rolls (columns); landmasses from 9 km2. Script: `continents_src/sea_rivers.py`, prices in `KN`.
+
+| One per | Rivers | Length | In tunnels | Longest tunnel |
+|---|---:|---:|---:|---:|
+| 20 km2 | 15 | 90 to 101 km | 37 to 46 % | 5.7 to 8.7 km |
+| 30 km2 | 10 | 62 to 76 km | 25 to 40 % | 3.0 to 8.5 km |
+| 40 km2 | 8 | 52 to 56 km | 26 to 40 % | 3.0 to 8.5 km |
+
+- **Route:** coast to coast, or from a sea level lake to a coast (35 %). Low ground costs 1 per block, a cut grows with the square of its depth (about 8 at y 82), a tunnel costs 7 plus 600 per
+  mouth, a strip of 500 blocks along the coast 4 times as much. The ground under the open valleys is at y 73 to 78 at the median, instead of 82; 6 to 8 % of their length is above y 85.
+- **Long tunnels** lie under the northern highland, which is above y 95 almost from coast to coast.
+- **High lakes and ponds** stand in natural hollows from y 110 up. Filled to the brim, one hollow is 3,650 blocks wide, so hollows wider than 600 blocks are filled less high, until they fall into smaller lakes.
+  Kept with 900 blocks between lakes and 650 to a pond: 37 lakes (15 of them wider than 300 blocks) and 36 ponds. The same in all nine maps.
+- Not drawn: side arms, underground branches, everything that flows. Valley sides (RIV-31) are not in the ground yet. Heights are one value per 20 blocks.
+
+## 7. Creative Streams (design)
+
+Mod id `creativestreams`. Each part is built on its own and has its own switch: sea level rivers, underground rivers, flowing streams, flowing rivers, elevated static rivers, waterfalls, sources (lakes, ponds, later springs).
+
+- **Plan first.** The whole network of a landmass is worked out before its first chunk. Heights are fitted from the outlet upward; a side stream takes the height its main stream already has.
+- **Terrain interface:** the planner asks for ground height, coast, biome and mountain ranges. First and only user for now: the clustered world. Endless land comes later with a simplified planner (RIV-29).
+- **Water blocks:** river water and stream water, blocks of the mod. Proposal: the block is ours, but it reports Minecraft's own water as its fluid, so mods that ask for the fluid see plain water, and a
+  bucket or pump takes plain water. To be proven first, with Create, Immersive Engineering and PneumaticCraft pumps.
+- **Holding water in:** a bank one block above the water near every drop, a raised bank on the downhill side of a slope, new sources only where water is closed in on all four sides, a pool under each fall.
+
+| Water | Surface | Current | Direction |
+|---|---|---|---|
+| Flowing stream, flowing river | Moves | By slope, width and depth | Downhill, southward if it can |
+| Elevated static river | Still | By height and size | Lower end |
+| Sea level river | Still | Weakest | Toward spawn when possible |
+| Underground river | Open | Strong: a boat is much slower against it | Along the mountain range |
+| Lake, pond | Still | Near the outlet only; weaker in ponds | Outlet |
+
+- **Water wheels:** Create 0.5.1.i reads the flow direction of the water around a wheel, not its strength (checked in the jar), so the speed needs a change of ours. Immersive Engineering's wheel: not looked at yet.
+- **Fishing:** the current carries the bobber, a faster current means more bites, and the fish trail follows the bobber. Stardew Fishing holds the bobber still during its minigame: to be checked together.
+
 ## Order
 
 | Step | What | Who | Built | Run state | Blocker |
 |---|---|---|---|---|---|
 | 1 | Topographic map tool, evaluation area, rivers today and planned | agent | 2026-12-31 | n/a | |
 | 2 | River mods: rules, licenses, what can be used | agent | 2026-12-31 | n/a | |
-| 3 | First questions; the look of the map | owner | in part | n/a | RIV-D2, RIV-D3 |
-| 4 | Trial of the three kinds in the preview, on the evaluation area, then seeds 34 to 36 | agent | no | n/a | step 3 |
-| 5 | The generator in Creative Worldgen | agent | no | not run | step 4; `biomes #34` |
+| 3 | First questions; the look of the map; design of Creative Streams | owner | 2026-12-31 | n/a | |
+| 4 | Trial in the preview: sea level rivers, high lakes and ponds (section 6) | agent | in part | n/a | RIV-D8 |
+| 5 | Trial: underground branches, then flowing rivers, streams and elevated static rivers, on the evaluation area, then seeds 34 to 36 | agent | no | n/a | step 4 |
+| 6 | Creative Streams: water blocks with current, then each part of section 7 | agent | no | not run | step 5; `biomes #34` |
 
 ## Running changes
 
 - 2026-12-31: plan made. Evaluation area, `tools/topo_map.py`, `noise_rivers.py`, four pictures, measurements of section 3.
 - 2026-12-31: river mods read (section 4, [river_mods.md](briefs/river_mods.md)); questions RIV-D1 to RIV-D7.
 - 2026-12-31: RIV-8 to RIV-15 recorded; maps redrawn at 4,000 x 4,000, steepness shown by the height lines alone (RIV-16); mod behavior side by side (river_mods.md 2a); draft of the network rules (section 5).
+- 2026-12-31: RIV-19 to RIV-33: a mod of its own, Creative Streams (section 7); first trial of sea level rivers, high lakes and ponds, nine maps (section 6); RIV-D8 opened.
