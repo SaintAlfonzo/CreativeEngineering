@@ -3,8 +3,8 @@
 import csv,sys,numpy as np
 S='feature_writeup/seed_preview/'; R=[l.strip().split(',') for l in open(sys.argv[1])]; H=lambda c: [int(c[i:i+2],16) for i in (1,3,5)]
 A=np.array([[.4122214708,.5363325363,.0514459929],[.2119034982,.6806995451,.1073969566],[.0883024619,.2817188376,.6299787005]]); B=np.array([[.2104542553,.7936177850,-.0040720468],[1.9779984951,-2.4285922050,.4505937099],[.0259040371,.7827717662,-.8086757660]])
-def lab(c): c=np.asarray(c)/255.; c=np.where(c<=.04045,c/12.92,((c+.055)/1.055)**2.4); return B@np.cbrt(A@c)
-def rgb(l): c=np.linalg.inv(A)@(np.linalg.inv(B)@l)**3; c=np.where(c<=.0031308,c*12.92,1.055*np.clip(c,1e-9,None)**(1/2.4)-.055); return '#%02x%02x%02x'%tuple(int(round(v)) for v in np.clip(c,0,1)*255)
+def lab(c): c=np.asarray(c)/255.; c=np.where(c<=.04045,c/12.92,((c+.055)/1.055)**2.4); return B.dot(np.cbrt(A.dot(c)))
+def rgb(l): c=np.linalg.inv(A).dot(np.linalg.inv(B).dot(l)**3); c=np.where(c<=.0031308,c*12.92,1.055*np.clip(c,1e-9,None)**(1/2.4)-.055); return '#%02x%02x%02x'%tuple(int(round(v)) for v in np.clip(c,0,1)*255)
 K=list(csv.DictReader(open(S+'map_kinds.csv'))); avg={}
 for k in {r[1] for r in R}-{'','land behind'}: q=[(lab(H(r[3])),max(float(r[4]),.01)) for r in R if r[1]==k]; avg[k]=sum(l*w for l,w in q)/sum(w for _,w in q)
 sea={'warm_ocean':['warm_ocean'],'lukewarm_ocean':['ocean','lukewarm_ocean'],'cold_ocean':['cold_ocean','frozen_ocean']}; C={r[0]:r[3] for r in R}
