@@ -96,6 +96,8 @@ def launch(game, nodebuglog=False, maxage="60m", maxsize="1g", server=None, owns
 	jvm = ["-XX:FlightRecorderOptions=stackdepth=256,repository=" + os.path.join(game, "perf/jfr-repo"),
 		   "-XX:StartFlightRecording=name=ce,settings=%s,disk=true,maxage=%s,maxsize=%s,dumponexit=true,filename=%s"
 		   % (jfc, maxage, maxsize, os.path.join(game, "perf/exit.jfr"))]
+	if os.environ.get("CE_NO_JFR"):  # no flight recording: rules it out as a crash cause (performance-and-server #66)
+		jvm = []
 	extra = []
 	if server:
 		host, _, port = server.rpartition(":")
