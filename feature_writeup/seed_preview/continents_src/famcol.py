@@ -1,7 +1,7 @@
 # SPDX-License-Identifier: GPL-3.0-only
 from heightchart import FAM,color; from families import rgb,SEA      # one color per biome: a subgroup has its shade of the family, its members lie close around it
 import colorsys
-MOVE={'amethyst_rainforest':('Jungle','flower'),'amethyst_canyon':('Jungle','flower'),'badlands':('Terracotta','all'),'snowy_shield':('Snowy','mountain'),'siberian_grove':('Snowy','mountain'),'alpine_grove':('Snowy','mountain'),'snowy_maple_forest':('Snowy','mountain')}
+MOVE={'scarlet_mountains':('Rock','stone'),'emerald_peaks':('Rock','stone'),'amethyst_rainforest':('Jungle','flower'),'amethyst_canyon':('Jungle','flower'),'badlands':('Terracotta','all'),'snowy_shield':('Snowy','mountain'),'siberian_grove':('Snowy','mountain'),'alpine_grove':('Snowy','mountain'),'snowy_maple_forest':('Snowy','mountain')}
 def fams():
 	o=[]
 	for f,c,s in FAM:

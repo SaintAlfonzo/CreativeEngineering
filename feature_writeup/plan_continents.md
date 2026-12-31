@@ -125,6 +125,8 @@ Rows: `biomes #34` to `#36`. Open decisions: [plan_continents_decisions.md](plan
 | CNT-114 | "lets wait in the rivers til the flip" | River rules unchanged in this round; CNT-D37 | 2026-12-31 | chat 2026-12-31 |
 | CNT-115 | "i like all 3, keep these for references in structure building" | Seeds 34, 35, 36 as of round nine (2.26), rivers included, are kept: section 2.27 (closes CNT-D37 with "leave them") | 2026-12-31 | chat 2026-12-31 |
 | CNT-116 | "generate me a grid of 8 new seeds, using a flat painted warm/cold/lukewarm ocean, desert, mesa, jungle, savanna, forest, plains, swamp, mountain, cold, frozen, special distinct color painting at low quality, for quick eval of general biome generation" | Section 2.27, seeds 39 to 46 | 2026-12-31 | chat 2026-12-31 |
+| CNT-117 | "keep crimson and emerald peaks out of volcanic, they should always be drawn as stone" | Scarlet mountains and emerald peaks: family Rock, stone colors on every map | 2026-12-31 | chat 2026-12-31 |
+| CNT-118 | "communicate the color painting rules to the structure visualizer and tell them to use those colors" | "Flat colors" in section 2.27; the structure maps use the same ones | 2026-12-31 | chat 2026-12-31 |
 
 ## 1. What makes the continents
 
@@ -830,7 +832,17 @@ Share, area and patches of every biome: [biome_survey_34_36_round9.csv](seed_pre
 
 ![Rough look at seeds 39 to 46](seed_preview/quick_seeds_39_46.png)
 
-Made with `quick.py`: the rules of round nine on coarse ground (one point per 50 blocks), without rivers, about ten minutes for eight seeds. Cold and frozen are all the low land of those bands. The temperate sea is painted lukewarm, the frozen one cold. Shores take the color of the land behind them. Flower (also the jungle ones, 4 to 7 % of the land) and volcanic biomes (with basalt cliffs and yellowstone, 2 to 3 %) have their own colors (owner, 2026-12-31); special is what remains: rare islands and skylands.
+Made with `quick.py`: the rules of round nine on coarse ground (one point per 50 blocks), without rivers, about ten minutes for eight seeds. Cold and frozen are all the low land of those bands. The temperate sea is painted lukewarm, the frozen one cold. Shores take the color of the land behind them. Flower (also the jungle ones, 4 to 7 % of the land) and volcanic biomes (volcanic peaks, crater, caldera, basalt cliffs, yellowstone; 1 to 1.5 %) have their own colors (owner, 2026-12-31); special is what remains: rare islands and skylands. Scarlet mountains and emerald peaks are stone (CNT-117).
+
+**Flat colors (CNT-118),** for every map that paints kinds of land. Colors: [map_kinds.csv](seed_preview/map_kinds.csv); kind of each land biome: column `map_kind` in [biome_groups.csv](seed_preview/biome_groups.csv). In this order:
+
+1. Sea by climate band, whatever its biome or depth: frozen and cold -> cold ocean, temperate and warm -> lukewarm ocean, hot -> warm ocean.
+2. Land takes the `map_kind` of its biome.
+3. Forest, plains and cold in the cold band -> cold, in the frozen band -> frozen. All other kinds keep their color there.
+4. `land behind` (beach, snowy beach, gravel beach, stony shore) takes the color of the nearest land that is not a shore.
+5. Skylands are drawn last, as special.
+
+Flat means one color per kind: no shading by height, no lighter or darker variants.
 
 | Seed | Land (%) | Frozen, cold, temperate, warm, hot (% of land) |
 |---|---:|---|
@@ -1037,3 +1049,4 @@ Land and sea of an 80,000 x 80,000 map take 0.15 seconds outside the game, so st
 - 2026-12-31: CNT-106 to CNT-110: fewer and thinner basalt coasts, shores by band, red oasis and desert smaller, a slightly larger warm band (2.25). No open questions.
 - 2026-12-31: CNT-111 to CNT-114: painted mountains and moonlight grove by weight, smaller temperate swamps, savanna west and jungle east on seed 35 (2.26). Open: CNT-D37.
 - 2026-12-31: CNT-115, CNT-116: seeds 34 to 36 kept as reference worlds for structures, eight new seeds in flat colors (2.27). Open: CNT-D38.
+- 2026-12-31: CNT-117, CNT-118: scarlet mountains and emerald peaks drawn as stone, flat colors written down for the structure maps (2.27). Open: CNT-D38.

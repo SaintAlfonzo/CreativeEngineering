@@ -8,10 +8,10 @@ G={
 'Plains':{'low':'plains steppe yosemite_lowlands rocky_shrubland','high':'highlands temperate_highlands alpine_highlands meadow shield'},
 'Flower':{'open':'sunflower_plains blooming_valley blooming_plateau lavender_valley moonlight_valley sakura_valley','wooded':'flower_forest sakura_grove lavender_forest moonlight_grove'},
 'Swamp':{'all':'swamp orchid_swamp mangrove_swamp'},
-'Rock':{'stone':'stony_peaks jagged_peaks rocky_mountains stony_spires yosemite_cliffs white_cliffs granite_cliffs windswept_hills windswept_spires','gravel':'gravel_desert windswept_gravelly_hills'},
+'Rock':{'stone':'stony_peaks jagged_peaks scarlet_mountains emerald_peaks rocky_mountains stony_spires yosemite_cliffs white_cliffs granite_cliffs windswept_hills windswept_spires','gravel':'gravel_desert windswept_gravelly_hills'},
 'Snowy':{'forest':'snowy_taiga siberian_taiga wintry_forest grove snowy_maple_forest siberian_grove alpine_grove','flat':'snowy_plains wintry_lowlands cold_shrubland snowy_shield'},
 'Ice':{'flat':'ice_marsh ice_spikes','extreme':'frozen_peaks frozen_cliffs glacial_chasm snowy_slopes snowy_badlands'},
-'Volcanic':{'special':'volcanic_peaks volcanic_crater scarlet_mountains basalt_cliffs yellowstone caldera emerald_peaks'},
+'Volcanic':{'special':'volcanic_peaks volcanic_crater basalt_cliffs yellowstone caldera'},
 'Rare island':{'special':'mushroom_fields mirage_isles warped_mesa skylands_spring skylands_summer skylands_autumn skylands_winter'},
 'Coast':{'all':'beach snowy_beach gravel_beach stony_shore'},'Clearing':{'all':'shield_clearing valley_clearing'}}
 HX={n:'#%02x%02x%02x'%color(c,k,len(s)) for f,c,s in FAM for k,m in enumerate(s.values()) for n in m.split()}
