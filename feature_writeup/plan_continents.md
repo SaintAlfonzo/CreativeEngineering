@@ -119,6 +119,10 @@ Rows: `biomes #34` to `#36`. Open decisions: [plan_continents_decisions.md](plan
 | CNT-108 | "make red oasis one of the rarer red sand biomes, split some of the desert biome land out into the rarest vanilla sand biomes" | Red oasis: patches in ancient sands and badlands. Desert gives land to sandstone valley, desert spires and desert oasis ("vanilla sand" read as plain, not red, sand) | 2026-12-31 | chat 2026-12-31 |
 | CNT-109 | "increase the moonlight grove and painted mountain freqs but keep them small/rare" | About 0.4 % each, in 6 to 9 small patches (with CNT-107 and CNT-108 answers CNT-D36) | 2026-12-31 | chat 2026-12-31 |
 | CNT-110 | "expand the warm band slightly by shifting it out of temperate and cold" | Section 2.25: the warm band takes about 4 % of the land from the temperate one, and that one about 1.5 % from the cold one | 2026-12-31 | chat 2026-12-31 |
+| CNT-111 | "painted mountains and moonlight grove should get a normal freq boost, not extra random patches" | More weight in their own groups; the added patches of CNT-109 are gone | 2026-12-31 | chat 2026-12-31 |
+| CNT-112 | "lower swamps in temperate slightly" | Temperate swamp blobs 1.5 to 2.2 km² (was 2.0 to 2.9); mangrove stays | 2026-12-31 | chat 2026-12-31 |
+| CNT-113 | "seed 35 should attempt to have the old savanna/jungle layout, with savannah on the west and jungle on the east roughly" | A wish list per seed (`SIDE` in `layout.py`): which family of a band lies east and which west | 2026-12-31 | chat 2026-12-31 |
+| CNT-114 | "lets wait in the rivers til the flip" | River rules unchanged in this round; CNT-D37 | 2026-12-31 | chat 2026-12-31 |
 
 ## 1. What makes the continents
 
@@ -795,6 +799,25 @@ Share, area and patches of every biome: [biome_survey_34_36_round8.csv](seed_pre
 - **Biomes dealt again:** the families take other places where a band changes its shape. On seed 35 jungle and savanna changed sides; the same biome as in 2.23 is on 18 to 55 % of its land, by band.
 - **Snowy badlands** stay at 0.1 to 0.3 %; they were in CNT-D36 but not in the answer.
 
+### 2.26 The clustered world, ninth round: sides on seed 35 (CNT-111 to CNT-114)
+
+![Biome families of seeds 34 to 36](seed_preview/biome_families_34_36_round9.png)
+
+![Rivers, ranges and climate lines of seeds 34 to 36](seed_preview/clustered_34_36_round9.png)
+
+Share, area and patches of every biome: [biome_survey_34_36_round9.csv](seed_preview/biome_survey_34_36_round9.csv). All 113 land biomes are on all three seeds.
+
+| % of land, round eight -> now | Seed 34 | Seed 35 | Seed 36 |
+|---|---:|---:|---:|
+| Swamp and orchid swamp | 1.6 -> 1.2 | 2.6 -> 2.0 | 1.8 -> 1.4 |
+| Painted mountains (round seven) | 0.4 -> 0.2 (0.1) | 0.4 -> 0.3 (0.2) | 0.4 -> 0.7 (0.4) |
+| Moonlight grove (round seven) | 0.4 -> 0.4 (0.1) | 0.4 -> 0.4 (0.2) | 0.4 -> 0.5 (0.3) |
+| Lavender forest | 0.4 -> 0.2 | 0.8 -> 0.2 | 1.0 -> 0.4 |
+| Rivers (km) | 180 -> 181 | 142 -> 156 | 85 -> 102 |
+
+- **Seed 35:** savanna lies in the west and jungle in the east again; the provinces are weighed by how far east or west they lie. The wish works on that seed only.
+- **Painted mountains** share the bare tops of the badlands with badlands and wooded badlands, **moonlight grove** shares the wooded flower patches of the cold band with lavender forest: 6, 5 and 3 patches of one, 2 to 4 of the other.
+
 ## 3. Changing it
 
 In Creative Worldgen, as one step between Minecraft's continent function and Tectonic's curve, so that all users of the number (Tectonic, Terralith's arches and
@@ -984,3 +1007,4 @@ Land and sea of an 80,000 x 80,000 map take 0.15 seconds outside the game, so st
 - 2026-12-31: CNT-98 to CNT-103: border 16,000 wide, softer coast limit, islands from the land noise, cold tree line 156 and snow line 175, dunes in the preview, every land biome on seeds 34 to 36 (2.22). No open questions.
 - 2026-12-31: CNT-104, CNT-105: thin basalt strips along the jungle coast, more swamps in the temperate and warm bands (2.23); size of the world on disk (2.24). Open: CNT-D36.
 - 2026-12-31: CNT-106 to CNT-110: fewer and thinner basalt coasts, shores by band, red oasis and desert smaller, a slightly larger warm band (2.25). No open questions.
+- 2026-12-31: CNT-111 to CNT-114: painted mountains and moonlight grove by weight, smaller temperate swamps, savanna west and jungle east on seed 35 (2.26). Open: CNT-D37.

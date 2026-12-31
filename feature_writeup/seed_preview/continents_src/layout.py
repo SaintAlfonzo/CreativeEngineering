@@ -18,12 +18,13 @@ POOL={(0,'Snowy','low'):W('snowy_plains 2.05 cold_shrubland 1.9 wintry_lowlands 
 (3,'Savanna','low'):W('savanna 1.8 brushland 1.2 arid_highlands .8 hot_shrubland .65 shrubland .5'),(3,'Savanna','high'):W('savanna_slopes .4 savanna_plateau .4 ashen_savanna .25 windswept_savanna .3 fractured_savanna .3'),(3,'','bare'):W('stony_peaks .77 granite_cliffs .36 stony_spires .23'),
 (4,'Sand','low'):W('desert 2.5 lush_desert 2.2 desert_spires 1 sandstone_valley 1'),(4,'Sand','high'):W('desert .9 desert_canyon 1.1 sandstone_valley .5'),(4,'Sand','bare'):W('granite_cliffs .4 desert_canyon .4 desert .3'),
 (4,'Red','low'):W('ancient_sands 2.2 badlands .8'),(4,'Red','high'):W('ancient_sands 2.2 badlands .8'),(4,'Red','bare'):W('ancient_sands 1 badlands 1'),
-(4,'Terra','low'):W('eroded_badlands 1.1 badlands .8 white_mesa .7 savanna_badlands .4 bryce_canyon .4'),(4,'Terra','high'):W('badlands 1.2 bryce_canyon .5 eroded_badlands .6 wooded_badlands .2'),(4,'Terra','bare'):W('wooded_badlands .7 badlands .9')}
+(4,'Terra','low'):W('eroded_badlands 1.1 badlands .8 white_mesa .7 savanna_badlands .4 bryce_canyon .4'),(4,'Terra','high'):W('badlands 1.2 bryce_canyon .5 eroded_badlands .6 wooded_badlands .2'),(4,'Terra','bare'):W('wooded_badlands .6 painted_mountains 1 badlands .7')}
 NORTHERN=[IX[n] for n in ('wintry_forest','snowy_badlands')]; NPEAK=[IX[n] for n in ('scarlet_mountains','emerald_peaks')]      # only in the northernmost fifth of the frozen land; the northernmost summits of a band
-FLOWER={1:('moonlight_valley .5 blooming_plateau .2 blooming_valley .2','lavender_forest 1.2'),2:('lavender_valley .5 sunflower_plains .4 blooming_plateau .3 sakura_valley .3 blooming_valley .3','sakura_grove 1 flower_forest .6'),3:('amethyst_rainforest 1 amethyst_canyon .6',)*2}      # open, wooded
+FLOWER={1:('moonlight_valley .5 blooming_plateau .2 blooming_valley .2','moonlight_grove 1.5 lavender_forest 1'),2:('lavender_valley .5 sunflower_plains .4 blooming_plateau .3 sakura_valley .3 blooming_valley .3','sakura_grove 1 flower_forest .6'),3:('amethyst_rainforest 1 amethyst_canyon .6',)*2}      # open, wooded
 FL=dict(share={1:.03,2:.095,3:.095},size=(450,950),apart=1250,blob=2.6); CLEAR=dict(share=.013,size=(150,300),apart=700); OASIS=dict(share=.035,size=(200,420),apart=1000)      # share of the band; blocks across; blob: km²
-SWAMP=dict(km2=(2.,2.9),warm=2,temperate=(2,3),apart=2800,floor=62.6,keep=.12); YELLOW=dict(km2=(.7,1.1),apart=3500); CONE=dict(rim=(120,160),foot=(330,430),up=(45,75),deep=(20,60)); STRETCH=(1,1.5); STRIP=dict(share=.40,up=(13,7),patch=(.3,.45),most=4)      # part of the jungle coast; blocks above the sea; thick patches: km², how many
-SMALL=dict(red_oasis=(.16,(500,900),1400),painted_mountains=(.0036,(300,560),900),moonlight_grove=(.0034,(320,560),1500))      # small patches of their own: share of the red sand land, of all land, of all land; blocks across; apart
+SWAMP=dict(km2={3:(2.,2.9),2:(1.5,2.2)},warm=2,temperate=(2,3),apart=2800,floor=62.6,keep=.12); YELLOW=dict(km2=(.7,1.1),apart=3500); CONE=dict(rim=(120,160),foot=(330,430),up=(45,75),deep=(20,60)); STRETCH=(1,1.5); STRIP=dict(share=.40,up=(13,7),patch=(.3,.45),most=4)      # part of the jungle coast; blocks above the sea; thick patches: km², how many
+SMALL=dict(red_oasis=(.16,(500,900),1400))      # small patches of their own: share of the red sand land; blocks across; apart
+SIDE={-4580275824698940846:{3:('Jungle','Savanna')}}      # wishes for one seed: band -> its two families, the first in the east, the second in the west
 SHORE=(dict(snowy_beach=.85),dict(gravel_beach=.38,beach=.4),dict(gravel_beach=.27,beach=.58),dict(gravel_beach=.24,beach=.6),dict(beach=.4)); CLIFF=({},dict(white_cliffs=.28),dict(white_cliffs=.16,stony_shore=.3),{},{})      # parts of the low and of the high coast per climate band
 def low_(a,k=3):
 	for _ in range(k): a=blur(a)
@@ -40,13 +41,15 @@ def grow(start,n,cost,ok):                     # the n cells that are cheapest t
 				e=d+l*float(cost[q])
 				if e<best.get(q,1e18): best[q]=e; heapq.heappush(H,(e,q))
 	return tuple(np.array(out).T)
-def provinces(r,seed,mask,cost,shares,gap=3000,least=1700,want=7):      # land of one band in provinces: number of the family for every cell
+def provinces(r,seed,mask,cost,shares,gap=3000,least=1700,want=7,east=None):      # land of one band in provinces: number of the family for every cell; east: for each family 1 (east), -1 (west) or 0
 	m_=len(shares); t=np.array(shares)/sum(shares); A=mask.sum()*4e-4; g=np.clip(1000*np.sqrt(A/want)*.85,least,gap)/GS; S=[]; h,w=mask.shape
 	for v in steady(seed,26,mask,.15):
 		i,j=divmod(int(v),w)
 		if all((i-a)**2+(j-b)**2>=g*g for a,b in S): S.append((i,j))
 	if not S: return np.zeros(mask.shape,int)
-	P=owners(np.where(mask,cost,400),np.array([i*w+j for i,j in S])); m=len(S); size=np.bincount(P[mask],minlength=m).astype(float); size/=size.sum(); best=None; bad=lambda f: np.abs(np.bincount(f,size,m_)-t).sum()
+	P=owners(np.where(mask,cost,400),np.array([i*w+j for i,j in S])); m=len(S); size=np.bincount(P[mask],minlength=m).astype(float); size/=size.sum(); best=None; x=np.zeros(m)
+	if east is not None: x=np.bincount(P[mask],np.nonzero(mask)[1],m)/np.maximum(np.bincount(P[mask],minlength=m),1); mid=np.average(x,weights=size); x=(x-mid)/np.abs(x-mid).max(); east=np.array(east)
+	bad=lambda f: np.abs(np.bincount(f,size,m_)-t).sum()-(0 if east is None else .9*(size*x*east[f]).sum())
 	for _ in range(60):
 		f=r.integers(0,m_,m); c=bad(f); go=True
 		while go:
@@ -89,7 +92,9 @@ class Plan:
 		for q in range(5):
 			m=self.land&(self.Z==q)
 			if m.sum()<50: continue
-			f=provinces(self.r,self.seed,m,self.cost,list(FAMILY[q].values())); u=self.own[m]; k=len(FAMILY[q]); H=np.zeros((self.own.max()+1,k)); np.add.at(H,(u,f[m]),1); self.fam[m]=H.argmax(1)[u]      # whole areas
+			f=provinces(self.r,self.seed,m,self.cost,list(FAMILY[q].values())); w=SIDE.get(self.seed,{}).get(q)
+			if w: f=provinces(B.rng(self.seed,36),self.seed,m,self.cost,list(FAMILY[q].values()),east=[(n==w[0])*1-(n==w[1]) for n in FAMILY[q]])
+			u=self.own[m]; k=len(FAMILY[q]); H=np.zeros((self.own.max()+1,k)); np.add.at(H,(u,f[m]),1); self.fam[m]=H.argmax(1)[u]      # whole areas
 	def tiers(self):                           # 0 low, 1 high, 2 above the tree line, 3 above the snow line
 		wob=4*self.s(500)+3*self.s(180); v=self.ys+wob; L=np.array(LINES)[self.Z]; self.tier=((v>=L[...,0]).astype(np.int8)+(v>=L[...,1])+(v>=L[...,2])); self.tier[self.Z==0]=np.minimum(self.tier[self.Z==0],2); self.v=v
 	def site(self,score,ok,apart=0,old=()):    # best cell
@@ -104,7 +109,7 @@ class Plan:
 		for q in todo:
 			ok=free&(self.Z==q)&(self.dsea>120)&(self.bd>800); p=self.site(-np.maximum(sm-66,0)/9+2.2*near+.7*self.s(3000),ok,SWAMP['apart'],L)
 			if p is None: continue
-			n=int(r.uniform(*SWAMP['km2'])/4e-4); c=grow(p,n,np.exp(.5*self.s(500)+.3*self.s(180))*(1+np.maximum(self.ys-70,0)/7)*(1.5-.8*near),free&(self.Z==q)); L.append(p); self.swamp[c]=True
+			n=int(r.uniform(*SWAMP['km2'][q])/4e-4); c=grow(p,n,np.exp(.5*self.s(500)+.3*self.s(180))*(1+np.maximum(self.ys-70,0)/7)*(1.5-.8*near),free&(self.Z==q)); L.append(p); self.swamp[c]=True
 			if q==3: self.paint(c,'mangrove_swamp')
 			else: mix=self.s(650); a=np.quantile(mix[c],.58); self.paint(c,'swamp'); o=mix[c]>a; self.paint((c[0][o],c[1][o]),'orchid_swamp')
 			self.info.append(('swamp','FCTWH'[q],round(len(c[0])*4e-4,2),'coast' if self.dsea[c].min()<60 else 'inland',tuple(int(v) for v in (self.xx[p],self.zz[p]))))
@@ -160,7 +165,7 @@ class Plan:
 			if q<3: self.sprinkle(self.land&(self.Z==q)&fo&(self.tier<=1)&~self.wall&~self.keep,CLEAR['share']*km(q),CLEAR['size'],CLEAR['apart'],lambda p: 'shield_clearing' if q==1 else 'valley_clearing',f"clearings {'FCTWH'[q]}")
 		self.sprinkle(self.land&(self.Z==4)&(self.fam==0)&(self.tier==0)&~self.keep,OASIS['share']*km(4),OASIS['size'],OASIS['apart'],lambda p:'desert_oasis','oases')
 		self.r,old=B.rng(self.seed,35),self.r; red=self.land&(self.Z==4)&(self.fam==1)      # small patches of their own
-		for n,ok,km_ in (('red_oasis',red&(self.tier<2),red.sum()*4e-4),('painted_mountains',self.land&(self.Z==4)&(self.fam==2)&(self.tier>=1),self.km),('moonlight_grove',self.land&(self.Z==1)&(self.fam==0)&(self.tier<2)&~self.wall,self.km)): u,size,apart=SMALL[n]; self.sprinkle(ok&~self.keep,u*km_,size,apart,lambda p: n,n)
+		u,size,apart=SMALL['red_oasis']; self.sprinkle(red&(self.tier<2)&~self.keep,u*red.sum()*4e-4,size,apart,lambda p:'red_oasis','red oasis')
 		self.r=old
 		k=int(r.integers(1,4)); L=[]; ok=self.land&(self.Z==1)&~self.keep&~self.ln&(self.bd>900); hi=low_(self.ys,6)      # yellowstone around a caldera, in the mountains of the cold band
 		for _ in range(k):
