@@ -38,7 +38,8 @@ public final class CompoundEffectTooltip {
 
 	private CompoundEffectTooltip() {}
 
-	@SubscribeEvent(priority = EventPriority.LOW)
+	// LOWEST: Creative Delight's food effect lines, which the parts go under, are added at LOW
+	@SubscribeEvent(priority = EventPriority.LOWEST)
 	public static void onTooltip(ItemTooltipEvent event) {
 		ItemStack stack = event.getItemStack();
 		List<MobEffectInstance> effects = new ArrayList<>(PotionUtils.getMobEffects(stack));

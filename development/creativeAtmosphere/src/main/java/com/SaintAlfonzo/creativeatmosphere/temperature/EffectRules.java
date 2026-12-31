@@ -138,6 +138,16 @@ public final class EffectRules {
 		};
 	}
 
+	/**
+	 * Which damage the {@link #resistance} is for (temperature #191): what the {@code cold_lowers} tag lists and melee hits,
+	 * but no magic except thorns (a Warden's sonic boom and a Guardian's beam also come straight from the mob), and nothing
+	 * that ignores Resistance.
+	 */
+	public static boolean coldLowers(boolean ignoresResistance, boolean magic, boolean thorns, boolean tagged, boolean melee) {
+		if (ignoresResistance || magic && !thorns) return false;
+		return tagged || melee;
+	}
+
 	/** Difficulty as in Minecraft's Difficulty ids: 0 peaceful, 1 easy, 2 normal, 3 hard. */
 	public static final int PEACEFUL = 0, EASY = 1;
 

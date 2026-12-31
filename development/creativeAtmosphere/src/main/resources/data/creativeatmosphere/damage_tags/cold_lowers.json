@@ -1,0 +1,19 @@
+{
+  "description": "Damage a chilly, cold or freezing body takes less of (temperature #191; owner 2026-12-30 and 2026-12-31): projectiles, guns, explosions, heat (other mods' too), impacts, cactus and thorns. Melee hits are added in code (EffectRules.coldLowers), because only the attacker tells them apart; magic other than thorns never counts.",
+  "values": [
+    "#creativecommon:projectile",
+    "#creativecommon:firearm",
+    "#creativecommon:explosion",
+    "#creativecommon:fire",
+    "ieSawblade",
+    "sting",
+    "thorns",
+    "fall",
+    "flyIntoWall",
+    "anvil",
+    "fallingBlock",
+    "fallingStalactite",
+    "stalagmite",
+    "cactus"
+  ]
+}

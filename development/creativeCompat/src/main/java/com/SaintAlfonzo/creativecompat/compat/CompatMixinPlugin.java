@@ -248,6 +248,10 @@ public class CompatMixinPlugin extends GatedMixinPlugin {
 			Map.entry("WardrobeBackpackItemHandlerMixin", List.of("wardrobe")),
 			Map.entry("WardrobeBackpackBlockEntityMixin", List.of("wardrobe")),
 			Map.entry("WardrobeBackpackTooltipMixin", List.of("wardrobe")),
+			// contents kept through a creative menu move on a server (storage/ShareTagContents, storage-and-item-loss #23)
+			Map.entry("WardrobeBackpackContentsMixin", List.of("wardrobe")),
+			Map.entry("IeItemContentsMixin", List.of("immersiveengineering")),
+			Map.entry("CreativeSlotContentsMixin", List.of("supplementaries", "nock_enough_arrows", "immersiveengineering", "wardrobe")),
 			Map.entry("FtbLeaderboardMixin", List.of("ftbessentials")),
 			Map.entry("FtbGuiHelperMixin", List.of("ftblibrary")),
 			Map.entry("FtbScreenWrapperTooltipMixin", List.of("ftblibrary")),

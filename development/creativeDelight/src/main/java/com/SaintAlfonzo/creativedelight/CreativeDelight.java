@@ -199,6 +199,8 @@ public class CreativeDelight {
 		MinecraftForge.EVENT_BUS.register(com.SaintAlfonzo.creativedelight.farm.CowMilk.class);
 		// "Can be eaten when full" on every always-edible food (food-tuning #62).
 		MinecraftForge.EVENT_BUS.register(com.SaintAlfonzo.creativedelight.food.AlwaysEdibleTooltip.class);
+		// Effect lines on every food that draws none itself (hostile-delight #10).
+		MinecraftForge.EVENT_BUS.register(com.SaintAlfonzo.creativedelight.food.FoodEffectTooltip.class);
 		// Pack flavors (kubejs_startup/creativedelight/flavors.js): the craft, the bonus and the tooltip lines.
 		com.SaintAlfonzo.creativedelight.food.FlavorRecipe.register(modBus);
 		MinecraftForge.EVENT_BUS.register(com.SaintAlfonzo.creativedelight.food.Flavors.class);

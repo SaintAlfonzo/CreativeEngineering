@@ -49,7 +49,7 @@ public final class EffectConfig {
 				.defineInRange("speedWarm", d.speedWarm, 0, 4);
 		speedHot = b.defineInRange("speedHot", d.speedHot, 0, 4);
 		speedBurning = b.defineInRange("speedBurning", d.speedBurning, 0, 4);
-		resistChilly = dbl(b, "resistChilly", "Trade-off (CS-33): damage reduction at chilly, cold and freezing (0.6 = Resistance III).",
+		resistChilly = dbl(b, "resistChilly", "Trade-off (CS-33): damage reduction at chilly, cold and freezing (0.6 = Resistance III), for attacks, explosions, heat and impacts.",
 				d.resistChilly);
 		resistCold = b.defineInRange("resistCold", d.resistCold, 0, 1);
 		resistFreezing = b.defineInRange("resistFreezing", d.resistFreezing, 0, 1);

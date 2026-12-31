@@ -1,6 +1,7 @@
 package com.SaintAlfonzo.creativeequipment.mixin;
 
 import com.SaintAlfonzo.creativeequipment.compat.ArmorOverflowRenderer;
+import com.SaintAlfonzo.creativeequipment.compat.EffectArmorPoints;
 
 import com.mojang.datafixers.util.Pair;
 import com.redlimerl.detailab.api.render.CustomArmorBar;
@@ -25,7 +26,7 @@ public abstract class ArmorBarRendererFirstRowMixin {
 	@Redirect(method = "render", at = @At(value = "INVOKE",
 			target = "Lcom/redlimerl/detailab/render/ArmorBarRenderer;getArmorPoints(Lnet/minecraft/world/entity/player/Player;)Ljava/util/List;"))
 	private List<Pair<ItemStack, CustomArmorBar>> creativeequipment$firstRow(Player player) {
-		List<Pair<ItemStack, CustomArmorBar>> points = ArmorBarRendererAccessor.creativecommon$getArmorPoints(player);
+		List<Pair<ItemStack, CustomArmorBar>> points = EffectArmorPoints.of(player);
 		return points.size() > ArmorOverflowRenderer.ROW_SIZE ? points.subList(0, ArmorOverflowRenderer.ROW_SIZE) : points;
 	}
 }

@@ -1,7 +1,6 @@
 package com.SaintAlfonzo.creativeequipment.compat;
 
 import com.SaintAlfonzo.creativecommon.CommonConfig;
-import com.SaintAlfonzo.creativeequipment.mixin.ArmorBarRendererAccessor;
 import com.mojang.blaze3d.systems.RenderSystem;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.datafixers.util.Pair;
@@ -35,7 +34,7 @@ import java.util.List;
  * event (to suppress vanilla's own armor icon), and without {@code receiveCanceled} our listener
  * would never run at all once it's canceled.
  *
- * <p>Row contents/order come from {@link ArmorBarRendererAccessor}, a Mixin invoker onto
+ * <p>Row contents/order come from {@link EffectArmorPoints}, which reads (through a Mixin invoker)
  * detailab's own private {@code getArmorPoints(Player)} - the exact list its row-0 loop draws
  * from (attribute-modifier bonus points, slot order and all) - rather than re-deriving that
  * algorithm independently. The topmost row is drawn first, so that in
@@ -70,7 +69,7 @@ public class ArmorOverflowRenderer {
 		// but its Pre event still fires, so the extra rows must stop here too.
 		if (mc.options.hideGui || mc.gameMode == null || !mc.gameMode.canHurtPlayer()) return;
 
-		List<Pair<ItemStack, CustomArmorBar>> armorPoints = ArmorBarRendererAccessor.creativecommon$getArmorPoints(player);
+		List<Pair<ItemStack, CustomArmorBar>> armorPoints = EffectArmorPoints.of(player);
 		int stackCount = (armorPoints.size() - 1) / ROW_SIZE;
 		if (stackCount <= 0) return; // fits in row 0, nothing to do
 

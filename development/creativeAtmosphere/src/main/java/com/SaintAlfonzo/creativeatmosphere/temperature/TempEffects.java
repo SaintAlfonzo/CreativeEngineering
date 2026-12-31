@@ -9,6 +9,8 @@ import java.util.concurrent.ConcurrentHashMap;
 
 import javax.annotation.Nullable;
 
+import com.SaintAlfonzo.creativecommon.damage.DamageFlag;
+import com.SaintAlfonzo.creativecommon.damage.DamageTags;
 import com.SaintAlfonzo.creativecommon.effect.SteadyRules;
 import com.SaintAlfonzo.creativeatmosphere.CreativeAtmosphere;
 import com.SaintAlfonzo.creativeatmosphere.AtmosphereConfig;
@@ -75,6 +77,8 @@ public final class TempEffects {
 
 	/** Frost damage at freezing and heat damage at burning: ignore armor, not Resistance-type reductions of this pack. */
 	public static final DamageSource HYPOTHERMIA = new DamageSource(CreativeAtmosphere.MOD_ID + ".hypothermia").bypassArmor();
+	/** {@code data/creativeatmosphere/damage_tags/cold_lowers.json}. */
+	static final ResourceLocation COLD_LOWERS = new ResourceLocation(CreativeAtmosphere.MOD_ID, "cold_lowers");
 	public static final DamageSource HEATSTROKE = new DamageSource(CreativeAtmosphere.MOD_ID + ".heatstroke").bypassArmor();
 
 	/** Effectively permanent: the body temperature takes it off; shown as ambient (the permanent column). */
@@ -342,13 +346,17 @@ public final class TempEffects {
 
 	// ── events ──
 
-	/** Trade-off (CS-33): damage reduction at chilly, cold and freezing; not on this pack's temperature damage. */
+	/** Trade-off (CS-33): damage reduction at chilly, cold and freezing, only on the damage of {@link #coldLowers}. */
 	private static void onHurt(LivingHurtEvent event) {
-		DamageSource src = event.getSource();
-		if (src == HYPOTHERMIA || src == HEATSTROKE || src == FoodTemp.SPICY_BURN || src.isBypassMagic()) return;
 		Level level = activeLevel(event.getEntity());
 		double r = EffectRules.resistance(level, params());
-		if (r > 0) event.setAmount((float) (event.getAmount() * (1.0 - r)));
+		if (r > 0 && coldLowers(event.getSource())) event.setAmount((float) (event.getAmount() * (1.0 - r)));
+	}
+
+	/** Whether cold lowers this damage: attacks, explosions, heat and impacts ({@link #COLD_LOWERS}, temperature #191). */
+	static boolean coldLowers(DamageSource source) {
+		return EffectRules.coldLowers(source.isBypassMagic(), source.isMagic(), "thorns".equals(source.getMsgId()),
+				DamageTags.is(source, COLD_LOWERS), DamageFlag.MELEE.matches(source));
 	}
 
 	/** Mining Fatigue at cold and hot. */

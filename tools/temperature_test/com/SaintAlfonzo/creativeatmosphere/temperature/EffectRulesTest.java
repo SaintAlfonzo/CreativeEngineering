@@ -5,7 +5,7 @@ import com.SaintAlfonzo.creativeatmosphere.temperature.EffectRules.Feature;
 import com.SaintAlfonzo.creativeatmosphere.temperature.TempScale.Level;
 
 /**
- * Headless checks of the phase 3 rules (plan_cold_sweat.md 2.6, 2.13, EX-9, EX-16, CS-33; rows temperature #6, #27,
+ * Headless checks of the phase 3 rules (plan_cold_sweat.md 2.6, 2.13, EX-9, EX-16, CS-33; rows temperature #6, #191, #27,
  * #33, #52; CSW-H26 level effect swaps, CS-106; CSW-H60 no heat slowness, burning sprints, CS-217) against the shipped defaults (EffectParams.DEFAULTS = the config defaults). Run by tools/test_temperature.sh.
  */
 public final class EffectRulesTest {
@@ -80,6 +80,14 @@ public final class EffectRulesTest {
 		near("resist cold", 0.10, EffectRules.resistance(Level.COLD, E));
 		near("resist freezing = Resistance III", 0.60, EffectRules.resistance(Level.FREEZING, E));
 		near("resist hot side", 0, EffectRules.resistance(Level.BURNING, E));
+		// what it applies to (temperature #191): ignores resistance, magic, thorns, tagged, melee
+		eq("cold lowers a tagged source", true, EffectRules.coldLowers(false, false, false, true, false));
+		eq("cold lowers a melee hit", true, EffectRules.coldLowers(false, false, false, false, true));
+		eq("cold lowers thorns, which are magic", true, EffectRules.coldLowers(false, true, true, true, true));
+		eq("cold leaves a mob's magic", false, EffectRules.coldLowers(false, true, false, false, true));
+		eq("cold leaves tagged magic", false, EffectRules.coldLowers(false, true, false, true, false));
+		eq("cold leaves what ignores Resistance", false, EffectRules.coldLowers(true, false, false, true, true));
+		eq("cold leaves the rest", false, EffectRules.coldLowers(false, false, false, false, false));
 	}
 
 	static void damage() {

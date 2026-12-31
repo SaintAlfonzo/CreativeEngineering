@@ -5,6 +5,7 @@ import com.redlimerl.detailab.ClientInitializer;
 import com.redlimerl.detailab.DetailArmorBar;
 import com.redlimerl.detailab.api.DetailArmorBarAPI;
 import com.redlimerl.detailab.api.render.ArmorBarRenderManager;
+import com.redlimerl.detailab.api.render.CustomArmorBar;
 import com.redlimerl.detailab.api.render.TextureOffset;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.ArmorItem;
@@ -119,6 +120,10 @@ public class DetailArmorBarCompat {
 	private static final ResourceLocation BONE_ARMOR_BAR = tintSheet("bone_tint.png");
 	private static final ResourceLocation SLIME_ARMOR_BAR = tintSheet("slime_tint.png");
 	private static final ResourceLocation WITHER_ARMOR_BAR = tintSheet("wither_tint.png");
+
+	/** Armor points from potion effects ({@link EffectArmorPoints}, effects #26). One instance, as the grouping compares it. */
+	static final CustomArmorBar EFFECT_ARMOR = new CustomArmorBar(stack -> new ArmorBarRenderManager(tintSheet("frost_tint.png"),
+			TINT_SHEET_WIDTH, TINT_SHEET_HEIGHT, TINT_ICON_FULL, TINT_ICON_HALF, TINT_NO_OUTLINE, TINT_NO_OUTLINE, Color.WHITE));
 
 	private static ResourceLocation tintSheet(String fileName) {
 		return new ResourceLocation("creativeequipment", "textures/gui/" + fileName);
