@@ -210,15 +210,12 @@
 			}
 			out('siege total=' + sn)
 		} else if (c == 'sight') {
-			// sight TAG TO: what each mob of TAG aims at, whether it sees the first entity of TO, and where its path there ends
+			// sight TAG TO: what each mob of TAG aims at, and whether it sees the first entity of TO
 			var to = tagged(server, a[2])[0]
 			tagged(server, a[1]).forEach(e => {
-				var goal = e.getTarget(), pt = null, note = ''
-				try { pt = e.getNavigation().createPath(to.blockPosition(), 1) } catch (err) { note = ' path error ' + err }
-				var end = pt == null ? null : pt.getEndNode()
+				var goal = e.getTarget()
 				out('sight ' + a[1] + ' target=' + (goal == null ? 'none' : typeId(goal)) + ' sees=' + e.hasLineOfSight(to)
-					+ ' light=' + f(e.getLightLevelDependentMagicValue()) + ' reach=' + (pt == null ? 'no path' : pt.canReach())
-					+ ' end=' + (end == null ? 'none' : end.x + ',' + end.y + ',' + end.z) + note)
+					+ ' light=' + f(e.getLightLevelDependentMagicValue()))
 			})
 		} else if (c == 'count') {
 			out('count ' + a[1] + ' n=' + tagged(server, a[1]).filter(e => !e.isRemoved()).length)

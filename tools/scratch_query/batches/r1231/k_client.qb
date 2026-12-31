@@ -199,7 +199,7 @@ waitlog The nearest minecraft:nether_wastes 300
 capture N The nearest minecraft:nether_wastes is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
 > execute in minecraft:the_nether run tp @s {N1} 70 {N3} 0 0
 do {"wait": "chunks"}
-do {"wait": 60}
+do {"wait": 500}
 > zr31 fog nether_wastes
 waitlog \[zr31\] (fog nether_wastes|error) 30
 expect \[zr31\] fog nether_wastes (6[4-9]|[78]\d|9[0-6])-128\b
@@ -209,7 +209,7 @@ waitlog The nearest minecraft:soul_sand_valley 300
 capture V The nearest minecraft:soul_sand_valley is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
 > execute in minecraft:the_nether run tp @s {V1} 70 {V3} 0 0
 do {"wait": "chunks"}
-do {"wait": 60}
+do {"wait": 500}
 > zr31 fog soul_sand_valley
 waitlog \[zr31\] (fog soul_sand_valley|error) 30
 expect \[zr31\] fog soul_sand_valley (6[4-9]|[78]\d|9[0-6])-128\b

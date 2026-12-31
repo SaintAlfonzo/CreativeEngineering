@@ -7,17 +7,17 @@
 # No flight recording (CE_PERF=0, CE_NO_JFR=1): it takes up to 1 GB. The client's store of server terrain in GAME is emptied before each pair.
 set -uo pipefail
 INST="$(cd "$(dirname "$0")/../../../.." && pwd)"; cd "$INST" || exit 1
-B=tools/scratch_query/batches/r1231; Q="python3 tools/scratch_query/qrun.py"; export CE_PERF=0 CE_NO_JFR=1 CE_PAIR_XMX=${CE_PAIR_XMX:-5G}
+B=tools/scratch_query/batches/r1231; Q="python3 tools/scratch_query/qrun.py"; export CE_PERF=0 CE_NO_JFR=1 CE_PAIR_XMX=${CE_PAIR_XMX:-4500M} MALLOC_ARENA_MAX=2
 c=${1:-}; [ $# -eq 4 ] || { sed -n '4,8p' "$0"; exit 2; }
 OUT=$2; GAME=$3; RES=$4; T=$OUT/srv/config/creativecompat-common.toml; mkdir -p "$RES"
 free() { local f; f=$(df --output=avail -BG / | tail -1 | tr -dc 0-9); echo "free: $f GB"; [ "$f" -ge "$1" ]; }
-heap() { sed -i "s/^-Xmx[0-9]*G/-Xmx$1/" "$OUT/srv/user_jvm_args.txt"; }  # 6 GB beside a 5 GB client is too much for 14 GB
+heap() { sed -i "s/^-Xmx[0-9]*[GM]/-Xmx$1/" "$OUT/srv/user_jvm_args.txt"; }  # 6 GB beside a 5 GB client is too much for 14 GB
 server() {  # SECTION: boot, run e_end.qb, stop
   heap 6G
   bash $B/boot.sh up "$OUT" && bash $B/boot.sh run "$OUT" "$RES/s$1" e_end --section "$1" && LOOPS=6000 bash $B/boot.sh wait "$RES/s$1" e_end; bash $B/boot.sh down "$OUT"
 }
 pair() {  # SECTION SENDSTORED [client option ...]
-  local s=$1 send=$2; shift 2; heap 3G
+  local s=$1 send=$2; shift 2; heap 2600M
   $Q toml "$T" distant_horizons serverGeneration false; $Q toml "$T" distant_horizons sendStoredTerrain "$send"
   local d="${GAME:?}/Distant_Horizons_server_data"; [ -e "$d.before_r1231" ] || [ ! -e "$d" ] || mv "$d" "$d.before_r1231"; rm -rf "$d"
   $Q pair "$OUT" "$GAME" $B/e_pair.qb "$RES/p$s" --section "$s" --dh --option renderDistance=8 --option mipmapLevels=0 \

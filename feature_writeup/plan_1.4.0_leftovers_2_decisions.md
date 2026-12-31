@@ -9,12 +9,21 @@ plan and leaves this file. When it is empty it stays, with a note saying so, for
 
 ## L2-D1 Mushroom colonies on cave stone (M35, `wild-crops #27`)
 
-In three saved worlds no cave colony stands on stone or deepslate: 22 blocks on moss, 5 on rooted dirt, 1 on blackstone. The generation file does
-try stone floors. Likely cause, not proven in a game: a colony needs light below 13 on stone, and a chunk has no light data yet while it generates.
-So "1 in 40" and "1 in 5" give far fewer cave colonies than the numbers say. With stone floors working there would be about 12 times as many.
+Counted in 12,996 new chunks (run r1231, FGD-43), next to 1,955 chunks with a cave carrot patch:
 
-- **A (rec):** leave it until the count of the r1231 test world is in, then decide with real numbers.
-- **B:** let colonies generate on stone at the numbers of M35 (about 12 times as many as now).
+| Where | Colony | Chunks with one | If stone floors held them too |
+|---|---|---|---|
+| Caves | red, brown | 9 | about 115 |
+| Caves | inky cap, morel | 53 | about 915 |
+| Lush caves | red, brown | 26 | unchanged |
+| Lush caves | inky cap, morel | 8 | unchanged |
+
+Cave colonies stand almost only on moss and gravel. The generation file does try stone floors, but a colony needs light below 13 there, and a chunk
+has no light data yet while it generates (likely cause, not proven in a game). So your order of the two pairs holds, but both are far rarer than
+"1 in 40" and "1 in 5" sound: your first wish (M10) was red and brown at a quarter of cave carrots, which would be about 490 chunks.
+
+- **A:** leave it as counted: cave colonies stay a rare find.
+- **B (rec):** let colonies generate on stone at the numbers of M35 (the last column, about 17 times as many as now): what the numbers you gave mean.
 - **C:** let them generate on stone and lower the numbers so that the count stays as it is now.
 
 Agent default until answered: A, nothing changed. Answer:

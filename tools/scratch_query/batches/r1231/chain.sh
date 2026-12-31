@@ -17,16 +17,16 @@ for b in "$@"; do
 	python3 tools/scratch_query/runner.py phase "r1231 boot $b" > /dev/null; echo "== $b $(date +%H:%M)"; mkdir -p "$R"
 	case $b in
 	A) srv r1231a a_server a_res ;;
-	W) GROUP=B srv r1231w w_world w_res ;;
+	W) GROUP=B srv r1231w w_world ${W_RES:-w_res} ${W_ROWS:+--rows "$W_ROWS"} ;;
 	R) srv r1231a a_server ${A_RES:-a_rerun} --rows ${A_ROWS:-RC-223,PTH-31,CSW-252,CSW-253,CSW-254} ;;
-	K | KR) o=k_res; a=(); [ $b = KR ] && { o=k_rerun; a=(--rows HTD-52,CMP-125,HTD-53); }
+	K | KR) o=k_res; a=(); [ $b = KR ] && { o=${K_RES:-k_rerun}; a=(--rows "${K_ROWS:-HTD-52,CMP-125,HTD-53}"); }
 		python3 tools/client_capture/run_captures.py serve --game "$GAME" --option renderDistance=12 \
 		--file "$PWD/tools/scratch_query/r1231_probe.js=kubejs/server_scripts/zz_r1231_probe.js" > "$R/k_serve.out" 2>&1 &&
 		python3 tools/scratch_query/qrun.py client "$GAME" $B/k_client.qb $R/$o "${a[@]}" 2>&1 | grep -E ' \.\.\. |^totals' | cut -c1-260
 		python3 tools/client_capture/run_captures.py stop --game "$GAME" > /dev/null 2>&1 ;;
-	P) bash tools/scratch_query/prep_srv.sh "$S/r1231p" r1231p A > "$R/p.prep.out" 2>&1; sed -i 's/^-Xmx[0-9]*G/-Xmx3G/' "$S/r1231p/srv/user_jvm_args.txt"
-		# 4 GB beside this client left 1.3 GB of 14 (limit 1.5): smaller server, short view, no mipmaps
-		CE_PAIR_XMX=5G python3 tools/scratch_query/qrun.py pair "$S/r1231p" "$GAME" $B/p_pair.qb $R/p_res --option renderDistance=4 --option mipmapLevels=0 \
+	P) bash tools/scratch_query/prep_srv.sh "$S/r1231p" r1231p A > "$R/p.prep.out" 2>&1; sed -i 's/^-Xmx[0-9]*G/-Xmx2600M/; /FlightRecord/d' "$S/r1231p/srv/user_jvm_args.txt"
+		# 3 GB beside a 5 GB client left 1.2 GB of 14 (limit 1.5): smaller heaps, no recording, few malloc arenas, short view, no mipmaps
+		MALLOC_ARENA_MAX=2 CE_PAIR_XMX=4500M python3 tools/scratch_query/qrun.py pair "$S/r1231p" "$GAME" $B/p_pair.qb $R/${P_RES:-p_res} ${P_ROWS:+--rows "$P_ROWS"} --option renderDistance=4 --option mipmapLevels=0 \
 			--config config/creativecommon-common.toml:creative_menu:disabled=false 2>&1 | grep -E ' \.\.\. |^totals|ABORT|stopped' | cut -c1-260 ;;
 	F) bash $B/client_own.sh fog "$GAME" $R/f_res 2>&1 | tail -8 | cut -c1-260 ;;
 	FR) bash $B/client_own.sh fog "$GAME" $R/f_rerun --rows CMP-98 2>&1 | tail -8 | cut -c1-260 ;;

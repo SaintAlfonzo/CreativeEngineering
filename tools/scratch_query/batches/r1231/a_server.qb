@@ -359,7 +359,7 @@ reject (\[cdevtest\] .*(done=0|error=|placed=false)|\[(c3|zpwg9c|zeg)\] (error|n
 @commands 11 stone corridors, each closed by 4 blocks of one web or wire or open, an iron golem as target behind it (a villager for the zombies: under this ceiling they do not see a golem's eyes); three spiders per corridor, one zombie, no collision between them, 400 health; 50 s; `r1231_check.py spiders` takes the fastest of each three
 @pass in every spider corridor at least one of three gets through, the fastest in at most 1.5 times the fastest of the open corridor plus 12 ticks; a zombie passes the open corridor, none the razor wire
 @fails WebPaths, SnowPathMixin; the tag passthrough_exempt/cobweb (Plantain Spider). Nobody passes the open corridor: no target (rig). Only razor wire slow: IeRazorWireMixin
-@odds one spider may climb the side wall and hang under the ceiling: that is why each corridor has three, and why wire damage cannot kill them. All three hanging in one corridor: run again
+@odds one spider may climb the side wall and hang under the ceiling: that is why each corridor has three, and why wire damage cannot kill them. All three hanging in one corridor: run again (the low ceiling hides the golem from most of them, `sees=false` in the sight lines, so none may ever set off; seen once in three runs)
 @from mobs/tweaks #26, B19; SQ-PTH-31 of r1228b and r1230 (batch fault: the only spider of the barbed wire corridor climbed and died of the wire)
 @jars creativeatmosphere blockrunner creativedevtools
 @code development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/surface/WebPaths.java kubejs/data/creativeatmosphere/kubejs/tags/passthrough_tags.js

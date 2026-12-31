@@ -29,6 +29,8 @@
     "LevelChunkFirstTickWaterMixin",
     "FlowingFluidSettleMixin",
     "BlockPopResourceSettleMixin",
+    "LevelTicksSettleMixin",
+    "ServerLevelSettleBreakMixin",
     "FallingBlockHoldMixin",
     "FallingBlockTickHoldMixin",
     "ProtoChunkTicksFallingMixin",

@@ -21,7 +21,7 @@
 @commands the blocks set by the server, each aimed at (target read) and clicked by the client; the workstation placed by the client; the twister used in the air; a server bot beside them with the projector in hand
 @pass each screen opens; the workstation stands; no exception that names Tempad on either side; LOOK: the blocks are drawn, the bot holds the projector with its own arm pose
 @fails client/ClientPacketHandler (packets OpenTimedoorMarker, OpenChronomark, OpenTimeTwister), RudimentaryTempadItem.initializeClient (a client class loaded by the server)
-@odds a target read that names grass or air is the aim (rig), not the product
+@odds a target read that names grass or air is the aim (rig), not the product. A fresh metronome opens nothing until it is charged (BootTime 100): the row places a started one
 @from SQ-TP-17 of scratch_run_2026-11-07.md, not run there for want of a joined client; SQ-TP-17 of r1201d (batch faults: a boot reject that matched another mod's class, an aim at the floor beside the block)
 sleep 5
 do [{"screen": "close"}, {"wait": 5}]
@@ -41,7 +41,7 @@ srv> tp @a 4 -60 376 0 20
 srv> setblock 2 -60 380 tempad:timedoor_projector
 srv> setblock 4 -60 380 tempad:timedoor_marker
 srv> setblock 6 -60 380 tempad:chronomark
-srv> setblock 8 -60 380 tempad:metronome
+srv> setblock 8 -60 380 tempad:metronome{BootTime:0}
 srv> pbot spawn tp17b 10.5 -60 378.5 minecraft:overworld creative
 sleep 8
 srv> clear tp17b
@@ -66,7 +66,7 @@ srv> item replace entity @a[name=!tp17b] hotbar.1 with tempad:time_twister
 sleep 1
 do [{"slot": 0}, {"look": {"from": "0.5 -58.38 377.5", "at": "0.5 -61.0 379.5"}}, {"wait": 10}, {"held": true, "expect": "main tempad:workstation"}]
 do [{"use": "block"}, {"wait": 20}]
-srv> execute if entity @a if block 0 -60 379 tempad:workstation run say TP17 workstation stands
+srv> execute if entity @a if block 0 -60 378 tempad:workstation run say TP17 workstation stands
 do [{"slot": 1}, {"look": {"from": "0.5 -58.38 377.5", "yaw": 0, "pitch": -60}}, {"wait": 10}, {"held": true, "expect": "main tempad:time_twister"}]
 do [{"use": "item"}, {"wait": 30}, {"assert_screen": "TimeTwisterScreen"}]
 do [{"screen": "close"}, {"wait": 10}]

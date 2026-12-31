@@ -106,7 +106,20 @@ Judged 2026-12-31 from `perf/runs/r1231/a_res` and `k_res` (boots A and K): PASS
 | FBB-36 | PASS | Boot X. 275 files, 106 from the local jar and 169 launcher sounds, no download; the Parched is textured |
 | FGD-42 | to rerun | Boot W ran on a flat world (rig: `chain.sh` passed no world group), so its rows say nothing; FGD-43 and FTW-01 with it |
 
-**Product FAIL, not fixed (HTD-53).** `CanServingsTooltip.line`
+Reruns of the same day (`a_rerun`, `k_rerun`, `f_rerun`; Creative Delight reinstalled 2026-12-31 08:07):
+
+| Row | Result | Evidence |
+|---|---|---|
+| RC-223, CSW-254, HTD-52 | PASS | - |
+| HTD-53 | PASS | 0 raw level names after `potion.potency.6` to `.9` were added; the fault below is fixed |
+| CMP-98 | PASS | Fog 96, 64, 93, 96, 74 to 128; five long views, each closed at 8 chunks, no distant terrain. The owner's look stays in user_checks |
+| CMP-125 | BATCH-FAULT | Distances pass; the wastes shot came 3 s after arrival, with chunks missing. Now waits 25 s |
+| CSW-252 | BATCH-FAULT | 8 of 9 kinds 0.4; the zombies had pushed the bot out of the arrow's line. They go before the arrow now |
+| CSW-253 | BATCH-FAULT | All 7 kinds 1.0. The frost hit never came: an effect given by command does not cool the body. The hit is given directly now |
+| PTH-31 | open | 8 of 9 web and wire lanes pass; 0 of 3 spiders set off toward the reinforced cobweb. The row now asks each for its target, sight and path |
+| TP-17 | stopped | Twice under 1.5 GB of free memory (client 5 GB and server 4, then 3 GB): both games stopped. Next try 4.5 and 2.6 GB |
+
+**Product FAIL, fixed (HTD-53).** `CanServingsTooltip.line`
 (`development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/food/CanServingsTooltip.java:52`) builds the level as
 `potion.potency.<amplifier>`; vanilla names only 0 to 5, and the Cave Skewer gives Hunger with amplifier 7
 (`development/creativeDelight/src/main/resources/kubejs_startup/hostiledelight/hostile_items.js:51`). Proposed fix: add

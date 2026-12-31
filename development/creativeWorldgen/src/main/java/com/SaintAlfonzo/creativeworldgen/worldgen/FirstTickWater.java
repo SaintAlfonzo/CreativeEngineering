@@ -12,7 +12,9 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.chunk.LevelChunk;
+import net.minecraft.world.ticks.ScheduledTick;
 
 import java.util.Map;
 import java.util.WeakHashMap;
@@ -29,7 +31,10 @@ import java.util.WeakHashMap;
  * <p>Here a chunk that ticks for the first time opens a window ({@code [worldgen.first_tick_water] windowTicks}); water
  * ticking in that chunk, and anywhere that water spreads to, is "settling" until the window ends. The water flows as in
  * vanilla, but no item drops while a settling fluid tick runs ({@code BlockPopResourceSettleMixin}): the blocks it
- * replaces, and the plants that lose their support in the same tick, vanish without items. Nothing runs during
+ * replaces, and the plants that lose their support in the same tick, vanish without items. A cave vine or kelp piece
+ * that loses its support breaks one tick later in a scheduled block tick of its own: a block tick scheduled while
+ * settling water ticks is noted ({@code LevelTicksSettleMixin}) and drops nothing either, nor do the ticks it schedules
+ * in turn, down the whole vine ({@code ServerLevelSettleBreakMixin}). Nothing runs during
  * generation, so world creation and pregen cost nothing extra. Server thread only.
  *
  * <p>The window also opens when only {@code holdGeneratedFallingBlocks} is on: {@link GeneratedFallingBlocks} reads
@@ -46,6 +51,8 @@ public final class FirstTickWater {
 	private static final class State {
 		final Long2LongOpenHashMap chunks = new Long2LongOpenHashMap();
 		final Long2LongOpenHashMap positions = new Long2LongOpenHashMap();
+		/** Blocks with a tick scheduled by settling water, until when. */
+		final Long2LongOpenHashMap breaks = new Long2LongOpenHashMap();
 		long nextPurge;
 	}
 
@@ -54,6 +61,10 @@ public final class FirstTickWater {
 	private static boolean ticking;
 	/** The thread that set {@link #ticking}; drops on any other thread are never skipped. */
 	private static Thread tickingThread;
+	/** The level of the settling fluid or block tick that runs. */
+	private static ServerLevel tickingLevel;
+	/** True while a block tick runs that settling water scheduled. */
+	private static boolean breaking;
 
 	/** {@code LevelChunk.postProcessGeneration} HEAD: a chunk with generation leftovers starts ticking. */
 	public static void onFirstTicking(LevelChunk chunk) {
@@ -79,12 +90,39 @@ public final class FirstTickWater {
 	public static void beginTick(Level level, BlockPos pos) {
 		ticking = level instanceof ServerLevel && isSettling(level, pos);
 		tickingThread = ticking ? Thread.currentThread() : null;
+		tickingLevel = ticking ? (ServerLevel) level : null;
 	}
 
 	/** {@code FlowingFluid.tick} RETURN. */
 	public static void endTick() {
 		ticking = false;
+		breaking = false;
 		tickingThread = null;
+		tickingLevel = null;
+	}
+
+	/** {@code LevelTicks.schedule} HEAD: a block tick that settling water asks for belongs to the settling. */
+	public static void onSchedule(ScheduledTick<?> tick) {
+		if (!(ticking || breaking) || tickingThread != Thread.currentThread() || !(tick.type() instanceof Block)) return;
+		State s = STATES.get(tickingLevel);
+		if (s != null) s.breaks.put(tick.pos().asLong(), tick.triggerTick() + 20L);
+	}
+
+	/** {@code ServerLevel.tickBlock} HEAD. */
+	public static void beginBlockTick(ServerLevel level, BlockPos pos) {
+		State s = STATES.get(level);
+		if (s == null || s.breaks.isEmpty()) return;
+		long until = s.breaks.getOrDefault(pos.asLong(), Long.MIN_VALUE);
+		if (until < level.getGameTime()) return;
+		s.breaks.remove(pos.asLong());
+		breaking = true;
+		tickingThread = Thread.currentThread();
+		tickingLevel = level;
+	}
+
+	/** {@code ServerLevel.tickBlock} RETURN. */
+	public static void endBlockTick() {
+		if (breaking) endTick();
 	}
 
 	/**
@@ -105,9 +143,9 @@ public final class FirstTickWater {
 		if (s != null) s.positions.put(target.asLong(), sl.getGameTime() + WorldgenConfig.firstTickWaterWindowTicks());
 	}
 
-	/** {@code Block.popResource} HEAD: true while a settling fluid tick runs, so the drop is skipped. */
+	/** {@code Block.popResource} HEAD: true while a settling fluid tick or a block tick it scheduled runs, so the drop is skipped. */
 	public static boolean suppressDrops() {
-		return ticking && tickingThread == Thread.currentThread() && WorldgenConfig.firstTickWaterEnabled();
+		return (ticking || breaking) && tickingThread == Thread.currentThread() && WorldgenConfig.firstTickWaterEnabled();
 	}
 
 	/** True while a settling fluid tick runs; {@link GeneratedFallingBlocks} holds falling blocks it disturbs. */
@@ -130,5 +168,6 @@ public final class FirstTickWater {
 		s.nextPurge = now + PURGE_EVERY;
 		s.chunks.long2LongEntrySet().removeIf(e -> e.getLongValue() < now);
 		s.positions.long2LongEntrySet().removeIf((Long2LongMap.Entry e) -> e.getLongValue() < now);
+		s.breaks.long2LongEntrySet().removeIf((Long2LongMap.Entry e) -> e.getLongValue() < now);
 	}
 }
