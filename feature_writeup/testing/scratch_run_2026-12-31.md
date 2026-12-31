@@ -118,9 +118,9 @@ Reruns of the same day (`a_rerun`, `k_rerun`, `f_rerun`; Creative Delight reinst
 | CSW-253 | PASS | `a_rerun2`: 8 kinds 1.0, frost damage given directly (an effect given by command does not cool the body) |
 | PTH-31 | PASS | `a_rerun2`: every web and wire lane crossed, reinforced cobweb 2 of 3 at the speed of the open lane; its zombie part passed too. 0 of 3 in `a_rerun` was the rig: most spiders do not see the golem under the low ceiling |
 | CMP-113, CMP-114, CMP-115 | PASS | Boot P with 4.5 and 2.6 GB heaps |
-| TP-17 | BATCH-FAULT | Twice stopped under 1.5 GB of free memory (client 5 GB, server 4, then 3). Third time: marker, chronomark and twister open, the looks pass; the metronome was uncharged (opens nothing by design) and the workstation stood one block nearer than the row read |
+| TP-17 | PASS | Twice stopped under 1.5 GB of free memory (client 5 GB, server 4, then 3). Third time: marker, chronomark and twister open, the looks pass; the metronome was uncharged (opens nothing by design) and the workstation stood one block nearer than the row read. `p_rerun`, both corrected: every screen opens, the looks pass |
 | FGD-42, FGD-43 | PASS | 12,996 chunks of a normal world; counts in the [decisions doc](../plan_1.4.0_leftovers_2_decisions.md), L2-D1 |
-| FTW-01 | FAIL | 1 glow berry and 1 glow berry pip in one of three caves: a cave vine under a washed-out piece breaks one tick later. Fixed in Creative Worldgen (`FirstTickWater.onSchedule`), installed 09:20 |
+| FTW-01 | PASS | Failed first: 1 glow berry and 1 glow berry pip in one of three caves: a cave vine under a washed-out piece breaks one tick later. Fixed in Creative Worldgen (`FirstTickWater.onSchedule`), installed 09:20. `w_rerun` in a new world: no plant item but 2 jungle saplings (leaves) |
 
 **Product FAIL, fixed (HTD-53).** `CanServingsTooltip.line`
 (`development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/food/CanServingsTooltip.java:52`) builds the level as

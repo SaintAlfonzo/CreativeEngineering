@@ -19,7 +19,7 @@
 @group pair
 @client true
 @commands a spectator at the center, then 16 chunks west of it for two minutes; the terrain the client has stored
-@pass at most 4 stored sections farther than 12 chunks from both places; the server log names no dimension; its End files did not grow
+@pass at most 4 stored sections farther than 12 chunks from those places and from 18 chunks east (the login of a rerun); the server log names no dimension; its End files did not grow
 @fails DhStoredTerrain.areas not empty; Distant Horizons itself sending
 @odds sections past 12 chunks here make CMP-120 worthless: another way brings them
 @from creative-compat-publish #69; feature_writeup/plan_1.4.0_leftovers_2.md ruling M9; deploy/RUNBOOK.md section 7
@@ -34,7 +34,7 @@ sleep 20
 srv> execute in minecraft:the_end run tp @a -255.5 125 0.5 -90 5
 do {"wait": "chunks"}
 sleep 120
-cli:shell python3 "$INST/tools/scratch_query/batches/r1231/r1231_end.py" client --at=-16,0 --at=0,0 --max 4
+cli:shell python3 "$INST/tools/scratch_query/batches/r1231/r1231_end.py" client --at=-16,0 --at=0,0 --at=18,0 --max 4
 srv> save-all flush
 srv:waitlog Saved the game 300
 srv:shell python3 "$INST/tools/scratch_query/batches/r1231/r1231_end.py" size control

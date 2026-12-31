@@ -25,6 +25,7 @@ import com.seibel.distanthorizons.core.network.exceptions.RequestRejectedExcepti
 import com.seibel.distanthorizons.core.network.exceptions.SectionRequiresSplittingException;
 import com.seibel.distanthorizons.core.network.messages.fullData.FullDataSourceRequestMessage;
 import com.seibel.distanthorizons.core.network.messages.fullData.FullDataSourceResponseMessage;
+import com.seibel.distanthorizons.core.pos.DhChunkPos;
 import com.seibel.distanthorizons.core.pos.DhSectionPos;
 import com.seibel.distanthorizons.core.pos.blockPos.DhBlockPos2D;
 import com.seibel.distanthorizons.core.util.WorldGenUtil;
@@ -90,8 +91,8 @@ public final class DhStoredTerrain {
 			values.put(Config.Common.WorldGenerator.generatorPlan.getChatCommandName(), EDhApiGeneratorPlan.CHUNKS_ONLY);
 		}
 		if (area.chunks() > 0) {
-			values.put(Config.Common.WorldGenerator.generationCenterChunkX.getChatCommandName(), 0);
-			values.put(Config.Common.WorldGenerator.generationCenterChunkZ.getChatCommandName(), 0);
+			values.put(Config.Common.WorldGenerator.generationCenterChunkX.getChatCommandName(), centerChunk());
+			values.put(Config.Common.WorldGenerator.generationCenterChunkZ.getChatCommandName(), centerChunk());
 			values.put(Config.Common.WorldGenerator.generationMaxChunkRadius.getChatCommandName(), area.chunks());
 		}
 		SessionConfig told = new SessionConfig();
@@ -119,8 +120,16 @@ public final class DhStoredTerrain {
 		return true;
 	}
 
+	/**
+	 * The chunk to name as the center of an area around 0, 0. DH 3.4.1 takes block (8 + x) * 16 for the middle of chunk x in
+	 * its range check (here and on the client), 8 chunks too far; read from DH, so 0 once that is corrected.
+	 */
+	private static int centerChunk() {
+		return -(new DhChunkPos(0, 0).centerBlockPos().getX() / 16);
+	}
+
 	private static boolean inArea(long pos, StoredTerrainRules.Area area) {
-		if (area.chunks() > 0) return WorldGenUtil.isPosInWorldGenRange(pos, 0, 0, area.chunks());
+		if (area.chunks() > 0) return WorldGenUtil.isPosInWorldGenRange(pos, centerChunk(), centerChunk(), area.chunks());
 		return WorldGenUtil.isPosInWorldGenRange(pos, Config.Common.WorldGenerator.generationCenterChunkX.get(),
 				Config.Common.WorldGenerator.generationCenterChunkZ.get(), Config.Common.WorldGenerator.generationMaxChunkRadius.get());
 	}

@@ -12,6 +12,7 @@ import net.minecraft.client.gui.screens.ConfirmScreen;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.client.gui.screens.worldselection.CreateWorldScreen;
+import net.minecraft.client.multiplayer.ServerData;
 import net.minecraft.network.chat.contents.TranslatableContents;
 import net.minecraftforge.common.MinecraftForge;
 import net.minecraftforge.event.TickEvent;
@@ -154,6 +155,7 @@ public final class CaptureDriver {
 		switch (phase) {
 			case BOOT -> {
 				if (plan.joinServer()) {
+					setServerEntry();
 					LOG.info("[cdevcapture] waiting to join the server from the launch arguments");
 					setPhase(Phase.JOINING);
 					return;
@@ -199,6 +201,16 @@ public final class CaptureDriver {
 				if (phaseTicks == 20) mc.stop();
 			}
 		}
+	}
+
+	/**
+	 * A join from the launch arguments leaves no server entry, and Distant Horizons takes such a session for a replay and
+	 * ignores every message of the server. A join from the server list has one, so the captured client gets one too.
+	 */
+	private void setServerEntry() {
+		if (mc.getCurrentServer() != null || mc.getSingleplayerServer() != null) return;
+		mc.setCurrentServer(new ServerData("cdevcapture", "localhost", false));
+		LOG.info("[cdevcapture] server entry set for the join from the launch arguments (level {})", mc.level != null);
 	}
 
 	private List<Steps.Step> setupSteps() {

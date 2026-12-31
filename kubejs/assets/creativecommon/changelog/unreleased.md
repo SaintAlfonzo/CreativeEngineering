@@ -631,3 +631,4 @@
   - New textures for the echo tools, potion buckets, heat-treated glass, the Liquid Diet Log and End's Delight dishes.
   - Shulker Omelette and its mixture are removed.
   - JEI lists the Milk fluid [missing].
+  - Cave vines in newly explored caves dropped glow berries when water first flowed.
