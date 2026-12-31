@@ -47,7 +47,7 @@ All 2026-12-30, owner, in the coordinator session (AskUserQuestion).
 | M29 | "approved, dont build but add to the plan" (the flavor icon grid) | The 13 icons are approved. [Grid](../test_captures/judgement/decisions_2026-12-30/seasoning_icons_grid.png). The jar builds for the new textures are a step of this plan |
 | M30 | Heat-treated glass: "C cast iron grit" | Installed in the source (`textures/tools #3`); jar not built |
 | M31 | "drop the shulker meat (shulker mollusk are the corrent version), and drop shulker omellete and mixture (pin a review in food additions)" | Shulker Omelette and its mixture are removed and hidden on `cooking-recipes #4`; review row `ingredients #48`. The meat items stay removed |
-| M32 | "the ender skewer also needs a recolor, check the rest of the items in the mod for other examples of the yellow" | End's Delight textures with the old meat colors are recolored; approved 2026-12-30, seven textures installed in the source (`ingredients #48`); jar not built |
+| M32 | "the ender skewer also needs a recolor, check the rest of the items in the mod for other examples of the yellow" | End's Delight textures with the old meat colors are recolored; approved 2026-12-30, seven textures installed in the source (`ingredients #48`), with Display Delight's placed grilled shulker ("swap the right side yellow shulker too"); jar not built |
 | M33 | Liquid Diet Log: "Approve" (blue cover, green label blended through teal) | Installed in the source (`food/types-and-tuning #35`); jar not built |
 
 ## Order
