@@ -446,6 +446,25 @@ Send once PR #607 has passed in the pipeline.
 >
 > Would you like me to write either of these, or would you rather implement them yourself?
 
+### Bug report: downloads from GitHub Pages fail at random (draft, the owner sends it)
+
+Not covered by #604. Found 2026-12-31 on the first install of a 44 file pack; in rc.12, #607 and `main` of that day.
+
+> **Every request sends `Connection: TE`, and GitHub Pages closes the connection after one answer**
+>
+> On a first install from GitHub Pages, small files fail with `Permanently failed to download options.txt (REMOTE_SOURCE)` and the
+> update stops. If the pack also has files for the browser, the manual download screen never opens.
+>
+> `Connection.TE_OFFER` sends `TE: ...` with `Connection: TE`. GitHub Pages (Fastly) reads a `Connection` header without
+> `keep-alive` as "close": it answers one request with `Connection: close` and resets the rest of the pipeline. Each file then has
+> to survive on retries, and the last ones in the queue run out of them.
+>
+> To see it: `curl --http1.1 -sD - -o /dev/null -H "Connection: TE" -H "TE: gzip" https://pages.github.com/` answers
+> `Connection: close`. With `Connection: keep-alive, TE` it stays open.
+>
+> Changing only that string to `\r\nConnection: keep-alive, TE\r\n` fixed it. Same files, same host, 1.19.2 jar of #607:
+> before, 11 of 16 runs lost files, with 4 to 21 retried takes per run; after, 0 of 24 runs, no retries, one lane instead of five.
+
 ## Owner rulings
 
 | # | Item (owner's words) | Ruling | Date | Source |
@@ -568,6 +587,8 @@ Send once PR #607 has passed in the pipeline.
 
 ## Running changes
 
+- 2026-12-31: a fresh import failed on join ("could not be acquired"): AutoModpack's `Connection: TE` header makes GitHub close the
+  connection after each answer (report above). Reproduced outside the game; a one-line change fixes it. Joining again gets the rest.
 - 2026-12-31: rollback by hand, world restore and the update after it passed in the game (`v/test-8`, `v/test-9`); scheduled restart under way.
   Results per test: [design_server_updates.md](design_server_updates.md) section 8.
 - 2026-12-31: the site keeps every version (R97). Before, `v/test-8` had removed `v/test-5` while a server on `v/test-7` could still

@@ -273,6 +273,9 @@ then sign code for every player.
 - The site kept three versions, so `test-8` removed `test-5` while a rollback from `test-7` still led to it. Every version stays since
   `test-9` (R97).
 
+- A second fresh import (2026-12-31) lost three small files and stopped: AutoModpack's requests make GitHub close the connection after
+  each answer. Open; cause, proof and report in [plan_update_pipeline.md](plan_update_pipeline.md), "Bug report".
+
 **Not covered**
 
 - Tests 6 and 7, and the scheduled restart.
