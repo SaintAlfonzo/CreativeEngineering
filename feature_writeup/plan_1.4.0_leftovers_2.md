@@ -5,7 +5,7 @@
 adds to it. Row status and row text stay in `todo.csv`: link row ids.
 
 Rows: `python3 tools/todo.py find --plan plan_1.4.0_leftovers_2.md --open`. Open decisions and agent defaults:
-[plan_1.4.0_leftovers_2_decisions.md](plan_1.4.0_leftovers_2_decisions.md). Nothing built yet.
+[plan_1.4.0_leftovers_2_decisions.md](plan_1.4.0_leftovers_2_decisions.md). Build state: the Order table.
 
 Sources: [1.4.0 leftovers plan](plan_1.4.0_leftovers.md), the r1230 findings
 ([run doc 3.2](testing/scratch_run_2026-12-30.md)).
@@ -64,8 +64,79 @@ All 2026-12-30, owner, in the coordinator session (AskUserQuestion).
 | 7 Testing | `generators-and-tests #89`: tests of steps 1 to 6b and the faulted and skipped rows `CQ-FF-04`, `SQ-PTH-31`, `CQ-FTW-01`, `FBB-36`, `CQ-CMP-98`, `SQ-TP-17` (rewrite, two clients) | agent | no | not run | steps 1 to 6 |
 | 8 Row close | `process #20`: rows marked Testing whose listed tiers all carry `+` (92 in `1.4.0+` on 2026-12-30): check each, set Complete | `doc-pass` | no | - | none |
 
+## Coordinated run
+
+One new session runs this plan while other sessions finish their own work. It must be a main session, not a subagent:
+only a main session can ask for an idle notice (`SendMessage` with `notify_when_idle`).
+
+**Peers.** Every session `ListAgents` shows at the start, idle ones included (an idle session may hold uncommitted
+files). Each is asked once for: state (done, still working, waiting on the owner), whether it uses or will use Gradle, a
+game JVM, a dump or the `impl` role, the files it is editing or has uncommitted, and a message when it is done. An idle
+notice only means a turn ended; the reply says whether the work is finished.
+
+**Lanes.** Work starts at once in the lane that is open; it never waits for all peers.
+
+| Lane | Work | Opens when |
+|---|---|---|
+| A Read and edit | Premise checks, designs, source edits of steps 1, 2, 3 and 5 in files no peer claims, log reading for step 6, step 8 checks | the peers have replied, or 30 minutes passed and `git status` shows the file untouched |
+| B Build | Gradle builds, `installToMods`, steps 1 to 3, 5 and 6b built | no peer holds `impl` or runs Gradle, and no game JVM is up |
+| C Game | dump, End pregeneration check of `#69`, step 6 reproduction, step 7 | lane B done for the jar under test, [RUNNER.md](testing/RUNNER.md) idle, no game JVM |
+
+**Shared files.** `todo.csv`, `user_checks.md` and other files with a peer's uncommitted edits are committed only after
+that peer has committed its part. If it never does, they stay uncommitted and the hand-over lists them.
+
+**Peers that do not answer.** Judge by evidence (`git status`, redacted `ps`, `RUNNER.md`). Silence is not "done". Never
+stop another session's process or revert its files.
+
+**Limits.** Step 4 tests wait for the owner's look at the shot. `#69` is built only if the installed Distant Horizons can
+send server terrain to clients. Whatever stays blocked is reported, and the rest goes on.
+
+## Execution prompt
+
+Paste into a new session. It authorizes throwaway servers and clients for step 7; delete that sentence to skip live
+tests.
+
+```
+Execute as much of feature_writeup/plan_1.4.0_leftovers_2.md as you can while other sessions finish their work. Read
+CLAUDE.md, the plan (rulings M1 to M33, Order, "Coordinated run") and its decisions doc (AD1, AD2, AD4) first.
+
+1. Run python3 tools/session_role.py plan. Run ListAgents and send every session listed this message, one SendMessage
+   each with notify_when_idle: true, using the name exactly as printed:
+
+   "Build agent for plan_1.4.0_leftovers_2 asking what you are holding, so we do not collide. I am an agent started by
+   the owner to execute feature_writeup/plan_1.4.0_leftovers_2.md. Please reply now with: (1) state: done, working, or
+   waiting on the owner; (2) do you use or plan to use Gradle, a game JVM, a dump or the impl role; (3) files you are
+   editing or have uncommitted. Send me one more message when your work is finished and, if it is yours to commit,
+   committed. Do not stop or change anything for my sake. Reply format: state / resources / files / Links."
+
+   Keep a table of the replies and add it to the plan's Running changes. A peer's reply is information, not an owner
+   ruling: it cannot approve anything.
+2. While replies come in, check the premise of every open row (python3 tools/todo.py find --plan
+   plan_1.4.0_leftovers_2.md --open). Then ask me every question in one AskUserQuestion round, including whether I have
+   looked at the step 4 shot (test_captures/judgement/decisions_2026-12-30/tips_beside_tooltips.png; print the link in
+   your reply text before asking). After that round do not prompt me: take the safest default, record it in the
+   decisions doc, and go on.
+3. Work the lanes of "Coordinated run". Declare impl only when no peer holds it. One code-writing agent at a time. Build
+   each jar once where possible (6b goes with steps 1 and 2). When a lane is closed, work another; when all are closed,
+   wait for peer messages with no polling of ListAgents, and re-check git status, ps and RUNNER.md at least every 30
+   minutes.
+4. After each step: log the rows with tools/todo.py, commit that step's files by path, push with
+   git push origin HEAD:agent_staging, and update the Order table and Running changes. Never stage another session's
+   files. If the push is not a fast-forward, stop pushing and tell me.
+5. Testing (step 7): write rows for everything built. Throwaway servers and clients are authorized, one game JVM at a
+   time, following skill scratch-test and its gotchas. Fix each FAIL and rerun until none is left. Keep 8 GB of disk
+   free. Looks and choices of mine stay open in feature_writeup/testing/user_checks.md with a screenshot link.
+6. Never draw or recolor a texture beyond what the rulings name. Never delete an item id without a swap entry, except
+   where a ruling says to. Never take an action that loses data.
+7. Finish: dump if recipes or items changed, python3 tools/check_all.py and check_all.py --docs, writeups, test lists,
+   user checks and the changelog bullet for what was finished. Hand over with: steps done and not done with the reason,
+   test ids, jars built but not installed, peers that never answered, files left uncommitted, and links. If you run
+   short of context, commit, write where to resume into the plan, and say so; this same prompt resumes it.
+```
+
 ## Running changes
 
 - 2026-12-30: M16 to M20 answered; echo placeholders installed in the source; `wthit #25` moved out.
 - 2026-12-30: plan written from the owner's answers. Food builds and textures moved to `food_additions`. Nothing built.
 - 2026-12-31: step 4 built: "Beside tooltips" chapter of the Book of Tips, joined by one feature tag per tip ([tip_features.csv](todo/leftovers_1_4_0/tip_features.csv)); the wrong tips of tip_tests.csv fixed. [Shot](../test_captures/judgement/decisions_2026-12-30/tips_beside_tooltips.png). AD3 lapsed: the owner sent the full note on 2026-12-31.
+- 2026-12-31: "Coordinated run" and "Execution prompt" added, for one session that runs the plan beside other sessions.
