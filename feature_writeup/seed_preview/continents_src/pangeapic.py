@@ -1,20 +1,8 @@
 # SPDX-License-Identifier: GPL-3.0-only
 from pangea import *; import pickle            # the pictures: biome colors with rivers, lakes and river ponds, 19,000 x 44,000 blocks; 'bands': mountain chains and climate bands on top
-M=int(os.environ.get('M',5500)); V=M/W; PX=round(2*VX*V); X0=round((RF-VX)*V); CHN=(214,40,46); BAND=((40,70,235),(0,150,170),(250,215,40),(255,120,0)); NMB=('Frozen','Cold','Temperate','Warm','Hot'); B.ice(COL,K.table()); LEG=[v for v in LEG if v[0]!='Snow']+[('Frozen','snowy_plains'),('Snow on cold heights','snowy_slopes')]
-def ridges(w,sea):                             # chains() of routewide.py with this world's own mountain number
-	e,h=w['e'],w['y']; out=[]
-	for _ in range(4): e=blur(e)
-	for _ in range(6): h=blur(h)
-	for p in contours(e,~sea):
-		i=np.clip(np.rint(p).astype(int),0,len(h)-1); hi=np.convolve(h[i[:,0],i[:,1]]>112,np.ones(9)/9,'same')>.5; q=np.flatnonzero(np.diff(np.r_[0,hi.astype(int),0]))
-		for a,z in zip(q[::2],q[1::2]):
-			if (z-a)*STEP>=900:
-				v=(p[a:z]+.5)*STEP
-				for _ in range(12): v[1:-1]=(v[:-2]+2*v[1:-1]+v[2:])/4
-				out.append(v)
-	return out
+M=int(os.environ.get('M',5500)); V=M/W; PX=round(2*VX*V); X0=round((RF-VX)*V); CHN=(214,40,46); BAND=((40,70,235),(0,150,170),(250,215,40),(255,120,0)); NMB=('Frozen','Cold','Temperate','Warm','Hot'); B.ice(COL,K.table()); LEG=[v for v in LEG if v[0]!='Snow']+[('Snowy','snowy_plains'),('Frozen','ice_spikes')]
 def view(no,bands=False):
-	s=seed_of(no); w,R=pickle.load(open(f'{D}pangea_{s}.pkl','rb')); A_=loaded(w); s,y,b,sea,x,yf,bf,sf=A_; r=wetter(water_of(R,y),y,b,sea,s); r['ponds']=[v for v in r['ponds'] if v[3]>0]; pool=(yf<62)&~sf; Lp=label(pool); pool&=np.bincount(Lp.ravel())[Lp]>=20
+	s=seed_of(no); w,R=pickle.load(open(f'{D}pangea_{s}.pkl','rb')); A_=loaded(w); s,y,b,sea,x,yf,bf,sf=A_; r=rivers_of(w,R,y,b,sea); r['ponds']=[v for v in r['ponds'] if v[3]>0]; pool=(yf<62)&~sf; Lp=label(pool); pool&=np.bincount(Lp.ravel())[Lp]>=20
 	base=np.asarray(biome(no,A_,M,True),np.float32).copy(); base*=1-(.38*np.clip((56-up(np.where(sea,y,62)[C0,C0],M))/44,0,1))[...,None]      # deep sea darker in every climate
 	for q,co in ((3,DK),(0,BR[2])):
 		m=pool.astype(np.float32)
@@ -27,7 +15,7 @@ def view(no,bands=False):
 		for k,(v,c) in enumerate(zip((-.45,-.15,.2,.55),BAND)):
 			a=t>v; a=big(a); a=~big(~a); f=np.where(a,np.maximum(t-v,.002),np.minimum(t-v,-.002)); f=up(blur(blur(f))[C0,C0],M); gy,gx=np.gradient(f); g=np.maximum(np.hypot(gx,gy),1e-9); dist=abs(f)/g
 			for wd,co in ((9,(18,18,34)),(5.4,c)): z=np.clip(wd*M/11000+.5-dist,0,1)[...,None]; base=base*(1-z)+np.array(co,np.float32)*z
-	im=Image.fromarray(np.clip(base,0,255).astype('uint8')); del base; ch=ridges(w,sea) if bands else []
+	im=Image.fromarray(np.clip(base,0,255).astype('uint8')); del base; ch=B.ranges(w['e'],w['y'],sea) if bands else []
 	if bands:
 		Q=2; k=M*Q/W; bg=im.resize((M*Q,M*Q),Image.BICUBIC); d=ImageDraw.Draw(bg)
 		for wd,co in ((17,DK),(9,CHN)):

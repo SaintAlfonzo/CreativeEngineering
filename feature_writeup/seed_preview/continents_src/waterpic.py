@@ -1,6 +1,6 @@
 # SPDX-License-Identifier: GPL-3.0-only
 from finepic import *                          # biome colors with water only: rivers, lakes and the ponds at the end of a river
-if os.environ.get('ICE'): bounds.ice(COL,K.table()); LEG=[v for v in LEG if v[0]!='Snow']+[('Frozen','snowy_plains'),('Snow on cold heights','snowy_slopes')]
+if os.environ.get('ICE'): bounds.ice(COL,K.table()); LEG=[v for v in LEG if v[0]!='Snow']+[('Snowy','snowy_plains'),('Frozen','ice_spikes')]
 def watermap(no,A_):
 	s,y,b,sea,x,yf,bf,sf=A_; M=4000; r=rivers(s,y); al=len(r['ponds']); r['ponds']=[v for v in r['ponds'] if v[3]>0]
 	pool=(yf<62)&~sf; Lp=label(pool); pool&=np.bincount(Lp.ravel())[Lp]>=20; base=np.asarray(biome(no,A_,M,True),np.float32).copy()

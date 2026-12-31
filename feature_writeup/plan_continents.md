@@ -48,6 +48,15 @@ Rows: `biomes #34` to `#36`. Open decisions: [plan_continents_decisions.md](plan
 | CNT-37 | "use 33, 37, 38, 32 for biome color and detailed" | The four seeds drawn, from a sheet of eight | 2026-12-30 | chat 2026-12-30 |
 | CNT-38 | "temp bands should be flatter and smooth/sinelike, hot and frozen should get minimum band sizes on land as well" | Section 2.13, climate; replaces the way mountains bend the bands in 2.12 (CNT-30): they now only draw the lines a little | 2026-12-30 | chat 2026-12-30 |
 | CNT-39 | "frozen biomes should be blue ice color, colder biomes always with snowy are white like snow, to show the temp contrast better" | Section 2.13, colors | 2026-12-30 | chat 2026-12-30 |
+| CNT-40 | "the temperate band should be shrunk so its neighbors can get slightly larger"; "investigate bending temp bands around coast lines instead of mountain lines" | Section 2.14, climate; replaces the wide temperate band of CNT-35 | 2026-12-30 | chat 2026-12-30 |
+| CNT-41 | "cold biomes have too many river pond ends and deserts too few rrivers overall, jungle rivers should cut throguh mountains and high terrain easier" | Section 2.14, rivers | 2026-12-30 | chat 2026-12-30 |
+| CNT-42 | "id like snowy biomes white, forzen biomes blue ice" | Section 2.14, colors; replaces the color rule of CNT-39 | 2026-12-30 | chat 2026-12-30 |
+| CNT-43 | "temp bands can bend around land more than the bend allows now, and connect and follow mountain ranges to set biome temps"; "dont connect to mostly vertical, dont connect to circular ranges, band can connect to and disconnect from when needed (not follow entire length)"; "they should get more budget to follow a mountain horizontally if the start/end or connect/disconnect points are within their range, while still avoiding LONG vertical ranges that extend accross band ranges" | Section 2.14, climate; replaces CNT-38 where it kept the lines flat | 2026-12-30 | chat 2026-12-30 |
+| CNT-44 | North-south breaks ("more vertical breaks than horizontal breaks") were tried and turned down: "land seems to be borken up how i dont want. id like land to be frequently connected horizontally, with frequent horizontal seperation lines"; then "horizontal breaks are too smooth, allow large vertical swing and start/end point differences, reduce number to 1 or 2 per seed"; "breaks should be in random positions" | Section 2.14, breaks | 2026-12-30 | chat 2026-12-30 |
+| CNT-45 | "continents are still too connected; the seperatiobn lines look good but they are very conneccted horizontally and natural 'random' seperation should be introduced more" | Section 2.14, cracks; eases the fewer, larger continents of CNT-36 | 2026-12-30 | chat 2026-12-30 |
+| CNT-46 | "climate lines can follow break lines for further and higher/lower before breaking off, climate lines need to be somewhere between curviness now and original curviness that went back on itself, climate band start and end point can and should be at different vertical positions so the lines take unique routes"; "when a temp band follows a coast it should follow the center of the ocean between 2 bodies or a certain distance from the coast" | Section 2.14, climate | 2026-12-30 | chat 2026-12-30 |
+| CNT-47 | "that looks great", "but keep going" | The shapes of [land_breaks_31_38.png](seed_preview/land_breaks_31_38.png) are accepted; eight seeds in full | 2026-12-30 | chat 2026-12-30 |
+| CNT-48 | "use warm ocean up to the border on the warmest south end, keep luke warm on the east and west edges" | Section 2.14, sea; the floor along the south border stays deep, only the biome is Warm Ocean | 2026-12-30 | chat 2026-12-30 |
 
 ## 1. What makes the continents
 
@@ -344,6 +353,30 @@ The numbers of 2.12 are the first round; this table replaces them (`bounds.py`):
 | Colors | Ice blue: biomes of which at least three quarters of the climate entries are in the frozen climate (17). Snow white: the other biomes with snow all year, like peaks and slopes (9) | |
 | Rivers | Arid, dry, neither, wet, wetland: step 5, 1.6, 0.8, 0.2, 0.15; start 0.1, 0.65, 1.3, 7, 9. Then `wetter.py`: in wet land short side rivers, mostly to a pond, then links between rivers | km per square kilometer: arid 0 to 0.20, dry 0.35 to 0.60, neither 0.58 to 0.63, wet 0.95 to 1.69, wetland 1.13 to 2.04 |
 
+### 2.14 The clustered world, third round (CNT-40 to CNT-48)
+
+- [Land, water and climate lines, seeds 31 to 38](seed_preview/land_breaks_31_38.png): the shapes the owner accepted (CNT-47).
+- [The same eight in full](seed_preview/clustered_31_38_grid.png): biomes, rivers, lakes, mountain ranges, climate lines.
+
+The table replaces the matching lines of 2.13; the pictures of single seeds in 2.12 and 2.13 show the rounds before. Everything else stays. Settings: `bounds.py`.
+
+| Part | Now | Measured on the eight seeds |
+|---|---|---|
+| Land | 74 % land before the pull (was 58 %), because breaks and cracks take some away | 39 to 51 % land, three to six landmasses from 20 square kilometers |
+| Breaks | One or two per seed from west to east at random heights, at least 8,000 blocks apart in the middle. Rough edges, 260 to 1,500 blocks half width, bends of up to several thousand blocks; one end lies 2,500 to 9,500 blocks farther north or south than the other. One in four has a land bridge | |
+| Cracks | Random straits in any direction, pieces about 4,300 blocks across, 130 to 800 blocks half width; short pieces and small rings are left out | |
+| Climate lines | The cheapest way from the west side to the east side over a map of costs: open sea, breaks and mountain ranges are cheap, land is dear. Each end has its own height (1,500 to 6,500 blocks apart). At sea a line keeps to the middle of a strait or 650 blocks from the coast. It may turn back a little on itself and keeps 1,900 blocks from the next line | 61 to 81 % of their length at sea, 9 to 25 % along ranges, 5 to 19 % over open land. Middle distance to the coast at sea 500 to 700 blocks |
+| Ranges a line may follow | Stretches of at least 700 blocks that run more east-west than north-south (0.8 to 1). Left out: rings (ends of a 5,000 block stretch closer than half its length) and short ranges that run mostly north-south. A line gets on and off anywhere | |
+| Bands | The starting lines move in up to eight steps until frozen has 13 % of the land, cold 14, temperate 26, warm 14, hot 13; frozen and hot count most when not all fit | Frozen 13 to 27 %, cold 13 to 27, temperate 22 to 33, warm 9 to 27, hot 14 to 29 |
+| Desert rivers | Step 2 and start 0.6 (were 5 and 0.1). A landmass with at least 3 square kilometers of arid land tries up to four stronger settings until it has 0.28 km per square kilometer there | 0.19 to 0.57 km per square kilometer; ordinary land 0.48 to 0.61 |
+| Rivers in frozen and cold land | A fifth of the side rivers that end in a pond go, three in ten main rivers dry up instead, no extra side rivers in wet land there | 6 to 20 river ponds per 100 km of river, other land 16 to 28 |
+| Jungle rivers | High ground costs 13 % of the usual in and within 900 blocks of jungle; drawn as an open gorge up to 170 blocks high instead of a tunnel | 3 to 28 km of jungle river on ground above 110 |
+| Sea in the hot band | Warm Ocean up to the south border, Deep Lukewarm Ocean along the west and east border; the floor is deep at all of them | 100 % each on seeds 31, 35 and 38, away from the corners |
+| Colors | Ice blue: ice, frozen or glacial by name, and Siberian Taiga and Rocky Mountains, the frozen kinds without snow cover. White: every other snowy biome | |
+
+North-south breaks gave more straits running north to south, but the owner turned them down (CNT-44); their code is gone.
+Still to fix: a few thin, straight slivers of land about 525 blocks from the west and east border (seeds 36 and 37).
+
 ## 3. Changing it
 
 In Creative Worldgen, as one step between Minecraft's continent function and Tectonic's curve, so that all users of the number (Tectonic, Terralith's arches and
@@ -523,3 +556,4 @@ Land and sea of an 80,000 x 80,000 map take 0.15 seconds outside the game, so st
 - 2026-12-30: seed 22, an unpicked random seed, drawn as the baseline for the world bounds (2.11).
 - 2026-12-30: CNT-28 to CNT-32: the clustered world, drawn on seed 22 (2.12).
 - 2026-12-30: CNT-33 to CNT-39: larger continents, wide temperate band, deep pools, wet land with more rivers; four seeds in detail (2.13).
+- 2026-12-30: CNT-40 to CNT-48: random west-east breaks and cracks, climate lines that follow straits and ranges, desert and jungle rivers, Warm Ocean in the south; eight seeds (2.14).
