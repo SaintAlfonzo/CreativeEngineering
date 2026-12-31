@@ -81,7 +81,7 @@
 			"flag": "tip_on_creativecompat:right_click_a_belt_sail_seat_toolbox_fridge",
 			"title": "Creative Compat",
 			"topic": "Building and Music",
-			"text": "$(li)Right-click a belt, sail, seat, toolbox, fridge, kitchen counter or smokestack with a dye to color it in place"
+			"text": "$(li)Right-click blocks like a belt, sail, seat, toolbox, fridge, kitchen counter or smokestack with a dye to color it in place"
 		},
 		{
 			"type": "creativecompat:tip",

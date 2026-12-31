@@ -10,7 +10,7 @@
 			"type": "creativecompat:tip",
 			"flag": "tip_on_loading_tips:composters_turn_food_into_bone_meal",
 			"title": "Vanilla",
-			"text": "$(li)Composters turn plants, food, straw, bark and sawdust into bone meal"
+			"text": "$(li)Composters turn plants, food, straw, bark, sawdust and others into bone meal"
 		},
 		{
 			"type": "creativecompat:tip",
@@ -46,7 +46,7 @@
 			"type": "creativecompat:tip",
 			"flag": "tip_on_loading_tips:sweet_berry_bushes_slow_you_down_and_deal_damage",
 			"title": "Vanilla",
-			"text": "$(li)Sweet berry bushes slow you down and hurt you unless you wear leggings"
+			"text": "$(li)Sweet berry bushes slow and hurt you unless you wear leggings; raspberry bushes only slow you"
 		}
 	]
 }

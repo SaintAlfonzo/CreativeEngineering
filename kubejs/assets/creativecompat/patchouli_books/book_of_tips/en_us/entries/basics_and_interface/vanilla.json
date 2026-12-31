@@ -40,7 +40,7 @@
 			"type": "creativecompat:tip",
 			"flag": "tip_on_loading_tips:magma_blocks_deal_damage_when_stepped_on",
 			"title": "Vanilla",
-			"text": "$(li)Magma blocks hurt anything on them unless it crouches or wears Frost Walker boots"
+			"text": "$(li)Magma blocks burn anything on them unless it crouches or wears Frost Walker boots; they also heat the air nearby and melt snow"
 		}
 	]
 }

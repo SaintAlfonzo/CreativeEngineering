@@ -494,7 +494,7 @@ Loading Tips tips that are still unchanged. Edit a line in place or note the num
 - `OT-005`: Endermen are hurt by water, anger when looked at, ignore you behind a carved pumpkin and never pick up blocks
 - `OT-006`: Smelt sand into glass; glass breaks into shards unless mined with Silk Touch, and shards craft back into glass
 - `OT-007`: Shields cut damage from the front, Creeper blasts included, and better shields cut more; an axe hit disables one for 5 seconds
-- `OT-008`: Fortune works on coal, copper, iron, gold, redstone, lapis, diamond, emerald and quartz ores, and on ancient debris
+- `OT-008`: Fortune boosts ore drops, modded ores like zinc and aluminum included, and ancient debris
 - `OT-009`: Monsters cannot spawn on lit blocks, or on bottom slabs, glass, carpet or leaves
 - `OT-010`: Sprinting makes you hungrier
 - `OT-011`: Villagers trade for emeralds, and every trade gives them experience toward better trades
@@ -507,10 +507,10 @@ Loading Tips tips that are still unchanged. Edit a line in place or note the num
 - `OT-018`: Milk removes all potion effects
 - `OT-019`: Looting increases mob drops
 - `OT-020`: Animals that die on fire drop cooked meat, whether from Fire Aspect, Flame or lava
-- `OT-021`: Blazes are weak to snowballs
+- `OT-021`: Blazes are hurt by water, snowballs, powder snow and freezing cold; cold air also slows them
 - `OT-022`: Soul sand slows you down unless your boots have Soul Speed, which makes you faster on soul sand and soul soil
 - `OT-023`: Scaffolding can be climbed, reaches 6 blocks out from a support, and breaks all at once from the bottom
-- `OT-024`: Composters turn plants, food, straw, bark and sawdust into bone meal
+- `OT-024`: Composters turn plants, food, straw, bark, sawdust and others into bone meal
 - `OT-025`: Barrels cost less than chests and open with a block on top, but cannot join into a double chest
 - `OT-026`: Smokers cook food and blast furnaces smelt ores and raw metal twice as fast as a furnace, but take only their own kind
 - `OT-027`: Anvils rename items cheaply and repair or combine them; costs rise with each use but never become 'Too Expensive'
@@ -539,12 +539,12 @@ Loading Tips tips that are still unchanged. Edit a line in place or note the num
 - `OT-050`: Underwater, Respiration and turtle shells add breath, Aqua Affinity restores mining speed and Depth Strider speeds you up
 - `OT-051`: A thrown ender pearl teleports you where it lands, costs a little health and sometimes spawns an Endermite
 - `OT-052`: Chorus fruit teleports you randomly
-- `OT-053`: Golden foods give Regeneration and Absorption; gilded foods give more of both plus Resistance and Fire Resistance
+- `OT-053`: Golden foods give Regeneration and Absorption; gilded foods give more of both plus Resistance and Fire Immunity
 - `OT-054`: Potions of Speed make you run faster
 - `OT-055`: Potions of Strength increase melee damage
 - `OT-056`: Potions of Haste speed up mining
 - `OT-057`: Potions of Night Vision let you see in the dark
-- `OT-058`: Potions of Fire Resistance stop lava damage
+- `OT-058`: Potions of Fire Immunity stop fire and lava damage
 - `OT-059`: Potions of Water Breathing let you breathe underwater
 - `OT-060`: Lingering potions create effect clouds
 - `OT-061`: Splash potions affect multiple entities
@@ -553,14 +553,14 @@ Loading Tips tips that are still unchanged. Edit a line in place or note the num
 - `OT-064`: Cartography tables zoom out, copy and lock maps; a cauldron of water wipes one clean
 - `OT-065`: Looms put patterns on banners; banner pattern items unlock the rare ones
 - `OT-066`: Fireballs can be hit back at Ghasts
-- `OT-067`: Magma blocks hurt anything on them unless it crouches or wears Frost Walker boots
-- `OT-068`: Ice melts near bright light, packed ice near lava or magma, and blue ice only where lava touches it
-- `OT-069`: Blue ice is the slipperiest block to walk on. Boats have 3 speeds on ice, each slower than in vanilla: blue ice is fastest (as fast as vanilla ice), then packed ice, then plain ice
+- `OT-067`: Magma blocks burn anything on them unless it crouches or wears Frost Walker boots; they also heat the air nearby and melt snow
+- `OT-068`: Ice melts near fire, torches, lava or salt and in hot biomes; packed ice needs lava or magma close by, blue ice only touching lava
+- `OT-069`: Blue ice is the slipperiest to walk on; boats are slower on ice than in vanilla, fastest on blue ice, then packed, then plain
 - `OT-070`: Lava flows further in the Nether
 - `OT-071`: Water cannot be placed in the Nether, except in a cauldron
 - `OT-072`: A sponge soaks up to 256 water blocks; dry a wet one in a furnace or by placing it in the Nether
 - `OT-073`: A conduit in a prismarine frame gives Conduit Power underwater, and a full frame makes it attack hostile mobs
-- `OT-074`: A beacon's pyramid size unlocks effects, a richer base block strengthens them, payment sets the range, glass colors the beam
+- `OT-074`: A bigger beacon pyramid unlocks effects, a richer base strengthens them, payment sets the range, and glass or corundum colors the beam
 - `OT-075`: Elytra let you glide from a height; repair them with phantom membrane
 - `OT-076`: Fireworks boost elytra flight
 - `OT-077`: Shulker boxes keep their items when broken; craft them from shulker shells, dropped by Shulkers in End Cities
@@ -576,7 +576,7 @@ Loading Tips tips that are still unchanged. Edit a line in place or note the num
 - `OT-087`: Blocking a Ravager's bite with a shield stuns it, and it roars to knock you back when it recovers
 - `OT-088`: Vindicators are fast and dangerous
 - `OT-089`: Some Pillager outposts hold caged Allays
-- `OT-090`: Villagers take the job of a free workstation nearby and keep it once you have traded with them
+- `OT-090`: Villagers claim a free workstation, keep the job once you trade, and restock there up to twice a day
 - `OT-091`: Snow Golems leave snow trails and throw snowballs; shear off the pumpkin to see their face
 - `OT-092`: Suspicious stew gives one effect, set by the flower it was made with
 - `OT-093`: Lava buckets are a great furnace fuel
@@ -585,18 +585,18 @@ Loading Tips tips that are still unchanged. Edit a line in place or note the num
 - `OT-096`: An open trapdoor above a ladder can be climbed like one
 - `OT-097`: Stairs, slabs, fences, walls, panes and many other partial blocks can hold water
 - `OT-098`: Fences connect to solid blocks and are too high to jump, and fence gates in them open either way
-- `OT-099`: Pointed dripstone fills cauldrons
+- `OT-099`: Water or lava above pointed dripstone slowly fills a cauldron below; water also grows it, and falling on a stalagmite hurts more
 - `OT-100`: Powder snow freezes anyone who sinks into it; leather boots let you walk on top
 - `OT-101`: Magma cubes are immune to fire
 - `OT-102`: Piglin Brutes never barter
 - `OT-103`: Hoglins breed with crimson fungus and flee warped fungus, portals and respawn anchors; out of the Nether they become Zoglins
 - `OT-104`: Bastions hold gold blocks and rich loot, Pigstep disc included
-- `OT-105`: Compasses point to spawn in the Overworld, to your entry portal in the Nether and to the exit portal in the End
+- `OT-105`: The magical pull of the Overworld points compasses to the portal home in other dimensions; at home they point to spawn
 - `OT-106`: Daylight detectors give a signal in sunlight, or at night once clicked to invert them
 - `OT-107`: Sand, gravel and concrete powder fall with nothing below; a falling anvil or pointed dripstone hurts what it hits
 - `OT-108`: Concrete powder hardens into concrete when it touches water
 - `OT-109`: Item frames go on any face, floors and ceilings included; a glass item frame hides its frame
-- `OT-110`: Honey bottles remove poison
+- `OT-110`: Honey bottles cure Poison, milk also clears Wither, and an Antidote cures Toxin
 - `OT-111`: Feed baby horses sugar, wheat, apples or hay to make them grow faster
 - `OT-112`: Raw fish heals injured cats
 - `OT-113`: Zombies break wooden doors on Hard difficulty
@@ -613,13 +613,10 @@ Loading Tips tips that are still unchanged. Edit a line in place or note the num
 - `OT-124`: Water and lava make cobblestone, or other stones when the lava touches certain blocks
 - `OT-125`: Obsidian forms when water hits source lava
 - `OT-126`: Obsidian and crying obsidian cannot be pushed by pistons
-- `OT-127`: Strongholds have libraries full of books
-- `OT-128`: Eyes of Ender lead to the portal
 - `OT-129`: Shulkers fire levitation bullets
 - `OT-130`: Every player can take an elytra from each End ship
 - `OT-131`: Armor stands have arms and can hold an item in each hand
 - `OT-132`: Pistons push up to 12 blocks; sticky pistons also pull one back, even another piston
-- `OT-133`: Redstone torches invert signals
 - `OT-134`: TNT is lit by flint and steel, fire charges, fire, redstone or Flame arrows
 - `OT-135`: The recovery compass, crafted with echo shards, points to where you last died
 - `OT-136`: Swift Sneak, found only in Ancient City chests, lets you walk faster while crouching
@@ -630,7 +627,6 @@ Loading Tips tips that are still unchanged. Edit a line in place or note the num
 - `OT-141`: Firework rockets with stars deal blast damage when fired from crossbows
 - `OT-142`: Multishot fires three arrows and Piercing goes through mobs, but not both; Quick Charge reloads faster
 - `OT-143`: Sweeping Edge increases the damage of your sword's sweep attack
-- `OT-144`: Knockback is great for keeping Creepers at a distance
 - `OT-145`: Smite hits undead harder, Bane of Arthropods hits spiders harder and cuts cobwebs fast; neither combines with Sharpness
 - `OT-146`: Impaling tridents deal extra damage to all aquatic mobs
 - `OT-147`: Tridents: Loyalty returns them, Channeling calls lightning, Riptide launches you in rain, water or a cauldron but excludes both
@@ -638,23 +634,22 @@ Loading Tips tips that are still unchanged. Edit a line in place or note the num
 - `OT-149`: Tipped arrows can apply potion effects from a distance
 - `OT-150`: Observers detect block updates in front of them
 - `OT-151`: Target blocks give a stronger redstone signal if hit in the center
-- `OT-152`: Note blocks play different sounds depending on the block below
+- `OT-152`: Note blocks take their sound from the block below: stone drum, sand snare, glass click, wood bass, wool guitar, clay flute, gold bell
 - `OT-153`: Trapped chests give off a redstone signal when opened
-- `OT-154`: Redstone repeaters can delay signals up to 0.4 seconds
+- `OT-154`: Right-click a repeater to set its delay from 1 to 4 redstone ticks: 0.1, 0.2, 0.3 or 0.4 seconds
 - `OT-155`: Droppers move items, while dispensers use them
 - `OT-156`: Dispensers can equip armor onto players and armor stands
 - `OT-157`: Powered rails speed carts up slopes, detector rails signal when a cart passes and activator rails eject riders
-- `OT-158`: Redstone dust can travel up transparent blocks like glass
 - `OT-159`: Slime blocks bounce you, honey blocks stop jumps and let you slide down walls, and the two never stick together
-- `OT-160`: Sweet berry bushes slow you down and hurt you unless you wear leggings
+- `OT-160`: Sweet berry bushes slow and hurt you unless you wear leggings; raspberry bushes only slow you
 - `OT-161`: Foxes pick up and use dropped items, so a Fox holding a Fire Aspect sword can set you alight
 - `OT-162`: Polar Bears are peaceful unless you get near their cubs
 - `OT-163`: Pandas have personalities set by their genes, and a sneezing baby Panda can drop slimeballs
 - `OT-164`: Parrots imitate nearby hostile mobs, and cookies poison them
 - `OT-165`: Hero of the Village, good gossip and curing a Zombie Villager lower prices; a cure's discount is lost if it turns again
-- `OT-166`: Iron Golems guard villages and drop no iron when killed; heal one with iron ingots
+- `OT-166`: Iron Golems guard villages; heal one with iron ingots, and armorers and smiths patch them up by day
 - `OT-167`: Vindicators named 'Johnny' will attack every nearby mob
-- `OT-168`: A totem of undying saves you from your hand or your charm slot
+- `OT-168`: A totem of undying saves you in your hand or your charm slot
 - `OT-169`: Vexes are summoned by Evokers and can fly through walls
 - `OT-170`: Phantoms come after {nights} nights in a row without sleep; wind chimes keep them away
 - `OT-171`: Slow Falling potions are made using phantom membranes
@@ -668,18 +663,18 @@ Loading Tips tips that are still unchanged. Edit a line in place or note the num
 - `OT-179`: Fish, axolotls and tadpoles can be carried in water buckets
 - `OT-180`: Pufferfish deal poison damage if you touch them
 - `OT-181`: Lush Caves are filled with moss, glow berries, and spore blossoms
-- `OT-182`: Pointed dripstone can be used to create infinite lava or water
+- `OT-182`: Pointed dripstone over a cauldron can be used to create infinite lava or water
 - `OT-183`: Azalea trees mark the location of a Lush Cave below
-- `OT-184`: Lightning rods protect your wooden roofs from fire
-- `OT-185`: Tinted glass blocks light but is still transparent
+- `OT-184`: Lightning rods protect your wooden structures from fire
+- `OT-185`: Tinted glass blocks light but still counts as transparent
 - `OT-186`: Budding amethyst in underground geodes grows clusters that drop four shards; it cannot be moved, even with Silk Touch
 - `OT-187`: Deepslate is tougher than stone and takes longer to mine
 - `OT-188`: End crystal beams can be blocked with blocks to stop the Dragon's heal
-- `OT-189`: The dragon breath can be collected in glass bottles
+- `OT-189`: Dragon breath can be collected in glass bottles
 - `OT-190`: Lingering potions are made using dragon breath
 - `OT-191`: Wither Skeletons spawn only in Nether Fortresses and sometimes drop their skull
 - `OT-192`: Three Wither Skeleton skulls on a T of soul sand or soul soil summon the Wither, which drops a Nether star
-- `OT-193`: Netherite armor is fireproof and won't burn in lava
+- `OT-193`: Netherite equipment is fireproof and won't burn in lava
 - `OT-194`: Ancient debris is most common around y 15 in the Nether and smelts into netherite scrap
 - `OT-195`: Lodestones allow compasses to point to a specific block
 - `OT-196`: Piglins love gold and will barter with you for it
@@ -687,30 +682,30 @@ Loading Tips tips that are still unchanged. Edit a line in place or note the num
 - `OT-198`: Piglin Brutes protect Bastions and cannot be distracted by gold
 - `OT-199`: Zombified Piglins are neutral until you attack them
 - `OT-200`: Ghast tears are used to brew Regeneration potions
-- `OT-201`: Magma cream is used for Fire Resistance potions
-- `OT-202`: Ruined portals appear in both the Overworld and the Nether
+- `OT-201`: Magma cream is used for Potions of Fire Immunity
 - `OT-203`: Respawn anchors, made from crying obsidian and charged with glowstone, set your spawn in the Nether and explode elsewhere
-- `OT-204`: Blackstone can be used as a substitute for cobblestone
-- `OT-205`: Basalt Deltas are home to Magma Cubes and ash particles
+- `OT-204`: Blackstone can be used as a substitute for cobblestone in many crafts
+- `OT-205`: Basalt Deltas are home to Magma Cubes and ash rain
 - `OT-206`: A coal block smelts 80 items, 8 more than its nine coal; a dried kelp block smelts 20 and bamboo only 0.25
 - `OT-207`: Frost Walker boots freeze the water under you so you can walk on it
-- `OT-208`: Place lava or water above pointed dripstone to slowly drip it into a cauldron below!
 - `OT-209`: Baby mobs have their own models instead of being shrunken adults
-- `OT-210`: In the JEI search, @ finds a mod, # tooltip text, $ a tag and ^ a color, as in @create, $logs or ^red
+- `OT-210`: In the JEI search, @ finds a mod, # tooltip text, $ a tag and ^ a color, as in @create, $armor or ^red
 - `OT-211`: Search words in JEI add up: @create ^red shows red Create items, and a minus leaves items out, as in ^red -@create
 - `OT-212`: Sneak and right-click a grindstone with a worn metal sword or axe to repair it for free, up to a third
 - `OT-213`: With its ingot in the other hand, a grindstone repairs a metal sword or axe up to two thirds; grind enchantments off first
 - `OT-214`: A deployer using a worn metal sword or axe on a grindstone repairs it for free, up to a third
-- `OT-215`: Potions of Invisibility greatly reduce mob detection range, but remove armor for full effect!
-- `OT-216`: Clocks show the time of day, but don't work in the Nether or End!
-- `OT-217`: Spiders climb walls by treating block sides as ladders!
+- `OT-215`: Potions of Invisibility greatly reduce mob detection range, but remove armor for full effect
+- `OT-216`: Clocks show the time of day, but don't work in the Nether or End
+- `OT-217`: Spiders climb walls by treating block sides as ladders
+- `OT-218`: Under a note block, packed ice chimes, bone plays xylophone, soul sand a cowbell, pumpkin a didgeridoo and hay a banjo
+- `OT-219`: A dispenser can put armor or a carved pumpkin on you, and with Curse of Binding it stays on until you die or it breaks
 
 ### 2.17 Added or reworded after you read section 2 (16)
 
 - `OT-218`: Framed blocks: the Create wrench turns them, the Engineer's Hammer empties them, the Engineer's Screwdriver turns the texture
 - `OT-219`: Right-click your pet with an empty hand to make it stay or follow; once it has slept in a pet bed it can also wander and guard
 - `CT-273`: Banners can hang under blocks and from rope
-- `CT-274`: Right-click a belt, sail, seat, toolbox, fridge, kitchen counter or smokestack with a dye to color it in place
+- `CT-274`: Right-click blocks like a belt, sail, seat, toolbox, fridge, kitchen counter or smokestack with a dye to color it in place
 - `CT-275`: A faucet on a water source or a waterlogged block never runs dry
 - `CT-276`: Blow air through a wet sponge next to soap with a bellows or fan to wash dye off items and blocks
 - `CT-277`: Mix treats of one family in a jar, such as cookies, candies or berries; the top one comes out first

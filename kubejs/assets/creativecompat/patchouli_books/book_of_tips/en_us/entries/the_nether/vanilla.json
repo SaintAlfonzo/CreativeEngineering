@@ -10,7 +10,7 @@
 			"type": "creativecompat:tip",
 			"flag": "tip_on_loading_tips:blazes_are_weak_to_snowballs",
 			"title": "Vanilla",
-			"text": "$(li)Blazes are weak to snowballs"
+			"text": "$(li)Blazes are hurt by water, snowballs, powder snow and freezing cold; cold air also slows them"
 		},
 		{
 			"type": "creativecompat:tip",
@@ -94,7 +94,7 @@
 			"type": "creativecompat:tip",
 			"flag": "tip_on_loading_tips:netherite_armor_is_fireproof_and_wont_burn_in",
 			"title": "Vanilla",
-			"text": "$(li)Netherite armor is fireproof and won't burn in lava"
+			"text": "$(li)Netherite equipment is fireproof and won't burn in lava"
 		},
 		{
 			"type": "creativecompat:tip",
@@ -136,7 +136,7 @@
 			"type": "creativecompat:tip",
 			"flag": "tip_on_loading_tips:magma_cream_is_used_for_fire_resistance_potions",
 			"title": "Vanilla",
-			"text": "$(li)Magma cream is used for Fire Resistance potions"
+			"text": "$(li)Magma cream is used for Potions of Fire Immunity"
 		},
 		{
 			"type": "creativecompat:tip",
@@ -148,13 +148,13 @@
 			"type": "creativecompat:tip",
 			"flag": "tip_on_loading_tips:blackstone_can_be_used_as_a_substitute_for",
 			"title": "Vanilla",
-			"text": "$(li)Blackstone can be used as a substitute for cobblestone"
+			"text": "$(li)Blackstone can be used as a substitute for cobblestone in many crafts"
 		},
 		{
 			"type": "creativecompat:tip",
 			"flag": "tip_on_loading_tips:basalt_deltas_are_home_to_magma_cubes_and_ash",
 			"title": "Vanilla",
-			"text": "$(li)Basalt Deltas are home to Magma Cubes and ash particles"
+			"text": "$(li)Basalt Deltas are home to Magma Cubes and ash rain"
 		}
 	]
 }

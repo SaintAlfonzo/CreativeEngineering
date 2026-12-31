@@ -4,7 +4,7 @@
 	"category": "creativecompat:caves_and_oceans",
 	"sortnum": 0,
 	"read_by_default": true,
-	"flag": "|tip_on_loading_tips:mud_is_made_from_dirt_and_water,tip_on_loading_tips:respiration_iii_lets_you_breathe_longer,tip_on_loading_tips:sponge_blocks_soak_up_nearby_water,tip_on_loading_tips:conduits_require_a_prismarine_frame,tip_on_loading_tips:pointed_dripstone_fills_cauldrons,tip_on_loading_tips:sculk_catalysts_create_sculk_blocks,tip_on_loading_tips:cobblestone_forms_from_water_and_lava,tip_on_loading_tips:obsidian_forms_when_water_hits_source_lava,tip_on_loading_tips:drowned_mobs_can_spawn_with_tridents_and,tip_on_loading_tips:dolphins_will_lead_you_to_shipwrecks_if_you_feed,tip_on_loading_tips:soul_sand_underwater_creates_bubble_columns_that,tip_on_loading_tips:kelp_can_be_smelted_into_dried_kelp_for_a_quick,tip_on_loading_tips:sea_pickles_provide_light_when_placed_underwater,tip_on_loading_tips:coral_fans_must_stay_in_water_or_they_will_turn,tip_on_loading_tips:tropical_fish_can_be_carried_in_buckets,tip_on_loading_tips:pufferfish_deal_poison_damage_if_you_touch_them,tip_on_loading_tips:lush_caves_are_filled_with_moss_glow_berries_and,tip_on_loading_tips:pointed_dripstone_can_be_used_to_create_infinite,tip_on_loading_tips:azalea_trees_mark_the_location_of_a_lush_cave,tip_on_loading_tips:amethyst_geodes_are_found_deep_underground_in,tip_on_loading_tips:deepslate_is_tougher_than_stone_and_takes_longer,tip_on_loading_tips:place_lava_or_water_above_pointed_dripstone_to",
+	"flag": "|tip_on_loading_tips:mud_is_made_from_dirt_and_water,tip_on_loading_tips:respiration_iii_lets_you_breathe_longer,tip_on_loading_tips:sponge_blocks_soak_up_nearby_water,tip_on_loading_tips:conduits_require_a_prismarine_frame,tip_on_loading_tips:pointed_dripstone_fills_cauldrons,tip_on_loading_tips:sculk_catalysts_create_sculk_blocks,tip_on_loading_tips:cobblestone_forms_from_water_and_lava,tip_on_loading_tips:obsidian_forms_when_water_hits_source_lava,tip_on_loading_tips:drowned_mobs_can_spawn_with_tridents_and,tip_on_loading_tips:dolphins_will_lead_you_to_shipwrecks_if_you_feed,tip_on_loading_tips:soul_sand_underwater_creates_bubble_columns_that,tip_on_loading_tips:kelp_can_be_smelted_into_dried_kelp_for_a_quick,tip_on_loading_tips:sea_pickles_provide_light_when_placed_underwater,tip_on_loading_tips:coral_fans_must_stay_in_water_or_they_will_turn,tip_on_loading_tips:tropical_fish_can_be_carried_in_buckets,tip_on_loading_tips:pufferfish_deal_poison_damage_if_you_touch_them,tip_on_loading_tips:lush_caves_are_filled_with_moss_glow_berries_and,tip_on_loading_tips:pointed_dripstone_can_be_used_to_create_infinite,tip_on_loading_tips:azalea_trees_mark_the_location_of_a_lush_cave,tip_on_loading_tips:amethyst_geodes_are_found_deep_underground_in,tip_on_loading_tips:deepslate_is_tougher_than_stone_and_takes_longer",
 	"pages": [
 		{
 			"type": "creativecompat:tip",
@@ -34,7 +34,7 @@
 			"type": "creativecompat:tip",
 			"flag": "tip_on_loading_tips:pointed_dripstone_fills_cauldrons",
 			"title": "Vanilla",
-			"text": "$(li)Pointed dripstone fills cauldrons"
+			"text": "$(li)Water or lava above pointed dripstone slowly fills a cauldron below; water also grows it, and falling on a stalagmite hurts more"
 		},
 		{
 			"type": "creativecompat:tip",
@@ -112,7 +112,7 @@
 			"type": "creativecompat:tip",
 			"flag": "tip_on_loading_tips:pointed_dripstone_can_be_used_to_create_infinite",
 			"title": "Vanilla",
-			"text": "$(li)Pointed dripstone can be used to create infinite lava or water"
+			"text": "$(li)Pointed dripstone over a cauldron can be used to create infinite lava or water"
 		},
 		{
 			"type": "creativecompat:tip",
@@ -131,12 +131,6 @@
 			"flag": "tip_on_loading_tips:deepslate_is_tougher_than_stone_and_takes_longer",
 			"title": "Vanilla",
 			"text": "$(li)Deepslate is tougher than stone and takes longer to mine"
-		},
-		{
-			"type": "creativecompat:tip",
-			"flag": "tip_on_loading_tips:place_lava_or_water_above_pointed_dripstone_to",
-			"title": "Vanilla",
-			"text": "$(li)Place lava or water above pointed dripstone to slowly drip it into a cauldron below!"
 		}
 	]
 }

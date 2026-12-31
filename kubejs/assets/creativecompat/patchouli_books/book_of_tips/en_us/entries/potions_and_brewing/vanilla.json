@@ -34,7 +34,7 @@
 			"type": "creativecompat:tip",
 			"flag": "tip_on_loading_tips:potions_of_invisibility_greatly_reduce_mob",
 			"title": "Vanilla",
-			"text": "$(li)Potions of Invisibility greatly reduce mob detection range, but remove armor for full effect!"
+			"text": "$(li)Potions of Invisibility greatly reduce mob detection range, but remove armor for full effect"
 		},
 		{
 			"type": "creativecompat:tip",
@@ -46,7 +46,7 @@
 			"type": "creativecompat:tip",
 			"flag": "tip_on_loading_tips:potions_of_fire_resistance_stop_lava_damage",
 			"title": "Vanilla",
-			"text": "$(li)Potions of Fire Resistance stop lava damage"
+			"text": "$(li)Potions of Fire Immunity stop fire and lava damage"
 		},
 		{
 			"type": "creativecompat:tip",
@@ -70,7 +70,7 @@
 			"type": "creativecompat:tip",
 			"flag": "tip_on_loading_tips:beacons_require_a_pyramid_base",
 			"title": "Vanilla",
-			"text": "$(li)A beacon's pyramid size unlocks effects, a richer base block strengthens them, payment sets the range, glass colors the beam"
+			"text": "$(li)A bigger beacon pyramid unlocks effects, a richer base strengthens them, payment sets the range, and glass or corundum colors the beam"
 		},
 		{
 			"type": "creativecompat:tip",
@@ -82,7 +82,7 @@
 			"type": "creativecompat:tip",
 			"flag": "tip_on_loading_tips:honey_bottles_remove_poison",
 			"title": "Vanilla",
-			"text": "$(li)Honey bottles remove poison"
+			"text": "$(li)Honey bottles cure Poison, milk also clears Wither, and an Antidote cures Toxin"
 		},
 		{
 			"type": "creativecompat:tip",

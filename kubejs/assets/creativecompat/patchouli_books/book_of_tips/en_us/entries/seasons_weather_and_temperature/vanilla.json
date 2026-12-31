@@ -10,7 +10,7 @@
 			"type": "creativecompat:tip",
 			"flag": "tip_on_loading_tips:ice_blocks_melt_near_light_sources",
 			"title": "Vanilla",
-			"text": "$(li)Ice melts near bright light, packed ice near lava or magma, and blue ice only where lava touches it"
+			"text": "$(li)Ice melts near fire, torches, lava or salt and in hot biomes; packed ice needs lava or magma close by, blue ice only touching lava"
 		},
 		{
 			"type": "creativecompat:tip",
@@ -22,7 +22,7 @@
 			"type": "creativecompat:tip",
 			"flag": "tip_on_loading_tips:lightning_rods_protect_your_wooden_roofs_from",
 			"title": "Vanilla",
-			"text": "$(li)Lightning rods protect your wooden roofs from fire"
+			"text": "$(li)Lightning rods protect your wooden structures from fire"
 		}
 	]
 }

@@ -4,7 +4,7 @@
 	"category": "creativecompat:redstone_and_machines",
 	"sortnum": 0,
 	"read_by_default": true,
-	"flag": "|tip_on_loading_tips:smokers_cook_food_twice_as_fast,tip_on_loading_tips:lecterns_hold_books_for_reading,tip_on_loading_tips:hoppers_move_items_between_containers,tip_on_loading_tips:comparators_detect_container_fullness_compare,tip_on_loading_tips:lava_buckets_are_the_best_furnace_fuel,tip_on_loading_tips:wooden_buttons_have_a_longer_signal,tip_on_loading_tips:iron_doors_require_a_redstone_signal,tip_on_loading_tips:daylight_detectors_activate_when_exposed_to,tip_on_loading_tips:crying_obsidian_cannot_be_moved_by_pistons,tip_on_loading_tips:pistons_can_push_up_to_12_blocks,tip_on_loading_tips:redstone_torches_invert_signals,tip_on_loading_tips:tnt_can_be_lit_with_fire_charges,tip_on_loading_tips:observers_detect_block_updates_in_front_of_them,tip_on_loading_tips:target_blocks_give_a_stronger_redstone_signal_if,tip_on_loading_tips:trapped_chests_give_off_a_redstone_signal_when,tip_on_loading_tips:redstone_repeaters_can_delay_signals_up_to_0_4,tip_on_loading_tips:droppers_move_items_while_dispensers_use_them,tip_on_loading_tips:dispensers_can_equip_armor_onto_players_and,tip_on_loading_tips:powered_rails_can_be_used_to_launch_minecarts_up,tip_on_loading_tips:redstone_dust_can_travel_up_transparent_blocks,tip_on_loading_tips:slime_blocks_bounce_entities_high_into_the_air,tip_on_loading_tips:crafting_coal_into_a_block_of_coal_gives_you_8",
+	"flag": "|tip_on_loading_tips:smokers_cook_food_twice_as_fast,tip_on_loading_tips:lecterns_hold_books_for_reading,tip_on_loading_tips:hoppers_move_items_between_containers,tip_on_loading_tips:comparators_detect_container_fullness_compare,tip_on_loading_tips:lava_buckets_are_the_best_furnace_fuel,tip_on_loading_tips:wooden_buttons_have_a_longer_signal,tip_on_loading_tips:iron_doors_require_a_redstone_signal,tip_on_loading_tips:daylight_detectors_activate_when_exposed_to,tip_on_loading_tips:crying_obsidian_cannot_be_moved_by_pistons,tip_on_loading_tips:pistons_can_push_up_to_12_blocks,tip_on_loading_tips:tnt_can_be_lit_with_fire_charges,tip_on_loading_tips:observers_detect_block_updates_in_front_of_them,tip_on_loading_tips:target_blocks_give_a_stronger_redstone_signal_if,tip_on_loading_tips:trapped_chests_give_off_a_redstone_signal_when,tip_on_loading_tips:redstone_repeaters_can_delay_signals_up_to_0_4,tip_on_loading_tips:droppers_move_items_while_dispensers_use_them,tip_on_loading_tips:dispensers_can_equip_armor_onto_players_and,tip_on_loading_tips:powered_rails_can_be_used_to_launch_minecarts_up,tip_on_loading_tips:slime_blocks_bounce_entities_high_into_the_air,tip_on_loading_tips:crafting_coal_into_a_block_of_coal_gives_you_8,tip_on_creativetips:dispenser_armor_binding",
 	"pages": [
 		{
 			"type": "creativecompat:tip",
@@ -68,12 +68,6 @@
 		},
 		{
 			"type": "creativecompat:tip",
-			"flag": "tip_on_loading_tips:redstone_torches_invert_signals",
-			"title": "Vanilla",
-			"text": "$(li)Redstone torches invert signals"
-		},
-		{
-			"type": "creativecompat:tip",
 			"flag": "tip_on_loading_tips:tnt_can_be_lit_with_fire_charges",
 			"title": "Vanilla",
 			"text": "$(li)TNT is lit by flint and steel, fire charges, fire, redstone or Flame arrows"
@@ -100,7 +94,7 @@
 			"type": "creativecompat:tip",
 			"flag": "tip_on_loading_tips:redstone_repeaters_can_delay_signals_up_to_0_4",
 			"title": "Vanilla",
-			"text": "$(li)Redstone repeaters can delay signals up to 0.4 seconds"
+			"text": "$(li)Right-click a repeater to set its delay from 1 to 4 redstone ticks: 0.1, 0.2, 0.3 or 0.4 seconds"
 		},
 		{
 			"type": "creativecompat:tip",
@@ -122,12 +116,6 @@
 		},
 		{
 			"type": "creativecompat:tip",
-			"flag": "tip_on_loading_tips:redstone_dust_can_travel_up_transparent_blocks",
-			"title": "Vanilla",
-			"text": "$(li)Redstone dust can travel up transparent blocks like glass"
-		},
-		{
-			"type": "creativecompat:tip",
 			"flag": "tip_on_loading_tips:slime_blocks_bounce_entities_high_into_the_air",
 			"title": "Vanilla",
 			"text": "$(li)Slime blocks bounce you, honey blocks stop jumps and let you slide down walls, and the two never stick together"
@@ -137,6 +125,12 @@
 			"flag": "tip_on_loading_tips:crafting_coal_into_a_block_of_coal_gives_you_8",
 			"title": "Vanilla",
 			"text": "$(li)A coal block smelts 80 items, 8 more than its nine coal; a dried kelp block smelts 20 and bamboo only 0.25"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_creativetips:dispenser_armor_binding",
+			"title": "Vanilla",
+			"text": "$(li)A dispenser can put armor or a carved pumpkin on you, and with Curse of Binding it stays on until you die or it breaks"
 		}
 	]
 }

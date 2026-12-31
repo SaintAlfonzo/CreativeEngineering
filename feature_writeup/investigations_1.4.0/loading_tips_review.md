@@ -101,7 +101,7 @@ CT-280 are new or split off. Ids like B16 are rulings in [plan_1.4.0_build.md](.
 | `CT-271` | Kill salmon with a knife for a chance at caviar; cut cod and salmon into slices on a cutting board | true | loot modifier scavenging_eggs_from_salmon; recipes cod_slice_from_cod, salmon_slice_from_salmon | added at CT-031; 50%, +10% per Looting level; recheck B70, B71 |
 | `CT-272` | Kill an Elder Guardian with a knife to get a slab of its meat and its eye | true | repackedOceans cut_elder_guardian; loot modifier scavenging_elder_eye | split from CT-104 |
 | `CT-273` | Banners can hang under blocks and from rope | true | Supplementaries CeilingBannerBlock; [tweaks.ceiling_banners] enabled | split from CT-146 |
-| `CT-274` | Right-click a belt, sail, seat, toolbox, fridge, kitchen counter or smokestack with a dye to color it in place | true | [dyeing.md](../dyeing.md) 2.1 | split from CT-152; the 16 dye colors only; recheck B63 |
+| `CT-274` | Right-click blocks like a belt, sail, seat, toolbox, fridge, kitchen counter or smokestack with a dye to color it in place | true | [dyeing.md](../dyeing.md) 2.1 | split from CT-152; the 16 dye colors only; recheck B63 |
 | `CT-275` | A faucet on a water source or a waterlogged block never runs dry | true | supplementaries-1.19.2-2.4.20 faucet interactions | split from CT-195 |
 | `CT-276` | Blow air through a wet sponge next to soap with a bellows or fan to wash dye off items and blocks | true | creativecompat SoapyAir.java | split from CT-196; also cleans dirty glass |
 | `CT-277` | Mix treats of one family in a jar, such as cookies, candies or berries; the top one comes out first | true | JarMixing; [mixed_jars.md](../mixed_jars.md) 2 | replaces CT-035 |

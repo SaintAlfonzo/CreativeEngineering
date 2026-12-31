@@ -4,7 +4,7 @@
 	"category": "creativecompat:combat_and_armor",
 	"sortnum": 0,
 	"read_by_default": true,
-	"flag": "|tip_on_loading_tips:axes_disable_shields,tip_on_loading_tips:blast_protection_reduces_explosion_damage_and,tip_on_loading_tips:thorns_damage_enemies_who_hit_you,tip_on_loading_tips:spectral_arrows_highlight_enemies,tip_on_loading_tips:firework_rockets_with_stars_deal_blast_damage,tip_on_loading_tips:multishot_crossbows_fire_three_arrows_for_the,tip_on_loading_tips:sweeping_edge_increases_the_damage_of_your,tip_on_loading_tips:knockback_is_great_for_keeping_creepers_at_a,tip_on_loading_tips:smite_deals_massive_damage_to_undead_mobs_like,tip_on_loading_tips:impaling_tridents_deal_extra_damage_to_all,tip_on_loading_tips:loyalty_tridents_fly_back_to_your_hand_after,tip_on_loading_tips:infinity_bows_never_run_out_of_arrows_as_long_as,tip_on_loading_tips:tipped_arrows_can_apply_potion_effects_from_a,tip_on_loading_tips:totems_of_undying_must_be_held_to_save_you_from",
+	"flag": "|tip_on_loading_tips:axes_disable_shields,tip_on_loading_tips:blast_protection_reduces_explosion_damage_and,tip_on_loading_tips:thorns_damage_enemies_who_hit_you,tip_on_loading_tips:spectral_arrows_highlight_enemies,tip_on_loading_tips:firework_rockets_with_stars_deal_blast_damage,tip_on_loading_tips:multishot_crossbows_fire_three_arrows_for_the,tip_on_loading_tips:sweeping_edge_increases_the_damage_of_your,tip_on_loading_tips:smite_deals_massive_damage_to_undead_mobs_like,tip_on_loading_tips:impaling_tridents_deal_extra_damage_to_all,tip_on_loading_tips:loyalty_tridents_fly_back_to_your_hand_after,tip_on_loading_tips:infinity_bows_never_run_out_of_arrows_as_long_as,tip_on_loading_tips:tipped_arrows_can_apply_potion_effects_from_a,tip_on_loading_tips:totems_of_undying_must_be_held_to_save_you_from",
 	"pages": [
 		{
 			"type": "creativecompat:tip",
@@ -50,12 +50,6 @@
 		},
 		{
 			"type": "creativecompat:tip",
-			"flag": "tip_on_loading_tips:knockback_is_great_for_keeping_creepers_at_a",
-			"title": "Vanilla",
-			"text": "$(li)Knockback is great for keeping Creepers at a distance"
-		},
-		{
-			"type": "creativecompat:tip",
 			"flag": "tip_on_loading_tips:smite_deals_massive_damage_to_undead_mobs_like",
 			"title": "Vanilla",
 			"text": "$(li)Smite hits undead harder, Bane of Arthropods hits spiders harder and cuts cobwebs fast; neither combines with Sharpness"
@@ -88,7 +82,7 @@
 			"type": "creativecompat:tip",
 			"flag": "tip_on_loading_tips:totems_of_undying_must_be_held_to_save_you_from",
 			"title": "Vanilla",
-			"text": "$(li)A totem of undying saves you from your hand or your charm slot"
+			"text": "$(li)A totem of undying saves you in your hand or your charm slot"
 		}
 	]
 }

@@ -34,7 +34,7 @@
 			"type": "creativecompat:tip",
 			"flag": "tip_on_loading_tips:villagers_change_jobs_based_on_blocks",
 			"title": "Vanilla",
-			"text": "$(li)Villagers take the job of a free workstation nearby and keep it once you have traded with them"
+			"text": "$(li)Villagers claim a free workstation, keep the job once you trade, and restock there up to twice a day"
 		},
 		{
 			"type": "creativecompat:tip",
@@ -46,7 +46,7 @@
 			"type": "creativecompat:tip",
 			"flag": "tip_on_loading_tips:iron_golems_spawn_in_villages_to_protect_against",
 			"title": "Vanilla",
-			"text": "$(li)Iron Golems guard villages and drop no iron when killed; heal one with iron ingots"
+			"text": "$(li)Iron Golems guard villages; heal one with iron ingots, and armorers and smiths patch them up by day"
 		}
 	]
 }

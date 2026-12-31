@@ -11,7 +11,7 @@
 			"flag": "tip_on_creativetips:jei_search_prefixes",
 			"title": "Just Enough Items",
 			"topic": "Basics and Interface",
-			"text": "$(li)In the JEI search, @ finds a mod, # tooltip text, $ a tag and ^ a color, as in @create, $logs or ^red"
+			"text": "$(li)In the JEI search, @ finds a mod, # tooltip text, $ a tag and ^ a color, as in @create, $armor or ^red"
 		},
 		{
 			"type": "creativecompat:tip",

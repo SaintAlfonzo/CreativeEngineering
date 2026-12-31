@@ -100,7 +100,7 @@
 			"type": "creativecompat:tip",
 			"flag": "tip_on_loading_tips:spiders_climb_walls_by_treating_block_sides_as",
 			"title": "Vanilla",
-			"text": "$(li)Spiders climb walls by treating block sides as ladders!"
+			"text": "$(li)Spiders climb walls by treating block sides as ladders"
 		}
 	]
 }

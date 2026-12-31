@@ -1,0 +1,16 @@
+{
+	"name": "Off: Vanilla",
+	"icon": "minecraft:grass_block",
+	"category": "creativecompat:disabled_tips",
+	"sortnum": 0,
+	"read_by_default": true,
+	"flag": "tip_off_loading_tips:shear_sheep_for_more_wool",
+	"pages": [
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_off_loading_tips:shear_sheep_for_more_wool",
+			"title": "Switched off",
+			"text": "$(li)$(#a00)Off:$() Shear sheep for wool: a killed sheep drops none$(br)Its switch: $(o)[experimental.game_nerfs] Disable Wool Drops$() in quark-common.toml"
+		}
+	]
+}

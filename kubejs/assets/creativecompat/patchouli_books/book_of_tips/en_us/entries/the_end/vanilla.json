@@ -58,7 +58,7 @@
 			"type": "creativecompat:tip",
 			"flag": "tip_on_loading_tips:the_dragon_breath_can_be_collected_in_glass",
 			"title": "Vanilla",
-			"text": "$(li)The dragon breath can be collected in glass bottles"
+			"text": "$(li)Dragon breath can be collected in glass bottles"
 		},
 		{
 			"type": "creativecompat:tip",

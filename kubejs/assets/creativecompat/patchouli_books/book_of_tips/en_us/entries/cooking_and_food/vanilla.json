@@ -22,7 +22,7 @@
 			"type": "creativecompat:tip",
 			"flag": "tip_on_loading_tips:gold_apples_give_extra_health_hearts",
 			"title": "Vanilla",
-			"text": "$(li)Golden foods give Regeneration and Absorption; gilded foods give more of both plus Resistance and Fire Resistance"
+			"text": "$(li)Golden foods give Regeneration and Absorption; gilded foods give more of both plus Resistance and Fire Immunity"
 		}
 	]
 }

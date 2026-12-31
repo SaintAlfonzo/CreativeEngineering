@@ -185,7 +185,14 @@
     "loading_tips:snow_golems_wear_pumpkins_that_can_be_sheared",
     "loading_tips:leads_can_be_used_to_tie_mobs_to_fences",
     "loading_tips:holding_f3_c_for_10_seconds_intentionally",
-    "loading_tips:bamboo_is_the_least_efficient_fuel_smelting_only"
+    "loading_tips:bamboo_is_the_least_efficient_fuel_smelting_only",
+    "loading_tips:strongholds_have_libraries_full_of_books",
+    "loading_tips:eyes_of_ender_lead_to_the_portal",
+    "loading_tips:redstone_torches_invert_signals",
+    "loading_tips:knockback_is_great_for_keeping_creepers_at_a",
+    "loading_tips:redstone_dust_can_travel_up_transparent_blocks",
+    "loading_tips:ruined_portals_appear_in_both_the_overworld_and",
+    "loading_tips:place_lava_or_water_above_pointed_dripstone_to"
   ],
   "tips": [
     {
@@ -218,7 +225,7 @@
     },
     {
       "id": "loading_tips:fortune_works_on_coal_diamonds_lapis_copper_and",
-      "text": "Fortune works on coal, copper, iron, gold, redstone, lapis, diamond, emerald and quartz ores, and on ancient debris"
+      "text": "Fortune boosts ore drops, modded ores like zinc and aluminum included, and ancient debris"
     },
     {
       "id": "loading_tips:torches_prevent_monster_spawns",
@@ -250,7 +257,8 @@
     },
     {
       "id": "loading_tips:shear_sheep_for_more_wool",
-      "text": "Shear sheep for wool: a killed sheep drops none"
+      "text": "Shear sheep for wool: a killed sheep drops none",
+      "config": "quark-common:experimental.game_nerfs.Disable Wool Drops"
     },
     {
       "id": "loading_tips:milk_removes_all_potion_effects",
@@ -266,7 +274,7 @@
     },
     {
       "id": "loading_tips:blazes_are_weak_to_snowballs",
-      "text": "Blazes are weak to snowballs",
+      "text": "Blazes are hurt by water, snowballs, powder snow and freezing cold; cold air also slows them",
       "dimension": "minecraft:the_nether"
     },
     {
@@ -280,7 +288,7 @@
     },
     {
       "id": "loading_tips:composters_turn_food_into_bone_meal",
-      "text": "Composters turn plants, food, straw, bark and sawdust into bone meal"
+      "text": "Composters turn plants, food, straw, bark, sawdust and others into bone meal"
     },
     {
       "id": "loading_tips:barrels_are_cheaper_than_chests",
@@ -393,7 +401,7 @@
     },
     {
       "id": "loading_tips:gold_apples_give_extra_health_hearts",
-      "text": "Golden foods give Regeneration and Absorption; gilded foods give more of both plus Resistance and Fire Resistance"
+      "text": "Golden foods give Regeneration and Absorption; gilded foods give more of both plus Resistance and Fire Immunity"
     },
     {
       "id": "loading_tips:potions_of_speed_make_you_run_faster",
@@ -413,7 +421,7 @@
     },
     {
       "id": "loading_tips:potions_of_fire_resistance_stop_lava_damage",
-      "text": "Potions of Fire Resistance stop lava damage"
+      "text": "Potions of Fire Immunity stop fire and lava damage"
     },
     {
       "id": "loading_tips:potions_of_water_breathing_are_for_diving",
@@ -450,15 +458,15 @@
     },
     {
       "id": "loading_tips:magma_blocks_deal_damage_when_stepped_on",
-      "text": "Magma blocks hurt anything on them unless it crouches or wears Frost Walker boots"
+      "text": "Magma blocks burn anything on them unless it crouches or wears Frost Walker boots; they also heat the air nearby and melt snow"
     },
     {
       "id": "loading_tips:ice_blocks_melt_near_light_sources",
-      "text": "Ice melts near bright light, packed ice near lava or magma, and blue ice only where lava touches it"
+      "text": "Ice melts near fire, torches, lava or salt and in hot biomes; packed ice needs lava or magma close by, blue ice only touching lava"
     },
     {
       "id": "loading_tips:blue_ice_is_the_slipperiest_block",
-      "text": "Blue ice is the slipperiest block to walk on. Boats have 3 speeds on ice, each slower than in vanilla: blue ice is fastest (as fast as vanilla ice), then packed ice, then plain ice"
+      "text": "Blue ice is the slipperiest to walk on; boats are slower on ice than in vanilla, fastest on blue ice, then packed, then plain"
     },
     {
       "id": "loading_tips:lava_flows_further_in_the_nether",
@@ -480,7 +488,7 @@
     },
     {
       "id": "loading_tips:beacons_require_a_pyramid_base",
-      "text": "A beacon's pyramid size unlocks effects, a richer base block strengthens them, payment sets the range, glass colors the beam"
+      "text": "A bigger beacon pyramid unlocks effects, a richer base strengthens them, payment sets the range, and glass or corundum colors the beam"
     },
     {
       "id": "loading_tips:elytra_let_you_glide_through_the_sky",
@@ -548,7 +556,7 @@
     },
     {
       "id": "loading_tips:villagers_change_jobs_based_on_blocks",
-      "text": "Villagers take the job of a free workstation nearby and keep it once you have traded with them"
+      "text": "Villagers claim a free workstation, keep the job once you trade, and restock there up to twice a day"
     },
     {
       "id": "loading_tips:snow_golems_leave_a_trail_of_snow",
@@ -584,7 +592,7 @@
     },
     {
       "id": "loading_tips:pointed_dripstone_fills_cauldrons",
-      "text": "Pointed dripstone fills cauldrons"
+      "text": "Water or lava above pointed dripstone slowly fills a cauldron below; water also grows it, and falling on a stalagmite hurts more"
     },
     {
       "id": "loading_tips:leather_boots_let_you_walk_on_snow",
@@ -612,7 +620,7 @@
     },
     {
       "id": "loading_tips:compasses_point_to_world_spawn",
-      "text": "Compasses point to spawn in the Overworld, to your entry portal in the Nether and to the exit portal in the End"
+      "text": "The magical pull of the Overworld points compasses to the portal home in other dimensions; at home they point to spawn"
     },
     {
       "id": "loading_tips:daylight_detectors_activate_when_exposed_to",
@@ -632,7 +640,7 @@
     },
     {
       "id": "loading_tips:honey_bottles_remove_poison",
-      "text": "Honey bottles remove poison"
+      "text": "Honey bottles cure Poison, milk also clears Wither, and an Antidote cures Toxin"
     },
     {
       "id": "loading_tips:sugar_speeds_up_baby_horses",
@@ -702,14 +710,6 @@
       "text": "Obsidian and crying obsidian cannot be pushed by pistons"
     },
     {
-      "id": "loading_tips:strongholds_have_libraries_full_of_books",
-      "text": "Strongholds have libraries full of books"
-    },
-    {
-      "id": "loading_tips:eyes_of_ender_lead_to_the_portal",
-      "text": "Eyes of Ender lead to the portal"
-    },
-    {
       "id": "loading_tips:shulkers_fire_levitation_bullets",
       "text": "Shulkers fire levitation bullets",
       "dimension": "minecraft:the_end"
@@ -726,10 +726,6 @@
     {
       "id": "loading_tips:pistons_can_push_up_to_12_blocks",
       "text": "Pistons push up to 12 blocks; sticky pistons also pull one back, even another piston"
-    },
-    {
-      "id": "loading_tips:redstone_torches_invert_signals",
-      "text": "Redstone torches invert signals"
     },
     {
       "id": "loading_tips:tnt_can_be_lit_with_fire_charges",
@@ -772,10 +768,6 @@
       "text": "Sweeping Edge increases the damage of your sword's sweep attack"
     },
     {
-      "id": "loading_tips:knockback_is_great_for_keeping_creepers_at_a",
-      "text": "Knockback is great for keeping Creepers at a distance"
-    },
-    {
       "id": "loading_tips:smite_deals_massive_damage_to_undead_mobs_like",
       "text": "Smite hits undead harder, Bane of Arthropods hits spiders harder and cuts cobwebs fast; neither combines with Sharpness"
     },
@@ -805,7 +797,7 @@
     },
     {
       "id": "loading_tips:note_blocks_play_different_sounds_depending_on",
-      "text": "Note blocks play different sounds depending on the block below"
+      "text": "Note blocks take their sound from the block below: stone drum, sand snare, glass click, wood bass, wool guitar, clay flute, gold bell"
     },
     {
       "id": "loading_tips:trapped_chests_give_off_a_redstone_signal_when",
@@ -813,7 +805,7 @@
     },
     {
       "id": "loading_tips:redstone_repeaters_can_delay_signals_up_to_0_4",
-      "text": "Redstone repeaters can delay signals up to 0.4 seconds"
+      "text": "Right-click a repeater to set its delay from 1 to 4 redstone ticks: 0.1, 0.2, 0.3 or 0.4 seconds"
     },
     {
       "id": "loading_tips:droppers_move_items_while_dispensers_use_them",
@@ -828,16 +820,12 @@
       "text": "Powered rails speed carts up slopes, detector rails signal when a cart passes and activator rails eject riders"
     },
     {
-      "id": "loading_tips:redstone_dust_can_travel_up_transparent_blocks",
-      "text": "Redstone dust can travel up transparent blocks like glass"
-    },
-    {
       "id": "loading_tips:slime_blocks_bounce_entities_high_into_the_air",
       "text": "Slime blocks bounce you, honey blocks stop jumps and let you slide down walls, and the two never stick together"
     },
     {
       "id": "loading_tips:sweet_berry_bushes_slow_you_down_and_deal_damage",
-      "text": "Sweet berry bushes slow you down and hurt you unless you wear leggings"
+      "text": "Sweet berry bushes slow and hurt you unless you wear leggings; raspberry bushes only slow you"
     },
     {
       "id": "loading_tips:foxes_will_pick_up_and_use_any_item_you_drop",
@@ -861,7 +849,7 @@
     },
     {
       "id": "loading_tips:iron_golems_spawn_in_villages_to_protect_against",
-      "text": "Iron Golems guard villages and drop no iron when killed; heal one with iron ingots"
+      "text": "Iron Golems guard villages; heal one with iron ingots, and armorers and smiths patch them up by day"
     },
     {
       "id": "loading_tips:vindicators_named_johnny_will_attack_every",
@@ -869,7 +857,7 @@
     },
     {
       "id": "loading_tips:totems_of_undying_must_be_held_to_save_you_from",
-      "text": "A totem of undying saves you from your hand or your charm slot"
+      "text": "A totem of undying saves you in your hand or your charm slot"
     },
     {
       "id": "loading_tips:vexes_are_summoned_by_evokers_and_can_fly",
@@ -929,7 +917,7 @@
     },
     {
       "id": "loading_tips:pointed_dripstone_can_be_used_to_create_infinite",
-      "text": "Pointed dripstone can be used to create infinite lava or water"
+      "text": "Pointed dripstone over a cauldron can be used to create infinite lava or water"
     },
     {
       "id": "loading_tips:azalea_trees_mark_the_location_of_a_lush_cave",
@@ -937,11 +925,11 @@
     },
     {
       "id": "loading_tips:lightning_rods_protect_your_wooden_roofs_from",
-      "text": "Lightning rods protect your wooden roofs from fire"
+      "text": "Lightning rods protect your wooden structures from fire"
     },
     {
       "id": "loading_tips:tinted_glass_blocks_light_but_is_still",
-      "text": "Tinted glass blocks light but is still transparent"
+      "text": "Tinted glass blocks light but still counts as transparent"
     },
     {
       "id": "loading_tips:amethyst_geodes_are_found_deep_underground_in",
@@ -958,7 +946,7 @@
     },
     {
       "id": "loading_tips:the_dragon_breath_can_be_collected_in_glass",
-      "text": "The dragon breath can be collected in glass bottles",
+      "text": "Dragon breath can be collected in glass bottles",
       "dimension": "minecraft:the_end"
     },
     {
@@ -978,7 +966,7 @@
     },
     {
       "id": "loading_tips:netherite_armor_is_fireproof_and_wont_burn_in",
-      "text": "Netherite armor is fireproof and won't burn in lava",
+      "text": "Netherite equipment is fireproof and won't burn in lava",
       "dimension": "minecraft:the_nether"
     },
     {
@@ -1017,12 +1005,8 @@
     },
     {
       "id": "loading_tips:magma_cream_is_used_for_fire_resistance_potions",
-      "text": "Magma cream is used for Fire Resistance potions",
+      "text": "Magma cream is used for Potions of Fire Immunity",
       "dimension": "minecraft:the_nether"
-    },
-    {
-      "id": "loading_tips:ruined_portals_appear_in_both_the_overworld_and",
-      "text": "Ruined portals appear in both the Overworld and the Nether"
     },
     {
       "id": "loading_tips:respawn_anchors_allow_you_to_set_your_spawn_in",
@@ -1031,21 +1015,17 @@
     },
     {
       "id": "loading_tips:blackstone_can_be_used_as_a_substitute_for",
-      "text": "Blackstone can be used as a substitute for cobblestone",
+      "text": "Blackstone can be used as a substitute for cobblestone in many crafts",
       "dimension": "minecraft:the_nether"
     },
     {
       "id": "loading_tips:basalt_deltas_are_home_to_magma_cubes_and_ash",
-      "text": "Basalt Deltas are home to Magma Cubes and ash particles",
+      "text": "Basalt Deltas are home to Magma Cubes and ash rain",
       "dimension": "minecraft:the_nether"
     },
     {
       "id": "loading_tips:crafting_coal_into_a_block_of_coal_gives_you_8",
       "text": "A coal block smelts 80 items, 8 more than its nine coal; a dried kelp block smelts 20 and bamboo only 0.25"
-    },
-    {
-      "id": "loading_tips:place_lava_or_water_above_pointed_dripstone_to",
-      "text": "Place lava or water above pointed dripstone to slowly drip it into a cauldron below!"
     },
     {
       "id": "loading_tips:babymobs_now_have_unique_models_instead_of",
@@ -1065,7 +1045,7 @@
     },
     {
       "id": "creativetips:jei_search_prefixes",
-      "text": "In the JEI search, @ finds a mod, # tooltip text, $ a tag and ^ a color, as in @create, $logs or ^red",
+      "text": "In the JEI search, @ finds a mod, # tooltip text, $ a tag and ^ a color, as in @create, $armor or ^red",
       "weight": 3
     },
     {
@@ -1084,6 +1064,26 @@
     {
       "id": "creativetips:grindstone_repair_deployer",
       "text": "A deployer using a worn metal sword or axe on a grindstone repairs it for free, up to a third"
+    },
+    {
+      "id": "loading_tips:potions_of_invisibility_greatly_reduce_mob",
+      "text": "Potions of Invisibility greatly reduce mob detection range, but remove armor for full effect"
+    },
+    {
+      "id": "loading_tips:clocks_show_the_time_of_day_but_dont_work_in_the",
+      "text": "Clocks show the time of day, but don't work in the Nether or End"
+    },
+    {
+      "id": "loading_tips:spiders_climb_walls_by_treating_block_sides_as",
+      "text": "Spiders climb walls by treating block sides as ladders"
+    },
+    {
+      "id": "creativetips:note_block_more_instruments",
+      "text": "Under a note block, packed ice chimes, bone plays xylophone, soul sand a cowbell, pumpkin a didgeridoo and hay a banjo"
+    },
+    {
+      "id": "creativetips:dispenser_armor_binding",
+      "text": "A dispenser can put armor or a carved pumpkin on you, and with Curse of Binding it stays on until you die or it breaks"
     }
   ]
 }

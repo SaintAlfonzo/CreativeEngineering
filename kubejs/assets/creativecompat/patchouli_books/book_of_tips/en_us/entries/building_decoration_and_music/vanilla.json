@@ -4,7 +4,7 @@
 	"category": "creativecompat:building_decoration_and_music",
 	"sortnum": 0,
 	"read_by_default": true,
-	"flag": "|tip_on_loading_tips:you_can_use_an_axe_to_scrape_oxidation_off,tip_on_loading_tips:scaffolding_is_great_for_building,tip_on_loading_tips:stonecutters_save_stairs_and_slabs,tip_on_loading_tips:loom_tables_make_custom_banner_designs,tip_on_loading_tips:trapdoors_can_be_used_as_ladders,tip_on_loading_tips:stairs_can_be_waterlogged,tip_on_loading_tips:fences_connect_to_most_solid_blocks,tip_on_loading_tips:sand_falls_if_there_is_no_block_below,tip_on_loading_tips:concrete_is_made_by_wetting_powder,tip_on_loading_tips:item_frames_can_be_placed_on_floors,tip_on_loading_tips:soul_torches_give_off_low_light,tip_on_loading_tips:armor_stands_can_hold_any_item,tip_on_loading_tips:glow_ink_sacs_make_sign_text_glow_in_the_dark,tip_on_loading_tips:note_blocks_play_different_sounds_depending_on,tip_on_loading_tips:tinted_glass_blocks_light_but_is_still",
+	"flag": "|tip_on_loading_tips:you_can_use_an_axe_to_scrape_oxidation_off,tip_on_loading_tips:scaffolding_is_great_for_building,tip_on_loading_tips:stonecutters_save_stairs_and_slabs,tip_on_loading_tips:loom_tables_make_custom_banner_designs,tip_on_loading_tips:trapdoors_can_be_used_as_ladders,tip_on_loading_tips:stairs_can_be_waterlogged,tip_on_loading_tips:fences_connect_to_most_solid_blocks,tip_on_loading_tips:sand_falls_if_there_is_no_block_below,tip_on_loading_tips:concrete_is_made_by_wetting_powder,tip_on_loading_tips:item_frames_can_be_placed_on_floors,tip_on_loading_tips:soul_torches_give_off_low_light,tip_on_loading_tips:armor_stands_can_hold_any_item,tip_on_loading_tips:glow_ink_sacs_make_sign_text_glow_in_the_dark,tip_on_loading_tips:note_blocks_play_different_sounds_depending_on,tip_on_loading_tips:tinted_glass_blocks_light_but_is_still,tip_on_creativetips:note_block_more_instruments",
 	"pages": [
 		{
 			"type": "creativecompat:tip",
@@ -88,13 +88,19 @@
 			"type": "creativecompat:tip",
 			"flag": "tip_on_loading_tips:note_blocks_play_different_sounds_depending_on",
 			"title": "Vanilla",
-			"text": "$(li)Note blocks play different sounds depending on the block below"
+			"text": "$(li)Note blocks take their sound from the block below: stone drum, sand snare, glass click, wood bass, wool guitar, clay flute, gold bell"
 		},
 		{
 			"type": "creativecompat:tip",
 			"flag": "tip_on_loading_tips:tinted_glass_blocks_light_but_is_still",
 			"title": "Vanilla",
-			"text": "$(li)Tinted glass blocks light but is still transparent"
+			"text": "$(li)Tinted glass blocks light but still counts as transparent"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_creativetips:note_block_more_instruments",
+			"title": "Vanilla",
+			"text": "$(li)Under a note block, packed ice chimes, bone plays xylophone, soul sand a cowbell, pumpkin a didgeridoo and hay a banjo"
 		}
 	]
 }

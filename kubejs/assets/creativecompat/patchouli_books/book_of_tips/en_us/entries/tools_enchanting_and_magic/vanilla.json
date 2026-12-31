@@ -22,7 +22,7 @@
 			"type": "creativecompat:tip",
 			"flag": "tip_on_loading_tips:fortune_works_on_coal_diamonds_lapis_copper_and",
 			"title": "Vanilla",
-			"text": "$(li)Fortune works on coal, copper, iron, gold, redstone, lapis, diamond, emerald and quartz ores, and on ancient debris"
+			"text": "$(li)Fortune boosts ore drops, modded ores like zinc and aluminum included, and ancient debris"
 		},
 		{
 			"type": "creativecompat:tip",

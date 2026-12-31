@@ -4,7 +4,7 @@
 	"category": "creativecompat:travel_and_maps",
 	"sortnum": 0,
 	"read_by_default": true,
-	"flag": "|tip_on_loading_tips:spyglasses_zoom_in_on_the_horizon,tip_on_loading_tips:ender_pearls_teleport_you_instantly,tip_on_loading_tips:cartography_tables_zoom_out_your_maps,tip_on_loading_tips:blue_ice_is_the_slipperiest_block,tip_on_loading_tips:pillager_outposts_hold_trapped_allays,tip_on_loading_tips:compasses_point_to_world_spawn,tip_on_loading_tips:clocks_show_the_time_of_day_but_dont_work_in_the,tip_on_loading_tips:strongholds_have_libraries_full_of_books,tip_on_loading_tips:eyes_of_ender_lead_to_the_portal,tip_on_loading_tips:the_recovery_compass_points_to_where_you_last,tip_on_loading_tips:lodestones_allow_compasses_to_point_to_a,tip_on_loading_tips:ruined_portals_appear_in_both_the_overworld_and,tip_on_loading_tips:frost_walker_boots_let_you_walk_on_water_and",
+	"flag": "|tip_on_loading_tips:spyglasses_zoom_in_on_the_horizon,tip_on_loading_tips:ender_pearls_teleport_you_instantly,tip_on_loading_tips:cartography_tables_zoom_out_your_maps,tip_on_loading_tips:blue_ice_is_the_slipperiest_block,tip_on_loading_tips:pillager_outposts_hold_trapped_allays,tip_on_loading_tips:compasses_point_to_world_spawn,tip_on_loading_tips:clocks_show_the_time_of_day_but_dont_work_in_the,tip_on_loading_tips:the_recovery_compass_points_to_where_you_last,tip_on_loading_tips:lodestones_allow_compasses_to_point_to_a,tip_on_loading_tips:frost_walker_boots_let_you_walk_on_water_and",
 	"pages": [
 		{
 			"type": "creativecompat:tip",
@@ -28,7 +28,7 @@
 			"type": "creativecompat:tip",
 			"flag": "tip_on_loading_tips:blue_ice_is_the_slipperiest_block",
 			"title": "Vanilla",
-			"text": "$(li)Blue ice is the slipperiest block to walk on. Boats have 3 speeds on ice, each slower than in vanilla: blue ice is fastest (as fast as vanilla ice), then packed ice, then plain ice"
+			"text": "$(li)Blue ice is the slipperiest to walk on; boats are slower on ice than in vanilla, fastest on blue ice, then packed, then plain"
 		},
 		{
 			"type": "creativecompat:tip",
@@ -40,25 +40,13 @@
 			"type": "creativecompat:tip",
 			"flag": "tip_on_loading_tips:compasses_point_to_world_spawn",
 			"title": "Vanilla",
-			"text": "$(li)Compasses point to spawn in the Overworld, to your entry portal in the Nether and to the exit portal in the End"
+			"text": "$(li)The magical pull of the Overworld points compasses to the portal home in other dimensions; at home they point to spawn"
 		},
 		{
 			"type": "creativecompat:tip",
 			"flag": "tip_on_loading_tips:clocks_show_the_time_of_day_but_dont_work_in_the",
 			"title": "Vanilla",
-			"text": "$(li)Clocks show the time of day, but don't work in the Nether or End!"
-		},
-		{
-			"type": "creativecompat:tip",
-			"flag": "tip_on_loading_tips:strongholds_have_libraries_full_of_books",
-			"title": "Vanilla",
-			"text": "$(li)Strongholds have libraries full of books"
-		},
-		{
-			"type": "creativecompat:tip",
-			"flag": "tip_on_loading_tips:eyes_of_ender_lead_to_the_portal",
-			"title": "Vanilla",
-			"text": "$(li)Eyes of Ender lead to the portal"
+			"text": "$(li)Clocks show the time of day, but don't work in the Nether or End"
 		},
 		{
 			"type": "creativecompat:tip",
@@ -71,12 +59,6 @@
 			"flag": "tip_on_loading_tips:lodestones_allow_compasses_to_point_to_a",
 			"title": "Vanilla",
 			"text": "$(li)Lodestones allow compasses to point to a specific block"
-		},
-		{
-			"type": "creativecompat:tip",
-			"flag": "tip_on_loading_tips:ruined_portals_appear_in_both_the_overworld_and",
-			"title": "Vanilla",
-			"text": "$(li)Ruined portals appear in both the Overworld and the Nether"
 		},
 		{
 			"type": "creativecompat:tip",
