@@ -64,7 +64,18 @@ Rows: `biomes #34` to `#36`. Open decisions: [plan_continents_decisions.md](plan
 | CNT-53 | "deserts/arid of certain types, like red sand, sand, terra cotta etc should spawn near each other in warm regions, instead of every warm biome being likely next to each other. sand should be the most common, with red sand and terra cotta at about equal rates" | Section 2.16, dry provinces | 2026-12-30 | chat 2026-12-30 |
 | CNT-54 | "investigate the orange/red biomes in the warm (not hot) regions of the map now, and move some to the hot reagion" | Section 2.16, warm band | 2026-12-30 | chat 2026-12-30 |
 | CNT-55 | "pond offshoots should have a minimum distance of river length between them before they can spawn to spread them out (avoid any clustering)" | Section 2.16, ponds; eases the extra ponds of CNT-33 | 2026-12-30 | chat 2026-12-30 |
-| CNT-56 | "build seeds (with the boxed generation) so that nearly every biome generates within the border"; a survey of the biomes with the outliers, and maps with one color per biome, families in similar shades | Section 2.17; how to cover the missing ones is CNT-D8 | 2026-12-30 | chat 2026-12-30 |
+| CNT-56 | "build seeds (with the boxed generation) so that nearly every biome generates within the border"; a survey of the biomes with the outliers, and maps with one color per biome, families in similar shades | Section 2.17; how to cover the missing ones is 2.18 | 2026-12-30 | chat 2026-12-30 |
+| CNT-57 | "deserts look good. terracotta should render differently on the detail map" | 2.16 accepted; the detail map gets a color of its own for terracotta | 2026-12-30 | chat 2026-12-30 |
+| CNT-58 | "jungle biomes and savanna biomes should clump together like the desert biomes do as well. biomes within these families should clump together by height, light rocky jungle and jungle mountains, or fractured savanna and savanna slopes" | Section 2.18, families | 2026-12-30 | chat 2026-12-30 |
+| CNT-59 | "group forests, plains, swamp, flower, rock together within their climates, with sub groupings within them like gravel vs stone or lowlands vs highlands, the flower biomes of plains are groups but not part of the forest family. ice and snow biomes should be grouped, with forests and flats being grouped for snowy and extreme vs flat for ice" | Section 2.18, families | 2026-12-30 | chat 2026-12-30 |
+| CNT-60 | "reduce the rates of the too common biomes to allow space for others, adjust the cold curve to allow snowy badlands and wintry forests to spawn" | Section 2.18, shares and cold | 2026-12-30 | chat 2026-12-30 |
+| CNT-61 | "add weights for small to medium islands farm from existing coasts (can get much closer to border too) that allows mushrooms fields and less common mirage isles to spawn, give warped mesas a similar behavior to this in warm oceans with a greater chance the farther south"; "set all of these as a 'rare island' family for visualizations. dont include alpha islands" | Section 2.18, rare islands; eases the 500 blocks of CNT-29 for these islands only | 2026-12-30 | chat 2026-12-30 |
+| CNT-62 | "every skyland should get rare chance to spawn in oceans especially deep with the goal of 1-2 small/medium clump of each season spread accross the map" | Section 2.18, rare islands; replaces the cut to 0.15 inside the border | 2026-12-30 | chat 2026-12-30 |
+| CNT-63 | "up to 1 small volcano mountain island, with a volcaniccrater peak, should be weighted to spawn far from coasts with softer border restirctions in warm oceans" | Section 2.18, volcanic | 2026-12-30 | chat 2026-12-30 |
+| CNT-64 | "scarlet mountains should spawn as cold mountain at farest north peaks or small islands far from north coasts more frequent further north" | Section 2.18, volcanic | 2026-12-30 | chat 2026-12-30 |
+| CNT-65 | "basalt cliffs should spawn as farest south cliffs/peaks, with a bonus for overhanging the southern most edge of the land, and far south small islands without border restirctions" | Section 2.18, volcanic | 2026-12-30 | chat 2026-12-30 |
+| CNT-66 | "yellowstone should have 1-2 small pockets distributed in forest clumps in the cold reagion" | Section 2.18, volcanic | 2026-12-30 | chat 2026-12-30 |
+| CNT-67 | "dont generate anything yet" | Rules and definitions only until the owner says so | 2026-12-30 | chat 2026-12-30 |
 
 ## 1. What makes the continents
 
@@ -436,6 +447,81 @@ Tables: [seeds 31 to 38 with the rules of 2.15](seed_preview/biome_survey_31_38.
 | Scarce, under 0.15 % of the land, or missing on some seeds | Ashen savanna, jungle mountains, siberian grove, snowy shield, amethyst canyon, flower forest, grove, glacial chasm and others | Narrow climate boxes; whether an area lands in one is chance |
 | Too common, over 3 % | Siberian taiga 4.8, lush desert 4.1, red oasis 3.6, lavender forest 3.1 % (31 to 38) | Low offsets, as in 2.16. 39 % of the lavender forest lies in the frozen band. Red oasis is down to 1.3 % on 34 to 36 |
 
+### 2.18 Next round: families, rare islands, volcanic biomes (CNT-57 to CNT-67; rules only, nothing drawn)
+
+Every biome with its family, subgroup, own bands and today's share, height and spill: [biome_groups.csv](seed_preview/biome_groups.csv). Shares below are % of all land on seeds 34 to 36.
+
+**Families.** Each climate band is split into provinces of one family, as the deserts are. Inside a province the subgroups follow the lie of the land: high ones on ranges and plateaus, low ones below.
+
+| Family | Subgroups | Land now | Mostly in |
+|---|---|---:|---|
+| Savanna | Low: savanna, brushland, shrubland, hot shrubland, arid highlands. High: plateau, slopes, fractured, windswept, ashen | 5.9 | warm |
+| Jungle | Low: jungle, sparse, bamboo, tropical, amethyst rainforest and canyon. High: rocky jungle, jungle mountains | 7.2 | warm |
+| Forest | Broadleaf, conifer, high (forested highlands, windswept forest, cloud forest, haze mountain) | 15.0 | cold, temperate |
+| Plains | Low: plains, steppe, yosemite lowlands, rocky shrubland. High: the highlands, meadow, shield | 9.4 | cold, temperate |
+| Flower | Open: sunflower plains, blooming valley and plateau, lavender, moonlight and sakura valley. Wooded: flower forest, sakura grove, lavender forest, moonlight grove (CNT-D12) | 9.1 | cold, temperate |
+| Swamp | One group per band | 2.0 | cold to warm |
+| Rock | Stone, gravel | 5.8 | cold to warm |
+| Snowy | Forest, flat | 10.6 | frozen |
+| Ice | Flat: ice marsh, ice spikes. Extreme: frozen peaks and cliffs, glacial chasm, snowy slopes, snowy badlands | 4.8 | frozen |
+
+Names and height do not match today: jungle mountains and fractured savanna lie at y 74, the lowest of their families, rocky jungle and savanna slopes at 151 and 156. The same goes for windswept forest, hills and savanna (76 to 79). The climate table puts them on the flattest erosion class, which was broken ground in vanilla. Their rows move to the high classes. Heights are those of the preview, which knows no overhangs or jagged ground.
+
+**Shares.** Siberian taiga 4.7 -> 2, lavender forest 4.2 -> 1.5, lush desert 3.8 -> 2.5. Red oasis is at 1.3 already. The room goes to the scarce biomes, each at least 0.2.
+
+**Cold curve.** Wintry forest and snowy badlands start at temperature -0.73, the frozen band ends at -0.72. It works as a switch: on frozen land below that value they take about 25 and 22 %, and siberian taiga falls from 13 to 2 %. So the size of the coldest zone sets the share: the northernmost 20 % of the frozen land gives each about 0.8 % of all land.
+
+**What the scarce biomes need.** Share of the land that meets each need; all at once is what counts.
+
+| Biome | Band | Humidity | Relief | Other | All at once |
+|---|---|---|---|---|---:|
+| Ashen savanna | warm, 17 % | dry to middle, 48 | mountains, 12 | one side of the ridge noise, 49 | 0.08 |
+| Snowy shield | cold, 23 | dry, 24 | mountains, 12 | | 0.08 |
+| Siberian grove | cold, 23 | wet, 14 | mountains, 12 | one side of the ridge noise, 49 | 0.02 |
+| Amethyst canyon | warm, 17 | wet, 14 | flat, 6 | inland, 72 | 0.02 |
+| Fractured savanna | temperate and warm, 39 | dry, 37 | flattest, 4 | inland, 72 | 0.10 |
+| Jungle mountains | temperate and warm, 39 | middle to wet, 63 | flattest, 4 | inland, 72 | 0.17 |
+| Flower forest | temperate, 22 | driest but one, 10 | not mountains, 78 | near the coast, 27 | 0.12 |
+| Wintry lowlands | frozen, 17 | middle to wet, 63 | plain, 9 | inland, 72 | 0.12 |
+| Birch taiga | temperate, 22 | middle, 45 | mountains, 12 | | 0.21 |
+| Lush valley | cold, 23 | wet, 21 | flat, 6 | inland, 72 | 0.21 |
+| Grove | frozen to temperate, 63 | middle to wet, 63 | mountains, 12 | many rivals | 0.45 |
+| Glacial chasm | frozen, 17 | any | flat, 10 | inland, 72; comes in large pieces, so all or nothing | 0.91 |
+
+Relief is the bottleneck nearly everywhere: mountains cover 12 % of the land and the flattest class 4 %. In a family province a biome needs only its band and its subgroup, which removes the humidity and ridge conditions.
+
+**Rare islands.** Own family in the pictures: mushroom fields, mirage isles, warped mesa, the four skylands. Alpha islands are out of the survey and the maps.
+
+- Room: sea more than 1,500 blocks from land is 0.7 to 15 square kilometers in the warm band and 4 to 8 in the hot one. "Far" is therefore the farthest free place, not a fixed distance.
+- Size: small 250 to 450 blocks across, medium 450 to 800.
+- Mushroom fields 1 to 2 per map, any band. Mirage isles 0 to 1, frozen to temperate. Warped mesa 0 to 2, warm and hot sea, twice as likely at the south border as at the north edge of the warm band.
+- Skylands float at y 210 (winter 250), so they need no ground: 1 to 2 clumps per season, three quarters over deep sea, never two of one season in the same half of the map. Winter over frozen and cold sea, summer over warm and hot, spring and autumn over the rest.
+
+**Volcanic.** 4.7 % of the land now.
+
+| Biome | What it is | Now | Rule |
+|---|---|---|---|
+| Volcanic peaks, volcanic crater | Basalt and blackstone mountain; the crater has lava lakes, lava flows and magma | 0.9 and 0.2 %, on warm ranges | Up to one volcano island of 600 to 900 blocks with a crater on top, in warm sea, as far from the coast as possible. The ranges: CNT-D10 |
+| Scarlet mountains | Blackstone and red crimsite peaks with snow | 0.5 %, y 198 | Northernmost peaks and small islands off the north coast, more often farther north |
+| Basalt cliffs | Basalt columns, no animals | 0.45 %, y 131, a warm biome | Moves to the hot band: southernmost cliffs and peaks, a bonus on the south edge of the land, and small islands down to the border |
+| Yellowstone | Conifer forest with acid pools, vents and magma | 2.1 %, a quarter of it outside the cold band | One or two pockets of about 0.5 square kilometers inside cold forest provinces |
+| Caldera | The crater of Yellowstone: a sunken peak of cobbled deepslate with small lakes, the same vents, magma and sand, but no trees | 0.3 %, y 175 | The highest part of a Yellowstone pocket (CNT-D11) |
+| Emerald peaks | A bare snowy summit of tuff, stone and deepslate with emerald ore in the open, no animals | 0.3 %, y 198 | One of the peaks of the cold and frozen ranges (CNT-D11) |
+
+**Spill.** A biome spills where it lies in a band none of its climate rows reach.
+
+| Band | Foreign land in the band now | Mostly |
+|---|---:|---|
+| Frozen | 14.1 % | lavender forest 8.9, yellowstone 3.0, moonlight grove 0.8 |
+| Cold | 4.1 % | rocky shrubland 1.4, frozen cliffs 0.8, sakura grove 0.7 |
+| Temperate | 7.2 % | lavender forest 2.9, amethyst rainforest 0.9, savanna 0.6, volcanic peaks 0.5 |
+| Warm | 0.5 % | frozen peaks on high ranges |
+| Hot | 0.1 % | not counted: white mesa and savanna badlands, moved there on purpose |
+
+The amount allowed is CNT-D9.
+
+**Clearings.** Shield clearing and valley clearing are treeless grass, dirt and stone with the same features in both. They filled the gap the old rivers left in mountain valleys. No structure, mob or crop depends on them alone; only one flower mix is their own (shield clearing). CNT-D13.
+
 ## 3. Changing it
 
 In Creative Worldgen, as one step between Minecraft's continent function and Tectonic's curve, so that all users of the number (Tectonic, Terralith's arches and
@@ -618,3 +704,4 @@ Land and sea of an 80,000 x 80,000 map take 0.15 seconds outside the game, so st
 - 2026-12-30: CNT-40 to CNT-48: random west-east breaks and cracks, climate lines that follow straits and ranges, desert and jungle rivers, Warm Ocean in the south; eight seeds (2.14).
 - 2026-12-30: CNT-49 to CNT-51: climate lines on the ridge or at sea, biome areas that end at ranges, water and (softly) rivers, rivers before biomes; the eight seeds drawn again (2.15).
 - 2026-12-30: CNT-52 to CNT-56: dry provinces, no hot biomes in the warm band, pond offshoots spread along the rivers, on seeds 34 to 36 (2.16); survey of the land biomes (2.17). Open: CNT-D7, CNT-D8.
+- 2026-12-30: CNT-57 to CNT-67: rules for families, rare islands and volcanic biomes, needs of the scarce biomes, spill per band (2.18). Nothing drawn. Open: CNT-D7, CNT-D9 to CNT-D14.

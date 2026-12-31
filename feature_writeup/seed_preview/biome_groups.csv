@@ -1,0 +1,118 @@
+biome,family,subgroup,own_bands,pct_of_land_now,median_height_now,pct_outside_own_bands_now
+desert,Sand,all,hot,4.50,117,0
+lush_desert,Sand,all,hot,3.83,85,0
+desert_canyon,Sand,all,hot,0.85,84,0
+desert_oasis,Sand,all,hot,0.46,74,0
+desert_spires,Sand,all,hot,0.20,80,0
+sandstone_valley,Sand,all,hot,0.17,85,0
+badlands,Red sand,all,hot,2.77,127,0
+red_oasis,Red sand,all,hot,1.27,98,0
+ancient_sands,Red sand,all,hot,0.91,85,0
+eroded_badlands,Terracotta,all,hot,1.61,90,0
+bryce_canyon,Terracotta,all,hot,0.68,113,0
+painted_mountains,Terracotta,all,hot,0.53,174,0
+wooded_badlands,Terracotta,all,hot,1.07,86,0
+savanna_badlands,Terracotta,all,warm,0.38,79,100
+white_mesa,Terracotta,all,warm,0.88,81,100
+savanna,Savanna,low,warm,1.74,84,7
+brushland,Savanna,low,warm,1.11,91,2
+shrubland,Savanna,low,cold temperate warm,0.49,82,0
+hot_shrubland,Savanna,low,warm,0.54,83,0
+arid_highlands,Savanna,low,warm,0.67,84,0
+savanna_plateau,Savanna,high,warm,0.39,141,12
+savanna_slopes,Savanna,high,warm,0.38,156,17
+fractured_savanna,Savanna,high,temperate warm,0.13,74,0
+windswept_savanna,Savanna,high,temperate warm hot,0.37,79,0
+ashen_savanna,Savanna,high,warm,0.07,157,49
+jungle,Jungle,low,warm,1.84,105,0
+sparse_jungle,Jungle,low,warm,1.25,97,0
+bamboo_jungle,Jungle,low,warm,0.45,87,0
+tropical_jungle,Jungle,low,warm,0.40,87,0
+amethyst_rainforest,Jungle,low,warm,2.11,92,9
+amethyst_canyon,Jungle,low,warm,0.33,83,1
+rocky_jungle,Jungle,high,warm,0.65,151,0
+jungle_mountains,Jungle,high,temperate warm,0.18,74,0
+forest,Forest,broadleaf,cold temperate warm,3.09,90,0
+birch_forest,Forest,broadleaf,temperate,0.48,82,1
+old_growth_birch_forest,Forest,broadleaf,temperate,0.29,85,0
+dark_forest,Forest,broadleaf,temperate,1.35,90,0
+lush_valley,Forest,broadleaf,cold,0.16,87,2
+taiga,Forest,conifer,cold temperate,2.40,88,3
+old_growth_pine_taiga,Forest,conifer,cold temperate,1.02,85,0
+old_growth_spruce_taiga,Forest,conifer,cold temperate,1.81,86,0
+birch_taiga,Forest,conifer,temperate,0.13,120,3
+forested_highlands,Forest,high,cold temperate,2.82,85,0
+windswept_forest,Forest,high,frozen cold temperate warm hot,0.13,78,0
+cloud_forest,Forest,high,cold,0.56,79,11
+haze_mountain,Forest,high,temperate warm,0.76,79,0
+plains,Plains,low,cold temperate,3.12,86,0
+steppe,Plains,low,cold temperate,0.16,83,0
+yosemite_lowlands,Plains,low,cold temperate,0.19,84,3
+rocky_shrubland,Plains,low,frozen,0.44,84,75
+highlands,Plains,high,temperate,0.56,83,0
+temperate_highlands,Plains,high,cold temperate,0.50,83,0
+alpine_highlands,Plains,high,cold temperate,1.21,87,0
+meadow,Plains,high,cold temperate,1.29,146,0
+shield,Plains,high,cold,1.96,87,1
+sunflower_plains,Flower,open,temperate,0.34,83,0
+blooming_valley,Flower,open,cold temperate,0.23,83,5
+blooming_plateau,Flower,open,cold temperate,0.20,100,9
+lavender_valley,Flower,open,temperate,0.50,87,0
+moonlight_valley,Flower,open,cold,0.88,85,0
+sakura_valley,Flower,open,temperate warm,0.21,83,0
+flower_forest,Flower,wooded,temperate,0.15,89,2
+sakura_grove,Flower,wooded,temperate,1.30,85,13
+lavender_forest,Flower,wooded,cold,4.22,83,51
+moonlight_grove,Flower,wooded,cold,1.06,86,13
+swamp,Swamp,all,cold temperate,0.83,85,0
+orchid_swamp,Swamp,all,cold temperate,0.45,84,0
+mangrove_swamp,Swamp,all,warm,0.68,82,0
+stony_peaks,Rock,stone,warm,0.58,196,1
+jagged_peaks,Rock,stone,cold temperate,0.42,204,0
+rocky_mountains,Rock,stone,cold temperate,0.89,196,0
+stony_spires,Rock,stone,cold temperate warm,0.30,81,0
+yosemite_cliffs,Rock,stone,cold temperate,0.27,104,3
+white_cliffs,Rock,stone,cold,0.26,135,5
+granite_cliffs,Rock,stone,warm hot,0.63,130,10
+windswept_hills,Rock,stone,frozen cold,0.58,76,0
+windswept_spires,Rock,stone,cold,0.41,75,0
+gravel_desert,Rock,gravel,frozen cold,1.20,83,0
+windswept_gravelly_hills,Rock,gravel,frozen cold,0.24,78,0
+snowy_taiga,Snowy,forest,frozen,2.02,85,0
+siberian_taiga,Snowy,forest,frozen cold,4.68,86,0
+wintry_forest,Snowy,forest,frozen,0.03,119,0
+grove,Snowy,forest,frozen cold temperate,0.13,123,0
+snowy_maple_forest,Snowy,forest,cold,0.19,165,6
+siberian_grove,Snowy,forest,cold,0.11,167,33
+alpine_grove,Snowy,forest,frozen cold temperate,0.32,174,0
+snowy_plains,Snowy,flat,frozen,1.47,86,4
+wintry_lowlands,Snowy,flat,frozen,0.08,84,0
+cold_shrubland,Snowy,flat,frozen cold,1.44,87,0
+snowy_shield,Snowy,flat,cold,0.15,165,22
+ice_marsh,Ice,flat,frozen,1.42,83,0
+ice_spikes,Ice,flat,frozen,0.34,83,20
+frozen_peaks,Ice,extreme,frozen cold temperate,1.37,201,2
+frozen_cliffs,Ice,extreme,frozen,0.77,135,23
+glacial_chasm,Ice,extreme,frozen,0.57,84,0
+snowy_slopes,Ice,extreme,frozen cold temperate,0.30,162,0
+snowy_badlands,Ice,extreme,frozen,0.00,83,0
+volcanic_peaks,Volcanic,special,warm,0.90,195,13
+volcanic_crater,Volcanic,special,warm,0.19,159,28
+scarlet_mountains,Volcanic,special,frozen,0.48,198,18
+basalt_cliffs,Volcanic,special,warm,0.45,131,17
+yellowstone,Volcanic,special,cold,2.07,127,29
+caldera,Volcanic,special,cold,0.32,175,22
+emerald_peaks,Volcanic,special,frozen,0.34,198,22
+mushroom_fields,Rare island,special,frozen cold temperate warm hot,0.01,75,0
+mirage_isles,Rare island,special,frozen cold temperate,0.00,,
+warped_mesa,Rare island,special,warm hot,0.00,,
+skylands_spring,Rare island,special,temperate,0.00,,
+skylands_summer,Rare island,special,warm,0.00,,
+skylands_autumn,Rare island,special,temperate,0.01,6,0
+skylands_winter,Rare island,special,cold,0.00,,
+beach,Coast,all,cold temperate warm,2.65,75,0
+snowy_beach,Coast,all,frozen,0.75,76,0
+gravel_beach,Coast,all,cold temperate warm,0.89,79,0
+stony_shore,Coast,all,frozen cold temperate warm,0.22,132,0
+shield_clearing,Clearing,all,cold,0.00,,
+valley_clearing,Clearing,all,temperate,0.00,,
