@@ -123,6 +123,8 @@ Rows: `biomes #34` to `#36`. Open decisions: [plan_continents_decisions.md](plan
 | CNT-112 | "lower swamps in temperate slightly" | Temperate swamp blobs 1.5 to 2.2 km² (was 2.0 to 2.9); mangrove stays | 2026-12-31 | chat 2026-12-31 |
 | CNT-113 | "seed 35 should attempt to have the old savanna/jungle layout, with savannah on the west and jungle on the east roughly" | A wish list per seed (`SIDE` in `layout.py`): which family of a band lies east and which west | 2026-12-31 | chat 2026-12-31 |
 | CNT-114 | "lets wait in the rivers til the flip" | River rules unchanged in this round; CNT-D37 | 2026-12-31 | chat 2026-12-31 |
+| CNT-115 | "i like all 3, keep these for references in structure building" | Seeds 34, 35, 36 as of round nine (2.26), rivers included, are kept: section 2.27 (closes CNT-D37 with "leave them") | 2026-12-31 | chat 2026-12-31 |
+| CNT-116 | "generate me a grid of 8 new seeds, using a flat painted warm/cold/lukewarm ocean, desert, mesa, jungle, savanna, forest, plains, swamp, mountain, cold, frozen, special distinct color painting at low quality, for quick eval of general biome generation" | Section 2.27, seeds 39 to 46 | 2026-12-31 | chat 2026-12-31 |
 
 ## 1. What makes the continents
 
@@ -818,6 +820,32 @@ Share, area and patches of every biome: [biome_survey_34_36_round9.csv](seed_pre
 - **Seed 35:** savanna lies in the west and jungle in the east again; the provinces are weighed by how far east or west they lie. The wish works on that seed only.
 - **Painted mountains** share the bare tops of the badlands with badlands and wooded badlands, **moonlight grove** shares the wooded flower patches of the cold band with lavender forest: 6, 5 and 3 patches of one, 2 to 4 of the other.
 
+### 2.27 Reference worlds, and eight new seeds in flat colors (CNT-115, CNT-116)
+
+**References for structures:** [reference_seed_34.npz](seed_preview/reference_seed_34.npz), [reference_seed_35.npz](seed_preview/reference_seed_35.npz), [reference_seed_36.npz](seed_preview/reference_seed_36.npz), written by `refworld.py` from round nine (commit bbffb1c77). They do not change with later rounds.
+
+- One point per 20 blocks, rows from north to south, columns from west to east; `z0`, `x0`: the middle of the first cell.
+- `biome` (number in `names`), `height`, `band` (0 frozen to 4 hot), `lake`, `sky` (skylands above that cell, 0 = none).
+- `river`: points (z, x) of all rivers one after another; `river_start`: where each one begins.
+
+![Rough look at seeds 39 to 46](seed_preview/quick_seeds_39_46.png)
+
+Made with `quick.py`: the rules of round nine on coarse ground (one point per 50 blocks), without rivers, about ten minutes for eight seeds. Cold and frozen are all the low land of those bands. The temperate sea is painted lukewarm, the frozen one cold. Shores take the color of the land behind them.
+
+| Seed | Land (%) | Frozen, cold, temperate, warm, hot (% of land) |
+|---|---:|---|
+| 39 | 41 | 29, 4, 14, 33, 19 |
+| 40 | 50 | 16, 29, 11, 19, 24 |
+| 41 | 45 | 15, 22, 25, 25, 13 |
+| 42 | 42 | 16, 7, 42, 9, 26 |
+| 43 | 41 | 23, 19, 20, 9, 29 |
+| 44 | 36 | 20, 17, 22, 16, 25 |
+| 45 | 38 | 10, 24, 28, 24, 13 |
+| 46 | 41 | 15, 19, 27, 20, 19 |
+
+- All 113 land biomes are on every one of the eight.
+- The least shares (frozen 13 %, cold 14, temperate 26, warm 14, hot 13) are missed on several seeds, most on 39, 42 and 43: CNT-D38.
+
 ## 3. Changing it
 
 In Creative Worldgen, as one step between Minecraft's continent function and Tectonic's curve, so that all users of the number (Tectonic, Terralith's arches and
@@ -1008,3 +1036,4 @@ Land and sea of an 80,000 x 80,000 map take 0.15 seconds outside the game, so st
 - 2026-12-31: CNT-104, CNT-105: thin basalt strips along the jungle coast, more swamps in the temperate and warm bands (2.23); size of the world on disk (2.24). Open: CNT-D36.
 - 2026-12-31: CNT-106 to CNT-110: fewer and thinner basalt coasts, shores by band, red oasis and desert smaller, a slightly larger warm band (2.25). No open questions.
 - 2026-12-31: CNT-111 to CNT-114: painted mountains and moonlight grove by weight, smaller temperate swamps, savanna west and jungle east on seed 35 (2.26). Open: CNT-D37.
+- 2026-12-31: CNT-115, CNT-116: seeds 34 to 36 kept as reference worlds for structures, eight new seeds in flat colors (2.27). Open: CNT-D38.
