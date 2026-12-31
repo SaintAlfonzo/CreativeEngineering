@@ -93,12 +93,14 @@ send server terrain to clients. Whatever stays blocked is reported, and the rest
 
 ## Execution prompt
 
-Paste into a new session. It authorizes throwaway servers and clients for step 7; delete that sentence to skip live
-tests.
+Paste into a new session. It carries the owner's permission for client and server tests (2026-12-31).
 
 ```
 Execute as much of feature_writeup/plan_1.4.0_leftovers_2.md as you can while other sessions finish their work. Read
 CLAUDE.md, the plan (rulings M1 to M33, Order, "Coordinated run") and its decisions doc (AD1, AD2, AD4) first.
+
+You have my permission to run client and server tests: throwaway servers and throwaway clients, server and client
+together, world generation and dumps, without asking again.
 
 1. Run python3 tools/session_role.py plan. Run ListAgents and send every session listed this message, one SendMessage
    each with notify_when_idle: true, using the name exactly as printed:
@@ -124,14 +126,23 @@ CLAUDE.md, the plan (rulings M1 to M33, Order, "Coordinated run") and its decisi
    git push origin HEAD:agent_staging, and update the Order table and Running changes. Never stage another session's
    files. Commit with git commit -- <paths>: the index may hold other sessions' staged changes, which a plain commit
    would take along. If the push is not a fast-forward, stop pushing and tell me.
-5. Testing (step 7): write rows for everything built. Throwaway servers and clients are authorized, one game JVM at a
-   time, following skill scratch-test and its gotchas. Fix each FAIL and rerun until none is left. Keep 8 GB of disk
-   free. Looks and choices of mine stay open in feature_writeup/testing/user_checks.md with a screenshot link.
-6. Never draw or recolor a texture beyond what the rulings name. Never delete an item id without a swap entry, except
+5. Testing (step 7): write rows for everything built and run them on throwaway servers and clients, one game JVM at a
+   time (a server and client pair counts as one run), following skill scratch-test and its gotchas. Fix each FAIL and
+   rerun until none is left. Looks and choices of mine stay open in feature_writeup/testing/user_checks.md with a screenshot link.
+6. Watch system resources for the whole run. Before the first heavy step, start a Monitor on available memory, swap,
+   load, free disk on / and, while a game is up, the age of its log. Have it print only when a limit below is crossed,
+   and re-arm it each time it expires. Other sessions share this machine: check again before every build, boot and dump.
+   - Disk: keep 8 GB free on /. Make room from old perf/runs folders (write their reports first, oldest first). Never
+     delete saves/, simplebackups/, perf/baselines, anything a run doc links, or anything outside test output.
+   - Memory: under 1.5 GB available, or swap climbing, stop your own game or build by pid and retry when it recovers.
+   - Load: above the core count for 5 minutes, start no new build, boot or dump until it drops.
+   - Hang: no log output for 10 minutes, stop your own game by pid, diagnose, rerun.
+   Read process lines only with the redaction command of CLAUDE.md. Never stop a process you did not start.
+7. Never draw or recolor a texture beyond what the rulings name. Never delete an item id without a swap entry, except
    where a ruling says to. Never take an action that loses data.
-7. Finish: dump if recipes or items changed, python3 tools/check_all.py and check_all.py --docs, writeups, test lists,
+8. Finish: dump if recipes or items changed, python3 tools/check_all.py and check_all.py --docs, writeups, test lists,
    user checks and the changelog bullet for what was finished. Hand over with: steps done and not done with the reason,
-   test ids, jars built but not installed, peers that never answered, files left uncommitted, and links. If you run
+   test ids, resource limits hit and what was deleted, jars built but not installed, peers that never answered, files left uncommitted, and links. If you run
    short of context, commit, write where to resume into the plan, and say so; this same prompt resumes it.
 ```
 
@@ -141,3 +152,4 @@ CLAUDE.md, the plan (rulings M1 to M33, Order, "Coordinated run") and its decisi
 - 2026-12-30: plan written from the owner's answers. Food builds and textures moved to `food_additions`. Nothing built.
 - 2026-12-31: step 4 built: "Beside tooltips" chapter of the Book of Tips, joined by one feature tag per tip ([tip_features.csv](todo/leftovers_1_4_0/tip_features.csv)); the wrong tips of tip_tests.csv fixed. [Shot](../test_captures/judgement/decisions_2026-12-30/tips_beside_tooltips.png). AD3 lapsed: the owner sent the full note on 2026-12-31.
 - 2026-12-31: "Coordinated run" and "Execution prompt" added, for one session that runs the plan beside other sessions.
+- 2026-12-31: owner: the coordinated run monitors system resources and has permission for client and server tests.
