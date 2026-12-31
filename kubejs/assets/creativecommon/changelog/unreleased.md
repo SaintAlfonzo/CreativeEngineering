@@ -393,6 +393,7 @@
 - **Fixed:** Long texts no longer run out of the page on the Diet Log's Milestones and on JEI's Grape Stomping page.
 - **Fixed:** Diet effects shown in the inventory's diet bar are no longer in the effect list as well.
 - **Fixed:** The game no longer crashes on a trip into the Nether with Distant Horizons.
+- **Fixed:** With Distant Horizons on, the game could crash while structures generated.
 - **Fixed:** Sleeping villagers keep their arms and legs straight, and sleeping babies lie still.
 - **Fixed:** JEI lists the effects of a drink in a keg recipe once [twice].
 - **Fixed:** WTHIT's plugin list names every line the pack adds [raw text for 11].

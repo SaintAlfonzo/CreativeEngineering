@@ -61,6 +61,7 @@
     "GroundPathNavigationClimbMixin",
     "MoveControlVillagerLadderMixin",
     "StructureCheckThreadSafeMixin",
+    "StructureTemplatePaletteCacheMixin",
     "NoiseBasedChunkGeneratorDistantClipMixin",
     "NoiseChunkDistantClipMixin",
     "NoiseChunkDistantSurfaceMixin",

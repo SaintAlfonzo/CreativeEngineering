@@ -185,3 +185,4 @@ together, world generation and dumps, without asking again.
 - 2026-12-31: step 7 done (r1231, [scratch_run_2026-12-31.md](testing/scratch_run_2026-12-31.md)). Faults it found, all fixed and rerun: raw level names in
   can tooltips (Creative Delight), glow berries dropped by cave vines when water first flows (Creative Worldgen), the area of the stored End
   terrain 8 chunks off its center (Creative Compat; a fault of Distant Horizons 3.4.1). `check_all.py --full`: 145 run, 0 failed.
+- 2026-12-31 12:30: step 6: four launches without concurrent class unloading had no damaged heap, but two stopped with another crash, two threads in one structure template's map (`server-stability #10`): fixed in Creative Worldgen, installed; the same launches run again as `palette1` to `palette4`.

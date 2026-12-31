@@ -184,6 +184,11 @@ loop forever or lose entries. **Fix:** a mixin that makes `checkStart`, `onStruc
 the lock: compute, then `putIfAbsent`. Our own state is already thread-safe: ThreadLocals for the roll, veto,
 conversion and priority state; volatile staged snapshots; a synchronized prediction cache.
 
+**Structure templates (2026-12-31):** `StructureTemplate.Palette.cache` is a plain `HashMap` too: the blocks of a kind, asked for with every
+jigsaw piece. The game's world generation, Distant Horizons' generator threads and a structure search share it, and two at once stopped the
+server with "Exception generating new chunk" (`ConcurrentModificationException`, 2 of 4 benchmark launches in r1231gc).
+`mixin/StructureTemplatePaletteCacheMixin` makes it a `ConcurrentHashMap`, always.
+
 ### 3.4 Miss logging
 
 Cheap counters, one log line per expensive search:
