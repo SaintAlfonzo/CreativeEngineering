@@ -1,12 +1,12 @@
 # Scratch runner claim
 
 One session runs scratch servers or clients at a time (skill `scratch-test`, part B1). Claim this file before
-Updated: 2026-12-31 11:48
-State: running
-Runner: leftovers 2 execution
-ETA: 2026-12-31 13:00
-Phase: tests done; crash launches of performance-and-server #66 (nounload1 to 4)
-Run: r1231gc
+Updated: 2026-12-31 14:29
+State: idle
+Runner: -
+ETA: -
+Phase: done
+Run: r1231gc finished 2026-12-31 14:29: r1231 and r1231gc finished 2026-12-31: all rows of the 1.4.0 leftovers 2 plan run, no FAIL left; looks EF-70, CMP-123, CMP-127 for the owner; scratch_run_2026-12-31.md
 Previous: r1230 finished 2026-12-30 07:47: open 1.4 testing, server 24 PASS, client 29 PASS, 4 FAIL, 8 looks for the owner; scratch_run_2026-12-30.md
 Previous: r1229 finished 2026-12-30 05:55: all rows of the 1.4.0 leftovers plan run and judged (servers, pair, clients, world generation), dump r1229d installed; scratch_run_2026-12-29.md
 Previous: r1229 finished 2026-12-29 23:17: paused 2026-12-29 23:16 for the update pipeline (releases #15); boot A judged up to LTP-35, LTP-36 to LTP-59 and all later boots open; continues after its done; scratch_run_2026-12-29.md
