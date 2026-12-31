@@ -60,6 +60,11 @@ Rows: `biomes #34` to `#36`. Open decisions: [plan_continents_decisions.md](plan
 | CNT-49 | "temp lines following mountain ranges should follow extremely close so either side of the mountain is different. breaks and joins should connect and disconnect cleanly" | Section 2.15, climate lines | 2026-12-30 | chat 2026-12-30 |
 | CNT-50 | "temp lines following coasts should follow more clean and aggressively, avoiding crossing any land when possible" | Section 2.15, climate lines; tightens CNT-46 | 2026-12-30 | chat 2026-12-30 |
 | CNT-51 | "biome lines should also be seperated by mountain ranges and waterline seperations aggressively, and softer seperation accross rivers (so rivers should be placed before biomes" | Section 2.15, order and biome areas | 2026-12-30 | chat 2026-12-30 |
+| CNT-52 | "those look great, lets use 34,35,36 for some biome tuning work and keep the rest of the seeds for comparison later" | Section 2.16; the grid of 2.15 stays as the comparison | 2026-12-30 | chat 2026-12-30 |
+| CNT-53 | "deserts/arid of certain types, like red sand, sand, terra cotta etc should spawn near each other in warm regions, instead of every warm biome being likely next to each other. sand should be the most common, with red sand and terra cotta at about equal rates" | Section 2.16, dry provinces | 2026-12-30 | chat 2026-12-30 |
+| CNT-54 | "investigate the orange/red biomes in the warm (not hot) regions of the map now, and move some to the hot reagion" | Section 2.16, warm band | 2026-12-30 | chat 2026-12-30 |
+| CNT-55 | "pond offshoots should have a minimum distance of river length between them before they can spawn to spread them out (avoid any clustering)" | Section 2.16, ponds; eases the extra ponds of CNT-33 | 2026-12-30 | chat 2026-12-30 |
+| CNT-56 | "build seeds (with the boxed generation) so that nearly every biome generates within the border"; a survey of the biomes with the outliers, and maps with one color per biome, families in similar shades | Section 2.17; how to cover the missing ones is CNT-D8 | 2026-12-30 | chat 2026-12-30 |
 
 ## 1. What makes the continents
 
@@ -401,6 +406,36 @@ Order: ground -> climate lines -> biome areas -> draft biomes -> rivers -> biome
 Not met everywhere: cold (least 14 %), temperate (26) and warm (14) fall short on some seeds; keeping the lines off land comes first.
 For the mod: climate lines, areas and rivers depend on the whole map, so they have to be worked out once when the world is made, not chunk by chunk.
 
+### 2.16 Dry provinces, warm band, ponds (CNT-52 to CNT-55)
+
+- [Biomes of seeds 34 to 36, one color each](seed_preview/biome_families_34_36.png), with the share of the land per biome and family.
+- [The same three with rivers, ponds and ranges](seed_preview/clustered_34_36_grid.png). The [grid of 2.15](seed_preview/clustered_31_38_grid.png) shows them before.
+
+| Part | Rule | Seeds 34, 35, 36: before -> now |
+|---|---|---|
+| Dry provinces | The hot band is split into provinces 2,000 to 3,400 blocks apart, each of one family; borders lie on the borders of biome areas. The family is picked to reach 50 % sand, 25 % red sand, 25 % terracotta and to suit the relief | Sand 40, 37, 26 -> 47, 51, 49 %. Red sand 22, 30, 32 -> 25, 22, 24 %. Terracotta 34, 31, 39 -> 25, 26, 25 %. Same family 1,000 blocks away: 37, 43, 39 -> 84, 73, 71 % |
+| Families | Sand: desert, lush desert, desert canyon, oasis, spires, sandstone valley. Red sand: badlands, red oasis, ancient sands. Terracotta: eroded badlands, bryce canyon, painted mountains, wooded badlands, savanna badlands, white mesa | |
+| Warm band | Hot land biomes cannot appear outside the hot band. Savanna badlands and white mesa move to the hot band; white mesa takes the flat ground of the terracotta provinces | Dry families in the warm band 11, 23, 22 -> 0 % |
+| Ponds | Two side rivers with a pond leave at least 1,000 blocks of river apart, measured along the water through forks and links, and the ponds lie at least 700 blocks apart. Main rivers that end in a pond count too | River ponds 39, 52, 28 -> 27, 25, 19. Least distance along the river 316, 283, 448 -> 1,054, 1,114, 1,247 blocks. Rivers 213, 216, 136 -> 190, 195, 144 km |
+
+**Why hot biomes were in the warm band.** The rarity solver gives some biomes a lower offset, and the game takes that as a bonus that also works outside their own climate box. Red oasis (0.21) and lush desert (0.23) against 0.27 for most warm biomes reach about 0.15 of temperature into the warm band. On the eight seeds 18 % of the warm band was foreign, nearly all of it hot. Still orange in the warm band, left there: savanna plateau (plain terracotta), granite cliffs and savanna slopes (granite).
+
+**The ground does not follow yet (CNT-D7).** In all badlands kinds red sand only lies below y 74, higher up it is banded terracotta; Tectonic's land is higher almost everywhere. By top block hot land is now 43 to 45 % sand, 40 to 41 % terracotta and 2 to 5 % red sand, although the red sand biomes hold 22 to 26 %.
+
+### 2.17 Survey of the land biomes (CNT-56)
+
+Tables: [seeds 31 to 38 with the rules of 2.15](seed_preview/biome_survey_31_38.csv), [seeds 34 to 36 with the rules of 2.16](seed_preview/biome_survey_34_36.csv). Counted: 119 biomes that can lie on the surface, inside the border. Not counted: oceans, rivers and caves. "Present" = a patch of at least 200 x 200 blocks.
+
+- Present per seed: 100 to 107 of 119 (31 to 38); 106, 102 and 105 on seeds 34, 35 and 36 now.
+
+| Outliers | Biomes | Cause |
+|---|---|---|
+| Never on any of the eight | Shield clearing, valley clearing | They need valley floors of the old rivers (weirdness below 0.05). The new rivers replaced those; the lowest value on land is 0.22 |
+| Rare islands | Mushroom fields, mirage isles, alpha islands (2), warped mesa; skylands (4) | The first five need the rarest sea class, 0.04 to 1.3 square kilometers per seed, often without land. The skylands float over the sea and each needs one band and one humidity class; the preview draws sea there. They were cut to 0.15 on purpose |
+| Too cold | Snowy badlands, wintry forest | They start at temperature -0.73; the frozen band ends at -0.72 |
+| Scarce, under 0.15 % of the land, or missing on some seeds | Ashen savanna, jungle mountains, siberian grove, snowy shield, amethyst canyon, flower forest, grove, glacial chasm and others | Narrow climate boxes; whether an area lands in one is chance |
+| Too common, over 3 % | Siberian taiga 4.8, lush desert 4.1, red oasis 3.6, lavender forest 3.1 % (31 to 38) | Low offsets, as in 2.16. 39 % of the lavender forest lies in the frozen band. Red oasis is down to 1.3 % on 34 to 36 |
+
 ## 3. Changing it
 
 In Creative Worldgen, as one step between Minecraft's continent function and Tectonic's curve, so that all users of the number (Tectonic, Terralith's arches and
@@ -582,3 +617,4 @@ Land and sea of an 80,000 x 80,000 map take 0.15 seconds outside the game, so st
 - 2026-12-30: CNT-33 to CNT-39: larger continents, wide temperate band, deep pools, wet land with more rivers; four seeds in detail (2.13).
 - 2026-12-30: CNT-40 to CNT-48: random west-east breaks and cracks, climate lines that follow straits and ranges, desert and jungle rivers, Warm Ocean in the south; eight seeds (2.14).
 - 2026-12-30: CNT-49 to CNT-51: climate lines on the ridge or at sea, biome areas that end at ranges, water and (softly) rivers, rivers before biomes; the eight seeds drawn again (2.15).
+- 2026-12-30: CNT-52 to CNT-56: dry provinces, no hot biomes in the warm band, pond offshoots spread along the rivers, on seeds 34 to 36 (2.16); survey of the land biomes (2.17). Open: CNT-D7, CNT-D8.

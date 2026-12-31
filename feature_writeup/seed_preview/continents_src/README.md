@@ -29,11 +29,15 @@ Not a maintained tool; they ran in a scratch folder, and the paths in `lib.py` n
 | `colors.py`, `tops.py` | The biome colors (`COL`); `seeds16.py` looks for them in a folder `viz` next to the programs' folder |
 | `bounds.py` | The clustered world (`BOUNDS=1`, off by default): pull on land near the border, breaks and cracks, climate lines, deep sea along the border, river weights by biome group |
 | `areas.py`, `own.c` | Biome areas that end at ranges, water, climate lines and rivers (`AREA`, `UNLIKE`, `FROM`); build with `gcc -O2 -shared -fPIC -o own.so own.c -lm` |
+| `desert.py` | Dry provinces of one family each and the biome tables per band (`DESERT`, `FAM`, `MOVE`); `DESERT['on']=False` gives the biomes of 2.15 |
+| `desertstat.py`, `groundnow.py`, `ground_of.py` | Shares of the dry families, distances between ponds along the rivers; top blocks in hot land from the pack's surface rules |
+| `families.py`, `famgrid.py` | Biome families with one color per biome, and the map of several seeds (`../biome_families_34_36.png`) |
+| `survey.py`, `surveycsv.py` | Share, patches and bands of every land biome per seed; joined tables (`../biome_survey_*.csv`) |
 | `areastat.py` | How often the biome differs on both sides of ranges and rivers, and on open land |
 | `pangea.py`, `pangeapic.py`, `pangeastat.py` | Works out one seed that way, draws it (`../seed_*_clustered_*.png`; `seed_22_clustered_world.png` is from the version of commit dca7b3252), measures it |
 | `wetter.py` | More side rivers with ponds and short links in wet land, after `route.py` |
 | `landlines.py` | Land, water and climate lines of many seeds without ground (`../land_breaks_31_38.png`), about 100 seconds for eight |
-| `pangeagrid.py` | Several worlds side by side (`../clustered_31_38_grid.png`); run `pangea.py` for each first |
+| `pangeagrid.py` | Several worlds side by side (`../clustered_31_38_grid.png`, `../clustered_34_36_grid.png`); run `pangea.py` for each first |
 | `skirt.py` | Ocean biomes along the border by climate band |
 | `scan8.py`, `pick8.py`, `landtest.py` | Looks for seeds with large separate continents; the sheet of eight (`../clustered_seeds_31_38.png`); compares continent sizes |
 | `rtest.py`, `bandtest.py`, `offcheck.py` | Choice of the river weights; land per climate band and what the climate lines run along; with `BOUNDS` off rivers, lakes and ponds come out as before |

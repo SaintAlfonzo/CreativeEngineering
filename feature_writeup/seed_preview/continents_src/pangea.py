@@ -1,6 +1,6 @@
 # SPDX-License-Identifier: GPL-3.0-only
 import os,sys; os.environ.update(WB='72000',BOUNDS='1',RF='22000')      # one clustered land mass inside a border of 15,000 x 40,000: ground, climate, sea, water, picture
-from finepic import *; import bounds as B; from bigger import shape_big; from wetter import wetter; from areas import Areas,GS,climate_biomes
+from finepic import *; import bounds as B; from bigger import shape_big; from wetter import wetter,spread; from areas import Areas,GS,climate_biomes,Y
 I0,I1,J0,J1=272,1168,528,912; VX=9500          # the part worked out, in cells of 50 blocks (rows north to south); half width drawn
 P=B.LAND; SET['D'].update(z=B.SIZE,p=B.PART,gap=B.GAP,w=B.NECK,g=400); XZ=B.grid(WB//STEP,STEP); BD=B.edge(XZ,XZ)
 def ground_at(q):                              # height, mountain number and climate of a square of n x n points, corner at cell i0,j0 (50 blocks)
@@ -15,7 +15,12 @@ def fground(q): i,j,y,e,T,at=ground_at(q); np.save(f'{D}gT_{q[0]}_{i}_{j}.npy',T
 def early(q): s,i,j=q; return i,j,np.load(f'{D}gT_{s}_{i}_{j}.npy',mmap_mode='r').reshape(640,640,6)[::2,::2].copy()      # climate on cells of 20 blocks
 def fbiome(q):                                 # biomes of one tile from today's climate, its areas and its bands
 	s,i,j,ts,o,zone,A=q; T=np.load(f'{D}gT_{s}_{i}_{j}.npy').astype(np.float32); x=(np.arange(640)+.5)*FS/STEP-.5; I=np.clip(np.floor(x).astype(int),-1,128)+1; u=(x-np.floor(x)); at=lambda a: (a[I][:,I]*(1-u)[:,None]+a[I+1][:,I]*u[:,None])*(1-u)[None]+(a[I][:,I+1]*(1-u)[:,None]+a[I+1][:,I+1]*u[:,None])*u[None]
-	T[:,0]=B.warmth(at(ts).ravel()); T=A.climate(T,np.repeat(np.repeat(o,2,0),2,1).ravel(),zone.ravel()); return i,j,K.biomes_fast(np.trunc(T*1e4).astype(np.float32),K.table(),640).reshape(640,640).astype(np.uint8)
+	T[:,0]=B.warmth(at(ts).ravel()); o=np.repeat(np.repeat(o,2,0),2,1).ravel(); T=np.trunc(A.climate(T,o,zone.ravel())*1e4).astype(np.float32)
+	if not Y.DESERT['on']: return i,j,K.biomes_fast(T,K.table(),640).reshape(640,640).astype(np.uint8)
+	def some(t_,m):
+		if m.mean()>.15: return K.biomes_fast(T,t_,640)
+		r=np.zeros(len(T),int); r[m]=climate_biomes(T[m],t_); return r
+	return i,j,Y.biomes_of(A.kinds(o,zone.ravel()),some).reshape(640,640).astype(np.uint8)
 def low_sea(y): L=label(y<62); return (y<62)&(np.bincount(L.ravel())[L]>=400)
 def distances(sea,cap=80): I=label(~sea); big=~sea&(np.bincount(I.ravel())[I]>=20); return np.minimum(edt(big,cap),1.4*edt(~sea,cap))
 def ground(s,Q_,say):                         # land and height; kept, because later steps do not change it
@@ -37,12 +42,12 @@ def make(s,Q_):                                # ground -> climate lines -> area
 	h,w=(I1-I0)*STEP//GS,(J1-J0)*STEP//GS; z0,x0=I0*STEP-WB/2,J0*STEP-WB/2; q=STEP//FS; v0=(J0-I0)*q; box=(slice(0,h*2),slice(v0,v0+w*2)); Zf=B.zones(L,NF_,FS)[box]; Z=Zf[::2,::2]; S20=np.asarray(Image.fromarray(sea[I0:I1,J0:J1].astype(np.float32)).resize((w,h),Image.BILINEAR))>.02; land=~((yf[box][::2,::2]<62)&S20); T=np.zeros((h,w,6),np.float32); C=[v-WB/2 for v in C]
 	for i,j,t_ in Q_.imap_unordered(early,[(s,i,j) for i,j in cells]): u,v=(i-I0)*STEP//GS,(j-J0)*STEP//GS; T[u:u+320,v:v+320]=t_
 	T[...,0]=B.held(B.warmth(np.asarray(Image.fromarray(ts[I0:I1,J0:J1]).resize((w,h),Image.BILINEAR))),Z); A=Areas(s,land,z0,x0,C,L,Z).choose(T,np.ones_like(land),COL,K.table()); say('areas')
-	k=np.clip(((np.arange(n*1)[I0:I1]-I0+.5)*STEP/GS).astype(int),0,h-1); k2=np.clip(((np.arange(J1-J0)+.5)*STEP/GS).astype(int),0,w-1); X=A.climate(T[k][:,k2].reshape(-1,6),A.own[k][:,k2].ravel(),Z[k][:,k2].ravel()); b=np.full((n,n),oc,np.uint8); b[I0:I1,J0:J1]=np.concatenate(Q_.starmap(quick,[(X[i:i+20000],) for i in range(0,len(X),20000)])).reshape(I1-I0,J1-J0)
+	k=np.clip(((np.arange(n*1)[I0:I1]-I0+.5)*STEP/GS).astype(int),0,h-1); k2=np.clip(((np.arange(J1-J0)+.5)*STEP/GS).astype(int),0,w-1); X=A.climate(T[k][:,k2].reshape(-1,6),A.own[k][:,k2].ravel(),Z[k][:,k2].ravel()); kX=A.kinds(A.own[k][:,k2].ravel(),Z[k][:,k2].ravel()); b=np.full((n,n),oc,np.uint8); b[I0:I1,J0:J1]=np.concatenate(Q_.starmap(quick,[(X[i:i+20000],kX[i:i+20000]) for i in range(0,len(X),20000)])).reshape(I1-I0,J1-J0)
 	tq=B.held(B.warmth(ts),B.zones(L,n,STEP)); w_=dict(s=s,y=y,b=b,e=e,ts=ts,tq=tq,chain=ch,yf=yf,lines=L); y2,b2,sea,x=sea_of(w_); J=lands(y2,b2,sea,s); J.sort(key=lambda j:-(j[4]>=62).sum()); R=Q_.map(rivers,J,chunksize=1); say('rivers')
-	r=B.cold_ponds(water_of(R,y2),tq,s); lk=np.asarray(Image.fromarray(r['lake'][I0:I1,J0:J1].astype(np.float32)).resize((w,h),Image.BILINEAR))>.5; raw=T[...,1].copy(); T[...]=A.climate(T.reshape(-1,6),A.own.ravel(),Z.ravel()).reshape(T.shape); A=Areas(s,land,z0,x0,C,L,Z,[v-WB/2 for v in r['curves'] if len(v)>1],lk).choose(T,np.ones_like(land),COL,K.table(),True); m=land.ravel(); A.h=(np.bincount(A.own.ravel()[m],raw.ravel()[m],len(A.seeds))/np.maximum(np.bincount(A.own.ravel()[m],minlength=len(A.seeds)),1)).astype(np.float32); bf=np.full((NF_,NF_),oc,np.uint8); pad=np.pad(ts,1,'edge')
+	r=spread(B.cold_ponds(water_of(R,y2),tq,s),s); lk=np.asarray(Image.fromarray(r['lake'][I0:I1,J0:J1].astype(np.float32)).resize((w,h),Image.BILINEAR))>.5; raw=T[...,1].copy(); T[...]=A.climate(T.reshape(-1,6),A.own.ravel(),Z.ravel()).reshape(T.shape); A=Areas(s,land,z0,x0,C,L,Z,[v-WB/2 for v in r['curves'] if len(v)>1],lk).choose(T,np.ones_like(land),COL,K.table(),True); m=land.ravel(); A.h=(np.bincount(A.own.ravel()[m],raw.ravel()[m],len(A.seeds))/np.maximum(np.bincount(A.own.ravel()[m],minlength=len(A.seeds)),1)).astype(np.float32); bf=np.full((NF_,NF_),oc,np.uint8); pad=np.pad(ts,1,'edge')
 	for i,j,b_ in Q_.imap_unordered(fbiome,[(s,i,j,pad[i:i+130,j:j+130],A.own[(u:=(i-I0)*STEP//GS):u+320,(v:=(j-J0)*STEP//GS):v+320],Zf[u*2:u*2+640,v*2:v*2+640],A.light()) for i,j in cells]): u,v=(i-I0)*q,(j-(J0-256))*q; bf[u:u+640,v:v+640]=b_
-	b[I0:I1,I0:I1]=bf[q//2::q,q//2::q][:I1-I0,:I1-I0]; w_.update(b=b,bf=bf,area=A.own); say('biomes'); return w_,R
-def quick(X): return climate_biomes(np.trunc(X*1e4).astype(np.float32),K.table()).astype(np.uint8)
+	b[I0:I1,I0:I1]=bf[q//2::q,q//2::q][:I1-I0,:I1-I0]; w_.update(b=b,bf=bf,area=A.own,fam=A.F); say('biomes'); return w_,R
+def quick(X,k): return climate_biomes(np.trunc(X*1e4).astype(np.float32),K.table(),k).astype(np.uint8)
 def sea_of(w):                                 # floor and ocean biomes: gradual in the center, all deep along the border
 	s,y,b=w['s'],w['y'],w['b'].copy(); N=K.table()[3]; sea=low_sea(y); x,core=B.seafloor(distances(sea),BD,s,lambda m: np.where(m.any(),edt(m),4000.),lambda m,r_: morph(morph(m.astype(np.float32),r_,np.minimum),r_,np.maximum)>.5,label); w['core']=core; y2=np.where(sea,np.minimum(np.interp(x,*FL),61),y).astype(np.float32); wt=np.clip(x*2,0,1); y2=np.where(sea,y2*wt+np.clip(y,50,61)*(1-wt),y).astype(np.float32); ix=N.index
 	cls=np.digitize(w['tq'],(-.45,-.15,.2,.55)); sh=np.array([ix('minecraft:'+q) for q in ('frozen_ocean','cold_ocean','ocean','lukewarm_ocean','warm_ocean')]); dp=np.array([ix('minecraft:deep_'+q) for q in ('frozen_ocean','cold_ocean','ocean','lukewarm_ocean','lukewarm_ocean')])
@@ -67,7 +72,7 @@ def water_of(R,y):
 	n=len(y); lake=np.zeros((n,n),bool); cv=[]; kd=[]; pd=[]
 	for _,i,j,l,c,k,p in R: lake[i:i+l.shape[0],j:j+l.shape[1]]|=l; cv+=c; kd+=k; pd+=p
 	return dict(y=y,lake=lake,curves=cv,rivers=[((),k) for k in kd],ponds=pd)
-def rivers_of(w,R,y,b,sea): return wetter(B.cold_ponds(water_of(R,y),w['tq'],w['s']),y,b,sea,w['s'],w['tq'])      # all water of a world
+def rivers_of(w,R,y,b,sea): return wetter(spread(B.cold_ponds(water_of(R,y),w['tq'],w['s']),w['s']),y,b,sea,w['s'],w['tq'])      # all water of a world
 if __name__=='__main__':
 	import pickle; no=int(sys.argv[1]); s=seed_of(no); t=time.time(); f=f'{D}pangea_{s}.pkl'
 	with Pool(6) as Q_:
