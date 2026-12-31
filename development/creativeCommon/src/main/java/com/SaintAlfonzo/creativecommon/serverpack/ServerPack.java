@@ -49,6 +49,8 @@ public final class ServerPack {
 					.then(Commands.argument("minutes", IntegerArgumentType.integer(1, 24 * 60))
 							.executes(c -> ask(c.getSource(), word + " " + IntegerArgumentType.getInteger(c, "minutes")))));
 		}
+		root.then(plain("logs", "logs").then(Commands.argument("name", StringArgumentType.word())
+				.executes(c -> ask(c.getSource(), "logs " + StringArgumentType.getString(c, "name")))));
 		root.then(Commands.literal("world").then(plain("list", "world list")).then(Commands.literal("restore")
 				.then(Commands.argument("name", StringArgumentType.word())
 						.executes(c -> ask(c.getSource(), "world restore " + StringArgumentType.getString(c, "name"))))));

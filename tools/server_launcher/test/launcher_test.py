@@ -4,6 +4,7 @@ server folder and they run side by side. No Minecraft. Run: tools/test_server_la
 import concurrent.futures
 import datetime
 import functools
+import gzip
 import hashlib
 import http.server
 import json
@@ -12,12 +13,15 @@ import shutil
 import signal
 import subprocess
 import sys
+import tarfile
 import tempfile
 import threading
 import time
+import zipfile
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(HERE)), 'player_pack'))
+TOOLS = os.path.dirname(os.path.dirname(HERE))
+sys.path.insert(0, os.path.join(TOOLS, 'player_pack'))
 import amp
 
 HOME = amp.publish_home('~/ce_publish_test')
@@ -396,6 +400,53 @@ def in_game(c):
 	c.exits(0)
 
 
+def logs(c):
+	"""serverpack logs: from chat, during a check, and with the server stopped; nothing private stays, same as the script for players."""
+	linked = {**ONE, 'mods/behave.txt': 'linked'}
+	c.set_up(c.publish('1.0', linked), linked)
+	private = ('[12:00:00] [Server thread/INFO]: Alice_9 joined the game\n[12:00:01] [Server thread/INFO]: Alice_9[/203.0.113.7:5000] logged in\n'
+			   '[12:00:02] [Server thread/INFO]: Carol[/[2001:db8::7]:5000] logged in, local 127.0.0.1:25565, jei-11.8.1.1034.jar\n'
+			   'token = "abcdef123" --accessToken xyz987 12345678-1234-1234-1234-123456789abc /home/somebody/ce2 amp2=' + 'ab' * 32 + '\n')
+	secret = ('Alice_9', 'Carol', 'Bob', '203.0.113.7', '2001:db8', 'abcdef123', 'xyz987', '123456789abc', 'somebody', 'ab' * 32)
+	write(private, c.server, 'logs', 'latest.log')
+	os.makedirs(os.path.join(c.server, 'crash-reports'))
+	for name, age in (('today.log.gz', 3600), ('old.log.gz', 3 * 86400)):
+		path = os.path.join(c.server, 'logs', name)
+		with gzip.open(path, 'wb') as f:
+			f.write(private.encode() + b'broken \xff text\r\nno line end')
+		os.utime(path, (time.time() - age,) * 2)
+	folder = os.path.join(c.server, 'updater', 'logs')
+
+	def saved(label):
+		names = [n for n in (os.listdir(folder) if os.path.isdir(folder) else []) if n.endswith(f'_{label}.zip')]
+		c.ok(f'one zip for {label}', len(names) == 1)
+		with zipfile.ZipFile(os.path.join(folder, names[0])) as z:
+			return {n: z.read(n).decode() for n in z.namelist()}
+	c.start()
+	c.sees('Done (')
+	c.type('chat logs from-chat')
+	c.sees('[admins] logs saved on the server: updater/logs/')
+	have = saved('from-chat')
+	c.ok('the files of the last day', {'logs/latest.log', 'logs/today.log', 'updater/launcher.log', 'automodpack/server.toml'} <= set(have)
+		 and 'logs/old.log' not in have)
+	c.ok('nothing private is left', not [s for s in secret for text in have.values() if s in text])
+	c.ok('the rest stays readable', '<player1> joined the game' in have['logs/latest.log'] and 'local 127.0.0.1:25565, jei-11.8.1.1034.jar' in have['logs/latest.log'])
+	c.type('serverpack logs ../../out')
+	c.sees('has only letters')
+	c.type('serverpack logs')
+	c.sees('logs saved on the server', times=3)      # console and admins say the first one
+	c.stop()
+	done = subprocess.run(['java', '-Xmx64m', '-jar', 'updater/launcher.jar', '--logs', 'stopped'], cwd=c.server, text=True, stdout=subprocess.PIPE)
+	c.ok('works with the server stopped', done.returncode == 0 and '_stopped.zip' in done.stdout)
+	have, home = saved('stopped'), os.path.join(os.path.dirname(c.server), 'home')
+	os.makedirs(home)
+	subprocess.run([sys.executable, os.path.join(TOOLS, 'collect_amp_logs.py'), c.server, 'x'], env={**os.environ, 'HOME': home}, check=True, stdout=subprocess.DEVNULL)
+	with tarfile.open(os.path.join(home, 'amp_logs', os.listdir(os.path.join(home, 'amp_logs'))[0])) as tar:
+		script = {m.name: tar.extractfile(m).read().decode() for m in tar.getmembers()}
+	c.ok('same files as the script', set(script) == set(have))
+	c.ok('same text as the script', all(script[n].rstrip('\n') == have.get(n, '').rstrip('\n') for n in script))
+
+
 def crash_loop(c):
 	files = {**ONE, 'mods/behave.txt': 'crash-after'}
 	c.set_up(c.publish('1.0', files), files)
@@ -507,7 +558,7 @@ def settings_file(c):
 	c.stop()
 
 
-CASES = [settings_file, update, new_server, crash_on_start, crash_after_join, refused, by_hand, cut_off, hangs, in_game, early, crash_loop, nothing_runs, schedule, terminated]
+CASES = [settings_file, update, new_server, crash_on_start, crash_after_join, refused, by_hand, cut_off, hangs, in_game, logs, early, crash_loop, nothing_runs, schedule, terminated]
 
 
 def run(root, classes, case):

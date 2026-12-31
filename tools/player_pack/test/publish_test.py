@@ -364,6 +364,12 @@ with tempfile.TemporaryDirectory() as t:
 		notices = f.read()
 	ok('every shared pack has its license notice', all(p in notices for p in settings['may_share']))
 
+	record, found = {'serverFiles': {}, 'stamps': {}}, {}
+	pp.add_broken(home, record, found)
+	first = found['mods/cebroken-1.jar']
+	pp.add_broken(home, record, found)
+	ok('the rollback test adds one server mod, the same each time', found['mods/cebroken-1.jar'] == first == record['serverFiles']['mods/cebroken-1.jar']
+	   and list(found) == ['mods/cebroken-1.jar'])
 	rows = pp.read_list(os.path.join(amp.HERE, 'test_pack.csv'))
 	ok('test list has both sides and no file twice', {r['side'] for r in rows} == {'both', 'client'}
 	   and len({r['file'] for r in rows}) == len(rows))

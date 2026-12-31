@@ -6,7 +6,8 @@
 
 Writes ~/amp_logs/<time>_<label>.tar.gz. Run it after every step of a test: AutoModpack's helper and window logs are
 overwritten at each run. Addresses, player names, ids, invite fingerprints, tokens and home folders are masked;
-read the result through before sending it to anybody.
+read the result through before sending it to anybody. On a server, "serverpack logs <label>" does the same (Logs.java: keep
+the files and masks of both alike).
 """
 import gzip
 import io
@@ -16,16 +17,19 @@ import sys
 import tarfile
 import time
 
-WANTED = ('logs/latest.log', 'logs/debug.log', 'logs/launcher_log.txt', 'updater/launcher.log', 'updater/state.json',
-		  'updater/status.json', 'automodpack/server.toml', 'automodpack/client.toml', 'automodpack/helper/last-helper-run.log',
+WANTED = ('logs/latest.log', 'logs/debug.log', 'logs/launcher_log.txt', 'logs/kubejs/startup.log', 'logs/kubejs/server.log',
+		  'logs/kubejs/client.log', 'updater/launcher.log', 'updater/state.json', 'updater/status.json', 'updater/settings.properties',
+		  'automodpack/server.toml', 'automodpack/client.toml', 'automodpack/helper/last-helper-run.log',
 		  'automodpack/helper/last-gui-run.log')
 NAMES = (r'Setting user: (\w{2,16})', r'UUID of player (\w{2,16}) is', r'\]: (\w{2,16}) joined the game',
-		 r'(\w{2,16}) has not installed AutoModpack', r'\]: (\w{2,16})\[/')
+		 r'(\w{2,16}) has not installed AutoModpack', r'\]: (\w{2,16})\[/',
+		 r'command from (?!console:|game:)(\w{2,16}):')
 MASKS = (
 	(r'(--(?:accessToken|uuid|username|xuid|clientId)[= ,]+)[^ ,\]]+', r'\1***'),
 	(r'((?:secret|token|password)["\']?\s*[=:]\s*["\']?)[^\s"\',}]+', r'\1***'),
 	(r'[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}', '<uuid>'),
 	(r'\b(amp[12]=)[0-9a-f]{64}', r'\1<fingerprint>'),
+	(r'(/\[)[0-9a-fA-F:.%]+(\]:\d)', r'\1<address>\2'),
 	(r'\b(?!127\.0\.0\.1\b)(?!0\.0\.0\.0\b)(?:\d{1,3}\.){3}\d{1,3}\b(?![-+\w])', '<address>'),
 	(r'(/home/|/Users/|C:\\Users\\)[^/\\\s:"\']+', r'\1<user>'),
 )

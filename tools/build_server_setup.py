@@ -95,7 +95,8 @@ Memory:   set memory= in updater/settings.properties. Other Java options go into
 Start:    sh start.sh. Players use TCP port 25565.
 Service:  the new folder holds ce2-server.service; its first lines say how to install it.
 Settings: updater/settings.properties (times for update checks and restarts, world backups, how long backups are kept).
-Logs:     python3 collect_amp_logs.py <server folder> <step> saves them, names and addresses masked, to ~/amp_logs/.
+Logs:     "serverpack logs <step>" saves them, names and addresses masked, to updater/logs/. With the server stopped:
+          java -jar updater/launcher.jar --logs <step>
 Commands: type "serverpack" in the console for the list. "serverpack update" installs a new version, with a backup
           before it; a version that crashes is taken back by itself.
 

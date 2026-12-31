@@ -21,7 +21,6 @@ import subprocess
 import sys
 import threading
 import time
-import zipfile
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 TOOLS = os.path.dirname(os.path.dirname(HERE))
@@ -153,15 +152,6 @@ def login(name='Tester'):
 	return data.decode('utf8', 'replace') if len(data) > 2 and data[1 if data[0] < 128 else 2] == 0 else ''
 
 
-def broken_mod(path):
-	"""A mod that asks for another one that does not exist: Forge refuses to start."""
-	with zipfile.ZipFile(path, 'w') as z:
-		z.writestr('META-INF/MANIFEST.MF', 'Manifest-Version: 1.0\n')
-		z.writestr('pack.mcmeta', '{"pack":{"description":"","pack_format":9}}')
-		z.writestr('META-INF/mods.toml', 'modLoader="lowcodefml"\nloaderVersion="[43,)"\nlicense="GPL-3.0-only"\n[[mods]]\nmodId="cebroken"\n'
-				   'version="1"\n[[dependencies.cebroken]]\nmodId="not_there"\nmandatory=true\nversionRange="*"\nordering="NONE"\nside="BOTH"\n')
-
-
 def main():
 	work = os.path.abspath(sys.argv[1])
 	if os.path.isdir(work) and os.listdir(work):
@@ -221,7 +211,7 @@ def main():
 			toml = f.read()
 		ok('players are sent to the new folder', '/v/' + pp.versions(site.folder)[0]['folder'] + '"' in toml)
 
-		broken_mod(os.path.join(work, 'broken.jar'))
+		pp.broken_mod(os.path.join(work, 'broken.jar'))
 		site.extra['mods/cebroken-1.jar'] = os.path.join(work, 'broken.jar')
 		site.publish('1.2')
 		mark = len(server.lines)

@@ -33,7 +33,8 @@ import com.google.gson.JsonParser;
  * (feature_writeup/design_server_updates.md). Runs outside the game, so it can bring back a version that crashes.
  *
  * <p>java -jar updater/launcher.jar &lt;the command that starts the game&gt;, from the server's folder; with --install instead of
- * a command it puts the newest version into a new server and ends. Exit codes: 0 stopped by
+ * a command it puts the newest version into a new server and ends; with --logs [name] it saves the logs for a bug report, also
+ * while no server runs. Exit codes: 0 stopped by
  * a command, 3 gave up (needs a person), 1 could not start.
  */
 public final class Launcher {
@@ -41,7 +42,7 @@ public final class Launcher {
 	private static final DateTimeFormatter TIME = DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss");
 	private static final int GAVE_UP = 3;
 	private static final String JAVA_OPTIONS = "user_jvm_args.txt";
-	private static final String HELP = "serverpack check | update [now|<minutes>] | cancel | rollback | restart [now|<minutes>] | stop | status | "
+	private static final String HELP = "serverpack check | update [now|<minutes>] | cancel | rollback | restart [now|<minutes>] | stop | status | logs [name] | "
 			+ "world list | world restore <name>";
 	private static Path logFile;
 
@@ -90,6 +91,7 @@ public final class Launcher {
 	private volatile Game game;
 	private volatile boolean shuttingDown;
 	private boolean busy;                     // a check or download runs in the background
+	private boolean collecting;               // the logs are being saved in the background
 	private Job job;
 	private boolean trialAfterRollback;       // the old version was just put back: if it fails too, give up
 	private LocalDateTime lastTick = LocalDateTime.now();
@@ -103,6 +105,15 @@ public final class Launcher {
 		if (args.length == 0) {
 			System.err.println("usage, from the server's folder: java -jar updater/launcher.jar <the command that starts the game>");
 			System.exit(1);
+		}
+		if (args[0].equals("--logs")) {
+			try {
+				System.out.println(Logs.collect(server, args.length > 1 ? args[1] : "logs"));
+			} catch (IOException | IllegalArgumentException e) {
+				System.err.println("no logs saved: " + e.getMessage());
+				System.exit(1);
+			}
+			return;
 		}
 		try (FileChannel lock = FileChannel.open(updater.resolve(".lock"), StandardOpenOption.CREATE, StandardOpenOption.WRITE)) {
 			FileLock held = lock.tryLock();
@@ -497,7 +508,7 @@ public final class Launcher {
 		String[] w = line.isEmpty() ? new String[]{"help"} : line.split("\\s+");
 		String arg = w.length > 1 ? w[1] : "";
 		boolean settled = state.phase != State.Phase.CHECKING && !trialAfterRollback;
-		if (!settled && !List.of("status", "help", "stop", "cancel").contains(w[0])) {
+		if (!settled && !List.of("status", "help", "stop", "cancel", "logs").contains(w[0])) {
 			tell("wait until the running version has passed its first check");
 			return;
 		}
@@ -527,6 +538,7 @@ public final class Launcher {
 				}
 				case "world" -> world(w);
 				case "status" -> tell(status());
+				case "logs" -> logs(arg.isEmpty() ? "logs" : arg);
 				default -> tell(HELP);
 			}
 		} catch (IOException | IllegalArgumentException e) {
@@ -545,6 +557,30 @@ public final class Launcher {
 			plan(j);
 			tell("restoring " + w[2] + "; the present world goes into a backup");
 		} else tell(aside.isEmpty() ? "no world is set aside" : "set aside: " + String.join(", ", aside.stream().map(p -> p.getFileName().toString()).toList()));
+	}
+
+	/** In the background: large logs take a while, and the game is watched meanwhile. */
+	private void logs(String label) {
+		if (collecting) {
+			tell("already saving the logs");
+			return;
+		}
+		collecting = true;
+		Thread t = new Thread(() -> {
+			String said;
+			try {
+				said = Logs.collect(server, label);
+			} catch (IOException | RuntimeException e) {
+				said = "no logs saved: " + (e.getMessage() == null ? e.toString() : e.getMessage());
+			}
+			String last = said;
+			found.add(() -> {
+				collecting = false;
+				tell(last);
+			});
+		}, "logs");
+		t.setDaemon(true);
+		t.start();
 	}
 
 	private void plan(Job next) {

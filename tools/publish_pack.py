@@ -47,6 +47,7 @@ import tempfile
 import time
 import urllib.parse
 import urllib.request
+import zipfile
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), 'player_pack'))
@@ -474,6 +475,25 @@ def listed_pack(path):
 	return {'optionsExtra': keys, 'resourcePackOrder': enabled, 'stamps': bd.jar_stamps({'mods': mods}), 'serverFiles': server}, found
 
 
+def broken_mod(path):
+	"""A mod that asks for another one that does not exist, on servers only: the server does not start, players' games do."""
+	with zipfile.ZipFile(path, 'w') as z:
+		for name, text in (('META-INF/MANIFEST.MF', 'Manifest-Version: 1.0\n'), ('pack.mcmeta', '{"pack":{"description":"","pack_format":9}}'),
+						   ('META-INF/mods.toml', 'modLoader="lowcodefml"\nloaderVersion="[43,)"\nlicense="GPL-3.0-only"\n[[mods]]\nmodId="cebroken"\n'
+							'version="1"\ndisplayName="Rollback test"\ndisplayTest="IGNORE_ALL_VERSION"\n[[dependencies.cebroken]]\nmodId="not_there"\n'
+							'mandatory=true\nversionRange="*"\nordering="NONE"\nside="SERVER"\n')):
+			z.writestr(zipfile.ZipInfo(name, (1980, 1, 1, 0, 0, 0)), text)
+	return path
+
+
+def add_broken(home, record, found):
+	"""For the rollback test: the small test pack with a mod no server starts with."""
+	name = 'cebroken-1.jar'
+	source = broken_mod(os.path.join(home, 'cache', name))
+	found[f'mods/{name}'] = record['serverFiles'][f'mods/{name}'] = (source, file_hash(source))
+	record['stamps'][name] = {'version': 'test'}      # counts as our own
+
+
 def download_links():
 	"""{sha1: address} of the files other sites hand out: the pack manifest's mods and the donor jars."""
 	links = {}
@@ -819,7 +839,7 @@ def update_site(home, site, export, hosted, label):
 	return entry['folder']
 
 
-def publish(home, site, version, push, listing=None):
+def publish(home, site, version, push, listing=None, broken=False):
 	remote = amp.settings()['site']['remote']
 	if listing and push and home == os.path.abspath(os.path.expanduser('~/ce_publish')):
 		raise Stop('a test pack must not start the real version history: use --home ~/ce_publish_test')
@@ -833,6 +853,8 @@ def publish(home, site, version, push, listing=None):
 		print('collecting the files...')
 		if listing:
 			record, found = listed_pack(listing)
+			if broken:
+				add_broken(home, record, found)
 		else:
 			record, found = staged_version(version, folder) if version else working_tree(folder)
 		text, for_server = server_list(home, record, label)
@@ -907,6 +929,7 @@ def main():
 	p.add_argument('--version', help='a version staged with build_deploy.py')
 	p.add_argument('--working-tree', action='store_true', help='the current files instead; needs --no-push')
 	p.add_argument('--list', help='a small test pack: the mods of this CSV list and the resource packs')
+	p.add_argument('--broken', action='store_true', help='with --list: add a mod no server starts with (rollback test)')
 	p.add_argument('--no-push', action='store_true', help='stop after the signed export')
 	sub.add_parser('verify', help='check the live site')
 	sub.add_parser('check-key', help='test the password and the key without publishing')
@@ -919,6 +942,8 @@ def main():
 	args = ap.parse_args()
 	if args.command == 'publish' and sum(map(bool, (args.version, args.working_tree, args.list))) != 1:
 		ap.error('publish needs one of --version, --list, or --working-tree with --no-push')
+	if args.command == 'publish' and args.broken and not args.list:
+		ap.error('--broken is for the small test pack (--list) only')
 	if args.command == 'publish' and args.working_tree and not args.no_push:
 		ap.error('--working-tree is for trials only: add --no-push')
 
@@ -942,7 +967,7 @@ def main():
 			if args.command == 'init':
 				init(home)
 			elif args.command == 'publish':
-				publish(home, site, args.version, not args.no_push, args.list)
+				publish(home, site, args.version, not args.no_push, args.list, args.broken)
 			elif args.command == 'verify':
 				verify(home, site)
 			elif args.command == 'check-key':
