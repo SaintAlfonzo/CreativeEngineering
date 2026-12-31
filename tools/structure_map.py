@@ -355,6 +355,7 @@ def place(w, K, new, salt=None, only=None):
 					if j < 0: break
 				s, v = left.pop(i); tot -= v
 				if s in S['skip'] or b not in fit[s]: continue
+				if every and any(m in s and min(at(w['c_band'], x, z), 4) not in v for m, v in T['metas']['bands'].items()): continue      # climate band, trial only: the game has no such rule yet
 				if s in K['chance'] and roll(seed, cx, cz, jhash(legacy(s)) ^ 0x2C1B3C6D) >= next((v for e, v in K['chance'][s] if e is True or N[b] in e), 1.): continue      # biome_chance: the slot goes to the next member
 				f = S['freq'].get(s, 1.) if not new or s not in T['frequency'] else T['frequency'][s]
 				if new and s in T['depth']:
