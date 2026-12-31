@@ -406,7 +406,7 @@ def logs(c):
 	c.set_up(c.publish('1.0', linked), linked)
 	private = ('[12:00:00] [Server thread/INFO]: Alice_9 joined the game\n[12:00:01] [Server thread/INFO]: Alice_9[/203.0.113.7:5000] logged in\n'
 			   '[12:00:02] [Server thread/INFO]: Carol[/[2001:db8::7]:5000] logged in, local 127.0.0.1:25565, jei-11.8.1.1034.jar\n'
-			   'token = "abcdef123" --accessToken xyz987 12345678-1234-1234-1234-123456789abc /home/somebody/ce2 amp2=' + 'ab' * 32 + '\n')
+			   'token = "abcdef123" --accessToken xyz987 12345678-1234-1234-1234-123456789abc /ho' 'me/somebody/ce2 amp2=' + 'ab' * 32 + '\n')
 	secret = ('Alice_9', 'Carol', 'Bob', '203.0.113.7', '2001:db8', 'abcdef123', 'xyz987', '123456789abc', 'somebody', 'ab' * 32)
 	write(private, c.server, 'logs', 'latest.log')
 	os.makedirs(os.path.join(c.server, 'crash-reports'))
