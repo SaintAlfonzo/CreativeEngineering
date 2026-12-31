@@ -195,35 +195,43 @@ def wilderness(w, R):
 	w['why'] = {'biome or frozen': named, 'snow line': snow, 'mountain range': mount, 'steep': steep, 'steep coast': cliff, 'basalt': basalt, 'flat hole': flat & (blur(m.astype(float), 12) > .5) & ~m}
 
 def regions(w):
-	"""Wilderness first (0 settlements), then settled regions in the best of what is left."""
+	"""Wilderness first (0 settlements), then the land of the swamp and the mushroom villages, searched on its own (STP-70), then settled
+	regions in the best of what is left. w['town']: number of the area, w['own']: 1 swamp, 2 mushroom, 0 every other settlement."""
 	R = RULES['regions']; land = w['c_land']; sh = np.array(w['short']); b = w['c_biome']
-	wilderness(w, R); k = CELL // FINE; isl = label(land); IA = np.bincount(isl.ravel()) * (CELL / 1000) ** 2; IA[0] = 0; w['small'] = land & (IA[isl] < R['small_island_km2']) & (sh != 'mushroom_fields')[b]
-	w['wild'] = land & (w['fine_wild'].reshape(land.shape[0], k, land.shape[1], k).mean((1, 3)) >= .5) | w['small']; L, A = pieces(~w['sea']); tiny = ~w['sea'] & (A * (FINE / 1000) ** 2 < R['small_island_km2']) & (sh != 'mushroom_fields')[w['biome']]      # small islands up to their coast
-	w['fine_wild'] |= spread(np.repeat(np.repeat(w['small'], k, 0), k, 1), k, np.maximum) & tiny; w['ice'] = ~land & np.isin(sh, ['frozen_ocean', 'deep_frozen_ocean'])[b]
+	wilderness(w, R); k = CELL // FINE; isl = label(land); IA = np.bincount(isl.ravel()) * (CELL / 1000) ** 2; IA[0] = 0; w['small'] = land & (IA[isl] < R['small_island_km2'])
+	w['wild'] = land & (w['fine_wild'].reshape(land.shape[0], k, land.shape[1], k).mean((1, 3)) >= .5) | w['small']; L, A = pieces(~w['sea']); tiny = ~w['sea'] & (A * (FINE / 1000) ** 2 < R['small_island_km2'])      # small islands up to their coast
+	w['fine_wild'] |= spread(np.repeat(np.repeat(w['small'], k, 0), k, 1), k, np.maximum) & tiny; w['fine_wild'] |= w['sky'] > 0      # floating islands too (STP-65)
+	w['ice'] = ~land & np.isin(sh, ['frozen_ocean', 'deep_frozen_ocean'])[b]
 	fam = [GROUPS_.get(n, ('', '')) for n in sh]; op = np.array([R['open'].get('/'.join(f), R['open'].get(f[0], .3)) for f in fam])[b]
 	flat = np.clip(1 - w['c_rough'] / 26, 0, 1); low = np.clip(1 - (w['c_y'] - 74) / 60, 0, 1); tame = np.array(R['tame_by_band'])[np.minimum(w['c_band'], 4)]
 	wet = np.clip(1 - np.minimum(far(w['c_river'] | w['c_lake']) * CELL, w['coast']) / 700, 0, 1); q = R['weights']
 	s = q['flat'] * flat + q['low'] * low + q['clear'] * op + q['tame'] * tame + q['water'] * wet; free = land & ~w['wild']; s = np.where(free, s, 0); w['score'] = s
 	near = blur(s, 7); rng = np.random.default_rng(abs(w['seed']) % 2 ** 63); H, W_ = s.shape; noise = np.asarray(Image.fromarray(rng.normal(size=(H // 14, W_ // 14)).astype(np.float32)).resize((W_, H), Image.BICUBIC)); near = near * (1 + R['chance'] * noise)
 	T = np.zeros(s.shape, int); left = R['share'] * free.sum(); C = []; yy, xx = np.mgrid[:H, :W_]
-	block = np.zeros(s.shape, bool)
-	def add(where):
+	block = np.zeros(s.shape, bool); own = np.zeros(s.shape, np.uint8)
+	def add(where, free=free, near=near, s=s, km2=R['km2'], kind=0):
 		nonlocal left, block
 		c = np.where(where & free & ~block, near, -1); p = np.unravel_index(int(c.argmax()), c.shape)
 		if c[p] <= 0: return False
-		n = int(rng.uniform(*R['km2']) / (CELL / 1000) ** 2 * np.clip(near[p] / .6, .6, 1.25)); ok = free & ~block & (isl == isl[p]); cost = 1.35 - s; d = np.full(s.shape, 1e9); d[p] = 0
+		n = int(rng.uniform(*km2) / (CELL / 1000) ** 2 * (1 if kind else np.clip(near[p] / .6, .6, 1.25))); ok = free & ~block & (isl == isl[p]); cost = 1.35 - s; d = np.full(s.shape, 1e9); d[p] = 0
 		for _ in range(70):                          # spreads along flat, open land first
 			e = np.pad(d, 1, constant_values=1e9); m_ = np.minimum.reduce([e[:-2, 1:-1], e[2:, 1:-1], e[1:-1, :-2], e[1:-1, 2:]]) + cost; m2 = np.minimum.reduce([e[:-2, :-2], e[:-2, 2:], e[2:, :-2], e[2:, 2:]]) + 1.414 * cost; v = np.where(ok, np.minimum(d, np.minimum(m_, m2)), 1e9)
 			if (v == d).all(): break
 			d = v
-		f = np.sort(d[d < 1e8]); lim = f[min(n, len(f)) - 1]; g = blur((d <= lim).astype(float), 1) > .45; g &= ok; k = len(C) + 1; T[g] = k; left -= g.sum(); block |= far(g, R['apart'] // CELL + 2) * CELL < R['apart']; C.append((int(p[1] * CELL - HX), int(p[0] * CELL - HZ), round(float(g.sum()) * (CELL / 1000) ** 2, 1), int(min(w['c_band'][p], 4)))); return True
+		f = np.sort(d[d < 1e8]); lim = f[min(n, len(f)) - 1]; g = blur((d <= lim).astype(float), 1) > .45; g &= ok; k = len(C) + 1; T[g] = k; own[g] = kind; left -= 0 if kind else g.sum(); block |= far(g, R['apart'] // CELL + 2) * CELL < R['apart']; C.append((int(p[1] * CELL - HX), int(p[0] * CELL - HZ), round(float(g.sum()) * (CELL / 1000) ** 2, 1), int(min(w['c_band'][p], 4)))); return True
+	for kind, q_ in enumerate(R['own'].values(), 1):  # swamp and mushroom villages: the flattest ground well inside their biome, one area per swamp or island
+		m = land & np.isin(sh, q_['biomes'])[b]; P, A = pieces(m); m &= A * (CELL / 1000) ** 2 >= q_['least_km2']; deep = blur(m.astype(float), 3); s_ = np.where(m, .5 * flat + .5 * deep, 0); near_ = blur(s_, 3); tries = q_['most']
+		while tries and (m & ~block).any():
+			p = np.unravel_index(int(np.where(m & ~block, near_, -1).argmax()), m.shape); part = P == P[p]
+			if not add(part, m, near_, s_, q_['km2'], kind): break
+			m &= ~part; tries -= 1
 	for k in np.argsort(-IA)[:12]:                   # every large landmass gets one, then every climate band, then the best places
 		if IA[k] >= R['landmass_km2']: add(isl == k)
 	for q_ in range(5):
 		if not any(c[3] == q_ for c in C): add(np.minimum(w['c_band'], 4) == q_)
 	while left > 0 and add(land): pass
-	L, A = pieces(T > 0); T[A * (CELL / 1000) ** 2 < .3] = 0      # no crumbs beside an area, on small islands least of all (STP-24)
-	w['town'] = T; w['centers'] = C
+	L, A = pieces(T > 0); small = A * (CELL / 1000) ** 2 < np.where(own > 0, .12, .3); T[small] = 0; own[small] = 0      # no crumbs beside an area, on small islands least of all (STP-24)
+	w['town'] = T; w['own'] = own; w['centers'] = C
 
 # ── placement ────────────────────────────────────────────────────────────────
 at = lambda a, x, z: a[min(max((z + HZ) // CELL, 0), a.shape[0] - 1), min(max((x + HX) // CELL, 0), a.shape[1] - 1)]
@@ -299,7 +307,7 @@ def pins(w, K, out, only):
 		for i, _ in S['mem']:
 			if (n, i) in have: continue
 			p = [ix[b] for b in K['pools'].get(i, ()) if b in ix]; m = np.isin(B, p) & margin
-			if n == 'settlements': m &= ~w['wild'] | np.isin(B, [ix['minecraft:mushroom_fields']])
+			if n == 'settlements': m &= ~w['wild'] | (w['own'] > 0)
 			if not m.any(): continue
 			I = np.argwhere(m); I = I[rng.integers(0, len(I), 60)]; q = I[:, ::-1] * CELL + CELL // 2 - (HX, HZ)
 			d = np.min([np.hypot(q[:, 0] - a, q[:, 1] - b) for a, b in pts], 0) if pts else np.zeros(len(q)); v = q[int(d.argmax())]; pts.append(tuple(v)); add.append((n, i, i, int(v[0]), int(v[1]), w['names'][B[(v[1] + HZ) // CELL, (v[0] + HX) // CELL]], True))
@@ -454,26 +462,28 @@ def topo_sheet(panels, title, sub, out, bpp, legend):
 
 def region_panel(q):                             # one seed on the base map of tools/world_map.py: gray over the wilderness under the height lines, settled outline on top
 	import world_map as M
-	no, o = q; f = M.Frame((-HX, -HZ, HX, HZ), o['bpp']); w = M.World(no, f, None, o['trial']); wild, town, cell = M.regions(no, o['trial']); c = np.asarray(M.layer(w, 'base', o)[0], np.float32)[..., :3]
+	no, o = q; f = M.Frame((-HX, -HZ, HX, HZ), o['bpp']); w = M.World(no, f, None, o['trial']); wild, town, cell = M.regions(no, o['trial']); own = np.load(M.CACHE / f"regions_{no}{'t' * o['trial']}.npz")['own']; c = np.asarray(M.layer(w, 'base', o)[0], np.float32)[..., :3]
 	for n in [n for n in M.OVER if n not in ('settled', 'peaks')] + ['settled', 'peaks']:
 		if n == 'settled':                           # yellow in a dark casing: the ranges are red already
-			a = f.fit(blur(town.astype(float), 1), cell); d = np.abs(a - .5) / np.maximum(np.hypot(*np.gradient(a)), 1e-5); near = (a > .03) & (a < .97)
-			for wide, color in ((3.4, (24, 24, 28)), (1.9, SETTLED)): k = (np.clip(wide * w.unit + .5 - d, 0, 1) * near)[..., None]; c = c * (1 - k) + np.array(color, np.float32) * k
+			for kind, line in enumerate((SETTLED, SWAMP, MUSHROOM)):
+				if not (town & (own == kind)).any(): continue
+				a = f.fit(blur((town & (own == kind)).astype(float), 1), cell); d = np.abs(a - .5) / np.maximum(np.hypot(*np.gradient(a)), 1e-5); near = (a > .03) & (a < .97)
+				for wide, color in ((3.4, (24, 24, 28)), (1.9, line)): k = (np.clip(wide * w.unit + .5 - d, 0, 1) * near)[..., None]; c = c * (1 - k) + np.array(color, np.float32) * k
 			continue
 		if n not in o['show']: continue
 		a = np.asarray(M.layer(w, n, o)[0], np.float32)
 		if n == 'relief':
-			c = c * (1 + (a[..., None] / 128 - 1) * o['relief']); m = np.clip((f.fit(blur(wild.astype(float), 1), FINE) - .5) * 4 + .5, 0, 1) * w.land(); m = m[..., None] * RULES['regions']['gray']; c = c * (1 - m) + np.array(GRAY_OVER, np.float32) * (.75 + .25 * a[..., None] / 128) * m
+			c = c * (1 + (a[..., None] / 128 - 1) * o['relief']); m = np.clip((f.fit(blur(wild.astype(float), 1), FINE) - .5) * 4 + .5, 0, 1) * np.maximum(w.land(), f.fit((np.load(M.layers(no, o['trial']))['sky'] > 0).astype(float), FINE) > .5); m = m[..., None] * RULES['regions']['gray']; c = c * (1 - m) + np.array(GRAY_OVER, np.float32) * (.75 + .25 * a[..., None] / 128) * m
 		else: k = a[..., 3:] / 255; c = c * (1 - k) + a[..., :3] * k
 	l = ~w.sea; z = np.bincount(w.zone[l], minlength=5) / l.sum() * 100; q = (cell / 1000) ** 2; land = l.sum() * (FINE / 1000) ** 2; P = np.bincount(label(town).ravel())[1:] * q
 	return (no, w.seed, np.clip(c, 0, 255).astype(np.uint8), {}, l.mean() * 100, z, None), (land, wild.sum() * (FINE / 1000) ** 2 / land * 100, town.sum() * q / land * 100, sorted(P[P > .3].round(1)))
 
-GRAY_OVER, SETTLED = (158, 158, 160), (255, 226, 40)
+GRAY_OVER, SETTLED, SWAMP, MUSHROOM = (158, 158, 160), (255, 226, 40), (70, 235, 90), (255, 120, 235)
 def region_sheet(nos, trial):
 	sys.path.insert(0, str(ROOT / 'tools')); import world_map as M
 	M.CACHE.mkdir(exist_ok=True); o = dict(style='simple', show=set(M.USUAL) | {'contours', 'peaks', 'wilderness'}, void=[], keep=[], rebuild=[], hatch=[], step=None, relief=.8, split=None, trial=trial, bpp=14)
 	with Pool(min(3, len(nos))) as Q: R = Q.map(region_panel, [(n, o) for n in nos], chunksize=1)
-	legend = M.legend; M.legend = lambda o, found: [('Wilderness, outlined with a white edge inside', GRAY_OVER, 0) if v[0].startswith('Wilderness') else v for v in legend(o, found)] + [('Settled area', SETTLED, 1)]
+	legend = M.legend; M.legend = lambda o, found: [('Wilderness, outlined with a white edge inside', GRAY_OVER, 0) if v[0].startswith('Wilderness') else v for v in legend(o, found)] + [('Settled area', SETTLED, 1), ('Land of swamp villages', SWAMP, 1), ('Land of mushroom villages', MUSHROOM, 1)]
 	im = M.sheet([p for p, _ in R], o, 'Wilderness and settled areas', (-HX, -HZ, HX, HZ)); f = SEED / f'structure_regions_{nos[0]}_{nos[-1]}.png'; im.point(lambda v: v & 252 if v < 252 else v).save(f, compress_level=6); print(f.relative_to(ROOT), im.size, f'{f.stat().st_size / 1e6:.1f} MB')
 	for n, (land, a, b, P) in zip(nos, [s for _, s in R]): print(f'seed {n}: land {land:.0f} km2, wilderness {a:.0f} %, settled {b:.0f} % in {len(P)} areas of {P[0]} to {P[-1]} km2')
 

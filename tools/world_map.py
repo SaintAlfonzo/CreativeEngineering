@@ -227,7 +227,7 @@ def regions(no, trial):                                 # wilderness and settled
 		if str(z['key']) == key: return z['wild'], z['town'], int(z['cell'])
 	sys.path.insert(0, str(ROOT / 'tools')); import structure_map as M
 	with tempfile.TemporaryDirectory() as d: (Path(d) / 'structures_src').mkdir(); (Path(d) / 'structures_src/layers').symlink_to(layers(no, trial).parent); M.SEED = Path(d); W = M.world(no)
-	np.savez_compressed(f, key=key, wild=W['fine_wild'], town=W['town'] > 0, cell=M.CELL); return W['fine_wild'], W['town'] > 0, M.CELL
+	np.savez_compressed(f, key=key, wild=W['fine_wild'], town=W['town'] > 0, own=W['own'], cell=M.CELL); return W['fine_wild'], W['town'] > 0, M.CELL
 
 def outline(w, m, cell, color):                  # line around an area, white on its inner side
 	a = w.f.fit(blur(m, 1), cell); near = (a > .03) & (a < .97); u = w.unit; gy, gx = np.gradient(a); d = (a - .5) / np.maximum(np.hypot(gy, gx), 1e-5); return ink([(np.clip(1.6 * u + .5 - abs(d - 2.2 * u), 0, 1) * near * .9, (255, 255, 255)), (np.clip(1.15 * u + .5 - abs(d), 0, 1) * near, color)], w.f)
