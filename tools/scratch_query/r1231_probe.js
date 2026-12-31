@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-only
 // Scratch-only probe for run r1231 (tools/scratch_query/batches/r1231/a_server.qb). qrun.py copies it into a scratch
 // server's kubejs/server_scripts; never into the pack.
-//   /zr31 hit NAME KIND AMOUNT   damage of KIND to player NAME: drown, berry, or sonic and beam (a Warden's and a Guardian's magic
+//   /zr31 hit NAME KIND AMOUNT   damage of KIND to player NAME: drown, berry, void, or sonic and beam (a Warden's and a Guardian's magic
 //                                damage) from the entity tagged zr31src
 //   /zr31 fog LABEL              singleplayer client (k_client.qb, by --file): "fog LABEL START-END", the Nether fog at the camera in blocks
 //   /zr31 nograce NAME           ends the new player's hour without temperature damage
@@ -34,6 +34,7 @@
 			var by = tagged(server, 'zr31src'), src = null
 			if (a[2] == 'drown') src = $ZSource.DROWN
 			else if (a[2] == 'berry') src = $ZSource.SWEET_BERRY_BUSH
+			else if (a[2] == 'void') src = $ZSource.OUT_OF_WORLD
 			else if (by == null) { out('error no source entity'); return }
 			else if (a[2] == 'sonic') src = $ZSource.sonicBoom(by)
 			else if (a[2] == 'beam') src = $ZSource.indirectMagic(by, by)

@@ -17,10 +17,10 @@ server() {  # SECTION: boot, run e_end.qb, stop
   bash $B/boot.sh up "$OUT" && bash $B/boot.sh run "$OUT" "$RES/s$1" e_end --section "$1" && LOOPS=6000 bash $B/boot.sh wait "$RES/s$1" e_end; bash $B/boot.sh down "$OUT"
 }
 pair() {  # SECTION SENDSTORED [client option ...]
-  local s=$1 send=$2; shift 2; heap 4G
+  local s=$1 send=$2; shift 2; heap 3G
   $Q toml "$T" distant_horizons serverGeneration false; $Q toml "$T" distant_horizons sendStoredTerrain "$send"
   local d="${GAME:?}/Distant_Horizons_server_data"; [ -e "$d.before_r1231" ] || [ ! -e "$d" ] || mv "$d" "$d.before_r1231"; rm -rf "$d"
-  $Q pair "$OUT" "$GAME" $B/e_pair.qb "$RES/p$s" --section "$s" --dh --option renderDistance=8 \
+  $Q pair "$OUT" "$GAME" $B/e_pair.qb "$RES/p$s" --section "$s" --dh --option renderDistance=8 --option mipmapLevels=0 \
     --config 'config/DistantHorizons.toml:common.logging:logConnectionConfigChangesToFile="INFO"' "$@" > "$RES/p$s.out" 2>&1
   grep -E ' \.\.\. |^totals|^server:|^client:|stopped|ABORT' "$RES/p$s.out" | cut -c1-260
 }

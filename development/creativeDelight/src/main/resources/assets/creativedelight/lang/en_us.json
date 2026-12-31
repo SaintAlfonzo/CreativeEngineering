@@ -184,5 +184,9 @@
   "item.creativedelight.red_mushroom_cheese_wedge": "Chalky Cheese Wedge",
   "block.creativedelight.unripe_warped_cheese_wheel": "Unripe Cyan Cheese Wheel",
   "block.creativedelight.warped_cheese_wheel": "Cyan Cheese Wheel",
-  "item.creativedelight.warped_cheese_wedge": "Cyan Cheese Wedge"
+  "item.creativedelight.warped_cheese_wedge": "Cyan Cheese Wedge",
+  "potion.potency.6": "VII",
+  "potion.potency.7": "VIII",
+  "potion.potency.8": "IX",
+  "potion.potency.9": "X"
 }

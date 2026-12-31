@@ -87,4 +87,38 @@ number of chunks from the rates. The accepted range is that number with 2.6 stan
 
 ## 6. Verdicts
 
-None yet.
+Judged 2026-12-31 from `perf/runs/r1231/a_res` and `k_res` (boots A and K): PASS 11, BATCH-FAULT 7, product FAIL 1 (HTD-53), LOOK 1
+(EF-70). Passed: CMP-117, CP-40, FF-04, FO-106, FO-107, FO-108, FO-109, JO-27, LTP-71, RC-221, RC-222.
+
+| Row | Result | Evidence |
+|---|---|---|
+| RC-223 | BATCH-FAULT | 0 recipes make or take only these items (`alone=0`); the 2 shared ones take any food (diet log, Biomancy digesting). All 3 gives worked; the line has 4 spaces after `Gave 1` |
+| SQ-PTH-31 | BATCH-FAULT | The one reinforced cobweb spider hung in front of the web; timing started one block before it. From the first web block: 36 ticks, open lane 30; every check passes on the same log |
+| CSW-252 | BATCH-FAULT | 8 sources 0.4. Fan lava first hits 1.6 against 4 (0.4); after 4 s the fan had warmed the bot out of Freezing (inferred: both its hits unreduced from there), so the largest hit read 0.75 |
+| CSW-253 | BATCH-FAULT | Drowning, sonic boom, beam, berry bush, Harming and Wither 1.0. No void hit: Forgiving Void catches the bot first; its fall hit (64 to 25.6) is lowered like any fall |
+| CSW-254 | BATCH-FAULT | Chilly 2.85 against 3 (0.95). Cold: no hit on the freezing bot; a clay golem (takesapillage) was attacking the zombies on its side |
+| HTD-52 | BATCH-FAULT | Blazing Sauce reads `Fire Immunity (3:00)`, the pack's name of Fire Resistance; the other 11 checks passed |
+| CMP-125 | BATCH-FAULT | Fog 96-128 (wastes) and 83-128 (soul sand valley) pass; the boot reject matched Mixin's WARN about the absent `ClientApi` target of `DhPortalPassMixin` (`@Pseudo`, gated off without Distant Horizons). The shots' look is open |
+| HTD-53 | FAIL | 985 foods read, 0 doubled lines. 1 food flagged: Cave Skewer draws `Hunger potion.potency.7 (0:03)`, a raw key |
+| EF-70 | LOOK | Shots match the 4 looks: 2 frost icons alone; 2 frost then iron, 9.5 in all; 12 with netherite, 2 on a second row; 10 netherite and no frost after. Final look: owner |
+
+**Product FAIL, not fixed (HTD-53).** `CanServingsTooltip.line`
+(`development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/food/CanServingsTooltip.java:52`) builds the level as
+`potion.potency.<amplifier>`; vanilla names only 0 to 5, and the Cave Skewer gives Hunger with amplifier 7
+(`development/creativeDelight/src/main/resources/kubejs_startup/hostiledelight/hostile_items.js:51`). Proposed fix: add
+`potion.potency.6` to `potion.potency.9` (`VII` to `X`) to an English lang file of ours.
+
+Batch fixes (default 11), expected behavior unchanged unless said:
+
+- BF-FIX RC-223: shared recipes allowed, only the diet log and Biomancy digesting ids (changed expectation: they take any food, not these
+  items); `Gave 1 +\[`.
+- BF-FIX PTH-31: `r1231_check.py spiders` times from the first web block.
+- BF-FIX CSW-252: lava fan runs 1 s (was 5).
+- BF-FIX CSW-253: the void hit is `OUT_OF_WORLD` from `/zr31 hit`, no fall under the world (`r1231_probe.js` kind `void`).
+- BF-FIX CSW-254: clay golems and other entities in the cell area are killed before the zombies.
+- BF-FIX HTD-52: expects `Fire Immunity` (changelog 1.3.0 rename); the Suspicious Stew reject lists both names.
+- BF-FIX CMP-125: the boot reject skips Mixin's `Error loading class:` WARN lines only.
+
+Reruns: the five server rows are in `perf/runs/r1231/rerun.plan.json` (`qrun.py drive start r1231r --plan-json perf/runs/r1231/rerun.plan.json`);
+HTD-52 and CMP-125 need the K client of `chain.sh` (then `qrun.py client GAME tools/scratch_query/batches/r1231/k_client.qb
+perf/runs/r1231/k_rerun --rows HTD-52,CMP-125`).

@@ -10,7 +10,7 @@
                         mushroom colonies and cave carrots standing in the generated chunks against what the rates give in
                         this very terrain. WORLD '@' = the level-name of ./server.properties
     r1231_check.py spiders X0
-                        the /zpth watches of SQ-PTH-31: ticks from X0+3 to X0+8 (the web between), the fastest of each lane
+                        the /zpth watches of SQ-PTH-31: ticks from X0+4 (the first web block) to X0+8 (the web between), the fastest of each lane
     r1231_check.py cold MARK FROZEN PLAIN SEGMENT:SOURCE:SHARE ...
                         the /cdevtest hurts lines of two bots since the last "MARK begin": per "MARK seg SEGMENT" the largest hit of that
                         source on FROZEN against the largest on PLAIN, SHARE with 2 percent off
@@ -285,7 +285,7 @@ def cmd_spiders(a):
 	first = {}
 	for m in re.finditer(r'\[zpth\] w p31(\w+?)(\d) t=(\d+) .*? pos=(-?[\d.]+) ', log):
 		lane, n, t, x = m[1], m[2], int(m[3]), float(m[4])
-		for name, at in (('in', a.x0 + 3), ('out', a.x0 + 8)):
+		for name, at in (('in', a.x0 + 4), ('out', a.x0 + 8)):
 			if x > at: first.setdefault((lane, n, name), t)
 	took = collections.defaultdict(list)
 	for (lane, n, name), t in first.items():

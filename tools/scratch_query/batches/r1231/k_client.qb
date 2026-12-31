@@ -58,13 +58,13 @@ reject (Unknown (item|block|block type|entity|or incomplete command)|Incorrect a
 @family client/tooltips/food
 @feature hostile_delight
 @commands the tooltip text of seven items, as JEI shows it (the capture tool reads the final lines)
-@pass Blazing Sauce Fire Resistance; Blazing Cookie Strength; Glowing Apple Glowing and Haste; Spiked Tartare Water Breathing and Regeneration; Golden Apple Regeneration, Speed and Nourishment; Rotten Flesh Hunger with 80%; no effect on a Suspicious Stew, with or without one in its data
+@pass Blazing Sauce Fire Immunity (the pack's name of Fire Resistance); Blazing Cookie Strength; Glowing Apple Glowing and Haste; Spiked Tartare Water Breathing and Regeneration; Golden Apple Regeneration, Speed and Nourishment; Rotten Flesh Hunger with 80%; no effect on a Suspicious Stew, with or without one in its data
 @fails Creative Delight FoodEffectTooltip
 @from hostile-delight #10; HTD-51 of r1230 (FAIL)
 @code development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/food/FoodEffectTooltip.java
 do [{"screen": "close"}, {"wait": 3}]
 do {"wait": "jei"}
-do {"tooltip_text": "hostiledelight:ardentsauce", "expect": ": *Fire Resistance \\(\\d+:\\d\\d\\)"}
+do {"tooltip_text": "hostiledelight:ardentsauce", "expect": ": *Fire Immunity \\(\\d+:\\d\\d\\)"}
 do {"tooltip_text": "hostiledelight:blazecookie", "expect": ": *Strength III \\(\\d+:\\d\\d\\)"}
 do {"tooltip_text": "hostiledelight:glowapple", "expect": ": *Glowing \\(\\d+:\\d\\d\\)"}
 do {"tooltip_text": "hostiledelight:glowapple", "expect": ": *Haste IV \\(\\d+:\\d\\d\\)"}
@@ -74,7 +74,7 @@ do {"tooltip_text": "minecraft:golden_apple", "expect": ": *Regeneration II \\(\
 do {"tooltip_text": "minecraft:golden_apple", "expect": ": *Speed II \\(\\d+:\\d\\d\\)"}
 do {"tooltip_text": "minecraft:golden_apple", "expect": ": *Nourishment \\(\\d+:\\d\\d\\)"}
 do {"tooltip_text": "minecraft:rotten_flesh", "expect": ": *Hunger \\(\\d+:\\d\\d\\).*80 ?%"}
-do {"tooltip_text": "minecraft:suspicious_stew", "reject": ": *(Regeneration|Saturation|Night Vision|Fire Resistance|Blindness|Weakness|Jump Boost|Poison|Wither)( |$)"}
+do {"tooltip_text": "minecraft:suspicious_stew", "reject": ": *(Regeneration|Saturation|Night Vision|Fire Resistance|Fire Immunity|Blindness|Weakness|Jump Boost|Poison|Wither)( |$)"}
 do {"tooltip_text": "minecraft:suspicious_stew", "nbt": "{Effects:[{EffectId:16,EffectDuration:100}]}", "reject": ": *(Regeneration|Saturation|Night Vision|Fire Resistance|Blindness|Weakness|Jump Boost|Poison|Wither)( |$)"}
 do [{"screen": "close"}, {"wait": 3}]
 reject (Unknown (item|block|block type|entity|or incomplete command)|Incorrect argument for command|That position is not loaded|No player was found)
@@ -191,7 +191,7 @@ reject (Unknown (item|block|block type|entity|or incomplete command)|Incorrect a
 @code development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/fog development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/compat/CompatMixinPlugin.java
 do [{"screen": "close"}, {"wait": 3}]
 shell ! ls mods/DistantHorizons-*.jar 2>/dev/null
-bootreject (?i)(mixin apply .*creativecompat.*failed|creativecompat\.mixins\.json:\w+.*(failed|error|could not)|NoClassDefFoundError: com/seibel|ClassNotFoundException: com\.seibel)
+bootreject (?im)^(?!.*\[main/WARN\]: Error loading class: ).*(mixin apply .*creativecompat.*failed|creativecompat\.mixins\.json:\w+.*(failed|error|could not)|NoClassDefFoundError: com/seibel|ClassNotFoundException: com\.seibel)
 > gamemode spectator @s
 > effect clear @s
 > execute in minecraft:the_nether positioned 0 70 0 run locate biome minecraft:nether_wastes

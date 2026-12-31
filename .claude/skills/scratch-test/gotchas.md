@@ -420,6 +420,8 @@ the removed `feature_writeup/testing/scratch_queue.md` under "World groups" (git
   ends before the next command lands (SQ-PS15B-16, r1217bf).
 
 ## World, chunks and ticking
+
+- Forgiving Void (config `triggerAtDistanceBelow = 32`, all dimensions) catches a falling player or bot before vanilla void damage starts: a `tp` far below the world gives a `fall` hit on landing, never `outOfWorld`. Give the void source from a probe instead (r1231 CSW-253).
 - (r1210u) TNT set in open air falls when lit: the primed entity drops to the floor and blows up there, so reads at the
   block's height miss the blast (SQ-TN-13). Put the TNT on a support block, or read at the floor.
 - (r1217bf) `execute ... positioned over <heightmap>` is 1.19.4 syntax: 1.19.2 answers `...<--[HERE]` and runs nothing

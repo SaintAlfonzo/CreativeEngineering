@@ -22,8 +22,9 @@ for b in "$@"; do
 		--file "$PWD/tools/scratch_query/r1231_probe.js=kubejs/server_scripts/zz_r1231_probe.js" > "$R/k_serve.out" 2>&1 &&
 		python3 tools/scratch_query/qrun.py client "$GAME" $B/k_client.qb $R/k_res 2>&1 | grep -E ' \.\.\. |^totals' | cut -c1-260
 		python3 tools/client_capture/run_captures.py stop --game "$GAME" > /dev/null 2>&1 ;;
-	P) bash tools/scratch_query/prep_srv.sh "$S/r1231p" r1231p A > "$R/p.prep.out" 2>&1; sed -i 's/^-Xmx[0-9]*G/-Xmx4G/' "$S/r1231p/srv/user_jvm_args.txt"
-		CE_PAIR_XMX=5G python3 tools/scratch_query/qrun.py pair "$S/r1231p" "$GAME" $B/p_pair.qb $R/p_res \
+	P) bash tools/scratch_query/prep_srv.sh "$S/r1231p" r1231p A > "$R/p.prep.out" 2>&1; sed -i 's/^-Xmx[0-9]*G/-Xmx3G/' "$S/r1231p/srv/user_jvm_args.txt"
+		# 4 GB beside this client left 1.3 GB of 14 (limit 1.5): smaller server, short view, no mipmaps
+		CE_PAIR_XMX=5G python3 tools/scratch_query/qrun.py pair "$S/r1231p" "$GAME" $B/p_pair.qb $R/p_res --option renderDistance=4 --option mipmapLevels=0 \
 			--config config/creativecommon-common.toml:creative_menu:disabled=false 2>&1 | grep -E ' \.\.\. |^totals|ABORT|stopped' | cut -c1-260 ;;
 	F) bash $B/client_own.sh fog "$GAME" $R/f_res 2>&1 | tail -8 | cut -c1-260 ;;
 	X) bash $B/client_own.sh fbb $R/x_res 2>&1 | tail -4 | cut -c1-260 ;;
