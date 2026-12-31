@@ -222,7 +222,7 @@ def sky(w, style='simple'):                      # floating islands above that c
 	return ink(P, w.f)
 
 def regions(no, trial):                                 # wilderness and settled regions of tools/structure_map.py, kept until their rules change
-	src = [layers(no, trial), SEED / 'structure_map_rules.json', SEED / 'biome_groups.csv', ROOT / 'tools/structure_map.py']; key = stamp(src); f = CACHE / f'regions_{no}{"t" * trial}.npz'
+	src = [layers(no, trial), SEED / 'biome_groups.csv']; code = (ROOT / 'tools/structure_map.py').read_text(); key = stamp(src, code[code.index('def blur('):code.index('def place(')], json.dumps(json.loads((SEED / 'structure_map_rules.json').read_text())['regions'])); f = CACHE / f'regions_{no}{"t" * trial}.npz'
 	if f.exists():
 		z = np.load(f)
 		if str(z['key']) == key: return z['wild'], z['town'], int(z['cell'])

@@ -5,20 +5,27 @@
   python3 tools/structure_render.py structure <id> [<id> ...] [--seed N] [--ground BLOCK] [--biome KIND]
   python3 tools/structure_render.py pieces <name> <template prefix> [<template prefix> ...]
   python3 tools/structure_render.py blocks <file stem> <id> [<id> ...]
+  python3 tools/structure_render.py compare <file stem> <id> [<id> ...] [--ground BLOCK] [--biome KIND] [--cols N]
+  python3 tools/structure_render.py vanilla <Mojang's server jar>
 
 structure  one example of each worldgen structure: jigsaw structures are put together from their pools on flat ground
            as the game does (rotation, depth, collision), from two opposite corners. Names of `pieces` work too.
 pieces     every template under the prefixes on one sheet, in one common scale.
+compare    one example of each structure, one view, all in one scale on one sheet.
+vanilla    vanilla's villages, outpost and bastions are code in 1.19.2: writes their pools as files into the ignored
+           folder tools/.world_map/vanilla with the jar's own data generator, once per computer. Without them these
+           structures cannot be drawn.
 blocks     CSV: every block of every piece the structure can use, with counts and whether the pack has it.
 
 Output: feature_writeup/renders/structures/. Data and art are read as the game sees them: resource packs, kubejs
-overrides, mod jars, vanilla (tools/render_recipe.py). Not drawn: entities, processors (random aging, crops),
+overrides, mod jars, vanilla (tools/render_recipe.py). Rule processors (street patterns, aged walls) are applied, as on the ground block. Not drawn: entities, other processors,
 features inside pools (trees); chests, beds, signs, banners and skulls are plain boxes. Glassy white blocks belong to
 mods the pack does not have: they are air in the game.
 """
-import argparse, csv, gzip, io, json, math, random, re, struct, sys
+import argparse, csv, gzip, io, json, math, random, re, shutil, struct, subprocess, sys, tempfile
 from collections import Counter
 from functools import lru_cache
+from multiprocessing import Pool
 from pathlib import Path
 from PIL import Image, ImageDraw, ImageFont
 
@@ -29,10 +36,11 @@ OUT = R.ROOT / 'feature_writeup' / 'renders' / 'structures'
 AIR = {'minecraft:air', 'minecraft:cave_air', 'minecraft:void_air', 'minecraft:structure_void', 'minecraft:structure_block',
 	'minecraft:barrier', 'minecraft:light'}
 TINT = {'plains': (145, 189, 89), 'swamp': (106, 112, 57), 'jungle': (89, 201, 60), 'badlands': (144, 129, 77),
-	'snowy': (128, 180, 151), 'desert': (191, 183, 85), 'forest': (121, 192, 90)}
+	'snowy': (128, 180, 151), 'desert': (191, 183, 85), 'forest': (121, 192, 90), 'savanna': (191, 183, 85)}
 WATER = {'swamp': (97, 123, 100)}
 GHOST = 'minecraft:block/white_stained_glass'  # blocks of mods the pack does not have: air in the game
 BACK = (236, 238, 240)
+VANILLA = R.ROOT / 'tools' / '.world_map' / 'vanilla'  # not tracked: Mojang's data
 
 
 # ── data ─────────────────────────────────────────────────────────────────────
@@ -49,6 +57,8 @@ def full(rid):
 def data(kind, rid):
 	ns, p = split(rid)
 	b, _ = R.asset(f'data/{ns}/{kind}/{p}.json')
+	if b is None and ns == 'minecraft' and (f := VANILLA / kind / f'{p}.json').exists():
+		b = f.read_bytes()
 	return R.P.loads_lenient(b.decode('utf-8', 'replace')) if b else None
 
 
@@ -191,14 +201,18 @@ def jigsaws(loc, r):
 	return out
 
 
-def assemble(sid, rnd):
-	"""[(template, position of the box corner, rotation, terrain matching)]"""
+def assemble(sid, rnd, plan=None):
+	"""[(pool element, template, box, rotation, room)], piece by piece as the game does. A `plan` (tools/structure_paths.py)
+	replaces the game's blind choice: it says how far and how deep to build, picks one of all pieces that fit, and goes
+	over the pieces again for the next step (streets, street ends, houses)."""
 	j = data('worldgen/structure', sid)
 	if j is None:
 		sys.exit(f'no worldgen structure {sid}')
 	if 'start_pool' not in j:
 		sys.exit(f'{sid}: type {j.get("type")} is built by code, not from pools')
 	big, depth, hack = j.get('max_distance_from_center', 80), j.get('size', 7), j.get('use_expansion_hack', False)
+	if plan:
+		big, depth = plan.reach, plan.depth
 
 	def pick(pool):
 		els, _ = elements(full(pool))
@@ -233,55 +247,105 @@ def assemble(sid, rnd):
 		sys.exit(f'{sid}: empty start pool')
 	loc, r = locations(start)[0], rnd.randrange(4)
 	b = box(loc, r, (0, 0, 0))
+	if plan:  # the middle of the first piece on the start point
+		b = box(loc, r, (-((b[3]) // 2), 0, -((b[5]) // 2)))
 	world = [(-big, -999, -big, big, 999, big), [b]]
 	pieces = [(start, loc, b, r, world)]
-	queue, seen = [(pieces[0], 0)], 0
-	while seen < len(queue):
-		(el, loc, b, r, room), d = queue[seen]
-		seen += 1
-		rigid = el.get('projection', 'rigid') == 'rigid'
-		inner = [b, []]
-		js = list(jigsaws(loc, r))
-		rnd.shuffle(js)
-		for p, front, top, n in js:
-			at = tuple(b[i] + p[i] for i in range(3))
-			to = tuple(at[i] + STEP[front][i] for i in range(3))
-			ctx = inner if all(b[i] <= to[i] < b[i + 3] for i in range(3)) else room
-			pool = full(n.get('pool', 'minecraft:empty'))
-			cand = (pick(pool) if d != depth else []) + pick(elements(pool)[1])
-			done = False
-			for ce in cand:
-				if ce['element_type'].endswith(('empty_pool_element', 'feature_pool_element')):
-					break
-				if not locations(ce) or not template(locations(ce)[0]):
-					continue
-				cl, crig = locations(ce)[0], ce.get('projection', 'rigid') == 'rigid'
-				for cr in rnd.sample(range(4), 4):
-					cj = list(jigsaws(cl, cr))
-					rnd.shuffle(cj)
-					for cp, cf, ct, cn in cj:
-						back = tuple(-v for v in STEP[front])
-						if STEP[cf] != back or n.get('target') != cn.get('name') or (n.get('joint') == 'aligned' and top != ct):
-							continue
-						y = to[1] - cp[1] if rigid and crig else 1 - cp[1]
-						cb = grown(box(cl, cr, (to[0] - cp[0], y, to[2] - cp[2])), cl, cr)
-						if not within(cb, ctx[0]) or any(hits(cb, o) for o in ctx[1]):
-							continue
-						ctx[1].append(cb)
-						pc = (ce, cl, cb, cr, ctx)
-						pieces.append(pc)
-						if d + 1 <= depth:
-							queue.append((pc, d + 1))
-						done = True
+	if plan:
+		plan.first(pieces[0])
+	queue, seen, out = [(pieces[0], 0)], 0, pieces
+	while True:
+		while seen < len(queue):
+			if plan:
+				queue[seen:] = plan.order(queue[seen:])
+			(el, loc, b, r, room), d = queue[seen]
+			seen += 1
+			rigid = el.get('projection', 'rigid') == 'rigid'
+			inner = [b, []]
+			js = list(jigsaws(loc, r))
+			rnd.shuffle(js)
+			for p, front, top, n in js:
+				at = tuple(b[i] + p[i] for i in range(3))
+				to = tuple(at[i] + STEP[front][i] for i in range(3))
+				ctx = inner if all(b[i] <= to[i] < b[i + 3] for i in range(3)) else room
+				pool = full(n.get('pool', 'minecraft:empty'))
+				cand = (pick(pool) if d != depth else []) + pick(elements(pool)[1])
+				done, fits = False, []
+				if plan:
+					cand = plan.wanted(cand, pool, d)
+				for ce in cand:
+					if ce['element_type'].endswith(('empty_pool_element', 'feature_pool_element')):
 						break
+					if not locations(ce) or not template(locations(ce)[0]):
+						continue
+					cl, crig = locations(ce)[0], ce.get('projection', 'rigid') == 'rigid'
+					for cr in rnd.sample(range(4), 4):
+						cj = list(jigsaws(cl, cr))
+						rnd.shuffle(cj)
+						for cp, cf, ct, cn in cj:
+							back = tuple(-v for v in STEP[front])
+							if STEP[cf] != back or n.get('target') != cn.get('name') or (n.get('joint') == 'aligned' and top != ct):
+								continue
+							y = to[1] - cp[1] if rigid and crig else 1 - cp[1]
+							cb = grown(box(cl, cr, (to[0] - cp[0], y, to[2] - cp[2])), cl, cr)
+							if not within(cb, ctx[0]) or any(hits(cb, o) for o in ctx[1]):
+								continue
+							if plan:
+								fits.append((ce, cl, cb, cr))
+								continue
+							ctx[1].append(cb)
+							pc = (ce, cl, cb, cr, ctx)
+							pieces.append(pc)
+							if d + 1 <= depth:
+								queue.append((pc, d + 1))
+							done = True
+							break
+						if done:
+							break
 					if done:
 						break
-				if done:
-					break
-	return pieces
+				if fits and (best := plan.pick(fits, at, d)):
+					ctx[1].append(best[2])
+					pieces.append((*best, ctx))
+					if d + 1 <= depth:
+						queue.append((pieces[-1], d + 1))
+		if not plan or not (pieces := plan.next(pieces)):
+			break
+		queue, seen, out = [(q, 0) for q in pieces], 0, pieces
+	return out if plan else pieces
 
 
-def place(loc, at, r, into, flat=False):
+@lru_cache(maxsize=None)
+def rules(ref):
+	"""[[(block, chance, block of the world or None, (name, props))]]: the rule processors of a list, given as its id or as JSON text"""
+	d = json.loads(ref) if ref[:1] in '{[' else data('worldgen/processor_list', ref)
+	out = []
+	for q in (d if isinstance(d, list) else (d or {}).get('processors', [])):
+		if q.get('processor_type', '').split(':')[-1] != 'rule':
+			continue
+		l = []
+		for u in q['rules']:
+			i, w = u['input_predicate'], u['location_predicate']
+			if 'position_predicate' in u and not u['position_predicate'].get('predicate_type', '').endswith('always_true') or 'tag' in i or 'tag' in w:
+				continue
+			st = u['output_state']
+			l.append((full(i['block']) if 'block' in i else full(i['block_state']['Name']) if 'block_state' in i else None, i.get('probability', 1),
+				full(w['block']) if 'block' in w else None, (full(st['Name']), tuple(sorted((k.lower(), v.lower()) for k, v in (st.get('Properties') or {}).items())))))
+		out.append(l)
+	return out
+
+
+def processed(st, lists, world, rnd):
+	"""The block after the rule processors; in each list the first rule that fits decides, as in the game."""
+	for l in lists:
+		for block, chance, where, new in l:
+			if block in (None, st[0]) and where in (None, world) and (chance >= 1 or rnd.random() < chance):
+				st = new
+				break
+	return st
+
+
+def place(loc, at, r, into, flat=False, lists=(), rnd=None, soil='minecraft:grass_block'):
 	size, blocks = template(loc)
 	for p, st, n in blocks:
 		if st[0] == 'minecraft:jigsaw':
@@ -290,22 +354,33 @@ def place(loc, at, r, into, flat=False):
 			continue
 		q = rot_pos(p, size, r)
 		c = (at[0] + q[0], p[1] if flat else at[1] + q[1], at[2] + q[2])
+		if lists:
+			st = processed(st, lists, soil if flat or c[1] <= 0 else 'minecraft:air', rnd)
 		if st[0] in AIR:
 			into.pop(c, None)
 		else:
 			into[c] = rot_state(st, r)
 
 
-def build(sid, seed):
+def lists_of(el, loc):
+	"""Rule processors of a pool element (of the part with this template in a list element)."""
+	for e in el.get('elements', []):
+		if loc in locations(e):
+			return lists_of(e, loc)
+	p = el.get('processors', 'minecraft:empty')
+	return rules(p if isinstance(p, str) else json.dumps(p))
+
+
+def build(sid, seed, soil='minecraft:grass_block'):
 	if sid.startswith('template:'):
 		into = {}
 		place(sid[9:], (0, 0, 0), 0, into)
 		return into, 1
-	pieces, into = assemble(sid, random.Random(seed)), {}
+	pieces, into, rnd = assemble(sid, random.Random(seed)), {}, random.Random(seed + 1)
 	for el, _, b, r, _ in pieces:
 		for loc in locations(el):
 			if template(loc):
-				place(loc, b[:3], r, into, el.get('projection') == 'terrain_matching')
+				place(loc, b[:3], r, into, el.get('projection') == 'terrain_matching', lists_of(el, loc), rnd, soil)
 	return into, len(pieces)
 
 
@@ -642,9 +717,16 @@ def block_list(ids, stem):
 	print(f'{out.relative_to(R.ROOT)} {len(rows)} rows; not in the pack: {sorted({r[2] for r in rows if r[6] == "NO"})}')
 
 
+def compared(sid, seed, soil, st, biome, px):
+	b, n = build(sid, seed, soil)
+	e = extent(b)
+	name = sid.split('/')[-1].split(':')[-1].replace('_', ' ').capitalize()
+	return draw(ground(b, state_text(st)) if st else b, Look(px, biome, 0)), f'{name} ({split(sid)[0]}): {e[0]} x {e[2]} blocks, {n} pieces'
+
+
 def main():
 	a = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-	a.add_argument('what', choices=['structure', 'pieces', 'blocks'])
+	a.add_argument('what', choices=['structure', 'pieces', 'blocks', 'compare', 'vanilla'])
 	a.add_argument('names', nargs='+')
 	a.add_argument('--seed', type=int, default=1)
 	a.add_argument('--ground', help='block for a flat ground around the structure')
@@ -652,7 +734,16 @@ def main():
 	a.add_argument('--px', type=int, help='half the width of a block in pixels')
 	a.add_argument('--cols', type=int)
 	o = a.parse_args()
-	if o.what == 'blocks':
+	soil = full((o.ground or 'grass_block').split('[')[0])
+	if o.what == 'vanilla':
+		with tempfile.TemporaryDirectory() as d:
+			subprocess.run(['java', '-Xmx1500M', '-DbundlerMainClass=net.minecraft.data.Main', '-jar', str(Path(o.names[0]).resolve()), '--reports', '--output', 'out'], cwd=d, check=True, capture_output=True)
+			shutil.copytree(Path(d) / 'out' / 'reports' / 'minecraft' / 'worldgen', VANILLA / 'worldgen', dirs_exist_ok=True)
+		print('vanilla pools written')
+	elif o.what == 'compare':
+		with Pool(4) as q:
+			sheet(q.starmap(compared, [(i, o.seed, soil, o.ground, o.biome, o.px or 4) for i in o.names[1:]], chunksize=1), o.names[0].replace('_', ' ').capitalize(), OUT / f'{o.names[0]}.png', o.cols)
+	elif o.what == 'blocks':
 		block_list(o.names[1:], o.names[0])
 	elif o.what == 'pieces':
 		locs = [t for p in o.names[1:] for t in templates(p)]
@@ -667,7 +758,7 @@ def main():
 		sheet(cells, f'{o.names[0].replace("_", " ")}: {len(cells)} pieces (width x depth x height)', OUT / f'{o.names[0]}_pieces.png', o.cols)
 	else:
 		for sid in o.names:
-			b, n = build(sid, o.seed)
+			b, n = build(sid, o.seed, soil)
 			e = extent(b)
 			g = ground(b, state_text(o.ground)) if o.ground else b
 			px = pixels(g, o.px)

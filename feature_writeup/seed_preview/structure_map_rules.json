@@ -14,12 +14,22 @@
 	"depth": {"minecraft:monument": [400, 9999], "philipsruins:ocean_fortress": [400, 9999]},
 	"metas": {
 		"border_chunks": 16,
-		"bands": {"iberian": [2, 3], "rustic": [1, 2]},
+		"bands": {"iberian": [2, 3], "rustic": [1, 2], "red_roof_castle": [2, 3]},
 		"town": {"chunks": 29, "least_km2": 1.0, "km2_each": 3.0, "most_per_area": 2, "cover": 0.7, "apart": 500},
 		"fortified": {"chunks": 15, "least_km2": 0.5, "km2_each": 6.0, "most_per_area": 1, "cover": 0.7, "apart": 300},
 		"siege": {"chunks": 15, "reach": 80, "remote": 3, "from_settled": 500, "cover_settled": 0.5, "cover_remote": 0.75, "apart": 1200},
-		"fort": {"bastilles": 1, "forts": 2, "rise": 14, "cover": 0.9, "apart": 1200},
-		"castle": {"island_km2": [0.004, 0.12], "cover": 0.5}
+		"founding": 1.0, "to_water": 0.5, "off_water": 1.0, "dry": 40, "island_km2": [0.02, 3.0], "deep": {"blocks": 300},
+		"fort": {"deep": 5, "island": 4, "remote": 2, "bastille": {"deep": 1, "island": 0, "remote": 1}, "same": 3, "rise": 16, "cover": 0.8, "apart": 900},
+		"castle": {"island_km2": [0.004, 0.12], "small_islands": 2, "cover_island": 0.5, "deep": 3, "island": 1, "remote": 0, "rise": 20, "cover": 0.8, "apart": 1200}
+	},
+	"also_in_savanna": ["terralith:fortified_village", "terralith:fortified_desert_village", "towns_and_towers:exclusives/village_mediterranean", "towns_and_towers:exclusives/village_iberian", "towns_and_towers:village_wooded_badlands"],
+	"paths": {
+		"budget": {"town": 1000, "fortified": 800, "siege": 250},
+		"cost": {"found": 0.7, "settled": 1.0, "open": 2.0, "wild": 5.0, "bridge": 0.8, "water": 8.0},
+		"bridge_turn": 4.0, "bridge_longest": 64, "slope_free": 0.12, "slope": 12.0, "to_water": 0.5, "crowd": 4.0, "least_cost_wins": 2.5,
+		"house_rise": 10, "tries": 4,
+		"style": {"temperate": "tudor", "wet": "tudor", "swamp": "tudor", "cold": "mediterranean", "frozen": "mediterranean", "dry": "mediterranean", "desert": "own", "red_desert": "own", "terracotta": "mediterranean"},
+		"styles": {"tudor": ["minecraft:tuff", "kaisyn:village/exclusives/street_tudor"], "mediterranean": ["minecraft:andesite_slab", "kaisyn:village/exclusives/street_mediterranean"], "swedish": ["minecraft:stone", "kaisyn:village/exclusives/street_swedish"], "iberian": ["minecraft:packed_mud", "kaisyn:village/exclusives/iberian/street_iberian"]}
 	},
 	"regions": {
 		"wild_biomes": ["jagged_peaks", "frozen_peaks", "stony_peaks", "stony_spires", "windswept_spires", "haze_mountain", "glacial_chasm", "frozen_cliffs", "snowy_slopes", "ice_spikes", "volcanic_peaks", "volcanic_crater", "scarlet_mountains", "emerald_peaks", "basalt_cliffs", "skylands_spring", "skylands_summer", "skylands_autumn", "skylands_winter", "dark_forest", "warped_mesa", "jungle_mountains", "desert_canyon", "bryce_canyon", "amethyst_canyon", "desert_spires", "caldera", "white_cliffs", "granite_cliffs", "rocky_mountains", "painted_mountains", "snowy_badlands", "rocky_jungle", "yellowstone", "swamp", "orchid_swamp", "mangrove_swamp", "ice_marsh", "gravel_desert", "amethyst_rainforest", "moonlight_grove", "moonlight_valley", "lavender_forest", "lavender_valley", "sakura_grove", "sakura_valley", "mushroom_fields", "mirage_isles"],

@@ -142,6 +142,10 @@ Rows: `biomes #34` to `#36`. Open decisions: [plan_continents_decisions.md](plan
 | CNT-131 | "start drawing the 'founding' area, which is a tigher corridoor around rivers, surrounding lakes and ponds, and spreading accross the length of coasts. this should look weblike, and will be the places a settlement or meta structure can attempt to start placing" | Section 2.30, founding area (the start area of STP-38) | 2026-12-31 | chat 2026-12-31 |
 | CNT-132 | "settlement meta structures should place first. place largest/most complex first, most of them should pick the widest open spot in the biggest settled area (most settlements with subsettlements are here, seiged settlements are smaller (and more frequently remote) and settlements using the castles and forts without sub settlements try to fit a spot that will cover their footprint which is more predictable), place the anchor and build it out first. i know there is a limit to how large a streuture can be chunk wise, id like you to find the points for the largest possible metastructures and mark a max chunk size box around them" | Section 2.31. Lifts STP-19 for this step | 2026-12-31 | chat 2026-12-31 |
 | CNT-133 | "undo the region map paleness and make the settled color pale instead" | Region map: land in full color, settled areas pale, founding areas in the full color of their type | 2026-12-31 | chat 2026-12-31 |
+| CNT-134 | "metastructures should find the chunk that has the most founder land and settled land in the max size around it, and choose the starting point as somewhere between the center and the closest body of water in the max size (if there is water, and if the center isnt on top of water. other wise just place towards center and or away from the water where possible" | Section 2.31, `settle_at()`; replaces the widest open spot of CNT-132 | 2026-12-31 | chat 2026-12-31 |
+| CNT-135 | "settlements building should have low cost to building bridges over rivers. metastructure anchors also get a high path budget, and their path style is usually a stone/brick and new towns and towers village path pattern that looks 'fancy'" | Section 2.32, `tools/structure_paths.py`; which pavement: CNT-D40 | 2026-12-31 | chat 2026-12-31 |
+| CNT-136 | "increase the lone castle and fort settlements, with higher spawns in extreme wilderness as well as islands" | Section 2.31: 5 castles and 12 or 13 forts per world, before 1 and 3. Widens STP-69 (small temperate islands) | 2026-12-31 | chat 2026-12-31 |
+| CNT-137 | "terralith fortified, mediterranean, iberian, and wooded badlands camp can spawn in savannas" | Answers CNT-D39. Both Terralith fortified villages. In the map rules (`also_in_savanna`), in the pack with the structure build | 2026-12-31 | chat 2026-12-31 |
 
 ## 1. What makes the continents
 
@@ -973,27 +977,53 @@ Settled land in all, swamp and mushroom villages included: 9, 9 and 7 % of the l
 
 **Founding area** (`founding()`): where a settlement or a meta structure may start. It lies inside the settled area and has its type. It is the land within 100 blocks of a river, 140 blocks of the hole around a lake or pond, and 180 blocks of the coast. It keeps 40 blocks off the edge of the settled area, except at the water. Where that gives less than 18 % of an area, its strips get wider, up to three times. Swamp and mushroom areas below 18 % use their middle instead, and so does any other area that stays below about 5 %. It covers 28, 26 and 27 % of the settled land.
 
-### 2.31 The largest settlements (CNT-132)
+### 2.31 The largest settlements (CNT-132, CNT-134, CNT-136)
 
 ![Settled areas and largest settlements in the south of seed 35](seed_preview/structure_metas_35.png)
 
-`metas()` in `tools/structure_map.py`, values in [structure_map_rules.json](seed_preview/structure_map_rules.json), `metas`. On the maps only: the game still uses its random grid. All points: [structure_meta_points.csv](seed_preview/structure_meta_points.csv). Measured sizes of settlements, forts and camps, 16 tries each: [structure_footprints.csv](seed_preview/structure_footprints.csv) (`structure_map.py footprints`; the five vanilla villages and the vanilla outpost cannot be measured without the game).
+`metas()` in `tools/structure_map.py`, values in [structure_map_rules.json](seed_preview/structure_map_rules.json), `metas`. On the maps only: the game still uses its random grid. All points: [structure_meta_points.csv](seed_preview/structure_meta_points.csv). Measured sizes of settlements, forts and camps, 16 tries each: [structure_footprints.csv](seed_preview/structure_footprints.csv) (`structure_map.py footprints`; vanilla's villages need `structure_render.py vanilla` once).
 
-**Size limit.** A chunk looks 8 chunks around itself for structures that reach into it. A meta structure therefore keeps its parts within 7 chunks of its start chunk: 15 x 15 chunks, 240 blocks. The villages of a town with villages are structures of their own, 4 to 6 chunks from the town and up to 8 chunks in reach: 29 x 29 chunks, 464 blocks in all. The boxes are these limits, not the usual size: a fortified village is about 124 x 101 blocks.
+**Size limit.** A chunk looks 8 chunks around itself for structures that reach into it. A meta structure therefore keeps its parts within 7 chunks of its start chunk: 15 x 15 chunks, 240 blocks. The villages of a town with villages are structures of their own, 4 to 6 chunks from the town and up to 8 chunks in reach: 29 x 29 chunks, 464 blocks in all.
 
 | Order | Settlement | Box in chunks | Where | Seeds 34, 35, 36 |
 |---:|---|---|---|---:|
-| 1 | Town with 1 to 3 villages | 29 x 29 | Settled areas of 1 km2 or more, biggest first, one per 3 km2 and at most 2 each | 8, 4, 5 |
-| 2 | Fortified town with ruins or camps | 15 x 15 | Settled areas of 0.5 km2 or more, one each, beside a town only where its box fits | 7, 9, 5 |
+| 1 | Town with 1 to 3 villages | 29 x 29 | Settled areas of 1 km2 or more, biggest first, one per 3 km2 and at most 2 each | 9, 6, 5 |
+| 2 | Fortified town with ruins or camps | 15 x 15 | Settled areas of 0.5 km2 or more, one each, beside a town only where its box fits | 8, 10, 7 |
 | 3 | Village under siege | 15 x 15 | One in a settled area, three remote, each in another climate; only villages that reach 80 blocks or less | 4, 4, 4 |
-| 4 | Fort: one bastille (99 x 99 blocks), two of Towns & Towers (up to 44 x 35) | 8 x 8, 4 x 4 | Remote, on level ground under the whole footprint | 3, 3, 3 |
-| 5 | Castle (45 x 42 blocks) | 4 x 4 | Small temperate island (STP-69), the fuller the better, on high ground | 1, 1, 1 |
+| 4 | Castle (45 x 42 blocks) | 4 x 4 | Up to 2 on small temperate islands (STP-69), 3 in deep wilderness, 1 on another island; temperate and warm band | 5, 5, 5 |
+| 5 | Fort: bastille (99 x 99 blocks), forts of Towns & Towers (up to 44 x 35) | 8 x 8, 4 x 4 | 6 in deep wilderness, 4 on islands, 3 remote; at most 3 of one kind | 12, 13, 13 |
 
-- **Spot:** the start lies in the founding area, on land where the anchor may stand by its biomes. The score counts the share of the box on the settled area, the distance to the nearest edge or hole, and flat ground. At least 70 % of the box has to fit; the towns reach 91 % or more, the fortified towns 88 % or more.
-- **Remote** is open country outside the wilderness and 500 blocks or more from settled land.
+- **Best chunk:** the one whose largest box holds the most settled land; founding land counts twice. At least 70 % of the box has to be settled.
+- **Start:** halfway from the best chunk to the nearest water in the box, on the nearest founding land where the anchor may stand, 40 blocks or more from the water. No water in the box: as close to the best chunk as possible. Best chunk on water: beside it, away from the water. Water is sea, lakes, ponds and rivers above ground.
+- **Deep wilderness** is 300 blocks or more inside the wilderness; high ground first. **Islands** have 0.02 to 3 km2. **Remote** is open country outside the wilderness. Islands and remote spots lie 500 blocks or more from settled land. The ground under the footprint has to be level.
 - **Climate bands** (STP-62): Iberian structures only in the temperate and warm band, rustic ones only in the cold and temperate band. Plains and forest grow in several bands, so the biome lists alone do not keep them apart (`bands` in the rules).
-- **No fit:** two large dry areas, seed 34 at -4264, 8408 and seed 35 at -1336, 10824, where no fortified town may stand on the widest spots. They are marked with a question mark on the map (CNT-D39).
+- **Savanna** (CNT-137): both fortified villages, the Mediterranean and Iberian village and the wooded badlands camp. All of them: [savanna villages](renders/structures/savanna_villages.png).
 - Villages with watchtowers, plain villages and all other structures come after these.
+
+### 2.32 Streets of the towns (CNT-135)
+
+![Streets and houses of the towns of seed 35](seed_preview/structure_streets_35.png)
+
+Also [seed 34](seed_preview/structure_streets_34.png) and [seed 36](seed_preview/structure_streets_36.png). `tools/structure_paths.py`, drawn by `structure_map.py streets <seeds>`, values in the rules file, `paths`. A trial of how the towns should build, not the game's way today.
+
+The pieces are the town's own puzzle pieces, joined as the game joins them. The game takes any piece that fits. Here every street piece that fits has a price from the ground under it, and cheap ones win more often:
+
+| Ground | Price per block |
+|---|---:|
+| Founding area | 0.7 |
+| River, as a bridge of planks, at most 64 blocks long | 0.8 |
+| Settled area | 1 |
+| Open land | 2 |
+| Wilderness | 5 |
+| Lake or sea | 8, never more than 15 % of a piece |
+
+- Slopes above 12 % cost more, as do streets close together and turns on a bridge. Streets lean toward the nearest water.
+- **Path budget:** 1,000 for a town with villages, 800 for a fortified town, 250 for a village under siege. The 45 towns of the three seeds get 899 to 1,730 blocks of street (middle 1,266) and 17 to 40 houses (middle 30); the same towns get about 310 to 380 blocks and 14 houses in the game today. 32 of them have a bridge. A town that uses less than 60 % of its budget is tried again, up to 4 times.
+- **Order:** streets, then their ends, then houses. A street that ends over water is taken away. Houses need dry ground that rises 10 blocks or less, and each kind comes once before one comes twice.
+- **Pavement:** the towns' street blocks are swapped for a Towns & Towers pattern: Tudor in temperate land, Mediterranean in cold and dry land; the desert keeps smooth sandstone. [Patterns](renders/structures/street_styles.png), open: CNT-D40.
+- **Bridges** exist in the game already: Towns & Towers and vanilla turn street blocks over water into planks. The fortified villages have no such rule and need one.
+- Heights and water come from one value per 20 blocks, so small bumps are missing.
+- **For the game:** the choice by price and the budget need Java in the jigsaw placement of Creative Worldgen; pavement and bridges are processor lists.
 
 ## 3. Changing it
 
@@ -1194,3 +1224,4 @@ Land and sea of an 80,000 x 80,000 map take 0.15 seconds outside the game, so st
 - 2026-12-31: CNT-129 to CNT-131: swamps wilderness, wider holes, ten types of settled areas, founding area along rivers, lakes, ponds and coasts (2.28, 2.30). No open questions.
 - 2026-12-31: CNT-132, CNT-133: starts of the largest settlements with their size limits, measured footprints (2.31); region map in full color, settled areas pale. Open: CNT-D39.
 - 2026-12-31: Iberian and rustic structures keep to their climate bands (STP-62); three forts changed type, no point moved.
+- 2026-12-31: CNT-134 to CNT-137: towns start between the chunk with the most settled land and the nearest water, more castles and forts, streets with bridges and a path budget (2.31, 2.32), more villages in savanna. Open: CNT-D40, CNT-D41.
