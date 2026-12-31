@@ -17,7 +17,7 @@ In run order. Times are estimates from the dry run and from r1228b to r1230, wit
 
 | Boot | Files | What it is | Rows | Minutes |
 |---|---|---|---|---|
-| A | `a_server.qb` | server without Distant Horizons, new superflat, `spawn-npcs=true` | FO-106, CMP-117, FO-107, RC-221 to RC-223, FF-04, LTP-71, CP-40, PTH-31, CSW-252 to CSW-254 | 25 to 30 |
+| A | `a_server.qb` | server without Distant Horizons, new superflat, `spawn-npcs=true` | FO-106, CMP-117, FO-107, RC-221 to RC-223, FF-36, LTP-71, CP-40, PTH-31, CSW-252 to CSW-254 | 25 to 30 |
 | K | `k_client.qb` | client, full pack, creative menu off, render distance 12 | FO-108, FO-109, HTD-52, HTD-53, EF-70, CMP-125, JO-27 | 20 to 25 |
 | P | `p_pair.qb` | client joined to its own superflat server, creative menu on for this launch only | TP-17, CMP-113, CMP-114, CMP-115 | 20 to 25 |
 | F | `k_fog.qb` | client with Distant Horizons, render distance 12 | CMP-98, CMP-124 | 20 to 35 |
@@ -58,7 +58,7 @@ E2 $B/end.sh full <scratchpad>/r1231e $GAME $R/e_res
 
 | Row | Fault before | Now |
 |---|---|---|
-| CQ-FF-04 | its reject also read the list of the potato uses (twice, r1230) | FF-04, server row: only the summary line of each item is judged, no reject over a list |
+| CQ-FF-04 | its reject also read the list of the potato uses (twice, r1230) | FF-36, server row (named FF-04 in the logs, a number a sea pickle test has): only the summary line of each item is judged, no reject over a list |
 | SQ-PTH-31 | the only spider of the barbed wire corridor climbed and died of the wire (r1230) | PTH-31: three spiders per corridor, 400 health, no collision, the fastest counts |
 | CQ-FTW-01 | the 2 loose moss carpets of Terralith's witch hut counted as washed out | FTW-01, server row: three caves, other plants judged strictly, up to 4 carpets allowed; the look passed on 2026-12-24 |
 | FBB-36 | deferred for want of a 26.4 client jar | the launcher has one (26.4-rc-1); `offline = true` cannot fill a cache by design, so the row uses the jar and the local sounds |
@@ -88,7 +88,7 @@ number of chunks from the rates. The accepted range is that number with 2.6 stan
 ## 6. Verdicts
 
 Judged 2026-12-31 from `perf/runs/r1231/a_res` and `k_res` (boots A and K): PASS 11, BATCH-FAULT 7, product FAIL 1 (HTD-53), LOOK 1
-(EF-70). Passed: CMP-117, CP-40, FF-04, FO-106, FO-107, FO-108, FO-109, JO-27, LTP-71, RC-221, RC-222.
+(EF-70). Passed: CMP-117, CP-40, FF-36, FO-106, FO-107, FO-108, FO-109, JO-27, LTP-71, RC-221, RC-222.
 
 | Row | Result | Evidence |
 |---|---|---|
@@ -101,6 +101,10 @@ Judged 2026-12-31 from `perf/runs/r1231/a_res` and `k_res` (boots A and K): PASS
 | CMP-125 | BATCH-FAULT | Fog 96-128 (wastes) and 83-128 (soul sand valley) pass; the boot reject matched Mixin's WARN about the absent `ClientApi` target of `DhPortalPassMixin` (`@Pseudo`, gated off without Distant Horizons). The shots' look is open |
 | HTD-53 | FAIL | 985 foods read, 0 doubled lines. 1 food flagged: Cave Skewer draws `Hunger potion.potency.7 (0:03)`, a raw key |
 | EF-70 | LOOK | Shots match the 4 looks: 2 frost icons alone; 2 frost then iron, 9.5 in all; 12 with netherite, 2 on a second row; 10 netherite and no frost after. Final look: owner |
+| CMP-124 | PASS | Boot F. No crash in 11 trips; both shots show the same terrain edge, about 700 blocks out (render distance 12 alone ends at 192), the same sky; the Nether's fog still ended at 128 |
+| CMP-98 | BATCH-FAULT | Boot F. All five fog distances pass (96, 64, 96, 96, 74 to 128), three shots show it; the crimson shot stood in front of a wall and the warped one in a hollow, though the probe called both views free. Rerun |
+| FBB-36 | PASS | Boot X. 275 files, 106 from the local jar and 169 launcher sounds, no download; the Parched is textured |
+| FGD-42 | to rerun | Boot W ran on a flat world (rig: `chain.sh` passed no world group), so its rows say nothing; FGD-43 and FTW-01 with it |
 
 **Product FAIL, not fixed (HTD-53).** `CanServingsTooltip.line`
 (`development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/food/CanServingsTooltip.java:52`) builds the level as
@@ -110,6 +114,9 @@ Judged 2026-12-31 from `perf/runs/r1231/a_res` and `k_res` (boots A and K): PASS
 
 Batch fixes (default 11), expected behavior unchanged unless said:
 
+- BF-FIX CMP-98: `tweaks_probe.js` used `Math.PI`, which this script engine does not have, so every direction read the player's block 0,0,0 as
+  free; the number is written out now (both copies of the probe; no pack script uses a `Math` constant).
+- BF-FIX boot W: `boot.sh prep` takes the world group from `GROUP`, and `chain.sh` passes B (normal world).
 - BF-FIX RC-223: shared recipes allowed, only the diet log and Biomancy digesting ids (changed expectation: they take any food, not these
   items); `Gave 1 +\[`.
 - BF-FIX PTH-31: `r1231_check.py spiders` times from the first web block.

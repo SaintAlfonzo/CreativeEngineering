@@ -1173,6 +1173,8 @@ Pregen 21% faster than the same-day all-off world and 29% faster than the mornin
 - First-tick water (10.6): 593 -> 72 items at spawn; what is left is mostly gravel from falling blocks (245 falling
   blocks remain, as expected), 14 moss carpet, glow berries. Outside the window a washed torch drops as in vanilla;
   inside it, no drop; `windowTicks = 0` drops again (SQ-FTW-01, -02, -04, -05, -06 PASS).
+- Open cave check, rewritten from CQ-FTW-01:
+  - [ ] **FTW-01:** ([w_world.qb](../tools/scratch_query/batches/r1231/w_world.qb)) New lush caves: aquifer water washes no plants off the cave floor. Expected: no seed, azalea, glow berry, small dripleaf or spore blossom item in any of three caves; at most 4 moss carpets each.
 - Horse walks (10.4): the new handlers threw `TypeError: Cannot call property players` every interval in every world
   (`level.players` is a KubeJS bean property, not a method), so mount effects and the dragon horse armor repair never
   ran. Fixed to `level.getPlayers()` in both scripts; no error after the fix (SQ-HT-01). SQ-HT-02 and -03 need a player.
@@ -2008,6 +2010,8 @@ and the local-cap path in `MobCapMixin`. Note: `#forge:monsters` does not hold z
 - **Recording**: `server/perf/ce-server.jfc` `jdk.Deoptimization` disabled.
 - Tests: CQ-PNE-01..07 (scratch_queue.md). Changelog: 4 bullets under Performance & Stability. TODO `pack/server #38`.
 
+Since 1.4.0 the Nether has no distant terrain and no Nether overrides (19.4).
+
 ### 19.2 Rubidium on the render thread (2026-11-07 recording, categorized)
 
 699 render-thread samples (11.4%) had Rubidium as the innermost mod frame (vanilla callees counted to it). By
@@ -2042,13 +2046,17 @@ work) cut the "via portals" share, fog color sampling most of all.
 
 Scratch run r1126q (2026-11-26, [scratch_run_2026-11-26.md](testing/scratch_run_2026-11-26.md) 7.2): SQ-HT-02 BATCH-FAULT (not judged: scratch server spawn-animals=false discards summoned horses; needs @@prep spawn-animals=true on HT.qb section 1, rerun in R2); SQ-IPO-01 BATCH-FAULT (not judged, stale 770,959 baseline in the shell guard, now the 2^20 ceiling, rerun queued); SQ-IPO-02 BATCH-FAULT (not judged: no truss formed at 2706 -57, needs Immersive Posts truss mechanics, rewrite pass).
 
-### 19.4 Distant terrain in the Nether since 1.4.0
+### 19.4 Distant terrain in the Nether and the End since 1.4.0
 
-With `[fog] nether` on (Creative Compat, default), `DhDimensionView` draws distant terrain in the Nether to
-`[fog] netherFarTerrain` chunks (12, was 32 of 19.1) with Distant Horizons fog off (`netherFarTerrainFog` false then; on since 1.4.0, ruling B123); the
-game's own Nether fog has the same distances, `[fog] netherStart`, `netherStartBiomes` and `netherEnd` ([creative_compat.md](creative_compat.md)
-1.3). With `nether` off, the 19.1 settings apply (32 chunks, thick at the edge). The overrides are cleared in every other
-dimension, also when another world is seen through an Immersive Portals portal.
+- **Nether:** no distant terrain (`creative-compat-publish #68`). Distant Horizons counts it as one of its ignored
+  dimensions (`mixin/DhIgnoredDimensionMixin`) and generates nothing for it, so the 19.1 radius and edge fog and the
+  `netherFarTerrain` keys are gone. The only fog is the game's own: full at `[fog] netherEnd = 128` blocks
+  ([creative_compat.md](creative_compat.md) 1.3).
+- **End:** distant terrain to `[fog] endFarTerrain = 96` chunks (`compat/DhDimensionView`), purple fog closing at
+  that edge. A dedicated server sends what it has stored there, `[distant_horizons] sendStoredTerrain =
+  ["minecraft:the_end=96"]`, after a pregeneration (`creative-compat-publish #69`).
+- The overrides are cleared in every other dimension, also when another world is seen through an Immersive Portals
+  portal.
 
 ## 20. World load and server tick fixes (2026-11-29, [plan_load_tick_perf.md](old_plans_need_execute/plan_load_tick_perf.md))
 
@@ -2146,7 +2154,8 @@ frame limit off. A section is 64 x 64 blocks; the view holds 1600.
   not measured and should cost at most that.
 - `enableServerGeneration` is gone: one `generatorPlan` covers singleplayer and servers. Compat's `[distant_horizons] serverGeneration`
   (pack: false, PFR-9) turns the plan off on a dedicated server through the mod's API (`compat/DhServerGeneration`), so players on it do not
-  ask for terrain either. Set it to true before `/dh pregen`.
+  ask for terrain either. Set it to true before `/dh pregen`. In the dimensions of `sendStoredTerrain` (the End)
+  players are sent the stored terrain all the same ([creative_compat.md](creative_compat.md) 1.3).
 - Compat's Distant Horizons mixins are for `[3.4.1,3.5)`. Clouds: the mod adds 100 to the build height (was 200), so
   `DhCloudHeightMixin` subtracts 100.
 

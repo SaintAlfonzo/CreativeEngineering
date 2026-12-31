@@ -315,7 +315,10 @@ only; launch order in the file header). Jar defaults apply (empty config: `[iceC
 - [ ] **FBB-34 Cache reuse:** the second launch logs the cache and downloads nothing.
 - [x] **FBB-35 Offline (PASS 2026-12-17, r1217b):** with `[assets] offline = true` and no cache the game still loads, one chat warning names the
   cache folder and the log says the assets are unavailable; `/particle frostbittenbackport:freezing` shows small puffs; the mob is flat magenta and black (missing texture) whether it burns or not; the next launch with the network allowed fetches them.
-- [ ] **FBB-36 Local jar:** `[assets] localJar` naming a 26.4 client jar (offline on) fills the cache from that jar.
+- [ ] **FBB-36 Local jar:** ([f_frostbitten.qb](../tools/scratch_query/batches/r1231/f_frostbitten.qb)) `[assets] localJar`
+  naming a 26.4 client jar, offline off, the cache folder removed -> 275 files built without a download: 106 from that
+  jar and 169 sounds from the launcher's assets folder; no chat warning; the Parched is textured. `offline = true` with
+  the jar alone cannot fill the cache: a client jar holds no sounds, and offline skips the launcher's folders.
 - [ ] **FBB-37 Mob looks:** the Frostbitten with its frost layer; the baby Frostbitten in the 26.1 baby zombie mesh with
   the 26.4 baby texture and no frost layer, drawn by the jar; the Parched; names of both spawn eggs, the ice ball and
   the sharp icicle.

@@ -243,7 +243,7 @@
 			var eye = new $TVec(pos.getX() + 0.5, y + 0.5, pos.getZ() + 0.5)
 			for (var yaw = 0; yaw < 360; yaw += 15) {
 				// own steps instead of level.clip: a clip called from here ran on without an end and generated chunks
-				var a = yaw * Math.PI / 180, sx = -Math.sin(a) * 2, sz = Math.cos(a) * 2, far = 0
+				var a = yaw * 0.017453292519943295 /* Math.PI is undefined in this Rhino */, sx = -Math.sin(a) * 2, sz = Math.cos(a) * 2, far = 0
 				for (var n = 1; n <= 50; n++) {
 					var at2 = new $TPos(Math.floor(pos.getX() + 0.5 + sx * n), Math.floor(y + 0.5 - 0.16 * n), Math.floor(pos.getZ() + 0.5 + sz * n))
 					if (!level.isLoaded(at2) || !level.getBlockState(at2).isAir()) break

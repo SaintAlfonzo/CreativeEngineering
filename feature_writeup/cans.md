@@ -70,7 +70,8 @@ item's slots and count, and no recipe makes a partly full can ([can_parity.md](c
 
 **Effects of a serving (1.4.0).** A can gives what its food gives: food effects with the lengths above, and, where the
 effect lives in the food's item code, an act of the can (chorus teleport, cure, healing, experience, air, the stew's 3
-random effects; [food.md](food.md) 3.18). The tooltip lists them after "Servings", in the inventory and JEI. Sodas keep
+random effects; [food.md](food.md) 3.18). A can that cures can be eaten at full hunger; one that only heals cannot
+(`canning #30`). The tooltip lists them after "Servings", in the inventory and JEI. Sodas keep
 their coded effects, which the tooltip does not name.
 
 ### 2.3 Dyeable canned golem

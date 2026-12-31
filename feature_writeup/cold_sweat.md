@@ -346,7 +346,12 @@ effects `creativeatmosphere:freezing`, `cold`, `chilly`, `warm`, `hot`, `burning
 temperature by `TempEffects` (ambient, no top-right icon, milk-proof, none in creative or spectator); their attribute
 changes (slowness, attack speed, attack damage, the speed trade-off) and every other penalty follow the active effect,
 so `/effect give` works too. The 2.6 table and the trade-off are `EffectRules` (pure, `tools/test_temperature.sh`),
-numbers in `EffectParams` / `[temperature.effects]`. Frost and heat damage every 3 s (`creativeatmosphere.hypothermia`,
+numbers in `EffectParams` / `[temperature.effects]`. The damage cut of chilly, cold and freezing (5 %, 10 %, 60 %)
+counts only for attacks (mob and player melee, projectiles, thorns, stings), explosions, heat (fire, lava, magma,
+other mods' heat too), impacts (falls, flying into walls, anvils, falling blocks, stalactites, stalagmites) and cactus
+(`temperature #191`; tag `data/creativeatmosphere/damage_tags/cold_lowers.json`, melee in `EffectRules.coldLowers`).
+Drowning, the void, magic and potions, sonic booms, Guardian beams, Wither, lightning, berry bushes, suffocation and
+the cold's own damage are taken in full. Frost and heat damage every 3 s (`creativeatmosphere.hypothermia`,
 `.heatstroke`), grace for new players (`TempGrace`, `[temperature.grace]`), no sleeping at freezing or burning only
 (CS-123). No sprinting at freezing only (mixin `NoSprintMixin`); no heat level slows, and burning sprints at the normal
 hunger cost (CS-217); frozen hearts: `FrozenHeartsMixin` (vanilla's). Cold Sweat's shivering,
@@ -472,7 +477,7 @@ the server) get no level effects, no temperature damage, no frost and no body cu
   milk does not clear it; in creative the body effect is removed within a second.
 - [ ] **CSW-26 Trade-off:** F3 or a speed readout at warm, hot, burning -> faster (5%, 10%, burning about Speed III with
   no 15% slowness under it, CS-217); take a fixed
-  hit (a zombie) at chilly, cold, freezing -> 5%, 10%, 60% less; frost damage itself not reduced.
+  hit (a zombie) at chilly, cold, freezing -> 5%, 10%, 60% less; frost damage itself not reduced (which damage kinds count: CSW-252, CSW-253).
 - [ ] **CSW-27 Hunger:** chilly or warm for 2 minutes -> hunger falls faster than comfortable; warm sprint-jumping costs
   more than at comfortable; burning sprinting costs the comfortable sprint hunger (jumping still 50% more, CS-217).
 - [ ] **CSW-28 Peaceful and easy:** freezing on peaceful -> no damage; on easy -> damage stops at half a heart; hard ->
@@ -937,6 +942,14 @@ the server) get no level effects, no temperature damage, no frost and no body cu
   (the most the mod takes; a higher value fails the world load) in `config/rare-ice.properties`, restart, let a 16x16 pond in a snowy plains freeze (`/gamerule randomTickSpeed
   300`) -> every frozen block is plain ice (rare ice comes from worldgen only, CS-216); set the value back to 3.
   (`mod-integration #162`)
+
+### 1.4.0 leftovers 2 tests (open)
+
+Rows of scratch run r1231 ([run doc](testing/scratch_run_2026-12-31.md): boots and setup). Each line names its batch.
+
+- [ ] **CSW-252:** ([a_server.qb](../tools/scratch_query/batches/r1231/a_server.qb)) A freezing body takes 40% of attacks, arrows, TNT, lava, falls, cactus, a stove, a Create lava fan and an Immersive Engineering bullet. Expected: `r1231_check.py cold`: the largest hit of each kind on the freezing bot is 0.4 of the one on the plain bot (2% off allowed).
+- [ ] **CSW-253:** ([a_server.qb](../tools/scratch_query/batches/r1231/a_server.qb)) A freezing body takes full damage from drowning, the void, Harming, a sonic boom, a Guardian beam, Wither, sweet berries and the cold itself. Expected: each hit is the same on both bots (2% off allowed); frost damage reads 2 (one heart).
+- [ ] **CSW-254:** ([a_server.qb](../tools/scratch_query/batches/r1231/a_server.qb)) Chilly takes 5% and cold 10% off a zombie's hit. Expected: the largest hit is 0.95 and 0.90 of the one on the plain bot (2% off allowed).
 
 ## 9. History
 

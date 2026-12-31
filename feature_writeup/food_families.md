@@ -3507,6 +3507,11 @@ Needs the Creative Common and Creative Delight jars from this change installed a
 - [ ] **FF-21 Produce fixes (2026-11-22):** a chorus crate on a Vibrating Table gives 9 chorus fruit; Melon Juice in a heated mixer from 2 slices + 250 mB water; Cake Base from 3 Batter + 2 sweeteners. Queue SQ-FF-21; JEI sliced potato barrier check CQ-FF-04
 - [ ] **FFH-03 (offline):** `tools/test_cd_food.sh` runs; the only ids not in the last recipe dump are `truffle_pie` (dead, `fungiport #3`), the 7 culture cuts and the 6 glowing calamari cooks
 
+### 1.4.0 leftovers 2 tests (open)
+
+Rows of scratch run r1231 ([run doc](testing/scratch_run_2026-12-31.md): boots and setup). Each line names its batch.
+
+- [ ] **FF-36:** ([a_server.qb](../tools/scratch_query/batches/r1231/a_server.qb)) (rewrite of CQ-FF-04) Both sliced potatoes are used by dishes, and no recipe shows a barrier. Expected: nothing takes the barrier; both slices are taken by dishes together with other potatoes (shared 1 or more).
 
 ## 8. History
 

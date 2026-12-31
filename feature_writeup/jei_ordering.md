@@ -696,3 +696,9 @@ A node's `from` is a list of globs, turned into one pattern per node at load (`j
   after plan steps 3 and 5.
 - [ ] **JO-24:** With `orderReport = true`, `python3 tools/jei_order_report.py` lists no conflicts, no undefined paths and no
   ingredient without a place.
+
+### 1.4.0 leftovers 2 tests (open)
+
+Rows of scratch run r1231 ([run doc](testing/scratch_run_2026-12-31.md): boots and setup). Each line names its batch.
+
+- [ ] **JO-27:** ([k_client.qb](../tools/scratch_query/batches/r1231/k_client.qb)) The Milk fluid stands right after the Milk Bucket in JEI. Expected: the second entry of the food section is the fluid minecraft:milk, after the Milk Bucket.

@@ -210,7 +210,7 @@
 - **Changed:** Lush caves grow more Wild Cave Carrots on moss.
 - **Changed:** Wild Rice also grows on warm and temperate coasts and in rivers beside a jungle.
 - **Changed:** Wild crop rates are reset: tea, lychee, hawberry and rubber trees are much rarer; corn, oats, pumpkin, lemon, apple and cherry trees more common.
-- **Changed:** Wild mushrooms and colonies are a quarter as common, huge Morel and Inky Cap 1 in 40 chunks.
+- **Changed:** Wild mushrooms and surface colonies are a quarter as common, huge Morel and Inky Cap 1 in 40 chunks; cave colonies are more common, Inky Cap and Morel most.
 - **Changed:** Snowy biomes grow only wild berries, trees and mint; icy biomes none.
 - **Changed:** Wild cabbage, sea beet, turnip and sugar cane also stand on gravel; cabbage also grows on temperate grassland.
 - **Changed:** Huge Inky Caps also grow in dark forests.
@@ -262,7 +262,7 @@
 ## Storage <!-- icon: minecraft:chest -->
 
 - **Fixed:** The Trinket Case's own hotbar key does nothing while the case is open [moved it out of the hand and closed the screen].
-- **Fixed:** A filled lunchbox lost its food when moved in the creative menu on a server.
+- **Fixed:** Filled lunchboxes, quivers, Immersive Engineering items and Wardrobe backpacks keep their contents when moved in the creative menu on a server [lost them].
 
 ## Tempad <!-- icon: minecraft:clock -->
 
@@ -458,7 +458,7 @@
 - **Changed:** Ghost peppers give Rage Aura for 10 seconds; mango foods and smoothies no longer give it.
 - **Changed:** Iron tools' break sound plays when a full can is opened; canned salads take vinegar.
 - **Changed:** Cows hold 1500 mB of milk and refill 4 mB a second, also while unloaded [unlimited]; goats have no limit. Animals are milked into a bucket or a bottle only.
-- **New:** Mooshrooms give Mushroom Stew and mooblooms their flower's Suspicious Stew by bottle or bucket (4 bowls); both pour into jars.
+- **New:** Mooshrooms give Mushroom Soup and mooblooms their flower's Suspicious Soup by bottle or bucket (4 bowls); both pour into jars.
 - **Changed:** The Oven also cooks smoker foods, one at a time; flavored breads and Banana Bread are baked in it.
 - **Changed:** The Cooking for Blockheads oven is the Steel Oven, Handcrafted's the Rustic Oven; each oven's tooltip says what it does.
 - **Changed:** Up to 4 mason jars of any kinds share a block [one kind]; a broken or picked-up Pickling Jar keeps its contents.
@@ -561,7 +561,7 @@
 - **Changed:** Driftwood is more common on rivers and beaches, half as common in swamps and a quarter in oceans; driftwood flotillas are more common, old refineries rarer; a refinery's ore pile holds coal to diamond by depth [iron].
 - **Removed:** Advanced Peripherals structures and Rare Ice; placed Rare Ice becomes ice.
 - **Changed:** Frostfire Caves and the Frosted Dungeon have no soul fire.
-- **Changed:** Nether fog starts at 4 chunks in basalt deltas and soul sand valleys and at 6 chunks elsewhere, and thickens up to the end of the view, one color per biome, on distant terrain too.
+- **Changed:** Nether fog starts at 4 chunks in basalt deltas and soul sand valleys and at 6 chunks elsewhere, and hides everything at 8 chunks [ended at the view distance], one color per biome.
 - **Changed:** Waystones need a diamond pickaxe to break, and the waystone list is taller.
 - **Changed:** Spiders walk through every web and razor wire, which still hurts them; a Hanging Cobweb slows like a cobweb.
 - **New:** Underground bunkers generate, rarely, mostly under high ground.
@@ -581,7 +581,7 @@
 ## Book of Tips <!-- icon: minecraft:book -->
 
 - **New:** The Book of Tips holds every loading screen tip, sorted by topic and by mod. Nether and End tips appear after the first visit.
-- **New:** It is crafted from a book, 2 lapis lazuli and a diamond, and lies in chests of libraries (20 %), librarian houses (30 %) and dungeons (2 %).
+- **New:** It is crafted from a book, 2 lapis lazuli and a diamond (2x2), and lies in chests of libraries (20 %), librarian houses (30 %) and dungeons (2 %).
 - **New:** Tips of features that are switched off are under Disabled Tips; a client option hides them.
 
 ## Jars, Dyes and Blocks <!-- icon: minecraft:glass_bottle -->
@@ -617,3 +617,17 @@
 ## Bleed Out and Revive <!-- icon: minecraft:totem_of_undying -->
 
 - **Removed:** Bleeding out and reviving (NumaRevive) is disabled until it is integrated.
+
+## Tooltips, Seasonings and Distant Terrain <!-- icon: minecraft:spyglass -->
+
+- **Changed:** Tooltips, cans, cold, seasonings, textures and distant terrain:
+  - Every food with an effect lists it in its tooltip, vanilla's and other mods' too.
+  - Cans that cure effects can be eaten at full hunger.
+  - Chilly, cold and freezing lower damage from attacks, explosions, fire, lava, impacts and cactus only.
+  - Armor points from effects show as frost icons on the armor bar.
+  - Distant Horizons draws nothing in the Nether. In the End it draws 96 chunks with purple fog at the edge, and servers send the End terrain they have stored.
+  - Ghost Pepper, Ice, Chorus Sauce, Glowing Sauce, Blazing Sauce and Relish season nothing; the Ghost Pepper Popcorn Box has no recipe.
+  - Grilled, cumin, pepper, chili, honey mustard, buffalo and barbeque have their own seasoned icons; seasoning icons sit at the top left.
+  - New textures for the echo tools, potion buckets, heat-treated glass, the Liquid Diet Log and End's Delight dishes.
+  - Shulker Omelette and its mixture are removed.
+  - JEI lists the Milk fluid [missing].

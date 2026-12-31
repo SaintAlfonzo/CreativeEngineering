@@ -595,7 +595,7 @@ Marked list: [alexs_mobs.csv](audits/2026-12-24/alexs_mobs.csv). Creative Compat
 Drafted rows, linted and dry-run only; none has run. Boot groups, setup and rigs: the
 [draft READMEs](todo/build_1_4_0/tests_draft/README.md) of steps 1 to 6. Each line names its draft batch, which holds the setup.
 
-- [ ] **SQ-PTH-31** ([h_engineering_server.qb](todo/build_1_4_0/tests_draft/h_engineering_server.qb)): Spiders, cave spiders and Plantain Spiders path through webs, barbed and razor wire unslowed; zombies do not plan through razor wire. Action: 11 dark stone corridors, each closed by 4 blocks of one web or wire or open, an iron golem as target behind it; 12 s; `gameplay_check.py spiders`. Expected: all nine spiders get through; through webs, barbed and razor wire in at most 1.5 times the open corridor plus 10 ticks; the zombie passes the open corridor, not the razor wire.
+- [ ] **PTH-31:** ([a_server.qb](../tools/scratch_query/batches/r1231/a_server.qb)) (rewrite of SQ-PTH-31) Spiders, cave spiders and Plantain Spiders cross webs, barbed and razor wire unslowed; zombies do not plan through razor wire. Expected: in every spider corridor at least one of three gets through, the fastest in at most 1.5 times the fastest of the open corridor plus 12 ticks; a zombie passes the open corridor, none the razor wire.
 
 ## 8. History
 

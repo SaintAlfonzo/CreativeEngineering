@@ -637,9 +637,12 @@ others. FO-55. **Top right (2026-11-02, TODO `food/seasoning #15`):** every over
 (pack copy `kubejs/assets/salt/textures/item/salted_overlay.png`, source `textureswapper/seasoning/src/salt_overlay.png`),
 moved from the top-left to the top-right corner of the item (x 10 to 14, `SHIFT_X = 9` in make_seasoning.py); only the
 textures changed, the models and the code are the same. FO-60.
-**Flavors without art (2026-12-10, `food/seasoning #9`):** ardent sauce, chorus sauce, ghost pepper, glowing sauce,
-ice and relish have overlay models `creativedelight:item/seasoned/<id>` on Salt's `salt:item/salted_overlay` texture
-(no new texture), like the Barbeque's Delight flavors, until they get their own art (owner, 2026-12-10). FO-55.
+**Flavors switched off (`food/seasoning #20`):** ghost pepper, ice, chorus sauce, glowing sauce, blazing (ardent) sauce
+and relish have no icon of their own yet, so they season nothing (`off: true` in `flavors.js`: no craft, tag, pair,
+effect or overlay). Their items, recipes and trades stay, food that already carries one keeps its name, and the Ghost
+Pepper Popcorn Box is hidden without a recipe. The icons come with the food additions update. Test FO-107. Grilled,
+cumin, pepper, chili, honey mustard, buffalo and barbeque have their own icons, and every flavor overlay sits at the
+top left (`seasoning #41`).
 
 **Powdered sugar block in WTHIT (2026-11-02, TODO `food/seasoning #14`):** WTHIT's vanilla plugin shows every
 `PowderSnowBlock` as a snow block (its `override_powder_snow` option), so the powdered sugar block read "Snow Block" /
@@ -780,7 +783,8 @@ Vanilla ratios: hunger x1 (apple to golden apple) and x2 (carrot to golden carro
 **How it is built.** Canned Goods' own effect code is off for the cans (`CannedGoodsEffectsMixin`). Plain effects are food
 effects, so JEED and the can tooltip read them; the rest are acts of the can (`food/CanActs`, set by
 `tools/gen_can_types.py`), run by the server at the end of the bite: the teleports, clearing effects, healing, experience,
-air and the stew's random effects. "Brewable" is any effect a registered potion carries, good or bad, without instant
+air and the stew's random effects. Only a can that cures (it ends effects: honey, milk powder and the like) can be eaten at full hunger;
+a can that only heals or gives Regeneration needs hunger (`canning #30`). "Brewable" is any effect a registered potion carries, good or bad, without instant
 ones and effects the pack removed. A seasoned food loses its seasoning in a can.
 
 ### 3.19 Food value copies and absolute rows
@@ -1207,7 +1211,8 @@ Cooking oil and fried eggs (3.7), after a restart:
   the salt-shaped sparkle in yellow, tan, pale pink; salted popcorn shows Salt's white one as before; in the hotbar,
   held in hand, dropped on the ground and on the JEI Seasoning page. Plain popcorn has none. Salted cooked beef still
   shows the salt overlay. A food with Ghost Pepper, Ice, Relish, Chorus, Glowing or Ardent Sauce shows Salt's white
-  sparkle. F3+T: still shown, no missing-texture squares.
+  sparkle. F3+T: still shown, no missing-texture squares. (Those six are switched off now, FO-107: only food that already
+  carries one shows it.)
 - [ ] **FO-57 Void pepper:** Popcorn + Crushed Void Pepper gives popcorn with the line "Void Pepper: +2 nutrition, +0.4
   saturation" and a dark purple sparkle; eating it at about 10 hunger gives 2 more hunger and 0.4 more saturation than
   plain popcorn, same as salted popcorn. Void pepper popcorn + Onion, + Cheese, + Garlic give nothing. Salted void pepper
@@ -1260,10 +1265,19 @@ Drafted rows, linted and dry-run only; none has run. Boot groups, setup and rigs
 Rows of scratch run r1229 ([README](../tools/scratch_query/batches/r1229/README.md): boots and setup). Each line names its batch.
 
 - [x] **FO-95:** ([b_server.qb](../tools/scratch_query/batches/r1229/b_server.qb)) Fermented spider eye feeds 2 and is no poison; Canned Bayberry Juice holds 4 servings, an old can with 7 left opens with 4 at most. Expected: 12 hunger, no effect; Leaf Piercing 10 s; 3 servings left after the first bite of either can. *2026-12-29 scratch server PASSED (r1229).*
-- [x] **FO-96:** ([b_server.qb](../tools/scratch_query/batches/r1229/b_server.qb)) Cooked cod takes Ghost Pepper, Barbeque, Chorus, Glowing, Blazing and Relish; bread and mulberry jam make Bread with Jam. Expected: the cod carries each flavor; the bread is Bread with Jam. *2026-12-29 scratch server PASSED (r1229).*
+- [x] **FO-96:** ([b_server.qb](../tools/scratch_query/batches/r1229/b_server.qb)) Cooked cod takes Ghost Pepper, Barbeque, Chorus, Glowing, Blazing and Relish; bread and mulberry jam make Bread with Jam. Expected: the cod carries each flavor; the bread is Bread with Jam. *2026-12-29 scratch server PASSED (r1229).* Since then only Barbeque of these flavors is on (FO-107).
 - [x] **FO-97:** ([b_server.qb](../tools/scratch_query/batches/r1229/b_server.qb)) A tamed mantis shrimp takes cooked rice and fried rice and fries both on a furnace. Expected: the rice leaves the hand; one Shrimp Fried Rice in each pen, in its claws or on the ground. *2026-12-29 scratch server PASSED (r1229).*
 - [x] **FO-98:** ([b_server.qb](../tools/scratch_query/batches/r1229/b_server.qb)) Wooden bucket on a goat by hand: Wooden Goat Milk Bucket; a kid gives nothing. Expected: one Wooden Goat Milk Bucket from the adult; the bucket stays empty at the kid. *2026-12-29 scratch server PASSED (r1229).*
 - [x] **FO-99:** ([b_server.qb](../tools/scratch_query/batches/r1229/b_server.qb)) Deployer with Wooden Buckets: one bucket filled per use over a goat, none over a kid. Expected: the first holds Wooden Goat Milk Buckets, 2 buckets in all, empty and full together; the second still its 2 empty ones. *2026-12-29 scratch server PASSED (r1229).*
+
+### 1.4.0 leftovers 2 tests (open)
+
+Rows of scratch run r1231 ([run doc](testing/scratch_run_2026-12-31.md): boots and setup). Each line names its batch.
+
+- [ ] **FO-106:** ([a_server.qb](../tools/scratch_query/batches/r1231/a_server.qb)) Boot log: 12 seasoning flavors and 2 pairs, no script error. Expected: 12 `[flavor] defined` lines (cheese, onion, garlic, sugar, void pepper, cumin, pepper, chili, honey mustard, buffalo, barbeque, grilled), 2 pairs (onion + garlic, salt + pepper), KubeJS loaded its scripts with 0 errors.
+- [ ] **FO-107:** ([a_server.qb](../tools/scratch_query/batches/r1231/a_server.qb)) Six flavors are off: ghost pepper, ice, chorus, glowing, blazing sauce and relish season nothing; their items keep their recipes. Expected: garlic on beef and garlic on popcorn craft, the seven others give no recipe; no flavor recipe has one of the six names; every item still has a recipe.
+- [ ] **FO-108:** ([k_client.qb](../tools/scratch_query/batches/r1231/k_client.qb)) Shulker Omelette, its mixture and the Ghost Pepper Popcorn Box are not in JEI; the seasoning items of the six flavors are. Expected: the Garlic Popcorn Box, a Steamed Dragon Egg and the Ghost Pepper Powder are found; the three items are not.
+- [ ] **FO-109:** ([k_client.qb](../tools/scratch_query/batches/r1231/k_client.qb)) Mushroom Soup and Suspicious Soup: bottle and bucket carry the new names. Expected: the four names read Mushroom Soup Bottle, Mushroom Soup Bucket, Suspicious Soup Bottle, Suspicious Soup Bucket; nothing is called Mushroom Stew or Suspicious Stew.
 
 ## 8. History
 

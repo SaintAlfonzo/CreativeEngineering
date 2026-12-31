@@ -85,6 +85,9 @@ One jar since 2026-12-16.
   (`FrostImmunity`, replaces Cold Sweat's Ice Resistance) and Fire Resistance hold the body at mid chilly or mid warm, rising 1
   level per 2 s (`[temperature.immunity]`); Heat Immunity is removed; Spicy is a 30 s steady burn that warms to mid hot; burning
   hearts show while Spicy, burning or on fire. Rooms up to 12000 blocks and the wall Thermometer: creative_atmosphere.md 3, 3.1.
+- **Cold damage cut** (`temperature #191`): chilly, cold and freezing lower only attacks, explosions, heat, impacts and
+  cactus; which damage counts is in [cold_sweat.md](cold_sweat.md) ("What the player feels as built") and
+  `data/creativeatmosphere/damage_tags/cold_lowers.json`.
 - **TestImmunity** (`temperature #112`): Creative Devtools' perf bots and every Forge fake player (the capture player)
   get no level effects, damage, frost or body cues; real players never. Switch off in normal play.
 - **SrmHeldSnow** (`compat/`): snow held by fences, gates, walls, slabs and stairs, and the path and farmland filler

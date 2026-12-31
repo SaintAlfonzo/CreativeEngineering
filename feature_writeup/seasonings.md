@@ -16,6 +16,11 @@ seasonings, its three sauces are sauces.
 
 ## 1. Catalog (current state)
 
+**Six flavors are off** (`food/seasoning #20`): ghost pepper, ice, chorus sauce, glowing sauce, blazing sauce and relish
+season nothing until the food additions update brings their icons (`off: true` in `flavors.js`; items, recipes and trades
+stay). Where the text below names them as foods' flavors or in the sugar + ghost pepper pair, read them as switched off;
+the Ghost Pepper Popcorn Box is hidden without a recipe. Two pairs are left: garlic + onion and Salted + pepper.
+
 **Fold built 2026-11-03** (barbeques_delight.md 4.5; in the Creative Delight jar installed 2026-11-03 00:08, not booted; SQ-BBQF-01 to -07): the six BBQ rows below are pack seasonings now (`barbequesdelight:<name>` in `seasonings.js`), put on by a
 shapeless craft that consumes one item; seasoning items stack to 64; the cap is `[food] maxSeasonings` (default 2) in
 creativedelight-common.toml; `grilled` is built as a station seasoning; the butcher trades are back (12 emeralds for 64

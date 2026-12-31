@@ -136,6 +136,7 @@ same pass as the renames.
 | `FTH-` | [flesh_that_hates.md](../flesh_that_hates.md) |  | creative_flesh.md | Creative Flesh (the mod that builds the Flesh That Hates plan) defines its phase tests here too |
 | `FRM-` | [creative_frames.md](../creative_frames.md) |  |  | new 2026-12-28, Creative Frames (`decor-and-framed-blocks #16`) |
 | `FS-` | [testing/fridge_sort/plan.md](../testing/fridge_sort/plan.md) |  |  |  |
+| `FTW-` | [perf.md](../perf.md) | SQ-FTW (8) |  | new 2026-12-31, rewrite of CQ-FTW-01 |
 | `FX-` | [fixes_compat.md](../fixes_compat.md) |  | briefs/recipes_magic.md |  |
 | `GLD-` | [golden_food.md](../golden_food.md) | CQ-GLD (3), SQ-GLD (16) |  |  |
 | `GR-` | [gear_tuning.md](../gear_tuning.md) |  | briefs/gear_tuning.md |  |
@@ -188,6 +189,7 @@ same pass as the renames.
 | `PROC-` | [plan_process_overhaul.md](../old_plans_need_execute/plan_process_overhaul.md) | SQ-PROC (7), CQ-PROC (1) |  | new 2026-11-16 (the plan drafted PO-, owned by potions.md); process tooling, no writeup; offline tests PROC-20 to -28 (`tools/test_queue_rows.sh`), PROC-30 (`tools/scratch_query/qtests.py`, benign boot-line filter) |
 | `PRT-` | [immersive_portals.md](../immersive_portals.md) | CQ-PRT (4), SQ-PRT (5) |  | new 2026-11-16, was IP- (README only; item_physics.md owns IP-); queue SQ-IP-01 to -05 and CQ-IP in the Immersive Portals section become SQ-PRT, CQ-PRT |
 | `PRV-` | [privacy.md](../privacy.md) | SQ-PRV (1), CQ-PRV (4) |  | new 2026-11-22 (chat reporting block) |
+| `PTH-` | [mob_block_tweaks.md](../mob_block_tweaks.md) | SQ-PTH (35) |  | new 2026-12-31, rewrite of SQ-PTH-31 |
 | `PV-` | [privacy.md](../privacy.md) |  |  | new 2026-11-22: privacy rule ids PV-1 to PV-9 (rules, not tests) |
 | `PS-` | [perf.md](../perf.md) | SQ-PS (7) |  | not in the README index yet |
 | `PT-` | [plantable.md](../plantable.md) | CQ-PT (1), SQ-PT (1) |  |  |
@@ -243,6 +245,7 @@ same pass as the renames.
 | `TL-` | [pack_tooling.md](../pack_tooling.md) | SQ-TL (1) |  |  |
 | `TN-` | [tnt_shrapnel.md](../tnt_shrapnel.md) |  |  |  |
 | `TO-` | [toasts.md](../toasts.md) |  |  |  |
+| `TP-` | [immersive_portals.md](../immersive_portals.md) | SQ-TP (39) |  | new 2026-12-31, rewrite of SQ-TP-17 |
 | `TS-` | [trashslot.md](../trashslot.md) |  | plan_1.0.3.md |  |
 | `TSK-` | [treated_sticks.md](../treated_sticks.md) | CQ-TSK (1), SQ-TSK (2) |  |  |
 | `TSY-` | [trade_sync.md](../trade_sync.md) | SQ-TSY (2) |  | new 2026-11-16, was TS- (collided with trashslot.md); matches SQ-TSY, CQ-TSY |

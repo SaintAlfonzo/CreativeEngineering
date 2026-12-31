@@ -194,6 +194,10 @@ the tool guide ([creative_frames.md](creative_frames.md) section 11).
 **Added by frameworks** (each documented in its own memory):
 - armor effects (`armor_effects_tooltip.js`) and tool effects (`tool_effects_tooltip.js`)
 - potion buckets (`potion_buckets.js`), vanilla-style effect lines
+- effect lines on every food (`hostile-delight #10`; Creative Delight `food/FoodEffectTooltip`): potion lines with level,
+  time and chance under the name, for vanilla's and other mods' foods too, harmful ones included. A line a mod already
+  draws is not repeated; effects held outside the food properties (suspicious stew) stay unnamed. Levels VII to X have
+  names from Creative Delight's language file. Tests HTD-52, HTD-53
 - tier shields and the vanilla shield (`ShieldTooltip` / `IronShieldTooltip`); the Shift view gained
   `Blocks burning` and `Blocks thorns` Yes/No lines 2026-10-05 (DEPLOYED with 1.0.6). Details and tests: [shields.md](shields.md) 2.6, SH-04
 - precision sawblade profile (`addAdvanced`, reads NBT)

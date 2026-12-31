@@ -1942,6 +1942,12 @@ Rows of scratch run r1229 ([README](../tools/scratch_query/batches/r1229/README.
 - [x] **CP-38:** ([c_book_cans.qb](../tools/scratch_query/batches/r1229/c_book_cans.qb)) The cans that stay: Sweet Roll, Adzuki Bun, Golden and Gilded Bread keep their own recipe. Expected: each recipe makes its own can; 9 servings left of ten, 3 of four. *2026-12-29 scratch server PASSED (r1229).*
 - [ ] **CP-39:** ([k_book.qb](../tools/scratch_query/batches/r1229/k_book.qb)) Canned Bread in JEI: one recipe with nine breads; the eight old bread cans are gone. Expected: no search finds a can; LOOK: the recipe.
 
+### 1.4.0 leftovers 2 tests (open)
+
+Rows of scratch run r1231 ([run doc](testing/scratch_run_2026-12-31.md): boots and setup). Each line names its batch.
+
+- [ ] **CP-40:** ([a_server.qb](../tools/scratch_query/batches/r1231/a_server.qb)) Cans that cure can be eaten at full hunger, cans that only heal or feed cannot. Expected: at full hunger Honey Bottles, Glazed Porkchop and Powdered Milk are eaten to the end, the Strawberry and the Field Salad can do not start; at low hunger all five are eaten.
+
 ## 8. History
 
 - 2026-10-25: Vintage Delight and Fungi Delight are in the 2026-10-24 dump, so `gen_can_types.py` built their 20

@@ -653,6 +653,14 @@ Rows of scratch run r1229 ([README](../tools/scratch_query/batches/r1229/README.
 - [x] **RC-208:** ([b_server.qb](../tools/scratch_query/batches/r1229/b_server.qb)) Upgrade Aquatic's Mulberry Bread is merged into Bread with Jam: no recipe makes the old one. Expected: no recipe gives the old bread; bread and a jam jar give Bread with Jam. *2026-12-29 scratch server PASSED (r1229).*
 - [ ] **RC-209:** ([k_client.qb](../tools/scratch_query/batches/r1229/k_client.qb)) Lab furnace with Bricks: the recipe choice button. Expected: LOOK: the choice button is there.
 
+### 1.4.0 leftovers 2 tests (open)
+
+Rows of scratch run r1231 ([run doc](testing/scratch_run_2026-12-31.md): boots and setup). Each line names its batch.
+
+- [ ] **RC-221:** ([a_server.qb](../tools/scratch_query/batches/r1231/a_server.qb)) No recipe has an ingredient that nothing fills. Expected: no recipe takes the barrier; the coil, the inverter, the ceiling tile and the punch card take cardboard, the four End's Delight meals the Shulker Mollusk where they had none; the vault from a container and the trim placeholder are gone.
+- [ ] **RC-222:** ([a_server.qb](../tools/scratch_query/batches/r1231/a_server.qb)) The seven Dustrial Decor recipes that name cardboard take the tag. Expected: the four cardboard armor pieces, the door, the trapdoor and the smooth cardboard list cardboard or a stick, so they take the tag, not the item.
+- [ ] **RC-223:** ([a_server.qb](../tools/scratch_query/batches/r1231/a_server.qb)) Shulker Omelette, its mixture and the Ghost Pepper Popcorn Box have no recipe, and can still be given. Expected: no recipe of its own makes or takes one of them (salting the popcorn box included; the recipes that take any food, the diet log and Biomancy digesting, may list the omelettes); the bot gets all three.
+
 ## 8. History
 
 - By 2026-09-27 (initial git commit): the folder, first on `global.CE`, then on `global.NCH`; shipped with 1.0.3.

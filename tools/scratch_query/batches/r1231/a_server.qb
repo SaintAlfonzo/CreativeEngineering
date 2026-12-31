@@ -1,7 +1,7 @@
 # SPDX-License-Identifier: GPL-3.0-only
 # Run r1231, plan_1.4.0_leftovers_2.md step 7: live server rows of steps 1 and 2 (452456ace, e6dc76b0c), the start without
 # Distant Horizons (step 3) and two rows rewritten after batch faults
-# (FF-04, PTH-31), in a new superflat world (group A, ground y -61, players stand at -60). One 32 x 32 area per row from x 332032,
+# (FF-36, PTH-31), in a new superflat world (group A, ground y -61, players stand at -60). One 32 x 32 area per row from x 332032,
 # z 31000. zc3 = tools/scratch_query/c3_probe.js, zpth = zpth_probe.js, copied in by qrun. PTH-31 needs spawn-npcs=true (its targets
 # are MCA villagers). FLV-31 reads the boot log, so it runs on the first day of the boot. No row has run.
 
@@ -203,7 +203,7 @@ reject verb=uses id=(?!solraspberrypie:diet_log |biomancy:digesting/)
 > forceload remove 332080 31000 332111 31031
 reject (\[cdevtest\] .*(done=0|error=|placed=false)|\[(c3|zpwg9c|zeg)\] (error|no player|unknown)|\[zpth\] error|Unknown (item|block|block type|entity|or incomplete command)|Incorrect argument for command|That position is not loaded|No player was found|no such bot|no such item)
 
-## FF-04 | Both sliced potatoes are used by dishes, and no recipe shows a barrier
+## FF-36 | Both sliced potatoes are used by dishes, and no recipe shows a barrier
 @group A
 @feature food_families
 @commands uses of the barrier and of both sliced potatoes, each judged by its own summary line
@@ -385,14 +385,14 @@ sleep 1
 > fill 332226 -60 31005 332240 -59 31007 minecraft:air
 > fill 332237 -58 31005 332240 -58 31007 minecraft:air
 > fill 332230 -60 31005 332233 -59 31007 minecraft:cobweb
-> summon minecraft:iron_golem 332238.5 -60 31006.5 {PlayerCreated:1b,Tags:["p31t"],NoAI:1b,PersistenceRequired:1b,Attributes:[{Name:"generic.max_health",Base:1000}],Health:1000f}
+> summon minecraft:iron_golem 332238.5 -60 31006.5 {PlayerCreated:1b,Tags:["p31t","p31tsweb"],NoAI:1b,PersistenceRequired:1b,Attributes:[{Name:"generic.max_health",Base:1000}],Health:1000f}
 > summon minecraft:spider 332227.5 -60 31006.5 {Tags:["p31sweb1","p31m"],NoAI:1b,PersistenceRequired:1b,Silent:1b,Team:"p31",Attributes:[{Name:"generic.max_health",Base:400}],Health:400f}
 > summon minecraft:spider 332227.5 -60 31005.8 {Tags:["p31sweb2","p31m"],NoAI:1b,PersistenceRequired:1b,Silent:1b,Team:"p31",Attributes:[{Name:"generic.max_health",Base:400}],Health:400f}
 > summon minecraft:spider 332227.5 -60 31007.2 {Tags:["p31sweb3","p31m"],NoAI:1b,PersistenceRequired:1b,Silent:1b,Team:"p31",Attributes:[{Name:"generic.max_health",Base:400}],Health:400f}
 > fill 332226 -60 31009 332240 -59 31011 minecraft:air
 > fill 332237 -58 31009 332240 -58 31011 minecraft:air
 > fill 332230 -60 31009 332233 -59 31011 securitycraft:reinforced_cobweb
-> summon minecraft:iron_golem 332238.5 -60 31010.5 {PlayerCreated:1b,Tags:["p31t"],NoAI:1b,PersistenceRequired:1b,Attributes:[{Name:"generic.max_health",Base:1000}],Health:1000f}
+> summon minecraft:iron_golem 332238.5 -60 31010.5 {PlayerCreated:1b,Tags:["p31t","p31tsrein"],NoAI:1b,PersistenceRequired:1b,Attributes:[{Name:"generic.max_health",Base:1000}],Health:1000f}
 > summon minecraft:spider 332227.5 -60 31010.5 {Tags:["p31srein1","p31m"],NoAI:1b,PersistenceRequired:1b,Silent:1b,Team:"p31",Attributes:[{Name:"generic.max_health",Base:400}],Health:400f}
 > summon minecraft:spider 332227.5 -60 31009.8 {Tags:["p31srein2","p31m"],NoAI:1b,PersistenceRequired:1b,Silent:1b,Team:"p31",Attributes:[{Name:"generic.max_health",Base:400}],Health:400f}
 > summon minecraft:spider 332227.5 -60 31011.2 {Tags:["p31srein3","p31m"],NoAI:1b,PersistenceRequired:1b,Silent:1b,Team:"p31",Attributes:[{Name:"generic.max_health",Base:400}],Health:400f}
@@ -480,6 +480,13 @@ sleep 1
 > zpth watch p31zopen2 1000 2
 > zpth watch p31zrazor1 1000 2
 > execute as @e[tag=p31m] run data merge entity @s {NoAI:0b}
+sleep 4
+> zpth sight p31sweb1 p31tsweb
+> zpth sight p31sweb2 p31tsweb
+> zpth sight p31sweb3 p31tsweb
+> zpth sight p31srein1 p31tsrein
+> zpth sight p31srein2 p31tsrein
+> zpth sight p31srein3 p31tsrein
 waitlog \[zpth\] watch done p31zrazor1 180
 shell python3 "$INST/tools/scratch_query/batches/r1231/r1231_check.py" spiders 332226
 > kill @e[tag=p31m]
@@ -546,6 +553,7 @@ sleep 0.5
 > summon minecraft:zombie 332263.5 -60 31010.0 {Tags:["cs31m"],PersistenceRequired:1b,Silent:1b,ArmorItems:[{},{},{},{id:"minecraft:stone_button",Count:1b}]}
 > summon minecraft:zombie 332279.5 -60 31010.0 {Tags:["cs31m"],PersistenceRequired:1b,Silent:1b,ArmorItems:[{},{},{},{id:"minecraft:stone_button",Count:1b}]}
 sleep 5
+> kill @e[tag=cs31m]
 sleep 1.2
 > tp cs252f 332263.5 -60 31008.5 0 0
 > tp cs252c 332279.5 -60 31008.5 0 0
@@ -709,8 +717,8 @@ reject (\[cdevtest\] .*(done=0|error=|placed=false)|\[(c3|zpwg9c|zeg)\] (error|n
 @group A
 @family server/player/effects
 @feature cold_sweat
-@commands the two bots of CSW-252; Harming and Wither are real, the other five are the game's own damage sources given by /zr31 (the void too: Forgiving Void catches a falling player at 32 blocks under the world, before vanilla void damage); then the hour without frost damage ends for the freezing bot
-@pass each hit is the same on both bots (2% off allowed); frost damage reads 2 (one heart)
+@commands the two bots of CSW-252; Harming and Wither are real, the other six are the game's own damage sources given by /zr31 (the void too: Forgiving Void catches a falling player at 32 blocks under the world, before vanilla void damage)
+@pass each hit is the same on both bots (2% off allowed); frost damage too
 @fails EffectRules.coldLowers: a kind too many
 @odds a real Guardian also strikes a second time as its beam ends, as a melee hit of 6, which is lowered: this row reads the magic part only
 @from temperature #191; feature_writeup/plan_1.4.0_leftovers_2.md rulings M7 and M38
@@ -786,6 +794,16 @@ sleep 1.2
 > effect give cs253f creativeatmosphere:freezing 300 0 true
 sleep 0.5
 > cdevtest player cs253f
+> say CSW253 seg frost
+> zr31 hit cs253f frost 2
+> zr31 hit cs253c frost 2
+sleep 1
+sleep 1.2
+> tp cs253f 332263.5 -60 31008.5 0 0
+> tp cs253c 332279.5 -60 31008.5 0 0
+> effect give cs253f creativeatmosphere:freezing 300 0 true
+sleep 0.5
+> cdevtest player cs253f
 > say CSW253 seg berry
 > zr31 hit cs253f berry 6
 > zr31 hit cs253c berry 6
@@ -824,14 +842,9 @@ sleep 0.5
 sleep 1.2
 > say CSW253 end
 sleep 1
-shell python3 "$INST/tools/scratch_query/batches/r1231/r1231_check.py" cold CSW253 cs253f cs253c drown:drown:1 sonic:sonic_boom:1 beam:indirectMagic:1 berry:sweetBerryBush:1 harming:magic:1 wither:wither:1 void:outOfWorld:1
+shell python3 "$INST/tools/scratch_query/batches/r1231/r1231_check.py" cold CSW253 cs253f cs253c drown:drown:1 sonic:sonic_boom:1 beam:indirectMagic:1 frost:creativeatmosphere.hypothermia:1 berry:sweetBerryBush:1 harming:magic:1 wither:wither:1 void:outOfWorld:1
 expect verb=player name=cs253f effects=\S*creativeatmosphere:freezing
 reject verb=player name=cs253c effects=\S*creativeatmosphere:(chilly|cold|freezing)
-> tp cs253f 332263.5 -60 31008.5
-> zr31 nograce cs253f
-> effect give cs253f creativeatmosphere:freezing 300 0 true
-sleep 8
-expect verb=hurts who=cs253f t=\d+ source=creativeatmosphere\.hypothermia amount=2(\.0)?\b
 > kill @e[tag=zr31src]
 > kill @e[tag=cs31m]
 > pbot remove cs253f

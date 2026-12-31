@@ -184,7 +184,9 @@ on again). Code: `gear/DragonSpecials`, `gear/MagicWeapons`, `func/tune_tools.js
 Blindness for 5 s and Slowness II for 3 s (Create: Deep Dark's own sword effects are off). The felsic pickaxe, axe and
 shovel give Haste I, the dragon ones Haste II, while held and not crouching.
 
-**Armor bar.** Above 20 armor points the bar draws more rows over the full one.
+**Armor bar.** Above 20 armor points the bar draws more rows over the full one. Points that come from a potion effect
+(Frosty Armor and the like) show the frost icon; worn armor and Curios keep the plain one (`effects #26`, Creative
+Equipment `compat/EffectArmorPoints`, only with Detail Armor Bar; test EF-70).
 
 ### 2.14 Grindstone (1.4.0, rows `gear-tuning #6`, `gameplay/misc #9`)
 

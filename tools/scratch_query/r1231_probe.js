@@ -34,6 +34,7 @@
 			var by = tagged(server, 'zr31src'), src = null
 			if (a[2] == 'drown') src = $ZSource.DROWN
 			else if (a[2] == 'berry') src = $ZSource.SWEET_BERRY_BUSH
+			else if (a[2] == 'frost') src = Java.loadClass('com.SaintAlfonzo.creativeatmosphere.temperature.TempEffects').HYPOTHERMIA
 			else if (a[2] == 'void') src = $ZSource.OUT_OF_WORLD
 			else if (by == null) { out('error no source entity'); return }
 			else if (a[2] == 'sonic') src = $ZSource.sonicBoom(by)

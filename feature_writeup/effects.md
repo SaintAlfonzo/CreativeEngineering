@@ -1057,6 +1057,12 @@ Rows of scratch run r1229 ([README](../tools/scratch_query/batches/r1229/README.
 - [x] **EF-66:** ([b_server.qb](../tools/scratch_query/batches/r1229/b_server.qb)) Experience effect: a 10-point orb gives 10, 15 and 20 points. Expected: total 10, 25, 45. *2026-12-30 scratch server PASSED (r1229).*
 - [ ] **EF-67:** ([k_client.qb](../tools/scratch_query/batches/r1229/k_client.qb)) JEED: the hazard cans are listed under Poison. Expected: LOOK: the can is on the Poison page.
 
+### 1.4.0 leftovers 2 tests (open)
+
+Rows of scratch run r1231 ([run doc](testing/scratch_run_2026-12-31.md): boots and setup). Each line names its batch.
+
+- [ ] **EF-70:** ([k_client.qb](../tools/scratch_query/batches/r1231/k_client.qb)) Armor from Frosty Armor shows as frost icons on the armor bar. Expected: armor reads 4, 19 and 24, then 20; LOOK: frost icons only while the effect lasts.
+
 ## 9. History
 
 - 2026-12-18 (run r1219): Brightening removed (`[effects] removed`, JEED hidden), Saturation brew dropped, Oiled holds Water Walker and Clinging holds Climbing (CompoundEffects, HeldEffectParts; `potions/potions #8`); the 11 placeholder JEED descriptions written from 2.1 (`ui/effects #1`). Tests EF-44 to EF-46.

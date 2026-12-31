@@ -266,6 +266,12 @@ TODO `gameplay/tnt-and-portal #27` to `#37`.
 - **Server:** chronomarker navigation of mining and resource dimensions; better dimensions need an own Tempad; location cards as unlocks (rare wandering trader, End chests).
 - **Portal Gun:** placement must not be blocked by the position of the color being moved (a blue portal could not move up or down at the same spot).
 
+### 1.4.0 leftovers 2 tests (open)
+
+Rows of scratch run r1231 ([run doc](testing/scratch_run_2026-12-31.md): boots and setup). Each line names its batch.
+
+- [ ] **TP-17:** ([p_pair.qb](../tools/scratch_query/batches/r1231/p_pair.qb)) (rewrite of SQ-TP-17, Tempad) Tempad on a dedicated server: marker, chronomark, metronome and time twister open their screens on the client, the workstation places, a bot holds the projector. Expected: each screen opens; the workstation stands; no exception that names Tempad on either side; LOOK: the blocks are drawn, the bot holds the projector with its own arm pose.
+
 ## 6. History
 
 - 2026-12-17: Tempad's texts say chronitons everywhere (cell, battery, generator, the knowledge projector lines; `gameplay/tnt-and-portal #27`, build `-02`). Test CQ-BS-11: 22 lang keys read Chroniton(s) in chat, tooltips Chroniton Cell and Battery; run 1 PASS.

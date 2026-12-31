@@ -215,6 +215,12 @@ Rows of scratch run r1229 ([README](../tools/scratch_query/batches/r1229/README.
 - [x] **LTP-69:** ([client.qb](../tools/scratch_query/batches/r1229_tips/client.qb)) An armor stand takes an item in each hand; a player's rope arrow hangs a rope. Expected: sword and shield on the stand; rope blocks at the wall. *2026-12-30 scratch client PASSED (r1229).*
 - [ ] **LTP-70:** ([client.qb](../tools/scratch_query/batches/r1229_tips/client.qb)) Two matchmaker's rings marry two unmarried villagers. Expected: the rings are used up.
 
+### 1.4.0 leftovers 2 tests (open)
+
+Rows of scratch run r1231 ([run doc](testing/scratch_run_2026-12-31.md): boots and setup). Each line names its batch.
+
+- [ ] **LTP-71:** ([a_server.qb](../tools/scratch_query/batches/r1231/a_server.qb)) Book of Tips: diamond and lapis over lapis and book, in 2 x 2; the old X makes nothing. Expected: one Patchouli guide book that carries the book's id for each of the first two; no recipe for the other two.
+
 ## 8. History
 
 - 2026-11-06: investigated (Loading Screen Tips, Tips, Loading Tips; Notify, Broadcasty for chat). Loading Screen

@@ -2,6 +2,7 @@
 # SPDX-License-Identifier: GPL-3.0-only
 # Hand-driven boots of run r1231 (scratch_run_2026-12-31.md); as r1230/boot.sh.
 #   boot.sh prep OUT LEVEL FILE:SECTION [FILE:SECTION ...]   the first with prep_srv.sh, the later ones' actions on the same OUT
+#                                                         GROUP=B in the environment: a normal world instead of the flat one
 #   boot.sh up OUT          boot and wait          boot.sh run OUT RES FILE [qrun options]   detached; output RES/FILE.out
 #   boot.sh wait RES FILE   wait up to 580 s for the end of that batch                       boot.sh down OUT
 set -uo pipefail
@@ -12,7 +13,7 @@ case $c in
 prep) OUT=$1; L=$2; shift 2
   [ -z "$(bash tools/scratch_query/game_jvms.sh)" ] || { echo "a game JVM is up"; exit 1; }
   df -h / | tail -1; mkdir -p "$OUT"
-  $Q prep "$B/${1%%:*}.qb" "${1##*:}" --out "$OUT" --level "$L" 2>&1 | tail -12; shift
+  $Q prep "$B/${1%%:*}.qb" "${1##*:}" ${GROUP:-A} --out "$OUT" --level "$L" 2>&1 | tail -12; shift
   # a second prep_srv.sh run would wipe the files of the first section
   for fs in "$@"; do python3 -c 'import sys; sys.path.insert(0, "tools/scratch_query"); import qdrive, qrows
 print("\n".join(qdrive.prep_actions(sys.argv[3], qrows.prep_of(qrows.section_of(sys.argv[1], sys.argv[2]), "A"))))' "$B/${fs%%:*}.qb" "${fs##*:}" "$OUT"; done ;;

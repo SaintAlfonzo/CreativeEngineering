@@ -99,7 +99,8 @@ The ids keep Spice of Life's names so existing boxes and their contents carry ov
     that was never opened: the server sends the foods in the item's share tag, and a random box rolls its seed
     (`CELunchboxSeed`) when the order is set, the box is closed and after a meal. A filled box moved in the
     creative inventory keeps its food (`LunchboxCreativePacketMixin` sends the share tag for that packet). Code:
-    `LunchboxOrder`, `LunchboxSync`; tests LB-17 to LB-29.
+    `LunchboxOrder`, `LunchboxSync`; tests LB-17 to LB-29. Quivers, Immersive Engineering items and Wardrobe backpacks do
+    the same through Creative Compat ([creative_compat.md](creative_compat.md) 1.3).
 
 Rendering: two item properties, `creativeengineering:lunchbox_skin` (position in `Lunchboxes.SKINS` + 1) and
 `creativeengineering:lunchbox_dyed`, drive the model overrides. Each look has a plain model (the drawn texture) and a

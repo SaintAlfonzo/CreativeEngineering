@@ -2,7 +2,7 @@
 # SPDX-License-Identifier: GPL-3.0-only
 # One line per resource problem of an unattended run (for a Monitor): disk under 8 GB, available memory under 1.5 GB at
 # two reads 30 s apart, swap up 1.5 GB since the start or the last report, load over 14 for 5 minutes, a scratch game
-# whose newest log (perf/runs, perf/suite, the capture client) is silent for 10 minutes. Repeats a standing problem every 10 minutes.
+# whose own log and row logs (perf/runs, perf/suite) are silent for 10 minutes. Repeats a standing problem every 10 minutes.
 cd "$(dirname "$0")/../.." || exit 1
 swap0=$(awk '/SwapTotal/{t=$2}/SwapFree/{f=$2}END{print t-f}' /proc/meminfo)
 declare -A last
@@ -19,9 +19,9 @@ while true; do
   load=$(cut -d. -f1 /proc/loadavg)
   if [ "$load" -ge 14 ]; then hot=$((hot + 1)); else hot=0; fi
   [ "$hot" -ge 10 ] && say load "load: $(cut -d' ' -f1-3 /proc/loadavg)"
-  if [ -n "$(bash tools/scratch_query/game_jvms.sh 2>/dev/null)" ]; then
-    new=$(find perf/runs perf/suite ~/.cache/ce_capture/game/logs -maxdepth 6 \( -name latest.log -o -path '*_res/rows/*.log' \) -mmin -10 2>/dev/null | head -1)
-    [ -z "$new" ] && say hang "hang: a game is up and no log was written for 10 minutes"
-  fi
+  for p in $(bash tools/scratch_query/game_jvms.sh 2>/dev/null | awk '{print $1}'); do  # each game's own log and the rows'
+    new=$(find "/proc/$p/cwd/logs/latest.log" perf/runs perf/suite -maxdepth 6 \( -name latest.log -o -path '*_res/rows/*' \) -mmin -10 2>/dev/null | head -1)
+    [ -z "$new" ] && [ "$(ps -o etimes= -p "$p" 2>/dev/null || echo 0)" -gt 600 ] && say hang "hang: game $p is up and no log was written for 10 minutes"
+  done
   sleep 30
 done

@@ -488,6 +488,8 @@ Settles these decisions:
 Notes, as rows:
 
 - **Tooltips and effects (`#43`):** remove the mod's own tooltips; every food shows its effects as the pack's eaten-effect line.
+  The line is drawn for every food of every mod, not only Hostile Delight's (`hostile-delight #10`, Creative Delight
+  `food/FoodEffectTooltip`, [tooltips.md](tooltips.md) 3).
 - **Removed (`#44`):** Magma Jelly, Frozen Flesh, every ghast food and drop (Ghast Blood, Ghast Brew included), Guardian Soup,
   Guardian Ratty, Guardian Burger and Sandwich, Gazing, Vein, Trembling, Swelling and Crawling Cookies, Magical Butter, Soda,
   Blazing Ale, Marine Cocktail, Dragon Tonic, Sunset Ade. CD `baking.js` lines 84-86 still rebuild several of these cookies
@@ -626,6 +628,13 @@ Drafted rows, linted and dry-run only; none has run. Boot groups, setup and rigs
 
 - [ ] **HTD-48:** ([a_live.qb](todo/build_1_4_0/tests_draft/a_live.qb)) Endermites drop Mite Crust to a knife and no meat without one. Action: `/cdevtest kill` 20 endermites with an iron knife, 20 with an empty hand, drops summed. Expected: with the knife 20 or more Mite Crust and no other endermite meat; with the empty hand none of them.
 - [ ] **HTD-49:** ([a_live.qb](todo/build_1_4_0/tests_draft/a_live.qb)) Magical Butter gives 55 experience points, its cookie 7, at level 0 and at level 20. Action: a survival bot eats one of each, is set to 20 levels, eats one of each again; `xp_total` read before and after every meal. Expected: xp_total rises by 55, 7, 55 and 7.
+
+### 1.4.0 leftovers 2 tests (open)
+
+Rows of scratch run r1231 ([run doc](testing/scratch_run_2026-12-31.md): boots and setup). Each line names its batch.
+
+- [ ] **HTD-52:** ([k_client.qb](../tools/scratch_query/batches/r1231/k_client.qb)) Every food names its effects: Hostile Delight's four, the Golden Apple, Rotten Flesh with its chance; Suspicious Stew names none. Expected: Blazing Sauce Fire Immunity (the pack's name of Fire Resistance); Blazing Cookie Strength; Glowing Apple Glowing and Haste; Spiked Tartare Water Breathing and Regeneration; Golden Apple Regeneration, Speed and Nourishment; Rotten Flesh Hunger with 80%; no effect on a Suspicious Stew, with or without one in its data.
+- [ ] **HTD-53:** ([k_client.qb](../tools/scratch_query/batches/r1231/k_client.qb)) No food has an effect line twice, and none lacks one: all 985 foods with effects read. Expected: no doubled line; no effect without a line. Below that the script lists other lines that name an effect of the food, to read once: a mod's own line in another wording would be there.
 
 ## 9. History
 

@@ -311,9 +311,8 @@ with the mean of brown and red):
 | morel (surface) | same + `swamp` | 1365 / 60 / 7 |
 | inky cap, morel (surface) | `mushroom` | 16 / 15 / 3; 12 / 15 / 4 (upstream) |
 | cave patches (cave) | every overworld biome | inky 1024, morel 1024 (8 floor tries per rolled chunk) |
-| cave colonies (cave) | every overworld biome | 120 each, all four |
-| cave colonies, stone floors (built 2026-12-17, R15) | every cave floor with stone | 1 in 120 chunks per kind at a quarter of the old size |
-| cave colonies, lush caves (built 2026-12-17, R15) | moss of lush caves | 1 in 15 chunks, 12 spots, in place of grass and moss carpet |
+| cave colonies (cave), stone floors too (`wild-crops #27`) | every overworld biome outside lush caves | brown and red 1 in 40 chunks each, inky cap and morel 1 in 5 each, a quarter of a surface colony's size |
+| cave colonies, lush caves (cave) | moss of lush caves | brown and red 1 in 8 chunks each, inky cap and morel 1 in 60 each, 12 floor spots, in place of grass and moss carpet |
 | rooted dirt patches, caves (built 2026-12-17, R16) | outside lush caves | 1 in 24 chunks, radius 2 to 4, a quarter of the patch under mushrooms |
 
 Cave colonies as measured (`fungi-delight-port #3`, r1212L and r1213b1; plan_scratch_fixes_1213_decisions.md D4, D7): the
@@ -327,6 +326,11 @@ in 4032 chunks, r1213b4). Built 2026-12-17 after the rulings R15 and R16 of plan
 rows above, agent defaults of plan_bug_session_1216_decisions.md): colonies of all four kinds also stand on stone floors at a
 low rate, lush caves get a higher one on moss, and non-lush caves get rare rooted dirt patches. Never on clay. Gravel is
 kept as a floor and not placed. Not yet counted in a new world: SQ-FGD-13 reruns in run 2 (`fungi-delight-port #3`).
+
+The rates above are the later ones of `wild-crops #27`; the history in this paragraph used the old ones. In saved worlds
+almost no cave colony stands on stone: the likely cause (not proved in a game) is the colony's light limit while a chunk
+generates, open question L2-D1 of
+[plan_1.4.0_leftovers_2_decisions.md](plan_1.4.0_leftovers_2_decisions.md). Counted by FGD-43.
 
 Open values: pairing by color instead of the mean (inky 1/1024, morel 1/2048 singles); swamp morel colonies borrow
 the dark-forest 1/60 (swamps have no FD colony); cave count 8 and 16-block scan are guesses, and `crops_by_biome.md`
@@ -592,6 +596,13 @@ filter value against the live cave biomes, and the starting rates above (FGD-28)
 Rows of scratch run r1229 ([README](../tools/scratch_query/batches/r1229/README.md): boots and setup). Each line names its batch.
 
 - [x] **FGD-41:** ([b_server.qb](../tools/scratch_query/batches/r1229/b_server.qb)) Mushroom stems and the inky cap edge walk like the caps. Expected: all six speeds within 4% of each other. *2026-12-29 scratch server PASSED (r1229).*
+
+### 1.4.0 leftovers 2 tests (open)
+
+Rows of scratch run r1231 ([run doc](testing/scratch_run_2026-12-31.md): boots and setup). Each line names its batch.
+
+- [ ] **FGD-42:** ([w_world.qb](../tools/scratch_query/batches/r1231/w_world.qb)) Mushroom colony rates in the jar: caves 1 in 40 chunks for red and brown, 1 in 5 for inky and morel; lush caves 1 in 8 and 1 in 60; cave carrots as before. Expected: every line ok: 8 colony files and 4 cave carrot files.
+- [ ] **FGD-43:** ([w_world.qb](../tools/scratch_query/batches/r1231/w_world.qb)) Mushroom colonies and cave carrots counted in 12,996 new chunks, against what the rates give in this terrain. Expected: the count is there: 12,000 chunks or more. Lush caves: red or brown and inky or morel inside the printed range, red and brown ahead; cave carrots inside theirs and in 0.70 to 1.60 % of the stone floors. The cave colonies are only reported, for the owner's question on stone floors (their light rule stays).
 
 ## 9. History
 

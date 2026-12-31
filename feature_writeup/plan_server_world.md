@@ -45,23 +45,22 @@ So after a pregeneration with the generator put back to off, players would see d
 
 ### 1.1 The patch (SWR-6)
 
-Creative Compat, dedicated servers only, active while `serverGeneration = false`; own switch `[distant_horizons] sendStoredTerrain` (on). Players need no
-new file: their game asks as soon as the server says that it may.
+Creative Compat, dedicated servers only, active while `serverGeneration = false` (`compat/DhStoredTerrain`,
+`creative-compat-publish #69`). `[distant_horizons] sendStoredTerrain` lists the dimensions whose stored terrain is sent,
+as `"dimension=chunks"` (up to that far from 0, 0) or `"dimension"` (within the bounds of `DistantHorizons.toml`); a
+dimension not listed sends nothing. The pack lists `["minecraft:the_end=96"]`, the Overworld is not listed. Players need
+no new file: their game asks as soon as the server says that it may.
 
-| Place in Distant Horizons | Today with the generator off | With the patch |
+| Place in Distant Horizons | DH alone with the generator off | With the patch, in a listed dimension |
 |---|---|---|
-| `ServerPlayerState.sendConfigMessage` | tells the player "generator off", so the game never asks | tells the player "full chunks only"; the server's own setting stays off |
-| `FullDataSourceRequestHandler.queueWorldGenForRequestMessage` | refuses every request | takes it |
-| `FullDataSourceRequestHandler.tryFulfillDataSourceRequestGroup` | would hand missing terrain to the generator and, without one, never answer | sends what is stored; for a section with nothing stored it answers "rejected" at once |
-| `generationMaxChunkRadius` and center | 0, no limit | 625 chunks around the center (10,000 blocks), so games do not ask beyond the border |
+| What the server tells a player | "generator off", so the game never asks | "full chunks only", within the listed radius; a player who turned distant generation off keeps that |
+| A request for a section | refused | answered from DH's database (never the generator): sent, "split it" above full detail, or refused when nothing is stored or it lies outside the area |
 
 - "Full chunks only" makes the server split large requests into 64 x 64 block sections. A 64-chunk view is about 1,000 sections: at the shipped
   20 requests a second at least 50 seconds, longer when 200 KB/s is the tighter limit. The stand-in players of section 3 measure it.
-- To check: whether a game asks again and again for a rejected section, since it writes a log line each time. If so, the patch remembers
-  rejected sections per player for ten minutes.
-- To check: sections at the border that are only partly stored.
-- Test: a server with a small pregenerated area and the generator off. A new player gets the whole area, the server generates no chunk, and without
-  the patch the same player gets nothing.
+- A player is told again when the dimension changes (looked at every 5 ticks). Sections already answered are remembered
+  (`compat/AnsweredSections`), so a game does not ask for them again and again.
+- Tests: CMP-116 to CMP-122, CMP-126 and CMP-127 ([creative_compat.md](creative_compat.md) 4).
 
 ## 2. Distant Horizons options
 

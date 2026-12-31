@@ -239,7 +239,7 @@
 
 	// blocks free of anything along one line from the eye, up to 100; the first 8 in single steps, so a thin wall in front counts
 	function freeLine(level, x, y, z, yaw, drop) {
-		var a = yaw * Math.PI / 180, sx = -Math.sin(a), sz = Math.cos(a), far = 0
+		var a = yaw * 0.017453292519943295 /* Math.PI is undefined in this Rhino */, sx = -Math.sin(a), sz = Math.cos(a), far = 0
 		for (var d = 1; d <= 100; d += d < 8 ? 1 : 2) {
 			var at = new $TPos(Math.floor(x + sx * d), Math.floor(y - drop * d), Math.floor(z + sz * d))
 			if (!level.isLoaded(at) || !level.getBlockState(at).isAir()) break
