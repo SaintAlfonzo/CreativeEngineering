@@ -42,6 +42,7 @@ Not a maintained tool; they ran in a scratch folder, and the paths in `lib.py` n
 | `wetter.py` | More side rivers with ponds and short links in wet land, after `route.py` |
 | `landlines.py` | Land, water and climate lines of many seeds without ground (`../land_breaks_31_38.png`), about 100 seconds for eight |
 | `quick.py` | Rough look at many seeds in 16 flat colors, without rivers (`../quick_seeds_39_46.png`) |
+| `noise_rivers.py` | Ground with the river beds of the ridge noise, that noise and plain Minecraft's, for `tools/topo_map.py --water noise` |
 | `detail.py` | Finer ground of one section for `tools/world_map.py --step` |
 | `biomecolors.py`, `mkcolors.py` | Color, kind and land share of every biome; from them `../map_colors.csv` and the soft colors in `../map_kinds.csv` |
 | `skytry.py` | Skylands by distance from spawn, old rule against new, many draws (needs the old `layout.py` as `layout_r9.py`) |

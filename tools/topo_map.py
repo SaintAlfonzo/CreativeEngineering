@@ -1,0 +1,157 @@
+#!/usr/bin/env python3
+# SPDX-License-Identifier: GPL-3.0-only
+"""
+Topographic map of one section of a clustered world, for the river work (feature_writeup/plan_rivers.md).
+
+  python3 tools/topo_map.py 34 --at -2200 -3000 --size 1000                      the evaluation area, bare ground
+  python3 tools/topo_map.py 34 --at -2200 -3000 --size 1000 --water routes       with the planned routes and ranges
+  python3 tools/topo_map.py 34 --at -2000 -3400 --size 4000 --step 5 --water noise routes --mark -2200 -3000 1000      side by side
+  python3 tools/topo_map.py 34 --at -2200 -3000 --look height cover lines        the same place in several looks
+
+--water: none (lakes only) | noise (where the ridge noise puts rivers: today's pack, its ground with the beds, and the line of
+plain Minecraft's noise) | routes (the design of plan_continents.md section 7). Ranges are drawn with both.
+Rivers, lakes, ponds and ranges are the overlays of tools/world_map.py, unchanged. The look is in seed_preview/topo_style.json;
+--set contour=5 shade=.3 tries values. The ground needs the noise programs, as world_map.py --step does. Changes nothing in the pack.
+"""
+import argparse, json, math, subprocess, sys
+from pathlib import Path
+import numpy as np
+from PIL import Image, ImageDraw
+sys.path.insert(0, str(Path(__file__).resolve().parent)); import world_map as W
+STYLE = W.SEED / 'topo_style.json'
+VANILLA = (150, 60, 170)
+
+def look(name, extra):
+	S = json.loads(STYLE.read_text()); o = S[name]; o = {**look(o['from'], ()), **o} if 'from' in o else dict(o)
+	for v in extra: k, _, x = v.partition('='); o[k] = type(o[k])(json.loads(x)) if isinstance(o.get(k), (int, float)) and not isinstance(o.get(k), bool) else json.loads(x) if x in ('true', 'false') else x
+	return o
+
+def noise(w, box, step):                         # ridge noise of the section and what it cuts out of the ground
+	x0, z0, x1, z1 = [int(v) for v in box]; p = W.CACHE / f'noise_{w.no}_{x0}_{z0}_{x1}_{z1}_{step}.npz'
+	if not p.exists(): P = (W.CACHE / 'source.txt').read_text().strip(); subprocess.run([sys.executable, str(W.SEED / 'continents_src/noise_rivers.py'), P, str(w.seed), *map(str, (x0, z0, x1, z1, step)), str(p)], check=True, cwd=W.ROOT)
+	z = np.load(p); return {k: w.f.fit(z[k], step, x0, z0) for k in z.files}
+
+def trace(a, level=0.):                          # the line where a field crosses a level, as lists of (row, column)
+	h, w = a.shape; s = a > level; at = {}
+	def cut(i, j, k, l): u, v = a[i, j] - level, a[k, l] - level; t = u / (u - v); return i + (k - i) * t, j + (l - j) * t
+	for i, j in np.argwhere((s[:-1, :-1] != s[1:, :-1]) | (s[:-1, :-1] != s[:-1, 1:]) | (s[:-1, :-1] != s[1:, 1:])):
+		E = [e for e in ((i, j, i, j + 1), (i, j + 1, i + 1, j + 1), (i + 1, j, i + 1, j + 1), (i, j, i + 1, j)) if s[e[0], e[1]] != s[e[2], e[3]]]
+		for e, g in (E[:2], E[2:]) if len(E) == 4 else (E,): at.setdefault(e, []).append(g); at.setdefault(g, []).append(e)
+	L = []; done = set()
+	for start in sorted(at, key=lambda e: len(at[e])):
+		if start in done: continue
+		p = [start]; done.add(start)
+		while True:
+			n = next((g for g in at[p[-1]] if g not in done), None)
+			if n is None: break
+			done.add(n); p.append(n)
+		L.append(np.array([cut(*e) for e in p]))
+	return [l for l in L if len(l) > 12]
+
+def stroke(f, L, width, dash=None):              # cover of polylines in pixels; dash: (on, off) in pixels
+	def fn(d, q):
+		for l in L:
+			r = np.r_[0, np.cumsum(np.hypot(*np.diff(l, axis=0).T))]
+			for k in range(len(l) - 1):
+				if dash and r[k] % sum(dash) > dash[0]: continue
+				d.line((l[k][1] * q, l[k][0] * q, l[k + 1][1] * q, l[k + 1][0] * q), fill=255, width=max(1, round(width * q)))
+	return W.drawn(f, fn)
+
+def over(c, im): a = np.asarray(im, np.float32); k = a[..., 3:] / 255; return c * (1 - k) + a[..., :3] * k
+
+def lines(y, land, o, u, bpp):                   # height lines -> cover of the thin and of the index lines
+	gy, gx = np.gradient(y); g = np.maximum(np.hypot(gy, gx), 1e-4); R = []
+	for s, wd, a in ((o['contour'], o['contour_width'], o['contour_strength']), (o['index'], o['index_width'], o['index_strength'])):
+		q = y / s; d = abs(q - np.round(q)) * s / g; fade = np.clip(2.2 - 4 * g / s, 0, 1) if s == o['contour'] else 1      # too steep: only the index lines stay
+		R.append(np.clip(wd * u / 2 + .5 - d, 0, 1) * a * fade * land * (g > .004))
+	return R
+
+def labels(im, y, land, o, u):                   # height numbers on the index lines, turned along them
+	h, w = y.shape; gy, gx = np.gradient(y); g = np.hypot(gy, gx); s = o['index']; q = y / s; near = (abs(q - np.round(q)) * s < g * .6) & (land > .9) & (g > .03) & (g < .9); P = np.argwhere(near); np.random.default_rng(3).shuffle(P); T = W.font(round(o['label_size'] * u)); used = []; m = round(30 * u)
+	for i, j in P:
+		if min(i, j, h - i, w - j) < m or any(math.hypot(i - a, j - b) < o['label_gap'] * u for a, b in used): continue
+		used.append((i, j)); t = str(int(round(q[i, j]) * s)); tw = T.getlength(t); k = Image.new('RGBA', (int(tw + 8 * u), round(o['label_size'] * 1.5 * u))); ImageDraw.Draw(k).text((4 * u, 1 * u), t, font=T, fill=W.rgb(o['contour_color']) + (255,), stroke_width=round(2.4 * u), stroke_fill=(250, 246, 232, 255))
+		a = math.degrees(math.atan2(gx[i, j], gy[i, j])); a = (a + 90) % 180 - 90; k = k.rotate(a, expand=True, resample=Image.BICUBIC); im.paste(k, (int(j - k.width / 2), int(i - k.height / 2)), k)
+	return im
+
+def panel(w, water, o, box, step, mark):
+	f, u = w.f, w.unit; y = w.height().astype(np.float32); N = noise(w, box, step) if water == 'noise' else None; sea_land = w.land()
+	if N: y = np.where(sea_land > .5, N['ground'], y)
+	for _ in range(int(o['smooth'])): y = W.blur(y)
+	land = np.asarray(sea_land, np.float32); wet = np.zeros_like(land)
+	if N: low = np.clip((62.5 - y) * 1.5 + .5, 0, 1) * (land > .5); wet = low * (abs(N['ridge']) < .15); low = low - wet
+	if o['tint'] == 'height': B = o['bands']; X = [v for v, _ in B]; C = np.array([W.rgb(c) for _, c in B], np.float32); c = np.stack([np.interp(y, X, C[:, k]) for k in range(3)], -1)
+	elif o['tint'] == 'cover':
+		names = list(o['cover']); K = np.array([names.index(W.kind_of(b)) if W.kind_of(b) in names else names.index('other') for b in w.short])[w.biome]; K = W.grow(K, ~w.sea, 12); c = np.zeros((f.h, f.w, 3), np.float32); t = np.zeros((f.h, f.w, 1), np.float32)
+		for k in np.unique(K): m = np.clip((f.fit(W.blur(K == k, 2)) - .5) * 6 + .5, .001, 1)[..., None]; c += m * np.array(W.rgb(o['cover'][names[k]]), np.float32); t += m
+		c /= t
+	else: c = np.full((f.h, f.w, 3), (250, 247, 238), np.float32)
+	c = 250 + (c - 250) * o['tint_strength']; gy, gx = np.gradient(y, f.bpp); sx, sz = {'northwest': (1, 1), 'north': (0, 1.4), 'west': (1.4, 0)}[o['light_from']]; sh = 1 - np.clip((gx * sx + gy * sz) * .5, -.35, .55) * o['shade']; c = np.clip(c * sh[..., None], 0, 255)
+	steep = np.clip((np.hypot(gy, gx) - o['cliff']) * 4, 0, 1); zz, xx = np.mgrid[:f.h, :f.w]; hatch = np.clip(1.1 * u - np.minimum((xx + zz) % (6 * u), 6 * u - (xx + zz) % (6 * u)) + .5, 0, 1); parts = [(steep * hatch * o['cliff_strength'] * land, W.rgb(o['cliff_color']))]
+	parts += [(a, W.rgb(o['contour_color'])) for a in lines(y, land, o, u, f.bpp)]; c = over(c, W.ink(parts, f))
+	if o['labels']: c = np.asarray(labels(Image.fromarray(c.astype(np.uint8)), y, land, o, u), np.float32)
+	sea = np.stack([np.interp(w.height(), (10, 40, 62), v) for v in ((96, 126, 158), (150, 180, 206), (180, 206, 224))], -1).astype(np.float32).reshape(f.h, f.w, 3); c = c * land[..., None] + sea * (1 - land[..., None]); c = over(c, W.coast(w))
+	if N:
+		near = land; R = W.blur(N['ridge'], 2); L = trace(R); deep = lambda l: (lambda i, j: (abs(N['erosion'][i, j]) < .249) & (y[i, j] > 70) & (land[i, j] > .5))(l[:, 0].astype(int), l[:, 1].astype(int)); up, down = [], []
+		for l in L:
+			d = deep(l); e = np.flatnonzero(np.diff(np.r_[0, d.astype(int), 0])); ends = sorted({0, len(l), *e.tolist()})
+			for a, b in zip(ends[:-1], ends[1:]):
+				if b - a > 2: (down if d[a] else up).append(l[a:min(b + 1, len(l))])
+		on = [(lambda i, j: land[i, j] > .5)(l[:, 0].astype(int).clip(0, f.h - 1), l[:, 1].astype(int).clip(0, f.w - 1)) for l in up]; up = [l[m] if m.mean() > .2 else l[:0] for l, m in zip(up, on)]; up = [l for l in up if len(l) > 3 and np.hypot(*np.diff(l, axis=0).T).max() < 6]
+		dry = [l[(lambda i, j: near[i, j] > .97)(l[:, 0].astype(int).clip(0, f.h - 1), l[:, 1].astype(int).clip(0, f.w - 1))] for l in trace(W.blur(N['vanilla'], 2))]; dry = [k for l in dry if len(l) > 3 for k in np.split(l, np.flatnonzero(np.hypot(*np.diff(l, axis=0).T) > 6) + 1) if len(k) > 3]
+		c = over(c, W.ink([(low, W.LAKE), (stroke(f, up, 4.5 * u) * .6, W.CASE), (stroke(f, up, 3 * u), W.RIVER), (np.clip(W.line_of(wet, .5, 2 * u), 0, 1) * (wet > .02) * .6, W.CASE), (wet, W.RIVER), (stroke(f, down, 5 * u, (22 * u, 13 * u)) * .6, W.CASE), (stroke(f, down, 3.4 * u, (22 * u, 13 * u)), W.RIVER), (stroke(f, dry, 1.7 * u, (7 * u, 6 * u)), VANILLA)], f))
+	elif water == 'routes':
+		for n in ('lakes', 'rivers', 'ponds'): c = over(c, W.layer(w, n, dict(step=step, rebuild=[], style='simple'))[0])
+	else: c = over(c, W.layer(w, 'lakes', dict(step=step, rebuild=[], style='simple'))[0])
+	if water != 'none': c = over(c, W.mountains(w))
+	im = Image.fromarray(np.clip(c, 0, 255).astype(np.uint8)); d = ImageDraw.Draw(im, 'RGBA')
+	if o['grid']:
+		g = o['grid'] * (1 if f.w * f.bpp <= 2000 else 5)
+		for v in range(math.ceil(f.x0 / g) * g, int(f.box[2]) + 1, g): x = (v - f.x0) / f.bpp; d.line((x, 0, x, f.h), fill=(40, 40, 60, int(255 * o['grid_strength'])), width=1)
+		for v in range(math.ceil(f.z0 / g) * g, int(f.box[3]) + 1, g): z = (v - f.z0) / f.bpp; d.line((0, z, f.w, z), fill=(40, 40, 60, int(255 * o['grid_strength'])), width=1)
+	t = np.where(land > .5, y, 0); whole = t.copy(); r = int(min(f.w, f.h) / 5); T = W.font(round(15 * u), True)
+	for _ in range(int(o['peaks']) * 3):
+		i, j = np.unravel_index(int(t.argmax()), t.shape); v = t[i, j]; t[max(i - r, 0):i + r, max(j - r, 0):j + r] = 0
+		if v < 100: break
+		if v < whole[max(i - r // 3, 0):i + r // 3, max(j - r // 3, 0):j + r // 3].max(): continue      # the flank of a higher one
+		d.polygon((j - 5 * u, i + 4 * u, j + 5 * u, i + 4 * u, j, i - 5 * u), fill=W.INK); s = f'{v:.0f}'; tw = T.getlength(s); d.text((j + 8 * u if j + tw + 14 * u < f.w else j - 8 * u - tw, i - 9 * u), s, font=T, fill=W.INK, stroke_width=round(2.4 * u), stroke_fill=(255, 255, 255))
+	if mark: (a, b), (e, g) = f.at([(mark[1] - mark[2] / 2, mark[0] - mark[2] / 2), (mark[1] + mark[2] / 2, mark[0] + mark[2] / 2)]); d.rectangle((a, b, e, g), outline=(255, 255, 255), width=round(6 * u)); d.rectangle((a + 1.5 * u, b + 1.5 * u, e - 1.5 * u, g - 1.5 * u), outline=(200, 30, 40), width=round(3 * u))
+	return im
+
+def legend(water, o):
+	L = [(f'Height every {o["contour"]} blocks, dark every {o["index"]}', W.rgb(o['contour_color']), 1), ('Cliff', W.rgb(o['cliff_color']), 2), ('Lake', W.LAKE, 0)]
+	if 'routes' in water: L += [('River, dashed underground', W.RIVER, 3), ('Pond at the end of a river', W.POND, 0)]
+	if 'noise' in water: L += [('River by noise, dashed tunnel', W.RIVER, 3), ("Line of plain Minecraft's noise", VANILLA, 4)]
+	if o['tint'] == 'cover': L += [({'land behind': 'beach', 'cold': 'cold land'}.get(k, k).capitalize(), W.rgb(c), 0) for k, c in o['cover'].items()]
+	return L + ([('Mountain range', W.MOUNTAIN, 3)] if set(water) - {'none'} else [])
+
+TITLES = {'none': 'Ground', 'noise': 'Rivers by noise (the vanilla rule, as the pack generates today)', 'routes': 'Current design: routes, lakes, ponds'}
+def main():
+	a = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter); A = a.add_argument
+	A('seed', type=int); A('--at', nargs=2, type=int, required=True, metavar=('X', 'Z')); A('--size', type=int, default=1000); A('--step', type=int, default=4, help='blocks; the noises change every 4'); A('--water', nargs='+', choices=tuple(TITLES), default=['none']); A('--look', nargs='+', default=['height']); A('--set', nargs='+', default=[]); A('--px', type=int, default=1400, help='pixels per panel'); A('--mark', nargs=3, type=int, metavar=('X', 'Z', 'SIZE')); A('--title'); A('--out')
+	q = a.parse_args(); W.CACHE.mkdir(exist_ok=True); h = q.size / 2; box = (q.at[0] - h, q.at[1] - h, q.at[0] + h, q.at[1] + h); f = W.Frame(box, q.size / q.px); w = W.World(q.seed, f, q.step); P = []
+	for k in q.look:
+		o = look(k, q.set)
+		for v in q.water: P.append((TITLES[v] if len(q.look) == 1 else f'Look: {k}', panel(w, v, o, box, q.step, q.mark)))
+	u = q.px / 1150; g = round(64 * u); gap = round(34 * u); T = lambda s, b=False: W.font(round(s * u), b); wd = 2 * g + len(P) * f.w + (len(P) - 1) * gap; X = g; rows = [[]]
+	for t, c, k in legend(q.water, look(next((k for k in q.look if look(k, ())['tint'] == 'cover'), q.look[0]), q.set)):
+		n = T(17).getlength(t) + 62 * u
+		if X + n > wd - g and rows[-1]: rows.append([]); X = g
+		rows[-1].append((X, t, c, k)); X += n
+	note = [f'x {box[0]:,.0f} to {box[2]:,.0f}, z {box[1]:,.0f} to {box[3]:,.0f}. North at the top. Sea level 63.', f'Rough ground, one point per {q.step} blocks: trees, overhangs and the last blocks of sharp peaks are missing.']; note = [' '.join(note)] if len(P) > 1 else note; y0 = round((92 + 20 * (len(note) - 1)) * u); top = round(y0 + len(rows) * 30 * u + 44 * u); out = Image.new('RGB', (wd, top + f.h + round(46 * u)), (252, 252, 250)); d = ImageDraw.Draw(out); d.text((g, 14 * u), q.title or f'Topographic map, seed {q.seed}', font=T(32, True), fill=W.INK); [d.text((g, (58 + 20 * k) * u), t, font=T(15), fill=W.INK2) for k, t in enumerate(note)]
+	for r, row in enumerate(rows):
+		for x, t, c, k in row:
+			y = y0 + r * 30 * u
+			if k == 0: d.rounded_rectangle((x, y, x + 30 * u, y + 20 * u), 4 * u, fill=c, outline=(130, 130, 134))
+			elif k == 2: d.rectangle((x, y, x + 30 * u, y + 20 * u), outline=(130, 130, 134)); [d.line((x + v * u, y + 20 * u, x + (v + 10) * u, y), fill=c, width=round(1.4 * u)) for v in range(0, 21, 5)]
+			elif k == 4: [d.line((x + v * u, y + 10 * u, x + (v + 6) * u, y + 10 * u), fill=c, width=round(2.2 * u)) for v in range(0, 30, 10)]
+			else: d.line((x, y + 10 * u, x + 30 * u, y + 10 * u), fill=W.CASE if k == 3 else c, width=round((7 if k == 3 else 2) * u)); d.line((x + u, y + 10 * u, x + 29 * u, y + 10 * u), fill=c, width=round((4 if k == 3 else 2) * u))
+			d.text((x + 38 * u, y - u), t, font=T(17), fill=W.INK)
+	e = next(s for s in (100, 200, 500, 1000, 2000) if q.size / s <= 10)
+	for i, (t, im) in enumerate(P):
+		x = g + i * (f.w + gap); d.text((x, top - 34 * u), t, font=T(20, True), fill=W.INK); out.paste(im, (x, top)); d.rectangle((x - 2, top - 2, x + f.w + 1, top + f.h + 1), outline=W.INK, width=2)
+		for v in range(math.ceil(box[0] / e) * e, int(box[2]) + 1, e): p = x + (v - box[0]) / f.bpp; s = f'{v:,}'; n = T(14).getlength(s); d.line((p, top + f.h, p, top + f.h + 6 * u), fill=W.INK2); d.text((min(max(p - n / 2, x), x + f.w - n), top + f.h + 9 * u), s, font=T(14), fill=W.INK2)
+		if i == 0:
+			for v in range(math.ceil(box[1] / e) * e, int(box[3]) + 1, e): p = top + (v - box[1]) / f.bpp; s = f'{v:,}'; n = T(14).getlength(s); k = Image.new('RGB', (int(n) + 2, round(20 * u)), (252, 252, 250)); ImageDraw.Draw(k).text((0, 0), s, font=T(14), fill=W.INK2); k = k.rotate(90, expand=True); d.line((x - 6 * u, p, x, p), fill=W.INK2); out.paste(k, (round(x - 30 * u), round(min(max(p - k.height / 2, top), top + f.h - k.height))))
+	p = Path(q.out) if q.out else W.CACHE / 'topo.png'; out.point(lambda v: v & 252 if v < 252 else v).save(p, compress_level=9); print(p, out.size, f'{p.stat().st_size / 1e6:.1f} MB')
+if __name__ == '__main__': main()

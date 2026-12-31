@@ -1,0 +1,17 @@
+{
+	"_": "Look of tools/topo_map.py. Every value may be changed; --look picks a set, --set name=value tries one value without editing.",
+	"height": {
+		"tint": "height", "tint_strength": 1.0,
+		"contour": 10, "index": 50, "contour_width": 0.9, "index_width": 1.8, "contour_color": "#7a5230", "contour_strength": 0.6, "index_strength": 0.9,
+		"smooth": 2, "labels": true, "label_size": 14, "label_gap": 230,
+		"shade": 0.55, "light_from": "northwest",
+		"cliff": 1.2, "cliff_color": "#3c3230", "cliff_strength": 0.5,
+		"grid": 100, "grid_strength": 0.16, "peaks": 6,
+		"bands": [[62, "#b9cf9c"], [75, "#c9daa8"], [85, "#dde4b4"], [95, "#eee6b2"], [110, "#ecd59a"], [130, "#dfbb7e"], [155, "#cb9b68"], [180, "#b98662"], [205, "#cdb4a2"], [235, "#f6f2ee"]]
+	},
+	"cover": {
+		"from": "height", "tint": "cover", "shade": 0.5,
+		"cover": {"forest": "#bcd6a4", "plains": "#eef0cf", "swamp": "#c0d4c4", "mountain": "#dcd8d0", "flower": "#ecd9e2", "cold": "#dfe9ea", "land behind": "#f0e6c4", "other": "#e8e4d2"}
+	},
+	"lines": {"from": "height", "tint": "none", "shade": 0.22, "contour": 5, "index": 25, "cliff_strength": 0.35}
+}
