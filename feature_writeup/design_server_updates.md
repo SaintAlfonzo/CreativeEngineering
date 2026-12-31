@@ -103,7 +103,10 @@ One site with a folder per version (R80), the newest 3 kept (R81):
 ### 3.4 Command and schedule
 
 `/serverpack` for the console and permission level 4: `check`, `update [now|minutes]`, `cancel`, `rollback`,
-`restart [minutes]`, `status`, `world list`, `world restore`. It writes a request file that the launcher reads; without the launcher it says so.
+`restart [minutes]`, `status`, `logs [name]`, `world list`, `world restore`. It writes a request file that the launcher reads; without the launcher it says so.
+
+`logs` saves the logs of the last day in one zip in `updater/logs/`, with addresses, player names, ids and tokens masked
+(the files and masks of `tools/collect_amp_logs.py`). With the server stopped: `java -jar updater/launcher.jar --logs <name>`.
 
 One settings file for the launcher: check times, restart times, warning times, what a scheduled check may do (default: install, R78), backup
 limits (R79). Three crashes within 30 minutes outside an update leave the server stopped.
@@ -237,13 +240,18 @@ On the test server and the `Test` client, with the throwaway key. The agent publ
 
 | Test | Do | Passes when |
 |---|---|---|
-| 1 New server | Run the setup script from `~/ce_publish_test/out/server_setup/` in a new folder, start `start.sh`, `/op` yourself | The server starts; `/serverpack status` in chat gets an answer |
+| 1 New server | Run the setup script from `~/ce_publish_dummy/out/server_setup/` in a new folder, start `start.sh`, `/op` yourself | The server starts; `/serverpack status` in chat gets an answer |
 | 2 Join | Import the new starter zip, join with the invite | The pack downloads; after the restart you are in the world |
 | 3 Update | After a new version is published: `/serverpack update now`, stay online | You are disconnected; joining is refused for about 2 minutes; then your game downloads the new version |
 | 4 Rollback | After a broken version is published: `/serverpack update now` | The server comes back by itself on the version before, with the world, and says so in chat |
 | 5 By itself | Set `update.check` and `restart.at` in `updater/settings.properties` a few minutes ahead, `serverpack restart now` | Warnings appear in chat; the update and the restart happen |
 | 6 Foreign key | Start the server as set up, run `/automodpack invite <address>`, put what it prints into Edit Server, join | The game shows "Server identity mismatch" and downloads nothing: the server made its own key, the pack is signed by ours |
-| 7 AutoModpack's own invite | Stop the server, copy `~/ce_publish_test/out/invite_test/signing-key` to `automodpack/credentials/signing-key`, start, run the command again, put the result into Edit Server, join | The command prints the same line as `publish_pack.py invite`; the pack syncs |
+| 7 AutoModpack's own invite | Stop the server, copy `~/ce_publish_dummy/out/invite_test/signing-key` to `automodpack/credentials/signing-key`, start, run the command again, put the result into Edit Server, join | The command prints the same line as `publish_pack.py invite`; the pack syncs |
+| 8 Early download | After a new version is published: `/serverpack update 2`; at the 60-second line leave and rejoin | The game downloads the version while the old one still runs; you are turned away until the server is back |
+| 9 Logs | `/serverpack logs test`, then stop the server and run `java -jar updater/launcher.jar --logs stopped` | Chat names the zip in `updater/logs/`; both open, without player names or addresses |
+
+Test 4: the agent publishes with `--broken` (a mod no server starts with; players' games do), only once the version before it
+runs, since the server always takes the newest.
 
 Tests 6 and 7 are for the throwaway key only (R82). The real key never goes on the server: whoever takes over the server could
 then sign code for every player.

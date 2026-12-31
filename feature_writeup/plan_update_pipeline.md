@@ -567,6 +567,10 @@ Send once PR #607 has passed in the pipeline.
 
 ## Running changes
 
+- 2026-12-30: `v/test-4` joined: all 44 files as published, server and client scripts, config, sprint key, mods and resource packs
+  changed; the early download worked during the server's check. Not covered: the 60-second line, a setting changed by the player.
+- 2026-12-30: `v/test-5` published: `/serverpack logs` and a new launcher (it takes over when `start.sh` is started again). Launcher
+  test 154/154, publish test 61/61; not run in a game. Rollback version built with `--broken` in a trial, not published.
 - 2026-12-30: `v/test-4` published for R96: server and client script, Curios config, sprint key, AppleSkin in, Mouse Tweaks out,
   Fancy Beds out. Publish test 60/60; not yet joined. The first join with the PR #607 jar failed on a connection record saved by
   the `-ce4` jar (version folder inside the host name); the record was deleted. Not covered by the publish test: a join with data
