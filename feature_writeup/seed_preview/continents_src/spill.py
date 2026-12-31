@@ -2,7 +2,7 @@
 from pangea import *; import pickle      # biomes per climate band: anything outside its own pool is spill
 ok=[set() for _ in range(5)]
 for (q,_,_),p in LY.POOL.items(): ok[q]|=set(p)
-ex=[('snowy_beach','mushroom_fields','mirage_isles','scarlet_mountains','emerald_peaks'),('beach','gravel_beach','swamp','orchid_swamp','yellowstone','caldera','shield_clearing','mushroom_fields','mirage_isles','scarlet_mountains','emerald_peaks'),('beach','gravel_beach','stony_shore','swamp','orchid_swamp','valley_clearing','mushroom_fields','mirage_isles'),('beach','gravel_beach','mangrove_swamp','volcanic_peaks','volcanic_crater','basalt_cliffs','mushroom_fields','warped_mesa'),('beach','desert_oasis','mushroom_fields','warped_mesa','volcanic_peaks','volcanic_crater')]
+ex=[('snowy_beach','mushroom_fields','mirage_isles','scarlet_mountains','emerald_peaks'),('beach','gravel_beach','swamp','orchid_swamp','yellowstone','caldera','shield_clearing','white_cliffs','moonlight_grove','mushroom_fields','mirage_isles','scarlet_mountains','emerald_peaks'),('beach','gravel_beach','stony_shore','white_cliffs','swamp','orchid_swamp','valley_clearing','mushroom_fields','mirage_isles'),('beach','gravel_beach','mangrove_swamp','volcanic_peaks','volcanic_crater','basalt_cliffs','mushroom_fields','warped_mesa'),('beach','red_oasis','painted_mountains','desert_oasis','mushroom_fields','warped_mesa','volcanic_peaks','volcanic_crater')]
 for q in range(5): ok[q]|={LY.IX[n] for n in ex[q]}
 for q in (1,2,3):
 	for v in LY.FLOWER[q]: ok[q]|=set(LY.W(v))

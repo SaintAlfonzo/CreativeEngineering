@@ -114,6 +114,11 @@ Rows: `biomes #34` to `#36`. Open decisions: [plan_continents_decisions.md](plan
 | CNT-103 | "why arent the dunes and the red oasis sand visibe here? i dont minde these rivers" | Dunes are now in the ground of the preview; red oasis shows as a biome only, its sand is a block change. River rules stay | 2026-12-31 | chat 2026-12-31 |
 | CNT-104 | "id like basalt coasts in jungles, some are nearandthick but a thin strip of basalt cliffs touching the ocean in cliff/beach height should be a common jungle feature, adapt this with the last attempt at thin basalt cliffs" | Section 2.23: a thin strip at the water along 65 % of the jungle coast, thick patches as before. Replaces the strips of CNT-96 | 2026-12-31 | chat 2026-12-31 |
 | CNT-105 | "boost swamp rate, swamps should be temperate and warm" | Section 2.23: two blobs of mangrove in the warm band, two or three of swamp and orchid swamp in the temperate one, none in the cold one. Replaces the 2 to 3 blobs of 2.21 | 2026-12-31 | chat 2026-12-31 |
+| CNT-106 | "lower the basalt coast freq to about 40%, thin most of the coasts to the thinnest seen around the curves of the corners, and merge to few and medium sized basalt patches instead" | Section 2.25: strips on 40 % of the jungle coast, mostly 20 blocks wide; at most four thick patches. Replaces the shares of CNT-104 | 2026-12-31 | chat 2026-12-31 |
+| CNT-107 | "increase gravel beach, snowy beach, and white cliffs to be semicommon shores", "normal beaches shouldnt be rare" | Section 2.25: shares per climate band of the low and the high coast; white cliffs become a shore | 2026-12-31 | chat 2026-12-31 |
+| CNT-108 | "make red oasis one of the rarer red sand biomes, split some of the desert biome land out into the rarest vanilla sand biomes" | Red oasis: patches in ancient sands and badlands. Desert gives land to sandstone valley, desert spires and desert oasis ("vanilla sand" read as plain, not red, sand) | 2026-12-31 | chat 2026-12-31 |
+| CNT-109 | "increase the moonlight grove and painted mountain freqs but keep them small/rare" | About 0.4 % each, in 6 to 9 small patches (with CNT-107 and CNT-108 answers CNT-D36) | 2026-12-31 | chat 2026-12-31 |
+| CNT-110 | "expand the warm band slightly by shifting it out of temperate and cold" | Section 2.25: the warm band takes about 4 % of the land from the temperate one, and that one about 1.5 % from the cold one | 2026-12-31 | chat 2026-12-31 |
 
 ## 1. What makes the continents
 
@@ -753,6 +758,43 @@ Measured with `worldsize.py` on two saves of this pack: a finished chunk takes 9
 
 An estimate: the preview is not a world. Nether, End and what players build come on top.
 
+### 2.25 The clustered world, eighth round: shores, sands, warm band (CNT-106 to CNT-110)
+
+![Biome families of seeds 34 to 36](seed_preview/biome_families_34_36_round8.png)
+
+![Rivers, ranges and climate lines of seeds 34 to 36](seed_preview/clustered_34_36_round8.png)
+
+![Basalt on the jungle coast](seed_preview/basalt_coast_34_36_round8.png)
+
+Share, area and patches of every biome: [biome_survey_34_36_round8.csv](seed_preview/biome_survey_34_36_round8.csv). All 113 land biomes are on all three seeds.
+
+| % of land, round seven -> now | Seed 34 | Seed 35 | Seed 36 |
+|---|---:|---:|---:|
+| Warm band | 11.8 -> 15.7 | 23.9 -> 26.8 | 16.4 -> 18.9 |
+| Temperate band | 27.4 -> 24.3 | 22.1 -> 20.8 | 21.7 -> 20.3 |
+| Cold band | 26.7 -> 25.8 | 23.2 -> 21.7 | 33.7 -> 32.6 |
+| Beach | 0.3 -> 1.5 | 0.4 -> 1.6 | 0.4 -> 1.7 |
+| Gravel beach | 0.1 -> 0.8 | 0.1 -> 0.8 | 0.1 -> 0.7 |
+| Snowy beach | 0.1 -> 0.8 | 0.1 -> 0.7 | 0.1 -> 0.7 |
+| White cliffs | 0.1 -> 0.3 | 0.1 -> 0.3 | 0.3 -> 0.4 |
+| Red oasis | 3.3 -> 0.8 | 2.8 -> 0.6 | 2.6 -> 0.8 |
+| Ancient sands | 1.5 -> 3.0 | 1.5 -> 2.6 | 1.2 -> 2.2 |
+| Desert | 5.6 -> 3.6 | 3.5 -> 2.6 | 4.3 -> 2.6 |
+| Sandstone valley | 0.3 -> 1.1 | 0.2 -> 0.9 | 0.4 -> 1.0 |
+| Desert spires | 0.5 -> 0.9 | 0.3 -> 0.7 | 0.3 -> 0.4 |
+| Desert oasis | 0.6 -> 0.7 | 0.4 -> 0.6 | 0.4 -> 0.6 |
+| Moonlight grove | 0.1 -> 0.4 | 0.2 -> 0.4 | 0.3 -> 0.4 |
+| Painted mountains | 0.1 -> 0.4 | 0.2 -> 0.4 | 0.4 -> 0.4 |
+| Basalt cliffs | 0.6 -> 0.5 | 0.6 -> 0.5 | 0.9 -> 0.4 |
+| Rivers (km) | 198 -> 180 | 172 -> 142 | 120 -> 85 |
+
+- **Basalt:** strips on 41, 41 and 39 % of the jungle coast, 20 blocks wide with some stretches of 40. They run into three or four thick patches of 0.3 to 0.45 km²; before there were five to eight smaller ones.
+- **Low coasts** (ground under about y 84) get beach, gravel beach or snowy beach, 50 to 140 blocks wide. The ground there falls to y 65 to 77. No beach lies behind a basalt strip.
+- **High coasts** of the cold and the temperate band get white cliffs, raised to at least y 79 to 93; stony shore stays in the temperate band and went from 0.6 to 0.2 %. White cliffs no longer grow on bare mountain tops.
+- **Warm band:** moved starting lines had no use, because a line only jumps from one strait to the next: either nothing changes or a whole continent does (16 to 20 %). Now the line may go around a piece of land of the wanted size, on the cheapest way, so along necks and ranges. Frozen and hot keep their lines.
+- **Biomes dealt again:** the families take other places where a band changes its shape. On seed 35 jungle and savanna changed sides; the same biome as in 2.23 is on 18 to 55 % of its land, by band.
+- **Snowy badlands** stay at 0.1 to 0.3 %; they were in CNT-D36 but not in the answer.
+
 ## 3. Changing it
 
 In Creative Worldgen, as one step between Minecraft's continent function and Tectonic's curve, so that all users of the number (Tectonic, Terralith's arches and
@@ -941,3 +983,4 @@ Land and sea of an 80,000 x 80,000 map take 0.15 seconds outside the game, so st
 - 2026-12-30: CNT-88 to CNT-97: families, tree and snow line, swamp and flower blobs, volcano island, basalt coasts; seeds 34 to 36 drawn with them (2.21). No open questions.
 - 2026-12-31: CNT-98 to CNT-103: border 16,000 wide, softer coast limit, islands from the land noise, cold tree line 156 and snow line 175, dunes in the preview, every land biome on seeds 34 to 36 (2.22). No open questions.
 - 2026-12-31: CNT-104, CNT-105: thin basalt strips along the jungle coast, more swamps in the temperate and warm bands (2.23); size of the world on disk (2.24). Open: CNT-D36.
+- 2026-12-31: CNT-106 to CNT-110: fewer and thinner basalt coasts, shores by band, red oasis and desert smaller, a slightly larger warm band (2.25). No open questions.

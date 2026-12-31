@@ -10,6 +10,7 @@ FAR,ROUND,LEAST=880.,300,.5; RING=430         # deep pools in the center: distan
 OWN=.03; BEND=400                             # share of today's noise (ragged edge of the bands only), height of the waves in the starting lines
 COAST=dict(on=True,land=4.5,sea=.10,shore=.6,off=650,brk=.5,range=.03,gate=(450,1.1),away=9500,wander=(.7,.4),calm=.35,smooth=220,apart=1400,hold=450)      # climate lines look for the sea and for mountain ranges: cost of land, of open sea, added at the shore and gone this far off it (so a line keeps to the middle of a strait or this far from a coast), share of the cost inside a break, cost on the ridge of a range, land this near the ends of a range costs only this, distance from the starting line that costs 1, random part of the cost (long and short) on land, share of it at sea, bends smoothed over away from ranges, least distance between two lines, a line stays on a ridge at least this long
 LEASTS=(.13,.14,.26,.14,.13)                  # least share of the land for frozen, cold, temperate, warm and hot; the starting lines move until every band has it
+WARMER=dict(warm=.04,cold=.015)               # then the warm band takes about this share of the land from the temperate one, and the temperate one this much from the cold one
 ENDS=dict(differ=(1500,6500),apart=3600)       # climate lines: how much farther north or south the east end starts than the west end; least distance between the ends of two lines
 RANGE=dict(least=700,turn=.8,ring=.5,window=5000)      # which parts of a range a line may follow: least length in blocks, at least this much east-west per north-south, ends of a stretch at least this share of its length apart (less = a ring)
 def grid(n,step): c=(np.arange(n)+.5)*step-n*step/2; return c
@@ -113,14 +114,31 @@ def climate_lines(seed,sea,rg,j0,j1):         # moves the starting lines up to e
 		good=mv.copy()
 		q=np.bincount(k[land],minlength=5)/land.sum(); miss=np.maximum(np.array(LEASTS)-q,0)
 		bad=float((miss*(3,1,1,1,3)).sum())      # frozen and hot count most
-		if best is None or bad<best[0]-1e-9: best=(bad,P)
+		if best is None or bad<best[0]-1e-9: best=(bad,P,mv.copy(),q)
 		if miss.sum()<.004: break
 		spare=np.maximum(q-np.array(LEASTS),0)
 		for b in np.flatnonzero(miss>.002):   # a band that is too small pushes the line toward the side with more to spare
 			up=spare[:b].sum(); dn=spare[b+1:].sum(); step=min(1500,400+miss[b]*14000)
 			if up>=dn: mv[int(np.flatnonzero(spare[:b]>0)[-1]):b]-=step
 			else: mv[b:b+1+int(np.flatnonzero(spare[b+1:]>0)[0])]+=step
-	return best[1]
+	P,q0=best[1],best[3]; f=WARMER['cold']     # then the warm band takes a little land from the temperate one, and that one some from the cold one
+	P=detour(seed,sea,land,P,2,WARMER['warm'],keep,j0,j1); return detour(seed,sea,land,P,1,f,keep,j0,j1)
+def detour(seed,sea,land,P,q,want,keep,j0,j1):  # line q goes north around a piece of land of about this share: the cheapest way through one more point, so it follows ranges and necks
+	from PIL import Image,ImageDraw; from sea import edt; from route import ways; n=len(sea); c=COAST; x=grid(n,50); M=drawn(P[q],n); mine=~north_of(M); up=north_of(M)&~north_of(drawn(P[q-1],n)); block=edt(drawn(P[q-1],n),int(c['apart']/50)+1)<c['apart']; block|=north_of(drawn(P[q-1],n)); block|=~north_of(drawn(P[q+1],n))|(edt(drawn(P[q+1],n),int(c['apart']/50)+1)<c['apart']); block[:,:j0]=block[:,j1+1:]=True
+	ends=[(int(np.clip(round((p[0]-x[0])/50),1,n-2)),j) for p,j in ((P[q][0],j0),(P[q][-1],j1))]; near=keep['near']+.02; two=[]
+	for e in ends: b=block.copy(); b[e]=False; two.append(ways(near,b,e,goal=np.zeros((n,n),bool))[1:3])
+	def back(prev,v,e):
+		o=[v]
+		while o[-1]!=e: k=int(prev[o[-1]]); o.append((k//n,k%n))
+		return o
+	i,j=np.meshgrid(np.arange(8,n-8,12),np.arange(j0+8,j1-8,12),indexing='ij'); i,j=i.ravel(),j.ravel(); ok=up[i,j]&land[i,j]&np.isfinite(two[0][0][i,j])&np.isfinite(two[1][0][i,j])&(two[0][0][i,j]<1e8)&(two[1][0][i,j]<1e8); i,j=i[ok],j[ok]; cost=two[0][0][i,j]+two[1][0][i,j]; best=None; tot=land.sum(); base=(mine&land).sum()/tot
+	for k in np.argsort(cost):
+		v=(int(i[k]),int(j[k])); a=back(two[0][1],v,ends[0])[::-1]; b=back(two[1][1],v,ends[1])
+		if set(a[:-1])&set(b[1:]): continue      # a spur, not a way around
+		w=np.array(a+b[1:]); im=Image.new('1',(n,n)); ImageDraw.Draw(im).polygon([(-9,int(w[0,0])),*[(int(z),int(y)) for y,z in w],(n+9,int(w[-1,0])),(n+9,n+9),(-9,n+9)],fill=1); g=(np.asarray(im)&land).sum()/tot-base; off=max(abs(g-want)-.25*want,0)*60+cost[k]/cost.min()-1
+		if best is None or off<best[0]: best=(off,w,g)
+	if best is None or abs(best[2]-want)>.8*want: return P
+	p=clean((best[1]+.5)*50-n*25,keep['ridge']); return [p if r==q else s for r,s in enumerate(P)]
 def lines_once(seed,sea,rg,j0,j1,mv,keep):         # the four lines as points (z, x), west to east: cheapest way between their two ends over a map of costs; they may turn back on themselves. rg: stretches of ranges they may follow, as points in blocks from the corner
 	from sea import edt; from route import ways; c=COAST; n=len(sea); m=(1440-n)//2; x=grid(n,50)
 	if not keep:                               # the map of costs, once
