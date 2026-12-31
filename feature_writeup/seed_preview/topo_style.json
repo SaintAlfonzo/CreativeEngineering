@@ -14,7 +14,11 @@
 		"cover": {"forest": "#bcd6a4", "plains": "#eef0cf", "swamp": "#c0d4c4", "mountain": "#dcd8d0", "flower": "#ecd9e2", "cold": "#dfe9ea", "land behind": "#f0e6c4", "other": "#e8e4d2"}
 	},
 	"lines": {
-		"from": "height", "tint": "steep", "shade": 0.18, "contour": 10, "index": 50, "contour_width": 0.8, "index_width": 1.6, "contour_strength": 0.45, "index_strength": 0.8, "cliff_strength": 0.0,
+		"from": "height", "tint": "none", "shade": 0.0, "smooth": 3, "contour": 3, "index": 30, "contour_width": 0.65, "contour_color": "#1c1a18", "contour_strength": 0.85,
+		"cliff_strength": 0.0, "crowd": true, "peak_width": 1.7, "peak_blocks": 9, "peak_radius": 220, "peak_rise": 34, "label_every": 100, "label_gap": 330, "sea": "#dfe9f0"
+	},
+	"steep": {
+		"from": "height", "tint": "steep", "shade": 0.18, "contour_width": 0.8, "index_width": 1.6, "contour_strength": 0.45, "index_strength": 0.8, "cliff_strength": 0.0,
 		"steep": [[0.0, "#fbfaf3"], [0.08, "#f3f4e2"], [0.2, "#e6eecb"], [0.4, "#f6ecb8"], [0.7, "#f6d3a0"], [1.1, "#ecb093"], [1.7, "#d594a0"]]
 	}
 }

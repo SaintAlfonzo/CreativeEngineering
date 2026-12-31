@@ -24,6 +24,9 @@ Row: `biomes #35`. Open decisions: [plan_rivers_decisions.md](plan_rivers_decisi
 | RIV-13 | "underground rivers should have a low cost to splitting off and following mountain ranges, or to create a short split off through steep terrain on a coast to connect to an ocean" | Section 5 | 2026-12-31 | AskUserQuestion 2026-12-31 |
 | RIV-14 | "use the line look, do light coloring based on the steepness of the terrain . use a 4x4k view" | Section 1; replaces the 1,000 x 1,000 view of RIV-1 (answers RIV-D7) | 2026-12-31 | chat 2026-12-31 |
 | RIV-15 | "when flowing, rivers will prefer to run north to south" | Section 5: a lower cost toward the south, for rivers and streams above sea level | 2026-12-31 | chat 2026-12-31 |
+| RIV-16 | "drop the color from the topo for now, draw high line granularity so steep portions are much darker with obvious contrast between steepnesses" | Section 1; replaces the coloring of RIV-14 | 2026-12-31 | chat 2026-12-31 |
+| RIV-17 | "dont include dark every 20, draw to every 2 blocks with very thin lines and only darken local peaks", "increase resolution if needed" | Section 1. Read as: the tops of hills and ranges are dark, everything else has even thin lines | 2026-12-31 | chat 2026-12-31 |
+| RIV-18 | "try every 3 blocks for the render" | A line every 3 blocks instead of 2 | 2026-12-31 | chat 2026-12-31 |
 
 ## 1. The evaluation area
 
@@ -32,7 +35,8 @@ flat and steep coasts. Found by measuring every 1,000 x 1,000 window of seeds 34
 
 ![Evaluation area](seed_preview/topo_34_eval.png)
 
-Look: `lines`, height lines with light colors by steepness, from white (flat) over green and yellow to red (steeper than 1 in 1). `height` and `cover` (forest, plains, swamp, rock) stay as options.
+Look: `lines`, a thin height line every 3 blocks without colors, so land gets darker only where the lines crowd. Dark lines: the last 9 blocks below a local peak (the highest
+point within 220 blocks, at least 34 above the lowest land). 4,800 pixels wide; `--size 1300 --px 1560` draws a section in the same scale within seconds. `steep` (light colors by steepness), `height` and `cover` (forest, plains, swamp, rock) stay as options.
 
 `tools/topo_map.py` draws them (`--help`). Every value of the look is in [topo_style.json](seed_preview/topo_style.json); `--set contour=5 shade=0.3` tries one without
 editing. Rivers, lakes, ponds and ranges are the overlays of `tools/world_map.py`, unchanged.
@@ -121,4 +125,4 @@ Water never runs uphill: every arm that leaves a river has to end at the same he
 
 - 2026-12-31: plan made. Evaluation area, `tools/topo_map.py`, `noise_rivers.py`, four pictures, measurements of section 3.
 - 2026-12-31: river mods read (section 4, [river_mods.md](briefs/river_mods.md)); questions RIV-D1 to RIV-D7.
-- 2026-12-31: RIV-8 to RIV-15 recorded; maps redrawn at 4,000 x 4,000 with colors by steepness; mod behavior side by side (river_mods.md 2a); draft of the network rules (section 5).
+- 2026-12-31: RIV-8 to RIV-15 recorded; maps redrawn at 4,000 x 4,000, steepness shown by the height lines alone (RIV-16); mod behavior side by side (river_mods.md 2a); draft of the network rules (section 5).

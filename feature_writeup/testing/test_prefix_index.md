@@ -225,6 +225,7 @@ same pass as the renames.
 | `SWR-` | [plan_server_world.md](../plan_server_world.md) |  |  | plan rulings (not tests) |
 | `SPV-` | [plan_seed_preview.md](../plan_seed_preview.md) |  |  | plan rulings (not tests) |
 | `CNT-` | [plan_continents.md](../plan_continents.md) |  |  | plan rulings (not tests) |
+| `RIV-` | [plan_rivers.md](../plan_rivers.md) |  |  | plan rulings (not tests) |
 | `STP-` | [plan_structure_placement.md](../plan_structure_placement.md) |  |  | plan rulings (not tests) |
 | `STRS-` | [perf_stress.md](../perf_stress.md) | SQ-STRS |  | new 2026-12-06, performance stress (plan_performance.md) |
 | `RFT-` | [room_for_two.md](../room_for_two.md) | SQ-RFT |  | new 2026-12-06, Room for Two fork (plan_performance.md) |

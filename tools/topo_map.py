@@ -60,13 +60,28 @@ def over(c, im): a = np.asarray(im, np.float32); k = a[..., 3:] / 255; return c 
 
 def lines(y, land, o, u, bpp):                   # height lines -> cover of the thin and of the index lines
 	gy, gx = np.gradient(y); g = np.maximum(np.hypot(gy, gx), 1e-4); R = []
+	top = summits(y, land, o, bpp) if o.get('crowd') else None      # 0..1, where the lines are drawn dark
 	for s, wd, a in ((o['contour'], o['contour_width'], o['contour_strength']), (o['index'], o['index_width'], o['index_strength'])):
+		if top is not None: wd = wd / u      # these widths are pixels, whatever the size of the picture
 		q = y / s; d = abs(q - np.round(q)) * s / g; fade = np.clip(2.2 - 4 * g / s, 0, 1) if s == o['contour'] else 1      # too steep: only the index lines stay
-		R.append(np.clip(wd * u / 2 + .5 - d, 0, 1) * a * fade * land * (g > .004))
+		c = np.clip(wd * u / 2 + .5 - d, 0, 1)
+		if top is not None:
+			if s == o['index']: c, a = np.clip(o['peak_width'] / 2 + .5 - abs(y / o['contour'] - np.round(y / o['contour'])) * o['contour'] / g, 0, 1) * top, 1      # no bold lines but these
+			else: gap = s / g / (wd * u); t = np.clip((gap - 1.6) / 1.2, 0, 1); c = c * t + np.minimum(1 / gap, 1) * (1 - t)      # closer than the pixels: their share of ink
+			fade = 1
+		R.append(c * a * fade * land * (g > .004))
 	return R
 
+def summits(y, land, o, bpp):                    # the last blocks below every local peak that stands clear of its surroundings
+	k = max(1, round(20 / bpp)); h, w = y.shape[0] // k, y.shape[1] // k; cells = lambda a: a[:h * k, :w * k].reshape(h, k, w, k); hi, lo = cells(np.where(land > .5, y, 0)).max((1, 3)), cells(np.where(land > .5, np.maximum(y, 63), 999)).min((1, 3)); n = round(o['peak_radius'] / (k * bpp))
+	def reach(a, f):
+		for ax in (0, 1): p = np.pad(a, [(n, n) if v == ax else (0, 0) for v in (0, 1)], 'edge'); a = f(np.lib.stride_tricks.sliding_window_view(p, 2 * n + 1, axis=ax), axis=-1)
+		return a
+	most = reach(hi, np.max); ok = most - reach(lo, np.min) >= o['peak_rise']; f = lambda a: np.asarray(Image.fromarray(a.astype(np.float32)).resize((y.shape[1], y.shape[0]), Image.BILINEAR))
+	return np.clip((y - (f(most) - o['peak_blocks'])) / 2 + .5, 0, 1) * (f(ok) > .5)
+
 def labels(im, y, land, o, u):                   # height numbers on the index lines, turned along them
-	h, w = y.shape; gy, gx = np.gradient(y); g = np.hypot(gy, gx); s = o['index']; q = y / s; near = (abs(q - np.round(q)) * s < g * .6) & (land > .9) & (g > .03) & (g < .9); P = np.argwhere(near); np.random.default_rng(3).shuffle(P); T = W.font(round(o['label_size'] * u)); used = []; m = round(30 * u)
+	h, w = y.shape; gy, gx = np.gradient(y); g = np.hypot(gy, gx); s = o.get('label_every', o['index']); q = y / s; near = (abs(q - np.round(q)) * s < g * .6) & (land > .9) & (g > .03) & (g < (9 if o.get('crowd') else .9)); P = np.argwhere(near); np.random.default_rng(3).shuffle(P); T = W.font(round(o['label_size'] * u)); used = []; m = round(30 * u)
 	for i, j in P:
 		if min(i, j, h - i, w - j) < m or any(math.hypot(i - a, j - b) < o['label_gap'] * u for a, b in used): continue
 		used.append((i, j)); t = str(int(round(q[i, j]) * s)); tw = T.getlength(t); k = Image.new('RGBA', (int(tw + 8 * u), round(o['label_size'] * 1.5 * u))); ImageDraw.Draw(k).text((4 * u, 1 * u), t, font=T, fill=W.rgb(o['contour_color']) + (255,), stroke_width=round(2.4 * u), stroke_fill=(250, 246, 232, 255))
@@ -91,7 +106,9 @@ def panel(w, water, o, box, step, mark):
 	steep = np.clip((np.hypot(gy, gx) - o['cliff']) * 4, 0, 1); zz, xx = np.mgrid[:f.h, :f.w]; hatch = np.clip(1.1 * u - np.minimum((xx + zz) % (6 * u), 6 * u - (xx + zz) % (6 * u)) + .5, 0, 1); parts = [(steep * hatch * o['cliff_strength'] * land, W.rgb(o['cliff_color']))]
 	parts += [(a, W.rgb(o['contour_color'])) for a in lines(y, land, o, u, f.bpp)]; c = over(c, W.ink(parts, f))
 	if o['labels']: c = np.asarray(labels(Image.fromarray(c.astype(np.uint8)), y, land, o, u), np.float32)
-	sea = np.stack([np.interp(w.height(), (10, 40, 62), v) for v in ((96, 126, 158), (150, 180, 206), (180, 206, 224))], -1).astype(np.float32).reshape(f.h, f.w, 3); c = c * land[..., None] + sea * (1 - land[..., None]); c = over(c, W.coast(w))
+	if o.get('sea'): sea = np.full((f.h, f.w, 3), W.rgb(o['sea']), np.float32)
+	else: sea = np.stack([np.interp(w.height(), (10, 40, 62), v) for v in ((96, 126, 158), (150, 180, 206), (180, 206, 224))], -1).astype(np.float32).reshape(f.h, f.w, 3)
+	c = c * land[..., None] + sea * (1 - land[..., None]); c = over(c, W.coast(w))
 	if N:
 		near = land; R = W.blur(N['ridge'], 2); L = trace(R); deep = lambda l: (lambda i, j: (abs(N['erosion'][i, j]) < .249) & (y[i, j] > 70) & (land[i, j] > .5))(l[:, 0].astype(int), l[:, 1].astype(int)); up, down = [], []
 		for l in L:
@@ -120,7 +137,7 @@ def panel(w, water, o, box, step, mark):
 	return im
 
 def legend(water, o):
-	L = [(f'Height every {o["contour"]} blocks, dark every {o["index"]}', W.rgb(o['contour_color']), 1), ('Lake', W.LAKE, 0)]
+	L = [(f'Height every {o["contour"]} blocks, ' + ('local peaks dark' if o.get('crowd') else f'dark every {o["index"]}'), W.rgb(o['contour_color']), 1), ('Lake', W.LAKE, 0)]
 	if o['cliff_strength']: L.append(('Cliff', W.rgb(o['cliff_color']), 2))
 	if o['tint'] == 'steep': L += [(t, W.rgb(o['steep'][k][1]), 0) for t, k in (('Flat', 0), ('1 up in 5', 2), ('2 in 5', 3), ('7 in 10', 4), ('Steeper than 1 in 1', 5))]
 	if set(water) - {'none'}: L.append(('River, dashed underground', W.RIVER, 3))
@@ -157,5 +174,5 @@ def main():
 		for v in range(math.ceil(box[0] / e) * e, int(box[2]) + 1, e): p = x + (v - box[0]) / f.bpp; s = f'{v:,}'; n = T(14).getlength(s); d.line((p, top + f.h, p, top + f.h + 6 * u), fill=W.INK2); d.text((min(max(p - n / 2, x), x + f.w - n), top + f.h + 9 * u), s, font=T(14), fill=W.INK2)
 		if i == 0:
 			for v in range(math.ceil(box[1] / e) * e, int(box[3]) + 1, e): p = top + (v - box[1]) / f.bpp; s = f'{v:,}'; n = T(14).getlength(s); k = Image.new('RGB', (int(n) + 2, round(20 * u)), (252, 252, 250)); ImageDraw.Draw(k).text((0, 0), s, font=T(14), fill=W.INK2); k = k.rotate(90, expand=True); d.line((x - 6 * u, p, x, p), fill=W.INK2); out.paste(k, (round(x - 30 * u), round(min(max(p - k.height / 2, top), top + f.h - k.height))))
-	p = Path(q.out) if q.out else W.CACHE / 'topo.png'; out.point(lambda v: v & 252 if v < 252 else v).save(p, compress_level=9); print(p, out.size, f'{p.stat().st_size / 1e6:.1f} MB')
+	p = Path(q.out) if q.out else W.CACHE / 'topo.png'; (out.quantize(256, method=1, dither=0) if look(q.look[0], q.set).get('crowd') else out.point(lambda v: v & 252 if v < 252 else v)).save(p, compress_level=9); print(p, out.size, f'{p.stat().st_size / 1e6:.1f} MB')
 if __name__ == '__main__': main()

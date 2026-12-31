@@ -19,4 +19,4 @@ Behavior of each mod for both: [river_mods.md](briefs/river_mods.md) 2a.
   the structure maps. Answer:
 - **RIV-D6** (`biomes #35`): jungle rivers may cut open gorges up to y 170 today (CNT-41), against the wish for tunnels instead of valleys. Rec: keep the gorges in jungle only. Alt: tunnels there too. Answer:
 
-Answered: RIV-D1 (RIV-8), RIV-D4 (RIV-9 to RIV-11, RIV-13), RIV-D7 (RIV-14).
+Answered: RIV-D1 (RIV-8), RIV-D4 (RIV-9 to RIV-11, RIV-13), RIV-D7 (RIV-14, RIV-16, RIV-17).
