@@ -1,2 +1,2 @@
 key_key.sneak:key.keyboard.left.control
-key_key.sprint:key.keyboard.left.shift
+key_key.sprint:key.keyboard.r

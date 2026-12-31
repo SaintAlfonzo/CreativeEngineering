@@ -567,6 +567,10 @@ Send once PR #607 has passed in the pipeline.
 
 ## Running changes
 
+- 2026-12-30: `v/test-4` published for R96: server and client script, Curios config, sprint key, AppleSkin in, Mouse Tweaks out,
+  Fancy Beds out. Publish test 60/60; not yet joined. The first join with the PR #607 jar failed on a connection record saved by
+  the `-ce4` jar (version folder inside the host name); the record was deleted. Not covered by the publish test: a join with data
+  saved by the previous AutoModpack jar.
 - 2026-12-30: the owner's test of update 2 (`v/test-2`) worked in game. Early download built in the launcher and Creative Common
   (R95; launcher test 141/141, not in a game). PR #607 is being built from source.
 - 2026-12-30: moved to AutoModpack 5.0.0-rc.12 (R93); the client jar is `-ce4`, three classes. Publish test 60/60, launcher test

@@ -41,9 +41,7 @@
   "drop_packs": [
    "Lower Shield.zip"
   ],
-  "add_packs": [
-   "Fancy_Beds-v4.2.zip"
-  ]
+  "add_packs": []
  },
  "test_server": {
   "minecraft": "1.19.2",
