@@ -10,7 +10,7 @@
 			"type": "creativecompat:tip",
 			"flag": "tip_off_creativeatmosphere:a_seeds_tooltip_names_its_fertile_season",
 			"title": "Switched off",
-			"text": "$(li)$(#a00)Off:$() A seed's tooltip names its fertile season; crops grow faster in season and slower out of it, and bone meal always works$(br)Its switch: $(o)[crop_seasons] enabled$() in creativeatmosphere-common.toml"
+			"text": "$(li)$(#a00)Off:$() A seed's tooltip names its fertile season; crops grow faster in season and slower out of it, and bone meal works above Y 48$(br)Its switch: $(o)[crop_seasons] enabled$() in creativeatmosphere-common.toml"
 		},
 		{
 			"type": "creativecompat:tip",
@@ -40,13 +40,13 @@
 			"type": "creativecompat:tip",
 			"flag": "tip_off_creativeatmosphere:biome_season_weather_height_water_and",
 			"title": "Switched off",
-			"text": "$(li)$(#a00)Off:$() Biome, season, weather, height, water and nearby heat affect your body temperature; too hot or too cold slows and then hurts you$(br)Its switch: $(o)[temperature] enabled$() in creativeatmosphere-common.toml"
+			"text": "$(li)$(#a00)Off:$() Biome, season, weather, height, water and heat sources change your temperature; extremes hurt you, and cold also slows you$(br)Its switch: $(o)[temperature] enabled$() in creativeatmosphere-common.toml"
 		},
 		{
 			"type": "creativecompat:tip",
 			"flag": "tip_off_creativeatmosphere:you_cant_sleep_while_hot_burning_cold_or",
 			"title": "Switched off",
-			"text": "$(li)$(#a00)Off:$() You can't sleep while hot, burning, cold or freezing; warm up or cool down first$(br)Needs all of these on:$(br)$(o)[temperature] enabled$() in creativeatmosphere-common.toml$(br)$(o)[temperature.effects] enabled$() in creativeatmosphere-common.toml"
+			"text": "$(li)$(#a00)Off:$() You can't sleep while burning or freezing; warm up or cool down first$(br)Needs all of these on:$(br)$(o)[temperature] enabled$() in creativeatmosphere-common.toml$(br)$(o)[temperature.effects] enabled$() in creativeatmosphere-common.toml"
 		},
 		{
 			"type": "creativecompat:tip",

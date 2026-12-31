@@ -1,0 +1,357 @@
+{
+	"name": "The Nether",
+	"icon": "minecraft:netherrack",
+	"category": "creativecompat:beside_tooltips",
+	"sortnum": 15,
+	"read_by_default": true,
+	"flag": "|tip_on_loading_tips:ancient_debris_is_most_common_at_y_level_15_in,tip_on_loading_tips:basalt_deltas_are_home_to_magma_cubes_and_ash,tip_on_loading_tips:bastions_are_full_of_gold_blocks,tip_on_loading_tips:blackstone_can_be_used_as_a_substitute_for,tip_on_loading_tips:blazes_are_weak_to_snowballs,tip_on_creativeengineering:cinder_flour_is_a_volatile_reagent_the,tip_on_creativemagic:only_dark_fire_lights_a_nether_portal_make,tip_on_loading_tips:magma_cream_is_used_for_fire_resistance_potions,tip_on_loading_tips:ghast_tears_are_used_to_brew_regeneration,tip_on_loading_tips:fireballs_can_be_hit_back_at_ghasts,tip_on_creativedelight:ghost_peppers_grow_only_on_soul_soil_rich,tip_on_loading_tips:hoglins_are_afraid_of_warped_fungus_nether,tip_on_loading_tips:basalt_forms_from_blue_ice_and_lava,tip_on_loading_tips:lava_flows_further_in_the_nether,tip_on_loading_tips:magma_cubes_are_immune_to_fire,tip_on_loading_tips:nether_gold_ore_drops_nuggets,tip_on_loading_tips:twisting_vines_grow_upward,tip_on_loading_tips:netherite_armor_is_fireproof_and_wont_burn_in,tip_on_creativeengineering:netherite_shards_cant_be_crafted_by_hand,tip_on_loading_tips:piglins_love_gold_and_will_barter_with_you_for,tip_on_loading_tips:wear_gold_armor_to_stop_piglins_from_attacking,tip_on_loading_tips:piglin_brutes_never_barter,tip_on_loading_tips:piglin_brutes_protect_bastions_and_cannot_be,tip_on_loading_tips:respawn_anchors_allow_you_to_set_your_spawn_in,tip_on_loading_tips:soul_sand_slows_you_down,tip_on_loading_tips:water_cannot_be_placed_in_the_nether,tip_on_loading_tips:wither_skulls_are_needed_to_summon_the_wither,tip_on_loading_tips:wither_skeletons_only_spawn_in_nether_fortresses,tip_on_loading_tips:zombified_piglins_are_neutral_until_you_attack",
+	"pages": [
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_loading_tips:ancient_debris_is_most_common_at_y_level_15_in",
+			"title": "The Nether",
+			"topic": "Ancient debris",
+			"text": "$(li)Ancient debris is most common around y 15 in the Nether and smelts into netherite scrap"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_loading_tips:ancient_debris_is_most_common_at_y_level_15_in",
+			"title": "The Nether",
+			"topic": "Ancient debris",
+			"beside": "item:minecraft:ancient_debris",
+			"text": "item:minecraft:ancient_debris"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_loading_tips:ancient_debris_is_most_common_at_y_level_15_in",
+			"title": "The Nether",
+			"topic": "Ancient debris",
+			"beside": "item:minecraft:netherite_scrap",
+			"text": "item:minecraft:netherite_scrap"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_loading_tips:basalt_deltas_are_home_to_magma_cubes_and_ash",
+			"title": "The Nether",
+			"topic": "Basalt deltas",
+			"text": "$(li)Basalt Deltas are home to Magma Cubes and ash rain"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_loading_tips:bastions_are_full_of_gold_blocks",
+			"title": "The Nether",
+			"topic": "Bastions",
+			"text": "$(li)Bastions hold gold blocks and rich loot, Pigstep disc included"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_loading_tips:blackstone_can_be_used_as_a_substitute_for",
+			"title": "The Nether",
+			"topic": "Blackstone",
+			"text": "$(li)Blackstone can be used as a substitute for cobblestone in many crafts"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_loading_tips:blackstone_can_be_used_as_a_substitute_for",
+			"title": "The Nether",
+			"topic": "Blackstone",
+			"beside": "item:minecraft:blackstone",
+			"text": "item:minecraft:blackstone"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_loading_tips:blazes_are_weak_to_snowballs",
+			"title": "The Nether",
+			"topic": "Blazes",
+			"text": "$(li)Blazes are hurt by water, snowballs, powder snow and freezing cold; cold air also slows them"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_creativeengineering:cinder_flour_is_a_volatile_reagent_the",
+			"title": "The Nether",
+			"topic": "Cinder flour",
+			"text": "$(li)Cinder flour is a volatile reagent: the right potion turns it into something new, such as redstone or glowstone"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_creativeengineering:cinder_flour_is_a_volatile_reagent_the",
+			"title": "The Nether",
+			"topic": "Cinder flour",
+			"beside": "item:create:cinder_flour",
+			"text": "item:create:cinder_flour"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_creativemagic:only_dark_fire_lights_a_nether_portal_make",
+			"title": "The Nether",
+			"topic": "Dark fire",
+			"text": "$(li)Only Dark Fire lights a Nether portal: make a flint and terrasteel; any other fire ruins the obsidian frame"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_creativemagic:only_dark_fire_lights_a_nether_portal_make",
+			"title": "The Nether",
+			"topic": "Dark fire",
+			"beside": "item:creativemagic:flint_and_terrasteel",
+			"text": "item:creativemagic:flint_and_terrasteel"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_loading_tips:magma_cream_is_used_for_fire_resistance_potions",
+			"title": "The Nether",
+			"topic": "Fire immunity",
+			"text": "$(li)Magma cream is used for Potions of Fire Immunity"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_loading_tips:magma_cream_is_used_for_fire_resistance_potions",
+			"title": "The Nether",
+			"topic": "Fire immunity",
+			"beside": "effect:minecraft:fire_resistance",
+			"text": "effect:minecraft:fire_resistance"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_loading_tips:magma_cream_is_used_for_fire_resistance_potions",
+			"title": "The Nether",
+			"topic": "Fire immunity",
+			"beside": "item:minecraft:magma_cream",
+			"text": "item:minecraft:magma_cream"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_loading_tips:ghast_tears_are_used_to_brew_regeneration",
+			"title": "The Nether",
+			"topic": "Ghast tears",
+			"text": "$(li)Ghast tears are used to brew Regeneration potions"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_loading_tips:ghast_tears_are_used_to_brew_regeneration",
+			"title": "The Nether",
+			"topic": "Ghast tears",
+			"beside": "item:minecraft:ghast_tear",
+			"text": "item:minecraft:ghast_tear"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_loading_tips:fireballs_can_be_hit_back_at_ghasts",
+			"title": "The Nether",
+			"topic": "Ghasts",
+			"text": "$(li)Fireballs can be hit back at Ghasts"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_creativedelight:ghost_peppers_grow_only_on_soul_soil_rich",
+			"title": "The Nether",
+			"topic": "Ghost peppers",
+			"text": "$(li)Ghost peppers grow only on soul soil, rich soul soil, nulch and crimson or warped nylium"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_creativedelight:ghost_peppers_grow_only_on_soul_soil_rich",
+			"title": "The Nether",
+			"topic": "Ghost peppers",
+			"beside": "item:vintagedelight:ghost_pepper",
+			"text": "item:vintagedelight:ghost_pepper"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_creativedelight:ghost_peppers_grow_only_on_soul_soil_rich",
+			"title": "The Nether",
+			"topic": "Ghost peppers",
+			"beside": "item:vintagedelight:ghost_pepper_seeds",
+			"text": "item:vintagedelight:ghost_pepper_seeds"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_loading_tips:hoglins_are_afraid_of_warped_fungus_nether",
+			"title": "The Nether",
+			"topic": "Hoglins",
+			"text": "$(li)Hoglins breed with crimson fungus and flee warped fungus, portals and respawn anchors; out of the Nether they become Zoglins"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_loading_tips:basalt_forms_from_blue_ice_and_lava",
+			"title": "The Nether",
+			"topic": "Lava and water reactions",
+			"text": "$(li)Lava flowing over soul soil next to blue ice turns into basalt"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_loading_tips:lava_flows_further_in_the_nether",
+			"title": "The Nether",
+			"topic": "Lava flow",
+			"text": "$(li)Lava flows further in the Nether"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_loading_tips:magma_cubes_are_immune_to_fire",
+			"title": "The Nether",
+			"topic": "Magma cubes",
+			"text": "$(li)Magma cubes are immune to fire"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_loading_tips:nether_gold_ore_drops_nuggets",
+			"title": "The Nether",
+			"topic": "Nether gold",
+			"text": "$(li)Nether gold ore and gilded blackstone drop gold nuggets"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_loading_tips:nether_gold_ore_drops_nuggets",
+			"title": "The Nether",
+			"topic": "Nether gold",
+			"beside": "item:minecraft:nether_gold_ore",
+			"text": "item:minecraft:nether_gold_ore"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_loading_tips:nether_gold_ore_drops_nuggets",
+			"title": "The Nether",
+			"topic": "Nether gold",
+			"beside": "item:minecraft:gilded_blackstone",
+			"text": "item:minecraft:gilded_blackstone"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_loading_tips:twisting_vines_grow_upward",
+			"title": "The Nether",
+			"topic": "Nether vines",
+			"text": "$(li)Twisting vines grow up and weeping vines grow down; both can be climbed"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_loading_tips:twisting_vines_grow_upward",
+			"title": "The Nether",
+			"topic": "Nether vines",
+			"beside": "item:minecraft:twisting_vines",
+			"text": "item:minecraft:twisting_vines"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_loading_tips:twisting_vines_grow_upward",
+			"title": "The Nether",
+			"topic": "Nether vines",
+			"beside": "item:minecraft:weeping_vines",
+			"text": "item:minecraft:weeping_vines"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_loading_tips:netherite_armor_is_fireproof_and_wont_burn_in",
+			"title": "The Nether",
+			"topic": "Netherite",
+			"text": "$(li)Netherite equipment is fireproof and won't burn in lava"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_loading_tips:netherite_armor_is_fireproof_and_wont_burn_in",
+			"title": "The Nether",
+			"topic": "Netherite",
+			"beside": "item:minecraft:netherite_ingot",
+			"text": "item:minecraft:netherite_ingot"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_creativeengineering:netherite_shards_cant_be_crafted_by_hand",
+			"title": "The Nether",
+			"topic": "Netherite shards",
+			"text": "$(li)Netherite shards can't be crafted by hand: put a netherite ingot through Crushing Wheels"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_creativeengineering:netherite_shards_cant_be_crafted_by_hand",
+			"title": "The Nether",
+			"topic": "Netherite shards",
+			"beside": "item:create_crush_everything:netherite_shard",
+			"text": "item:create_crush_everything:netherite_shard"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_loading_tips:piglins_love_gold_and_will_barter_with_you_for",
+			"title": "The Nether",
+			"topic": "Piglin bartering",
+			"text": "$(li)Piglins love gold and will barter with you for it"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_loading_tips:wear_gold_armor_to_stop_piglins_from_attacking",
+			"title": "The Nether",
+			"topic": "Piglin bartering",
+			"text": "$(li)Wear gold armor to stop Piglins from attacking you"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_loading_tips:piglin_brutes_never_barter",
+			"title": "The Nether",
+			"topic": "Piglin brutes",
+			"text": "$(li)Piglin Brutes never barter"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_loading_tips:piglin_brutes_protect_bastions_and_cannot_be",
+			"title": "The Nether",
+			"topic": "Piglin brutes",
+			"text": "$(li)Piglin Brutes protect Bastions and cannot be distracted by gold"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_loading_tips:respawn_anchors_allow_you_to_set_your_spawn_in",
+			"title": "The Nether",
+			"topic": "Respawn anchors",
+			"text": "$(li)Respawn anchors, made from crying obsidian and charged with glowstone, set your spawn in the Nether and explode elsewhere"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_loading_tips:respawn_anchors_allow_you_to_set_your_spawn_in",
+			"title": "The Nether",
+			"topic": "Respawn anchors",
+			"beside": "item:minecraft:respawn_anchor",
+			"text": "item:minecraft:respawn_anchor"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_loading_tips:soul_sand_slows_you_down",
+			"title": "The Nether",
+			"topic": "Soul speed enchantment",
+			"text": "$(li)Soul sand slows you down unless your boots have Soul Speed, which makes you faster on soul sand and soul soil"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_loading_tips:soul_sand_slows_you_down",
+			"title": "The Nether",
+			"topic": "Soul speed enchantment",
+			"beside": "enchantment:minecraft:soul_speed",
+			"text": "enchantment:minecraft:soul_speed"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_loading_tips:water_cannot_be_placed_in_the_nether",
+			"title": "The Nether",
+			"topic": "Water in the nether",
+			"text": "$(li)Water cannot be placed in the Nether, except in a cauldron"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_loading_tips:wither_skulls_are_needed_to_summon_the_wither",
+			"title": "The Nether",
+			"topic": "Wither",
+			"text": "$(li)Three Wither Skeleton skulls on a T of soul sand or soul soil summon the Wither, which drops a Nether star"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_loading_tips:wither_skeletons_only_spawn_in_nether_fortresses",
+			"title": "The Nether",
+			"topic": "Wither skeletons",
+			"text": "$(li)Wither Skeletons spawn only in Nether Fortresses and sometimes drop their skull"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_loading_tips:zombified_piglins_are_neutral_until_you_attack",
+			"title": "The Nether",
+			"topic": "Zombified piglins",
+			"text": "$(li)Zombified Piglins are neutral until you attack them"
+		}
+	]
+}

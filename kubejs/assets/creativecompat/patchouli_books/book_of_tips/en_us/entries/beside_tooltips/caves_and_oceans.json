@@ -1,0 +1,406 @@
+{
+	"name": "Caves and Oceans",
+	"icon": "minecraft:amethyst_shard",
+	"category": "creativecompat:beside_tooltips",
+	"sortnum": 3,
+	"read_by_default": true,
+	"flag": "|tip_on_creativeequipment:use_a_glass_bottle_underwater_for_a_breath,tip_on_loading_tips:soul_sand_underwater_creates_bubble_columns_that,tip_on_loading_tips:tropical_fish_can_be_carried_in_buckets,tip_on_loading_tips:amethyst_geodes_are_found_deep_underground_in,tip_on_loading_tips:conduits_require_a_prismarine_frame,tip_on_loading_tips:coral_fans_must_stay_in_water_or_they_will_turn,tip_on_loading_tips:deepslate_is_tougher_than_stone_and_takes_longer,tip_on_loading_tips:dolphins_will_lead_you_to_shipwrecks_if_you_feed,tip_on_loading_tips:kelp_can_be_smelted_into_dried_kelp_for_a_quick,tip_on_loading_tips:drowned_mobs_can_spawn_with_tridents_and,tip_on_creativedelight:use_a_fishing_net_on_kelp_or_seagrass_shrimp,tip_on_creativedelight:kill_salmon_with_a_knife_for_a_chance_at,tip_on_creativedelight:kill_an_elder_guardian_with_a_knife_to_get_a,tip_on_loading_tips:cobblestone_forms_from_water_and_lava,tip_on_loading_tips:lush_caves_are_filled_with_moss_glow_berries_and,tip_on_loading_tips:azalea_trees_mark_the_location_of_a_lush_cave,tip_on_loading_tips:mud_is_made_from_dirt_and_water,tip_on_loading_tips:obsidian_forms_when_water_hits_source_lava,tip_on_loading_tips:pointed_dripstone_fills_cauldrons,tip_on_loading_tips:pointed_dripstone_can_be_used_to_create_infinite,tip_on_loading_tips:pufferfish_deal_poison_damage_if_you_touch_them,tip_on_loading_tips:sculk_catalysts_create_sculk_blocks,tip_on_creativedelight:wild_sea_grapes_grow_on_the_floor_of_warm,tip_on_loading_tips:sea_pickles_provide_light_when_placed_underwater,tip_on_creativecompat:you_can_place_a_sponge_straight_onto_water,tip_on_loading_tips:sponge_blocks_soak_up_nearby_water,tip_on_creativedelight:guardians_drop_a_shell_you_can_cut_into,tip_on_loading_tips:respiration_iii_lets_you_breathe_longer",
+	"pages": [
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_creativeequipment:use_a_glass_bottle_underwater_for_a_breath",
+			"title": "Caves and Oceans",
+			"topic": "Bottled air",
+			"text": "$(li)Use a glass bottle underwater for a breath of air"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_creativeequipment:use_a_glass_bottle_underwater_for_a_breath",
+			"title": "Caves and Oceans",
+			"topic": "Bottled air",
+			"beside": "item:minecraft:glass_bottle",
+			"text": "item:minecraft:glass_bottle"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_loading_tips:soul_sand_underwater_creates_bubble_columns_that",
+			"title": "Caves and Oceans",
+			"topic": "Bubble columns",
+			"text": "$(li)Underwater, soul sand makes bubble columns that push up and magma blocks make ones that pull down"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_loading_tips:soul_sand_underwater_creates_bubble_columns_that",
+			"title": "Caves and Oceans",
+			"topic": "Bubble columns",
+			"beside": "item:minecraft:soul_sand",
+			"text": "item:minecraft:soul_sand"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_loading_tips:soul_sand_underwater_creates_bubble_columns_that",
+			"title": "Caves and Oceans",
+			"topic": "Bubble columns",
+			"beside": "item:minecraft:magma_block",
+			"text": "item:minecraft:magma_block"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_loading_tips:tropical_fish_can_be_carried_in_buckets",
+			"title": "Caves and Oceans",
+			"topic": "Bucketed water animals",
+			"text": "$(li)Fish, axolotls and tadpoles can be carried in water buckets"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_loading_tips:tropical_fish_can_be_carried_in_buckets",
+			"title": "Caves and Oceans",
+			"topic": "Bucketed water animals",
+			"beside": "item:minecraft:water_bucket",
+			"text": "item:minecraft:water_bucket"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_loading_tips:amethyst_geodes_are_found_deep_underground_in",
+			"title": "Caves and Oceans",
+			"topic": "Budding amethyst",
+			"text": "$(li)Budding amethyst in underground geodes grows clusters that drop four shards; it cannot be moved, even with Silk Touch"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_loading_tips:amethyst_geodes_are_found_deep_underground_in",
+			"title": "Caves and Oceans",
+			"topic": "Budding amethyst",
+			"beside": "item:minecraft:budding_amethyst",
+			"text": "item:minecraft:budding_amethyst"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_loading_tips:conduits_require_a_prismarine_frame",
+			"title": "Caves and Oceans",
+			"topic": "Conduits",
+			"text": "$(li)A conduit in a prismarine frame gives Conduit Power underwater, and a full frame makes it attack hostile mobs"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_loading_tips:conduits_require_a_prismarine_frame",
+			"title": "Caves and Oceans",
+			"topic": "Conduits",
+			"beside": "item:minecraft:conduit",
+			"text": "item:minecraft:conduit"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_loading_tips:coral_fans_must_stay_in_water_or_they_will_turn",
+			"title": "Caves and Oceans",
+			"topic": "Coral",
+			"text": "$(li)Coral fans must stay in water or they will turn gray"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_loading_tips:coral_fans_must_stay_in_water_or_they_will_turn",
+			"title": "Caves and Oceans",
+			"topic": "Coral",
+			"beside": "item:minecraft:tube_coral_fan",
+			"text": "item:minecraft:tube_coral_fan"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_loading_tips:deepslate_is_tougher_than_stone_and_takes_longer",
+			"title": "Caves and Oceans",
+			"topic": "Deepslate",
+			"text": "$(li)Deepslate is tougher than stone and takes longer to mine"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_loading_tips:deepslate_is_tougher_than_stone_and_takes_longer",
+			"title": "Caves and Oceans",
+			"topic": "Deepslate",
+			"beside": "item:minecraft:deepslate",
+			"text": "item:minecraft:deepslate"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_loading_tips:dolphins_will_lead_you_to_shipwrecks_if_you_feed",
+			"title": "Caves and Oceans",
+			"topic": "Dolphins",
+			"text": "$(li)Dolphins will lead you to shipwrecks if you feed them fish"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_loading_tips:kelp_can_be_smelted_into_dried_kelp_for_a_quick",
+			"title": "Caves and Oceans",
+			"topic": "Dried kelp",
+			"text": "$(li)Kelp can be smelted into dried kelp for a quick snack"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_loading_tips:kelp_can_be_smelted_into_dried_kelp_for_a_quick",
+			"title": "Caves and Oceans",
+			"topic": "Dried kelp",
+			"beside": "item:minecraft:dried_kelp",
+			"text": "item:minecraft:dried_kelp"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_loading_tips:kelp_can_be_smelted_into_dried_kelp_for_a_quick",
+			"title": "Caves and Oceans",
+			"topic": "Dried kelp",
+			"beside": "item:minecraft:kelp",
+			"text": "item:minecraft:kelp"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_loading_tips:drowned_mobs_can_spawn_with_tridents_and",
+			"title": "Caves and Oceans",
+			"topic": "Drowned",
+			"text": "$(li)Drowned mobs can spawn with tridents and nautilus shells"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_creativedelight:use_a_fishing_net_on_kelp_or_seagrass_shrimp",
+			"title": "Caves and Oceans",
+			"topic": "Fishing nets",
+			"text": "$(li)Use a fishing net on kelp or seagrass: shrimp outside cold oceans, coral in warm ones, caviar in rivers, rarely a heart of the sea"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_creativedelight:use_a_fishing_net_on_kelp_or_seagrass_shrimp",
+			"title": "Caves and Oceans",
+			"topic": "Fishing nets",
+			"beside": "item:oceanic_delight:fishing_net",
+			"text": "item:oceanic_delight:fishing_net"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_creativedelight:kill_salmon_with_a_knife_for_a_chance_at",
+			"title": "Caves and Oceans",
+			"topic": "Knife drops",
+			"text": "$(li)Kill salmon with a knife for a chance at caviar; cut cod and salmon into slices on a cutting board"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_creativedelight:kill_an_elder_guardian_with_a_knife_to_get_a",
+			"title": "Caves and Oceans",
+			"topic": "Knife drops",
+			"text": "$(li)Kill an Elder Guardian with a knife to get a slab of its meat and its eye"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "|tip_on_creativedelight:kill_salmon_with_a_knife_for_a_chance_at,tip_on_creativedelight:kill_an_elder_guardian_with_a_knife_to_get_a",
+			"title": "Caves and Oceans",
+			"topic": "Knife drops",
+			"beside": "item:farmersdelight:iron_knife",
+			"text": "item:farmersdelight:iron_knife"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_loading_tips:cobblestone_forms_from_water_and_lava",
+			"title": "Caves and Oceans",
+			"topic": "Lava and water reactions",
+			"text": "$(li)Water and lava make cobblestone, or other stones when the lava touches certain blocks"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_loading_tips:lush_caves_are_filled_with_moss_glow_berries_and",
+			"title": "Caves and Oceans",
+			"topic": "Lush caves",
+			"text": "$(li)Lush Caves are filled with moss, glow berries, and spore blossoms"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_loading_tips:azalea_trees_mark_the_location_of_a_lush_cave",
+			"title": "Caves and Oceans",
+			"topic": "Lush caves",
+			"text": "$(li)Azalea trees mark the location of a Lush Cave below"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_loading_tips:mud_is_made_from_dirt_and_water",
+			"title": "Caves and Oceans",
+			"topic": "Mud and clay",
+			"text": "$(li)Use a water bottle on dirt to make mud; mud above pointed dripstone dries into clay"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_loading_tips:mud_is_made_from_dirt_and_water",
+			"title": "Caves and Oceans",
+			"topic": "Mud and clay",
+			"beside": "item:minecraft:mud",
+			"text": "item:minecraft:mud"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_loading_tips:obsidian_forms_when_water_hits_source_lava",
+			"title": "Caves and Oceans",
+			"topic": "Obsidian",
+			"text": "$(li)Obsidian forms when water hits source lava"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_loading_tips:obsidian_forms_when_water_hits_source_lava",
+			"title": "Caves and Oceans",
+			"topic": "Obsidian",
+			"beside": "item:minecraft:obsidian",
+			"text": "item:minecraft:obsidian"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_loading_tips:pointed_dripstone_fills_cauldrons",
+			"title": "Caves and Oceans",
+			"topic": "Pointed dripstone",
+			"text": "$(li)Water or lava above pointed dripstone slowly fills a cauldron below; water also grows it, and falling on a stalagmite hurts more"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_loading_tips:pointed_dripstone_can_be_used_to_create_infinite",
+			"title": "Caves and Oceans",
+			"topic": "Pointed dripstone",
+			"text": "$(li)Pointed dripstone over a cauldron can be used to create infinite lava or water"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "|tip_on_loading_tips:pointed_dripstone_fills_cauldrons,tip_on_loading_tips:pointed_dripstone_can_be_used_to_create_infinite",
+			"title": "Caves and Oceans",
+			"topic": "Pointed dripstone",
+			"beside": "item:minecraft:pointed_dripstone",
+			"text": "item:minecraft:pointed_dripstone"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_loading_tips:pufferfish_deal_poison_damage_if_you_touch_them",
+			"title": "Caves and Oceans",
+			"topic": "Pufferfish",
+			"text": "$(li)Pufferfish deal poison damage if you touch them"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_loading_tips:sculk_catalysts_create_sculk_blocks",
+			"title": "Caves and Oceans",
+			"topic": "Sculk catalysts",
+			"text": "$(li)Sculk catalysts spread sculk where mobs die nearby"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_loading_tips:sculk_catalysts_create_sculk_blocks",
+			"title": "Caves and Oceans",
+			"topic": "Sculk catalysts",
+			"beside": "item:minecraft:sculk_catalyst",
+			"text": "item:minecraft:sculk_catalyst"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_creativedelight:wild_sea_grapes_grow_on_the_floor_of_warm",
+			"title": "Caves and Oceans",
+			"topic": "Sea grapes",
+			"text": "$(li)Wild sea grapes grow on the floor of warm and lukewarm oceans"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_creativedelight:wild_sea_grapes_grow_on_the_floor_of_warm",
+			"title": "Caves and Oceans",
+			"topic": "Sea grapes",
+			"beside": "item:oceanic_delight:sea_grape",
+			"text": "item:oceanic_delight:sea_grape"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_creativedelight:wild_sea_grapes_grow_on_the_floor_of_warm",
+			"title": "Caves and Oceans",
+			"topic": "Sea grapes",
+			"beside": "item:oceanic_delight:wild_sea_grape",
+			"text": "item:oceanic_delight:wild_sea_grape"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_loading_tips:sea_pickles_provide_light_when_placed_underwater",
+			"title": "Caves and Oceans",
+			"topic": "Sea pickles",
+			"text": "$(li)Sea pickles provide light when placed underwater"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_loading_tips:sea_pickles_provide_light_when_placed_underwater",
+			"title": "Caves and Oceans",
+			"topic": "Sea pickles",
+			"beside": "item:minecraft:sea_pickle",
+			"text": "item:minecraft:sea_pickle"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_creativecompat:you_can_place_a_sponge_straight_onto_water",
+			"title": "Caves and Oceans",
+			"topic": "Sponges",
+			"text": "$(li)You can place a sponge straight onto water"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_loading_tips:sponge_blocks_soak_up_nearby_water",
+			"title": "Caves and Oceans",
+			"topic": "Sponges",
+			"text": "$(li)A sponge soaks up to 256 water blocks; dry a wet one in a furnace or by placing it in the Nether"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "|tip_on_creativecompat:you_can_place_a_sponge_straight_onto_water,tip_on_loading_tips:sponge_blocks_soak_up_nearby_water",
+			"title": "Caves and Oceans",
+			"topic": "Sponges",
+			"beside": "item:minecraft:sponge",
+			"text": "item:minecraft:sponge"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "|tip_on_creativecompat:you_can_place_a_sponge_straight_onto_water,tip_on_loading_tips:sponge_blocks_soak_up_nearby_water",
+			"title": "Caves and Oceans",
+			"topic": "Sponges",
+			"beside": "item:minecraft:wet_sponge",
+			"text": "item:minecraft:wet_sponge"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_creativedelight:guardians_drop_a_shell_you_can_cut_into",
+			"title": "Caves and Oceans",
+			"topic": "Squid and guardian butchering",
+			"text": "$(li)Guardians drop a shell you can cut into fillets; squid drop whole, and a cutting board turns them into calamari and ink"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_loading_tips:respiration_iii_lets_you_breathe_longer",
+			"title": "Caves and Oceans",
+			"topic": "Underwater enchantments",
+			"text": "$(li)Underwater, Respiration and turtle shells add breath, Aqua Affinity restores mining speed and Depth Strider speeds you up"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_loading_tips:respiration_iii_lets_you_breathe_longer",
+			"title": "Caves and Oceans",
+			"topic": "Underwater enchantments",
+			"beside": "enchantment:minecraft:respiration",
+			"text": "enchantment:minecraft:respiration"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_loading_tips:respiration_iii_lets_you_breathe_longer",
+			"title": "Caves and Oceans",
+			"topic": "Underwater enchantments",
+			"beside": "enchantment:minecraft:aqua_affinity",
+			"text": "enchantment:minecraft:aqua_affinity"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_loading_tips:respiration_iii_lets_you_breathe_longer",
+			"title": "Caves and Oceans",
+			"topic": "Underwater enchantments",
+			"beside": "enchantment:minecraft:depth_strider",
+			"text": "enchantment:minecraft:depth_strider"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_loading_tips:respiration_iii_lets_you_breathe_longer",
+			"title": "Caves and Oceans",
+			"topic": "Underwater enchantments",
+			"beside": "item:minecraft:turtle_helmet",
+			"text": "item:minecraft:turtle_helmet"
+		}
+	]
+}

@@ -12,8 +12,8 @@ OT-010,loading_tips:sprinting_makes_you_hungrier,Sprinting makes you hungrier
 OT-011,loading_tips:villagers_love_emeralds,"Villagers trade for emeralds, and every trade gives them experience toward better trades"
 OT-012,loading_tips:zombies_burn_in_sunlight,"Zombies, Skeletons and Phantoms burn in sunlight; a helmet, water or shade saves them, and Husks never burn"
 OT-013,loading_tips:creepers_are_afraid_of_cats,"Creepers run from cats and Ocelots, and Phantoms keep away from cats"
-OT-014,loading_tips:water_buckets_negate_fall_damage,"Land in water, powder snow, cobwebs or on a slime block to take no fall damage; hay bales and honey blocks cut it by 80%"
-OT-015,loading_tips:pigs_love_carrots,"Pigs breed with carrots, potatoes, beetroot or golden carrots, and have litters of 1 to 3 piglets"
+OT-014,loading_tips:water_buckets_negate_fall_damage,"Land in water, powder snow or on a slime block to take no fall damage; hay bales and honey blocks cut it by 80%, and a cobweb softens it"
+OT-015,loading_tips:pigs_love_carrots,"Pigs breed with carrots, potatoes or beetroot, and have litters of 1 to 3 piglets"
 OT-016,loading_tips:wolves_love_bones_to_tame_and_meat_to_heal,"Tame wolves with bones and heal them with any meat, rotten flesh included"
 OT-017,loading_tips:shear_sheep_for_more_wool,Shear sheep for wool: a killed sheep drops none
 OT-018,loading_tips:milk_removes_all_potion_effects,Milk removes all potion effects
@@ -62,7 +62,7 @@ OT-060,loading_tips:lingering_potions_create_effect_clouds,Lingering potions cre
 OT-061,loading_tips:splash_potions_affect_multiple_entities,Splash potions affect multiple entities
 OT-062,loading_tips:spectral_arrows_highlight_enemies,Spectral arrows highlight enemies
 OT-063,loading_tips:weakness_potions_help_cure_zombie_villagers,"Cure a Zombie Villager with a splash Potion of Weakness, then a golden apple"
-OT-064,loading_tips:cartography_tables_zoom_out_your_maps,"Cartography tables zoom out, copy and lock maps; a cauldron of water wipes one clean"
+OT-064,loading_tips:cartography_tables_zoom_out_your_maps,"Cartography tables zoom out, copy and lock maps; a cauldron of water washes the markers off one"
 OT-065,loading_tips:loom_tables_make_custom_banner_designs,Looms put patterns on banners; banner pattern items unlock the rare ones
 OT-066,loading_tips:fireballs_can_be_hit_back_at_ghasts,Fireballs can be hit back at Ghasts
 OT-067,loading_tips:magma_blocks_deal_damage_when_stepped_on,Magma blocks burn anything on them unless it crouches or wears Frost Walker boots; they also heat the air nearby and melt snow

@@ -1,0 +1,190 @@
+{
+	"name": "Monsters and Raids",
+	"icon": "minecraft:rotten_flesh",
+	"category": "creativecompat:beside_tooltips",
+	"sortnum": 8,
+	"read_by_default": true,
+	"flag": "|tip_on_loading_tips:zombies_burn_in_sunlight,tip_on_loading_tips:creepers_are_afraid_of_cats,tip_on_loading_tips:endermen_hate_water,tip_on_creativeflesh:flesh_mobs_take_triple_damage_from_fire,tip_on_creativecompat:put_a_creeper_skeleton_or_zombie_head_on_a,tip_on_creativecompat:kill_everything_a_monster_box_spawns_for_a,tip_on_loading_tips:phantoms_spawn_if_you_havent_slept_for_three,tip_on_loading_tips:ravagers_can_be_stunned_by_shields,tip_on_loading_tips:wool_blocks_dampen_vibrations_making_you,tip_on_loading_tips:silverfish_spawn_from_infested_blocks_and,tip_on_loading_tips:skeleton_horses_spawn_during_storms,tip_on_loading_tips:slimes_only_spawn_in_certain_chunks,tip_on_loading_tips:spiders_climb_walls_by_treating_block_sides_as,tip_on_loading_tips:vexes_are_summoned_by_evokers_and_can_fly,tip_on_loading_tips:vindicators_are_fast_and_dangerous,tip_on_loading_tips:vindicators_named_johnny_will_attack_every,tip_on_creativeflesh:dont_let_villagers_stand_on_flesh_in_the,tip_on_loading_tips:the_warden_is_completely_blind_but_has,tip_on_loading_tips:witches_use_potions_to_heal,tip_on_loading_tips:zombies_can_break_wooden_doors",
+	"pages": [
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_loading_tips:zombies_burn_in_sunlight",
+			"title": "Monsters and Raids",
+			"topic": "Burning in sunlight",
+			"text": "$(li)Zombies, Skeletons and Phantoms burn in sunlight; a helmet, water or shade saves them, and Husks never burn"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_loading_tips:creepers_are_afraid_of_cats",
+			"title": "Monsters and Raids",
+			"topic": "Cats",
+			"text": "$(li)Creepers run from cats and Ocelots, and Phantoms keep away from cats"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_loading_tips:endermen_hate_water",
+			"title": "Monsters and Raids",
+			"topic": "Endermen",
+			"text": "$(li)Endermen are hurt by water, anger when looked at, ignore you behind a carved pumpkin and never pick up blocks"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_creativeflesh:flesh_mobs_take_triple_damage_from_fire",
+			"title": "Monsters and Raids",
+			"topic": "Flesh mobs",
+			"text": "$(li)Flesh mobs take triple damage from fire, and Smite works on them"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_creativecompat:put_a_creeper_skeleton_or_zombie_head_on_a",
+			"title": "Monsters and Raids",
+			"topic": "Mob heads",
+			"text": "$(li)A Creeper, Skeleton or Zombie head on a fence keeps idle hostile mobs 5 blocks away, except raiders on patrol and bosses"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_creativecompat:put_a_creeper_skeleton_or_zombie_head_on_a",
+			"title": "Monsters and Raids",
+			"topic": "Mob heads",
+			"beside": "item:minecraft:zombie_head",
+			"text": "item:minecraft:zombie_head"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_creativecompat:put_a_creeper_skeleton_or_zombie_head_on_a",
+			"title": "Monsters and Raids",
+			"topic": "Mob heads",
+			"beside": "item:minecraft:skeleton_skull",
+			"text": "item:minecraft:skeleton_skull"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_creativecompat:put_a_creeper_skeleton_or_zombie_head_on_a",
+			"title": "Monsters and Raids",
+			"topic": "Mob heads",
+			"beside": "item:minecraft:creeper_head",
+			"text": "item:minecraft:creeper_head"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_creativecompat:kill_everything_a_monster_box_spawns_for_a",
+			"title": "Monsters and Raids",
+			"topic": "Monster boxes",
+			"text": "$(li)Kill everything a monster box spawns for a reward; it arms again after an hour, and breaks only while you hold [$(k:key.sneak)]"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_creativecompat:kill_everything_a_monster_box_spawns_for_a",
+			"title": "Monsters and Raids",
+			"topic": "Monster boxes",
+			"beside": "item:quark:monster_box",
+			"text": "item:quark:monster_box"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_loading_tips:phantoms_spawn_if_you_havent_slept_for_three",
+			"title": "Monsters and Raids",
+			"topic": "Phantoms",
+			"text": "$(li)Phantoms come after several nights in a row without sleep; wind chimes keep them away"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_loading_tips:ravagers_can_be_stunned_by_shields",
+			"title": "Monsters and Raids",
+			"topic": "Ravagers",
+			"text": "$(li)Blocking a Ravager's bite with a shield stuns it, and it roars to knock you back when it recovers"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_loading_tips:wool_blocks_dampen_vibrations_making_you",
+			"title": "Monsters and Raids",
+			"topic": "Sculk vibrations",
+			"text": "$(li)Wool and carpet hide vibrations from sculk, steps on them included, and a minecart over wool runs silently"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_loading_tips:silverfish_spawn_from_infested_blocks_and",
+			"title": "Monsters and Raids",
+			"topic": "Silverfish",
+			"text": "$(li)Silverfish come from spawners and from infested blocks, which look like stone but break fast"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_loading_tips:skeleton_horses_spawn_during_storms",
+			"title": "Monsters and Raids",
+			"topic": "Skeleton horses",
+			"text": "$(li)Skeleton horses spawn during storms"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_loading_tips:slimes_only_spawn_in_certain_chunks",
+			"title": "Monsters and Raids",
+			"topic": "Slime chunks",
+			"text": "$(li)Slimes spawn in swamps at night and in certain chunks below y 40"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_loading_tips:slimes_only_spawn_in_certain_chunks",
+			"title": "Monsters and Raids",
+			"topic": "Slime chunks",
+			"beside": "item:quark:slime_in_a_bucket",
+			"text": "item:quark:slime_in_a_bucket"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_loading_tips:spiders_climb_walls_by_treating_block_sides_as",
+			"title": "Monsters and Raids",
+			"topic": "Spiders",
+			"text": "$(li)Spiders climb walls by treating block sides as ladders"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_loading_tips:vexes_are_summoned_by_evokers_and_can_fly",
+			"title": "Monsters and Raids",
+			"topic": "Vexes",
+			"text": "$(li)Vexes are summoned by Evokers and can fly through walls"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_loading_tips:vindicators_are_fast_and_dangerous",
+			"title": "Monsters and Raids",
+			"topic": "Vindicators",
+			"text": "$(li)Vindicators are fast and dangerous"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_loading_tips:vindicators_named_johnny_will_attack_every",
+			"title": "Monsters and Raids",
+			"topic": "Vindicators",
+			"text": "$(li)Vindicators named 'Johnny' will attack every nearby mob"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_creativeflesh:dont_let_villagers_stand_on_flesh_in_the",
+			"title": "Monsters and Raids",
+			"topic": "Visceral heap",
+			"text": "$(li)Don't let villagers stand on flesh in the Visceral Heap: after 10 seconds they turn into flesh mobs"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_loading_tips:the_warden_is_completely_blind_but_has",
+			"title": "Monsters and Raids",
+			"topic": "Warden",
+			"text": "$(li)The blind Warden, summoned by sculk shriekers, hunts by sound; sneak to stay quiet and throw items to lure it away"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_loading_tips:witches_use_potions_to_heal",
+			"title": "Monsters and Raids",
+			"topic": "Witches",
+			"text": "$(li)Witches use potions to heal"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_loading_tips:zombies_can_break_wooden_doors",
+			"title": "Monsters and Raids",
+			"topic": "Zombie door breaking",
+			"text": "$(li)Zombies break wooden doors on Hard difficulty"
+		}
+	]
+}

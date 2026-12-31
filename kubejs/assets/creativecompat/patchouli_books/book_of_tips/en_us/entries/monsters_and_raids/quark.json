@@ -10,7 +10,7 @@
 			"type": "creativecompat:tip",
 			"flag": "tip_on_creativecompat:put_a_creeper_skeleton_or_zombie_head_on_a",
 			"title": "Quark",
-			"text": "$(li)Put a Creeper, Skeleton or Zombie head on a fence: hostile mobs keep 5 blocks away, except raiders on patrol and bosses"
+			"text": "$(li)A Creeper, Skeleton or Zombie head on a fence keeps idle hostile mobs 5 blocks away, except raiders on patrol and bosses"
 		},
 		{
 			"type": "creativecompat:tip",

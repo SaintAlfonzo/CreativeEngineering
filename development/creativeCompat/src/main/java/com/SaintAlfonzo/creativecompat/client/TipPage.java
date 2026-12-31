@@ -29,6 +29,10 @@ import java.util.List;
  * pages: as many whole tips as fit, each with its bullet, so none runs over a page break. The first tip of a page draws them
  * all; the others answer that they are locked, which leaves them out of {@link BookEntry#getPages()}.
  *
+ * <p>In the "Beside tooltips" chapter an item of the list may instead carry {@code beside}, {@code kind:id} of an item,
+ * effect or enchantment: its text is then that thing's tooltip or description as the game gives it now, under the
+ * feature's tips.
+ *
  * <p>The game decides this and not the generator, since the flags hide some tips and key names have any length. It is done
  * once per load of the book, at the first look at the entry's pages.
  */
@@ -41,6 +45,8 @@ public final class TipPage extends PageWithText {
 	// from the JSON, beside Patchouli's flag and text; the topic stands above the tips it covers, "" for none
 	String title = "";
 	String topic = "";
+	// "item:ns:path", "effect:ns:path" or "enchantment:ns:path"; "" for a tip
+	String beside = "";
 
 	private static transient TipPage lastBuilt;
 	private transient List<TipPage> tips;	// of the entry, all in one list
@@ -57,7 +63,7 @@ public final class TipPage extends PageWithText {
 		super.build(entry, builder, pageNum);
 		tips = lastBuilt != null && lastBuilt.entry == entry ? lastBuilt.tips : new ArrayList<>();
 		tips.add(this);
-		tip = text.asString();
+		tip = beside.isEmpty() ? text.asString() : TipBeside.text(beside);
 		lastBuilt = this;
 	}
 

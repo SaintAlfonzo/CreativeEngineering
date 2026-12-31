@@ -53,6 +53,8 @@ FAMILIES = [
 	('The End', 'minecraft:end_stone', None),
 ]
 BY_MOD = ('Tips by mod', 'minecraft:bookshelf')
+BESIDE = ('Beside tooltips', 'minecraft:spyglass')
+FEATURE_CSV = ROOT / 'feature_writeup/todo/leftovers_1_4_0/tip_features.csv'
 DISABLED = ('Disabled tips', 'minecraft:barrier')
 LANDING_BUTTONS = 20	# five rows of four; a sixth row runs off the page (GuiBookLanding.addCategoryButton)
 
@@ -157,11 +159,11 @@ def pages(tip, state, title, topic):
 
 
 def any_flag(all_pages):
-	flags = list(dict.fromkeys(p['flag'] for p in all_pages))
+	flags = list(dict.fromkeys(f for p in all_pages for f in p['flag'].lstrip('|').split(',')))
 	return flags[0] if len(flags) == 1 else '|' + ','.join(flags)
 
 
-def build(tips, families):
+def build(tips, families, things):
 	"""{path below en_us: json object}"""
 	out = {}
 
@@ -201,6 +203,23 @@ def build(tips, families):
 	category(BY_MOD[0], BY_MOD[0], BY_MOD[1], len(FAMILIES), 'Every tip again, one chapter per mod, sorted by topic.',
 			 by_source(sorted(tips, key=lambda tip: order_of[families[tip['id']]['family']]), 'on', source,
 					   lambda tip: heading[families[tip['id']]['family']]))
+	beside = []
+	for name, icon, short in FAMILIES:
+		features = {}
+		for tip in tips:
+			if families[tip['id']]['family'] == name:
+				feature = families[tip['id']].get('feature') or fail(f"{tip['id']}: no feature in {FAMILY_CSV.name}")
+				features.setdefault(feature, []).append(tip)
+		content = []
+		for feature, selected in sorted(features.items()):
+			topic = feature[0].upper() + feature[1:]
+			own = [p for tip in selected for p in pages(tip, 'on', heading[name], topic)]
+			flag = any_flag(own)
+			content += own + [{'type': f'{BOOK_NS}:tip', 'flag': flag, 'title': heading[name], 'topic': topic,
+							   'beside': ref, 'text': ref} for ref in things.get(feature, [])]
+		beside.append((heading[name], slug(name), icon, order_of[name], content))
+	category(BESIDE[0], BESIDE[0], BESIDE[1], len(FAMILIES) + 2,
+			 'The tips of each feature, with the tooltips and descriptions the game shows for its things.', beside)
 	category(DISABLED[0], DISABLED[0], DISABLED[1], len(FAMILIES) + 1,
 			 'Tips of features that are off in the configs, each with its switch.$(br2)To leave them out of the book, set '
 			 '$(o)[tip_book] showDisabled$() to false in creativecommon-client.toml.',
@@ -223,13 +242,14 @@ def shown(book, flags):
 			continue
 		if entry['category'] not in categories:
 			fail(f"{path} shows while its category does not: Patchouli would stop loading the book")
-		visible = [p for p in entry['pages'] if on(p['flag'])]
+		visible = [p for p in entry['pages'] if 'beside' not in p and on(p['flag'])]
 		if not visible:
 			fail(f'{path} shows without a page')
 		filled.add(entry['category'])
-		for flag in dict.fromkeys(p['flag'] for p in visible):
+		for flag in dict.fromkeys(f for p in visible for f in p['flag'].lstrip('|').split(',') if f in flags):
 			state, tid = re.fullmatch(r'tip_(on|off)_(.*)', flag).groups()
-			out.append((entry['category'].split(':')[1], tid, state))
+			if entry['category'] != f'{BOOK_NS}:{slug(BESIDE[0])}':
+				out.append((entry['category'].split(':')[1], tid, state))
 	if categories - filled:
 		fail(f'empty categories: {sorted(categories - filled)}')
 	return out
@@ -288,7 +308,16 @@ def main():
 	if unused:
 		print(f'note: {len(unused)} rows without a tip: ' + ', '.join(unused))
 
-	book = build(tips, families)
+	things, kinds = {}, ('item', 'effect', 'enchantment')
+	with open(FEATURE_CSV, encoding='utf-8', newline='') as fh:
+		for row in csv.DictReader(fh):
+			if row['kind'] not in kinds:
+				fail(f"{FEATURE_CSV.name}: unknown kind '{row['kind']}'")
+			things.setdefault(row['feature'], []).append(f"{row['kind']}:{row['id']}")
+	stray = sorted(set(things) - {families[t['id']].get('feature') for t in tips})
+	if stray:
+		fail(f"{FEATURE_CSV.name}: features without a tip: " + ', '.join(stray))
+	book = build(tips, families, things)
 	states = check_states(book, tips)
 	texts = {OUT / path: json.dumps(content, indent='\t', ensure_ascii=False) + '\n' for path, content in book.items()}
 	extra = sorted(set(OUT.rglob('*.json')) - set(texts))

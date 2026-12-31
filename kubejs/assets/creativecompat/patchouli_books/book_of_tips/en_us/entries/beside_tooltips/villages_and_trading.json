@@ -1,0 +1,104 @@
+{
+	"name": "Villages and Trading",
+	"icon": "minecraft:emerald",
+	"category": "creativecompat:beside_tooltips",
+	"sortnum": 9,
+	"read_by_default": true,
+	"flag": "|tip_on_loading_tips:bells_alert_villagers_to_raids,tip_on_creativecompat:a_village_that_loses_5_iron_golems_within_10,tip_on_loading_tips:iron_golems_spawn_in_villages_to_protect_against,tip_on_creativecompat:hold_two_matchmakers_rings_and_use_one_on_a,tip_on_creativedelight:fill_a_shipping_bin_with_crops_to_sell_them,tip_on_loading_tips:curing_a_zombie_villager_gives_you_massive_trade,tip_on_loading_tips:villagers_love_emeralds,tip_on_loading_tips:villagers_change_jobs_based_on_blocks,tip_on_loading_tips:wandering_traders_offer_exotic_items,tip_on_loading_tips:weakness_potions_help_cure_zombie_villagers",
+	"pages": [
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_loading_tips:bells_alert_villagers_to_raids",
+			"title": "Villages and Trading",
+			"topic": "Bells",
+			"text": "$(li)Ring a bell, by hand or with a projectile, to send villagers indoors and make nearby raiders glow"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_loading_tips:bells_alert_villagers_to_raids",
+			"title": "Villages and Trading",
+			"topic": "Bells",
+			"beside": "item:minecraft:bell",
+			"text": "item:minecraft:bell"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_creativecompat:a_village_that_loses_5_iron_golems_within_10",
+			"title": "Villages and Trading",
+			"topic": "Iron golems",
+			"text": "$(li)A village that loses 5 Iron Golems within 10 minutes summons no more for 20 minutes; golems you build don't count"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_loading_tips:iron_golems_spawn_in_villages_to_protect_against",
+			"title": "Villages and Trading",
+			"topic": "Iron golems",
+			"text": "$(li)Iron Golems guard villages; heal one with iron ingots, and armorers and smiths patch them up by day"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_creativecompat:hold_two_matchmakers_rings_and_use_one_on_a",
+			"title": "Villages and Trading",
+			"topic": "Matchmaker's ring",
+			"text": "$(li)Hold two matchmaker's rings and use one on a villager to marry it to another unmarried villager within 5 blocks"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_creativecompat:hold_two_matchmakers_rings_and_use_one_on_a",
+			"title": "Villages and Trading",
+			"topic": "Matchmaker's ring",
+			"beside": "item:mca:matchmakers_ring",
+			"text": "item:mca:matchmakers_ring"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_creativedelight:fill_a_shipping_bin_with_crops_to_sell_them",
+			"title": "Villages and Trading",
+			"topic": "Shipping bin",
+			"text": "$(li)Fill a shipping bin with crops to sell them for emeralds; a courier or a balloon picks up each full load"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_creativedelight:fill_a_shipping_bin_with_crops_to_sell_them",
+			"title": "Villages and Trading",
+			"topic": "Shipping bin",
+			"beside": "item:farmingforblockheads:shipping_bin",
+			"text": "item:farmingforblockheads:shipping_bin"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_loading_tips:curing_a_zombie_villager_gives_you_massive_trade",
+			"title": "Villages and Trading",
+			"topic": "Villager prices",
+			"text": "$(li)Hero of the Village, good gossip and curing a Zombie Villager lower prices; a cure's discount is lost if it turns again"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_loading_tips:villagers_love_emeralds",
+			"title": "Villages and Trading",
+			"topic": "Villager trading",
+			"text": "$(li)Villagers trade for emeralds, and every trade gives them experience toward better trades"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_loading_tips:villagers_change_jobs_based_on_blocks",
+			"title": "Villages and Trading",
+			"topic": "Villager workstations",
+			"text": "$(li)Villagers claim a free workstation, keep the job once you trade, and restock there up to twice a day"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_loading_tips:wandering_traders_offer_exotic_items",
+			"title": "Villages and Trading",
+			"topic": "Wandering traders",
+			"text": "$(li)Wandering Traders offer exotic items"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_loading_tips:weakness_potions_help_cure_zombie_villagers",
+			"title": "Villages and Trading",
+			"topic": "Zombie villager curing",
+			"text": "$(li)Cure a Zombie Villager with a splash Potion of Weakness, then a golden apple"
+		}
+	]
+}

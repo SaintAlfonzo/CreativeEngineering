@@ -22,7 +22,7 @@
 			"type": "creativecompat:tip",
 			"flag": "tip_on_loading_tips:cartography_tables_zoom_out_your_maps",
 			"title": "Vanilla",
-			"text": "$(li)Cartography tables zoom out, copy and lock maps; a cauldron of water wipes one clean"
+			"text": "$(li)Cartography tables zoom out, copy and lock maps; a cauldron of water washes the markers off one"
 		},
 		{
 			"type": "creativecompat:tip",

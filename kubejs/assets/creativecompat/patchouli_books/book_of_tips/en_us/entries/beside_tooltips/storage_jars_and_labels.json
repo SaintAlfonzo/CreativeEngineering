@@ -1,0 +1,235 @@
+{
+	"name": "Storage and Labels",
+	"icon": "minecraft:chest",
+	"category": "creativecompat:beside_tooltips",
+	"sortnum": 12,
+	"read_by_default": true,
+	"flag": "|tip_on_loading_tips:barrels_are_cheaper_than_chests,tip_on_creativedelight:a_basket_picks_up_items_dropped_in_front_of,tip_on_creativecompat:a_faucet_empties_the_cauldron_jar_tank_hive,tip_on_creativecompat:a_faucet_on_a_water_source_or_a_waterlogged,tip_on_creativelabels:labels_dont_block_the_container_they_sit,tip_on_creativelabels:sneak_and_right_click_a_placed_label_with,tip_on_creativedelight:up_to_four_mason_jars_of_the_same_kind_place,tip_on_creativecompat:wrap_items_in_a_present_with_a_note_only_the,tip_on_creativecompat:sacks_keep_their_contents_when_picked_up_but,tip_on_creativecompat:rename_a_key_to_set_its_code_then_lock_safes,tip_on_creativelabels:sticky_notes_keep_their_text_when_you_pick,tip_on_creativecompat:a_storage_crate_holds_640_items_of_any_kind,tip_on_creativecompat:mix_treats_of_one_family_in_a_jar_such_as,tip_on_creativecompat:jar_capacity,tip_on_creativedelight:a_wooden_bucket_needs_only_3_planks_and",
+	"pages": [
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_loading_tips:barrels_are_cheaper_than_chests",
+			"title": "Storage and Labels",
+			"topic": "Barrels",
+			"text": "$(li)Barrels cost less than chests and open with a block on top, but cannot join into a double chest"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_loading_tips:barrels_are_cheaper_than_chests",
+			"title": "Storage and Labels",
+			"topic": "Barrels",
+			"beside": "item:minecraft:barrel",
+			"text": "item:minecraft:barrel"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_creativedelight:a_basket_picks_up_items_dropped_in_front_of",
+			"title": "Storage and Labels",
+			"topic": "Baskets",
+			"text": "$(li)A basket picks up items dropped in front of its opening, even on its side"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_creativedelight:a_basket_picks_up_items_dropped_in_front_of",
+			"title": "Storage and Labels",
+			"topic": "Baskets",
+			"beside": "item:farmersdelight:basket",
+			"text": "item:farmersdelight:basket"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_creativecompat:a_faucet_empties_the_cauldron_jar_tank_hive",
+			"title": "Storage and Labels",
+			"topic": "Faucets",
+			"text": "$(li)A faucet empties the cauldron, jar, tank, hive or chest behind it into what is below; open it by hand or with redstone"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_creativecompat:a_faucet_on_a_water_source_or_a_waterlogged",
+			"title": "Storage and Labels",
+			"topic": "Faucets",
+			"text": "$(li)A faucet on a water source or a waterlogged block never runs dry"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "|tip_on_creativecompat:a_faucet_empties_the_cauldron_jar_tank_hive,tip_on_creativecompat:a_faucet_on_a_water_source_or_a_waterlogged",
+			"title": "Storage and Labels",
+			"topic": "Faucets",
+			"beside": "item:supplementaries:faucet",
+			"text": "item:supplementaries:faucet"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_creativelabels:labels_dont_block_the_container_they_sit",
+			"title": "Storage and Labels",
+			"topic": "Labels",
+			"text": "$(li)Labels don't block the container they sit on; right-click an item with a written sticky note to label it, an eraser removes it"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_creativelabels:sneak_and_right_click_a_placed_label_with",
+			"title": "Storage and Labels",
+			"topic": "Labels",
+			"text": "$(li)[$(k:key.sneak)] + right-click a placed label with an item to show it; glow ink makes the label glow"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "|tip_on_creativelabels:labels_dont_block_the_container_they_sit,tip_on_creativelabels:sneak_and_right_click_a_placed_label_with",
+			"title": "Storage and Labels",
+			"topic": "Labels",
+			"beside": "item:creativelabels:label",
+			"text": "item:creativelabels:label"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_creativedelight:up_to_four_mason_jars_of_the_same_kind_place",
+			"title": "Storage and Labels",
+			"topic": "Mason jars",
+			"text": "$(li)Up to four mason jars place in one block, of the same or different kinds"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_creativedelight:up_to_four_mason_jars_of_the_same_kind_place",
+			"title": "Storage and Labels",
+			"topic": "Mason jars",
+			"beside": "item:vintagedelight:empty_mason_jar",
+			"text": "item:vintagedelight:empty_mason_jar"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_creativecompat:wrap_items_in_a_present_with_a_note_only_the",
+			"title": "Storage and Labels",
+			"topic": "Presents",
+			"text": "$(li)Wrap items in a present with a note; only the named player can open it"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_creativecompat:wrap_items_in_a_present_with_a_note_only_the",
+			"title": "Storage and Labels",
+			"topic": "Presents",
+			"beside": "item:supplementaries:present_white",
+			"text": "item:supplementaries:present_white"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_creativecompat:wrap_items_in_a_present_with_a_note_only_the",
+			"title": "Storage and Labels",
+			"topic": "Presents",
+			"beside": "item:supplementaries:present",
+			"text": "item:supplementaries:present"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_creativecompat:sacks_keep_their_contents_when_picked_up_but",
+			"title": "Storage and Labels",
+			"topic": "Sacks",
+			"text": "$(li)Sacks keep their contents when picked up, but carrying more than three filled ones slows you down"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_creativecompat:sacks_keep_their_contents_when_picked_up_but",
+			"title": "Storage and Labels",
+			"topic": "Sacks",
+			"beside": "item:supplementaries:sack",
+			"text": "item:supplementaries:sack"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_creativecompat:rename_a_key_to_set_its_code_then_lock_safes",
+			"title": "Storage and Labels",
+			"topic": "Safes and keys",
+			"text": "$(li)Rename a key to set its code, then lock safes and netherite doors with it"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_creativecompat:rename_a_key_to_set_its_code_then_lock_safes",
+			"title": "Storage and Labels",
+			"topic": "Safes and keys",
+			"beside": "item:supplementaries:safe",
+			"text": "item:supplementaries:safe"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_creativecompat:rename_a_key_to_set_its_code_then_lock_safes",
+			"title": "Storage and Labels",
+			"topic": "Safes and keys",
+			"beside": "item:supplementaries:key",
+			"text": "item:supplementaries:key"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_creativecompat:rename_a_key_to_set_its_code_then_lock_safes",
+			"title": "Storage and Labels",
+			"topic": "Safes and keys",
+			"beside": "item:supplementaries:netherite_door",
+			"text": "item:supplementaries:netherite_door"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_creativelabels:sticky_notes_keep_their_text_when_you_pick",
+			"title": "Storage and Labels",
+			"topic": "Sticky notes",
+			"text": "$(li)Sticky notes keep their text when you pick them up, and a placed one remembers who put it up and when"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_creativelabels:sticky_notes_keep_their_text_when_you_pick",
+			"title": "Storage and Labels",
+			"topic": "Sticky notes",
+			"beside": "item:creativelabels:sticky_note",
+			"text": "item:creativelabels:sticky_note"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_creativecompat:a_storage_crate_holds_640_items_of_any_kind",
+			"title": "Storage and Labels",
+			"topic": "Storage crates",
+			"text": "$(li)A storage crate holds 640 items of any kind, whatever their stack size"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_creativecompat:a_storage_crate_holds_640_items_of_any_kind",
+			"title": "Storage and Labels",
+			"topic": "Storage crates",
+			"beside": "item:quark:crate",
+			"text": "item:quark:crate"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_creativecompat:mix_treats_of_one_family_in_a_jar_such_as",
+			"title": "Storage and Labels",
+			"topic": "Treat jars",
+			"text": "$(li)Mix treats of one family in a jar, such as cookies, candies or berries; the top one comes out first"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_creativecompat:jar_capacity",
+			"title": "Storage and Labels",
+			"topic": "Treat jars",
+			"text": "$(li)A jar holds 12 bottles of a fluid, 12 treats or 36 of a dust, and keeps them when you break it"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "|tip_on_creativecompat:mix_treats_of_one_family_in_a_jar_such_as,tip_on_creativecompat:jar_capacity",
+			"title": "Storage and Labels",
+			"topic": "Treat jars",
+			"beside": "item:supplementaries:jar",
+			"text": "item:supplementaries:jar"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_creativedelight:a_wooden_bucket_needs_only_3_planks_and",
+			"title": "Storage and Labels",
+			"topic": "Wooden buckets",
+			"text": "$(li)A wooden bucket needs only 3 planks and carries water, milk, honey and sap, but not lava"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_creativedelight:a_wooden_bucket_needs_only_3_planks_and",
+			"title": "Storage and Labels",
+			"topic": "Wooden buckets",
+			"beside": "item:creativedelight:wooden_bucket",
+			"text": "item:creativedelight:wooden_bucket"
+		}
+	]
+}

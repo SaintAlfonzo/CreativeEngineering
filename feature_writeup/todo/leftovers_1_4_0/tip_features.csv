@@ -1,0 +1,396 @@
+feature,kind,id
+greenhouse glass,item,minecraft:glass
+grapes,item,vinery:red_grape
+grapes,item,vinery:white_grape
+calendar,item,sereneseasons:calendar
+framed blocks,item,framedblocks:framed_cube
+framed blocks,item,framedblocks:framed_slab
+body temperature,item,cold_sweat:thermometer
+armor insulation,item,cold_sweat:sewing_table
+soul fire,item,minecraft:soul_torch
+soul fire,item,minecraft:soul_campfire
+waterskin,item,cold_sweat:filled_waterskin
+waterskin,item,cold_sweat:waterskin
+thermometer,item,cold_sweat:thermometer
+deep snow,item,minecraft:snow
+ice melting,item,minecraft:ice
+ice melting,item,minecraft:packed_ice
+ice melting,item,minecraft:blue_ice
+kegs,item,brewinandchewin:keg
+intoxication,effect,brewinandchewin:tipsy
+intoxication,effect,brewinandchewin:intoxication
+wine bottles and racks,item,vinery:wine_bottle
+wine bottles and racks,item,vinery:oak_wine_rack_small
+apple press,item,vinery:wine_press
+casks,item,vinery:fermentation_barrel
+grapevines,item,vinery:grapevine_stem
+grapevines,item,vinery:grapevine_lattice
+grapevines,item,vinery:red_grape_seeds
+grapevines,item,vinery:jungle_grape_seeds_red
+potion buckets,item,creativebrewing:potion_bucket
+potion buckets,item,creativebrewing:splash_potion_bucket
+potion buckets,item,creativebrewing:lingering_potion_bucket
+dread nog,item,brewinandchewin:dread_nog
+chorus wine,item,vinery:chorus_wine
+hops,item,hearthandharvest:hops
+frost immunity,effect,creativeatmosphere:frost_immunity
+silt pot,item,twigs:silt_pot
+flower boxes,item,supplementaries:flower_box
+vines,item,minecraft:vine
+invisible blocks,item,minecraft:barrier
+invisible blocks,item,minecraft:structure_void
+invisible blocks,item,minecraft:light
+poisonous potatoes,item,minecraft:poisonous_potato
+grass spreading,item,minecraft:grass_block
+grass spreading,item,minecraft:shears
+silk touch,enchantment,minecraft:silk_touch
+me kitchen station,item,appliedcooking:kitchen_station
+pancakes,item,supplementaries:pancake
+quivers,item,supplementaries:quiver
+beacons,item,minecraft:beacon
+beacons,item,quark:clear_shard
+beacons,item,quark:white_corundum
+ladders,item,minecraft:ladder
+sponges,item,minecraft:sponge
+sponges,item,minecraft:wet_sponge
+mud brick lattices,item,quark:mud_brick_lattice
+feather blocks,item,supplementaries:feather_block
+crying obsidian,item,minecraft:crying_obsidian
+mob heads,item,minecraft:zombie_head
+mob heads,item,minecraft:skeleton_skull
+mob heads,item,minecraft:creeper_head
+sleeping bags,item,comforts:sleeping_bag_white
+nature's compass,item,naturescompass:naturescompass
+pet beds,item,domesticationinnovation:pet_bed_white
+pet beds,item,creativecompat:large_pet_bed_white
+deed of ownership,item,domesticationinnovation:deed_of_ownership
+feather on a stick,item,domesticationinnovation:feather_on_a_stick
+undead horses,item,domesticationinnovation:rotten_apple
+undead horses,item,domesticationinnovation:sinister_carrot
+flutes,item,supplementaries:flute
+enchanting table power,item,minecraft:enchanting_table
+enchanting table power,item,minecraft:bookshelf
+enchanting table power,item,minecraft:end_crystal
+custom music discs,item,etched:etching_table
+custom music discs,item,etched:blank_music_disc
+custom music discs,item,etched:music_label
+album jukebox,item,etched:album_cover
+album jukebox,item,etched:album_jukebox
+boombox,item,etched:boombox
+tnt lighting,item,minecraft:tnt
+tnt lighting,item,minecraft:gunpowder
+waxing and scraping,item,minecraft:honeycomb
+waxing and scraping,item,immersive_weathering:steel_wool
+waxing and scraping,item,immersive_weathering:tallow
+matchmaker's ring,item,mca:matchmakers_ring
+slime chunks,item,quark:slime_in_a_bucket
+storage crates,item,quark:crate
+feeding trough,item,quark:feeding_trough
+pistons,item,minecraft:piston
+pistons,item,minecraft:sticky_piston
+pressure plates and buttons,item,quark:obsidian_pressure_plate
+pressure plates and buttons,item,minecraft:stone_button
+pressure plates and buttons,item,minecraft:oak_button
+ender watcher,item,quark:ender_watcher
+grates,item,quark:grate
+cog blocks,item,supplementaries:cog_block
+gold doors,item,supplementaries:gold_door
+gold doors,item,supplementaries:gold_trapdoor
+shulker boxes,item,minecraft:shulker_box
+shulker boxes,item,minecraft:shulker_shell
+presents,item,supplementaries:present_white
+presents,item,supplementaries:present
+sacks,item,supplementaries:sack
+safes and keys,item,supplementaries:safe
+safes and keys,item,supplementaries:key
+safes and keys,item,supplementaries:netherite_door
+faucets,item,supplementaries:faucet
+bellows,item,supplementaries:bellows
+soap,item,supplementaries:soap
+bamboo spikes,item,supplementaries:bamboo_spikes
+globes and altimeters,item,supplementaries:globe
+globes and altimeters,item,supplementaries:altimeter
+globes and altimeters,item,supplementaries:globe_sepia
+cages and jars for animals,item,supplementaries:cage
+cages and jars for animals,item,supplementaries:jar
+flint blocks,item,supplementaries:flint_block
+flint blocks,item,architects_palette:flint_block
+bombs,item,supplementaries:bomb
+bombs,item,supplementaries:bomb_blue
+trowel,item,quark:trowel
+warp stone,item,waystones:warp_stone
+monster boxes,item,quark:monster_box
+wayward lantern,item,domesticationinnovation:wayward_lantern
+banners,item,minecraft:white_banner
+treat jars,item,supplementaries:jar
+sugar cubes,item,supplementaries:sugar_cube
+food flavors,item,salt:salt
+canned food,item,canned_goods:canned_beef
+chopsticks,item,roll_delight:chopsticks
+fishing nets,item,oceanic_delight:fishing_net
+mason jars,item,vintagedelight:empty_mason_jar
+salt farming,item,vintagedelight:salt_dust
+salt farming,item,salt:salt
+frogspawn,item,minecraft:frogspawn
+frogspawn,item,minecraft:shears
+ghost peppers,item,vintagedelight:ghost_pepper
+ghost peppers,item,vintagedelight:ghost_pepper_seeds
+watering cans,item,hearthandharvest:watering_can
+knife drops,item,farmersdelight:iron_knife
+sea grapes,item,oceanic_delight:sea_grape
+sea grapes,item,oceanic_delight:wild_sea_grape
+truffles,item,fungidelight:truffle
+inky caps,item,fungidelight:inky_cap_mushroom
+farmland types,item,farmersdelight:rich_soil_farmland
+farmland types,item,farmersdelight:rich_soil
+baskets,item,farmersdelight:basket
+mixed seeds,item,vintagedelight:mixed_seeds
+strawberries,item,neapolitan:strawberries
+strawberries,item,neapolitan:white_strawberries
+grill,item,barbequesdelight:grill
+kitchen sink,item,cookingforblockheads:sink
+comfort,effect,farmersdelight:comfort
+gourd stems,item,minecraft:pumpkin_seeds
+gourd stems,item,minecraft:melon_seeds
+shipping bin,item,farmingforblockheads:shipping_bin
+rabbit trap,item,farmingforblockheads:rabbit_trap
+lunchbox,item,solapplepie:lunchbox
+lunchbox,item,solapplepie:golden_lunchbox
+lunchbox,item,creativedelight:netherite_lunchbox
+oven,item,cookingforblockheads:oven
+whale oil lamp,item,creativedelight:whale_oil_lamp
+whale oil lamp,item,creativedelight:whale_oil
+field sprinkler,item,hearthandharvest:sprinkler
+water trough,item,hearthandharvest:trough
+crows and scarecrows,item,minecraft:carved_pumpkin
+crows and scarecrows,item,minecraft:jack_o_lantern
+tree tapping,item,hearthandharvest:tree_tapper
+tilling enchantment,enchantment,hearthandharvest:tilling
+wooden buckets,item,creativedelight:wooden_bucket
+brain freeze,effect,creativedelight:brain_freeze
+seed pouches,item,quark:seed_pouch
+stomping basin,item,hearthandharvest:stomping_basin
+stomping basin,item,vinery:grapevine_pot
+sawmill,item,immersiveengineering:sawblade
+sawmill,item,immersiveengineering:sawmill
+wood pellets,item,immersiveengineering:dust_wood
+tough fabric,item,farmersdelight:canvas
+tough fabric,item,immersiveengineering:hemp_fabric
+mechanical crafters,item,create:mechanical_crafter
+netherite shards,item,create_crush_everything:netherite_shard
+chain blocks,item,minecraft:chain
+speaker block,item,supplementaries:speaker_block
+cinder flour,item,create:cinder_flour
+engineer's circuit table,item,immersiveengineering:circuit_table
+live wires,item,immersiveengineering:armor_faraday_feet
+live wires,item,immersiveengineering:armor_faraday_legs
+brass hands,item,create:brass_hand
+armor set bonuses,item,minecraft:diamond_chestplate
+armor set bonuses,item,minecraft:netherite_chestplate
+armor set bonuses,item,minecraft:golden_chestplate
+felsic gear,item,felsic_gear:felsic_ingot
+felsic gear,item,dragonloot:dragon_scale
+dragon armor,item,dragonloot:dragon_chestplate
+dragon horse armor,item,dragonloot:dragon_horse_armor
+dragon gear upgrading,item,dragonloot:dragon_scale
+dragon tools,item,dragonloot:dragon_sword
+dragon tools,item,dragonloot:dragon_axe
+dragon tools,item,dragonloot:dragon_shovel
+dragon tools,item,dragonloot:dragon_hoe
+dragon bow,item,dragonloot:dragon_bow
+echo tools,item,create_deep_dark:echo_sword
+echo tools,item,creativeequipment:echo_axe
+better shields,item,creativeequipment:copper_shield
+better shields,item,creativeequipment:echo_shield
+better shields,item,creativeequipment:felsic_shield
+better shields,item,creativeequipment:dragon_shield
+stepstool,item,creativeequipment:white_stepstool
+elytra air brake,item,creativeequipment:air_brake
+elytra crafting,item,minecraft:elytra
+utility arrows,item,nock_enough_arrows:torch_arrow
+utility arrows,item,supplementaries:rope_arrow
+utility arrows,item,nock_enough_arrows:seeker_arrow
+utility arrows,item,nock_enough_arrows:drill_arrow
+trader arrows,item,nock_enough_arrows:cupid_arrow
+message arrows,item,nock_enough_arrows:message_arrow
+dragon anvil,item,dragonloot:dragon_anvil
+copper gear poisoning,item,everythingcopper:copper_sword
+copper gear poisoning,item,everythingcopper:copper_chestplate
+bottled air,item,minecraft:glass_bottle
+dragon gear repair,item,dragonloot:dragon_pickaxe
+labels,item,creativelabels:label
+sticky notes,item,creativelabels:sticky_note
+trinket case,item,botania:bauble_box
+vine balls,item,botania:vine_ball
+color runes,item,quark:red_rune
+spectral rails,item,botania:ghost_rail
+dark fire,item,creativemagic:flint_and_terrasteel
+wrappist geodes,item,geode:wrappist_shard
+cameras,item,exposure:camera
+photo printing,item,exposure:chromatic_sheet
+photograph frames,item,exposure:photograph_frame
+gold tools,item,minecraft:golden_pickaxe
+beds,item,minecraft:red_bed
+glass,item,minecraft:glass
+shields,item,minecraft:shield
+fortune enchantment,enchantment,minecraft:fortune
+milk,item,minecraft:milk_bucket
+looting enchantment,enchantment,minecraft:looting
+soul speed enchantment,enchantment,minecraft:soul_speed
+scaffolding,item,minecraft:scaffolding
+composters,item,minecraft:composter
+barrels,item,minecraft:barrel
+smokers and blast furnaces,item,minecraft:smoker
+smokers and blast furnaces,item,minecraft:blast_furnace
+anvils,item,minecraft:anvil
+grindstones,item,minecraft:grindstone
+lecterns,item,minecraft:lectern
+stonecutter,item,minecraft:stonecutter
+hoppers,item,minecraft:hopper
+comparators,item,minecraft:comparator
+beehives,item,minecraft:beehive
+beehives,item,minecraft:bee_nest
+spyglass,item,minecraft:spyglass
+mud and clay,item,minecraft:mud
+mangroves,item,minecraft:mangrove_propagule
+sugar cane,item,minecraft:sugar_cane
+campfire cooking,item,minecraft:campfire
+bells,item,minecraft:bell
+durability enchantments,enchantment,minecraft:mending
+durability enchantments,enchantment,minecraft:unbreaking
+feather falling enchantment,enchantment,minecraft:feather_falling
+protection enchantments,enchantment,minecraft:protection
+protection enchantments,enchantment,minecraft:fire_protection
+protection enchantments,enchantment,minecraft:blast_protection
+protection enchantments,enchantment,minecraft:projectile_protection
+thorns enchantment,enchantment,minecraft:thorns
+underwater enchantments,enchantment,minecraft:respiration
+underwater enchantments,enchantment,minecraft:aqua_affinity
+underwater enchantments,enchantment,minecraft:depth_strider
+underwater enchantments,item,minecraft:turtle_helmet
+ender pearls,item,minecraft:ender_pearl
+chorus fruit,item,minecraft:chorus_fruit
+golden foods,item,minecraft:golden_apple
+golden foods,item,minecraft:golden_carrot
+speed effect,effect,minecraft:speed
+strength effect,effect,minecraft:strength
+haste effect,effect,minecraft:haste
+invisibility effect,effect,minecraft:invisibility
+night vision effect,effect,minecraft:night_vision
+fire immunity,effect,minecraft:fire_resistance
+fire immunity,item,minecraft:magma_cream
+water breathing effect,effect,minecraft:water_breathing
+lingering potions,item,minecraft:lingering_potion
+splash potions,item,minecraft:splash_potion
+spectral arrows,item,minecraft:spectral_arrow
+cartography table,item,minecraft:cartography_table
+loom,item,minecraft:loom
+magma blocks,item,minecraft:magma_block
+ice slipperiness,item,minecraft:blue_ice
+ice slipperiness,item,minecraft:packed_ice
+conduits,item,minecraft:conduit
+ender dragon fight,item,minecraft:end_crystal
+leads,item,minecraft:lead
+name tags,item,minecraft:name_tag
+riding mounts,item,minecraft:saddle
+riding mounts,item,minecraft:carrot_on_a_stick
+riding mounts,item,minecraft:warped_fungus_on_a_stick
+horse armor,item,minecraft:iron_horse_armor
+suspicious stew,item,minecraft:suspicious_stew
+furnace fuel,item,minecraft:lava_bucket
+furnace fuel,item,minecraft:coal_block
+furnace fuel,item,minecraft:dried_kelp_block
+iron doors,item,minecraft:iron_door
+iron doors,item,minecraft:iron_trapdoor
+fences,item,minecraft:oak_fence
+fences,item,minecraft:oak_fence_gate
+pointed dripstone,item,minecraft:pointed_dripstone
+powder snow,item,minecraft:powder_snow_bucket
+powder snow,item,minecraft:leather_boots
+compasses,item,minecraft:compass
+compasses,item,minecraft:lodestone
+clocks,item,minecraft:clock
+daylight detectors,item,minecraft:daylight_detector
+falling blocks,item,minecraft:sand
+falling blocks,item,minecraft:gravel
+falling blocks,item,minecraft:anvil
+concrete,item,minecraft:white_concrete_powder
+item frames,item,minecraft:item_frame
+item frames,item,quark:glass_item_frame
+poison cures,item,minecraft:honey_bottle
+poison cures,item,minecraft:milk_bucket
+poison cures,effect,minecraft:poison
+poison cures,effect,minecraft:wither
+big dripleaves,item,minecraft:big_dripleaf
+glow berries,item,minecraft:glow_berries
+sculk catalysts,item,minecraft:sculk_catalyst
+soul torches,item,minecraft:soul_torch
+nether gold,item,minecraft:nether_gold_ore
+nether gold,item,minecraft:gilded_blackstone
+nether vines,item,minecraft:twisting_vines
+nether vines,item,minecraft:weeping_vines
+obsidian,item,minecraft:obsidian
+armor stands,item,minecraft:armor_stand
+recovery compass,item,minecraft:recovery_compass
+recovery compass,item,minecraft:echo_shard
+swift sneak enchantment,enchantment,minecraft:swift_sneak
+glow ink,item,minecraft:glow_ink_sac
+glow ink,item,minecraft:ink_sac
+firework rockets,item,minecraft:firework_rocket
+firework rockets,item,minecraft:firework_star
+crossbow enchantments,enchantment,minecraft:multishot
+crossbow enchantments,enchantment,minecraft:piercing
+crossbow enchantments,enchantment,minecraft:quick_charge
+sweeping edge enchantment,enchantment,minecraft:sweeping
+sword damage enchantments,enchantment,minecraft:sharpness
+sword damage enchantments,enchantment,minecraft:smite
+sword damage enchantments,enchantment,minecraft:bane_of_arthropods
+impaling enchantment,enchantment,minecraft:impaling
+trident enchantments,enchantment,minecraft:loyalty
+trident enchantments,enchantment,minecraft:channeling
+trident enchantments,enchantment,minecraft:riptide
+bow enchantments,enchantment,minecraft:power
+bow enchantments,enchantment,minecraft:punch
+bow enchantments,enchantment,minecraft:flame
+bow enchantments,enchantment,minecraft:infinity
+tipped arrows,item,minecraft:tipped_arrow
+observers,item,minecraft:observer
+target blocks,item,minecraft:target
+note blocks,item,minecraft:note_block
+trapped chests,item,minecraft:trapped_chest
+repeaters,item,minecraft:repeater
+droppers and dispensers,item,minecraft:dropper
+droppers and dispensers,item,minecraft:dispenser
+rails,item,minecraft:powered_rail
+rails,item,minecraft:detector_rail
+rails,item,minecraft:activator_rail
+slime and honey blocks,item,minecraft:slime_block
+slime and honey blocks,item,minecraft:honey_block
+berry bushes,item,minecraft:sweet_berries
+totem of undying,item,minecraft:totem_of_undying
+slow falling effect,effect,minecraft:slow_falling
+slow falling effect,item,minecraft:phantom_membrane
+turtle scutes,item,minecraft:scute
+bubble columns,item,minecraft:soul_sand
+bubble columns,item,minecraft:magma_block
+dried kelp,item,minecraft:dried_kelp
+dried kelp,item,minecraft:kelp
+sea pickles,item,minecraft:sea_pickle
+coral,item,minecraft:tube_coral_fan
+bucketed water animals,item,minecraft:water_bucket
+lightning rods,item,minecraft:lightning_rod
+tinted glass,item,minecraft:tinted_glass
+budding amethyst,item,minecraft:budding_amethyst
+deepslate,item,minecraft:deepslate
+dragon's breath,item,minecraft:dragon_breath
+netherite,item,minecraft:netherite_ingot
+ancient debris,item,minecraft:ancient_debris
+ancient debris,item,minecraft:netherite_scrap
+ghast tears,item,minecraft:ghast_tear
+respawn anchors,item,minecraft:respawn_anchor
+blackstone,item,minecraft:blackstone
+frost walker enchantment,enchantment,minecraft:frost_walker
+food variety hearts,item,solapplepie:food_book
+food dictionary,item,solcarrot:food_book
+grindstone weapon repair,item,minecraft:grindstone
+dispenser equipping,item,minecraft:dispenser

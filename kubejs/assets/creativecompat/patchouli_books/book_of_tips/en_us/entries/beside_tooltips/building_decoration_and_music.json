@@ -1,0 +1,658 @@
+{
+	"name": "Building and Music",
+	"icon": "minecraft:bricks",
+	"category": "creativecompat:beside_tooltips",
+	"sortnum": 14,
+	"read_by_default": true,
+	"flag": "|tip_on_creativecompat:an_album_cover_holds_nine_discs_and_an_album,tip_on_loading_tips:armor_stands_can_hold_any_item,tip_on_creativecompat:banners_can_hang_under_blocks_and_from_rope,tip_on_creativecompat:corundum_clusters_bend_and_tint_beacon_beams,tip_on_creativecompat:a_boombox_plays_its_disc_while_you_carry_it,tip_on_exposure:right_click_a_camera_with_a_lens_film_or,tip_on_loading_tips:concrete_is_made_by_wetting_powder,tip_on_creativeengineering:weathered_and_oxidized_copper_cauldrons,tip_on_loading_tips:you_can_use_an_axe_to_scrape_oxidation_off,tip_on_creativeengineering:a_copper_coating_spray_waxes_copper_and_an,tip_on_creativecompat:light_crying_obsidian_for_a_soul_fire_that,tip_on_creativecompat:make_your_own_music_discs_at_the_etching,tip_on_creativecompat:right_click_a_belt_sail_seat_toolbox_fridge,tip_on_creativecompat:dye_item_frames_quivers_books_lunchboxes_and,tip_on_loading_tips:sand_falls_if_there_is_no_block_below,tip_on_loading_tips:fences_connect_to_most_solid_blocks,tip_on_creativecompat:flower_boxes_can_hang_on_walls,tip_on_creativeframes:tool_guide,tip_on_creativeframes:second_piece,tip_on_creativeframes:schematics_keep_the_block_inside,tip_on_creativecompat:right_click_a_globe_to_read_your_x_and_z,tip_on_loading_tips:glow_ink_sacs_make_sign_text_glow_in_the_dark,tip_on_loading_tips:item_frames_can_be_placed_on_floors,tip_on_loading_tips:trapdoors_can_be_used_as_ladders,tip_on_loading_tips:loom_tables_make_custom_banner_designs,tip_on_creativecompat:mud_brick_lattices_hold_water_without,tip_on_loading_tips:note_blocks_play_different_sounds_depending_on,tip_on_creativetips:note_block_more_instruments,tip_on_exposure:print_red_green_and_blue_layers_on_a,tip_on_exposure:photograph_frames_come_in_three_sizes_go,tip_on_loading_tips:scaffolding_is_great_for_building,tip_on_creativecompat:soap_washes_dye_wax_rust_and_oxidation_off,tip_on_creativecompat:blow_air_through_a_wet_sponge_next_to_soap,tip_on_loading_tips:soul_torches_give_off_low_light,tip_on_loading_tips:stonecutters_save_stairs_and_slabs,tip_on_loading_tips:tinted_glass_blocks_light_but_is_still,tip_on_creativecompat:a_trowel_places_a_random_block_from_your,tip_on_loading_tips:stairs_can_be_waterlogged,tip_on_creativecompat:honeycomb_and_tallow_wax_copper_iron_and,tip_on_creativedelight:a_whale_oil_lamp_burns_through_a_full_tank",
+	"pages": [
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_creativecompat:an_album_cover_holds_nine_discs_and_an_album",
+			"title": "Building and Music",
+			"topic": "Album jukebox",
+			"text": "$(li)An album cover holds nine discs, and an album jukebox plays them in order"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_creativecompat:an_album_cover_holds_nine_discs_and_an_album",
+			"title": "Building and Music",
+			"topic": "Album jukebox",
+			"beside": "item:etched:album_cover",
+			"text": "item:etched:album_cover"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_creativecompat:an_album_cover_holds_nine_discs_and_an_album",
+			"title": "Building and Music",
+			"topic": "Album jukebox",
+			"beside": "item:etched:album_jukebox",
+			"text": "item:etched:album_jukebox"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_loading_tips:armor_stands_can_hold_any_item",
+			"title": "Building and Music",
+			"topic": "Armor stands",
+			"text": "$(li)Armor stands have arms and can hold an item in each hand"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_loading_tips:armor_stands_can_hold_any_item",
+			"title": "Building and Music",
+			"topic": "Armor stands",
+			"beside": "item:minecraft:armor_stand",
+			"text": "item:minecraft:armor_stand"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_creativecompat:banners_can_hang_under_blocks_and_from_rope",
+			"title": "Building and Music",
+			"topic": "Banners",
+			"text": "$(li)Banners can hang under blocks and from rope"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_creativecompat:banners_can_hang_under_blocks_and_from_rope",
+			"title": "Building and Music",
+			"topic": "Banners",
+			"beside": "item:minecraft:white_banner",
+			"text": "item:minecraft:white_banner"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_creativecompat:corundum_clusters_bend_and_tint_beacon_beams",
+			"title": "Building and Music",
+			"topic": "Beacons",
+			"text": "$(li)Corundum clusters bend and tint beacon beams; tinted glass dims them"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_creativecompat:corundum_clusters_bend_and_tint_beacon_beams",
+			"title": "Building and Music",
+			"topic": "Beacons",
+			"beside": "item:minecraft:beacon",
+			"text": "item:minecraft:beacon"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_creativecompat:corundum_clusters_bend_and_tint_beacon_beams",
+			"title": "Building and Music",
+			"topic": "Beacons",
+			"beside": "item:quark:clear_shard",
+			"text": "item:quark:clear_shard"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_creativecompat:corundum_clusters_bend_and_tint_beacon_beams",
+			"title": "Building and Music",
+			"topic": "Beacons",
+			"beside": "item:quark:white_corundum",
+			"text": "item:quark:white_corundum"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_creativecompat:a_boombox_plays_its_disc_while_you_carry_it",
+			"title": "Building and Music",
+			"topic": "Boombox",
+			"text": "$(li)A boombox plays its disc while you carry it; others hear it only while you hold it, and [$(k:key.sneak)] + right-click pauses it"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_creativecompat:a_boombox_plays_its_disc_while_you_carry_it",
+			"title": "Building and Music",
+			"topic": "Boombox",
+			"beside": "item:etched:boombox",
+			"text": "item:etched:boombox"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_exposure:right_click_a_camera_with_a_lens_film_or",
+			"title": "Building and Music",
+			"topic": "Cameras",
+			"text": "$(li)Right-click a camera with a lens, film or filter to swap it in"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_exposure:right_click_a_camera_with_a_lens_film_or",
+			"title": "Building and Music",
+			"topic": "Cameras",
+			"beside": "item:exposure:camera",
+			"text": "item:exposure:camera"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_loading_tips:concrete_is_made_by_wetting_powder",
+			"title": "Building and Music",
+			"topic": "Concrete",
+			"text": "$(li)Concrete powder hardens into concrete when it touches water"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_loading_tips:concrete_is_made_by_wetting_powder",
+			"title": "Building and Music",
+			"topic": "Concrete",
+			"beside": "item:minecraft:white_concrete_powder",
+			"text": "item:minecraft:white_concrete_powder"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_creativeengineering:weathered_and_oxidized_copper_cauldrons",
+			"title": "Building and Music",
+			"topic": "Copper cauldrons",
+			"text": "$(li)Weathered and oxidized copper cauldrons leak water and hold less; wax one to stop it"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_loading_tips:you_can_use_an_axe_to_scrape_oxidation_off",
+			"title": "Building and Music",
+			"topic": "Copper oxidation",
+			"text": "$(li)Copper turns green over time; honeycomb wax stops it, and an axe scrapes off the wax or one stage of rust"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_creativeengineering:a_copper_coating_spray_waxes_copper_and_an",
+			"title": "Building and Music",
+			"topic": "Copper spray cans",
+			"text": "$(li)A copper coating spray waxes copper and an oxidizer spray ages it; hold one in your off hand to treat blocks as you place them"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_creativecompat:light_crying_obsidian_for_a_soul_fire_that",
+			"title": "Building and Music",
+			"topic": "Crying obsidian",
+			"text": "$(li)Light crying obsidian for a soul fire that never goes out"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_creativecompat:light_crying_obsidian_for_a_soul_fire_that",
+			"title": "Building and Music",
+			"topic": "Crying obsidian",
+			"beside": "item:minecraft:crying_obsidian",
+			"text": "item:minecraft:crying_obsidian"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_creativecompat:make_your_own_music_discs_at_the_etching",
+			"title": "Building and Music",
+			"topic": "Custom music discs",
+			"text": "$(li)Make your own music discs at the etching table from blank discs and music labels"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_creativecompat:make_your_own_music_discs_at_the_etching",
+			"title": "Building and Music",
+			"topic": "Custom music discs",
+			"beside": "item:etched:etching_table",
+			"text": "item:etched:etching_table"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_creativecompat:make_your_own_music_discs_at_the_etching",
+			"title": "Building and Music",
+			"topic": "Custom music discs",
+			"beside": "item:etched:blank_music_disc",
+			"text": "item:etched:blank_music_disc"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_creativecompat:make_your_own_music_discs_at_the_etching",
+			"title": "Building and Music",
+			"topic": "Custom music discs",
+			"beside": "item:etched:music_label",
+			"text": "item:etched:music_label"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_creativecompat:right_click_a_belt_sail_seat_toolbox_fridge",
+			"title": "Building and Music",
+			"topic": "Dyeing blocks",
+			"text": "$(li)Right-click blocks like a belt, sail, seat, toolbox, fridge, kitchen counter or smokestack with a dye to color it in place"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_creativecompat:dye_item_frames_quivers_books_lunchboxes_and",
+			"title": "Building and Music",
+			"topic": "Dyeing items",
+			"text": "$(li)Dye item frames, quivers, books, lunchboxes and goggles any color in the crafting grid, mixing dyes as for leather"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_loading_tips:sand_falls_if_there_is_no_block_below",
+			"title": "Building and Music",
+			"topic": "Falling blocks",
+			"text": "$(li)Sand, gravel and concrete powder fall with nothing below; a falling anvil or pointed dripstone hurts what it hits"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_loading_tips:sand_falls_if_there_is_no_block_below",
+			"title": "Building and Music",
+			"topic": "Falling blocks",
+			"beside": "item:minecraft:sand",
+			"text": "item:minecraft:sand"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_loading_tips:sand_falls_if_there_is_no_block_below",
+			"title": "Building and Music",
+			"topic": "Falling blocks",
+			"beside": "item:minecraft:gravel",
+			"text": "item:minecraft:gravel"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_loading_tips:sand_falls_if_there_is_no_block_below",
+			"title": "Building and Music",
+			"topic": "Falling blocks",
+			"beside": "item:minecraft:anvil",
+			"text": "item:minecraft:anvil"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_loading_tips:fences_connect_to_most_solid_blocks",
+			"title": "Building and Music",
+			"topic": "Fences",
+			"text": "$(li)Fences connect to solid blocks and are too high to jump, and fence gates in them open either way"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_loading_tips:fences_connect_to_most_solid_blocks",
+			"title": "Building and Music",
+			"topic": "Fences",
+			"beside": "item:minecraft:oak_fence",
+			"text": "item:minecraft:oak_fence"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_loading_tips:fences_connect_to_most_solid_blocks",
+			"title": "Building and Music",
+			"topic": "Fences",
+			"beside": "item:minecraft:oak_fence_gate",
+			"text": "item:minecraft:oak_fence_gate"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_creativecompat:flower_boxes_can_hang_on_walls",
+			"title": "Building and Music",
+			"topic": "Flower boxes",
+			"text": "$(li)Flower boxes can hang on walls"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_creativecompat:flower_boxes_can_hang_on_walls",
+			"title": "Building and Music",
+			"topic": "Flower boxes",
+			"beside": "item:supplementaries:flower_box",
+			"text": "item:supplementaries:flower_box"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_creativeframes:tool_guide",
+			"title": "Building and Music",
+			"topic": "Framed blocks",
+			"text": "$(li)Framed blocks: the Create wrench turns them, the Engineer's Hammer empties them, the Engineer's Screwdriver turns the texture"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_creativeframes:second_piece",
+			"title": "Building and Music",
+			"topic": "Framed blocks",
+			"text": "$(li)Place a second framed slab, step or slope into the free part of the first to keep two different blocks in one space"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_creativeframes:schematics_keep_the_block_inside",
+			"title": "Building and Music",
+			"topic": "Framed blocks",
+			"text": "$(li)Create schematics keep the block inside framed blocks and list it with the materials"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "|tip_on_creativeframes:tool_guide,tip_on_creativeframes:second_piece,tip_on_creativeframes:schematics_keep_the_block_inside",
+			"title": "Building and Music",
+			"topic": "Framed blocks",
+			"beside": "item:framedblocks:framed_cube",
+			"text": "item:framedblocks:framed_cube"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "|tip_on_creativeframes:tool_guide,tip_on_creativeframes:second_piece,tip_on_creativeframes:schematics_keep_the_block_inside",
+			"title": "Building and Music",
+			"topic": "Framed blocks",
+			"beside": "item:framedblocks:framed_slab",
+			"text": "item:framedblocks:framed_slab"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_creativecompat:right_click_a_globe_to_read_your_x_and_z",
+			"title": "Building and Music",
+			"topic": "Globes and altimeters",
+			"text": "$(li)Right-click a globe to read your X and Z coordinates, and an altimeter to read your height"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_creativecompat:right_click_a_globe_to_read_your_x_and_z",
+			"title": "Building and Music",
+			"topic": "Globes and altimeters",
+			"beside": "item:supplementaries:globe",
+			"text": "item:supplementaries:globe"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_creativecompat:right_click_a_globe_to_read_your_x_and_z",
+			"title": "Building and Music",
+			"topic": "Globes and altimeters",
+			"beside": "item:supplementaries:altimeter",
+			"text": "item:supplementaries:altimeter"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_creativecompat:right_click_a_globe_to_read_your_x_and_z",
+			"title": "Building and Music",
+			"topic": "Globes and altimeters",
+			"beside": "item:supplementaries:globe_sepia",
+			"text": "item:supplementaries:globe_sepia"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_loading_tips:glow_ink_sacs_make_sign_text_glow_in_the_dark",
+			"title": "Building and Music",
+			"topic": "Glow ink",
+			"text": "$(li)Glow ink sacs from Glow Squids make sign text glow and craft glowing wool and carpet; an ink sac clears sign glow"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_loading_tips:glow_ink_sacs_make_sign_text_glow_in_the_dark",
+			"title": "Building and Music",
+			"topic": "Glow ink",
+			"beside": "item:minecraft:glow_ink_sac",
+			"text": "item:minecraft:glow_ink_sac"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_loading_tips:glow_ink_sacs_make_sign_text_glow_in_the_dark",
+			"title": "Building and Music",
+			"topic": "Glow ink",
+			"beside": "item:minecraft:ink_sac",
+			"text": "item:minecraft:ink_sac"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_loading_tips:item_frames_can_be_placed_on_floors",
+			"title": "Building and Music",
+			"topic": "Item frames",
+			"text": "$(li)Item frames go on any face, floors and ceilings included; a glass item frame hides its frame"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_loading_tips:item_frames_can_be_placed_on_floors",
+			"title": "Building and Music",
+			"topic": "Item frames",
+			"beside": "item:minecraft:item_frame",
+			"text": "item:minecraft:item_frame"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_loading_tips:item_frames_can_be_placed_on_floors",
+			"title": "Building and Music",
+			"topic": "Item frames",
+			"beside": "item:quark:glass_item_frame",
+			"text": "item:quark:glass_item_frame"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_loading_tips:trapdoors_can_be_used_as_ladders",
+			"title": "Building and Music",
+			"topic": "Ladders",
+			"text": "$(li)An open trapdoor above a ladder can be climbed like one"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_loading_tips:trapdoors_can_be_used_as_ladders",
+			"title": "Building and Music",
+			"topic": "Ladders",
+			"beside": "item:minecraft:ladder",
+			"text": "item:minecraft:ladder"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_loading_tips:loom_tables_make_custom_banner_designs",
+			"title": "Building and Music",
+			"topic": "Loom",
+			"text": "$(li)Looms put patterns on banners; banner pattern items unlock the rare ones"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_loading_tips:loom_tables_make_custom_banner_designs",
+			"title": "Building and Music",
+			"topic": "Loom",
+			"beside": "item:minecraft:loom",
+			"text": "item:minecraft:loom"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_creativecompat:mud_brick_lattices_hold_water_without",
+			"title": "Building and Music",
+			"topic": "Mud brick lattices",
+			"text": "$(li)Mud brick lattices hold water without spilling it"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_creativecompat:mud_brick_lattices_hold_water_without",
+			"title": "Building and Music",
+			"topic": "Mud brick lattices",
+			"beside": "item:quark:mud_brick_lattice",
+			"text": "item:quark:mud_brick_lattice"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_loading_tips:note_blocks_play_different_sounds_depending_on",
+			"title": "Building and Music",
+			"topic": "Note blocks",
+			"text": "$(li)Note blocks take their sound from the block below: stone drum, sand snare, glass click, wood bass, wool guitar, clay flute, gold bell"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_creativetips:note_block_more_instruments",
+			"title": "Building and Music",
+			"topic": "Note blocks",
+			"text": "$(li)Under a note block, packed ice chimes, bone plays xylophone, soul sand a cowbell, pumpkin a didgeridoo and hay a banjo"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "|tip_on_loading_tips:note_blocks_play_different_sounds_depending_on,tip_on_creativetips:note_block_more_instruments",
+			"title": "Building and Music",
+			"topic": "Note blocks",
+			"beside": "item:minecraft:note_block",
+			"text": "item:minecraft:note_block"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_exposure:print_red_green_and_blue_layers_on_a",
+			"title": "Building and Music",
+			"topic": "Photo printing",
+			"text": "$(li)Print red, green and blue layers on a chromatic sheet for a full-color photo; retro films and filters give Game Boy or NES looks"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_exposure:print_red_green_and_blue_layers_on_a",
+			"title": "Building and Music",
+			"topic": "Photo printing",
+			"beside": "item:exposure:chromatic_sheet",
+			"text": "item:exposure:chromatic_sheet"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_exposure:photograph_frames_come_in_three_sizes_go",
+			"title": "Building and Music",
+			"topic": "Photograph frames",
+			"text": "$(li)Photograph frames come in three sizes, go on floors and ceilings, and glow with a glow ink sac"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_exposure:photograph_frames_come_in_three_sizes_go",
+			"title": "Building and Music",
+			"topic": "Photograph frames",
+			"beside": "item:exposure:photograph_frame",
+			"text": "item:exposure:photograph_frame"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_loading_tips:scaffolding_is_great_for_building",
+			"title": "Building and Music",
+			"topic": "Scaffolding",
+			"text": "$(li)Scaffolding can be climbed, reaches 6 blocks out from a support, and breaks all at once from the bottom"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_loading_tips:scaffolding_is_great_for_building",
+			"title": "Building and Music",
+			"topic": "Scaffolding",
+			"beside": "item:minecraft:scaffolding",
+			"text": "item:minecraft:scaffolding"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_creativecompat:soap_washes_dye_wax_rust_and_oxidation_off",
+			"title": "Building and Music",
+			"topic": "Soap",
+			"text": "$(li)Soap washes dye, wax, rust and oxidation off blocks, and dye off sheep, dog collars and items"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_creativecompat:blow_air_through_a_wet_sponge_next_to_soap",
+			"title": "Building and Music",
+			"topic": "Soap",
+			"text": "$(li)Blow air through a wet sponge next to soap with a bellows or fan to wash dye off items and blocks"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "|tip_on_creativecompat:soap_washes_dye_wax_rust_and_oxidation_off,tip_on_creativecompat:blow_air_through_a_wet_sponge_next_to_soap",
+			"title": "Building and Music",
+			"topic": "Soap",
+			"beside": "item:supplementaries:soap",
+			"text": "item:supplementaries:soap"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_loading_tips:soul_torches_give_off_low_light",
+			"title": "Building and Music",
+			"topic": "Soul torches",
+			"text": "$(li)Soul torches give less light than torches but do not melt snow or ice"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_loading_tips:soul_torches_give_off_low_light",
+			"title": "Building and Music",
+			"topic": "Soul torches",
+			"beside": "item:minecraft:soul_torch",
+			"text": "item:minecraft:soul_torch"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_loading_tips:stonecutters_save_stairs_and_slabs",
+			"title": "Building and Music",
+			"topic": "Stonecutter",
+			"text": "$(li)A stonecutter turns one block into stairs, walls or two slabs with no waste"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_loading_tips:stonecutters_save_stairs_and_slabs",
+			"title": "Building and Music",
+			"topic": "Stonecutter",
+			"beside": "item:minecraft:stonecutter",
+			"text": "item:minecraft:stonecutter"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_loading_tips:tinted_glass_blocks_light_but_is_still",
+			"title": "Building and Music",
+			"topic": "Tinted glass",
+			"text": "$(li)Tinted glass blocks light but still counts as transparent"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_loading_tips:tinted_glass_blocks_light_but_is_still",
+			"title": "Building and Music",
+			"topic": "Tinted glass",
+			"beside": "item:minecraft:tinted_glass",
+			"text": "item:minecraft:tinted_glass"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_creativecompat:a_trowel_places_a_random_block_from_your",
+			"title": "Building and Music",
+			"topic": "Trowel",
+			"text": "$(li)A trowel places a random block from your hotbar, good for blending floors, walls and paths"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_creativecompat:a_trowel_places_a_random_block_from_your",
+			"title": "Building and Music",
+			"topic": "Trowel",
+			"beside": "item:quark:trowel",
+			"text": "item:quark:trowel"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_loading_tips:stairs_can_be_waterlogged",
+			"title": "Building and Music",
+			"topic": "Waterlogging",
+			"text": "$(li)Stairs, slabs, fences, walls, panes and many other partial blocks can hold water"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_creativecompat:honeycomb_and_tallow_wax_copper_iron_and",
+			"title": "Building and Music",
+			"topic": "Waxing and scraping",
+			"text": "$(li)Honeycomb and tallow wax copper, iron and glass; steel wool scrubs rust, oxidation and wax off metal"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_creativecompat:honeycomb_and_tallow_wax_copper_iron_and",
+			"title": "Building and Music",
+			"topic": "Waxing and scraping",
+			"beside": "item:minecraft:honeycomb",
+			"text": "item:minecraft:honeycomb"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_creativecompat:honeycomb_and_tallow_wax_copper_iron_and",
+			"title": "Building and Music",
+			"topic": "Waxing and scraping",
+			"beside": "item:immersive_weathering:steel_wool",
+			"text": "item:immersive_weathering:steel_wool"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_creativecompat:honeycomb_and_tallow_wax_copper_iron_and",
+			"title": "Building and Music",
+			"topic": "Waxing and scraping",
+			"beside": "item:immersive_weathering:tallow",
+			"text": "item:immersive_weathering:tallow"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_creativedelight:a_whale_oil_lamp_burns_through_a_full_tank",
+			"title": "Building and Music",
+			"topic": "Whale oil lamp",
+			"text": "$(li)A whale oil lamp burns through a full tank in 20 minutes, so refill it with a bottle of whale oil"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_creativedelight:a_whale_oil_lamp_burns_through_a_full_tank",
+			"title": "Building and Music",
+			"topic": "Whale oil lamp",
+			"beside": "item:creativedelight:whale_oil_lamp",
+			"text": "item:creativedelight:whale_oil_lamp"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_creativedelight:a_whale_oil_lamp_burns_through_a_full_tank",
+			"title": "Building and Music",
+			"topic": "Whale oil lamp",
+			"beside": "item:creativedelight:whale_oil",
+			"text": "item:creativedelight:whale_oil"
+		}
+	]
+}

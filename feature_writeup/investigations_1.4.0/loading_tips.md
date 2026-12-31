@@ -76,7 +76,7 @@ Edited:
 | `CT-120` | Shear a grass block to stop it spreading or turning to dirt; bone meal it to undo | Shear a grass block to stop it spreading or turning to dirt; bone meal undoes it, but not on lush grass or grass slabs | corrected |
 | `CT-140` | A quiver holds up to 7 kinds of arrow; hold its key and scroll to choose one | A quiver holds up to 9 kinds of arrow; hold [R] and scroll to choose one | corrected |
 | `CT-149` | Land on a hay bale to take less fall damage; a feather block cancels it | Land on a feather block to take no fall damage | corrected |
-| `CT-151` | Put a mob head on a fence to make a skull pike that scares hostile mobs. Wither skulls are too common to scare mobs | Put a Creeper, Skeleton or Zombie head on a fence: hostile mobs keep 5 blocks away, except raiders on patrol and bosses | corrected |
+| `CT-151` | Put a mob head on a fence to make a skull pike that scares hostile mobs. Wither skulls are too common to scare mobs | A Creeper, Skeleton or Zombie head on a fence keeps idle hostile mobs 5 blocks away, except raiders on patrol and bosses | corrected |
 | `CT-159` | Give your pet a bed: if it dies, it respawns there | Give your pet a pet bed: if it dies, it comes back there the next morning | corrected |
 | `CT-167` | Book piles boost enchanting: four books, or three enchanted books, count as one bookshelf | Piles of books near an enchanting table count: four books, or three enchanted books, are worth one bookshelf | true |
 | `CT-168` | An end crystal on a pedestal near an enchanting table adds 3 enchanting power | An end crystal on a pedestal where a bookshelf would stand gives an enchanting table 3 bookshelves of power | true |
@@ -268,8 +268,8 @@ Kept:
 
 New:
 
-- `CT-211`: Biome, season, weather, height, water and nearby heat affect your body temperature; too hot or too cold slows and then hurts you
-- `CT-212`: You can't sleep while hot, burning, cold or freezing; warm up or cool down first
+- `CT-211`: Biome, season, weather, height, water and heat sources change your temperature; extremes hurt you, and cold also slows you
+- `CT-212`: You can't sleep while burning or freezing; warm up or cool down first
 - `CT-213`: Sew insulation into armor at a sewing table: 2 pieces, 4 for a chestplate; put the armor back in to take it out again
 - `CT-214`: A closed room keeps out weather and night chill, and a campfire or furnace heats it; leaves and gaps don't close a room, doors do
 - `CT-215`: Soul fire, soul torches and soul campfires burn strangely; they cool you down in hot places and warm you in cold ones
@@ -288,7 +288,7 @@ Edited:
 
 | Id | Draft | New text | Draft was |
 |---|---|---|---|
-| `CT-041` | A seed's tooltip names its fertile season: crops grow faster in season and slower out of it | A seed's tooltip names its fertile season; crops grow faster in season and slower out of it, and bone meal always works | true |
+| `CT-041` | A seed's tooltip names its fertile season: crops grow faster in season and slower out of it | A seed's tooltip names its fertile season; crops grow faster in season and slower out of it, and bone meal works above Y 48 | true |
 | `CT-042` | Glass anywhere in the 16 blocks above a crop makes a greenhouse: no offseason slowdown, but no fertile boost | Glass within 16 blocks above a crop stops its out-of-season slowdown, but also its in-season boost; cover every crop | true |
 | `CT-044` | Cave crops grow best below y 0; Nether and End crops have their own rules | Cave crops grow best below y 0 and slowly above y 64; Nether and End crops grow best in their own dimension and slowly elsewhere | corrected |
 | `CT-045` | Hover over a calendar to see the date, the next season and how many days until it arrives | Hover over a calendar to see the date, the next season and the days until it arrives; hold it to keep the date on screen | true |
@@ -500,8 +500,8 @@ Loading Tips tips that are still unchanged. Edit a line in place or note the num
 - `OT-011`: Villagers trade for emeralds, and every trade gives them experience toward better trades
 - `OT-012`: Zombies, Skeletons and Phantoms burn in sunlight; a helmet, water or shade saves them, and Husks never burn
 - `OT-013`: Creepers run from cats and Ocelots, and Phantoms keep away from cats
-- `OT-014`: Land in water, powder snow, cobwebs or on a slime block to take no fall damage; hay bales and honey blocks cut it by 80%
-- `OT-015`: Pigs breed with carrots, potatoes, beetroot or golden carrots, and have litters of 1 to 3 piglets
+- `OT-014`: Land in water, powder snow or on a slime block to take no fall damage; hay bales and honey blocks cut it by 80%, and a cobweb softens it
+- `OT-015`: Pigs breed with carrots, potatoes or beetroot, and have litters of 1 to 3 piglets
 - `OT-016`: Tame wolves with bones and heal them with any meat, rotten flesh included
 - `OT-017`: Shear sheep for wool: a killed sheep drops none
 - `OT-018`: Milk removes all potion effects
@@ -550,7 +550,7 @@ Loading Tips tips that are still unchanged. Edit a line in place or note the num
 - `OT-061`: Splash potions affect multiple entities
 - `OT-062`: Spectral arrows highlight enemies
 - `OT-063`: Cure a Zombie Villager with a splash Potion of Weakness, then a golden apple
-- `OT-064`: Cartography tables zoom out, copy and lock maps; a cauldron of water wipes one clean
+- `OT-064`: Cartography tables zoom out, copy and lock maps; a cauldron of water washes the markers off one
 - `OT-065`: Looms put patterns on banners; banner pattern items unlock the rare ones
 - `OT-066`: Fireballs can be hit back at Ghasts
 - `OT-067`: Magma blocks burn anything on them unless it crouches or wears Frost Walker boots; they also heat the air nearby and melt snow
@@ -823,7 +823,7 @@ Tips that ship today ([loading_tips_list.md](../loading_tips_list.md)):
 
 | Shipped tip | Pack | Fix |
 |---|---|---|
-| Pigs "have litters of 2 to 3 piglets" | 1 to 3 | Pigs breed with carrots, potatoes, beetroot or golden carrots, and have litters of 1 to 3 piglets |
+| Pigs "have litters of 2 to 3 piglets" | 1 to 3 | Pigs breed with carrots, potatoes or beetroot, and have litters of 1 to 3 piglets |
 | "Cactus blocks destroy items" | Cactus does not harm dropped items | remove |
 | "Ice melts near bright light, but packed and blue ice never do" | Packed ice melts near lava and magma and by salt; blue ice when lava touches it | Ice melts near bright light, packed ice near lava or magma, and blue ice only where lava touches it |
 | Campfire tip: only coal and charcoal blocks keep it lit in rain | More fuels with B68 | CT-075 replaces the rain half |

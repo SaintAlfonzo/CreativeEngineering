@@ -1,0 +1,323 @@
+{
+	"name": "Travel and Maps",
+	"icon": "minecraft:filled_map",
+	"category": "creativecompat:beside_tooltips",
+	"sortnum": 1,
+	"read_by_default": true,
+	"flag": "|tip_on_creativeatmosphere:there_is_no_air_above_the_nether_roof,tip_on_loading_tips:pillager_outposts_hold_trapped_allays,tip_on_creativeatmosphere:hard_smooth_ground_is_faster_to_walk_on,tip_on_loading_tips:cartography_tables_zoom_out_your_maps,tip_on_creativeloot:look_for_old_skeletons_on_cave_floors_and,tip_on_loading_tips:clocks_show_the_time_of_day_but_dont_work_in_the,tip_on_loading_tips:compasses_point_to_world_spawn,tip_on_loading_tips:lodestones_allow_compasses_to_point_to_a,tip_on_creativeequipment:use_an_air_brake_to_slow_down_while,tip_on_creativeequipment:craft_an_elytra_with_dyes_or_a_banner_to,tip_on_loading_tips:ender_pearls_teleport_you_instantly,tip_on_creativeworldgen:fall_into_the_void_and_you_drop_back_out,tip_on_creativeatmosphere:framed_and_copycat_blocks_walk_like_the,tip_on_loading_tips:frost_walker_boots_let_you_walk_on_water_and,tip_on_creativecompat:sneak_in_front_of_a_hollow_log_to_crawl,tip_on_loading_tips:blue_ice_is_the_slipperiest_block,tip_on_creativecompat:right_click_a_ladder_with_another_ladder_to,tip_on_creativecompat:a_natures_compass_guides_you_to_any_biome,tip_on_loading_tips:the_recovery_compass_points_to_where_you_last,tip_on_loading_tips:spyglasses_zoom_in_on_the_horizon,tip_on_creativeequipment:wear_a_stepstool_stand_still_and_hold,tip_on_creativeatmosphere:a_sticky_piston_only_slows_you_when_its,tip_on_creativecompat:a_warp_stone_teleports_you_to_your_waystones",
+	"pages": [
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_creativeatmosphere:there_is_no_air_above_the_nether_roof",
+			"title": "Travel and Maps",
+			"topic": "Airless places",
+			"text": "$(li)There is no air above the Nether roof or below the Overworld; a diving helmet and a filled backtank let you breathe"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_loading_tips:pillager_outposts_hold_trapped_allays",
+			"title": "Travel and Maps",
+			"topic": "Allays",
+			"text": "$(li)Some Pillager outposts hold caged Allays"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_creativeatmosphere:hard_smooth_ground_is_faster_to_walk_on",
+			"title": "Travel and Maps",
+			"topic": "Block walking speed",
+			"text": "$(li)Hard, smooth ground is faster to walk on, soft, dusty or sticky ground slower; carpet and thin snow count as the block below"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_loading_tips:cartography_tables_zoom_out_your_maps",
+			"title": "Travel and Maps",
+			"topic": "Cartography table",
+			"text": "$(li)Cartography tables zoom out, copy and lock maps; a cauldron of water washes the markers off one"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_loading_tips:cartography_tables_zoom_out_your_maps",
+			"title": "Travel and Maps",
+			"topic": "Cartography table",
+			"beside": "item:minecraft:cartography_table",
+			"text": "item:minecraft:cartography_table"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_creativeloot:look_for_old_skeletons_on_cave_floors_and",
+			"title": "Travel and Maps",
+			"topic": "Cave skeletons",
+			"text": "$(li)Look for old skeletons on cave floors and the sea bed: they may hold armor, tools and other loot"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_loading_tips:clocks_show_the_time_of_day_but_dont_work_in_the",
+			"title": "Travel and Maps",
+			"topic": "Clocks",
+			"text": "$(li)Clocks show the time of day, but don't work in the Nether or End"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_loading_tips:clocks_show_the_time_of_day_but_dont_work_in_the",
+			"title": "Travel and Maps",
+			"topic": "Clocks",
+			"beside": "item:minecraft:clock",
+			"text": "item:minecraft:clock"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_loading_tips:compasses_point_to_world_spawn",
+			"title": "Travel and Maps",
+			"topic": "Compasses",
+			"text": "$(li)The magical pull of the Overworld points compasses to the portal home in other dimensions; at home they point to spawn"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_loading_tips:lodestones_allow_compasses_to_point_to_a",
+			"title": "Travel and Maps",
+			"topic": "Compasses",
+			"text": "$(li)Lodestones allow compasses to point to a specific block"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "|tip_on_loading_tips:compasses_point_to_world_spawn,tip_on_loading_tips:lodestones_allow_compasses_to_point_to_a",
+			"title": "Travel and Maps",
+			"topic": "Compasses",
+			"beside": "item:minecraft:compass",
+			"text": "item:minecraft:compass"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "|tip_on_loading_tips:compasses_point_to_world_spawn,tip_on_loading_tips:lodestones_allow_compasses_to_point_to_a",
+			"title": "Travel and Maps",
+			"topic": "Compasses",
+			"beside": "item:minecraft:lodestone",
+			"text": "item:minecraft:lodestone"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_creativeequipment:use_an_air_brake_to_slow_down_while",
+			"title": "Travel and Maps",
+			"topic": "Elytra air brake",
+			"text": "$(li)Use an air brake to slow down while gliding; go too slow and you stall"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_creativeequipment:use_an_air_brake_to_slow_down_while",
+			"title": "Travel and Maps",
+			"topic": "Elytra air brake",
+			"beside": "item:creativeequipment:air_brake",
+			"text": "item:creativeequipment:air_brake"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_creativeequipment:craft_an_elytra_with_dyes_or_a_banner_to",
+			"title": "Travel and Maps",
+			"topic": "Elytra crafting",
+			"text": "$(li)Craft an elytra with dyes or a banner to style it; the wings can be split and styled one at a time"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_creativeequipment:craft_an_elytra_with_dyes_or_a_banner_to",
+			"title": "Travel and Maps",
+			"topic": "Elytra crafting",
+			"beside": "item:minecraft:elytra",
+			"text": "item:minecraft:elytra"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_loading_tips:ender_pearls_teleport_you_instantly",
+			"title": "Travel and Maps",
+			"topic": "Ender pearls",
+			"text": "$(li)A thrown ender pearl teleports you where it lands, costs a little health and sometimes spawns an Endermite"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_loading_tips:ender_pearls_teleport_you_instantly",
+			"title": "Travel and Maps",
+			"topic": "Ender pearls",
+			"beside": "item:minecraft:ender_pearl",
+			"text": "item:minecraft:ender_pearl"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_creativeworldgen:fall_into_the_void_and_you_drop_back_out",
+			"title": "Travel and Maps",
+			"topic": "Falling into the void",
+			"text": "$(li)Fall into the void and you drop back out of the sky; try to land in water, because the ground takes 15 hearts"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_creativeatmosphere:framed_and_copycat_blocks_walk_like_the",
+			"title": "Travel and Maps",
+			"topic": "Framed blocks",
+			"text": "$(li)Framed and copycat blocks walk like the block inside them"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_creativeatmosphere:framed_and_copycat_blocks_walk_like_the",
+			"title": "Travel and Maps",
+			"topic": "Framed blocks",
+			"beside": "item:framedblocks:framed_cube",
+			"text": "item:framedblocks:framed_cube"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_creativeatmosphere:framed_and_copycat_blocks_walk_like_the",
+			"title": "Travel and Maps",
+			"topic": "Framed blocks",
+			"beside": "item:framedblocks:framed_slab",
+			"text": "item:framedblocks:framed_slab"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_loading_tips:frost_walker_boots_let_you_walk_on_water_and",
+			"title": "Travel and Maps",
+			"topic": "Frost walker enchantment",
+			"text": "$(li)Frost Walker boots freeze the water under you so you can walk on it"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_loading_tips:frost_walker_boots_let_you_walk_on_water_and",
+			"title": "Travel and Maps",
+			"topic": "Frost walker enchantment",
+			"beside": "enchantment:minecraft:frost_walker",
+			"text": "enchantment:minecraft:frost_walker"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_creativecompat:sneak_in_front_of_a_hollow_log_to_crawl",
+			"title": "Travel and Maps",
+			"topic": "Hollow logs",
+			"text": "$(li)Hold [$(k:key.sneak)] in front of a hollow log to crawl through it"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_loading_tips:blue_ice_is_the_slipperiest_block",
+			"title": "Travel and Maps",
+			"topic": "Ice slipperiness",
+			"text": "$(li)Blue ice is the slipperiest to walk on; boats are slower on ice than in vanilla, fastest on blue ice, then packed, then plain"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_loading_tips:blue_ice_is_the_slipperiest_block",
+			"title": "Travel and Maps",
+			"topic": "Ice slipperiness",
+			"beside": "item:minecraft:blue_ice",
+			"text": "item:minecraft:blue_ice"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_loading_tips:blue_ice_is_the_slipperiest_block",
+			"title": "Travel and Maps",
+			"topic": "Ice slipperiness",
+			"beside": "item:minecraft:packed_ice",
+			"text": "item:minecraft:packed_ice"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_creativecompat:right_click_a_ladder_with_another_ladder_to",
+			"title": "Travel and Maps",
+			"topic": "Ladders",
+			"text": "$(li)Right-click a ladder with another ladder to extend it downward"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_creativecompat:right_click_a_ladder_with_another_ladder_to",
+			"title": "Travel and Maps",
+			"topic": "Ladders",
+			"beside": "item:minecraft:ladder",
+			"text": "item:minecraft:ladder"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_creativecompat:a_natures_compass_guides_you_to_any_biome",
+			"title": "Travel and Maps",
+			"topic": "Nature's compass",
+			"text": "$(li)A nature's compass guides you to any biome"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_creativecompat:a_natures_compass_guides_you_to_any_biome",
+			"title": "Travel and Maps",
+			"topic": "Nature's compass",
+			"beside": "item:naturescompass:naturescompass",
+			"text": "item:naturescompass:naturescompass"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_loading_tips:the_recovery_compass_points_to_where_you_last",
+			"title": "Travel and Maps",
+			"topic": "Recovery compass",
+			"text": "$(li)The recovery compass, crafted with echo shards, points to where you last died"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_loading_tips:the_recovery_compass_points_to_where_you_last",
+			"title": "Travel and Maps",
+			"topic": "Recovery compass",
+			"beside": "item:minecraft:recovery_compass",
+			"text": "item:minecraft:recovery_compass"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_loading_tips:the_recovery_compass_points_to_where_you_last",
+			"title": "Travel and Maps",
+			"topic": "Recovery compass",
+			"beside": "item:minecraft:echo_shard",
+			"text": "item:minecraft:echo_shard"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_loading_tips:spyglasses_zoom_in_on_the_horizon",
+			"title": "Travel and Maps",
+			"topic": "Spyglass",
+			"text": "$(li)Spyglasses, made from amethyst and copper, can be used to zoom in on distant things"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_loading_tips:spyglasses_zoom_in_on_the_horizon",
+			"title": "Travel and Maps",
+			"topic": "Spyglass",
+			"beside": "item:minecraft:spyglass",
+			"text": "item:minecraft:spyglass"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_creativeequipment:wear_a_stepstool_stand_still_and_hold",
+			"title": "Travel and Maps",
+			"topic": "Stepstool",
+			"text": "$(li)Wear a stepstool, stand still and hold [$(k:key.sprint) + $(k:key.jump)] to step up onto it"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_creativeequipment:wear_a_stepstool_stand_still_and_hold",
+			"title": "Travel and Maps",
+			"topic": "Stepstool",
+			"beside": "item:creativeequipment:white_stepstool",
+			"text": "item:creativeequipment:white_stepstool"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_creativeatmosphere:a_sticky_piston_only_slows_you_when_its",
+			"title": "Travel and Maps",
+			"topic": "Sticky pistons",
+			"text": "$(li)A sticky piston only slows you when its sticky face points up"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_creativecompat:a_warp_stone_teleports_you_to_your_waystones",
+			"title": "Travel and Maps",
+			"topic": "Warp stone",
+			"text": "$(li)A warp stone teleports you to your waystones from anywhere, once every 5 minutes"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_creativecompat:a_warp_stone_teleports_you_to_your_waystones",
+			"title": "Travel and Maps",
+			"topic": "Warp stone",
+			"beside": "item:waystones:warp_stone",
+			"text": "item:waystones:warp_stone"
+		}
+	]
+}

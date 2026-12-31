@@ -1,0 +1,571 @@
+{
+	"name": "Animals and Pets",
+	"icon": "minecraft:lead",
+	"category": "creativecompat:beside_tooltips",
+	"sortnum": 7,
+	"read_by_default": true,
+	"flag": "|tip_on_loading_tips:allay_mobs_will_collect_items_for_you_if_you,tip_on_creativecompat:animals_have_no_sex_or_gender_so_any_two_of,tip_on_loading_tips:pigs_love_carrots,tip_on_loading_tips:axolotls_help_fight_guardians_and_grant,tip_on_loading_tips:sugar_speeds_up_baby_horses,tip_on_loading_tips:babymobs_now_have_unique_models_instead_of,tip_on_loading_tips:bees_produce_honey_and_wax,tip_on_creativecompat:catch_small_animals_and_most_babies_in_a,tip_on_loading_tips:raw_fish_heals_injured_cats,tip_on_creativedelight:sneak_and_right_click_a_chicken_to_pluck_a,tip_on_creativecompat:use_a_deed_of_ownership_on_your_pet_then_let,tip_on_creativecompat:hook_a_mob_with_a_feather_on_a_stick_and,tip_on_creativecompat:fill_a_feeding_trough_and_nearby_animals,tip_on_creativecompat:bind_a_flute_to_your_horse_and_play_it_to,tip_on_loading_tips:foxes_will_pick_up_and_use_any_item_you_drop,tip_on_loading_tips:frogs_eat_small_slimes_and_magma_cubes,tip_on_creativedelight:frogspawn_can_only_be_picked_up_by_breaking,tip_on_loading_tips:goats_can_ram_you_off_cliffs,tip_on_creativecompat:animals_wont_cross_grates_and_items_fall,tip_on_loading_tips:horse_armor_protects_your_mount,tip_on_loading_tips:lead_animals_to_move_them_easily,tip_on_loading_tips:llamas_can_carry_chests_for_storage,tip_on_creativeworldgen:feed_a_cow_the_right_flower_for_a_small,tip_on_creativeworldgen:shear_a_moobloom_for_its_flowers_it_grows,tip_on_creativeworldgen:mooblooms_breed_on_their_own_flowers_not,tip_on_loading_tips:mules_are_a_cross_between_horses_and_donkeys,tip_on_loading_tips:name_tags_prevent_mobs_from_despawning,tip_on_loading_tips:pandas_have_different_personalities_based_on,tip_on_loading_tips:parrots_mimic_the_sounds_of_nearby_hostile_mobs,tip_on_creativecompat:give_your_pet_a_pet_bed_if_it_dies_it_comes,tip_on_creativecompat:pet_modes,tip_on_creativecompat:a_poisonous_potato_has_a_1_in_10_chance_to,tip_on_loading_tips:polar_bears_are_peaceful_unless_you_get_near,tip_on_creativedelight:leave_a_rabbit_trap_alone_for_20_minutes_and,tip_on_loading_tips:saddles_let_you_ride_horses_and_pigs,tip_on_loading_tips:shear_sheep_for_more_wool,tip_on_creativecompat:catch_a_small_slime_in_a_bucket_it_jiggles,tip_on_loading_tips:snow_golems_leave_a_trail_of_snow,tip_on_creativecompat:feed_a_horse_sugar_cubes_for_30_seconds_of,tip_on_creativedelight:pigs_dig_truffles_out_of_podzol_mud_rooted,tip_on_creativedelight:breed_pigs_with_truffles_for_a_chance_at,tip_on_loading_tips:scutes_are_dropped_when_baby_turtles_grow_into,tip_on_creativecompat:a_rotten_apple_turns_a_horse_into_a_zombie,tip_on_creativedelight:fill_a_water_trough_with_water_and_nearby,tip_on_creativedelight:put_food_in_a_water_trough_instead_of_water,tip_on_creativecompat:lost_a_pet_or_its_bed_place_wear_or_hold_a,tip_on_loading_tips:wolves_love_bones_to_tame_and_meat_to_heal",
+	"pages": [
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_loading_tips:allay_mobs_will_collect_items_for_you_if_you",
+			"title": "Animals and Pets",
+			"topic": "Allays",
+			"text": "$(li)Allays fetch items matching the one you give them, and one dancing to a jukebox duplicates when given an amethyst shard"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_creativecompat:animals_have_no_sex_or_gender_so_any_two_of",
+			"title": "Animals and Pets",
+			"topic": "Animal breeding",
+			"text": "$(li)Animals have no sex or gender, so any two of the same kind can breed"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_loading_tips:pigs_love_carrots",
+			"title": "Animals and Pets",
+			"topic": "Animal breeding",
+			"text": "$(li)Pigs breed with carrots, potatoes or beetroot, and have litters of 1 to 3 piglets"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_loading_tips:axolotls_help_fight_guardians_and_grant",
+			"title": "Animals and Pets",
+			"topic": "Axolotls",
+			"text": "$(li)Axolotls play dead to heal, and killing a mob one is fighting gives you Regeneration"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_loading_tips:sugar_speeds_up_baby_horses",
+			"title": "Animals and Pets",
+			"topic": "Baby animals",
+			"text": "$(li)Feed baby horses sugar, wheat, apples or hay to make them grow faster"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_loading_tips:babymobs_now_have_unique_models_instead_of",
+			"title": "Animals and Pets",
+			"topic": "Baby animals",
+			"text": "$(li)Baby mobs have their own models instead of being shrunken adults"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_loading_tips:bees_produce_honey_and_wax",
+			"title": "Animals and Pets",
+			"topic": "Beehives",
+			"text": "$(li)Bees fill hives with honey; take it with a bottle, or honeycomb with shears, and keep a campfire below to calm them"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_loading_tips:bees_produce_honey_and_wax",
+			"title": "Animals and Pets",
+			"topic": "Beehives",
+			"beside": "item:minecraft:beehive",
+			"text": "item:minecraft:beehive"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_loading_tips:bees_produce_honey_and_wax",
+			"title": "Animals and Pets",
+			"topic": "Beehives",
+			"beside": "item:minecraft:bee_nest",
+			"text": "item:minecraft:bee_nest"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_creativecompat:catch_small_animals_and_most_babies_in_a",
+			"title": "Animals and Pets",
+			"topic": "Cages and jars for animals",
+			"text": "$(li)Catch small animals and most babies in a cage; bees, slimes and other tiny mobs also fit in a jar"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_creativecompat:catch_small_animals_and_most_babies_in_a",
+			"title": "Animals and Pets",
+			"topic": "Cages and jars for animals",
+			"beside": "item:supplementaries:cage",
+			"text": "item:supplementaries:cage"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_creativecompat:catch_small_animals_and_most_babies_in_a",
+			"title": "Animals and Pets",
+			"topic": "Cages and jars for animals",
+			"beside": "item:supplementaries:jar",
+			"text": "item:supplementaries:jar"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_loading_tips:raw_fish_heals_injured_cats",
+			"title": "Animals and Pets",
+			"topic": "Cats",
+			"text": "$(li)Raw fish heals injured cats"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_creativedelight:sneak_and_right_click_a_chicken_to_pluck_a",
+			"title": "Animals and Pets",
+			"topic": "Chickens",
+			"text": "$(li)[$(k:key.sneak)] + right-click a chicken to pluck a feather, once every 30 seconds"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_creativecompat:use_a_deed_of_ownership_on_your_pet_then_let",
+			"title": "Animals and Pets",
+			"topic": "Deed of ownership",
+			"text": "$(li)Use a deed of ownership on your pet, then let another player use it on the pet to make it theirs"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_creativecompat:use_a_deed_of_ownership_on_your_pet_then_let",
+			"title": "Animals and Pets",
+			"topic": "Deed of ownership",
+			"beside": "item:domesticationinnovation:deed_of_ownership",
+			"text": "item:domesticationinnovation:deed_of_ownership"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_creativecompat:hook_a_mob_with_a_feather_on_a_stick_and",
+			"title": "Animals and Pets",
+			"topic": "Feather on a stick",
+			"text": "$(li)Hook a mob with a feather on a stick and your cats nearby attack it, stronger and tougher for 10 seconds"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_creativecompat:hook_a_mob_with_a_feather_on_a_stick_and",
+			"title": "Animals and Pets",
+			"topic": "Feather on a stick",
+			"beside": "item:domesticationinnovation:feather_on_a_stick",
+			"text": "item:domesticationinnovation:feather_on_a_stick"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_creativecompat:fill_a_feeding_trough_and_nearby_animals",
+			"title": "Animals and Pets",
+			"topic": "Feeding trough",
+			"text": "$(li)Fill a feeding trough and nearby animals feed and breed on their own"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_creativecompat:fill_a_feeding_trough_and_nearby_animals",
+			"title": "Animals and Pets",
+			"topic": "Feeding trough",
+			"beside": "item:quark:feeding_trough",
+			"text": "item:quark:feeding_trough"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_creativecompat:bind_a_flute_to_your_horse_and_play_it_to",
+			"title": "Animals and Pets",
+			"topic": "Flutes",
+			"text": "$(li)Bind a flute to your horse and play it to call the horse to you"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_creativecompat:bind_a_flute_to_your_horse_and_play_it_to",
+			"title": "Animals and Pets",
+			"topic": "Flutes",
+			"beside": "item:supplementaries:flute",
+			"text": "item:supplementaries:flute"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_loading_tips:foxes_will_pick_up_and_use_any_item_you_drop",
+			"title": "Animals and Pets",
+			"topic": "Foxes",
+			"text": "$(li)Foxes pick up and use dropped items, so a Fox holding a Fire Aspect sword can set you alight"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_loading_tips:frogs_eat_small_slimes_and_magma_cubes",
+			"title": "Animals and Pets",
+			"topic": "Frogs",
+			"text": "$(li)Frogs eat small Slimes for slimeballs and small Magma Cubes for froglight in the Frog's color, set by its biome"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_creativedelight:frogspawn_can_only_be_picked_up_by_breaking",
+			"title": "Animals and Pets",
+			"topic": "Frogspawn",
+			"text": "$(li)Frogspawn can only be picked up by breaking it with shears"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_creativedelight:frogspawn_can_only_be_picked_up_by_breaking",
+			"title": "Animals and Pets",
+			"topic": "Frogspawn",
+			"beside": "item:minecraft:frogspawn",
+			"text": "item:minecraft:frogspawn"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_creativedelight:frogspawn_can_only_be_picked_up_by_breaking",
+			"title": "Animals and Pets",
+			"topic": "Frogspawn",
+			"beside": "item:minecraft:shears",
+			"text": "item:minecraft:shears"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_loading_tips:goats_can_ram_you_off_cliffs",
+			"title": "Animals and Pets",
+			"topic": "Goats",
+			"text": "$(li)Goats can ram you off cliffs, and a Goat that rams a hard block drops a goat horn"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_creativecompat:animals_wont_cross_grates_and_items_fall",
+			"title": "Animals and Pets",
+			"topic": "Grates",
+			"text": "$(li)Animals won't cross grates, and items fall through them"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_creativecompat:animals_wont_cross_grates_and_items_fall",
+			"title": "Animals and Pets",
+			"topic": "Grates",
+			"beside": "item:quark:grate",
+			"text": "item:quark:grate"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_loading_tips:horse_armor_protects_your_mount",
+			"title": "Animals and Pets",
+			"topic": "Horse armor",
+			"text": "$(li)Horse armor protects your mount"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_loading_tips:horse_armor_protects_your_mount",
+			"title": "Animals and Pets",
+			"topic": "Horse armor",
+			"beside": "item:minecraft:iron_horse_armor",
+			"text": "item:minecraft:iron_horse_armor"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_loading_tips:lead_animals_to_move_them_easily",
+			"title": "Animals and Pets",
+			"topic": "Leads",
+			"text": "$(li)Leads let you walk animals and tie them to fences"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_loading_tips:lead_animals_to_move_them_easily",
+			"title": "Animals and Pets",
+			"topic": "Leads",
+			"beside": "item:minecraft:lead",
+			"text": "item:minecraft:lead"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_loading_tips:llamas_can_carry_chests_for_storage",
+			"title": "Animals and Pets",
+			"topic": "Llamas",
+			"text": "$(li)Llamas can carry chests for storage"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_creativeworldgen:feed_a_cow_the_right_flower_for_a_small",
+			"title": "Animals and Pets",
+			"topic": "Mooblooms",
+			"text": "$(li)Feed a cow the right flower for a small chance of a moobloom; shear it for flowers, or bare to get the cow back"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_creativeworldgen:shear_a_moobloom_for_its_flowers_it_grows",
+			"title": "Animals and Pets",
+			"topic": "Mooblooms",
+			"text": "$(li)Shear a moobloom for its flowers; it grows them back by eating grass"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_creativeworldgen:mooblooms_breed_on_their_own_flowers_not",
+			"title": "Animals and Pets",
+			"topic": "Mooblooms",
+			"text": "$(li)Mooblooms breed on their own flowers, not wheat"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_loading_tips:mules_are_a_cross_between_horses_and_donkeys",
+			"title": "Animals and Pets",
+			"topic": "Mules",
+			"text": "$(li)Mules are a cross between horses and donkeys"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_loading_tips:name_tags_prevent_mobs_from_despawning",
+			"title": "Animals and Pets",
+			"topic": "Name tags",
+			"text": "$(li)Name tags prevent mobs from despawning"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_loading_tips:name_tags_prevent_mobs_from_despawning",
+			"title": "Animals and Pets",
+			"topic": "Name tags",
+			"beside": "item:minecraft:name_tag",
+			"text": "item:minecraft:name_tag"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_loading_tips:pandas_have_different_personalities_based_on",
+			"title": "Animals and Pets",
+			"topic": "Pandas",
+			"text": "$(li)Pandas have personalities set by their genes, and a sneezing baby Panda can drop slimeballs"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_loading_tips:parrots_mimic_the_sounds_of_nearby_hostile_mobs",
+			"title": "Animals and Pets",
+			"topic": "Parrots",
+			"text": "$(li)Parrots imitate nearby hostile mobs, and cookies poison them"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_creativecompat:give_your_pet_a_pet_bed_if_it_dies_it_comes",
+			"title": "Animals and Pets",
+			"topic": "Pet beds",
+			"text": "$(li)Give your pet a pet bed: if it dies, it comes back there the next morning"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_creativecompat:give_your_pet_a_pet_bed_if_it_dies_it_comes",
+			"title": "Animals and Pets",
+			"topic": "Pet beds",
+			"beside": "item:domesticationinnovation:pet_bed_white",
+			"text": "item:domesticationinnovation:pet_bed_white"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_creativecompat:give_your_pet_a_pet_bed_if_it_dies_it_comes",
+			"title": "Animals and Pets",
+			"topic": "Pet beds",
+			"beside": "item:creativecompat:large_pet_bed_white",
+			"text": "item:creativecompat:large_pet_bed_white"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_creativecompat:pet_modes",
+			"title": "Animals and Pets",
+			"topic": "Pet commands",
+			"text": "$(li)Right-click your pet with an empty hand to make it stay or follow; once it has slept in a pet bed it can also wander and guard"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_creativecompat:a_poisonous_potato_has_a_1_in_10_chance_to",
+			"title": "Animals and Pets",
+			"topic": "Poisonous potatoes",
+			"text": "$(li)A poisonous potato has a 1 in 10 chance to keep a baby animal small for good, and may poison it"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_creativecompat:a_poisonous_potato_has_a_1_in_10_chance_to",
+			"title": "Animals and Pets",
+			"topic": "Poisonous potatoes",
+			"beside": "item:minecraft:poisonous_potato",
+			"text": "item:minecraft:poisonous_potato"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_loading_tips:polar_bears_are_peaceful_unless_you_get_near",
+			"title": "Animals and Pets",
+			"topic": "Polar bears",
+			"text": "$(li)Polar Bears are peaceful unless you get near their cubs"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_creativedelight:leave_a_rabbit_trap_alone_for_20_minutes_and",
+			"title": "Animals and Pets",
+			"topic": "Rabbit trap",
+			"text": "$(li)Leave a rabbit trap alone for 20 minutes and it may catch a small animal; keep traps more than 8 blocks apart"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_creativedelight:leave_a_rabbit_trap_alone_for_20_minutes_and",
+			"title": "Animals and Pets",
+			"topic": "Rabbit trap",
+			"beside": "item:farmingforblockheads:rabbit_trap",
+			"text": "item:farmingforblockheads:rabbit_trap"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_loading_tips:saddles_let_you_ride_horses_and_pigs",
+			"title": "Animals and Pets",
+			"topic": "Riding mounts",
+			"text": "$(li)Saddle a horse, pig or lava-walking Strider to ride it; steer pigs with a carrot on a stick, Striders with a warped fungus on one"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_loading_tips:saddles_let_you_ride_horses_and_pigs",
+			"title": "Animals and Pets",
+			"topic": "Riding mounts",
+			"beside": "item:minecraft:saddle",
+			"text": "item:minecraft:saddle"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_loading_tips:saddles_let_you_ride_horses_and_pigs",
+			"title": "Animals and Pets",
+			"topic": "Riding mounts",
+			"beside": "item:minecraft:carrot_on_a_stick",
+			"text": "item:minecraft:carrot_on_a_stick"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_loading_tips:saddles_let_you_ride_horses_and_pigs",
+			"title": "Animals and Pets",
+			"topic": "Riding mounts",
+			"beside": "item:minecraft:warped_fungus_on_a_stick",
+			"text": "item:minecraft:warped_fungus_on_a_stick"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_loading_tips:shear_sheep_for_more_wool",
+			"title": "Animals and Pets",
+			"topic": "Sheep",
+			"text": "$(li)Shear sheep for wool: a killed sheep drops none"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_creativecompat:catch_a_small_slime_in_a_bucket_it_jiggles",
+			"title": "Animals and Pets",
+			"topic": "Slime chunks",
+			"text": "$(li)Catch a small slime in a bucket: it jiggles when you stand in a slime chunk"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_creativecompat:catch_a_small_slime_in_a_bucket_it_jiggles",
+			"title": "Animals and Pets",
+			"topic": "Slime chunks",
+			"beside": "item:quark:slime_in_a_bucket",
+			"text": "item:quark:slime_in_a_bucket"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_loading_tips:snow_golems_leave_a_trail_of_snow",
+			"title": "Animals and Pets",
+			"topic": "Snow golems",
+			"text": "$(li)Snow Golems leave snow trails and throw snowballs; shear off the pumpkin to see their face"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_creativecompat:feed_a_horse_sugar_cubes_for_30_seconds_of",
+			"title": "Animals and Pets",
+			"topic": "Sugar cubes",
+			"text": "$(li)Feed a horse sugar cubes for 30 seconds of extra speed; a block of sugar cubes dissolves in water"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_creativecompat:feed_a_horse_sugar_cubes_for_30_seconds_of",
+			"title": "Animals and Pets",
+			"topic": "Sugar cubes",
+			"beside": "item:supplementaries:sugar_cube",
+			"text": "item:supplementaries:sugar_cube"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_creativedelight:pigs_dig_truffles_out_of_podzol_mud_rooted",
+			"title": "Animals and Pets",
+			"topic": "Truffles",
+			"text": "$(li)Pigs dig truffles out of podzol, mud, rooted dirt and truffle dirt; show a truffle to a tamed wolf and it finds truffle dirt"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_creativedelight:breed_pigs_with_truffles_for_a_chance_at",
+			"title": "Animals and Pets",
+			"topic": "Truffles",
+			"text": "$(li)Breed pigs with truffles for a chance at extra piglets"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "|tip_on_creativedelight:pigs_dig_truffles_out_of_podzol_mud_rooted,tip_on_creativedelight:breed_pigs_with_truffles_for_a_chance_at",
+			"title": "Animals and Pets",
+			"topic": "Truffles",
+			"beside": "item:fungidelight:truffle",
+			"text": "item:fungidelight:truffle"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_loading_tips:scutes_are_dropped_when_baby_turtles_grow_into",
+			"title": "Animals and Pets",
+			"topic": "Turtle scutes",
+			"text": "$(li)Scutes are dropped when baby Turtles grow into adults"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_loading_tips:scutes_are_dropped_when_baby_turtles_grow_into",
+			"title": "Animals and Pets",
+			"topic": "Turtle scutes",
+			"beside": "item:minecraft:scute",
+			"text": "item:minecraft:scute"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_creativecompat:a_rotten_apple_turns_a_horse_into_a_zombie",
+			"title": "Animals and Pets",
+			"topic": "Undead horses",
+			"text": "$(li)A rotten apple turns a horse into a zombie horse, and a sinister carrot turns that into a skeleton horse"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_creativecompat:a_rotten_apple_turns_a_horse_into_a_zombie",
+			"title": "Animals and Pets",
+			"topic": "Undead horses",
+			"beside": "item:domesticationinnovation:rotten_apple",
+			"text": "item:domesticationinnovation:rotten_apple"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_creativecompat:a_rotten_apple_turns_a_horse_into_a_zombie",
+			"title": "Animals and Pets",
+			"topic": "Undead horses",
+			"beside": "item:domesticationinnovation:sinister_carrot",
+			"text": "item:domesticationinnovation:sinister_carrot"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_creativedelight:fill_a_water_trough_with_water_and_nearby",
+			"title": "Animals and Pets",
+			"topic": "Water trough",
+			"text": "$(li)Fill a water trough with water and nearby baby animals grow faster"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_creativedelight:put_food_in_a_water_trough_instead_of_water",
+			"title": "Animals and Pets",
+			"topic": "Water trough",
+			"text": "$(li)Put food in a water trough instead of water and it breeds nearby adult animals"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "|tip_on_creativedelight:fill_a_water_trough_with_water_and_nearby,tip_on_creativedelight:put_food_in_a_water_trough_instead_of_water",
+			"title": "Animals and Pets",
+			"topic": "Water trough",
+			"beside": "item:hearthandharvest:trough",
+			"text": "item:hearthandharvest:trough"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_creativecompat:lost_a_pet_or_its_bed_place_wear_or_hold_a",
+			"title": "Animals and Pets",
+			"topic": "Wayward lantern",
+			"text": "$(li)Lost a pet, or its bed? Place, wear or hold a wayward lantern and it finds its way back to you"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_creativecompat:lost_a_pet_or_its_bed_place_wear_or_hold_a",
+			"title": "Animals and Pets",
+			"topic": "Wayward lantern",
+			"beside": "item:domesticationinnovation:wayward_lantern",
+			"text": "item:domesticationinnovation:wayward_lantern"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_loading_tips:wolves_love_bones_to_tame_and_meat_to_heal",
+			"title": "Animals and Pets",
+			"topic": "Wolves",
+			"text": "$(li)Tame wolves with bones and heal them with any meat, rotten flesh included"
+		}
+	]
+}

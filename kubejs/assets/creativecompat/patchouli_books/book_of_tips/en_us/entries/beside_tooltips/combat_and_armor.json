@@ -1,0 +1,591 @@
+{
+	"name": "Combat and Armor",
+	"icon": "minecraft:iron_chestplate",
+	"category": "creativecompat:beside_tooltips",
+	"sortnum": 10,
+	"read_by_default": true,
+	"flag": "|tip_on_creativeequipment:full_armor_sets_give_bonuses_diamond_gives,tip_on_creativeequipment:full_iron_copper_gold_or_rose_gold_armor,tip_on_creativeequipment:a_full_set_of_echo_armor_gives_night,tip_on_creativecompat:right_click_bamboo_spikes_with_a_lingering,tip_on_creativeequipment:better_shields_copper_to_dragon_block_more,tip_on_creativecompat:bombs_hurt_mobs_but_break_only_fragile,tip_on_loading_tips:infinity_bows_never_run_out_of_arrows_as_long_as,tip_on_creativeequipment:copper_gear_you_wear_or_carry_can_poison,tip_on_loading_tips:multishot_crossbows_fire_three_arrows_for_the,tip_on_creativeequipment:echo_tools_defend_too_a_hit_gives_the,tip_on_creativeequipment:a_full_set_of_felsic_armor_gives_longer,tip_on_loading_tips:firework_rockets_with_stars_deal_blast_damage,tip_on_loading_tips:impaling_tridents_deal_extra_damage_to_all,tip_on_creativeequipment:rename_a_message_arrow_and_fire_it_your,tip_on_loading_tips:blast_protection_reduces_explosion_damage_and,tip_on_creativecompat:a_quiver_holds_up_to_9_kinds_of_arrow_hold_r,tip_on_loading_tips:axes_disable_shields,tip_on_loading_tips:spectral_arrows_highlight_enemies,tip_on_loading_tips:sweeping_edge_increases_the_damage_of_your,tip_on_loading_tips:smite_deals_massive_damage_to_undead_mobs_like,tip_on_loading_tips:thorns_damage_enemies_who_hit_you,tip_on_loading_tips:tipped_arrows_can_apply_potion_effects_from_a,tip_on_loading_tips:totems_of_undying_must_be_held_to_save_you_from,tip_on_creativeequipment:wandering_traders_sometimes_sell_arrows,tip_on_loading_tips:loyalty_tridents_fly_back_to_your_hand_after,tip_on_creativeequipment:torch_arrows_light_dark_spots_from_afar,tip_on_creativeequipment:seeker_arrows_home_in_drill_arrows_break_a",
+	"pages": [
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_creativeequipment:full_armor_sets_give_bonuses_diamond_gives",
+			"title": "Combat and Armor",
+			"topic": "Armor set bonuses",
+			"text": "$(li)Full armor sets give bonuses: diamond gives Speed, gold gives Luck, netherite gives Fire Immunity"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_creativeequipment:full_iron_copper_gold_or_rose_gold_armor",
+			"title": "Combat and Armor",
+			"topic": "Armor set bonuses",
+			"text": "$(li)Full iron, copper, gold or rose gold armor makes shocks hurt more, wooden armor makes fire hurt more; full Faraday armor blocks shocks"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_creativeequipment:a_full_set_of_echo_armor_gives_night",
+			"title": "Combat and Armor",
+			"topic": "Armor set bonuses",
+			"text": "$(li)A full set of echo armor gives Night Vision and keeps phantoms away"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "|tip_on_creativeequipment:full_armor_sets_give_bonuses_diamond_gives,tip_on_creativeequipment:full_iron_copper_gold_or_rose_gold_armor,tip_on_creativeequipment:a_full_set_of_echo_armor_gives_night",
+			"title": "Combat and Armor",
+			"topic": "Armor set bonuses",
+			"beside": "item:minecraft:diamond_chestplate",
+			"text": "item:minecraft:diamond_chestplate"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "|tip_on_creativeequipment:full_armor_sets_give_bonuses_diamond_gives,tip_on_creativeequipment:full_iron_copper_gold_or_rose_gold_armor,tip_on_creativeequipment:a_full_set_of_echo_armor_gives_night",
+			"title": "Combat and Armor",
+			"topic": "Armor set bonuses",
+			"beside": "item:minecraft:netherite_chestplate",
+			"text": "item:minecraft:netherite_chestplate"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "|tip_on_creativeequipment:full_armor_sets_give_bonuses_diamond_gives,tip_on_creativeequipment:full_iron_copper_gold_or_rose_gold_armor,tip_on_creativeequipment:a_full_set_of_echo_armor_gives_night",
+			"title": "Combat and Armor",
+			"topic": "Armor set bonuses",
+			"beside": "item:minecraft:golden_chestplate",
+			"text": "item:minecraft:golden_chestplate"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_creativecompat:right_click_bamboo_spikes_with_a_lingering",
+			"title": "Combat and Armor",
+			"topic": "Bamboo spikes",
+			"text": "$(li)Right-click bamboo spikes with a lingering potion and they pass its effect on, 16 times"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_creativecompat:right_click_bamboo_spikes_with_a_lingering",
+			"title": "Combat and Armor",
+			"topic": "Bamboo spikes",
+			"beside": "item:supplementaries:bamboo_spikes",
+			"text": "item:supplementaries:bamboo_spikes"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_creativeequipment:better_shields_copper_to_dragon_block_more",
+			"title": "Combat and Armor",
+			"topic": "Better shields",
+			"text": "$(li)Better shields, copper to dragon, block more of each hit; echo, felsic and dragon ones also buff you; hold [Shift] for stats"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_creativeequipment:better_shields_copper_to_dragon_block_more",
+			"title": "Combat and Armor",
+			"topic": "Better shields",
+			"beside": "item:creativeequipment:copper_shield",
+			"text": "item:creativeequipment:copper_shield"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_creativeequipment:better_shields_copper_to_dragon_block_more",
+			"title": "Combat and Armor",
+			"topic": "Better shields",
+			"beside": "item:creativeequipment:echo_shield",
+			"text": "item:creativeequipment:echo_shield"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_creativeequipment:better_shields_copper_to_dragon_block_more",
+			"title": "Combat and Armor",
+			"topic": "Better shields",
+			"beside": "item:creativeequipment:felsic_shield",
+			"text": "item:creativeequipment:felsic_shield"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_creativeequipment:better_shields_copper_to_dragon_block_more",
+			"title": "Combat and Armor",
+			"topic": "Better shields",
+			"beside": "item:creativeequipment:dragon_shield",
+			"text": "item:creativeequipment:dragon_shield"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_creativecompat:bombs_hurt_mobs_but_break_only_fragile",
+			"title": "Combat and Armor",
+			"topic": "Bombs",
+			"text": "$(li)Bombs hurt mobs but break only fragile blocks such as plants, and they set off TNT; blue bombs set off nearby Creepers"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_creativecompat:bombs_hurt_mobs_but_break_only_fragile",
+			"title": "Combat and Armor",
+			"topic": "Bombs",
+			"beside": "item:supplementaries:bomb",
+			"text": "item:supplementaries:bomb"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_creativecompat:bombs_hurt_mobs_but_break_only_fragile",
+			"title": "Combat and Armor",
+			"topic": "Bombs",
+			"beside": "item:supplementaries:bomb_blue",
+			"text": "item:supplementaries:bomb_blue"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_loading_tips:infinity_bows_never_run_out_of_arrows_as_long_as",
+			"title": "Combat and Armor",
+			"topic": "Bow enchantments",
+			"text": "$(li)On bows, Power adds damage, Punch knockback, Flame fire, and Infinity spares arrows; Infinity and Mending exclude each other"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_loading_tips:infinity_bows_never_run_out_of_arrows_as_long_as",
+			"title": "Combat and Armor",
+			"topic": "Bow enchantments",
+			"beside": "enchantment:minecraft:power",
+			"text": "enchantment:minecraft:power"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_loading_tips:infinity_bows_never_run_out_of_arrows_as_long_as",
+			"title": "Combat and Armor",
+			"topic": "Bow enchantments",
+			"beside": "enchantment:minecraft:punch",
+			"text": "enchantment:minecraft:punch"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_loading_tips:infinity_bows_never_run_out_of_arrows_as_long_as",
+			"title": "Combat and Armor",
+			"topic": "Bow enchantments",
+			"beside": "enchantment:minecraft:flame",
+			"text": "enchantment:minecraft:flame"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_loading_tips:infinity_bows_never_run_out_of_arrows_as_long_as",
+			"title": "Combat and Armor",
+			"topic": "Bow enchantments",
+			"beside": "enchantment:minecraft:infinity",
+			"text": "enchantment:minecraft:infinity"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_creativeequipment:copper_gear_you_wear_or_carry_can_poison",
+			"title": "Combat and Armor",
+			"topic": "Copper gear poisoning",
+			"text": "$(li)Copper gear you wear or carry can poison you once it is fully oxidized; wax it with honeycomb to stop that"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_creativeequipment:copper_gear_you_wear_or_carry_can_poison",
+			"title": "Combat and Armor",
+			"topic": "Copper gear poisoning",
+			"beside": "item:everythingcopper:copper_sword",
+			"text": "item:everythingcopper:copper_sword"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_creativeequipment:copper_gear_you_wear_or_carry_can_poison",
+			"title": "Combat and Armor",
+			"topic": "Copper gear poisoning",
+			"beside": "item:everythingcopper:copper_chestplate",
+			"text": "item:everythingcopper:copper_chestplate"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_loading_tips:multishot_crossbows_fire_three_arrows_for_the",
+			"title": "Combat and Armor",
+			"topic": "Crossbow enchantments",
+			"text": "$(li)Multishot fires three arrows and Piercing goes through mobs, but not both; Quick Charge reloads faster"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_loading_tips:multishot_crossbows_fire_three_arrows_for_the",
+			"title": "Combat and Armor",
+			"topic": "Crossbow enchantments",
+			"beside": "enchantment:minecraft:multishot",
+			"text": "enchantment:minecraft:multishot"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_loading_tips:multishot_crossbows_fire_three_arrows_for_the",
+			"title": "Combat and Armor",
+			"topic": "Crossbow enchantments",
+			"beside": "enchantment:minecraft:piercing",
+			"text": "enchantment:minecraft:piercing"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_loading_tips:multishot_crossbows_fire_three_arrows_for_the",
+			"title": "Combat and Armor",
+			"topic": "Crossbow enchantments",
+			"beside": "enchantment:minecraft:quick_charge",
+			"text": "enchantment:minecraft:quick_charge"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_creativeequipment:echo_tools_defend_too_a_hit_gives_the",
+			"title": "Combat and Armor",
+			"topic": "Echo tools",
+			"text": "$(li)Echo tools defend too: a hit gives the target Weakness II and Darkness for 5 seconds"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_creativeequipment:echo_tools_defend_too_a_hit_gives_the",
+			"title": "Combat and Armor",
+			"topic": "Echo tools",
+			"beside": "item:create_deep_dark:echo_sword",
+			"text": "item:create_deep_dark:echo_sword"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_creativeequipment:echo_tools_defend_too_a_hit_gives_the",
+			"title": "Combat and Armor",
+			"topic": "Echo tools",
+			"beside": "item:creativeequipment:echo_axe",
+			"text": "item:creativeequipment:echo_axe"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_creativeequipment:a_full_set_of_felsic_armor_gives_longer",
+			"title": "Combat and Armor",
+			"topic": "Felsic gear",
+			"text": "$(li)A full set of felsic armor gives longer reach, higher jumps and resistance to magic damage"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_creativeequipment:a_full_set_of_felsic_armor_gives_longer",
+			"title": "Combat and Armor",
+			"topic": "Felsic gear",
+			"beside": "item:felsic_gear:felsic_ingot",
+			"text": "item:felsic_gear:felsic_ingot"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_creativeequipment:a_full_set_of_felsic_armor_gives_longer",
+			"title": "Combat and Armor",
+			"topic": "Felsic gear",
+			"beside": "item:dragonloot:dragon_scale",
+			"text": "item:dragonloot:dragon_scale"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_loading_tips:firework_rockets_with_stars_deal_blast_damage",
+			"title": "Combat and Armor",
+			"topic": "Firework rockets",
+			"text": "$(li)Firework rockets with stars deal blast damage when fired from crossbows"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_loading_tips:firework_rockets_with_stars_deal_blast_damage",
+			"title": "Combat and Armor",
+			"topic": "Firework rockets",
+			"beside": "item:minecraft:firework_rocket",
+			"text": "item:minecraft:firework_rocket"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_loading_tips:firework_rockets_with_stars_deal_blast_damage",
+			"title": "Combat and Armor",
+			"topic": "Firework rockets",
+			"beside": "item:minecraft:firework_star",
+			"text": "item:minecraft:firework_star"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_loading_tips:impaling_tridents_deal_extra_damage_to_all",
+			"title": "Combat and Armor",
+			"topic": "Impaling enchantment",
+			"text": "$(li)Impaling tridents deal extra damage to all aquatic mobs"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_loading_tips:impaling_tridents_deal_extra_damage_to_all",
+			"title": "Combat and Armor",
+			"topic": "Impaling enchantment",
+			"beside": "enchantment:minecraft:impaling",
+			"text": "enchantment:minecraft:impaling"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_creativeequipment:rename_a_message_arrow_and_fire_it_your",
+			"title": "Combat and Armor",
+			"topic": "Message arrows",
+			"text": "$(li)Rename a message arrow and fire it: your message shows wherever it lands"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_creativeequipment:rename_a_message_arrow_and_fire_it_your",
+			"title": "Combat and Armor",
+			"topic": "Message arrows",
+			"beside": "item:nock_enough_arrows:message_arrow",
+			"text": "item:nock_enough_arrows:message_arrow"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_loading_tips:blast_protection_reduces_explosion_damage_and",
+			"title": "Combat and Armor",
+			"topic": "Protection enchantments",
+			"text": "$(li)Protection, Fire, Blast and Projectile Protection exclude each other; each specific one guards best against its own damage"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_loading_tips:blast_protection_reduces_explosion_damage_and",
+			"title": "Combat and Armor",
+			"topic": "Protection enchantments",
+			"beside": "enchantment:minecraft:protection",
+			"text": "enchantment:minecraft:protection"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_loading_tips:blast_protection_reduces_explosion_damage_and",
+			"title": "Combat and Armor",
+			"topic": "Protection enchantments",
+			"beside": "enchantment:minecraft:fire_protection",
+			"text": "enchantment:minecraft:fire_protection"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_loading_tips:blast_protection_reduces_explosion_damage_and",
+			"title": "Combat and Armor",
+			"topic": "Protection enchantments",
+			"beside": "enchantment:minecraft:blast_protection",
+			"text": "enchantment:minecraft:blast_protection"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_loading_tips:blast_protection_reduces_explosion_damage_and",
+			"title": "Combat and Armor",
+			"topic": "Protection enchantments",
+			"beside": "enchantment:minecraft:projectile_protection",
+			"text": "enchantment:minecraft:projectile_protection"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_creativecompat:a_quiver_holds_up_to_9_kinds_of_arrow_hold_r",
+			"title": "Combat and Armor",
+			"topic": "Quivers",
+			"text": "$(li)A quiver holds up to 9 kinds of arrow; hold [$(k:supplementaries.keybind.quiver)] and scroll to choose one"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_creativecompat:a_quiver_holds_up_to_9_kinds_of_arrow_hold_r",
+			"title": "Combat and Armor",
+			"topic": "Quivers",
+			"beside": "item:supplementaries:quiver",
+			"text": "item:supplementaries:quiver"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_loading_tips:axes_disable_shields",
+			"title": "Combat and Armor",
+			"topic": "Shields",
+			"text": "$(li)Shields cut damage from the front, Creeper blasts included, and better shields cut more; an axe hit disables one for 5 seconds"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_loading_tips:axes_disable_shields",
+			"title": "Combat and Armor",
+			"topic": "Shields",
+			"beside": "item:minecraft:shield",
+			"text": "item:minecraft:shield"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_loading_tips:spectral_arrows_highlight_enemies",
+			"title": "Combat and Armor",
+			"topic": "Spectral arrows",
+			"text": "$(li)Spectral arrows highlight enemies"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_loading_tips:spectral_arrows_highlight_enemies",
+			"title": "Combat and Armor",
+			"topic": "Spectral arrows",
+			"beside": "item:minecraft:spectral_arrow",
+			"text": "item:minecraft:spectral_arrow"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_loading_tips:sweeping_edge_increases_the_damage_of_your",
+			"title": "Combat and Armor",
+			"topic": "Sweeping edge enchantment",
+			"text": "$(li)Sweeping Edge increases the damage of your sword's sweep attack"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_loading_tips:sweeping_edge_increases_the_damage_of_your",
+			"title": "Combat and Armor",
+			"topic": "Sweeping edge enchantment",
+			"beside": "enchantment:minecraft:sweeping",
+			"text": "enchantment:minecraft:sweeping"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_loading_tips:smite_deals_massive_damage_to_undead_mobs_like",
+			"title": "Combat and Armor",
+			"topic": "Sword damage enchantments",
+			"text": "$(li)Smite hits undead harder, Bane of Arthropods hits spiders harder and cuts cobwebs fast; neither combines with Sharpness"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_loading_tips:smite_deals_massive_damage_to_undead_mobs_like",
+			"title": "Combat and Armor",
+			"topic": "Sword damage enchantments",
+			"beside": "enchantment:minecraft:sharpness",
+			"text": "enchantment:minecraft:sharpness"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_loading_tips:smite_deals_massive_damage_to_undead_mobs_like",
+			"title": "Combat and Armor",
+			"topic": "Sword damage enchantments",
+			"beside": "enchantment:minecraft:smite",
+			"text": "enchantment:minecraft:smite"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_loading_tips:smite_deals_massive_damage_to_undead_mobs_like",
+			"title": "Combat and Armor",
+			"topic": "Sword damage enchantments",
+			"beside": "enchantment:minecraft:bane_of_arthropods",
+			"text": "enchantment:minecraft:bane_of_arthropods"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_loading_tips:thorns_damage_enemies_who_hit_you",
+			"title": "Combat and Armor",
+			"topic": "Thorns enchantment",
+			"text": "$(li)Thorns damage enemies who hit you"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_loading_tips:thorns_damage_enemies_who_hit_you",
+			"title": "Combat and Armor",
+			"topic": "Thorns enchantment",
+			"beside": "enchantment:minecraft:thorns",
+			"text": "enchantment:minecraft:thorns"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_loading_tips:tipped_arrows_can_apply_potion_effects_from_a",
+			"title": "Combat and Armor",
+			"topic": "Tipped arrows",
+			"text": "$(li)Tipped arrows can apply potion effects from a distance"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_loading_tips:tipped_arrows_can_apply_potion_effects_from_a",
+			"title": "Combat and Armor",
+			"topic": "Tipped arrows",
+			"beside": "item:minecraft:tipped_arrow",
+			"text": "item:minecraft:tipped_arrow"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_loading_tips:totems_of_undying_must_be_held_to_save_you_from",
+			"title": "Combat and Armor",
+			"topic": "Totem of undying",
+			"text": "$(li)A totem of undying saves you in your hand or your charm slot"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_loading_tips:totems_of_undying_must_be_held_to_save_you_from",
+			"title": "Combat and Armor",
+			"topic": "Totem of undying",
+			"beside": "item:minecraft:totem_of_undying",
+			"text": "item:minecraft:totem_of_undying"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_creativeequipment:wandering_traders_sometimes_sell_arrows",
+			"title": "Combat and Armor",
+			"topic": "Trader arrows",
+			"text": "$(li)Wandering traders sometimes sell arrows you can't craft, like ethereal and cupid arrows"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_creativeequipment:wandering_traders_sometimes_sell_arrows",
+			"title": "Combat and Armor",
+			"topic": "Trader arrows",
+			"beside": "item:nock_enough_arrows:cupid_arrow",
+			"text": "item:nock_enough_arrows:cupid_arrow"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_loading_tips:loyalty_tridents_fly_back_to_your_hand_after",
+			"title": "Combat and Armor",
+			"topic": "Trident enchantments",
+			"text": "$(li)Tridents: Loyalty returns them, Channeling calls lightning, Riptide launches you in rain, water or a cauldron but excludes both"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_loading_tips:loyalty_tridents_fly_back_to_your_hand_after",
+			"title": "Combat and Armor",
+			"topic": "Trident enchantments",
+			"beside": "enchantment:minecraft:loyalty",
+			"text": "enchantment:minecraft:loyalty"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_loading_tips:loyalty_tridents_fly_back_to_your_hand_after",
+			"title": "Combat and Armor",
+			"topic": "Trident enchantments",
+			"beside": "enchantment:minecraft:channeling",
+			"text": "enchantment:minecraft:channeling"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_loading_tips:loyalty_tridents_fly_back_to_your_hand_after",
+			"title": "Combat and Armor",
+			"topic": "Trident enchantments",
+			"beside": "enchantment:minecraft:riptide",
+			"text": "enchantment:minecraft:riptide"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_creativeequipment:torch_arrows_light_dark_spots_from_afar",
+			"title": "Combat and Armor",
+			"topic": "Utility arrows",
+			"text": "$(li)Torch arrows light dark spots from afar; rope arrows hang a climbable rope where they land"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_creativeequipment:seeker_arrows_home_in_drill_arrows_break_a",
+			"title": "Combat and Armor",
+			"topic": "Utility arrows",
+			"text": "$(li)Seeker arrows home in, drill arrows break a block, and teleportation arrows take you where they land"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "|tip_on_creativeequipment:torch_arrows_light_dark_spots_from_afar,tip_on_creativeequipment:seeker_arrows_home_in_drill_arrows_break_a",
+			"title": "Combat and Armor",
+			"topic": "Utility arrows",
+			"beside": "item:nock_enough_arrows:torch_arrow",
+			"text": "item:nock_enough_arrows:torch_arrow"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "|tip_on_creativeequipment:torch_arrows_light_dark_spots_from_afar,tip_on_creativeequipment:seeker_arrows_home_in_drill_arrows_break_a",
+			"title": "Combat and Armor",
+			"topic": "Utility arrows",
+			"beside": "item:supplementaries:rope_arrow",
+			"text": "item:supplementaries:rope_arrow"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "|tip_on_creativeequipment:torch_arrows_light_dark_spots_from_afar,tip_on_creativeequipment:seeker_arrows_home_in_drill_arrows_break_a",
+			"title": "Combat and Armor",
+			"topic": "Utility arrows",
+			"beside": "item:nock_enough_arrows:seeker_arrow",
+			"text": "item:nock_enough_arrows:seeker_arrow"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "|tip_on_creativeequipment:torch_arrows_light_dark_spots_from_afar,tip_on_creativeequipment:seeker_arrows_home_in_drill_arrows_break_a",
+			"title": "Combat and Armor",
+			"topic": "Utility arrows",
+			"beside": "item:nock_enough_arrows:drill_arrow",
+			"text": "item:nock_enough_arrows:drill_arrow"
+		}
+	]
+}

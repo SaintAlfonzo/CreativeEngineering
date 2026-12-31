@@ -2,7 +2,7 @@
   "tips": [
     {
       "id": "creativeatmosphere:a_seeds_tooltip_names_its_fertile_season",
-      "text": "A seed's tooltip names its fertile season; crops grow faster in season and slower out of it, and bone meal always works",
+      "text": "A seed's tooltip names its fertile season; crops grow faster in season and slower out of it, and bone meal works above Y 48",
       "config": "creativeatmosphere-common:crop_seasons.enabled"
     },
     {
@@ -42,12 +42,12 @@
     },
     {
       "id": "creativeatmosphere:biome_season_weather_height_water_and",
-      "text": "Biome, season, weather, height, water and nearby heat affect your body temperature; too hot or too cold slows and then hurts you",
+      "text": "Biome, season, weather, height, water and heat sources change your temperature; extremes hurt you, and cold also slows you",
       "config": "creativeatmosphere-common:temperature.enabled"
     },
     {
       "id": "creativeatmosphere:you_cant_sleep_while_hot_burning_cold_or",
-      "text": "You can't sleep while hot, burning, cold or freezing; warm up or cool down first",
+      "text": "You can't sleep while burning or freezing; warm up or cool down first",
       "config": [
         "creativeatmosphere-common:temperature.enabled",
         "creativeatmosphere-common:temperature.effects.enabled"

@@ -34,7 +34,7 @@
 			"type": "creativecompat:tip",
 			"flag": "tip_on_loading_tips:water_buckets_negate_fall_damage",
 			"title": "Vanilla",
-			"text": "$(li)Land in water, powder snow, cobwebs or on a slime block to take no fall damage; hay bales and honey blocks cut it by 80%"
+			"text": "$(li)Land in water, powder snow or on a slime block to take no fall damage; hay bales and honey blocks cut it by 80%, and a cobweb softens it"
 		},
 		{
 			"type": "creativecompat:tip",

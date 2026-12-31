@@ -1,0 +1,382 @@
+{
+	"name": "The End",
+	"icon": "minecraft:end_stone",
+	"category": "creativecompat:beside_tooltips",
+	"sortnum": 16,
+	"read_by_default": true,
+	"flag": "|tip_on_creativeatmosphere:the_end_has_no_air_your_breath_lasts,tip_on_loading_tips:chorus_fruit_teleports_you_randomly,tip_on_creativeequipment:a_dragon_anvil_never_breaks_from_use,tip_on_creativeequipment:full_dragon_armor_stacks_resistances,tip_on_creativeequipment:holding_a_dragon_bow_turns_you_invisible,tip_on_creativeequipment:dragon_gear_slowly_repairs_itself,tip_on_creativeequipment:felsic_gear_can_be_bound_to_dragon_scale,tip_on_creativeequipment:dragon_horse_armor_gives_your_horse,tip_on_creativeequipment:each_dragon_tool_has_its_own_effect_the,tip_on_creativeequipment:a_hit_from_a_dragon_shovel_leaves_the,tip_on_creativeequipment:a_dragon_hoe_can_refund_the_bone_meal_held,tip_on_loading_tips:the_dragon_breath_can_be_collected_in_glass,tip_on_creativeequipment:craft_an_elytra_with_a_dragon_scale_to_get,tip_on_loading_tips:end_ships_hold_the_elytra,tip_on_creativecompat:glide_over_a_campfire_on_a_hay_bale_coal_or,tip_on_loading_tips:elytra_let_you_glide_through_the_sky,tip_on_loading_tips:fireworks_boost_your_elytra_flight,tip_on_creativecompat:an_end_crystal_on_a_pedestal_where_a,tip_on_creativeatmosphere:the_end_has_half_gravity_you_jump_higher,tip_on_loading_tips:end_crystals_respawn_the_ender_dragon,tip_on_loading_tips:end_crystal_beams_can_be_blocked_with_blocks_to,tip_on_creativedelight:kill_mobs_with_a_knife_for_extra_drops_ender,tip_on_creativedelight:soul_torches_light_only_soul_campfires_and,tip_on_loading_tips:lingering_potions_are_made_using_dragon_breath,tip_on_creativecompat:hold_shulker_shells_in_both_hands_and_sneak,tip_on_loading_tips:shulker_boxes_are_portable_chests,tip_on_loading_tips:shulkers_fire_levitation_bullets,tip_on_creativeworldgen:wrappist_geodes_grow_in_the_outer_end_the",
+	"pages": [
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_creativeatmosphere:the_end_has_no_air_your_breath_lasts",
+			"title": "The End",
+			"topic": "Airless places",
+			"text": "$(li)The End has no air: your breath lasts 45 seconds, then it hurts. Bring a diving helmet and a filled backtank; potions do not help"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_loading_tips:chorus_fruit_teleports_you_randomly",
+			"title": "The End",
+			"topic": "Chorus fruit",
+			"text": "$(li)Chorus fruit teleports you randomly"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_loading_tips:chorus_fruit_teleports_you_randomly",
+			"title": "The End",
+			"topic": "Chorus fruit",
+			"beside": "item:minecraft:chorus_fruit",
+			"text": "item:minecraft:chorus_fruit"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_creativeequipment:a_dragon_anvil_never_breaks_from_use",
+			"title": "The End",
+			"topic": "Dragon anvil",
+			"text": "$(li)A dragon anvil never breaks from use"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_creativeequipment:a_dragon_anvil_never_breaks_from_use",
+			"title": "The End",
+			"topic": "Dragon anvil",
+			"beside": "item:dragonloot:dragon_anvil",
+			"text": "item:dragonloot:dragon_anvil"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_creativeequipment:full_dragon_armor_stacks_resistances",
+			"title": "The End",
+			"topic": "Dragon armor",
+			"text": "$(li)Full dragon armor stacks resistances, removes fall damage and extends your reach"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_creativeequipment:full_dragon_armor_stacks_resistances",
+			"title": "The End",
+			"topic": "Dragon armor",
+			"beside": "item:dragonloot:dragon_chestplate",
+			"text": "item:dragonloot:dragon_chestplate"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_creativeequipment:holding_a_dragon_bow_turns_you_invisible",
+			"title": "The End",
+			"topic": "Dragon bow",
+			"text": "$(li)Holding a dragon bow turns you invisible; its arrows slow targets and make them glow"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_creativeequipment:holding_a_dragon_bow_turns_you_invisible",
+			"title": "The End",
+			"topic": "Dragon bow",
+			"beside": "item:dragonloot:dragon_bow",
+			"text": "item:dragonloot:dragon_bow"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_creativeequipment:dragon_gear_slowly_repairs_itself",
+			"title": "The End",
+			"topic": "Dragon gear repair",
+			"text": "$(li)Dragon gear slowly repairs itself"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_creativeequipment:dragon_gear_slowly_repairs_itself",
+			"title": "The End",
+			"topic": "Dragon gear repair",
+			"beside": "item:dragonloot:dragon_pickaxe",
+			"text": "item:dragonloot:dragon_pickaxe"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_creativeequipment:felsic_gear_can_be_bound_to_dragon_scale",
+			"title": "The End",
+			"topic": "Dragon gear upgrading",
+			"text": "$(li)Felsic gear can be bound to dragon scale to upgrade it into dragon gear"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_creativeequipment:felsic_gear_can_be_bound_to_dragon_scale",
+			"title": "The End",
+			"topic": "Dragon gear upgrading",
+			"beside": "item:dragonloot:dragon_scale",
+			"text": "item:dragonloot:dragon_scale"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_creativeequipment:dragon_horse_armor_gives_your_horse",
+			"title": "The End",
+			"topic": "Dragon horse armor",
+			"text": "$(li)Dragon horse armor gives your horse Regeneration, extra health and Resistance"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_creativeequipment:dragon_horse_armor_gives_your_horse",
+			"title": "The End",
+			"topic": "Dragon horse armor",
+			"beside": "item:dragonloot:dragon_horse_armor",
+			"text": "item:dragonloot:dragon_horse_armor"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_creativeequipment:each_dragon_tool_has_its_own_effect_the",
+			"title": "The End",
+			"topic": "Dragon tools",
+			"text": "$(li)Each dragon tool has its own effect: the sword drains life from kills and the axe makes targets float"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_creativeequipment:a_hit_from_a_dragon_shovel_leaves_the",
+			"title": "The End",
+			"topic": "Dragon tools",
+			"text": "$(li)A hit from a dragon shovel leaves the target disoriented and confused"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_creativeequipment:a_dragon_hoe_can_refund_the_bone_meal_held",
+			"title": "The End",
+			"topic": "Dragon tools",
+			"text": "$(li)A dragon hoe can refund the bone meal held in your off hand"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "|tip_on_creativeequipment:each_dragon_tool_has_its_own_effect_the,tip_on_creativeequipment:a_hit_from_a_dragon_shovel_leaves_the,tip_on_creativeequipment:a_dragon_hoe_can_refund_the_bone_meal_held",
+			"title": "The End",
+			"topic": "Dragon tools",
+			"beside": "item:dragonloot:dragon_sword",
+			"text": "item:dragonloot:dragon_sword"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "|tip_on_creativeequipment:each_dragon_tool_has_its_own_effect_the,tip_on_creativeequipment:a_hit_from_a_dragon_shovel_leaves_the,tip_on_creativeequipment:a_dragon_hoe_can_refund_the_bone_meal_held",
+			"title": "The End",
+			"topic": "Dragon tools",
+			"beside": "item:dragonloot:dragon_axe",
+			"text": "item:dragonloot:dragon_axe"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "|tip_on_creativeequipment:each_dragon_tool_has_its_own_effect_the,tip_on_creativeequipment:a_hit_from_a_dragon_shovel_leaves_the,tip_on_creativeequipment:a_dragon_hoe_can_refund_the_bone_meal_held",
+			"title": "The End",
+			"topic": "Dragon tools",
+			"beside": "item:dragonloot:dragon_shovel",
+			"text": "item:dragonloot:dragon_shovel"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "|tip_on_creativeequipment:each_dragon_tool_has_its_own_effect_the,tip_on_creativeequipment:a_hit_from_a_dragon_shovel_leaves_the,tip_on_creativeequipment:a_dragon_hoe_can_refund_the_bone_meal_held",
+			"title": "The End",
+			"topic": "Dragon tools",
+			"beside": "item:dragonloot:dragon_hoe",
+			"text": "item:dragonloot:dragon_hoe"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_loading_tips:the_dragon_breath_can_be_collected_in_glass",
+			"title": "The End",
+			"topic": "Dragon's breath",
+			"text": "$(li)Dragon breath can be collected in glass bottles"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_loading_tips:the_dragon_breath_can_be_collected_in_glass",
+			"title": "The End",
+			"topic": "Dragon's breath",
+			"beside": "item:minecraft:dragon_breath",
+			"text": "item:minecraft:dragon_breath"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_creativeequipment:craft_an_elytra_with_a_dragon_scale_to_get",
+			"title": "The End",
+			"topic": "Elytra crafting",
+			"text": "$(li)Craft an elytra with a dragon scale to get a second elytra. The Ender Dragon drops the scales"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_loading_tips:end_ships_hold_the_elytra",
+			"title": "The End",
+			"topic": "Elytra crafting",
+			"text": "$(li)Every player can take an elytra from each End ship"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "|tip_on_creativeequipment:craft_an_elytra_with_a_dragon_scale_to_get,tip_on_loading_tips:end_ships_hold_the_elytra",
+			"title": "The End",
+			"topic": "Elytra crafting",
+			"beside": "item:minecraft:elytra",
+			"text": "item:minecraft:elytra"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_creativecompat:glide_over_a_campfire_on_a_hay_bale_coal_or",
+			"title": "The End",
+			"topic": "Elytra gliding",
+			"text": "$(li)Glide over a campfire on a hay bale, coal or charcoal block for a lift; a soul campfire on one pulls you down"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_loading_tips:elytra_let_you_glide_through_the_sky",
+			"title": "The End",
+			"topic": "Elytra gliding",
+			"text": "$(li)Elytra let you glide from a height; repair them with phantom membrane"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_loading_tips:fireworks_boost_your_elytra_flight",
+			"title": "The End",
+			"topic": "Elytra gliding",
+			"text": "$(li)Fireworks boost elytra flight"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_creativecompat:an_end_crystal_on_a_pedestal_where_a",
+			"title": "The End",
+			"topic": "Enchanting table power",
+			"text": "$(li)An end crystal on a pedestal where a bookshelf would stand gives an enchanting table 3 bookshelves of power"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_creativecompat:an_end_crystal_on_a_pedestal_where_a",
+			"title": "The End",
+			"topic": "Enchanting table power",
+			"beside": "item:minecraft:enchanting_table",
+			"text": "item:minecraft:enchanting_table"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_creativecompat:an_end_crystal_on_a_pedestal_where_a",
+			"title": "The End",
+			"topic": "Enchanting table power",
+			"beside": "item:minecraft:bookshelf",
+			"text": "item:minecraft:bookshelf"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_creativecompat:an_end_crystal_on_a_pedestal_where_a",
+			"title": "The End",
+			"topic": "Enchanting table power",
+			"beside": "item:minecraft:end_crystal",
+			"text": "item:minecraft:end_crystal"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_creativeatmosphere:the_end_has_half_gravity_you_jump_higher",
+			"title": "The End",
+			"topic": "End gravity",
+			"text": "$(li)The End has half gravity: you jump higher and fall damage starts at twice the height, but not while gliding"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_loading_tips:end_crystals_respawn_the_ender_dragon",
+			"title": "The End",
+			"topic": "Ender dragon fight",
+			"text": "$(li)End crystals respawn the Ender Dragon"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_loading_tips:end_crystal_beams_can_be_blocked_with_blocks_to",
+			"title": "The End",
+			"topic": "Ender dragon fight",
+			"text": "$(li)End crystal beams can be blocked with blocks to stop the Dragon's heal"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "|tip_on_loading_tips:end_crystals_respawn_the_ender_dragon,tip_on_loading_tips:end_crystal_beams_can_be_blocked_with_blocks_to",
+			"title": "The End",
+			"topic": "Ender dragon fight",
+			"beside": "item:minecraft:end_crystal",
+			"text": "item:minecraft:end_crystal"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_creativedelight:kill_mobs_with_a_knife_for_extra_drops_ender",
+			"title": "The End",
+			"topic": "Knife drops",
+			"text": "$(li)Kill mobs with a knife for extra drops: Ender Dragon meat and teeth, Shulker meat, bat wings and spider legs"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_creativedelight:kill_mobs_with_a_knife_for_extra_drops_ender",
+			"title": "The End",
+			"topic": "Knife drops",
+			"beside": "item:farmersdelight:iron_knife",
+			"text": "item:farmersdelight:iron_knife"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_creativedelight:soul_torches_light_only_soul_campfires_and",
+			"title": "The End",
+			"topic": "Lighting campfires",
+			"text": "$(li)Soul torches light only soul campfires, and in the End no other campfire burns"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_loading_tips:lingering_potions_are_made_using_dragon_breath",
+			"title": "The End",
+			"topic": "Lingering potions",
+			"text": "$(li)Lingering potions are made using dragon breath"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_loading_tips:lingering_potions_are_made_using_dragon_breath",
+			"title": "The End",
+			"topic": "Lingering potions",
+			"beside": "item:minecraft:lingering_potion",
+			"text": "item:minecraft:lingering_potion"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_creativecompat:hold_shulker_shells_in_both_hands_and_sneak",
+			"title": "The End",
+			"topic": "Shulker boxes",
+			"text": "$(li)Hold shulker shells in both hands and [$(k:key.sneak)] + right-click a chest to pack it, items and all, into a shulker box"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_loading_tips:shulker_boxes_are_portable_chests",
+			"title": "The End",
+			"topic": "Shulker boxes",
+			"text": "$(li)Shulker boxes keep their items when broken; craft them from shulker shells, dropped by Shulkers in End Cities"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "|tip_on_creativecompat:hold_shulker_shells_in_both_hands_and_sneak,tip_on_loading_tips:shulker_boxes_are_portable_chests",
+			"title": "The End",
+			"topic": "Shulker boxes",
+			"beside": "item:minecraft:shulker_box",
+			"text": "item:minecraft:shulker_box"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "|tip_on_creativecompat:hold_shulker_shells_in_both_hands_and_sneak,tip_on_loading_tips:shulker_boxes_are_portable_chests",
+			"title": "The End",
+			"topic": "Shulker boxes",
+			"beside": "item:minecraft:shulker_shell",
+			"text": "item:minecraft:shulker_shell"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_loading_tips:shulkers_fire_levitation_bullets",
+			"title": "The End",
+			"topic": "Shulkers",
+			"text": "$(li)Shulkers fire levitation bullets"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_creativeworldgen:wrappist_geodes_grow_in_the_outer_end_the",
+			"title": "The End",
+			"topic": "Wrappist geodes",
+			"text": "$(li)Wrappist geodes grow in the outer End; the shard brews into a potion of Long Reach"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_creativeworldgen:wrappist_geodes_grow_in_the_outer_end_the",
+			"title": "The End",
+			"topic": "Wrappist geodes",
+			"beside": "item:geode:wrappist_shard",
+			"text": "item:geode:wrappist_shard"
+		}
+	]
+}

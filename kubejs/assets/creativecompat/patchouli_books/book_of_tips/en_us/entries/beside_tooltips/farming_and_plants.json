@@ -1,0 +1,391 @@
+{
+	"name": "Farming and Plants",
+	"icon": "minecraft:wheat",
+	"category": "creativecompat:beside_tooltips",
+	"sortnum": 4,
+	"read_by_default": true,
+	"flag": "|tip_on_loading_tips:sweet_berry_bushes_slow_you_down_and_deal_damage,tip_on_loading_tips:big_dripleaves_collapse_under_weight,tip_on_loading_tips:composters_turn_food_into_bone_meal,tip_on_creativedelight:crows_eat_crops_and_steal_shiny_items_a,tip_on_creativedelight:farmer_villagers_tend_crops_on_rich_farmland,tip_on_creativedelight:fertile_soil_needs_no_tilling_and_cant_be,tip_on_creativedelight:crops_give_about_a_third_more_on_rich_soil,tip_on_creativedelight:a_field_sprinkler_waters_farmland_within_7,tip_on_creativedelight:fruit_tree_branches,tip_on_loading_tips:glow_berries_provide_light_and_food,tip_on_creativedelight:melon_pumpkin_and_cantaloupe_stems_can_carry,tip_on_loading_tips:pumpkins_need_space_to_grow,tip_on_creativecompat:shear_a_grass_block_to_stop_it_spreading_or,tip_on_creativedelight:right_click_ripe_crops_to_harvest_and,tip_on_loading_tips:mangrove_trees_grow_in_water,tip_on_creativedelight:mixed_seeds_grow_into_a_random_crop,tip_on_creativedelight:place_a_mushroom_on_rich_soil_and_it_slowly,tip_on_creativedelight:a_dispenser_plants_the_seeds_of_a_seed_pouch,tip_on_creativecompat:fill_a_silt_pot_with_rooted_dirt_and_any,tip_on_creativedelight:strawberries_grown_above_y_192_turn_white,tip_on_loading_tips:sugar_cane_grows_on_sand_or_dirt,tip_on_creativedelight:with_the_tilling_enchantment_sneak_and_use_a,tip_on_creativedelight:put_a_tree_tapper_on_a_spruce_birch_or_dark,tip_on_creativecompat:shear_a_vine_to_stop_it_from_growing,tip_on_creativedelight:watering_cans_come_in_six_tiers_copper_to,tip_on_creativedelight:load_fertilizer_from_your_off_hand_into_a,tip_on_creativedelight:refill_a_watering_can_from_any_water_source",
+	"pages": [
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_loading_tips:sweet_berry_bushes_slow_you_down_and_deal_damage",
+			"title": "Farming and Plants",
+			"topic": "Berry bushes",
+			"text": "$(li)Sweet berry bushes slow and hurt you unless you wear leggings; raspberry bushes only slow you"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_loading_tips:sweet_berry_bushes_slow_you_down_and_deal_damage",
+			"title": "Farming and Plants",
+			"topic": "Berry bushes",
+			"beside": "item:minecraft:sweet_berries",
+			"text": "item:minecraft:sweet_berries"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_loading_tips:big_dripleaves_collapse_under_weight",
+			"title": "Farming and Plants",
+			"topic": "Big dripleaves",
+			"text": "$(li)Big dripleaves collapse under weight"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_loading_tips:big_dripleaves_collapse_under_weight",
+			"title": "Farming and Plants",
+			"topic": "Big dripleaves",
+			"beside": "item:minecraft:big_dripleaf",
+			"text": "item:minecraft:big_dripleaf"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_loading_tips:composters_turn_food_into_bone_meal",
+			"title": "Farming and Plants",
+			"topic": "Composters",
+			"text": "$(li)Composters turn plants, food, straw, bark, sawdust and others into bone meal"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_loading_tips:composters_turn_food_into_bone_meal",
+			"title": "Farming and Plants",
+			"topic": "Composters",
+			"beside": "item:minecraft:composter",
+			"text": "item:minecraft:composter"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_creativedelight:crows_eat_crops_and_steal_shiny_items_a",
+			"title": "Farming and Plants",
+			"topic": "Crows and scarecrows",
+			"text": "$(li)Crows eat crops and steal shiny items; a scarecrow, carved pumpkin or jack o'lantern keeps them 6 blocks away"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_creativedelight:crows_eat_crops_and_steal_shiny_items_a",
+			"title": "Farming and Plants",
+			"topic": "Crows and scarecrows",
+			"beside": "item:minecraft:carved_pumpkin",
+			"text": "item:minecraft:carved_pumpkin"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_creativedelight:crows_eat_crops_and_steal_shiny_items_a",
+			"title": "Farming and Plants",
+			"topic": "Crows and scarecrows",
+			"beside": "item:minecraft:jack_o_lantern",
+			"text": "item:minecraft:jack_o_lantern"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_creativedelight:farmer_villagers_tend_crops_on_rich_farmland",
+			"title": "Farming and Plants",
+			"topic": "Farmer villagers",
+			"text": "$(li)Farmer villagers tend crops on rich farmland and fertile soil as well as plain farmland"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_creativedelight:fertile_soil_needs_no_tilling_and_cant_be",
+			"title": "Farming and Plants",
+			"topic": "Farmland types",
+			"text": "$(li)Fertile soil needs no tilling and can't be trampled; soak it with a water bucket to make its crops grow faster"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_creativedelight:crops_give_about_a_third_more_on_rich_soil",
+			"title": "Farming and Plants",
+			"topic": "Farmland types",
+			"text": "$(li)Crops give about a third more on rich soil farmland and two thirds more on fertile soil"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "|tip_on_creativedelight:fertile_soil_needs_no_tilling_and_cant_be,tip_on_creativedelight:crops_give_about_a_third_more_on_rich_soil",
+			"title": "Farming and Plants",
+			"topic": "Farmland types",
+			"beside": "item:farmersdelight:rich_soil_farmland",
+			"text": "item:farmersdelight:rich_soil_farmland"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "|tip_on_creativedelight:fertile_soil_needs_no_tilling_and_cant_be,tip_on_creativedelight:crops_give_about_a_third_more_on_rich_soil",
+			"title": "Farming and Plants",
+			"topic": "Farmland types",
+			"beside": "item:farmersdelight:rich_soil",
+			"text": "item:farmersdelight:rich_soil"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_creativedelight:a_field_sprinkler_waters_farmland_within_7",
+			"title": "Farming and Plants",
+			"topic": "Field sprinkler",
+			"text": "$(li)A field sprinkler waters farmland within 7 blocks and puts out fires; next to a water source it never runs dry"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_creativedelight:a_field_sprinkler_waters_farmland_within_7",
+			"title": "Farming and Plants",
+			"topic": "Field sprinkler",
+			"beside": "item:hearthandharvest:sprinkler",
+			"text": "item:hearthandharvest:sprinkler"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_creativedelight:fruit_tree_branches",
+			"title": "Farming and Plants",
+			"topic": "Fruit trees",
+			"text": "$(li)Fruit trees slowly grow new branches, so leave them room"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_loading_tips:glow_berries_provide_light_and_food",
+			"title": "Farming and Plants",
+			"topic": "Glow berries",
+			"text": "$(li)Glow berries provide light and food"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_loading_tips:glow_berries_provide_light_and_food",
+			"title": "Farming and Plants",
+			"topic": "Glow berries",
+			"beside": "item:minecraft:glow_berries",
+			"text": "item:minecraft:glow_berries"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_creativedelight:melon_pumpkin_and_cantaloupe_stems_can_carry",
+			"title": "Farming and Plants",
+			"topic": "Gourd stems",
+			"text": "$(li)Melon, pumpkin and cantaloupe stems can carry up to four fruits, one on each side; each one takes longer than the last"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_loading_tips:pumpkins_need_space_to_grow",
+			"title": "Farming and Plants",
+			"topic": "Gourd stems",
+			"text": "$(li)Pumpkins and melons need a free dirt, grass or farmland block beside the stem to grow"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "|tip_on_creativedelight:melon_pumpkin_and_cantaloupe_stems_can_carry,tip_on_loading_tips:pumpkins_need_space_to_grow",
+			"title": "Farming and Plants",
+			"topic": "Gourd stems",
+			"beside": "item:minecraft:pumpkin_seeds",
+			"text": "item:minecraft:pumpkin_seeds"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "|tip_on_creativedelight:melon_pumpkin_and_cantaloupe_stems_can_carry,tip_on_loading_tips:pumpkins_need_space_to_grow",
+			"title": "Farming and Plants",
+			"topic": "Gourd stems",
+			"beside": "item:minecraft:melon_seeds",
+			"text": "item:minecraft:melon_seeds"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_creativecompat:shear_a_grass_block_to_stop_it_spreading_or",
+			"title": "Farming and Plants",
+			"topic": "Grass spreading",
+			"text": "$(li)Shear a grass block to stop it spreading or turning to dirt; bone meal undoes it, but not on lush grass or grass slabs"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_creativecompat:shear_a_grass_block_to_stop_it_spreading_or",
+			"title": "Farming and Plants",
+			"topic": "Grass spreading",
+			"beside": "item:minecraft:grass_block",
+			"text": "item:minecraft:grass_block"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_creativecompat:shear_a_grass_block_to_stop_it_spreading_or",
+			"title": "Farming and Plants",
+			"topic": "Grass spreading",
+			"beside": "item:minecraft:shears",
+			"text": "item:minecraft:shears"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_creativedelight:right_click_ripe_crops_to_harvest_and",
+			"title": "Farming and Plants",
+			"topic": "Hoe harvesting",
+			"text": "$(li)Right-click ripe crops to harvest and replant them; a better hoe harvests a wider area, shown first in its tooltip"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_loading_tips:mangrove_trees_grow_in_water",
+			"title": "Farming and Plants",
+			"topic": "Mangroves",
+			"text": "$(li)Mangrove trees grow in water"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_loading_tips:mangrove_trees_grow_in_water",
+			"title": "Farming and Plants",
+			"topic": "Mangroves",
+			"beside": "item:minecraft:mangrove_propagule",
+			"text": "item:minecraft:mangrove_propagule"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_creativedelight:mixed_seeds_grow_into_a_random_crop",
+			"title": "Farming and Plants",
+			"topic": "Mixed seeds",
+			"text": "$(li)Mixed seeds grow into a random crop"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_creativedelight:mixed_seeds_grow_into_a_random_crop",
+			"title": "Farming and Plants",
+			"topic": "Mixed seeds",
+			"beside": "item:vintagedelight:mixed_seeds",
+			"text": "item:vintagedelight:mixed_seeds"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_creativedelight:place_a_mushroom_on_rich_soil_and_it_slowly",
+			"title": "Farming and Plants",
+			"topic": "Mushroom colonies",
+			"text": "$(li)Place a mushroom on rich soil and it slowly grows into a colony you can harvest"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_creativedelight:a_dispenser_plants_the_seeds_of_a_seed_pouch",
+			"title": "Farming and Plants",
+			"topic": "Seed pouches",
+			"text": "$(li)A dispenser plants the seeds of a seed pouch in a 5x5 area in front of it"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_creativedelight:a_dispenser_plants_the_seeds_of_a_seed_pouch",
+			"title": "Farming and Plants",
+			"topic": "Seed pouches",
+			"beside": "item:quark:seed_pouch",
+			"text": "item:quark:seed_pouch"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_creativecompat:fill_a_silt_pot_with_rooted_dirt_and_any",
+			"title": "Farming and Plants",
+			"topic": "Silt pot",
+			"text": "$(li)Fill a silt pot with rooted dirt and any plant will grow in it"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_creativecompat:fill_a_silt_pot_with_rooted_dirt_and_any",
+			"title": "Farming and Plants",
+			"topic": "Silt pot",
+			"beside": "item:twigs:silt_pot",
+			"text": "item:twigs:silt_pot"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_creativedelight:strawberries_grown_above_y_192_turn_white",
+			"title": "Farming and Plants",
+			"topic": "Strawberries",
+			"text": "$(li)Strawberries grown above y 192 turn white"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_creativedelight:strawberries_grown_above_y_192_turn_white",
+			"title": "Farming and Plants",
+			"topic": "Strawberries",
+			"beside": "item:neapolitan:strawberries",
+			"text": "item:neapolitan:strawberries"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_creativedelight:strawberries_grown_above_y_192_turn_white",
+			"title": "Farming and Plants",
+			"topic": "Strawberries",
+			"beside": "item:neapolitan:white_strawberries",
+			"text": "item:neapolitan:white_strawberries"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_loading_tips:sugar_cane_grows_on_sand_or_dirt",
+			"title": "Farming and Plants",
+			"topic": "Sugar cane",
+			"text": "$(li)Sugar cane grows on sand or dirt"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_loading_tips:sugar_cane_grows_on_sand_or_dirt",
+			"title": "Farming and Plants",
+			"topic": "Sugar cane",
+			"beside": "item:minecraft:sugar_cane",
+			"text": "item:minecraft:sugar_cane"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_creativedelight:with_the_tilling_enchantment_sneak_and_use_a",
+			"title": "Farming and Plants",
+			"topic": "Tilling enchantment",
+			"text": "$(li)With the Tilling enchantment, hold [$(k:key.sneak)] and use a hoe to till an area up to 5x5 at once"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_creativedelight:with_the_tilling_enchantment_sneak_and_use_a",
+			"title": "Farming and Plants",
+			"topic": "Tilling enchantment",
+			"beside": "enchantment:hearthandharvest:tilling",
+			"text": "enchantment:hearthandharvest:tilling"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_creativedelight:put_a_tree_tapper_on_a_spruce_birch_or_dark",
+			"title": "Farming and Plants",
+			"topic": "Tree tapping",
+			"text": "$(li)Put a tree tapper on a spruce, birch or dark oak log to collect sap, and boil it into syrup in a cauldron"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_creativedelight:put_a_tree_tapper_on_a_spruce_birch_or_dark",
+			"title": "Farming and Plants",
+			"topic": "Tree tapping",
+			"beside": "item:hearthandharvest:tree_tapper",
+			"text": "item:hearthandharvest:tree_tapper"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_creativecompat:shear_a_vine_to_stop_it_from_growing",
+			"title": "Farming and Plants",
+			"topic": "Vines",
+			"text": "$(li)Shear a vine to stop it from growing"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_creativecompat:shear_a_vine_to_stop_it_from_growing",
+			"title": "Farming and Plants",
+			"topic": "Vines",
+			"beside": "item:minecraft:vine",
+			"text": "item:minecraft:vine"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_creativedelight:watering_cans_come_in_six_tiers_copper_to",
+			"title": "Farming and Plants",
+			"topic": "Watering cans",
+			"text": "$(li)Watering cans come in six tiers, copper to dragon; bigger tiers hold and cover more; cans also soak farmland and put out fires"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_creativedelight:load_fertilizer_from_your_off_hand_into_a",
+			"title": "Farming and Plants",
+			"topic": "Watering cans",
+			"text": "$(li)Load fertilizer from your off hand into a watering can to fertilize a whole area"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_creativedelight:refill_a_watering_can_from_any_water_source",
+			"title": "Farming and Plants",
+			"topic": "Watering cans",
+			"text": "$(li)Refill a watering can from any water source, a well or a water cauldron"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "|tip_on_creativedelight:watering_cans_come_in_six_tiers_copper_to,tip_on_creativedelight:load_fertilizer_from_your_off_hand_into_a,tip_on_creativedelight:refill_a_watering_can_from_any_water_source",
+			"title": "Farming and Plants",
+			"topic": "Watering cans",
+			"beside": "item:hearthandharvest:watering_can",
+			"text": "item:hearthandharvest:watering_can"
+		}
+	]
+}

@@ -1,0 +1,295 @@
+{
+	"name": "Tools and Magic",
+	"icon": "minecraft:enchanting_table",
+	"category": "creativecompat:beside_tooltips",
+	"sortnum": 11,
+	"read_by_default": true,
+	"flag": "|tip_on_loading_tips:anvils_can_rename_your_items,tip_on_creativemagic:combine_enchanted_gear_with_a_color_rune,tip_on_loading_tips:mending_repairs_gear_using_xp_orbs,tip_on_loading_tips:unbreaking_iii_makes_gear_last_longer,tip_on_creativecompat:piles_of_books_near_an_enchanting_table,tip_on_loading_tips:feather_falling_iv_reduces_fall_damage,tip_on_loading_tips:fortune_works_on_coal_diamonds_lapis_copper_and,tip_on_loading_tips:use_a_silk_touch_pickaxe_for_glass,tip_on_loading_tips:gold_tools_are_faster_but_break_easily,tip_on_creativetips:grindstone_repair,tip_on_creativetips:grindstone_repair_material,tip_on_creativetips:grindstone_repair_deployer,tip_on_loading_tips:grindstones_remove_enchantments,tip_on_loading_tips:looting_increases_mob_drops,tip_on_loading_tips:silk_touch_collects_beehives_with_bees_inside,tip_on_creativemagic:minecarts_launched_off_a_spectral_rail,tip_on_loading_tips:ancient_cities_are_the_only_place_to_find_swift,tip_on_creativemagic:a_botania_trinket_case_holds_any_item_like,tip_on_creativemagic:throw_a_vine_ball_at_a_wall_to_cover_it_in",
+	"pages": [
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_loading_tips:anvils_can_rename_your_items",
+			"title": "Tools and Magic",
+			"topic": "Anvils",
+			"text": "$(li)Anvils rename items cheaply and repair or combine them; costs rise with each use but never become 'Too Expensive'"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_loading_tips:anvils_can_rename_your_items",
+			"title": "Tools and Magic",
+			"topic": "Anvils",
+			"beside": "item:minecraft:anvil",
+			"text": "item:minecraft:anvil"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_creativemagic:combine_enchanted_gear_with_a_color_rune",
+			"title": "Tools and Magic",
+			"topic": "Color runes",
+			"text": "$(li)Combine enchanted gear with a color rune to change the color of its glint"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_creativemagic:combine_enchanted_gear_with_a_color_rune",
+			"title": "Tools and Magic",
+			"topic": "Color runes",
+			"beside": "item:quark:red_rune",
+			"text": "item:quark:red_rune"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_loading_tips:mending_repairs_gear_using_xp_orbs",
+			"title": "Tools and Magic",
+			"topic": "Durability enchantments",
+			"text": "$(li)Mending repairs held and worn gear with the XP orbs you collect, before the XP reaches your level"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_loading_tips:unbreaking_iii_makes_gear_last_longer",
+			"title": "Tools and Magic",
+			"topic": "Durability enchantments",
+			"text": "$(li)Unbreaking III makes gear last longer"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "|tip_on_loading_tips:mending_repairs_gear_using_xp_orbs,tip_on_loading_tips:unbreaking_iii_makes_gear_last_longer",
+			"title": "Tools and Magic",
+			"topic": "Durability enchantments",
+			"beside": "enchantment:minecraft:mending",
+			"text": "enchantment:minecraft:mending"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "|tip_on_loading_tips:mending_repairs_gear_using_xp_orbs,tip_on_loading_tips:unbreaking_iii_makes_gear_last_longer",
+			"title": "Tools and Magic",
+			"topic": "Durability enchantments",
+			"beside": "enchantment:minecraft:unbreaking",
+			"text": "enchantment:minecraft:unbreaking"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_creativecompat:piles_of_books_near_an_enchanting_table",
+			"title": "Tools and Magic",
+			"topic": "Enchanting table power",
+			"text": "$(li)Piles of books near an enchanting table count: four books, or three enchanted books, are worth one bookshelf"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_creativecompat:piles_of_books_near_an_enchanting_table",
+			"title": "Tools and Magic",
+			"topic": "Enchanting table power",
+			"beside": "item:minecraft:enchanting_table",
+			"text": "item:minecraft:enchanting_table"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_creativecompat:piles_of_books_near_an_enchanting_table",
+			"title": "Tools and Magic",
+			"topic": "Enchanting table power",
+			"beside": "item:minecraft:bookshelf",
+			"text": "item:minecraft:bookshelf"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_creativecompat:piles_of_books_near_an_enchanting_table",
+			"title": "Tools and Magic",
+			"topic": "Enchanting table power",
+			"beside": "item:minecraft:end_crystal",
+			"text": "item:minecraft:end_crystal"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_loading_tips:feather_falling_iv_reduces_fall_damage",
+			"title": "Tools and Magic",
+			"topic": "Feather falling enchantment",
+			"text": "$(li)Feather Falling cuts fall damage and stops you trampling farmland"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_loading_tips:feather_falling_iv_reduces_fall_damage",
+			"title": "Tools and Magic",
+			"topic": "Feather falling enchantment",
+			"beside": "enchantment:minecraft:feather_falling",
+			"text": "enchantment:minecraft:feather_falling"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_loading_tips:fortune_works_on_coal_diamonds_lapis_copper_and",
+			"title": "Tools and Magic",
+			"topic": "Fortune enchantment",
+			"text": "$(li)Fortune boosts ore drops, modded ores like zinc and aluminum included, and ancient debris"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_loading_tips:fortune_works_on_coal_diamonds_lapis_copper_and",
+			"title": "Tools and Magic",
+			"topic": "Fortune enchantment",
+			"beside": "enchantment:minecraft:fortune",
+			"text": "enchantment:minecraft:fortune"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_loading_tips:use_a_silk_touch_pickaxe_for_glass",
+			"title": "Tools and Magic",
+			"topic": "Glass",
+			"text": "$(li)Smelt sand into glass; glass breaks into shards unless mined with Silk Touch, and shards craft back into glass"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_loading_tips:use_a_silk_touch_pickaxe_for_glass",
+			"title": "Tools and Magic",
+			"topic": "Glass",
+			"beside": "item:minecraft:glass",
+			"text": "item:minecraft:glass"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_loading_tips:gold_tools_are_faster_but_break_easily",
+			"title": "Tools and Magic",
+			"topic": "Gold tools",
+			"text": "$(li)Gold tools mine faster than diamond, enchant well and carry Fortune II or Looting II, but wear fast and mine only what iron can"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_loading_tips:gold_tools_are_faster_but_break_easily",
+			"title": "Tools and Magic",
+			"topic": "Gold tools",
+			"beside": "item:minecraft:golden_pickaxe",
+			"text": "item:minecraft:golden_pickaxe"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_creativetips:grindstone_repair",
+			"title": "Tools and Magic",
+			"topic": "Grindstone weapon repair",
+			"text": "$(li)Sneak and right-click a grindstone with a worn metal sword or axe to repair it for free, up to a third"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_creativetips:grindstone_repair_material",
+			"title": "Tools and Magic",
+			"topic": "Grindstone weapon repair",
+			"text": "$(li)With its ingot in the other hand, a grindstone repairs a metal sword or axe up to two thirds; grind enchantments off first"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_creativetips:grindstone_repair_deployer",
+			"title": "Tools and Magic",
+			"topic": "Grindstone weapon repair",
+			"text": "$(li)A deployer using a worn metal sword or axe on a grindstone repairs it for free, up to a third"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "|tip_on_creativetips:grindstone_repair,tip_on_creativetips:grindstone_repair_material,tip_on_creativetips:grindstone_repair_deployer",
+			"title": "Tools and Magic",
+			"topic": "Grindstone weapon repair",
+			"beside": "item:minecraft:grindstone",
+			"text": "item:minecraft:grindstone"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_loading_tips:grindstones_remove_enchantments",
+			"title": "Tools and Magic",
+			"topic": "Grindstones",
+			"text": "$(li)Grindstones remove enchantments and rune colors for some XP, keep curses and names, and can rename any item for free"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_loading_tips:grindstones_remove_enchantments",
+			"title": "Tools and Magic",
+			"topic": "Grindstones",
+			"beside": "item:minecraft:grindstone",
+			"text": "item:minecraft:grindstone"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_loading_tips:looting_increases_mob_drops",
+			"title": "Tools and Magic",
+			"topic": "Looting enchantment",
+			"text": "$(li)Looting increases mob drops"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_loading_tips:looting_increases_mob_drops",
+			"title": "Tools and Magic",
+			"topic": "Looting enchantment",
+			"beside": "enchantment:minecraft:looting",
+			"text": "enchantment:minecraft:looting"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_loading_tips:silk_touch_collects_beehives_with_bees_inside",
+			"title": "Tools and Magic",
+			"topic": "Silk touch",
+			"text": "$(li)Silk Touch collects beehives with bees inside"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_loading_tips:silk_touch_collects_beehives_with_bees_inside",
+			"title": "Tools and Magic",
+			"topic": "Silk touch",
+			"beside": "enchantment:minecraft:silk_touch",
+			"text": "enchantment:minecraft:silk_touch"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_creativemagic:minecarts_launched_off_a_spectral_rail",
+			"title": "Tools and Magic",
+			"topic": "Spectral rails",
+			"text": "$(li)Minecarts launched off a spectral rail float a short way and pass through walls, until they hit dreamwood or a rail"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_creativemagic:minecarts_launched_off_a_spectral_rail",
+			"title": "Tools and Magic",
+			"topic": "Spectral rails",
+			"beside": "item:botania:ghost_rail",
+			"text": "item:botania:ghost_rail"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_loading_tips:ancient_cities_are_the_only_place_to_find_swift",
+			"title": "Tools and Magic",
+			"topic": "Swift sneak enchantment",
+			"text": "$(li)Swift Sneak, found only in Ancient City chests, lets you walk faster while crouching"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_loading_tips:ancient_cities_are_the_only_place_to_find_swift",
+			"title": "Tools and Magic",
+			"topic": "Swift sneak enchantment",
+			"beside": "enchantment:minecraft:swift_sneak",
+			"text": "enchantment:minecraft:swift_sneak"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_creativemagic:a_botania_trinket_case_holds_any_item_like",
+			"title": "Tools and Magic",
+			"topic": "Trinket case",
+			"text": "$(li)A Botania trinket case holds any item like a small chest, and lets you swap your worn trinkets quickly"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_creativemagic:a_botania_trinket_case_holds_any_item_like",
+			"title": "Tools and Magic",
+			"topic": "Trinket case",
+			"beside": "item:botania:bauble_box",
+			"text": "item:botania:bauble_box"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_creativemagic:throw_a_vine_ball_at_a_wall_to_cover_it_in",
+			"title": "Tools and Magic",
+			"topic": "Vine balls",
+			"text": "$(li)Throw a vine ball at a wall to cover it in climbable vines"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_creativemagic:throw_a_vine_ball_at_a_wall_to_cover_it_in",
+			"title": "Tools and Magic",
+			"topic": "Vine balls",
+			"beside": "item:botania:vine_ball",
+			"text": "item:botania:vine_ball"
+		}
+	]
+}

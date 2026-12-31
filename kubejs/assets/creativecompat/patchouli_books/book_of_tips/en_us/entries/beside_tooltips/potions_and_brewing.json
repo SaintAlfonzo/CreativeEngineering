@@ -1,0 +1,527 @@
+{
+	"name": "Potions and Brewing",
+	"icon": "minecraft:brewing_stand",
+	"category": "creativecompat:beside_tooltips",
+	"sortnum": 6,
+	"read_by_default": true,
+	"flag": "|tip_on_creativebrewing:mash_apples_in_the_apple_press_then_add_a,tip_on_loading_tips:beacons_require_a_pyramid_base,tip_on_creativebrewing:a_cask_takes_one_kind_of_juice_at_a_time,tip_on_creativebrewing:chorus_wine_takes_you_somewhere_unexpected,tip_on_creativebrewing:dread_nog_raises_your_bad_omen_level_so,tip_on_loading_tips:potions_of_fire_resistance_stop_lava_damage,tip_on_creativebrewing:brew_mint_leaves_into_a_mundane_potion_for,tip_on_creativebrewing:plant_grape_seeds_on_a_grapevine_stem_and,tip_on_loading_tips:potions_of_haste_speed_up_mining,tip_on_creativebrewing:plant_hops_on_the_side_of_a_log_or_on_a,tip_on_creativebrewing:an_intoxicating_drink_makes_you_tipsy_or,tip_on_loading_tips:potions_of_invisibility_greatly_reduce_mob,tip_on_creativebrewing:hot_or_cold_blocks_warm_or_cool_a_keg_it,tip_on_loading_tips:lingering_potions_create_effect_clouds,tip_on_loading_tips:milk_removes_all_potion_effects,tip_on_loading_tips:potions_of_night_vision_see_in_the_dark,tip_on_loading_tips:honey_bottles_remove_poison,tip_on_creativebrewing:potions_also_come_by_the_bucket_as_plain,tip_on_loading_tips:slow_falling_potions_are_made_using_phantom,tip_on_loading_tips:potions_of_speed_make_you_run_faster,tip_on_loading_tips:splash_potions_affect_multiple_entities,tip_on_creativedelight:jump_into_a_stomping_basin,tip_on_loading_tips:potions_of_strength_increase_melee_damage,tip_on_loading_tips:suspicious_stew_gives_random_effects,tip_on_loading_tips:potions_of_water_breathing_are_for_diving,tip_on_creativebrewing:wine_ages_faster_in_dark_cold_storage_and,tip_on_creativebrewing:wine_bottles_come_in_three_sizes_and_each",
+	"pages": [
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_creativebrewing:mash_apples_in_the_apple_press_then_add_a",
+			"title": "Potions and Brewing",
+			"topic": "Apple press",
+			"text": "$(li)Mash apples in the apple press, then add a wine bottle to make apple juice"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_creativebrewing:mash_apples_in_the_apple_press_then_add_a",
+			"title": "Potions and Brewing",
+			"topic": "Apple press",
+			"beside": "item:vinery:wine_press",
+			"text": "item:vinery:wine_press"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_loading_tips:beacons_require_a_pyramid_base",
+			"title": "Potions and Brewing",
+			"topic": "Beacons",
+			"text": "$(li)A bigger beacon pyramid unlocks effects, a richer base strengthens them, payment sets the range, and glass or corundum colors the beam"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_loading_tips:beacons_require_a_pyramid_base",
+			"title": "Potions and Brewing",
+			"topic": "Beacons",
+			"beside": "item:minecraft:beacon",
+			"text": "item:minecraft:beacon"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_loading_tips:beacons_require_a_pyramid_base",
+			"title": "Potions and Brewing",
+			"topic": "Beacons",
+			"beside": "item:quark:clear_shard",
+			"text": "item:quark:clear_shard"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_loading_tips:beacons_require_a_pyramid_base",
+			"title": "Potions and Brewing",
+			"topic": "Beacons",
+			"beside": "item:quark:white_corundum",
+			"text": "item:quark:white_corundum"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_creativebrewing:a_cask_takes_one_kind_of_juice_at_a_time",
+			"title": "Potions and Brewing",
+			"topic": "Casks",
+			"text": "$(li)A cask takes one kind of juice at a time; [$(k:key.sneak)] + right-click it empty-handed to pour the juice out"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_creativebrewing:a_cask_takes_one_kind_of_juice_at_a_time",
+			"title": "Potions and Brewing",
+			"topic": "Casks",
+			"beside": "item:vinery:fermentation_barrel",
+			"text": "item:vinery:fermentation_barrel"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_creativebrewing:chorus_wine_takes_you_somewhere_unexpected",
+			"title": "Potions and Brewing",
+			"topic": "Chorus wine",
+			"text": "$(li)Chorus wine takes you somewhere unexpected"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_creativebrewing:chorus_wine_takes_you_somewhere_unexpected",
+			"title": "Potions and Brewing",
+			"topic": "Chorus wine",
+			"beside": "item:vinery:chorus_wine",
+			"text": "item:vinery:chorus_wine"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_creativebrewing:dread_nog_raises_your_bad_omen_level_so",
+			"title": "Potions and Brewing",
+			"topic": "Dread nog",
+			"text": "$(li)Dread nog raises your Bad Omen level, so expect a bigger raid"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_creativebrewing:dread_nog_raises_your_bad_omen_level_so",
+			"title": "Potions and Brewing",
+			"topic": "Dread nog",
+			"beside": "item:brewinandchewin:dread_nog",
+			"text": "item:brewinandchewin:dread_nog"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_loading_tips:potions_of_fire_resistance_stop_lava_damage",
+			"title": "Potions and Brewing",
+			"topic": "Fire immunity",
+			"text": "$(li)Potions of Fire Immunity stop fire and lava damage"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_loading_tips:potions_of_fire_resistance_stop_lava_damage",
+			"title": "Potions and Brewing",
+			"topic": "Fire immunity",
+			"beside": "effect:minecraft:fire_resistance",
+			"text": "effect:minecraft:fire_resistance"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_loading_tips:potions_of_fire_resistance_stop_lava_damage",
+			"title": "Potions and Brewing",
+			"topic": "Fire immunity",
+			"beside": "item:minecraft:magma_cream",
+			"text": "item:minecraft:magma_cream"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_creativebrewing:brew_mint_leaves_into_a_mundane_potion_for",
+			"title": "Potions and Brewing",
+			"topic": "Frost immunity",
+			"text": "$(li)Brew mint leaves into a mundane potion for Frost Immunity: no freezing and a body that stays warm enough"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_creativebrewing:brew_mint_leaves_into_a_mundane_potion_for",
+			"title": "Potions and Brewing",
+			"topic": "Frost immunity",
+			"beside": "effect:creativeatmosphere:frost_immunity",
+			"text": "effect:creativeatmosphere:frost_immunity"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_creativebrewing:plant_grape_seeds_on_a_grapevine_stem_and",
+			"title": "Potions and Brewing",
+			"topic": "Grapevines",
+			"text": "$(li)Plant grape seeds on a grapevine stem and jungle grape seeds on a lattice; shears give the seed back, breaking the plant loses it"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_creativebrewing:plant_grape_seeds_on_a_grapevine_stem_and",
+			"title": "Potions and Brewing",
+			"topic": "Grapevines",
+			"beside": "item:vinery:grapevine_stem",
+			"text": "item:vinery:grapevine_stem"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_creativebrewing:plant_grape_seeds_on_a_grapevine_stem_and",
+			"title": "Potions and Brewing",
+			"topic": "Grapevines",
+			"beside": "item:vinery:grapevine_lattice",
+			"text": "item:vinery:grapevine_lattice"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_creativebrewing:plant_grape_seeds_on_a_grapevine_stem_and",
+			"title": "Potions and Brewing",
+			"topic": "Grapevines",
+			"beside": "item:vinery:red_grape_seeds",
+			"text": "item:vinery:red_grape_seeds"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_creativebrewing:plant_grape_seeds_on_a_grapevine_stem_and",
+			"title": "Potions and Brewing",
+			"topic": "Grapevines",
+			"beside": "item:vinery:jungle_grape_seeds_red",
+			"text": "item:vinery:jungle_grape_seeds_red"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_loading_tips:potions_of_haste_speed_up_mining",
+			"title": "Potions and Brewing",
+			"topic": "Haste effect",
+			"text": "$(li)Potions of Haste speed up mining"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_loading_tips:potions_of_haste_speed_up_mining",
+			"title": "Potions and Brewing",
+			"topic": "Haste effect",
+			"beside": "effect:minecraft:haste",
+			"text": "effect:minecraft:haste"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_creativebrewing:plant_hops_on_the_side_of_a_log_or_on_a",
+			"title": "Potions and Brewing",
+			"topic": "Hops",
+			"text": "$(li)Plant hops on the side of a log or on a lattice, not on farmland; pick ripe vines with a right-click"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_creativebrewing:plant_hops_on_the_side_of_a_log_or_on_a",
+			"title": "Potions and Brewing",
+			"topic": "Hops",
+			"beside": "item:hearthandharvest:hops",
+			"text": "item:hearthandharvest:hops"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_creativebrewing:an_intoxicating_drink_makes_you_tipsy_or",
+			"title": "Potions and Brewing",
+			"topic": "Intoxication",
+			"text": "$(li)An Intoxicating Drink makes you tipsy or nauseous, and food gives no saturation while it lasts"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_creativebrewing:an_intoxicating_drink_makes_you_tipsy_or",
+			"title": "Potions and Brewing",
+			"topic": "Intoxication",
+			"beside": "effect:brewinandchewin:tipsy",
+			"text": "effect:brewinandchewin:tipsy"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_creativebrewing:an_intoxicating_drink_makes_you_tipsy_or",
+			"title": "Potions and Brewing",
+			"topic": "Intoxication",
+			"beside": "effect:brewinandchewin:intoxication",
+			"text": "effect:brewinandchewin:intoxication"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_loading_tips:potions_of_invisibility_greatly_reduce_mob",
+			"title": "Potions and Brewing",
+			"topic": "Invisibility effect",
+			"text": "$(li)Potions of Invisibility greatly reduce mob detection range, but remove armor for full effect"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_loading_tips:potions_of_invisibility_greatly_reduce_mob",
+			"title": "Potions and Brewing",
+			"topic": "Invisibility effect",
+			"beside": "effect:minecraft:invisibility",
+			"text": "effect:minecraft:invisibility"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_creativebrewing:hot_or_cold_blocks_warm_or_cool_a_keg_it",
+			"title": "Potions and Brewing",
+			"topic": "Kegs",
+			"text": "$(li)Hot or cold blocks warm or cool a keg; it ferments only at its recipe's temperature, and pipes drain it only once done"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_creativebrewing:hot_or_cold_blocks_warm_or_cool_a_keg_it",
+			"title": "Potions and Brewing",
+			"topic": "Kegs",
+			"beside": "item:brewinandchewin:keg",
+			"text": "item:brewinandchewin:keg"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_loading_tips:lingering_potions_create_effect_clouds",
+			"title": "Potions and Brewing",
+			"topic": "Lingering potions",
+			"text": "$(li)Lingering potions create effect clouds"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_loading_tips:lingering_potions_create_effect_clouds",
+			"title": "Potions and Brewing",
+			"topic": "Lingering potions",
+			"beside": "item:minecraft:lingering_potion",
+			"text": "item:minecraft:lingering_potion"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_loading_tips:milk_removes_all_potion_effects",
+			"title": "Potions and Brewing",
+			"topic": "Milk",
+			"text": "$(li)Milk removes all potion effects"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_loading_tips:milk_removes_all_potion_effects",
+			"title": "Potions and Brewing",
+			"topic": "Milk",
+			"beside": "item:minecraft:milk_bucket",
+			"text": "item:minecraft:milk_bucket"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_loading_tips:potions_of_night_vision_see_in_the_dark",
+			"title": "Potions and Brewing",
+			"topic": "Night vision effect",
+			"text": "$(li)Potions of Night Vision let you see in the dark"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_loading_tips:potions_of_night_vision_see_in_the_dark",
+			"title": "Potions and Brewing",
+			"topic": "Night vision effect",
+			"beside": "effect:minecraft:night_vision",
+			"text": "effect:minecraft:night_vision"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_loading_tips:honey_bottles_remove_poison",
+			"title": "Potions and Brewing",
+			"topic": "Poison cures",
+			"text": "$(li)Honey bottles cure Poison, milk also clears Wither, and an Antidote cures Toxin"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_loading_tips:honey_bottles_remove_poison",
+			"title": "Potions and Brewing",
+			"topic": "Poison cures",
+			"beside": "item:minecraft:honey_bottle",
+			"text": "item:minecraft:honey_bottle"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_loading_tips:honey_bottles_remove_poison",
+			"title": "Potions and Brewing",
+			"topic": "Poison cures",
+			"beside": "item:minecraft:milk_bucket",
+			"text": "item:minecraft:milk_bucket"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_loading_tips:honey_bottles_remove_poison",
+			"title": "Potions and Brewing",
+			"topic": "Poison cures",
+			"beside": "effect:minecraft:poison",
+			"text": "effect:minecraft:poison"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_loading_tips:honey_bottles_remove_poison",
+			"title": "Potions and Brewing",
+			"topic": "Poison cures",
+			"beside": "effect:minecraft:wither",
+			"text": "effect:minecraft:wither"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_creativebrewing:potions_also_come_by_the_bucket_as_plain",
+			"title": "Potions and Brewing",
+			"topic": "Potion buckets",
+			"text": "$(li)Potions also come by the bucket, as plain, splash and lingering"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_creativebrewing:potions_also_come_by_the_bucket_as_plain",
+			"title": "Potions and Brewing",
+			"topic": "Potion buckets",
+			"beside": "item:creativebrewing:potion_bucket",
+			"text": "item:creativebrewing:potion_bucket"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_creativebrewing:potions_also_come_by_the_bucket_as_plain",
+			"title": "Potions and Brewing",
+			"topic": "Potion buckets",
+			"beside": "item:creativebrewing:splash_potion_bucket",
+			"text": "item:creativebrewing:splash_potion_bucket"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_creativebrewing:potions_also_come_by_the_bucket_as_plain",
+			"title": "Potions and Brewing",
+			"topic": "Potion buckets",
+			"beside": "item:creativebrewing:lingering_potion_bucket",
+			"text": "item:creativebrewing:lingering_potion_bucket"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_loading_tips:slow_falling_potions_are_made_using_phantom",
+			"title": "Potions and Brewing",
+			"topic": "Slow falling effect",
+			"text": "$(li)Slow Falling potions are made using phantom membranes"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_loading_tips:slow_falling_potions_are_made_using_phantom",
+			"title": "Potions and Brewing",
+			"topic": "Slow falling effect",
+			"beside": "effect:minecraft:slow_falling",
+			"text": "effect:minecraft:slow_falling"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_loading_tips:slow_falling_potions_are_made_using_phantom",
+			"title": "Potions and Brewing",
+			"topic": "Slow falling effect",
+			"beside": "item:minecraft:phantom_membrane",
+			"text": "item:minecraft:phantom_membrane"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_loading_tips:potions_of_speed_make_you_run_faster",
+			"title": "Potions and Brewing",
+			"topic": "Speed effect",
+			"text": "$(li)Potions of Speed make you run faster"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_loading_tips:potions_of_speed_make_you_run_faster",
+			"title": "Potions and Brewing",
+			"topic": "Speed effect",
+			"beside": "effect:minecraft:speed",
+			"text": "effect:minecraft:speed"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_loading_tips:splash_potions_affect_multiple_entities",
+			"title": "Potions and Brewing",
+			"topic": "Splash potions",
+			"text": "$(li)Splash potions affect multiple entities"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_loading_tips:splash_potions_affect_multiple_entities",
+			"title": "Potions and Brewing",
+			"topic": "Splash potions",
+			"beside": "item:minecraft:splash_potion",
+			"text": "item:minecraft:splash_potion"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_creativedelight:jump_into_a_stomping_basin",
+			"title": "Potions and Brewing",
+			"topic": "Stomping basin",
+			"text": "$(li)Jump into a stomping basin to press the fruit inside, faster in heavy armor; four basins in a square join into one"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_creativedelight:jump_into_a_stomping_basin",
+			"title": "Potions and Brewing",
+			"topic": "Stomping basin",
+			"beside": "item:hearthandharvest:stomping_basin",
+			"text": "item:hearthandharvest:stomping_basin"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_creativedelight:jump_into_a_stomping_basin",
+			"title": "Potions and Brewing",
+			"topic": "Stomping basin",
+			"beside": "item:vinery:grapevine_pot",
+			"text": "item:vinery:grapevine_pot"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_loading_tips:potions_of_strength_increase_melee_damage",
+			"title": "Potions and Brewing",
+			"topic": "Strength effect",
+			"text": "$(li)Potions of Strength increase melee damage"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_loading_tips:potions_of_strength_increase_melee_damage",
+			"title": "Potions and Brewing",
+			"topic": "Strength effect",
+			"beside": "effect:minecraft:strength",
+			"text": "effect:minecraft:strength"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_loading_tips:suspicious_stew_gives_random_effects",
+			"title": "Potions and Brewing",
+			"topic": "Suspicious stew",
+			"text": "$(li)Suspicious stew gives one effect, set by the flower it was made with"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_loading_tips:suspicious_stew_gives_random_effects",
+			"title": "Potions and Brewing",
+			"topic": "Suspicious stew",
+			"beside": "item:minecraft:suspicious_stew",
+			"text": "item:minecraft:suspicious_stew"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_loading_tips:potions_of_water_breathing_are_for_diving",
+			"title": "Potions and Brewing",
+			"topic": "Water breathing effect",
+			"text": "$(li)Potions of Water Breathing let you breathe underwater"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_loading_tips:potions_of_water_breathing_are_for_diving",
+			"title": "Potions and Brewing",
+			"topic": "Water breathing effect",
+			"beside": "effect:minecraft:water_breathing",
+			"text": "effect:minecraft:water_breathing"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_creativebrewing:wine_ages_faster_in_dark_cold_storage_and",
+			"title": "Potions and Brewing",
+			"topic": "Wine aging",
+			"text": "$(li)Wine ages faster in dark, cold storage and slower in warm spots"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_creativebrewing:wine_bottles_come_in_three_sizes_and_each",
+			"title": "Potions and Brewing",
+			"topic": "Wine bottles and racks",
+			"text": "$(li)Wine bottles come in three sizes, and each size fits only certain racks"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_creativebrewing:wine_bottles_come_in_three_sizes_and_each",
+			"title": "Potions and Brewing",
+			"topic": "Wine bottles and racks",
+			"beside": "item:vinery:wine_bottle",
+			"text": "item:vinery:wine_bottle"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_creativebrewing:wine_bottles_come_in_three_sizes_and_each",
+			"title": "Potions and Brewing",
+			"topic": "Wine bottles and racks",
+			"beside": "item:vinery:oak_wine_rack_small",
+			"text": "item:vinery:oak_wine_rack_small"
+		}
+	]
+}

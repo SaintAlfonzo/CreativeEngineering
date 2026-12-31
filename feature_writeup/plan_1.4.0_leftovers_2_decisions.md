@@ -17,7 +17,5 @@ Say so to change one:
   and neither is any environment damage (suffocation, cramming, berry bushes, drying out, freezing, the void). Cactus is lowered (M15). Other
   mods' damage is lowered only if it is an attack, projectile or explosion.
 - **AD2** (`cooking-recipes #4`): the other empty-tag recipes (the Item Vault stonecut and 3 placeholders) are removed.
-- **AD3** (`tooltips #45`): the note in [loading_tips.md](investigations_1.4.0/loading_tips.md) stops at "each"; the view is
-  built from the sentences before it.
 - **AD4** (M24, M27): only the six flavors are switched off (no flavor crafts, effects or overlays). The seasoning items, their recipes
   and butcher trades stay in the game, and remaining flavors with no recipe keep or get a butcher trade like the current ones.

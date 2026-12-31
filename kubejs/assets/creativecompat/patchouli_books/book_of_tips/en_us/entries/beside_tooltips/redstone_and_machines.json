@@ -1,0 +1,683 @@
+{
+	"name": "Redstone and Machines",
+	"icon": "minecraft:redstone",
+	"category": "creativecompat:beside_tooltips",
+	"sortnum": 13,
+	"read_by_default": true,
+	"flag": "|tip_on_creativecompat:bellows_speed_up_furnaces_smokers_kilns_and,tip_on_creativeengineering:brass_hands_take_gold_plates_not_brass,tip_on_creativeengineering:quark_chains_hold_blocks_together_when_a,tip_on_creativecompat:cog_blocks_carry_analog_redstone_signals_in,tip_on_loading_tips:comparators_detect_container_fullness_compare,tip_on_loading_tips:daylight_detectors_activate_when_exposed_to,tip_on_creativetips:dispenser_armor_binding,tip_on_loading_tips:droppers_move_items_while_dispensers_use_them,tip_on_loading_tips:dispensers_can_equip_armor_onto_players_and,tip_on_creativecompat:an_ender_watcher_gives_a_redstone_signal,tip_on_creativeengineering:copper_or_lead_wire_works_as_solder_in_the,tip_on_creativecompat:push_a_flint_block_past_an_iron_block_with_a,tip_on_loading_tips:lava_buckets_are_the_best_furnace_fuel,tip_on_loading_tips:crafting_coal_into_a_block_of_coal_gives_you_8,tip_on_creativecompat:a_powered_gold_door_or_trapdoor_locks_as_it,tip_on_loading_tips:hoppers_move_items_between_containers,tip_on_loading_tips:iron_doors_require_a_redstone_signal,tip_on_creativedelight:jam_and_jello_blocks_of_the_same_fruit_stick,tip_on_loading_tips:lecterns_hold_books_for_reading,tip_on_creativeengineering:caught_by_a_live_wire_jump_or_crouch_to,tip_on_creativeengineering:mechanical_crafters_need_gold_not_brass,tip_on_loading_tips:observers_detect_block_updates_in_front_of_them,tip_on_loading_tips:crying_obsidian_cannot_be_moved_by_pistons,tip_on_creativecompat:pistons_can_push_chests_and_other_storage,tip_on_loading_tips:pistons_can_push_up_to_12_blocks,tip_on_creativecompat:obsidian_pressure_plates_only_trigger_for,tip_on_loading_tips:wooden_buttons_have_a_longer_signal,tip_on_loading_tips:powered_rails_can_be_used_to_launch_minecarts_up,tip_on_loading_tips:redstone_repeaters_can_delay_signals_up_to_0_4,tip_on_creativeengineering:program_a_precision_sawblade_in_an,tip_on_loading_tips:slime_blocks_bounce_entities_high_into_the_air,tip_on_loading_tips:smokers_cook_food_twice_as_fast,tip_on_creativeengineering:power_a_speaker_block_with_redstone_to,tip_on_loading_tips:target_blocks_give_a_stronger_redstone_signal_if,tip_on_creativecompat:lay_gunpowder_as_a_fuse_trail_to_set_off_tnt,tip_on_loading_tips:tnt_can_be_lit_with_fire_charges,tip_on_creativeengineering:tough_fabric_works_in_place_of_wool_in,tip_on_loading_tips:trapped_chests_give_off_a_redstone_signal_when,tip_on_creativeengineering:soak_sawdust_in_creosote_oil_with_a_spout",
+	"pages": [
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_creativecompat:bellows_speed_up_furnaces_smokers_kilns_and",
+			"title": "Redstone and Machines",
+			"topic": "Bellows",
+			"text": "$(li)Bellows speed up furnaces, smokers, kilns and campfires; press them by hand, by jumping on them or with redstone"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_creativecompat:bellows_speed_up_furnaces_smokers_kilns_and",
+			"title": "Redstone and Machines",
+			"topic": "Bellows",
+			"beside": "item:supplementaries:bellows",
+			"text": "item:supplementaries:bellows"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_creativeengineering:brass_hands_take_gold_plates_not_brass",
+			"title": "Redstone and Machines",
+			"topic": "Brass hands",
+			"text": "$(li)Brass hands take gold plates, not brass: make one with andesite alloy at the engineer's workbench"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_creativeengineering:brass_hands_take_gold_plates_not_brass",
+			"title": "Redstone and Machines",
+			"topic": "Brass hands",
+			"beside": "item:create:brass_hand",
+			"text": "item:create:brass_hand"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_creativeengineering:quark_chains_hold_blocks_together_when_a",
+			"title": "Redstone and Machines",
+			"topic": "Chain blocks",
+			"text": "$(li)Quark chains hold blocks together when a piston moves them, no glue needed"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_creativeengineering:quark_chains_hold_blocks_together_when_a",
+			"title": "Redstone and Machines",
+			"topic": "Chain blocks",
+			"beside": "item:minecraft:chain",
+			"text": "item:minecraft:chain"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_creativecompat:cog_blocks_carry_analog_redstone_signals_in",
+			"title": "Redstone and Machines",
+			"topic": "Cog blocks",
+			"text": "$(li)Cog blocks carry analog redstone signals in every direction, up and down too, one level weaker per block"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_creativecompat:cog_blocks_carry_analog_redstone_signals_in",
+			"title": "Redstone and Machines",
+			"topic": "Cog blocks",
+			"beside": "item:supplementaries:cog_block",
+			"text": "item:supplementaries:cog_block"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_loading_tips:comparators_detect_container_fullness_compare",
+			"title": "Redstone and Machines",
+			"topic": "Comparators",
+			"text": "$(li)Comparators detect container fullness, compare, and subtract redstone signals!"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_loading_tips:comparators_detect_container_fullness_compare",
+			"title": "Redstone and Machines",
+			"topic": "Comparators",
+			"beside": "item:minecraft:comparator",
+			"text": "item:minecraft:comparator"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_loading_tips:daylight_detectors_activate_when_exposed_to",
+			"title": "Redstone and Machines",
+			"topic": "Daylight detectors",
+			"text": "$(li)Daylight detectors give a signal in sunlight, or at night once clicked to invert them"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_loading_tips:daylight_detectors_activate_when_exposed_to",
+			"title": "Redstone and Machines",
+			"topic": "Daylight detectors",
+			"beside": "item:minecraft:daylight_detector",
+			"text": "item:minecraft:daylight_detector"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_creativetips:dispenser_armor_binding",
+			"title": "Redstone and Machines",
+			"topic": "Dispenser equipping",
+			"text": "$(li)A dispenser can put armor or a carved pumpkin on you, and with Curse of Binding it stays on until you die or it breaks"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_creativetips:dispenser_armor_binding",
+			"title": "Redstone and Machines",
+			"topic": "Dispenser equipping",
+			"beside": "item:minecraft:dispenser",
+			"text": "item:minecraft:dispenser"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_loading_tips:droppers_move_items_while_dispensers_use_them",
+			"title": "Redstone and Machines",
+			"topic": "Droppers and dispensers",
+			"text": "$(li)Droppers move items, while dispensers use them"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_loading_tips:dispensers_can_equip_armor_onto_players_and",
+			"title": "Redstone and Machines",
+			"topic": "Droppers and dispensers",
+			"text": "$(li)Dispensers can equip armor onto players and armor stands"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "|tip_on_loading_tips:droppers_move_items_while_dispensers_use_them,tip_on_loading_tips:dispensers_can_equip_armor_onto_players_and",
+			"title": "Redstone and Machines",
+			"topic": "Droppers and dispensers",
+			"beside": "item:minecraft:dropper",
+			"text": "item:minecraft:dropper"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "|tip_on_loading_tips:droppers_move_items_while_dispensers_use_them,tip_on_loading_tips:dispensers_can_equip_armor_onto_players_and",
+			"title": "Redstone and Machines",
+			"topic": "Droppers and dispensers",
+			"beside": "item:minecraft:dispenser",
+			"text": "item:minecraft:dispenser"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_creativecompat:an_ender_watcher_gives_a_redstone_signal",
+			"title": "Redstone and Machines",
+			"topic": "Ender watcher",
+			"text": "$(li)An ender watcher gives a redstone signal when a player looks at it, stronger near its center"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_creativecompat:an_ender_watcher_gives_a_redstone_signal",
+			"title": "Redstone and Machines",
+			"topic": "Ender watcher",
+			"beside": "item:quark:ender_watcher",
+			"text": "item:quark:ender_watcher"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_creativeengineering:copper_or_lead_wire_works_as_solder_in_the",
+			"title": "Redstone and Machines",
+			"topic": "Engineer's circuit table",
+			"text": "$(li)Copper or lead wire works as solder in the engineer's circuit table"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_creativeengineering:copper_or_lead_wire_works_as_solder_in_the",
+			"title": "Redstone and Machines",
+			"topic": "Engineer's circuit table",
+			"beside": "item:immersiveengineering:circuit_table",
+			"text": "item:immersiveengineering:circuit_table"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_creativecompat:push_a_flint_block_past_an_iron_block_with_a",
+			"title": "Redstone and Machines",
+			"topic": "Flint blocks",
+			"text": "$(li)Push a flint block past an iron block with a piston to strike fire"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_creativecompat:push_a_flint_block_past_an_iron_block_with_a",
+			"title": "Redstone and Machines",
+			"topic": "Flint blocks",
+			"beside": "item:supplementaries:flint_block",
+			"text": "item:supplementaries:flint_block"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_creativecompat:push_a_flint_block_past_an_iron_block_with_a",
+			"title": "Redstone and Machines",
+			"topic": "Flint blocks",
+			"beside": "item:architects_palette:flint_block",
+			"text": "item:architects_palette:flint_block"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_loading_tips:lava_buckets_are_the_best_furnace_fuel",
+			"title": "Redstone and Machines",
+			"topic": "Furnace fuel",
+			"text": "$(li)Lava buckets are a great furnace fuel"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_loading_tips:crafting_coal_into_a_block_of_coal_gives_you_8",
+			"title": "Redstone and Machines",
+			"topic": "Furnace fuel",
+			"text": "$(li)A coal block smelts 80 items, 8 more than its nine coal; a dried kelp block smelts 20 and bamboo only 0.25"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "|tip_on_loading_tips:lava_buckets_are_the_best_furnace_fuel,tip_on_loading_tips:crafting_coal_into_a_block_of_coal_gives_you_8",
+			"title": "Redstone and Machines",
+			"topic": "Furnace fuel",
+			"beside": "item:minecraft:lava_bucket",
+			"text": "item:minecraft:lava_bucket"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "|tip_on_loading_tips:lava_buckets_are_the_best_furnace_fuel,tip_on_loading_tips:crafting_coal_into_a_block_of_coal_gives_you_8",
+			"title": "Redstone and Machines",
+			"topic": "Furnace fuel",
+			"beside": "item:minecraft:coal_block",
+			"text": "item:minecraft:coal_block"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "|tip_on_loading_tips:lava_buckets_are_the_best_furnace_fuel,tip_on_loading_tips:crafting_coal_into_a_block_of_coal_gives_you_8",
+			"title": "Redstone and Machines",
+			"topic": "Furnace fuel",
+			"beside": "item:minecraft:dried_kelp_block",
+			"text": "item:minecraft:dried_kelp_block"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_creativecompat:a_powered_gold_door_or_trapdoor_locks_as_it",
+			"title": "Redstone and Machines",
+			"topic": "Gold doors",
+			"text": "$(li)A powered gold door or trapdoor locks as it is, open or closed: no hand can move it"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_creativecompat:a_powered_gold_door_or_trapdoor_locks_as_it",
+			"title": "Redstone and Machines",
+			"topic": "Gold doors",
+			"beside": "item:supplementaries:gold_door",
+			"text": "item:supplementaries:gold_door"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_creativecompat:a_powered_gold_door_or_trapdoor_locks_as_it",
+			"title": "Redstone and Machines",
+			"topic": "Gold doors",
+			"beside": "item:supplementaries:gold_trapdoor",
+			"text": "item:supplementaries:gold_trapdoor"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_loading_tips:hoppers_move_items_between_containers",
+			"title": "Redstone and Machines",
+			"topic": "Hoppers",
+			"text": "$(li)Hoppers pull items from above, push into the container they face and stop while powered"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_loading_tips:hoppers_move_items_between_containers",
+			"title": "Redstone and Machines",
+			"topic": "Hoppers",
+			"beside": "item:minecraft:hopper",
+			"text": "item:minecraft:hopper"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_loading_tips:iron_doors_require_a_redstone_signal",
+			"title": "Redstone and Machines",
+			"topic": "Iron doors",
+			"text": "$(li)Iron doors and iron trapdoors open only with redstone"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_loading_tips:iron_doors_require_a_redstone_signal",
+			"title": "Redstone and Machines",
+			"topic": "Iron doors",
+			"beside": "item:minecraft:iron_door",
+			"text": "item:minecraft:iron_door"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_loading_tips:iron_doors_require_a_redstone_signal",
+			"title": "Redstone and Machines",
+			"topic": "Iron doors",
+			"beside": "item:minecraft:iron_trapdoor",
+			"text": "item:minecraft:iron_trapdoor"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_creativedelight:jam_and_jello_blocks_of_the_same_fruit_stick",
+			"title": "Redstone and Machines",
+			"topic": "Jam and jello blocks",
+			"text": "$(li)Jam and jello blocks of the same fruit stick together when moved; other flavors don't"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_loading_tips:lecterns_hold_books_for_reading",
+			"title": "Redstone and Machines",
+			"topic": "Lecterns",
+			"text": "$(li)A lectern holds a book anyone can read and sends a redstone pulse on each page turn"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_loading_tips:lecterns_hold_books_for_reading",
+			"title": "Redstone and Machines",
+			"topic": "Lecterns",
+			"beside": "item:minecraft:lectern",
+			"text": "item:minecraft:lectern"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_creativeengineering:caught_by_a_live_wire_jump_or_crouch_to",
+			"title": "Redstone and Machines",
+			"topic": "Live wires",
+			"text": "$(li)Caught by a live wire? Jump or crouch to break free at low and medium voltage; Faraday boots and leggings prevent it"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_creativeengineering:caught_by_a_live_wire_jump_or_crouch_to",
+			"title": "Redstone and Machines",
+			"topic": "Live wires",
+			"beside": "item:immersiveengineering:armor_faraday_feet",
+			"text": "item:immersiveengineering:armor_faraday_feet"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_creativeengineering:caught_by_a_live_wire_jump_or_crouch_to",
+			"title": "Redstone and Machines",
+			"topic": "Live wires",
+			"beside": "item:immersiveengineering:armor_faraday_legs",
+			"text": "item:immersiveengineering:armor_faraday_legs"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_creativeengineering:mechanical_crafters_need_gold_not_brass",
+			"title": "Redstone and Machines",
+			"topic": "Mechanical crafters",
+			"text": "$(li)Mechanical crafters need gold, not brass"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_creativeengineering:mechanical_crafters_need_gold_not_brass",
+			"title": "Redstone and Machines",
+			"topic": "Mechanical crafters",
+			"beside": "item:create:mechanical_crafter",
+			"text": "item:create:mechanical_crafter"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_loading_tips:observers_detect_block_updates_in_front_of_them",
+			"title": "Redstone and Machines",
+			"topic": "Observers",
+			"text": "$(li)Observers detect block updates in front of them"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_loading_tips:observers_detect_block_updates_in_front_of_them",
+			"title": "Redstone and Machines",
+			"topic": "Observers",
+			"beside": "item:minecraft:observer",
+			"text": "item:minecraft:observer"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_loading_tips:crying_obsidian_cannot_be_moved_by_pistons",
+			"title": "Redstone and Machines",
+			"topic": "Obsidian",
+			"text": "$(li)Obsidian and crying obsidian cannot be pushed by pistons"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_loading_tips:crying_obsidian_cannot_be_moved_by_pistons",
+			"title": "Redstone and Machines",
+			"topic": "Obsidian",
+			"beside": "item:minecraft:obsidian",
+			"text": "item:minecraft:obsidian"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_creativecompat:pistons_can_push_chests_and_other_storage",
+			"title": "Redstone and Machines",
+			"topic": "Pistons",
+			"text": "$(li)Pistons can push chests and other storage blocks, and dispensers can place blocks"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_loading_tips:pistons_can_push_up_to_12_blocks",
+			"title": "Redstone and Machines",
+			"topic": "Pistons",
+			"text": "$(li)Pistons push up to 12 blocks; sticky pistons also pull one back, even another piston"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "|tip_on_creativecompat:pistons_can_push_chests_and_other_storage,tip_on_loading_tips:pistons_can_push_up_to_12_blocks",
+			"title": "Redstone and Machines",
+			"topic": "Pistons",
+			"beside": "item:minecraft:piston",
+			"text": "item:minecraft:piston"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "|tip_on_creativecompat:pistons_can_push_chests_and_other_storage,tip_on_loading_tips:pistons_can_push_up_to_12_blocks",
+			"title": "Redstone and Machines",
+			"topic": "Pistons",
+			"beside": "item:minecraft:sticky_piston",
+			"text": "item:minecraft:sticky_piston"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_creativecompat:obsidian_pressure_plates_only_trigger_for",
+			"title": "Redstone and Machines",
+			"topic": "Pressure plates and buttons",
+			"text": "$(li)Obsidian pressure plates only trigger for players"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_loading_tips:wooden_buttons_have_a_longer_signal",
+			"title": "Redstone and Machines",
+			"topic": "Pressure plates and buttons",
+			"text": "$(li)Wooden buttons and pressure plates react to arrows and items, stone ones only to players and mobs"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "|tip_on_creativecompat:obsidian_pressure_plates_only_trigger_for,tip_on_loading_tips:wooden_buttons_have_a_longer_signal",
+			"title": "Redstone and Machines",
+			"topic": "Pressure plates and buttons",
+			"beside": "item:quark:obsidian_pressure_plate",
+			"text": "item:quark:obsidian_pressure_plate"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "|tip_on_creativecompat:obsidian_pressure_plates_only_trigger_for,tip_on_loading_tips:wooden_buttons_have_a_longer_signal",
+			"title": "Redstone and Machines",
+			"topic": "Pressure plates and buttons",
+			"beside": "item:minecraft:stone_button",
+			"text": "item:minecraft:stone_button"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "|tip_on_creativecompat:obsidian_pressure_plates_only_trigger_for,tip_on_loading_tips:wooden_buttons_have_a_longer_signal",
+			"title": "Redstone and Machines",
+			"topic": "Pressure plates and buttons",
+			"beside": "item:minecraft:oak_button",
+			"text": "item:minecraft:oak_button"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_loading_tips:powered_rails_can_be_used_to_launch_minecarts_up",
+			"title": "Redstone and Machines",
+			"topic": "Rails",
+			"text": "$(li)Powered rails speed carts up slopes, detector rails signal when a cart passes and activator rails eject riders"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_loading_tips:powered_rails_can_be_used_to_launch_minecarts_up",
+			"title": "Redstone and Machines",
+			"topic": "Rails",
+			"beside": "item:minecraft:powered_rail",
+			"text": "item:minecraft:powered_rail"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_loading_tips:powered_rails_can_be_used_to_launch_minecarts_up",
+			"title": "Redstone and Machines",
+			"topic": "Rails",
+			"beside": "item:minecraft:detector_rail",
+			"text": "item:minecraft:detector_rail"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_loading_tips:powered_rails_can_be_used_to_launch_minecarts_up",
+			"title": "Redstone and Machines",
+			"topic": "Rails",
+			"beside": "item:minecraft:activator_rail",
+			"text": "item:minecraft:activator_rail"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_loading_tips:redstone_repeaters_can_delay_signals_up_to_0_4",
+			"title": "Redstone and Machines",
+			"topic": "Repeaters",
+			"text": "$(li)Right-click a repeater to set its delay from 1 to 4 redstone ticks: 0.1, 0.2, 0.3 or 0.4 seconds"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_loading_tips:redstone_repeaters_can_delay_signals_up_to_0_4",
+			"title": "Redstone and Machines",
+			"topic": "Repeaters",
+			"beside": "item:minecraft:repeater",
+			"text": "item:minecraft:repeater"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_creativeengineering:program_a_precision_sawblade_in_an",
+			"title": "Redstone and Machines",
+			"topic": "Sawmill",
+			"text": "$(li)Program a precision sawblade in an engineer's workbench with a blueprint to cut a specific shape in the sawmill"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_creativeengineering:program_a_precision_sawblade_in_an",
+			"title": "Redstone and Machines",
+			"topic": "Sawmill",
+			"beside": "item:immersiveengineering:sawblade",
+			"text": "item:immersiveengineering:sawblade"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_creativeengineering:program_a_precision_sawblade_in_an",
+			"title": "Redstone and Machines",
+			"topic": "Sawmill",
+			"beside": "item:immersiveengineering:sawmill",
+			"text": "item:immersiveengineering:sawmill"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_loading_tips:slime_blocks_bounce_entities_high_into_the_air",
+			"title": "Redstone and Machines",
+			"topic": "Slime and honey blocks",
+			"text": "$(li)Slime blocks bounce you, honey blocks stop jumps and let you slide down walls, and the two never stick together"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_loading_tips:slime_blocks_bounce_entities_high_into_the_air",
+			"title": "Redstone and Machines",
+			"topic": "Slime and honey blocks",
+			"beside": "item:minecraft:slime_block",
+			"text": "item:minecraft:slime_block"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_loading_tips:slime_blocks_bounce_entities_high_into_the_air",
+			"title": "Redstone and Machines",
+			"topic": "Slime and honey blocks",
+			"beside": "item:minecraft:honey_block",
+			"text": "item:minecraft:honey_block"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_loading_tips:smokers_cook_food_twice_as_fast",
+			"title": "Redstone and Machines",
+			"topic": "Smokers and blast furnaces",
+			"text": "$(li)Smokers cook food and blast furnaces smelt ores and raw metal twice as fast as a furnace, but take only their own kind"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_loading_tips:smokers_cook_food_twice_as_fast",
+			"title": "Redstone and Machines",
+			"topic": "Smokers and blast furnaces",
+			"beside": "item:minecraft:smoker",
+			"text": "item:minecraft:smoker"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_loading_tips:smokers_cook_food_twice_as_fast",
+			"title": "Redstone and Machines",
+			"topic": "Smokers and blast furnaces",
+			"beside": "item:minecraft:blast_furnace",
+			"text": "item:minecraft:blast_furnace"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_creativeengineering:power_a_speaker_block_with_redstone_to",
+			"title": "Redstone and Machines",
+			"topic": "Speaker block",
+			"text": "$(li)Power a speaker block with redstone to send your text as chat, a status or title message, or narration"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_creativeengineering:power_a_speaker_block_with_redstone_to",
+			"title": "Redstone and Machines",
+			"topic": "Speaker block",
+			"beside": "item:supplementaries:speaker_block",
+			"text": "item:supplementaries:speaker_block"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_loading_tips:target_blocks_give_a_stronger_redstone_signal_if",
+			"title": "Redstone and Machines",
+			"topic": "Target blocks",
+			"text": "$(li)Target blocks give a stronger redstone signal if hit in the center"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_loading_tips:target_blocks_give_a_stronger_redstone_signal_if",
+			"title": "Redstone and Machines",
+			"topic": "Target blocks",
+			"beside": "item:minecraft:target",
+			"text": "item:minecraft:target"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_creativecompat:lay_gunpowder_as_a_fuse_trail_to_set_off_tnt",
+			"title": "Redstone and Machines",
+			"topic": "Tnt lighting",
+			"text": "$(li)Lay gunpowder as a fuse trail to set off TNT from a distance"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_loading_tips:tnt_can_be_lit_with_fire_charges",
+			"title": "Redstone and Machines",
+			"topic": "Tnt lighting",
+			"text": "$(li)TNT is lit by flint and steel, fire charges, fire, redstone or Flame arrows"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "|tip_on_creativecompat:lay_gunpowder_as_a_fuse_trail_to_set_off_tnt,tip_on_loading_tips:tnt_can_be_lit_with_fire_charges",
+			"title": "Redstone and Machines",
+			"topic": "Tnt lighting",
+			"beside": "item:minecraft:tnt",
+			"text": "item:minecraft:tnt"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "|tip_on_creativecompat:lay_gunpowder_as_a_fuse_trail_to_set_off_tnt,tip_on_loading_tips:tnt_can_be_lit_with_fire_charges",
+			"title": "Redstone and Machines",
+			"topic": "Tnt lighting",
+			"beside": "item:minecraft:gunpowder",
+			"text": "item:minecraft:gunpowder"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_creativeengineering:tough_fabric_works_in_place_of_wool_in",
+			"title": "Redstone and Machines",
+			"topic": "Tough fabric",
+			"text": "$(li)Tough fabric works in place of wool in Create's filters and nozzle, in sleeping bags and in many cushions and curtains"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_creativeengineering:tough_fabric_works_in_place_of_wool_in",
+			"title": "Redstone and Machines",
+			"topic": "Tough fabric",
+			"beside": "item:farmersdelight:canvas",
+			"text": "item:farmersdelight:canvas"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_creativeengineering:tough_fabric_works_in_place_of_wool_in",
+			"title": "Redstone and Machines",
+			"topic": "Tough fabric",
+			"beside": "item:immersiveengineering:hemp_fabric",
+			"text": "item:immersiveengineering:hemp_fabric"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_loading_tips:trapped_chests_give_off_a_redstone_signal_when",
+			"title": "Redstone and Machines",
+			"topic": "Trapped chests",
+			"text": "$(li)Trapped chests give off a redstone signal when opened"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_loading_tips:trapped_chests_give_off_a_redstone_signal_when",
+			"title": "Redstone and Machines",
+			"topic": "Trapped chests",
+			"beside": "item:minecraft:trapped_chest",
+			"text": "item:minecraft:trapped_chest"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_creativeengineering:soak_sawdust_in_creosote_oil_with_a_spout",
+			"title": "Redstone and Machines",
+			"topic": "Wood pellets",
+			"text": "$(li)Soak sawdust in creosote oil with a spout or bottling machine, then craft it with plain sawdust into wood pellets"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_creativeengineering:soak_sawdust_in_creosote_oil_with_a_spout",
+			"title": "Redstone and Machines",
+			"topic": "Wood pellets",
+			"beside": "item:immersiveengineering:dust_wood",
+			"text": "item:immersiveengineering:dust_wood"
+		}
+	]
+}

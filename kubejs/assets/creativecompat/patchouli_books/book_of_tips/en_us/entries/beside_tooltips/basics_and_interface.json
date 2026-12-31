@@ -1,0 +1,193 @@
+{
+	"name": "Basics and Interface",
+	"icon": "minecraft:crafting_table",
+	"category": "creativecompat:beside_tooltips",
+	"sortnum": 0,
+	"read_by_default": true,
+	"flag": "|tip_on_loading_tips:beds_explode_in_the_nether,tip_on_creativecompat:press_shift_t_over_an_item_or_while_looking,tip_on_loading_tips:crouch_to_avoid_falling_off_ledges,tip_on_loading_tips:water_buckets_negate_fall_damage,tip_on_creativecompat:land_on_a_feather_block_to_take_no_fall,tip_on_loading_tips:sprinting_makes_you_hungrier,tip_on_creativecompat:operators_can_look_at_barriers_structure,tip_on_creativetips:jei_search_prefixes,tip_on_creativetips:jei_search_combined,tip_on_loading_tips:magma_blocks_deal_damage_when_stepped_on,tip_on_loading_tips:torches_prevent_monster_spawns,tip_on_creativecommon:a_green_line_under_an_items_name_means_it,tip_on_creativecompat:when_you_die_your_corpse_keeps_your_items,tip_on_creativecommon:an_item_marked_removed_item_in_red_is_left,tip_on_creativecompat:some_blocks_drop_nothing_or_something_else,tip_on_creativecompat:a_sleeping_bag_skips_the_night_without,tip_on_creativecompat:drop_an_item_on_the_trash_slot_beside_your",
+	"pages": [
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_loading_tips:beds_explode_in_the_nether",
+			"title": "Basics and Interface",
+			"topic": "Beds",
+			"text": "$(li)Beds set your spawn in the Overworld and explode in any other dimension"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_loading_tips:beds_explode_in_the_nether",
+			"title": "Basics and Interface",
+			"topic": "Beds",
+			"beside": "item:minecraft:red_bed",
+			"text": "item:minecraft:red_bed"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_creativecompat:press_shift_t_over_an_item_or_while_looking",
+			"title": "Basics and Interface",
+			"topic": "Chat item sharing",
+			"text": "$(li)Press [$(k:key.creativecompat.share)] over an item, or while looking at a mob, to show it to everyone in chat"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_loading_tips:crouch_to_avoid_falling_off_ledges",
+			"title": "Basics and Interface",
+			"topic": "Crouching",
+			"text": "$(li)Crouch to avoid falling off ledges"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_loading_tips:water_buckets_negate_fall_damage",
+			"title": "Basics and Interface",
+			"topic": "Fall damage",
+			"text": "$(li)Land in water, powder snow or on a slime block to take no fall damage; hay bales and honey blocks cut it by 80%, and a cobweb softens it"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_creativecompat:land_on_a_feather_block_to_take_no_fall",
+			"title": "Basics and Interface",
+			"topic": "Feather blocks",
+			"text": "$(li)Land on a feather block to take no fall damage"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_creativecompat:land_on_a_feather_block_to_take_no_fall",
+			"title": "Basics and Interface",
+			"topic": "Feather blocks",
+			"beside": "item:supplementaries:feather_block",
+			"text": "item:supplementaries:feather_block"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_loading_tips:sprinting_makes_you_hungrier",
+			"title": "Basics and Interface",
+			"topic": "Hunger",
+			"text": "$(li)Sprinting makes you hungrier"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_creativecompat:operators_can_look_at_barriers_structure",
+			"title": "Basics and Interface",
+			"topic": "Invisible blocks",
+			"text": "$(li)Operators can look at barriers, structure voids and light blocks; other players see through them"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_creativecompat:operators_can_look_at_barriers_structure",
+			"title": "Basics and Interface",
+			"topic": "Invisible blocks",
+			"beside": "item:minecraft:barrier",
+			"text": "item:minecraft:barrier"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_creativecompat:operators_can_look_at_barriers_structure",
+			"title": "Basics and Interface",
+			"topic": "Invisible blocks",
+			"beside": "item:minecraft:structure_void",
+			"text": "item:minecraft:structure_void"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_creativecompat:operators_can_look_at_barriers_structure",
+			"title": "Basics and Interface",
+			"topic": "Invisible blocks",
+			"beside": "item:minecraft:light",
+			"text": "item:minecraft:light"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_creativetips:jei_search_prefixes",
+			"title": "Basics and Interface",
+			"topic": "Jei search",
+			"text": "$(li)In the JEI search, @ finds a mod, # tooltip text, $ a tag and ^ a color, as in @create, $armor or ^red"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_creativetips:jei_search_combined",
+			"title": "Basics and Interface",
+			"topic": "Jei search",
+			"text": "$(li)Search words in JEI add up: @create ^red shows red Create items, and a minus leaves items out, as in ^red -@create"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_loading_tips:magma_blocks_deal_damage_when_stepped_on",
+			"title": "Basics and Interface",
+			"topic": "Magma blocks",
+			"text": "$(li)Magma blocks burn anything on them unless it crouches or wears Frost Walker boots; they also heat the air nearby and melt snow"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_loading_tips:magma_blocks_deal_damage_when_stepped_on",
+			"title": "Basics and Interface",
+			"topic": "Magma blocks",
+			"beside": "item:minecraft:magma_block",
+			"text": "item:minecraft:magma_block"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_loading_tips:torches_prevent_monster_spawns",
+			"title": "Basics and Interface",
+			"topic": "Monster spawning light",
+			"text": "$(li)Monsters cannot spawn on lit blocks, or on bottom slabs, glass, carpet or leaves"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_creativecommon:a_green_line_under_an_items_name_means_it",
+			"title": "Basics and Interface",
+			"topic": "Plantable item marker",
+			"text": "$(li)A green line under an item's name means it can be planted, and says what kind of plant it is"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_creativecompat:when_you_die_your_corpse_keeps_your_items",
+			"title": "Basics and Interface",
+			"topic": "Player corpses",
+			"text": "$(li)When you die, your corpse keeps your items, curios and cosmetic armor; an emptied corpse disappears after 5 minutes"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_creativecommon:an_item_marked_removed_item_in_red_is_left",
+			"title": "Basics and Interface",
+			"topic": "Removed items",
+			"text": "$(li)An item marked REMOVED ITEM in red is left over from an old version; don't use it!"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_creativecompat:some_blocks_drop_nothing_or_something_else",
+			"title": "Basics and Interface",
+			"topic": "Silk touch",
+			"text": "$(li)Some blocks drop nothing, or something else, unless mined with Silk Touch; look at a block to check"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_creativecompat:some_blocks_drop_nothing_or_something_else",
+			"title": "Basics and Interface",
+			"topic": "Silk touch",
+			"beside": "enchantment:minecraft:silk_touch",
+			"text": "enchantment:minecraft:silk_touch"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_creativecompat:a_sleeping_bag_skips_the_night_without",
+			"title": "Basics and Interface",
+			"topic": "Sleeping bags",
+			"text": "$(li)A sleeping bag skips the night without moving your spawn point"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_creativecompat:a_sleeping_bag_skips_the_night_without",
+			"title": "Basics and Interface",
+			"topic": "Sleeping bags",
+			"beside": "item:comforts:sleeping_bag_white",
+			"text": "item:comforts:sleeping_bag_white"
+		},
+		{
+			"type": "creativecompat:tip",
+			"flag": "tip_on_creativecompat:drop_an_item_on_the_trash_slot_beside_your",
+			"title": "Basics and Interface",
+			"topic": "Trash slot",
+			"text": "$(li)Drop an item on the trash slot beside your inventory to delete it; click the empty slot to take the last one back"
+		}
+	]
+}
