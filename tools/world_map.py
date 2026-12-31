@@ -10,11 +10,15 @@ Maps of the clustered worlds from their saved layers, without the game (feature_
   python3 tools/world_map.py 35 --at 3000 9000 --size 4000      one section, larger
   python3 tools/world_map.py 35 --at 3000 9000 --size 4000 --step 4      its ground worked out anew, one point per 4 blocks
 
-Seeds 34 to 36 are the approved worlds (seed_preview/layers); --trial takes the layers of the structure maps instead.
+Without a seed: those pinned for grid previews (34, 35, 36, 39, 45) that have layers in seed_preview/layers. --trial takes the layers of the structure maps instead.
 
-Overlays: relief contours peaks coast mountains rivers lakes ponds climate sky wilderness settled border. --show takes
+Overlays: relief contours peaks coast mountains rivers lakes ponds climate sky wilderness settled border. Climate lines are
+for biome work and drawn only when asked for (+climate). --show takes
 names (exactly these), or +name and -name (added to and taken from the usual ones); "none" shows no overlay.
 Names for --void and --keep: a kind (map_kinds.csv; in the simple look: what has that color), a family, family/subgroup or biome (biome_groups.csv), "sea", "land".
+--hatch NAME=PATTERN[,color][,gap][,width] draws lines over an area; NAME as for --void, or "wilderness", "settled", "sea".
+Patterns: / \\ - | hatching, x + cross hatching, . dots, // \\\\ xx ++ twice as close: --hatch wilderness=x 'swamp=/,#ffffff'
+With --void or --keep, ranges, water, climate and height lines are drawn only on the land that keeps its color.
 Every overlay is a transparent picture of its own in tools/.world_map/ and is drawn again only when something it depends
 on changed; --rebuild rivers (or "all") forces it, --split DIR writes them out one by one.
 --step needs the noise programs of seed_preview/continents_src: their folder in tools/.world_map/source.txt. Heights only;
@@ -29,16 +33,18 @@ from PIL import Image, ImageDraw, ImageFont
 ROOT = Path(__file__).resolve().parent.parent
 SEED = ROOT / 'feature_writeup/seed_preview'
 CACHE = ROOT / 'tools/.world_map'
+PINNED = (34, 35, 36, 39, 45)                    # seeds for grid previews (owner, 2026-12-31); drawn as soon as they have saved layers
 HX, HZ, CELL = 8000, 20000, 20                   # half the border, blocks per cell of the saved layers
 rgb = lambda c: tuple(int(c[i:i + 2], 16) for i in (1, 3, 5))
 table = lambda n, k: {r[k]: r for r in csv.DictReader(open(SEED / n, encoding='utf-8'))}
 KINDS, COLORS, GROUPS = table('map_kinds.csv', 'kind'), table('map_colors.csv', 'biome'), table('biome_groups.csv', 'biome')
 SEAS = ('frozen_ocean', 'cold_ocean', 'ocean', 'lukewarm_ocean', 'warm_ocean')      # by climate band
-VOID, INK, INK2, CASE = (214, 214, 211), (30, 30, 34), (96, 96, 102), (32, 36, 52)
+VOID, VOID_SEA, INK, INK2, CASE = (156, 156, 156), (184, 184, 184), (30, 30, 34), (96, 96, 102), (32, 36, 52)
 MOUNTAIN, RIVER, POND, LAKE, WILD, TOWN = (176, 62, 52), (92, 172, 232), (168, 226, 250), (74, 142, 216), (20, 20, 22), (200, 40, 44)
 BAND = ((62, 84, 214), (0, 140, 156), (240, 200, 60), (240, 124, 24)); BANDS = ('Frozen', 'Cold', 'Temperate', 'Warm', 'Hot')
 OVER = ('relief', 'contours', 'coast', 'lakes', 'rivers', 'ponds', 'sky', 'mountains', 'climate', 'settled', 'wilderness', 'peaks', 'border')      # drawn in this order
-USUAL = ('relief', 'coast', 'lakes', 'rivers', 'ponds', 'sky', 'mountains', 'climate', 'border')
+USUAL = ('relief', 'coast', 'lakes', 'rivers', 'ponds', 'sky', 'mountains', 'border')      # climate lines only on request (owner, 2026-12-31)
+INSIDE = ('lakes', 'rivers', 'ponds', 'mountains', 'climate', 'contours', 'peaks')      # with --void or --keep only where the land has kept its color
 font = lambda k, b=False: ImageFont.truetype('DejaVuSans-Bold.ttf' if b else 'DejaVuSans.ttf', k)
 
 # ── arrays ───────────────────────────────────────────────────────────────────
@@ -56,6 +62,18 @@ def grow(a, ok, steps=12):                       # cells that are not ok take th
 		for ax, s in ((0, 1), (0, -1), (1, 1), (1, -1)):
 			q, v = np.roll(ok, s, ax), np.roll(a, s, ax); e = (0 if s > 0 else -1); q[(e, slice(None)) if ax == 0 else (slice(None), e)] = False; t = ~ok & q; a[t] = v[t]; ok = ok | t
 	return a
+
+STROKES = {'/': (45,), '\\': (-45,), '-': (0,), '|': (90,), 'x': (45, -45), '+': (0, 90), '//': (45,), '\\\\': (-45,), 'xx': (45, -45), '++': (0, 90), '.': ()}      # doubled = twice as close
+
+def hatch(w, spec, o):                           # lines over an area: NAME=PATTERN[,color][,gap in pixels][,line width]
+	name, _, q = spec.partition('='); q = (q or '/').split(','); f = w.f; u = w.unit; color = next((rgb(v) for v in q[1:] if v[:1] == '#'), (24, 24, 28)); n = [float(v) for v in q[1:] if v[:1] != '#']; gap = (n[0] if n else 11 * u) / (2 if len(q[0]) > 1 else 1); wd = n[1] if len(n) > 1 else 1.3 * u
+	if name in ('wilderness', 'settled'): a = regions(w.no, w.trial); m = f.fit(blur(a[name == 'settled'], 1), a[2])
+	elif name == 'sea': m = 1 - w.land()
+	else: m = f.fit(blur(voided(w, o['style'], [name], [])[0] & ~w.sea, 1)) * (w.land() > .5)
+	m = np.clip((m - .5) * max(2., 40 / f.bpp) + .5, 0, 1); z, x = np.mgrid[:f.h, :f.w].astype(np.float32); s = np.zeros((f.h, f.w), np.float32)
+	for d in STROKES[q[0]]: t = np.deg2rad(d); k = (x * np.sin(t) + z * np.cos(t)) % gap; s = np.maximum(s, np.clip(wd / 2 + .5 - np.minimum(k, gap - k), 0, 1))
+	if q[0] == '.': k = (z // gap) % 2 * gap / 2; s = np.clip(wd * 1.3 + .5 - np.hypot((x + k) % gap - gap / 2, z % gap - gap / 2), 0, 1)
+	return m * s, color
 
 class Frame:                                     # the part of the world a picture shows
 	def __init__(f, box, bpp): f.x0, f.z0, x1, z1 = box; f.bpp = bpp; f.w, f.h = max(1, round((x1 - f.x0) / bpp)), max(1, round((z1 - f.z0) / bpp)); f.box = box; f.section = box != (-HX, -HZ, HX, HZ)
@@ -80,7 +98,7 @@ def drawn(f, fn, q=2):                           # cover of something drawn with
 
 # ── the world ────────────────────────────────────────────────────────────────
 
-def layers(no, trial=False):                     # seeds 34 to 36: the approved worlds; --trial and other seeds: those the structure maps work on
+def layers(no, trial=False):                     # the pinned seeds; --trial and other seeds: those the structure maps work on
 	p = SEED / f'layers/seed_{no}.npz'; q = SEED / f'structures_src/layers/seed_{no}.npz'; p = p if p.exists() and not trial else q
 	if not p.exists(): sys.exit(f'no saved layers for seed {no}')
 	return p
@@ -142,7 +160,7 @@ def paint(w, style, void, keep):
 		for k in np.unique(a[i[0]:i[1] + 1, j[0]:j[1] + 1]): m = f.fit(blur(a == k, 2)); t = m > best; ix[t] = k; best = np.maximum(best, m)
 		L = c[ix]; G = (ix == len(c) - 1).astype(np.float32)
 	t = np.clip((f.fit(blur(grow(np.where(w.sea, w.y, 60), w.sea, 6), 1)) * -1 + 58) / 45, 0, 1)[..., None]; q = blur(s0[w.zone], 3), blur(s1[w.zone], 3); W = f.fit(q[0]) * (1 - t) + f.fit(q[1]) * t
-	if sea_gone: W = np.full_like(W, VOID) + 14
+	if sea_gone: W = np.full_like(W, VOID_SEA)
 	l = w.land()[..., None]; return np.clip(L * l + W * (1 - l), 0, 255).astype(np.uint8), (G * l[..., 0] * 255).astype(np.uint8)
 
 def relief(w):                                   # light from the northwest: 128 = unchanged
@@ -255,20 +273,24 @@ def layer(w, name, o):
 	q = p.with_suffix(f'.{os.getpid()}.tmp'); im.save(q, 'PNG', pnginfo=i, compress_level=1); q.replace(p); return im, time.time() - t
 
 def panel(q):
-	no, box, o = q; f = Frame(box, o['bpp']); w = World(no, f, o['step'], o['trial']); took = {}; b, took['base'] = layer(w, 'base', o); b = np.asarray(b); c = b[..., :3].astype(np.float32); left = b[..., 3:].astype(np.float32) / 255
+	no, box, o = q; f = Frame(box, o['bpp']); w = World(no, f, o['step'], o['trial']); took = {}; b, took['base'] = layer(w, 'base', o); b = np.asarray(b); c = b[..., :3].astype(np.float32); left = b[..., 3:].astype(np.float32) / 255; dry = 1 if not voided(w, o['style'], o['void'], o['keep'])[1] else w.land()[..., None]
+	marks = ink([hatch(w, h, o) for h in o['hatch']], f) if o['hatch'] else None
 	for n in OVER:
+		if n == 'coast' and marks: a = np.asarray(marks, np.float32); k = a[..., 3:] / 255 * .85; c = c * (1 - k) + a[..., :3] * k
 		if n not in o['show'] or n == 'sky' and (o['void'] or o['keep']) and voided(w, o['style'], o['void'], o['keep'])[2]: continue
 		im, took[n] = layer(w, n, o); a = np.asarray(im, np.float32)
 		if n == 'relief': c = c * (1 + (a[..., None] / 128 - 1) * o['relief'] * left)
-		else: k = a[..., 3:] / 255 * (left if n in ('contours', 'peaks') else 1); c = c * (1 - k) + a[..., :3] * k
+		else: k = a[..., 3:] / 255 * (left * dry if n in INSIDE and (o['void'] or o['keep']) else 1); c = c * (1 - k) + a[..., :3] * k
 		if o['split']: im.save(Path(o['split']) / f'seed_{no}_{n}.png')
 	l = ~w.sea; z = np.bincount(w.zone[l], minlength=5) / l.sum() * 100; hit = w.f.fit(w.biome, how=Image.NEAREST).astype(int)[w.land() > .5] if f.section else None
+	if hit is not None and o['style'] == 'simple':          # kinds in view, the seas by their band
+		v = f.fit(np.where(w.sea, np.array([2, 2, 1, 1, 0])[w.zone], painted(w)), how=Image.NEAREST).astype(int); return no, w.seed, np.clip(c, 0, 255).astype(np.uint8), took, l.mean() * 100, z, {list(KINDS)[k]: 1 for k in np.unique(v)}
 	return no, w.seed, np.clip(c, 0, 255).astype(np.uint8), took, l.mean() * 100, z, None if hit is None else {w.short[k]: n / hit.size * 100 for k, n in enumerate(np.bincount(hit)) if n > hit.size * .004}
 
 NAMED = (('Grass', 'plains'), ('Forest', 'forest'), ('Autumn forest', 'forested_highlands'), ('Shield', 'shield'), ('Jungle', 'jungle'), ('Savanna', 'savanna'), ('Swamp', 'swamp'), ('Sand', 'desert'), ('Red sand', 'red_oasis'), ('Terracotta', 'badlands'), ('Rock', 'rocky_mountains'), ('Snowy', 'snowy_plains'), ('Frozen', 'ice_spikes'), ('Blossom', 'sakura_grove'), ('Lavender, amethyst', 'amethyst_rainforest'), ('Basalt', 'basalt_cliffs'))
 def legend(o, found):
 	L = []; gone = set(o['void']) | set(o['keep']); some = bool(gone)
-	if o['style'] == 'simple': L += [(v['label'], rgb(v['color']), 0) for k, v in KINDS.items() if (k in o['keep'] if o['keep'] else k not in o['void']) and not (k.endswith('ocean') and ('sea' in o['void'] or o['keep'] and 'sea' not in o['keep']))]
+	if o['style'] == 'simple': L += [(v['label'], rgb(v['color']), 0) for k, v in KINDS.items() if (not found or k in found) and (k in o['keep'] if o['keep'] else k not in o['void']) and not (k.endswith('ocean') and ('sea' in o['void'] or o['keep'] and 'sea' not in o['keep']))]
 	elif found:
 		by = {}
 		for n, _ in sorted(found.items(), key=lambda v: -v[1]):
@@ -276,6 +298,7 @@ def legend(o, found):
 		L += [(', '.join(v[:3]) + (f' +{len(v) - 3}' if len(v) > 3 else ''), rgb(c), 0) for c, v in list(by.items())[:22]]
 	else: L += [(t, rgb(COLORS[n]['color']), 0) for t, n in (('Sea', 'ocean'), ('Warm sea', 'warm_ocean'), ('Frozen sea', 'frozen_ocean')) + NAMED]
 	if some: L.append(('Left out', VOID, 0))
+	for h in o['hatch']: name, _, q = h.partition('='); L.append((name.replace('_', ' ').replace('/', ', ').capitalize(), h, 4))
 	s = o['show']; n, big = heights(o['bpp'])
 	return L + [v for k, v in (('mountains', ('Mountain range', MOUNTAIN, 1)), ('rivers', ('River, dashed underground', RIVER, 1)), ('lakes', ('Lake', LAKE, 0)), ('ponds', ('Pond at the end of a river', POND, 0)), ('wilderness', ('Wilderness, white edge inside', WILD, 1)), ('settled', ('Settled region', TOWN, 1)), ('contours', (f'Height every {n} blocks, dark every {big}', (92, 74, 58), 2)), ('peaks', ('Peak height', INK, 3))) if k in s] + ([(f'{BANDS[k]} | {BANDS[k + 1]}', c, 1) for k, c in enumerate(BAND)] if 'climate' in s else [])
 
@@ -291,6 +314,11 @@ def sheet(P, o, title, box):
 		for x, t, c, k in row:
 			y = y0 + r * 32 * u
 			if k == 0: d.rounded_rectangle((x, y, x + 30 * u, y + 21 * u), 4 * u, fill=c, outline=(130, 130, 134))
+			elif k == 4:
+				q = (c.partition('=')[2] or '/').split(','); co = next((rgb(v) for v in q[1:] if v[:1] == '#'), (24, 24, 28)); W_, H_ = round(34 * u), round(23 * u); zz, xx = np.mgrid[:H_, :W_].astype(np.float32); g_ = 9 * u / (1.6 if len(q[0]) > 1 else 1); s = np.zeros((H_, W_), np.float32)
+				for a in STROKES[q[0]]: e = np.deg2rad(a); v = (xx * np.sin(e) + zz * np.cos(e)) % g_; s = np.maximum(s, np.clip(.6 * u + .5 - np.minimum(v, g_ - v), 0, 1))
+				if q[0] == '.': s = np.clip(1.6 * u + .5 - np.hypot(xx % g_ - g_ / 2, zz % g_ - g_ / 2), 0, 1)
+				out.paste(Image.fromarray(((1 - s[..., None]) * 236 + s[..., None] * np.array(co)).astype(np.uint8)), (round(x), round(y))); d.rectangle((x, y, x + W_ - 1, y + H_ - 1), outline=(130, 130, 134))
 			elif k == 3: d.polygon((x + 7 * u, y + 18 * u, x + 23 * u, y + 18 * u, x + 15 * u, y + 3 * u), fill=c)
 			else: d.line((x, y + 11 * u, x + 30 * u, y + 11 * u), fill=CASE if k == 1 else c, width=round((7 if k == 1 else 2) * u)); d.line((x + u, y + 11 * u, x + 29 * u, y + 11 * u), fill=c, width=round((4 if k == 1 else 2) * u))
 			d.text((x + 38 * u, y - u), t, font=T(19), fill=INK)
@@ -304,17 +332,19 @@ def sheet(P, o, title, box):
 
 def main():
 	a = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter); A = a.add_argument
-	A('seeds', nargs='+', type=int); A('--style', choices=('simple', 'full'), default='simple'); A('--show', nargs='+', default=[]); A('--void', nargs='+', default=[]); A('--keep', nargs='+', default=[]); A('--rebuild', nargs='+', default=[])
+	A('seeds', nargs='*', type=int, help='none: the pinned seeds that have saved layers'); A('--style', choices=('simple', 'full'), default='simple'); A('--show', nargs='+', default=[]); A('--void', nargs='+', default=[]); A('--keep', nargs='+', default=[]); A('--rebuild', nargs='+', default=[]); A('--hatch', nargs='+', default=[], metavar='NAME=PATTERN', help='lines over an area, see above')
 	A('--at', nargs=2, type=int, metavar=('X', 'Z')); A('--size', nargs='+', type=int, default=[4000], help='blocks: one number, or width and height'); A('--step', type=int); A('--bpp', type=float, help='blocks per pixel'); A('--relief', type=float, default=.8, help='strength of light and shade, 0 to 1'); A('--trial', action='store_true', help='the layers of the structure maps, trials included'); A('--title'); A('--out'); A('--split')
-	argv = [('\0' + v if v[:1] == '-' and v[1:] in OVER else v) for v in sys.argv[1:]]; q = a.parse_args(argv); t = time.time(); CACHE.mkdir(exist_ok=True); (CACHE / '.gitignore').write_text('*\n'); show = [v.lstrip('\0') for v in q.show]
+	argv = [('\0' + v if v[:1] == '-' and v[1:] in OVER else v) for v in sys.argv[1:]]; q = a.parse_args(argv); q.seeds = q.seeds or [n for n in PINNED if (SEED / f'layers/seed_{n}.npz').exists()]; t = time.time(); CACHE.mkdir(exist_ok=True); (CACHE / '.gitignore').write_text('*\n'); show = [v.lstrip('\0') for v in q.show]
 	bad = [v for v in [s.lstrip('+-') for s in show] + q.rebuild if v not in OVER + ('none', 'all', 'base')]
 	if bad: sys.exit(f'no overlay is called {", ".join(bad)}; there are: {", ".join(OVER)}')
+	for v in q.hatch:
+		if (v.partition('=')[2] or '/').split(',')[0] not in STROKES: sys.exit(f'--hatch {v}: the patterns are ' + '  '.join(STROKES))
 	if q.void and q.keep: sys.exit('use --void or --keep, not both')
 	if q.step and not q.at: sys.exit('--step is for a section: add --at X Z')
 	S = set(USUAL) if not show or any(v[0] in '+-' for v in show) else set()
 	for v in show: S = S - {v[1:]} if v[0] == '-' else S | {v.lstrip('+')}
 	w, h = (q.size * 2)[:2]; box = (-HX, -HZ, HX, HZ) if not q.at else tuple(float(v) for v in (max(q.at[0] - w / 2, -HX), max(q.at[1] - h / 2, -HZ), min(q.at[0] + w / 2, HX), min(q.at[1] + h / 2, HZ)))
-	o = dict(style=q.style, show=S, void=q.void, keep=q.keep, rebuild=q.rebuild, step=q.step, relief=q.relief, split=q.split, trial=q.trial, bpp=q.bpp or (14 if not q.at else max(1, round(w / 1400, 2))))
+	o = dict(style=q.style, show=S, void=q.void, keep=q.keep, rebuild=q.rebuild, hatch=q.hatch, step=q.step, relief=q.relief, split=q.split, trial=q.trial, bpp=q.bpp or (14 if not q.at else max(1, round(w / 1400, 2))))
 	if q.split: Path(q.split).mkdir(parents=True, exist_ok=True)
 	J = [(n, box, o) for n in q.seeds]
 	if len(J) > 1 and not q.step:

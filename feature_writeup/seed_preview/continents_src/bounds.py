@@ -11,6 +11,7 @@ OWN=.03; BEND=400                             # share of today's noise (ragged e
 COAST=dict(on=True,land=4.5,sea=.10,shore=.6,off=650,brk=.5,range=.03,gate=(450,1.1),away=9500,wander=(.7,.4),calm=.35,smooth=220,apart=1400,hold=450)      # climate lines look for the sea and for mountain ranges: cost of land, of open sea, added at the shore and gone this far off it (so a line keeps to the middle of a strait or this far from a coast), share of the cost inside a break, cost on the ridge of a range, land this near the ends of a range costs only this, distance from the starting line that costs 1, random part of the cost (long and short) on land, share of it at sea, bends smoothed over away from ranges, least distance between two lines, a line stays on a ridge at least this long
 LEASTS=(.13,.14,.26,.14,.13)                  # least share of the land for frozen, cold, temperate, warm and hot; the starting lines move until every band has it
 WARMER=dict(warm=.04,cold=.015)               # then the warm band takes about this share of the land from the temperate one, and the temperate one this much from the cold one
+TAKE=dict(under=.75,tries=(1,.7,.45),rounds=6)      # a band with less than this part of its least share takes a piece of the next continent, from the neighbor with more to spare; sizes tried, in parts of what is missing
 ENDS=dict(differ=(1500,6500),apart=3600)       # climate lines: how much farther north or south the east end starts than the west end; least distance between the ends of two lines
 RANGE=dict(least=700,turn=.8,ring=.5,window=5000)      # which parts of a range a line may follow: least length in blocks, at least this much east-west per north-south, ends of a stretch at least this share of its length apart (less = a ring)
 def grid(n,step): c=(np.arange(n)+.5)*step-n*step/2; return c
@@ -66,7 +67,7 @@ def more_ranges(e,u,e2):                       # the zero lines of both noises b
 ROOM=2400                                      # landmasses stop growing outward gradually over this many blocks before the cutoff, so the coast mostly ends by itself
 def room(seed,n0): n=1440; r=rng(seed,23); k=slice((n-n0)//2,(n+n0)//2); x=grid(n,50); d=edge(x,x)-KEEP+heads_all(seed)+soft(r,n,n*50//2600)*420+soft(r,n,n*50//900)*180; return np.clip((d-650)/ROOM,0,1)[k,k].astype(np.float32)
 def heads_all(seed): return heads(seed,1440)
-ISLE=dict(over=1.75,open_=2.35,far=450,least=.07,most=.8,edge=350,per=2,apart=2600)      # small islands of the land noise: how high the noise must be where land was canceled, how much higher in the open sea; least distance to other land; size in km²; distance to the border; at most so many in each fifth of the way north to south; blocks between two
+ISLE=dict(over=1.75,open_=2.35,far=450,least=.07,most=.8,edge=350,per=2,apart=2600)      # small islands of the land noise: how high the noise must be where land was cancelled, how much higher in the open sea; least distance to other land; size in km²; distance to the border; at most so many in each fifth of the way north to south; blocks between two
 def isles_of(seed,land,f0,dist):               # f0: today's land number without the pull (land from 0); dist: blocks to the nearest marked cell
 	n0=len(land); n=1440; r=rng(seed,24); k=slice((n-n0)//2,(n+n0)//2); s=lambda b: soft(r,n,n*50//b)[k,k]; g=.72*s(1500)+.50*s(700)+.26*s(330)+.35*np.clip(f0/max(f0.std(),1e-6),-1,1); g=g/g.std(); x=grid(n0,50); bd=edge(x,x); c=ISLE
 	lost=(f0>=0)|(bd<2600); m=(g>=np.where(lost,c['over'],c['open_'])+np.clip((900-bd)/420,0,2))&~land&(dist(land)>=c['far'])&(bd>=c['edge']+20)
@@ -122,9 +123,30 @@ def climate_lines(seed,sea,rg,j0,j1):         # moves the starting lines up to e
 			if up>=dn: mv[int(np.flatnonzero(spare[:b]>0)[-1]):b]-=step
 			else: mv[b:b+1+int(np.flatnonzero(spare[b+1:]>0)[0])]+=step
 	P,q0=best[1],best[3]; f=WARMER['cold']     # then the warm band takes a little land from the temperate one, and that one some from the cold one
-	P=detour(seed,sea,land,P,2,WARMER['warm'],keep,j0,j1); return detour(seed,sea,land,P,1,f,keep,j0,j1)
-def detour(seed,sea,land,P,q,want,keep,j0,j1):  # line q goes north around a piece of land of about this share: the cheapest way through one more point, so it follows ranges and necks
-	from PIL import Image,ImageDraw; from sea import edt; from route import ways; n=len(sea); c=COAST; x=grid(n,50); M=drawn(P[q],n); mine=~north_of(M); up=north_of(M)&~north_of(drawn(P[q-1],n)); block=edt(drawn(P[q-1],n),int(c['apart']/50)+1)<c['apart']; block|=north_of(drawn(P[q-1],n)); block|=~north_of(drawn(P[q+1],n))|(edt(drawn(P[q+1],n),int(c['apart']/50)+1)<c['apart']); block[:,:j0]=block[:,j1+1:]=True
+	P=detour(seed,sea,land,P,2,WARMER['warm'],keep,j0,j1); P=detour(seed,sea,land,P,1,f,keep,j0,j1); return take(seed,sea,land,P,keep,j0,j1)
+def take(seed,sea,land,P,keep,j0,j1):          # bands that are still too small: their line goes around a piece of the next continent, to the north or to the south
+	L=np.array(LEASTS); n=len(sea); given=set()
+	def parts(P): k=sum((~north_of(drawn(p,n))).astype(int) for p in P); return np.bincount(k[land],minlength=5)/land.sum()
+	for _ in range(TAKE['rounds']):
+		q=parts(P); low=[b for b in np.argsort(q/L) if q[b]<TAKE['under']*L[b] and b not in given]
+		if not low: break
+		b=int(low[0]); done=False
+		for d in sorted([v for v in (b-1,b+1) if 0<=v<5],key=lambda v: L[v]-q[v]):
+			for f,x in [(f,x) for x in (False,True) for f in TAKE['tries'][:3-2*x]]:
+				w=min(L[b]-q[b],q[d]-L[d]*.9)*f
+				if w<.012: continue
+				new=(detour if d<b else south)(seed,sea,land,P,b-(d<b),w,keep,j0,j1,x); g=parts(new)
+				if g[b]>q[b]+.4*w and g[d]>=.88*L[d]: P=new; done=True; break
+			if done: break
+		if not done: given.add(b)
+	return P
+def south(seed,sea,land,P,q,want,keep,j0,j1,across=False):  # detour() to the south: the same on the map turned upside down
+	f=lambda p: p*np.array((-1,1)); r=keep['ridge'].copy(); r[:,0]*=-1; k=dict(near=keep['near'][::-1],ridge=r); return [f(p) for p in detour(seed,sea[::-1],land[::-1],[f(p) for p in P[::-1]],3-q,want,k,j0,j1,across)[::-1]]
+def detour(seed,sea,land,P,q,want,keep,j0,j1,across=False):  # line q goes north around a piece of land of about this share: the cheapest way through one more point, so it follows ranges and necks
+	from PIL import Image,ImageDraw; from sea import edt; from route import ways; n=len(sea); c=COAST; x=grid(n,50); M=drawn(P[q],n); mine=~north_of(M); up=north_of(M); block=np.abs(x)[:,None]*np.ones(n)>HZ-900
+	if q>0: up=up&~north_of(drawn(P[q-1],n)); block=block|(edt(drawn(P[q-1],n),int(c['apart']/50)+1)<c['apart'])|north_of(drawn(P[q-1],n))
+	if q<3: block|=~north_of(drawn(P[q+1],n))|(edt(drawn(P[q+1],n),int(c['apart']/50)+1)<c['apart'])
+	block[:,:j0]=block[:,j1+1:]=True
 	ends=[(int(np.clip(round((p[0]-x[0])/50),1,n-2)),j) for p,j in ((P[q][0],j0),(P[q][-1],j1))]; near=keep['near']+.02; two=[]
 	for e in ends: b=block.copy(); b[e]=False; two.append(ways(near,b,e,goal=np.zeros((n,n),bool))[1:3])
 	def back(prev,v,e):
@@ -132,10 +154,22 @@ def detour(seed,sea,land,P,q,want,keep,j0,j1):  # line q goes north around a pie
 		while o[-1]!=e: k=int(prev[o[-1]]); o.append((k//n,k%n))
 		return o
 	i,j=np.meshgrid(np.arange(8,n-8,12),np.arange(j0+8,j1-8,12),indexing='ij'); i,j=i.ravel(),j.ravel(); ok=up[i,j]&land[i,j]&np.isfinite(two[0][0][i,j])&np.isfinite(two[1][0][i,j])&(two[0][0][i,j]<1e8)&(two[1][0][i,j]<1e8); i,j=i[ok],j[ok]; cost=two[0][0][i,j]+two[1][0][i,j]; best=None; tot=land.sum(); base=(mine&land).sum()/tot
-	for k in np.argsort(cost):
+	def gain(w): im=Image.new('1',(n,n)); ImageDraw.Draw(im).polygon([(-9,int(w[0,0])),*[(int(z),int(y)) for y,z in w],(n+9,int(w[-1,0])),(n+9,n+9),(-9,n+9)],fill=1); return (np.asarray(im)&land).sum()/tot-base
+	if across:                                 # a solid continent: from one coast through a point to the other; its column is shut, so one half comes from the west and one from the east
+		k=((i//12)%3==0)&((j//12)%2==0); own=block.copy()
+		for v in zip(i[k].tolist(),j[k].tolist()):
+			b=own.copy(); b[:,v[1]-1:v[1]+2]=True; b[v[0],v[1]-1:v[1]+2]=False; h=[]
+			for e in ends:
+				g=np.zeros((n,n),bool); g[v]=True; c_=b.copy(); c_[e]=False; end,_,prev,_=ways(near,c_,e,goal=g)
+				if end is None: break
+				h.append(back(prev,v,e))
+			if len(h)<2 or set(h[0][1:])&set(h[1][1:]): continue
+			w=np.array(h[0][::-1]+h[1][1:]); g=gain(w); u=near[w[:,0],w[:,1]].sum(); off=max(abs(g-want)-.25*want,0)*60+u/400
+			if best is None or off<best[0]: best=(off,w,g)
+	for k in () if across else np.argsort(cost):
 		v=(int(i[k]),int(j[k])); a=back(two[0][1],v,ends[0])[::-1]; b=back(two[1][1],v,ends[1])
 		if set(a[:-1])&set(b[1:]): continue      # a spur, not a way around
-		w=np.array(a+b[1:]); im=Image.new('1',(n,n)); ImageDraw.Draw(im).polygon([(-9,int(w[0,0])),*[(int(z),int(y)) for y,z in w],(n+9,int(w[-1,0])),(n+9,n+9),(-9,n+9)],fill=1); g=(np.asarray(im)&land).sum()/tot-base; off=max(abs(g-want)-.25*want,0)*60+cost[k]/cost.min()-1
+		w=np.array(a+b[1:]); g=gain(w); off=max(abs(g-want)-.25*want,0)*60+cost[k]/cost.min()-1
 		if best is None or off<best[0]: best=(off,w,g)
 	if best is None or abs(best[2]-want)>.8*want: return P
 	p=clean((best[1]+.5)*50-n*25,keep['ridge']); return [p if r==q else s for r,s in enumerate(P)]

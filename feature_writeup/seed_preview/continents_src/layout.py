@@ -101,6 +101,10 @@ class Plan:
 		q=np.where(ok,score,-1e9)
 		for i,j in old: q[(self.zz-self.zz[i,j])**2+(self.xx-self.xx[i,j])**2<apart**2]=-1e9
 		k=int(q.argmax()); return None if q.flat[k]<-1e8 else divmod(k,self.w)
+	def drawn(self,chance,ok,apart=0,old=()):  # a random cell, by its chance
+		q=np.where(ok,chance,0).astype(np.float64)
+		for i,j in old: q[(self.zz-self.zz[i,j])**2+(self.xx-self.xx[i,j])**2<apart**2]=0
+		c=np.cumsum(q.ravel()); return None if c[-1]<=0 else divmod(int(np.searchsorted(c,self.r.random()*c[-1],side='right')),self.w)
 	def paint(self,c,name): self.bio[c]=IX[name] if isinstance(name,str) else name; self.keep[c]=True
 	def swamps(self):                          # two blobs of mangrove in the warm band, two or three of swamp with orchid swamp in the temperate one; low ground, better at a coast
 		old=self.r; q=[3]+([1,2] if old.random()<.5 else [int(old.choice((1,2)))])      # the draws of the sixth round, so that the other biomes stay where they were
@@ -257,18 +261,20 @@ class Plan:
 		m=self.land&((self.bio==IX['ancient_sands'])|((self.bio==IX['badlands'])&(self.y<90))); self.dune=m
 		if not m.any(): return
 		lo,hi=np.quantile(u[m],(.25,.995)); k=low_(m.astype(np.float32),5)*m; add=k*np.clip((u-lo)/(hi-lo),0,1.1)*38; self.y=(self.y+add).astype(np.float32); self.info.append(('dunes km2',round(m.sum()*4e-4,1),'crests up to',round(float(add.max())),'middle',round(float(np.median(add[m])))))
-	def skies(self):                           # floating skylands over the sea: one or two groups of each season, the two of a season in different halves of the map
-		r=self.r; far=self.far(self.land); sea=~self.land; L=[]; tie=self.s(1800)*500+self.s(5000)*500
+	def skies(self):                           # floating skylands over the sea: one or two groups of each season, the two of a season in different halves of the map; the farther north or south of spawn, the likelier, the more and the larger
+		r=self.r; far=self.far(self.land); sea=~self.land; L=[]; chance=np.abs(self.zz)/B.HZ*np.clip(far/2000,0,1)**2      # the chance of a place grows evenly with its distance north or south of spawn, not east or west, and toward open sea
 		for name,zones in (('winter',(0,1)),('summer',(3,4)),('spring',(1,2)),('autumn',(2,3))):
 			hf=None
-			for _ in range(int(r.integers(1,3))):
+			for g in range(2):
 				ok=sea&np.isin(self.Z,zones)&(self.bd>650)&(far>=700)
 				if hf is not None: ok&=(self.xx>0)!=hf
-				p=self.site(np.minimum(far,2000)+tie,ok,2000,L)
+				p=self.drawn(chance,ok,2000,L)
 				if p is None: continue
-				L.append(p); hf=self.xx[p]>0; km=0
-				for _ in range(int(r.integers(3,6))):
-					a,b=r.uniform(0,2*np.pi),r.uniform(0,480); d=np.hypot(self.zz-self.zz[p]-b*np.sin(a),self.xx-self.xx[p]-b*np.cos(a))*(1+.18*self.s(300)); self.sky[(d<r.uniform(90,210))]=IX['skylands_'+name]
+				out=float(np.abs(self.zz[p]))/B.HZ      # 0 at spawn, 1 at the north and south border
+				if g and r.random()>out: continue      # the second group
+				L.append(p); hf=self.xx[p]>0
+				for _ in range(int(round(2+4*out+r.uniform(-.5,.5)))):
+					a,b=r.uniform(0,2*np.pi),r.uniform(0,480); d=np.hypot(self.zz-self.zz[p]-b*np.sin(a),self.xx-self.xx[p]-b*np.cos(a))*(1+.18*self.s(300)); self.sky[(d<r.uniform(90,150+110*out))]=IX['skylands_'+name]
 				self.info.append(('skylands '+name,tuple(int(v) for v in (self.xx[p],self.zz[p]))))
 	def tidy(self,least=45):                   # specks go to their neighbors in the same band
 		b=self.bio.astype(int); L=pieces(np.where(self.land&(b!=NO),b+1,0)); A=np.bincount(L.ravel(),minlength=L.max()+1); small=self.land&((A[L]<least)&~self.keep|(b==NO)); b[small]=-1; b[~self.land]=-2

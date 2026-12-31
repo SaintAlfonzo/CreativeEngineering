@@ -128,6 +128,12 @@ Rows: `biomes #34` to `#36`. Open decisions: [plan_continents_decisions.md](plan
 | CNT-117 | "keep crimson and emerald peaks out of volcanic, they should always be drawn as stone" | Scarlet mountains and emerald peaks: family Rock, stone colors on every map | 2026-12-31 | chat 2026-12-31 |
 | CNT-118 | "communicate the color painting rules to the structure visualizer and tell them to use those colors" | "Flat colors" in section 2.27; the structure maps use the same ones | 2026-12-31 | chat 2026-12-31 |
 | CNT-119 | "simple and full visual ... each part of the overlay should be toggleable and rebuilt on its own and quickly. families should take args to void out ... sections of the map should be able to rendered and generated in higher detail ... wilderness outline on a map with the full biome colors, include elevation" | `tools/world_map.py`, section 2.28; its soft colors replace the bright ones of CNT-118 on the structure maps | 2026-12-31 | chat 2026-12-31 |
+| CNT-120 | "floating islands need to have a boost for spawning away from spawn, linearly increasing vertically away but not horizontal" | Skylands: the chance of a place grows evenly with its distance north or south of spawn, section 2.29 | 2026-12-31 | chat 2026-12-31 |
+| CNT-121 | "climate bands that are too small should take chunks of the next continent" | Section 2.29 (answers CNT-D38 with a) | 2026-12-31 | chat 2026-12-31 |
+| CNT-122 | "dont render the ridge/water/temp lines outside of the colored bioems when doing isolation"; "the gray out is too bright, do a darker gray" | Section 2.28, gray | 2026-12-31 | chat 2026-12-31 |
+| CNT-123 | "dont draw the temp band line for any of these structure visuals, keep them for the biome stuff" | Section 2.28: climate lines only with `+climate` | 2026-12-31 | chat 2026-12-31 |
+| CNT-124 | "hatching and cross hatching should be an option to enable when needed, detailed" | Section 2.28, `--hatch` | 2026-12-31 | chat 2026-12-31 |
+| CNT-125 | "pin seed 39, 45 as interesting seeds taht should be used in previews" | "dont generate those seeds now, just use them in the future in grid previes": grid previews show seeds 34, 35, 36, 39 and 45 from the next one on, section 2.29 | 2026-12-31 | chat 2026-12-31 |
 
 ## 1. What makes the continents
 
@@ -847,17 +853,17 @@ Flat means one color per kind: no shading by height, no lighter or darker varian
 
 | Seed | Land (%) | Frozen, cold, temperate, warm, hot (% of land) |
 |---|---:|---|
-| 39 | 41 | 29, 4, 14, 33, 19 |
-| 40 | 50 | 16, 29, 11, 19, 24 |
+| 39 | 41 | 21, 12, 21, 27, 19 |
+| 40 | 50 | 16, 14, 27, 19, 24 |
 | 41 | 45 | 15, 22, 25, 25, 13 |
-| 42 | 42 | 16, 7, 42, 9, 26 |
-| 43 | 41 | 23, 19, 20, 9, 29 |
+| 42 | 42 | 16, 13, 36, 15, 20 |
+| 43 | 41 | 23, 19, 20, 13, 25 |
 | 44 | 36 | 20, 17, 22, 16, 25 |
 | 45 | 38 | 10, 24, 28, 24, 13 |
 | 46 | 41 | 15, 19, 27, 20, 19 |
 
 - All 113 land biomes are on every one of the eight.
-- The least shares (frozen 13 %, cold 14, temperate 26, warm 14, hot 13) are missed on several seeds, most on 39, 42 and 43: CNT-D38.
+- Shares after round ten (2.29). Before it, some bands of 39, 40, 42 and 43 were very small.
 
 ### 2.28 The map tool: simple and full, overlays, sections (CNT-119)
 
@@ -865,19 +871,45 @@ Flat means one color per kind: no shading by height, no lighter or darker varian
 
 | Picture | Command after `python3 tools/world_map.py` |
 |---|---|
-| [Simple](seed_preview/map_simple_34_36.png) | `34 35 36` |
-| [Full](seed_preview/map_full_34_36.png) | `34 35 36 --style full` |
-| [Wilderness, full colors, heights](seed_preview/map_wilderness_34_36.png) | `34 35 36 --style full --show +wilderness +contours +peaks -climate` |
-| [Only some families in color](seed_preview/map_keep_34_36.png) | `34 35 36 --keep jungle swamp` |
-| [One section, finer ground](seed_preview/map_section_35.png) | `35 --at 4500 11000 --size 3200 --step 4 --style full --show +wilderness +contours +peaks` |
+| [Simple](seed_preview/map_simple_34_36.png) | `34 35 36 --show +climate` |
+| [Full](seed_preview/map_full_34_36.png) | `34 35 36 --style full --show +climate` |
+| [Wilderness, full colors, heights](seed_preview/map_wilderness_34_36.png) | `34 35 36 --style full --show +wilderness +contours +peaks` |
+| [Only some families in color](seed_preview/map_keep_34_36.png) | `34 35 36 --keep jungle swamp --hatch 'swamp=/,#e8dca8'` |
+| [One section, finer ground, wilderness cross hatched](seed_preview/map_section_35.png) | `35 --at 4500 11000 --size 3200 --step 4 --show +wilderness +contours +peaks --hatch wilderness=x 'flower=.,#ffffff'` |
 
 - **Colors:** full has the color of every biome ([map_colors.csv](seed_preview/map_colors.csv)). Simple has one color per kind ([map_kinds.csv](seed_preview/map_kinds.csv), `color`): the average of its biomes by land share, a little lighter and clearer. Flower, volcanic and special are set by hand, because their averages are a muddy gray-green.
 - **Overlays:** relief, contours, peaks, coast, mountains, rivers, lakes, ponds, climate, sky, wilderness, settled, border. Each is a transparent picture of its own in `tools/.world_map/` (not tracked), drawn again only when its data, code or options change. `--split` writes them out one by one.
-- **Gray:** `--void` turns kinds, families, subgroups or biomes gray, `--keep` everything else. Gray land has no relief and no height lines.
+- **Gray:** `--void` turns kinds, families, subgroups or biomes gray, `--keep` everything else. Gray land has no relief. Ranges, water, climate and height lines are drawn only on the land that keeps its color.
+- **Climate lines** are for the biome work: off unless `+climate` is given, never on pictures for structures.
+- **Hatching:** `--hatch NAME=PATTERN[,color][,gap][,width]` over kinds, families, biomes, `wilderness`, `settled` or `sea`. Patterns: `/` `\` `-` `|`, crossed `x` `+`, dots `.`; doubled (`//`, `xx`) they lie twice as close.
 - **Sections:** `--at` and `--size` enlarge a part of the saved layers. `--step` works out its ground anew from the pack's noises, and joins it to the saved heights. Biome borders, rivers and climate lines stay those of the saved layers.
 - `--step` runs `detail.py` in the noise programs' folder, whose path is in `tools/.world_map/source.txt`.
-- **Worlds:** seeds 34 to 36 are the approved ones of 2.27 (`seed_preview/layers/`). `--trial` takes the layers of the structure maps, which hold the larger mushroom islands (STP-D15) and seeds 47 to 49.
+- **Worlds:** seeds 34 to 36 are the approved ones of 2.27 (`seed_preview/layers/`); they are drawn when no seed is given, 39 and 45 as soon as they have layers. `--trial` takes the layers of the structure maps, which hold the larger mushroom islands (STP-D15) and seeds 47 to 49.
 - Wilderness and settled regions come from `tools/structure_map.py` and its rules.
+
+### 2.29 Round ten: small climate bands, skylands away from spawn, seeds for previews (CNT-120, CNT-121, CNT-125)
+
+**Climate bands** (`TAKE` and `take()` in `bounds.py`). A band with less than three quarters of its least share takes a piece of the next continent, from the neighbor with more to spare. The line looks for necks and ranges. If the continent is solid, it crosses from one coast to the other. The neighbor keeps at least 88 % of its own least share. Share of the land, frozen to hot:
+
+| Seed | Before (%) | Now (%) |
+|---|---|---|
+| 39 | 29, 4, 14, 33, 19 | 21, 12, 21, 27, 19 |
+| 40 | 16, 29, 11, 19, 24 | 16, 14, 27, 19, 24 |
+| 42 | 16, 7, 42, 9, 26 | 16, 13, 36, 15, 20 |
+| 43 | 23, 19, 20, 9, 29 | 23, 19, 20, 13, 25 |
+
+Seeds 34 to 36, 41 and 44 to 46 had no band that small, their lines are the same as before.
+
+**Skylands** (`skies()` in `layout.py`). The farther north or south of spawn, the likelier a place, the likelier a second group of its season, and the larger the group, all growing evenly. East or west makes no difference. Each season stays in its climate bands, and groups still look for open sea. Average of 96 trial draws on six seeds, in square kilometers of skyland per 100 of open sea:
+
+| Blocks north or south of spawn | 0 to 5,000 | 5,000 to 10,000 | 10,000 to 15,000 | 15,000 to 20,000 |
+|---|---:|---:|---:|---:|
+| Before | 0.58 | 0.58 | 0.31 | 0.57 |
+| Now | 0.12 | 0.44 | 0.56 | 1.10 |
+
+**Seeds for grid previews** from the next one on: 34, 35, 36, 39 and 45. 39 and 45 are not worked out in full yet (owner: not now). Once their layers are in `seed_preview/layers/`, `world_map.py` draws them too when no seed is given.
+
+[Seeds 39 to 46](seed_preview/quick_seeds_39_46.png) show the new climate bands. Their skylands come from a first, weaker version of the rule.
 
 ## 3. Changing it
 
@@ -1072,3 +1104,4 @@ Land and sea of an 80,000 x 80,000 map take 0.15 seconds outside the game, so st
 - 2026-12-31: CNT-115, CNT-116: seeds 34 to 36 kept as reference worlds for structures, eight new seeds in flat colors (2.27). Open: CNT-D38.
 - 2026-12-31: CNT-117, CNT-118: scarlet mountains and emerald peaks drawn as stone, flat colors written down for the structure maps (2.27). Open: CNT-D38.
 - 2026-12-31: CNT-119: map tool with a simple and a full look, separate overlays, gray families and finer sections (2.28). Open: CNT-D38.
+- 2026-12-31: CNT-120 to CNT-125: small climate bands take a piece of the next continent, skylands away from spawn, seeds 39 and 45 pinned for previews (2.29); map tool: darker gray, lines only on kept land, climate lines on request, hatching (2.28). No open questions.
