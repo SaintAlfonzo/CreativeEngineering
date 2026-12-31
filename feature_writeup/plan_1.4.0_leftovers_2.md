@@ -176,3 +176,7 @@ together, world generation and dumps, without asking again.
 
   Nobody claims the staged deletions in `tools/.nested_jars/` or the untracked `plan_*.md` files of 2026-12-31.
 - 2026-12-31: free disk was 7.2 GiB at the start, under the limit. `tools/perf/report_backlog.py --apply` writes the missing reports and then deletes those recordings (session r1224 and 49 run recordings).
+- 2026-12-31: disk: all 49 run recordings and the raw recordings of session r1224 deleted, each after its report was written (7.2 -> 13 GB free).
+- 2026-12-31: step 8 done: 92 rows checked, 66 closed, 26 stay Testing with an open look or an unrun part.
+- 2026-12-31: step 1 (452456ace) and step 2 in the sources, jars not built. Contents above 128 KiB are not sent with an item: a client disconnects at 2 MB.
+- 2026-12-31: step 6 runs (r1231gc): the Distant Horizons benchmark four times without a flight recording. The damaged objects differ per crash and no known Java bug matches.
