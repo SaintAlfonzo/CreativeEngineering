@@ -12,47 +12,47 @@ Friendly settlements: vanilla and Towns & Towers villages, Terralith fortified v
 
 Grid: spacing 48, separation 12 (members never start closer than 13 chunks = 208 blocks apart). At most 1 structure per 48 x 48 chunks anywhere.
 
-Capped (old combined density above the group grid): 66 biome(s), 69% of the group's area. Largest: `terralith:yellowstone` 1 per 22 -> 45, `minecraft:plains` 1 per 22 -> 40, `terralith:highlands` 1 per 22 -> 40, `terralith:lush_desert` 1 per 23 -> 40, `terralith:brushland` 1 per 25 -> 40, `terralith:rocky_mountains` 1 per 22 -> 40.
+Capped (old combined density above the group grid): 66 biome(s), 69% of the group's area. Largest: `terralith:yellowstone` 1 per 22 -> 45, `minecraft:plains` 1 per 22 -> 40, `terralith:brushland` 1 per 22 -> 39, `terralith:highlands` 1 per 22 -> 40, `terralith:lush_desert` 1 per 23 -> 40, `minecraft:savanna` 1 per 22 -> 42.
 
 | Structure | Weight | Frequency | Mod default 1 per | New 1 per | Ratio | Note |
 |---|---|---|---|---|---|---|
 | `minecraft:village_desert` | 100 | 0.734547 | 28 | 88 | 0.10 |  |
 | `minecraft:village_plains` | 100 | 1.0 | 32 | 126 | 0.07 |  |
-| `minecraft:village_savanna` | 100 | 0.99558 | 29 | 83 | 0.12 |  |
+| `minecraft:village_savanna` | 100 | 0.99558 | 29 | 113 | 0.06 |  |
 | `minecraft:village_snowy` | 100 | 1.0 | 28 | 114 | 0.06 |  |
 | `minecraft:village_taiga` | 100 | 1.0 | 30 | 130 | 0.05 |  |
-| `terralith:fortified_desert_village` | 100 | 1.0 | 46 | 76 | 0.37 |  |
-| `terralith:fortified_village` | 100 | 1.0 | 46 | 132 | 0.12 |  |
+| `terralith:fortified_desert_village` | 100 | 1.0 | 55 | 93 | 0.35 |  |
+| `terralith:fortified_village` | 100 | 1.0 | 49 | 126 | 0.15 |  |
 | `towns_and_towers:exclusives/village_classic` | 100 | 0.1623 (off) | 75 | - | 0.00 |  |
-| `towns_and_towers:exclusives/village_iberian` | 100 | 1.0 | 115 | 100 | 1.30 |  |
-| `towns_and_towers:exclusives/village_mediterranean` | 100 | 1.0 | 108 | 90 | 1.44 |  |
+| `towns_and_towers:exclusives/village_iberian` | 100 | 1.0 | 117 | 118 | 0.99 |  |
+| `towns_and_towers:exclusives/village_mediterranean` | 100 | 1.0 | 108 | 113 | 0.91 |  |
 | `towns_and_towers:exclusives/village_nilotic` | 100 | 1.0 | 106 | 83 | 1.62 |  |
 | `towns_and_towers:exclusives/village_rustic` | 100 | 1.0 | 128 | 125 | 1.06 |  |
 | `towns_and_towers:exclusives/village_swedish` | 100 | 1.0 | 135 | 127 | 1.13 |  |
 | `towns_and_towers:exclusives/village_tudor` | 100 | 1.0 | 115 | 126 | 0.83 |  |
-| `towns_and_towers:village_badlands` | 100 | 1.0 | 89 | 86 | 1.07 |  |
+| `towns_and_towers:village_badlands` | 100 | 1.0 | 92 | 91 | 1.02 |  |
 | `towns_and_towers:village_beach` | 100 | 0.171066 | 78 | 122 | 0.41 |  |
 | `towns_and_towers:village_birch_forest` | 100 | 0.361997 | 126 | 189 | 0.44 |  |
 | `towns_and_towers:village_flower_forest` | 100 | 0.41542 | 128 | 180 | 0.51 |  |
 | `towns_and_towers:village_forest` | 100 | 0.457061 | 122 | 166 | 0.55 |  |
 | `towns_and_towers:village_grove` | 100 | 0.499402 | 135 | 180 | 0.56 |  |
 | `towns_and_towers:village_jungle` | 100 | 0.897 | 96 | 77 | 1.58 |  |
-| `towns_and_towers:village_meadow` | 100 | 1.0 | 130 | 126 | 1.06 |  |
+| `towns_and_towers:village_meadow` | 100 | 1.0 | 130 | 126 | 1.05 |  |
 | `towns_and_towers:village_mushroom_fields` | 100 | 0.1623 | 55 | 119 | 0.21 |  |
 | `towns_and_towers:village_old_growth_taiga` | 100 | 0.717581 | 126 | 153 | 0.67 |  |
 | `towns_and_towers:village_snowy_slopes` | 100 | 1.0 | 135 | 127 | 1.13 |  |
 | `towns_and_towers:village_snowy_taiga` | 100 | 0.590369 | 135 | 166 | 0.67 |  |
 | `towns_and_towers:village_sparse_jungle` | 100 | 0.9 | 96 | 76 | 1.59 |  |
-| `towns_and_towers:village_sunflower_plains` | 100 | 0.544825 | 130 | 170 | 0.58 |  |
+| `towns_and_towers:village_sunflower_plains` | 100 | 0.544825 | 130 | 171 | 0.57 |  |
 | `towns_and_towers:village_swamp` | 100 | 0.582744 | 86 | 77 | 1.26 |  |
-| `creativeworldgen:meta/village_towers` | 1 | 1.0 | - | 102 | new |  |
-| `creativeworldgen:meta/fortified_camps` | 1 | 1.0 | - | 215 | new |  |
-| `creativeworldgen:meta/fortified_ruins` | 1 | 1.0 | - | 210 | new |  |
-| `creativeworldgen:meta/town_villages` | 1 | 1.0 | - | 166 | new |  |
-| `eugene:red_roof_castle` | 100 | 1.0 | 97 | 121 | 0.65 |  |
-| `creativeworldgen:meta/meteorite_village` | 1 | 1.0 | - | 257 | new |  |
-| `creativeworldgen:meta/village_siege_camp` | 1 | 1.0 | - | 390 | new |  |
-| `creativeworldgen:meta/village_siege_ring` | 1 | 1.0 | - | 390 | new |  |
+| `creativeworldgen:meta/village_towers` | 1 | 1.0 | - | 104 | new |  |
+| `creativeworldgen:meta/fortified_camps` | 1 | 1.0 | - | 214 | new |  |
+| `creativeworldgen:meta/fortified_ruins` | 1 | 1.0 | - | 196 | new |  |
+| `creativeworldgen:meta/town_villages` | 1 | 1.0 | - | 155 | new |  |
+| `eugene:red_roof_castle` | 100 | 1.0 | 97 | 121 | 0.64 |  |
+| `creativeworldgen:meta/meteorite_village` | 1 | 1.0 | - | 266 | new |  |
+| `creativeworldgen:meta/village_siege_camp` | 1 | 1.0 | - | 406 | new |  |
+| `creativeworldgen:meta/village_siege_ring` | 1 | 1.0 | - | 406 | new |  |
 
 ### `pillager_settlements` -> `creativeworldgen:group/pillager_settlements`
 
@@ -66,13 +66,13 @@ Capped (old combined density above the group grid): 70 biome(s), 32% of the grou
 |---|---|---|---|---|---|---|
 | `minecraft:pillager_outpost` | 100 | 1.0 | 121 | 81 | 2.25 |  |
 | `towns_and_towers:exclusives/pillager_outpost_classic` | 100 | 0.2338 (off) | 156 | - | 0.00 |  |
-| `towns_and_towers:exclusives/pillager_outpost_iberian` | 100 | 1.0 | 253 | 90 | 7.94 |  |
-| `towns_and_towers:exclusives/pillager_outpost_mediterranean` | 100 | 1.0 | 251 | 85 | 8.72 |  |
+| `towns_and_towers:exclusives/pillager_outpost_iberian` | 100 | 1.0 | 258 | 91 | 7.97 |  |
+| `towns_and_towers:exclusives/pillager_outpost_mediterranean` | 100 | 1.0 | 251 | 85 | 8.77 |  |
 | `towns_and_towers:exclusives/pillager_outpost_oriental` | 100 | 1.0 | 221 | 75 | 8.66 |  |
 | `towns_and_towers:exclusives/pillager_outpost_rustic` | 100 | 1.0 | 279 | 138 | 4.07 |  |
 | `towns_and_towers:exclusives/pillager_outpost_swedish` | 100 | 1.0 | 303 | 107 | 8.09 |  |
 | `towns_and_towers:exclusives/pillager_outpost_tudor` | 100 | 1.0 | 257 | 100 | 6.59 |  |
-| `towns_and_towers:pillager_outpost_badlands` | 100 | 1.0 | 205 | 99 | 4.27 |  |
+| `towns_and_towers:pillager_outpost_badlands` | 100 | 1.0 | 209 | 101 | 4.32 |  |
 | `towns_and_towers:pillager_outpost_beach` | 100 | 0.878499 | 164 | 56 | 8.39 |  |
 | `towns_and_towers:pillager_outpost_birch_forest` | 100 | 0.720211 | 267 | 118 | 5.11 |  |
 | `towns_and_towers:pillager_outpost_desert` | 100 | 0.995091 | 210 | 71 | 8.60 |  |
@@ -83,7 +83,7 @@ Capped (old combined density above the group grid): 70 biome(s), 32% of the grou
 | `towns_and_towers:pillager_outpost_meadow` | 100 | 1.0 | 271 | 103 | 6.98 |  |
 | `towns_and_towers:pillager_outpost_mushroom_fields` | 100 | 0.237868 | 114 | 74 | 2.37 |  |
 | `towns_and_towers:pillager_outpost_old_growth_taiga` | 100 | 1.0 | 287 | 109 | 6.97 |  |
-| `towns_and_towers:pillager_outpost_savanna` | 100 | 1.0 | 237 | 81 | 8.57 |  |
+| `towns_and_towers:pillager_outpost_savanna` | 100 | 1.0 | 251 | 85 | 8.77 |  |
 | `towns_and_towers:pillager_outpost_snowy_beach` | 100 | 0.4394 | 312 | 157 | 3.95 |  |
 | `towns_and_towers:pillager_outpost_snowy_plains` | 100 | 0.584075 | 286 | 126 | 5.19 |  |
 | `towns_and_towers:pillager_outpost_snowy_slopes` | 100 | 1.0 | 303 | 107 | 8.09 |  |
@@ -92,8 +92,8 @@ Capped (old combined density above the group grid): 70 biome(s), 32% of the grou
 | `towns_and_towers:pillager_outpost_sunflower_plains` | 100 | 1.0 | 271 | 103 | 6.98 |  |
 | `towns_and_towers:pillager_outpost_swamp` | 100 | 0.915151 | 180 | 82 | 4.79 |  |
 | `towns_and_towers:pillager_outpost_taiga` | 100 | 1.0 | 287 | 109 | 6.97 |  |
-| `towns_and_towers:pillager_outpost_wooded_badlands` | 100 | 1.0 | 217 | 81 | 7.14 |  |
-| `mysticrift_pillagers_towers_aris:acacia_pillager_tower` | 30 | 0.930863 | 190 | 143 | 1.77 |  |
+| `towns_and_towers:pillager_outpost_wooded_badlands` | 100 | 1.0 | 218 | 81 | 7.15 |  |
+| `mysticrift_pillagers_towers_aris:acacia_pillager_tower` | 30 | 0.930863 | 190 | 147 | 1.68 |  |
 | `mysticrift_pillagers_towers_aris:birch_pillager_tower` | 24 | 0.905604 | 200 | 215 | 0.86 |  |
 | `mysticrift_pillagers_towers_aris:cherry_pillager_tower` | 51 | 0.856877 | 190 | 153 | 1.54 |  |
 | `mysticrift_pillagers_towers_aris:desert_pillager_tower` | 3 | 0.650021 | 180 | 464 | 0.15 |  |
@@ -101,17 +101,17 @@ Capped (old combined density above the group grid): 70 biome(s), 32% of the grou
 | `mysticrift_pillagers_towers_aris:jungle_pillager_tower` | 30 | 0.973476 | 128 | 115 | 1.24 |  |
 | `mysticrift_pillagers_towers_aris:mangrove_pillager_tower` | 100 | 0.6 | 160 | 99 | 2.62 |  |
 | `mysticrift_pillagers_towers_aris:oak_wood_pillager_tower` | 15 | 0.467934 | 127 | 297 | 0.18 |  |
-| `creativeworldgen:meta/pillager_camp_ruin` | 1 | 1.0 | - | 119 | new |  |
-| `creativeworldgen:meta/pillager_camp_ruins` | 1 | 1.0 | - | 116 | new |  |
-| `creativeworldgen:meta/pillager_camp_siege` | 1 | 1.0 | - | 188 | new |  |
-| `creativeworldgen:meta/pillager_great_tower_siege` | 1 | 1.0 | - | 480 | new |  |
-| `creativeworldgen:meta/pillager_stronghold_siege` | 1 | 1.0 | - | 148 | new |  |
+| `creativeworldgen:meta/pillager_camp_ruin` | 1 | 1.0 | - | 120 | new |  |
+| `creativeworldgen:meta/pillager_camp_ruins` | 1 | 1.0 | - | 117 | new |  |
+| `creativeworldgen:meta/pillager_camp_siege` | 1 | 1.0 | - | 190 | new |  |
+| `creativeworldgen:meta/pillager_great_tower_siege` | 1 | 1.0 | - | 484 | new |  |
+| `creativeworldgen:meta/pillager_stronghold_siege` | 1 | 1.0 | - | 146 | new |  |
 | `creativeworldgen:meta/pillager_tower_siege` | 1 | 1.0 | - | 144 | new |  |
-| `takesapillage:bastille` | 34 | 1.0 | 55 | 154 | 0.13 |  |
-| `takesapillage:pillager_camp` | 87 | 1.0 | 39 | 96 | 0.17 |  |
+| `takesapillage:bastille` | 34 | 1.0 | 55 | 155 | 0.13 |  |
+| `takesapillage:pillager_camp` | 87 | 1.0 | 39 | 97 | 0.16 |  |
 | `eugene:fake_trader_camp` | 100 | 1.0 | 200 | 97 | 4.31 |  |
 | `eugene:pillager_camp` | 100 | 1.0 | 58 | 97 | 0.36 |  |
-| `creativeworldgen:meta/pillager_camp_meteorite` | 1 | 1.0 | - | 178 | new |  |
+| `creativeworldgen:meta/pillager_camp_meteorite` | 1 | 1.0 | - | 179 | new |  |
 
 ### `ruins` -> `creativeworldgen:group/ruins`
 
@@ -358,7 +358,7 @@ Capped (old combined density above the group grid): 83 biome(s), 84% of the grou
 | `farmers_structures:squids` | 100 | 1.0 | 50 | 120 | 0.17 |  |
 | `creativeworldgen:meta/trader_caravan` | 1 | 1.0 | - | 208 | new |  |
 | `hearthandharvest:corn_maze` | 850 | 1.0 | 32 | 52 | 0.37 |  |
-| `towns_and_towers:village_wooded_badlands` | 100 | 1.0 | 99 | 73 | 1.85 |  |
+| `towns_and_towers:village_wooded_badlands` | 100 | 1.0 | 100 | 73 | 1.88 |  |
 
 ### `floral` -> `creativeworldgen:group/floral`
 
