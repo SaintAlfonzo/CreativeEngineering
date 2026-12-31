@@ -20,7 +20,7 @@ and the trial rules in feature_writeup/seed_preview/structure_map_rules.json. Ch
 Slots, weighted pick, frequency and meta share are the game's math. Not modeled: overlaps of ranked structures, earth
 fill, surface checks, cave biomes (underground groups are left out), real village sizes.
 """
-import csv, hashlib, json, subprocess, sys, tempfile, time
+import csv, hashlib, heapq, json, math, subprocess, sys, tempfile, time
 from collections import Counter, defaultdict
 from multiprocessing import Pool
 from pathlib import Path
@@ -186,10 +186,12 @@ def wilderness(w, R):
 	# coasts: the strip within 120 blocks of the sea is wild where the land behind it stands high, and open where it is shallow
 	near = land & (spread(sea, 6, np.maximum)); cliff = near & (spread(np.where(land, y, 62), 3, np.maximum) - 62 >= q['steep_coast']) & (spread(rise, 2, np.maximum) >= q['steep']); cliff = near & (blur(cliff.astype(float), 2) > .5); m = np.where(near, cliff | m & (rise >= q['steep']), m)
 	flat = blur((rise <= q['flat']).astype(float), 2) > .75; flat &= land; L, A = pieces(flat); flat &= A * km >= q['hole_km2']
-	keep = named | snow; m = m & ~flat | keep; m &= land
-	L, A = pieces(land & ~m); m |= land & ~m & (A * km < q['fill_km2']) & ~flat              # small gaps that are not flat belong to it
-	lake = w['lake'] & land; L, A = pieces(lake); shore = spread(lake, 2, np.maximum) & land & ~lake; near_ = spread(L, 2, np.maximum)      # a lake is wild as a whole or not at all, as most of its shore is
-	n = np.bincount(near_[shore], minlength=L.max() + 1); i = np.bincount(near_[shore], weights=m[shore], minlength=L.max() + 1); m = np.where(lake, (i > n / 2)[L], m)
+	# frozen land is wilderness, except wide flat ground, which opens more easily near a mountain range (CNT-128)
+	o = q['frozen']; cold = land & np.isin(z, R['wild_bands']); r = np.zeros((y.shape[0] // 4, y.shape[1] // 4), bool); r[(i // 4).clip(0, r.shape[0] - 1), (j // 4).clip(0, r.shape[1] - 1)] = True; close = np.clip(1 - far(r, o['range_blocks'] // CELL + 1) * CELL / o['range_blocks'], 0, 1).repeat(4, 0).repeat(4, 1)
+	listed = land & np.isin(sh, R['wild_biomes'])[B]; plain = cold & ~(listed | snow | m & ~flat | basalt | w['lake']); even = blur((plain & (rise <= o['flat'])).astype(float), 5); opened = plain & (even + o['range_bonus'] * close >= o['share_flat']) & (even > .3); opened = plain & (blur(opened.astype(float), 3) > .5)
+	L, A = pieces(opened); opened &= A * km >= o['least_km2']; w['opened'] = opened; named = named & ~opened; keep = named | snow; m = m & ~flat | keep; m &= land
+	L, A = pieces(land & ~m); m |= land & ~m & (A * km < q['fill_km2']) & ~flat & ~opened              # small gaps that are not flat belong to it
+	lake = w['lake'] & land; m |= lake                                              # lakes up to their shore (CNT-127)
 	L, A = pieces(land & ~m); m |= land & ~m & (A * km < q['speck_km2'])
 	L, A = pieces(m); m &= (A * km >= R['wild_least_km2']); w['fine_wild'] = m | basalt | spread(basalt, 1, np.maximum) & land
 	w['why'] = {'biome or frozen': named, 'snow line': snow, 'mountain range': mount, 'steep': steep, 'steep coast': cliff, 'basalt': basalt, 'flat hole': flat & (blur(m.astype(float), 12) > .5) & ~m}
@@ -203,35 +205,90 @@ def regions(w):
 	w['fine_wild'] |= spread(np.repeat(np.repeat(w['small'], k, 0), k, 1), k, np.maximum) & tiny; w['fine_wild'] |= w['sky'] > 0      # floating islands too (STP-65)
 	w['ice'] = ~land & np.isin(sh, ['frozen_ocean', 'deep_frozen_ocean'])[b]
 	fam = [GROUPS_.get(n, ('', '')) for n in sh]; op = np.array([R['open'].get('/'.join(f), R['open'].get(f[0], .3)) for f in fam])[b]
-	flat = np.clip(1 - w['c_rough'] / 26, 0, 1); low = np.clip(1 - (w['c_y'] - 74) / 60, 0, 1); tame = np.array(R['tame_by_band'])[np.minimum(w['c_band'], 4)]
-	wet = np.clip(1 - np.minimum(far(w['c_river'] | w['c_lake']) * CELL, w['coast']) / 700, 0, 1); q = R['weights']
-	s = q['flat'] * flat + q['low'] * low + q['clear'] * op + q['tame'] * tame + q['water'] * wet; free = land & ~w['wild']; s = np.where(free, s, 0); w['score'] = s
-	near = blur(s, 7); rng = np.random.default_rng(abs(w['seed']) % 2 ** 63); H, W_ = s.shape; noise = np.asarray(Image.fromarray(rng.normal(size=(H // 14, W_ // 14)).astype(np.float32)).resize((W_, H), Image.BICUBIC)); near = near * (1 + R['chance'] * noise)
-	T = np.zeros(s.shape, int); left = R['share'] * free.sum(); C = []; yy, xx = np.mgrid[:H, :W_]
-	block = np.zeros(s.shape, bool); own = np.zeros(s.shape, np.uint8)
-	def add(where, free=free, near=near, s=s, km2=R['km2'], kind=0):
-		nonlocal left, block
+	flat = np.clip(1 - w['c_rough'] / 26, 0, 1);
+	rng = np.random.default_rng(abs(w['seed']) % 2 ** 63); T = np.zeros(land.shape, int); C = []; block = np.zeros(land.shape, bool); own = np.zeros(land.shape, np.uint8)
+	def add(where, free, near, s, km2, kind):
+		nonlocal block
 		c = np.where(where & free & ~block, near, -1); p = np.unravel_index(int(c.argmax()), c.shape)
 		if c[p] <= 0: return False
-		n = int(rng.uniform(*km2) / (CELL / 1000) ** 2 * (1 if kind else np.clip(near[p] / .6, .6, 1.25))); ok = free & ~block & (isl == isl[p]); cost = 1.35 - s; d = np.full(s.shape, 1e9); d[p] = 0
+		n = int(rng.uniform(*km2) / (CELL / 1000) ** 2); ok = free & ~block & (isl == isl[p]); cost = 1.35 - s; d = np.full(s.shape, 1e9); d[p] = 0
 		for _ in range(70):                          # spreads along flat, open land first
 			e = np.pad(d, 1, constant_values=1e9); m_ = np.minimum.reduce([e[:-2, 1:-1], e[2:, 1:-1], e[1:-1, :-2], e[1:-1, 2:]]) + cost; m2 = np.minimum.reduce([e[:-2, :-2], e[:-2, 2:], e[2:, :-2], e[2:, 2:]]) + 1.414 * cost; v = np.where(ok, np.minimum(d, np.minimum(m_, m2)), 1e9)
 			if (v == d).all(): break
 			d = v
-		f = np.sort(d[d < 1e8]); lim = f[min(n, len(f)) - 1]; g = blur((d <= lim).astype(float), 1) > .45; g &= ok; k = len(C) + 1; T[g] = k; own[g] = kind; left -= 0 if kind else g.sum(); block |= far(g, R['apart'] // CELL + 2) * CELL < R['apart']; C.append((int(p[1] * CELL - HX), int(p[0] * CELL - HZ), round(float(g.sum()) * (CELL / 1000) ** 2, 1), int(min(w['c_band'][p], 4)))); return True
+		f = np.sort(d[d < 1e8]); lim = f[min(n, len(f)) - 1]; g = blur((d <= lim).astype(float), 1) > .45; g &= ok; k = len(C) + 1; T[g] = k; own[g] = kind; block |= far(g, R['apart'] // CELL + 2) * CELL < R['apart']; C.append((int(p[1] * CELL - HX), int(p[0] * CELL - HZ), round(float(g.sum()) * (CELL / 1000) ** 2, 1), int(min(w['c_band'][p], 4)))); return True
 	for kind, q_ in enumerate(R['own'].values(), 1):  # swamp and mushroom villages: the flattest ground well inside their biome, one area per swamp or island
 		m = land & np.isin(sh, q_['biomes'])[b]; P, A = pieces(m); m &= A * (CELL / 1000) ** 2 >= q_['least_km2']; deep = blur(m.astype(float), 3); s_ = np.where(m, .5 * flat + .5 * deep, 0); near_ = blur(s_, 3); tries = q_['most']
 		while tries and (m & ~block).any():
 			p = np.unravel_index(int(np.where(m & ~block, near_, -1).argmax()), m.shape); part = P == P[p]
 			if not add(part, m, near_, s_, q_['km2'], kind): break
 			m &= ~part; tries -= 1
-	for k in np.argsort(-IA)[:12]:                   # every large landmass gets one, then every climate band, then the best places
-		if IA[k] >= R['landmass_km2']: add(isl == k)
-	for q_ in range(5):
-		if not any(c[3] == q_ for c in C): add(np.minimum(w['c_band'], 4) == q_)
-	while left > 0 and add(land): pass
-	L, A = pieces(T > 0); small = A * (CELL / 1000) ** 2 < np.where(own > 0, .12, .3); T[small] = 0; own[small] = 0      # no crumbs beside an area, on small islands least of all (STP-24)
-	w['town'] = T; w['own'] = own; w['centers'] = C
+	L, A = pieces(T > 0); T[A * (CELL / 1000) ** 2 < .12] = 0; own[T == 0] = 0      # no crumbs beside an area (STP-24)
+	settle(w, R, T, own, C, op, isl, IA, rng)
+
+def settle(w, R, T, own, C, op, isl, IA, rng):
+	"""Settled areas (CNT-127), on the layer cells. Each starts at water: a river junction, a group of rivers, a river mouth, a lake or a
+	shallow coast, and spreads while its cost lasts; distance, changes of height, wooded land and river crossings cost. First the few large
+	ones where the land carries most, at a lower cost, then the moderate and the small ones by climate band. Obstacles stay out as holes.
+	w['fine_town'], w['fine_own'] on 20-block cells; w['town'] on the region cells for the placement."""
+	q = R['settled']; k = CELL // FINE; sea = w['sea']; land = ~sea; y = np.where(sea, 62, w['y']).astype(np.float32); z = np.minimum(w['zone'], 4); big = lambda a: np.repeat(np.repeat(a, k, 0), k, 1); km = (FINE / 1000) ** 2
+	ok = land & ~w['fine_wild']; H, W_ = ok.shape; cut = lambda a, f: f(a.reshape(H // k, k, W_ // k, k), axis=(1, 3))
+	rise = spread(y, 2, np.maximum) - spread(y, 2, np.minimum); bump = spread(y, 1, np.maximum) - spread(y, 1, np.minimum)
+	# rivers above ground, by line: where two lines meet is a junction
+	r = w['rivers']; i = ((r[:, 0] + HZ) // FINE).astype(int).clip(0, H - 1); j = ((r[:, 1] + HX) // FINE).astype(int).clip(0, W_ - 1); up = (y[i, j] <= 110) & ~w['lake'][i, j] & land[i, j]; i, j, n = i[up], j[up], r[up, 2] + 1
+	hi = np.zeros((H, W_), np.float32); lo = np.full((H, W_), 1e6, np.float32); np.maximum.at(hi, (i, j), n); np.minimum.at(lo, (i, j), n); river = hi > 0; hi = spread(hi, 2, np.maximum); lo = spread(lo, 2, np.minimum); fork = river & (hi != lo)
+	L, A = pieces(w['lake']); lake = w['lake'] & (A * km >= .02); sq = lambda m, d: spread(m, d // FINE, np.maximum); group = np.clip(blur(river.astype(float), 20) / q['group'], 0, 1)
+	g = q['start']; V = np.maximum.reduce([g['junction'] * sq(fork, 100), g['mouth'] * (sq(river & sq(sea, 80), 140)), g['lake'] * sq(lake, 120), sq(river, 80) * (g['river'] + (g['group'] - g['river']) * group), g['coast'] * sq(sea, 120)])
+	V = np.where(ok & (rise <= 20) & (big(op) > .1), V * (1 - rise / 60), 0)
+	# cost of a block of way in a cell
+	hang = blur(spread(rise, q['ahead'] // FINE, np.maximum), 1); F = 1 + (hang / q['rise']) ** 2 + q['closed'] * (1 - big(op)) + q['river'] / FINE * river; F = np.where(sq(sea, 120) & (rise <= 20), np.minimum(F, q['shore']), F); hole = (bump >= q['hole_bump']) | spread(fork, 1, np.maximum) & sq(river, 20) | (blur(river.astype(float), 2) > .5)
+	c_ok = cut(ok.astype(float), np.mean) >= .5; c_F = cut(np.where(ok, F, 8), np.mean); c_y = cut(y, np.mean); c_z = z[k // 2::k, k // 2::k]
+	def grow(p, may, F, y, cell, most, reach, ease, bend):      # cheapest cells first; bend: distance from the start at which a block costs twice as much
+		H, W_ = F.shape; cost = {p: 0.}; heap = [(0., p)]; done = []; seen = set(); y0 = float(y[p]); climb = q['climb'] * ease; lift = q['lift']; ease = cell * ease
+		while heap and len(done) < most:
+			d, a = heapq.heappop(heap)
+			if a in seen: continue
+			if d > reach: break
+			seen.add(a); done.append(a); ya = float(y[a])
+			for di, dj, l in ((1, 0, 1), (-1, 0, 1), (0, 1, 1), (0, -1, 1), (1, 1, 1.414), (1, -1, 1.414), (-1, 1, 1.414), (-1, -1, 1.414)):
+				b = (a[0] + di, a[1] + dj)
+				if b in seen or not (0 <= b[0] < H and 0 <= b[1] < W_) or not may[b]: continue
+				yb = float(y[b]); e = d + l * ease * float(F[b]) * (1 + math.hypot(b[0] - p[0], b[1] - p[1]) * cell / bend + abs(yb - y0) / lift) + climb * abs(yb - ya)
+				if e < cost.get(b, 1e18): cost[b] = e; heapq.heappush(heap, (e, b))
+		return done
+	# starts: the best cell of every region cell, the best ones first, 400 blocks apart
+	v = cut(V, np.max); v = v * (1 + R['chance'] * rng.normal(size=v.shape)); taken = np.zeros(v.shape, bool); S = []
+	for a in np.argsort(-v, axis=None):
+		p = np.unravel_index(int(a), v.shape)
+		if v[p] <= .15: break
+		if taken[p] or not c_ok[p]: continue
+		taken[max(p[0] - 5, 0):p[0] + 6, max(p[1] - 5, 0):p[1] + 6] = True; b = V[p[0] * k:p[0] * k + k, p[1] * k:p[1] * k + k]; m = np.unravel_index(int(b.argmax()), b.shape); S.append((p, (int(p[0] * k + m[0]), int(p[1] * k + m[1])), float(v[p]), int(c_z[p])))
+	Q = q['sizes']; e = Q['large']; most = int(e['km2'][1] / (CELL / 1000) ** 2); room = [len(grow(p, c_ok, c_F, c_y, CELL, most, e['reach'], e['ease'], e['bend'])) * (CELL / 1000) ** 2 if b else 0 for p, _, _, b in S]      # what the land carries
+	town = np.zeros((H, W_), np.int32); fown = np.zeros((H, W_), np.uint8); size = {}
+	for n_ in np.unique(T[T > 0]): m = (blur((big(T) == n_).astype(float), 5) > .5) & land & ~w['lake']; town[m] = n_; fown[m] = own[T == n_][0]
+	near = far(T > 0) * CELL; masses = set(); used = set(); failed = set(); land_b = np.bincount(z[land], minlength=5) * km
+	def place_(n_, size_, bands, score):
+		nonlocal near
+		e = Q[size_]; got = 0; may = ok & (town == 0) & (big(near) >= e['apart'])
+		for a in sorted((a for a in range(len(S)) if a not in used and S[a][3] in bands), key=lambda a: -score(a)):
+			if got >= n_: break
+			p, f, _, b = S[a]
+			if near[p] < e['apart'] or score(a) <= 0: continue
+			km2 = rng.uniform(*e['km2'])
+			if (a, size_) in failed or not may[f]: continue
+			D = np.array(grow(f, may, F, y, FINE, int(km2 / km), e['reach'], e['ease'], e['bend'])); c0 = np.maximum(D.min(0) // k - 1, 0) * k; box = tuple(slice(int(u), int((v // k + 2) * k)) for u, v in zip(c0, D.max(0)))      # only the part around the area
+			g = np.zeros((H, W_), bool)[box]; g[tuple((D - c0).T)] = True; g = (blur(g.astype(float), 2) > .5) & may[box]; g &= ~hole[box]
+			if g.any(): L, A = pieces(g); g &= A == (A * g).max(); L, A = pieces(~g); g |= ~g & (A <= q['pin_cells']) & may[box]      # no threads, one piece, no pinholes
+			if g.sum() * km < e['least']: failed.add((a, size_)); continue
+			used.add(a); C.append((int(f[1] * FINE - HX), int(f[0] * FINE - HZ), round(float(g.sum()) * km, 1), b)); town[box][g] = len(C); size[len(C)] = size_; near = np.minimum(near, far(cut(town == len(C), np.any)) * CELL); masses.add(int(isl[p])); got += 1
+		return got
+	new = lambda a: q['new_land'] * (int(isl[S[a][0]]) not in masses and IA[isl[S[a][0]]] >= R['landmass_km2']); count = {}
+	for _ in range(q['large']): place_(1, 'large', [b for b in range(5) if sum(size.get(n + 1) == 'large' and c[3] == b for n, c in enumerate(C)) < q['large_per_band']], lambda a: room[a] * q['large_by_band'][S[a][3]] * (.6 + .4 * S[a][2]) if room[a] >= Q['large']['least'] else 0)
+	for s_ in ('moderate', 'small'):
+		for b in range(5):
+			for _ in range(int(q[s_ + '_per_100_km2'][b] * land_b[b] / 100 + .5)): place_(1, s_, [b], lambda a: S[a][2] * min(1, max(room[a], .3) / Q[s_]['km2'][1]) ** .5 + new(a))
+	w['fine_town'] = town; w['fine_own'] = fown; w['size'] = size; plain = (town > 0) & (fown == 0); w['fine_wild'] &= ~plain; T[:] = 0; m = cut(town > 0, np.mean) >= .5; T[m] = cut(town, np.max)[m]; own[:] = np.where(m, cut(fown, np.max), 0)
+	w['wild'] &= (T == 0) | (own > 0); w['town'] = T; w['own'] = own; w['centers'] = C
 
 # ── placement ────────────────────────────────────────────────────────────────
 at = lambda a, x, z: a[min(max((z + HZ) // CELL, 0), a.shape[0] - 1), min(max((x + HX) // CELL, 0), a.shape[1] - 1)]
@@ -475,8 +532,8 @@ def region_panel(q):                             # one seed on the base map of t
 		if n == 'relief':
 			c = c * (1 + (a[..., None] / 128 - 1) * o['relief']); m = np.clip((f.fit(blur(wild.astype(float), 1), FINE) - .5) * 4 + .5, 0, 1) * np.maximum(w.land(), f.fit((np.load(M.layers(no, o['trial']))['sky'] > 0).astype(float), FINE) > .5); m = m[..., None] * RULES['regions']['gray']; c = c * (1 - m) + np.array(GRAY_OVER, np.float32) * (.75 + .25 * a[..., None] / 128) * m
 		else: k = a[..., 3:] / 255; c = c * (1 - k) + a[..., :3] * k
-	l = ~w.sea; z = np.bincount(w.zone[l], minlength=5) / l.sum() * 100; q = (cell / 1000) ** 2; land = l.sum() * (FINE / 1000) ** 2; P = np.bincount(label(town).ravel())[1:] * q
-	return (no, w.seed, np.clip(c, 0, 255).astype(np.uint8), {}, l.mean() * 100, z, None), (land, wild.sum() * (FINE / 1000) ** 2 / land * 100, town.sum() * q / land * 100, sorted(P[P > .3].round(1)))
+	l = ~w.sea; z = np.bincount(w.zone[l], minlength=5) / l.sum() * 100; q = (cell / 1000) ** 2; land = l.sum() * (FINE / 1000) ** 2; L, A = pieces(town); P = A.ravel()[np.unique(L, return_index=True)[1]][1:] * q
+	return (no, w.seed, np.clip(c, 0, 255).astype(np.uint8), {}, l.mean() * 100, z, None), (land, wild.sum() * (FINE / 1000) ** 2 / land * 100, town.sum() * q / land * 100, sorted(P[P > .1].round(1)))
 
 GRAY_OVER, SETTLED, SWAMP, MUSHROOM = (158, 158, 160), (255, 226, 40), (70, 235, 90), (255, 120, 235)
 def region_sheet(nos, trial):
