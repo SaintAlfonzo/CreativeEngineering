@@ -42,6 +42,12 @@ Row: `biomes #35`. Open decisions: [plan_rivers_decisions.md](plan_rivers_decisi
 | RIV-31 | "Mixed by terrain" | Valley sides 1 in 4 on open plains, up to 1 in 2 near hills and forest | 2026-12-31 | AskUserQuestion 2026-12-31 |
 | RIV-32 | "give me 20, 30 and 40 k renders, in several different rolls (3x3)" | Section 6; the number itself is RIV-D8 | 2026-12-31 | AskUserQuestion 2026-12-31 |
 | RIV-33 | "Natural hollows, deepened" | High lakes and ponds; section 6 | 2026-12-31 | AskUserQuestion 2026-12-31 |
+| RIV-34 | "rivers have a higher cost to go underground of highlands (not mountains), and should prioritize going around" | Section 6: a tunnel costs 22 per block in highland, 7 in mountains. Mountain = high ground within 350 blocks of a range line | 2026-12-31 | chat 2026-12-31 |
+| RIV-35 | "id like the 4kx4k continent from before, and 2 more from 2 other seeds, to each have 3 seperate river rolls with these current rules in the topo render developed for it" | Section 6, three pictures | 2026-12-31 | chat 2026-12-31 |
+| RIV-36 | "i like 1 per 20k, frozen rivers should be less common (40k)" | One river per 20 km2 of land, per 40 km2 of frozen land. Answers RIV-D8 | 2026-12-31 | chat 2026-12-31 |
+| RIV-37 | "keep temperate for the 3 seeds now, other climate tuning will be later and based on temperate" | The trial stays in the temperate band; other bands later, starting from its values | 2026-12-31 | chat 2026-12-31 |
+| RIV-38 | "id like rare huge lakes to be possible, but keep a normal cap" | Cap 600 blocks. A hollow between 600 and 2,000 wide has a 12 % chance to stay one lake | 2026-12-31 | chat 2026-12-31 |
+| RIV-39 | "rivers and streams shoulnd be placable in survival, in creative a body of water can be updated with a creative tool attacking a body of water (river or stream builder, glint on blue/green recolored stick)" | Section 7; `biomes #39` | 2026-12-31 | chat 2026-12-31 |
 
 ## 1. The evaluation area
 
@@ -130,6 +136,35 @@ Water never runs uphill: every arm that leaves a river has to end at the same he
 
 ## 6. Trial: sea level rivers, high lakes and ponds
 
+### 6.1 Three areas, three rolls each (RIV-34 to RIV-38)
+
+One river per 20 km2, on 4,000 x 4,000 blocks of temperate land. The valleys are cut into the ground: 1 in 4 on the plains, up to 1 in 2 near hills.
+
+| Seed | Middle | Picture |
+|---|---|---|
+| 34 | -2,000, -3,400 | [topo_34_rolls.png](seed_preview/topo_34_rolls.png) |
+| 35 | -3,100, 1,800 | [topo_35_rolls.png](seed_preview/topo_35_rolls.png) |
+| 36 | 1,700, 3,300 | [topo_36_rolls.png](seed_preview/topo_36_rolls.png) |
+
+![Seed 36](seed_preview/topo_36_rolls.png)
+
+`python3 tools/topo_map.py 36 --at 1700 3300 --water trial --rolls 1 2 3 --px 2400` draws one. Whole worlds, three rolls each, with the old tunnel price of 7 and the new one of 22 in highland:
+
+| Seed | Rivers | Length per roll | In tunnels, old / new | Under highland, old / new | Longest tunnel, old / new |
+|---|---:|---:|---:|---:|---:|
+| 34 | 13 to 14 | 94 km | 40 / 31 % | 18 / 6 % | 10.9 / 10.4 km |
+| 35 | 11 to 12 | 81 km | 45 / 43 % | 22 / 8 % | 6.8 / 6.7 km |
+| 36 | 11 to 12 | 78 km | 55 / 43 % | 21 / 7 % | 13.7 / 11.0 km |
+
+- The longest tunnels now run under mountains. Nothing limits their length.
+- Huge high lakes: 0 to 3 per world and roll, 1 on average, up to 2,000 blocks wide. None lies in the three areas.
+- The sea level lakes are those of the old design, with their blocky outlines. They need the new rules too.
+- Some rolls come out one river short, where no free start was found.
+
+### 6.2 First round: how many (RIV-32)
+
+Drawn before RIV-34 and RIV-38, with one tunnel price for all high ground.
+
 ![Nine maps of seed 34](seed_preview/sea_rivers_34_count.png)
 
 One river per 20, 30 or 40 km2 of a landmass (rows), three random rolls (columns); landmasses from 9 km2. Script: `continents_src/sea_rivers.py`, prices in `KN`.
@@ -157,6 +192,9 @@ Mod id `creativestreams`. Each part is built on its own and has its own switch: 
   bucket or pump takes plain water. To be proven first, with Create, Immersive Engineering and PneumaticCraft pumps.
 - **Holding water in:** a bank one block above the water near every drop, a raised bank on the downhill side of a slope, new sources only where water is closed in on all four sides, a pool under each fall.
 
+- **In survival** nobody can place river or stream water: picking it up gives plain water. **In creative** two tools, the river builder and the stream builder, change a body of water when they attack it: a stick
+  recolored blue and one recolored green, with the enchantment glint. Texture: the vanilla stick through `palette_swap.py`; the owner picks the palettes. Exact effect: RIV-D9.
+
 | Water | Surface | Current | Direction |
 |---|---|---|---|
 | Flowing stream, flowing river | Moves | By slope, width and depth | Downhill, southward if it can |
@@ -175,7 +213,7 @@ Mod id `creativestreams`. Each part is built on its own and has its own switch: 
 | 1 | Topographic map tool, evaluation area, rivers today and planned | agent | 2026-12-31 | n/a | |
 | 2 | River mods: rules, licenses, what can be used | agent | 2026-12-31 | n/a | |
 | 3 | First questions; the look of the map; design of Creative Streams | owner | 2026-12-31 | n/a | |
-| 4 | Trial in the preview: sea level rivers, high lakes and ponds (section 6) | agent | in part | n/a | RIV-D8 |
+| 4 | Trial in the preview: sea level rivers, high lakes and ponds (section 6), temperate | agent | 2026-12-31 | n/a | |
 | 5 | Trial: underground branches, then flowing rivers, streams and elevated static rivers, on the evaluation area, then seeds 34 to 36 | agent | no | n/a | step 4 |
 | 6 | Creative Streams: water blocks with current, then each part of section 7 | agent | no | not run | step 5; `biomes #34` |
 
@@ -185,3 +223,4 @@ Mod id `creativestreams`. Each part is built on its own and has its own switch: 
 - 2026-12-31: river mods read (section 4, [river_mods.md](briefs/river_mods.md)); questions RIV-D1 to RIV-D7.
 - 2026-12-31: RIV-8 to RIV-15 recorded; maps redrawn at 4,000 x 4,000, steepness shown by the height lines alone (RIV-16); mod behavior side by side (river_mods.md 2a); draft of the network rules (section 5).
 - 2026-12-31: RIV-19 to RIV-33: a mod of its own, Creative Streams (section 7); first trial of sea level rivers, high lakes and ponds, nine maps (section 6); RIV-D8 opened.
+- 2026-12-31: RIV-34 to RIV-39: highland tunnels dearer, one river per 20 km2 (frozen 40), rare huge lakes, builder tools; three areas with three rolls each (section 6.1).

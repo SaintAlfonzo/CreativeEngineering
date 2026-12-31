@@ -15,10 +15,11 @@ from PIL import Image, ImageDraw
 ROOT = Path(__file__).resolve().parents[3]; sys.path.insert(0, str(ROOT / 'tools')); import world_map as W
 SEA, TUNNEL, HIGH = 63, 95, 110
 C = 40                                           # blocks per cell of the search
-KN = dict(tunnel=7., mouth=600., cut=7., coast=4., coast_reach=500, apart=1000, far=.45, wild=.5, to_lake=.35, tries=4, mass=9., widest=600, lakes_apart=900, ponds_apart=650)
-# price of a block of tunnel (flat low ground = 1), of each tunnel mouth, cut depth that adds 1 (squared), factor and reach near the coast,
-# distance between rivers, least length (x the root of the area), strength of the random field, chance that a river ends in a lake, starts tried, least landmass (km2),
-# widest high lake: a wider hollow is filled less high, until it falls into lakes of at most this width; least distance between high lakes and to a pond
+KN = dict(tunnel=7., highland=22., range=350, mouth=600., cut=7., coast=4., coast_reach=500, apart=1000, far=.45, wild=.5, to_lake=.35, tries=2, taste=.6, mass=9., widest=600, lakes_apart=900, ponds_apart=650, huge=.12, huge_widest=2000, frozen=2.)
+# price of a block of tunnel (flat low ground = 1) in mountains and in highland (high ground farther than `range` from a range line), of each tunnel mouth, cut depth that adds 1 (squared), factor and reach near the coast,
+# distance between rivers, least length (x the root of the area), strength of the random field, chance that a river ends in a lake, starts tried, strength of the random taste for coasts, least landmass (km2),
+# widest high lake: a wider hollow is filled less high, until it falls into lakes of at most this width; least distance between high lakes and to a pond;
+# chance that a hollow wider than `widest` stays one huge lake, up to huge_widest; frozen land counts this many times less for the number of rivers
 N16 = [(a, b, 2.2361) for a, b in ((-2, -1), (-2, 1), (-1, -2), (-1, 2), (1, -2), (1, 2), (2, -1), (2, 1))]
 N8 = [(-1, 0, 1.), (1, 0, 1.), (0, -1, 1.), (0, 1, 1.), (-1, -1, 1.4142), (-1, 1, 1.4142), (1, -1, 1.4142), (1, 1, 1.4142)]
 OPEN, UNDER, LAKE, POND = (22, 104, 206), (126, 40, 140), (74, 142, 216), (60, 190, 220)
@@ -43,7 +44,7 @@ def away(m, cap):                                # distance in cells to the near
 def field(rng, shape, cells):                    # smooth random field, about -1..1
 	h, w = shape; a = rng.normal(size=(int(h / cells) + 4, int(w / cells) + 4)).astype(np.float32); return np.asarray(Image.fromarray(a).resize((int(a.shape[1] * cells), int(a.shape[0] * cells)), Image.BICUBIC))[:h, :w]
 
-def hollows(w):                                  # closed hollows of the ground without the old lake beds: water level, width, middle, cells
+def hollows(w, roll=0):                                  # closed hollows of the ground without the old lake beds: water level, width, middle, cells
 	sea = w.sea; y = W.blur(W.grow(w.y.astype(np.float32), ~sea & ~w.lake, 40), 1).astype(float); h, wd = y.shape; F = np.where(sea, 62, np.inf).tolist(); Y = y.tolist(); q = []
 	for i, j in np.argwhere(sea & ~(np.roll(sea, 1, 0) & np.roll(sea, -1, 0) & np.roll(sea, 1, 1) & np.roll(sea, -1, 1))): heapq.heappush(q, (62., int(i), int(j)))
 	while q:
@@ -52,11 +53,12 @@ def hollows(w):                                  # closed hollows of the ground 
 			k, l = i + a, j + b
 			if 0 <= k < h and 0 <= l < wd and F[k][l] == math.inf: F[k][l] = max(v, Y[k][l]); heapq.heappush(q, (F[k][l], k, l))
 	F = np.where(np.isfinite(F) & ~sea, F, 0); L, n = label((F - y > 2) & (F >= HIGH)); R = []; wide = lambda k: 2 * math.sqrt(k * 400 / math.pi); o = np.argsort(L.ravel(), kind='stable'); parts = np.split(o, np.cumsum(np.bincount(L.ravel(), minlength=n + 1))[:-1])[1:]
-	todo = [(float(F.ravel()[c[0]]), np.stack(np.divmod(c, wd), 1)) for c in parts]; full = [wide(len(c)) for c in parts]
+	rng = np.random.default_rng([w.no, roll, 7]); todo = [(float(F.ravel()[c[0]]), np.stack(np.divmod(c, wd), 1)) for c in parts]; full = [wide(len(c)) for c in parts]; tried = set()      # one draw per hollow
 	while todo:                                  # too wide: 1 block lower, in the parts it falls into
 		v, c = todo.pop()
 		if wide(len(c)) < 40 or v < HIGH: continue
-		if wide(len(c)) <= KN['widest']: R.append((v, wide(len(c)), c.mean(0), c)); continue
+		if wide(len(c)) <= KN['widest'] or wide(len(c)) <= KN['huge_widest'] and tuple(c[0]) not in tried and rng.random() < KN['huge']: R.append((v, wide(len(c)), c.mean(0), c)); continue
+		if wide(len(c)) <= KN['huge_widest']: tried.update(map(tuple, c))
 		(i0, j0), (i1, j1) = c.min(0), c.max(0); m = np.zeros((i1 - i0 + 1, j1 - j0 + 1), bool); m[c[:, 0] - i0, c[:, 1] - j0] = y[c[:, 0], c[:, 1]] < v - 3; K, k = label(m); todo += [(v - 1, np.argwhere(K == e) + (i0, j0)) for e in range(1, k + 1)]
 	keep = []
 	for e in sorted(R, key=lambda e: -e[1]):
@@ -68,15 +70,18 @@ def base(no):                                    # ground, coast and lakes on th
 	w = W.World(no, W.Frame((-W.HX, -W.HZ, W.HX, W.HZ), W.CELL)); two = lambda a: a.reshape(a.shape[0] // 2, 2, a.shape[1] // 2, 2).mean((1, 3))
 	sea = two(w.sea) > .5; g = two(W.blur(W.grow(w.y.astype(np.float32), ~w.sea & ~w.lake, 6), 1)); lake = two(w.lake) >= .5; mass, n = label(~sea); area = np.bincount(mass.ravel(), minlength=n + 1) * C * C / 1e6; big = [k for k in range(1, n + 1) if area[k] >= KN['mass']]
 	ll, ln = label(lake); rim = {k: float(np.median(g[ll == k])) for k in range(1, ln + 1)}; low = np.isin(ll, [k for k, v in rim.items() if v < TUNNEL])
-	return w, g, sea, low, mass, sorted(big, key=lambda k: -area[k]), area
+	near = np.zeros(w.sea.shape, bool); r = w.ridges; near[np.clip((r[:, 0] + W.HZ) / W.CELL, 0, near.shape[0] - 1).astype(int), np.clip((r[:, 1] + W.HX) / W.CELL, 0, near.shape[1] - 1).astype(int)] = True
+	mount = away(two(near) > 0, KN['range'] / C + 1) * C < KN['range']; cold = np.bincount(mass.ravel(), (two(w.zone == 0) > .5).ravel(), minlength=n + 1) * C * C / 1e6
+	return w, g, sea, low, mass, sorted(big, key=lambda k: -area[k]), area, mount, cold
 
 def plan(q):
-	no, per, roll, (g, sea, low, mass, big, area) = q; rng = np.random.default_rng([no, roll]); h, wd = g.shape; shore = away(sea, KN['coast_reach'] / C); under = (g >= TUNNEL) & ~low
-	price = np.where(under, KN['tunnel'], 1 + (np.maximum(g - SEA - 3, 0) / KN['cut']) ** 2); price = np.where(low, .15, price) * (1 + (KN['coast'] - 1) * (shore < KN['coast_reach'] / C)); price *= np.exp(KN['wild'] * (field(rng, g.shape, 30) * .8 + field(rng, g.shape, 9) * .7)); out = []; count = {}
+	no, per, roll, (g, sea, low, mass, big, area, mount, cold), only = q; rng = np.random.default_rng([no, roll]); h, wd = g.shape; shore = away(sea, KN['coast_reach'] / C); under = (g >= TUNNEL) & ~low
+	price = np.where(under, np.where(mount, KN['tunnel'], KN['highland']), 1 + (np.maximum(g - SEA - 3, 0) / KN['cut']) ** 2); price = np.where(low, .15, price) * (1 + (KN['coast'] - 1) * (shore < KN['coast_reach'] / C)); price *= np.exp(KN['wild'] * (field(rng, g.shape, 30) * .8 + field(rng, g.shape, 9) * .7)); out = []; count = {}
 	for k in big:
-		m = mass == k; n = int(area[k] / per + .5); count[k] = n; far = KN['far'] * math.sqrt(area[k]) * 1000 / C; used = np.zeros_like(m); ends = []; coast = np.argwhere(m & (shore <= 1)); lakes = np.argwhere(m & low & (shore > 20)); inner = m
+		if only is not None and k not in only: continue
+		rng = np.random.default_rng([no, roll, k]); m = mass == k; n = int((area[k] - cold[k] + cold[k] / KN['frozen']) / per + .5); count[k] = n; far = KN['far'] * math.sqrt(area[k]) * 1000 / C; used = np.zeros_like(m); ends = []; coast = np.argwhere(m & (shore <= 1)); lakes = np.argwhere(m & low & (shore > 20)); inner = m
 		for _ in range(n):
-			near = away(used, KN['apart'] / C) / (KN['apart'] / C) if used.any() else np.ones_like(g); P = (price * (1 + 4 * (1 - near))).tolist(); free = inner & ~(away(used, 9) < 8 if used.any() else used); best = None; lake_end = len(lakes) and rng.random() < KN['to_lake']
+			taste = np.exp(KN['taste'] * field(rng, g.shape, 45)); near = away(used, KN['apart'] / C) / (KN['apart'] / C) if used.any() else np.ones_like(g); P = (price * (1 + 4 * (1 - near))).tolist(); free = inner & ~(away(used, 9) < 8 if used.any() else used); best = None; lake_end = len(lakes) and rng.random() < KN['to_lake']
 			for _ in range(KN['tries']):
 				S = lakes if lake_end else coast
 				for _ in range(40):
@@ -90,7 +95,7 @@ def plan(q):
 					done.add(c); i, j = c; r = math.hypot(i - s[0], j - s[1])
 					if top and d > top[3] * 1.4: break
 					if shore[i, j] <= 1 and r >= far and all(math.hypot(i - a, j - b) * C > 1500 for a, b in ends):
-						v = d / r
+						v = d / r * taste[i, j]
 						if top is None or v < top[0]: top = (v, c, r, d)
 					if shore[i, j] <= 1 and r > 12: continue      # reached the sea: not on along the beach
 					for a, b, t in N8 + N16:
@@ -105,8 +110,17 @@ def plan(q):
 			if not best: continue
 			p = np.array(best[1], float); ends += [best[1][0]] + ([] if lake_end else [best[1][-1]]); used[tuple(p.astype(int).T)] = True
 			t = np.pad(p, ((6, 6), (0, 0)), 'edge'); s = np.stack([np.convolve(t[:, v], np.hanning(15)[1:-1] / np.hanning(15)[1:-1].sum(), 'valid') for v in (0, 1)], 1); u = np.linspace(0, len(s) - 1, len(s) * 4); s = np.stack([np.interp(u, np.arange(len(s)), s[:, v]) for v in (0, 1)], 1)
-			i, j = np.clip(np.round(s).astype(int), 0, (h - 1, wd - 1)).T; d = runs(under[i, j] & ~low[i, j], 16); y = g[i, j]; out.append((s * C + C / 2 - (W.HZ, W.HX), d, np.where(low[i, j], SEA, y), bool(lake_end)))
+			i, j = np.clip(np.round(s).astype(int), 0, (h - 1, wd - 1)).T; d = runs(under[i, j] & ~low[i, j], 16); y = g[i, j]; s = s * C + C / 2 - (W.HZ, W.HX)
+			out.append(reach(s, d, np.where(low[i, j], SEA, y), sea, lake_end))
 	return per, roll, out, count
+
+def reach(s, d, y, sea, lake_end):               # the ends on the coast run on into the sea
+	S = np.argwhere(sea[1:-1, 1:-1]) + 1
+	for end in (0, -1):                          # the first point is the target, always a coast
+		if end and lake_end: continue
+		c = (s[end] + (W.HZ, W.HX)) / C - .5; q = S[np.argmin(((S - c) ** 2).sum(1))] * C + C / 2 - (W.HZ, W.HX); v = q - s[end]; n = np.linspace(.1, 1, 10)[:, None] * v * (1 + 40 / max(np.hypot(*v), 1)) + s[end]; a = np.zeros(10, bool); b = np.full(10, SEA)
+		s, d, y = (np.r_[s, n], np.r_[d, a], np.r_[y, b]) if end else (np.r_[n[::-1], s], np.r_[a, d], np.r_[b, y])
+	return s, d, y, bool(lake_end)
 
 def runs(d, least):                              # drop tunnels and gaps shorter than so many points (10 blocks each)
 	d = d.copy()
@@ -125,8 +139,8 @@ def numbers(R):
 def main():
 	a = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter); A = a.add_argument
 	A('seed', type=int); A('--per', nargs='+', type=float, default=[20, 30, 40]); A('--rolls', nargs='+', type=int, default=[1, 2, 3]); A('--bpp', type=float, default=25); A('--out', required=True); q = a.parse_args()
-	w, *B, = base(q.seed); g, sea, low, mass, big, area = B
-	with Pool(5) as p: H = p.apply_async(hollows, (w,)); R = {(a, b): (r, n) for a, b, r, n in p.imap_unordered(plan, [(q.seed, a, b, B) for a in q.per for b in q.rolls])}; H, every, full = H.get()
+	w, *B, = base(q.seed); g, sea, low, mass, big, area, mount, cold = B
+	with Pool(5) as p: H = p.apply_async(hollows, (w,)); R = {(a, b): (r, n) for a, b, r, n in p.imap_unordered(plan, [(q.seed, a, b, B, None) for a in q.per for b in q.rolls])}; H, every, full = H.get()
 	f = W.Frame((-W.HX, -W.HZ, W.HX, W.HZ), q.bpp); y = f.fit(W.blur(w.y.astype(np.float32), 1)); land = np.clip((f.fit(W.blur(~w.sea, 1)) - .5) * 4 + .5, 0, 1)[..., None]; gy, gx = np.gradient(y); sh = np.clip(1 - (gx + gy) * .018, .72, 1.1)[..., None]
 	c = np.stack([np.interp(y, (63, 84, 94, 96, 130, 200), v) for v in ((246, 243, 226, 222, 196, 168), (246, 243, 226, 214, 186, 158), (240, 236, 218, 200, 168, 142))], -1) * sh; c = c * land + np.array((223, 233, 240)) * (1 - land); lk = np.clip((f.fit(W.blur(np.kron(low, np.ones((2, 2))), 1)) - .5) * 2 + .5, 0, 1)[..., None]; c = c * (1 - lk) + np.array(LAKE) * lk
 	bg = Image.fromarray(np.clip(c, 0, 255).astype(np.uint8)); S = 2; bg = bg.resize((f.w * S, f.h * S), Image.BICUBIC); d = ImageDraw.Draw(bg); nl = np_ = 0
