@@ -1,0 +1,205 @@
+# SPDX-License-Identifier: GPL-3.0-only
+"""Trial of the water of Creative Streams on one area (feature_writeup/plan_rivers.md, section 6): lakes with real basins, the underground network and
+rivers above sea level with falls at cliffs, on top of the sea level rivers of sea_rivers.py. Used by tools/topo_map.py --water trial."""
+import heapq, math
+import numpy as np
+import sea_rivers as S
+from sea_rivers import W, C, N8, away, field, label
+Q = W.CELL
+KN = dict(fall=10, cut=24, south=.85, north=1.2, to_sea=900,           # above sea level: height over the sea from which a coast is a waterfall, deepest cut, price by direction, extra price of the coast as an end
+	ends=.95, ridge=3., side=5., highland=14., low=25., roof=78,          # underground: chance of a range end on the coast; price on the range line, added at 350 blocks from it, in highland, under ground below 95; least ground above
+	split=2600, split_apart=600, tries=90, loop=1200)                     # length (blocks) at which a split off becomes rare, distance between two, starts tried, how close another part of the network must be for a loop
+
+def lakes(w, roll):                              # basins of the ground itself below sea level; the placed lakes get a grown shape
+	rng = np.random.default_rng([w.no, roll, 11]); low = (w.y < 62.5) & ~w.sea; L, n = label(low); c = np.bincount(L.ravel(), minlength=n + 1); real = np.isin(L, np.flatnonzero(c >= 12)) & low
+	g = W.blur(W.grow(w.y.astype(np.float32), ~w.lake & ~w.sea, 60), 1); O, n = label(w.lake); shore = away(w.sea, 8); placed = []; taken = real | w.sea; rough = field(rng, g.shape, 9) * .6 + field(rng, g.shape, 4) * .35
+	for k in range(1, n + 1):
+		m = O == k; a = int(m.sum())
+		if a < 12 or (real & m).sum() > .3 * a: continue
+		most = int(math.pi * (S.KN['widest'] / 2 / Q) ** 2)
+		if a > most and rng.random() >= S.KN['huge']: a = most
+		P = np.argwhere(m); s = tuple(P[np.argmin(((P - P.mean(0)) ** 2).sum(1))]); r = math.sqrt(a / math.pi); q = [(0., int(s[0]), int(s[1]))]; seen = {s}; got = []
+		while q and len(got) < a:
+			_, i, j = heapq.heappop(q); got.append((i, j))
+			for x, z, _ in N8:
+				e = (i + x, j + z)
+				if e in seen or not (0 <= e[0] < g.shape[0] and 0 <= e[1] < g.shape[1]) or taken[e] or shore[e] < 6: continue
+				seen.add(e); heapq.heappush(q, (math.hypot(e[0] - s[0], e[1] - s[1]) / r + abs(g[e] - g[s]) / 7 + rough[e] * .8, *e))
+		c = np.zeros_like(m); c[tuple(np.array(got).T)] = True; c = W.blur(c, 1) > .45
+		if c.sum() >= 12: placed.append(c); taken |= c
+	return real, placed, g
+
+def dijkstra(price, starts, stop, least=0, most=1e9, box=None):      # price per block by cell; stop(cell, blocks) -> factor or None; the cheapest end wins
+	h, w = price.shape; P = price; D = {s: 0. for s in starts}; far = {s: 0. for s in starts}; prev = {}; q = [(0., s) for s in starts]; done = set(); best = None
+	while q:
+		d, c = heapq.heappop(q)
+		if c in done: continue
+		if best and d > best[0]: break
+		done.add(c)
+		if far[c] * C >= least:
+			f = stop(c, far[c] * C)
+			if f is not None and (best is None or d * f[0] + f[1] < best[0]): best = (d * f[0] + f[1], c)
+			if f is not None: continue
+		if far[c] * C > most: continue
+		for a, b, t in N8:
+			e = (c[0] + a, c[1] + b)
+			if not (0 <= e[0] < h and 0 <= e[1] < w) or e in done: continue
+			v = P[e]
+			if not v < 1e6: continue
+			x = d + v * t
+			if x < D.get(e, 1e18): D[e] = x; far[e] = far[c] + t; prev[e] = c; heapq.heappush(q, (x, e))
+	if not best: return None
+	p = [best[1]]
+	while p[-1] in prev: p.append(prev[p[-1]])
+	return p[::-1]
+
+def smooth(p, k=9):                              # cells -> blocks (z, x), one point per 10
+	p = np.array(p, float); ker = np.hanning(k + 2)[1:-1]; ker /= ker.sum(); t = np.pad(p, ((k // 2, k // 2), (0, 0)), 'edge'); t = np.stack([np.convolve(t[:, v], ker, 'valid') for v in (0, 1)], 1); t[0], t[-1] = p[0], p[-1]
+	u = np.linspace(0, len(t) - 1, max(2, (len(t) - 1) * 4 + 1)); t = np.stack([np.interp(u, np.arange(len(t)), t[:, v]) for v in (0, 1)], 1); return t * C + C / 2 - (W.HZ, W.HX)
+
+def cells(p): return [tuple(v) for v in np.unique(np.clip(np.floor((np.asarray(p) + (W.HZ, W.HX)) / C).astype(int), 0, (2 * W.HZ // C - 1, 2 * W.HX // C - 1)), axis=0).tolist()]
+
+def underground(w, roll, g, sea, mass, only, rivers, lake, mount):   # rivers at sea level below the ground: along the ranges, then short links
+	rng = np.random.default_rng([w.no, roll, 23]); land = np.isin(mass, list(only)); near = np.zeros(w.sea.shape, bool); r = w.ridges; near[np.clip((r[:, 0] + W.HZ) / Q, 0, near.shape[0] - 1).astype(int), np.clip((r[:, 1] + W.HX) / Q, 0, near.shape[1] - 1).astype(int)] = True
+	two = lambda a: a.reshape(a.shape[0] // 2, 2, a.shape[1] // 2, 2).max((1, 3)); D = away(two(near), 10) * C; price = np.where(g >= S.TUNNEL, np.where(mount, KN['ridge'] + KN['side'] * D / 350, KN['highland']), np.where(g >= KN['roof'], KN['low'], np.where(land, 60., 1e9))); price = np.where(land, price, 1e9) * np.exp(.35 * field(rng, g.shape, 12)); shore = away(sea, 9)
+	surface = np.zeros_like(sea); owner = {}; net = []                       # every river: (id, points, cells)
+	for p, down, _, _ in rivers:
+		for v in cells(p): surface[v] = True; owner[v] = len(net)
+		net.append((p, cells(p), down))
+	starts = []
+	for k in np.unique(r[:, 2]):                                             # where a range line meets the sea
+		a = r[r[:, 2] == k][:, :2]; c = np.floor((a + (W.HZ, W.HX)) / C).astype(int).clip(0, np.array(g.shape) - 1); s = shore[c[:, 0], c[:, 1]]
+		for e in np.flatnonzero(s <= 6):
+			if land[tuple(c[e])] and all(math.hypot(*(c[e] - o)) * C > 1000 for o in starts): starts.append(c[e])
+	coast = lambda c: shore[c] <= 1.01; out = []; tips = []
+	for s in starts:                                                         # to the coast at its foot
+		p = dijkstra(np.where(land, 1. + (shore > 7) * 99, 1e9), [tuple(int(v) for v in s)], lambda c, n: (1, 0) if coast(c) else None); tips.append((tuple(int(v) for v in s), p or []))
+	under = np.zeros_like(sea); used = []
+	def add(p, kind): out.append((smooth(p), kind)); [under.__setitem__(v, True) for v in p]; [owner.setdefault(v, len(net)) for v in p]; net.append((out[-1][0], p, None))
+	for n, (s, foot) in enumerate(tips):
+		if rng.random() > KN['ends'] or under[max(s[0] - 6, 0):s[0] + 7, max(s[1] - 6, 0):s[1] + 7].any(): continue
+		ends = {t for m, (t, f) in enumerate(tips) if m != n}
+		def stop(c, blocks):
+			if c in ends: return .5, 0
+			if lake[c] or surface[c] or under[c]: return 1, 0
+			return (2.2, 0) if coast(c) and math.hypot(c[0] - s[0], c[1] - s[1]) * C > 1500 else None
+		p = dijkstra(price, [s], stop, 1000, 9000)
+		if not p: continue
+		last = next((f for t, f in tips if t == p[-1]), []); add(foot[::-1][:-1] + p + last[1:], 'range'); used += [s, p[-1]]
+	high = -np.minimum.reduce([np.roll(np.roll(-g, a, 0), b, 1) for a in range(-6, 7, 2) for b in range(-6, 7, 2)]); rim = [(-1, tuple(v)) for v in np.argwhere(lake & land & (away(~lake, 2) <= 1.5) & (high >= S.TUNNEL + 10)).tolist()][::3]; size = -1
+	for _ in range(KN['tries']):                                             # split offs, the shorter the likelier
+		if size != len(net): size = len(net); pool = rim + [(k, v) for k, (p, c, down) in enumerate(net) for v in c if land[v] and (under[v] or high[v] >= S.TUNNEL)]
+		if not pool: break
+		k, s = pool[rng.integers(len(pool))]
+		if any(math.hypot(s[0] - a, s[1] - b) * C < KN['split_apart'] for a, b in used) or shore[s] <= 4: continue
+		mine = {v: n for n, v in enumerate(net[k][1])} if k >= 0 else {}
+		def stop(c, blocks):
+			if k < 0 and lake[c]: return None
+			if c in mine: return (1, 0) if abs(mine[c] - mine.get(s, 0)) * C > 1.5 * KN['loop'] and math.hypot(c[0] - s[0], c[1] - s[1]) * C < KN['loop'] else None
+			return (1, 0) if lake[c] or surface[c] or under[c] or coast(c) else None
+		far = price.copy()
+		beside = np.zeros_like(sea)
+		for v in mine: beside[max(v[0] - 4, 0):v[0] + 5, max(v[1] - 4, 0):v[1] + 5] = True
+		beside[max(s[0] - 5, 0):s[0] + 6, max(s[1] - 5, 0):s[1] + 6] = False; far[beside] *= 4      # not along its own river
+		i, j = s; m = np.full_like(price, 1e9); b = (slice(max(i - 65, 0), i + 66), slice(max(j - 65, 0), j + 66)); m[b] = far[b]; p = dijkstra(m, [s], stop, 320, 2600)
+		if not p: continue
+		n = sum(math.hypot(a[0] - b[0], a[1] - b[1]) for a, b in zip(p, p[1:])) * C; roofed = np.mean([g[v] >= KN['roof'] for v in p])
+		if roofed < .7 or rng.random() > np.clip(1.15 - n / KN['split'], .08, .95) or any(math.hypot(p[-1][0] - a, p[-1][1] - b) * C < 400 for a, b in used): continue
+		add(p, 'split'); used += [s, p[-1]]
+	return out
+
+def above(w, roll, g, sea, only, mass, rivers, lake, sources):       # one river out of every lake above sea level: downhill, never up
+	rng = np.random.default_rng([w.no, roll, 31]); land = np.isin(mass, list(only)); rough = np.exp(.5 * field(rng, g.shape, 10)); low = lake.copy(); flow = {}; out = []; G = g.tolist()
+	for p, down, _, _ in rivers:
+		k = np.floor((p + (W.HZ, W.HX)) / C).astype(int).clip(0, np.array(g.shape) - 1); low[tuple(k[~down].T)] = True
+	basins = {}
+	for n, (lv, m) in enumerate(sources): basins.update({tuple(v): (n, lv) for v in np.argwhere(m).tolist()})
+	for n in sorted(range(len(sources)), key=lambda n: -sources[n][0]):
+		lv, m = sources[n]; own = [tuple(v) for v in np.argwhere(m).tolist()]
+		if not own or not land[own[0]]: continue
+		D = {v: 0. for v in own}; L = {v: float(lv) for v in own}; prev = {}; q = [(0., v) for v in own]; heapq.heapify(q); done = set(); end = None; most = {v: 0. for v in own}
+		while q:
+			d, c = heapq.heappop(q)
+			if c in done: continue
+			done.add(c)
+			if c not in own_set(own) and (sea[c] or low[c] or (c in flow and flow[c] <= L[c]) or (c in basins and basins[c][0] != n and basins[c][1] <= L[c])): end = c; break
+			for a, b, t in N8:
+				e = (c[0] + a, c[1] + b)
+				if not (0 <= e[0] < g.shape[0] and 0 <= e[1] < g.shape[1]) or e in done or (e in basins and basins[e][0] == n): continue
+				if e in flow and flow[e] > L[c]: continue
+				x = d
+				if sea[e]: x += KN['to_sea'] / C * 1.; l = L[c]
+				else:
+					u = G[e[0]][e[1]] - 1; cut = max(0., u - L[c])
+					if cut > KN['cut']: continue
+					l = min(L[c], u); x += t * (1 + (cut / 4) ** 2) * (KN['south'] if a > 0 else KN['north'] if a < 0 else 1) * rough[e]
+				if x < D.get(e, 1e18): D[e] = x; L[e] = l; prev[e] = c; heapq.heappush(q, (x, e))
+		if not end: continue
+		p = [end]
+		while p[-1] in prev: p.append(prev[p[-1]])
+		p = p[::-1]
+		if len(p) < 6: continue
+		for v in p: flow.setdefault(v, L[v])
+		out.append((smooth(p, 7), 'sea' if sea[end] else 'sea level' if low[end] else 'other', lv))
+	return out
+
+_own = {}
+def own_set(o):
+	if _own.get('id') != id(o): _own.update(id=id(o), set=set(o))
+	return _own['set']
+
+def dug(y, near, floor, slope, reach=100):       # ground after a bed: near = blocks outside the water's edge, floor = its height; joins the old ground softly
+	e = np.clip((near - reach) / 65, 0, 1); e = e * e * (3 - 2 * e); return np.where(near < 1e8, np.minimum(y, floor + np.maximum(near, 0) * slope) * (1 - e) + y * e, y)
+
+def stamp(shape, s, x0, z0, P, half, skip=None, level=None, reach=170):  # distance to the edge of a river, and its height, on the fine ground
+	near = np.full(shape, 1e9, np.float32); lv = np.zeros(shape, np.float32); h, w = shape; zz, xx = np.mgrid[:h, :w]; c = reach // s
+	for n, (z, x) in enumerate(P):
+		if skip is not None and skip[n]: continue
+		a, b = (z - z0) / s, (x - x0) / s; i0, i1, j0, j1 = [int(v) for v in (max(a - c, 0), min(a + c, h), max(b - c, 0), min(b + c, w))]
+		if i0 >= i1 or j0 >= j1: continue
+		d = np.hypot(zz[i0:i1, j0:j1] - a, xx[i0:i1, j0:j1] - b) * s - half[n]; m = d < near[i0:i1, j0:j1]; near[i0:i1, j0:j1][m] = d[m]
+		if level is not None: lv[i0:i1, j0:j1][m] = level[n]
+	return near, lv
+
+def edge(m, s, reach=170):                       # distance to a mask in blocks, negative inside
+	k = reach // s; P = np.argwhere(m); (i0, j0), (i1, j1) = np.maximum(P.min(0) - k - 1, 0), P.max(0) + k + 2; o = np.full(m.shape, 1e9, np.float32); c = m[i0:i1, j0:j1]; d = np.where(c, -away(~c, k) * s, away(c, k) * s); o[i0:i1, j0:j1] = np.where(d >= k * s, 1e9, d); return o
+
+def trial(w, box, per, roll):                    # everything in one area -> ground with beds, covers of the waters (fine grid), lines, falls, numbers
+	y, s, x0, z0 = w.fine; y = y.copy(); real, placed, g20 = lakes(w, roll); two = lambda a: a.reshape(a.shape[0] // 2, 2, a.shape[1] // 2, 2).mean((1, 3)); old = w.lake; w.lake = real; B = S.base(w.no, w)[1:]; w.lake = old; g, sea, low, mass, big, area, mount, cold = B
+	i, j = [np.clip(np.array(v) // C, 0, None).astype(int) for v in ((box[1] + W.HZ, box[3] + W.HZ), (box[0] + W.HX, box[2] + W.HX))]; only = {k for k in np.unique(mass[i[0]:i[1], j[0]:j[1]]).tolist() if k in big}
+	R = S.plan((w.no, per, roll, B, only))[2]; open_ = np.zeros_like(w.sea)
+	for p, down, _, _ in R: k = np.floor((p[~down] + (W.HZ, W.HX)) / Q).astype(int).clip(0, np.array(w.sea.shape) - 1); open_[tuple(k.T)] = True
+	high = [(math.floor(e[0]), e[3]) for e in S.hollows(w, roll, np.kron(np.isin(mass, list(only)), np.ones((2, 2))) > 0)[0]]; ponds = [e for e in high if len(e[1]) * Q * Q < math.pi * 3600]; still = []; at_sea = []
+	for m in placed:                             # a placed lake stands at the height of its shore, unless a sea level river runs into it
+		ring = (W.blur(m, 1) > .02) & ~m & ~w.sea; lv = math.floor(np.quantile(g20[ring], .1)) - 1
+		(at_sea if (open_ & m).any() or lv < 66 else still).append((lv, m))
+	for lv, c in high:
+		if len(c) * Q * Q >= math.pi * 3600: m = np.zeros_like(w.sea); m[tuple(np.asarray(c).T)] = True; still.append((lv, m))
+	U = underground(w, roll, g, sea, mass, only, R, low, mount); A = above(w, roll, g, sea, only, mass, R, two(real | (sum((m for _, m in at_sea), np.zeros_like(real)) > 0)) >= .5, [(lv, two(m) >= .5) for lv, m in still])
+	h, wd = y.shape; view = tuple(slice(max(int(a) - 2, 0), int(a + n * s / Q) + 3) for a, n in (((z0 + W.HZ) / Q, h), ((x0 + W.HX) / Q, wd))); fine = W.Frame((x0, z0, x0 + wd * s, z0 + h * s), s); wob = field(np.random.default_rng([w.no, 5]), (h, wd), 9) * .14 + field(np.random.default_rng([w.no, 6]), (h, wd), 4) * .07; big_ = lambda m: (lambda v: (v > .12) & (v + np.clip(wob, -.33, .33) > .5))(fine.fit(W.blur(m, 1))); hill = np.clip((W.blur(y, 6) - 84) / 12, 0, 1); slope = .25 + .25 * hill; sea_f = fine.fit(w.sea) > .5
+	natural = (y < 62.5) & ~(fine.fit(W.blur(w.sea, 1)) > .02); L, n = label(natural); c = np.bincount(L.ravel(), minlength=n + 1); natural &= c[L] * s * s >= 2500
+	blue = np.zeros((h, wd), np.float32); dark = blue.copy(); river = blue.copy(); teal = blue.copy()      # sea level lakes, higher lakes, sea level rivers, rivers above
+	for lv, m in at_sea:
+		m = big_(m) if m[view].any() else np.zeros((h, wd), bool)
+		if m.any(): d = edge(m, s); y = dug(y, d, 62, slope); y = np.where(m, np.minimum(y, 62 - np.minimum(1 + -d * .2, 9)), y); blue = np.maximum(blue, m)
+	for p, down, _, _ in R:
+		n = len(p); k = np.minimum(np.arange(n), np.arange(n)[::-1]) * 10; half = np.interp(k, (0, 500, 2500), (22, 17, 13)); d, _ = stamp((h, wd), s, x0, z0, p, half, down); y = dug(y, d, 62, slope); y = np.where(d < 0, np.minimum(y, 58), y); river = np.maximum(river, np.clip(.5 - d / s, 0, 1))
+	for lv, m in still:
+		m = big_(m) if m[view].any() else np.zeros((h, wd), bool)
+		if m.any(): d = edge(m, s); y = dug(y, d, lv + .5, .4, 40); y = np.where(m, lv - np.minimum(1 + -d * .2, 8), y); dark = np.maximum(dark, m)
+	blue = np.maximum(blue, natural); falls = []; lengths = []; coasts = []
+	for p, end, lv in A:
+		a = (p - (z0, x0)) / s; inside = ((a >= 0) & (a < (h, wd))).all(1); lengths.append((len(p) * 10, end))
+		if inside.sum() < 5: continue
+		p, a = p[inside], a[inside].astype(int); wet = (blue[a[:, 0], a[:, 1]] > .5) | (dark[a[:, 0], a[:, 1]] > .5); land = y[a[:, 0], a[:, 1]]; first = np.flatnonzero(~wet); f = first[0] if len(first) else 0; v = np.minimum.accumulate(np.where(np.arange(len(p)) < f, lv, np.minimum(land - 1, lv))); v = np.maximum(np.minimum.accumulate(v - np.arange(len(p)) / 25 * .5), 62.); v = np.maximum(np.minimum(v, lv), 62)
+		if end == 'sea' and inside[-1]:
+			hit = np.flatnonzero(land < 63); e = hit[0] if len(hit) else len(p) - 1; b = v[max(e - 6, 0)]; coasts.append((round(p[e][1]), round(p[e][0]), round(float(b)))) 
+			if b < 63 + KN['fall']: n = max(int((b - 62) * 2), 1); k = np.arange(len(p)); v = np.minimum(v, np.clip(62 + (e - k) / n * (b - 62), 62, None))      # low enough: cut down to the sea
+		drop = v[:-3] - v[3:]; mine = []            # 6 blocks or more within 30: a fall, the highest first
+		for e in np.argsort(-drop):
+			if drop[e] < 6: break
+			if all(math.hypot(*(p[e + 1] - q[0])) > 70 for q in mine): mine.append((p[e + 1], drop[e], end))
+		falls += mine
+		half = np.interp(np.arange(len(p)) * 10, (0, 1500), (5, 9)); d, l = stamp((h, wd), s, x0, z0, p, half, None, v, 120); m = d < 1e8; e = np.clip((d - 35) / 60, 0, 1); y = np.where(m & ~sea_f, np.minimum(y, l + 1 + np.maximum(d, 0) * .5) * (1 - e) + y * e, y); y = np.where((d < 0) & (blue < .5) & (dark < .5) & (river < .5), np.minimum(y, l - 2), y); teal = np.maximum(teal, np.clip(.5 - d / s, 0, 1))
+	n = lambda P: sum(float(np.hypot(*np.diff(p, axis=0).T).sum()) for p in P) / 1000; stats = dict(coast_heights=coasts, sea_rivers=len(R), range_rivers=sum(k == 'range' for _, k in U), splits=sum(k == 'split' for _, k in U), underground_km=round(n([p for p, _ in U]), 1), split_blocks=sorted(round(n([p]) * 1000) for p, k in U if k == 'split'), above=len(A), above_km=round(n([p for p, _, _ in A]), 1), ends=[e for _, e, _ in A], falls=[(round(p[1]), round(p[0]), round(float(q)), e) for p, q, e in falls], lakes_at_sea=len(at_sea), lakes_above=sum(bool((m & np.kron(np.isin(mass, list(only)), np.ones((2, 2))).astype(bool)).any()) for _, m in still))
+	return (y, s, x0, z0), dict(blue=blue, dark=dark, river=river, teal=teal), R, U, ponds, falls, stats

@@ -21,7 +21,7 @@ from PIL import Image, ImageDraw
 sys.path.insert(0, str(Path(__file__).resolve().parent)); import world_map as W
 STYLE = W.SEED / 'topo_style.json'
 VANILLA = (150, 60, 170)
-HIGH_LAKE, TUNNEL = (40, 104, 200), (126, 40, 140)
+HIGH_LAKE, TUNNEL, UNDER, ABOVE, FALL = (30, 84, 180), (126, 40, 140), (214, 60, 130), (0, 140, 130), (240, 120, 20)
 
 def look(name, extra):
 	S = json.loads(STYLE.read_text()); o = S[name]; o = {**look(o['from'], ()), **o} if 'from' in o else dict(o)
@@ -91,9 +91,9 @@ def labels(im, y, land, o, u):                   # height numbers on the index l
 		a = math.degrees(math.atan2(gx[i, j], gy[i, j])); a = (a + 90) % 180 - 90; k = k.rotate(a, expand=True, resample=Image.BICUBIC); im.paste(k, (int(j - k.width / 2), int(i - k.height / 2)), k)
 	return im
 
-def panel(w, water, o, box, step, mark, per=20, roll=1):
+def panel(w, water, o, box, step, mark, made=None):
 	fine = w.fine
-	if water == 'trial': w.fine, wet_, R_, H_, S_ = trial(w, box, per, roll); w.__dict__.pop('land_', None)
+	if water == 'trial': w.fine, wet_, R_, under_, ponds, falls, _ = made; w.__dict__.pop('land_', None)
 	f, u = w.f, w.unit; y = w.height().astype(np.float32); N = noise(w, box, step) if water == 'noise' else None; sea_land = w.land()
 	if N: y = np.where(sea_land > .5, N['ground'], y)
 	for _ in range(int(o['smooth'])): y = W.blur(y)
@@ -125,19 +125,25 @@ def panel(w, water, o, box, step, mark, per=20, roll=1):
 		c = over(c, W.ink([(low, W.LAKE), (stroke(f, up, 4.5 * u) * .6, W.CASE), (stroke(f, up, 3 * u), W.RIVER), (np.clip(W.line_of(wet, .5, 2 * u), 0, 1) * (wet > .02) * .6, W.CASE), (wet, W.RIVER), (stroke(f, down, 5 * u, (22 * u, 13 * u)) * .6, W.CASE), (stroke(f, down, 3.4 * u, (22 * u, 13 * u)), W.RIVER), (stroke(f, dry, 1.7 * u, (7 * u, 6 * u)), VANILLA)], f))
 	elif water == 'routes':
 		for n in ('lakes', 'rivers', 'ponds'): c = over(c, W.layer(w, n, dict(step=step, rebuild=[], style='simple'))[0])
-	else: c = over(c, W.layer(w, 'lakes', dict(step=step, rebuild=[], style='simple'))[0])
+	elif water != 'trial': c = over(c, W.layer(w, 'lakes', dict(step=step, rebuild=[], style='simple'))[0])
 	if water == 'trial':                             # c = ground, sea and coast so far
-		cells = np.zeros(w.sea.shape, bool); [cells.__setitem__(tuple(e[3].T), True) for e in H_ if e[1] >= 120]; ponds = [e for e in H_ if e[1] < 120]
 		def dots(more):
 			def fn(d, q):
-				for e in ponds: (x, z), = f.at([(e[2][0] * W.CELL + 10 - W.HZ, e[2][1] * W.CELL + 10 - W.HX)], q); r = (max(e[1] / 2 / f.bpp, 4 * u) + more) * q; d.ellipse((x - r, z - r, x + r, z + r), fill=255)
+				for _, e in ponds: (x, z), = f.at([(e[:, 0].mean() * W.CELL + 10 - W.HZ, e[:, 1].mean() * W.CELL + 10 - W.HX)], q); r = (max(math.sqrt(len(e) / math.pi) * W.CELL / f.bpp, 4 * u) + more) * q; d.ellipse((x - r, z - r, x + r, z + r), fill=255)
 			return W.drawn(f, fn)
-		m = np.clip((f.fit(W.blur(cells, 1)) - .5) * 4 + .5, 0, 1); tunnels = []
-		for p, down, _, _ in R_:
-			e = np.flatnonzero(np.diff(np.r_[0, down.astype(int), 0])); tunnels += [np.array([(z, x) for x, z in f.at(p[max(a - 1, 0):b + 1])]) for a, b in zip(e[::2], e[1::2])]
-		r = f.fit(wet_, step, w.fine[2], w.fine[3]); r = np.clip((r - .5) * 3 + .5, 0, 1) * (1 - np.clip(f.fit(W.blur(w.lake, 1)) * 4 - 1, 0, 1)); c = over(c, W.ink([(W.line_of(m, .5, 2.4 * u) * (m > .02) * .6, W.CASE), (m, HIGH_LAKE), (W.line_of(r, .5, 2 * u) * (r > .02) * .6 * land, W.CASE), (r * land, W.RIVER), (dots(1.2 * u) * .7, W.CASE), (dots(0), W.POND), (stroke(f, tunnels, 6 * u, (20 * u, 12 * u)) * .8, (255, 255, 255)), (stroke(f, tunnels, 4 * u, (20 * u, 12 * u)), TUNNEL)], f))
-		w.fine = fine; w.__dict__.pop('land_', None)
-	if water != 'none': c = over(c, W.mountains(w))
+		def drops(more):                             # a wedge at every waterfall
+			def fn(d, q):
+				for p, _, _ in falls: (x, z), = f.at([p], q); r = (9 * u + more) * q; d.polygon((x - r, z - r * .8, x + r, z - r * .8, x, z + r), fill=255)
+			return W.drawn(f, fn)
+		tunnels = []; px = lambda p: np.array([(z, x) for x, z in f.at(p)])
+		for p, down, _, _ in R_: e = np.flatnonzero(np.diff(np.r_[0, down.astype(int), 0])); tunnels += [px(p[max(a - 1, 0):b + 1]) for a, b in zip(e[::2], e[1::2])]
+		soft = {k: np.clip((f.fit(W.blur(v), step, w.fine[2], w.fine[3]) - .5) * (4 if k in ('blue', 'dark') else 3) + .5, 0, 1) for k, v in wet_.items()}; lake = np.maximum(soft['blue'], soft['dark']); soft['river'] *= (1 - lake) * land; soft['teal'] *= (1 - lake) * land * (1 - soft['river']); parts = []
+		for k, col in (('river', W.RIVER), ('teal', ABOVE), ('blue', W.LAKE), ('dark', HIGH_LAKE)): m = soft[k]; parts += [(W.line_of(m, .5, 2.2 * u) * (m > .02) * .6 * land, W.CASE), (m, col)]
+		parts += [(a * lake * .55, (16, 40, 96)) for a in lines(y, land, {**o, 'crowd': False, 'contour_width': .9, 'index_strength': 0}, u, f.bpp)[:1]]      # the bed of the lakes
+		c = over(c, W.ink(parts, f)); c = over(c, W.mountains(w)); parts = []; dash = (20 * u, 12 * u); parts += [(dots(1.2 * u) * .7, W.CASE), (dots(0), W.POND)]
+		for L, col, wd in ((tunnels, TUNNEL, 4), ([px(p) for p, _ in under_], UNDER, 3.4)): parts += [(stroke(f, L, (wd + 2) * u, dash) * .8, (255, 255, 255)), (stroke(f, L, wd * u, dash), col)]
+		c = over(c, W.ink(parts + [(drops(2 * u), (255, 255, 255)), (drops(0), FALL)], f)); w.fine = fine; w.__dict__.pop('land_', None)
+	elif water != 'none': c = over(c, W.mountains(w))
 	im = Image.fromarray(np.clip(c, 0, 255).astype(np.uint8)); d = ImageDraw.Draw(im, 'RGBA')
 	if o['grid']:
 		g = o['grid'] * (1 if f.w * f.bpp <= 2000 else 5)
@@ -152,24 +158,18 @@ def panel(w, water, o, box, step, mark, per=20, roll=1):
 	if mark: (a, b), (e, g) = f.at([(mark[1] - mark[2] / 2, mark[0] - mark[2] / 2), (mark[1] + mark[2] / 2, mark[0] + mark[2] / 2)]); d.rectangle((a, b, e, g), outline=(255, 255, 255), width=round(6 * u)); d.rectangle((a + 1.5 * u, b + 1.5 * u, e - 1.5 * u, g - 1.5 * u), outline=(200, 30, 40), width=round(3 * u))
 	return im
 
-def trial(w, box, per, roll):                    # rivers, high lakes and ponds of continents_src/sea_rivers.py, with the valleys cut into the ground
-	sys.path.insert(0, str(W.SEED / 'continents_src')); import sea_rivers as S; _, *B = S.base(w.no); mass = B[3]; i, j = [np.clip(np.array(v) // S.C, 0, None).astype(int) for v in ((box[1] + W.HZ, box[3] + W.HZ), (box[0] + W.HX, box[2] + W.HX))]
-	_, _, R, count = S.plan((w.no, per, roll, B, set(np.unique(mass[i[0]:i[1], j[0]:j[1]])))); H = S.hollows(w, roll)[0]; y, s, x0, z0 = w.fine; y = y.copy(); h, wd = y.shape; near = np.full(y.shape, 1e9, np.float32); half = np.zeros_like(near); wy = W.blur(y, 6); hill = np.clip((wy - 84) / 12, 0, 1); zz, xx = np.mgrid[:h, :wd]
-	for p, down, _, _ in R:
-		n = len(p); k = np.minimum(np.arange(n), np.arange(n)[::-1]) * 10; W_ = np.interp(k, (0, 500, 2500), (22, 17, 13)); P = np.repeat(p, 2, 0)[1:-1]; q = np.stack([p[:-1], (p[:-1] + p[1:]) / 2], 1).reshape(-1, 2)
-		for e, (z, x) in enumerate(q):
-			if down[e // 2]: continue
-			a, b = (z - z0) / s, (x - x0) / s; c = 170 // s; i0, i1, j0, j1 = [int(v) for v in (max(a - c, 0), min(a + c, h), max(b - c, 0), min(b + c, wd))]
-			if i0 >= i1 or j0 >= j1: continue
-			d = np.hypot(zz[i0:i1, j0:j1] - a, xx[i0:i1, j0:j1] - b) * s - W_[e // 2]; m = d < near[i0:i1, j0:j1]; near[i0:i1, j0:j1][m] = d[m]
-	slope = .25 + .25 * hill; edge = np.clip((near - 100) / 65, 0, 1); edge = edge * edge * (3 - 2 * edge); y = np.where(near < 1e8, np.minimum(y, 62 + np.maximum(near, 0) * slope) * (1 - edge) + y * edge, y); y = np.where(near < 0, 58, y); wet = np.clip(.5 - near / s, 0, 1)
-	return (y, s, x0, z0), wet, R, H, S
+def trials(w, box, per, rolls):                  # several rolls at the same time
+	from multiprocessing import Pool
+	with Pool(min(3, len(rolls))) as p: return dict(zip(rolls, p.starmap(trial, [(w, box, per, r) for r in rolls])))
+
+def trial(w, box, per, roll):                    # the waters of continents_src/water_net.py, with their beds cut into the ground
+	sys.path.insert(0, str(W.SEED / 'continents_src')); import water_net; r = water_net.trial(w, box, per, roll); print(f'roll {roll}:', r[-1], flush=True); return r
 
 def legend(water, o):
 	L = [(f'Height every {o["contour"]} blocks, ' + ('local peaks dark' if o.get('crowd') else f'dark every {o["index"]}'), W.rgb(o['contour_color']), 1), ('Sea level lake' if 'trial' in water else 'Lake', W.LAKE, 0)]
 	if o['cliff_strength']: L.append(('Cliff', W.rgb(o['cliff_color']), 2))
 	if o['tint'] == 'steep': L += [(t, W.rgb(o['steep'][k][1]), 0) for t, k in (('Flat', 0), ('1 up in 5', 2), ('2 in 5', 3), ('7 in 10', 4), ('Steeper than 1 in 1', 5))]
-	if 'trial' in water: L += [('Sea level river in its valley', W.RIVER, 0), ('River in a tunnel', TUNNEL, 4), ('High lake', HIGH_LAKE, 0), ('High pond', W.POND, 0)]
+	if 'trial' in water: L += [('Sea level river in its valley', W.RIVER, 0), ('the same in a tunnel', TUNNEL, 4), ('Underground river', UNDER, 4), ('Lake above sea level', HIGH_LAKE, 0), ('River above sea level', ABOVE, 0), ('Waterfall', FALL, 0), ('High pond', W.POND, 0)]
 	elif set(water) - {'none'}: L.append(('River, dashed underground', W.RIVER, 3))
 	if 'routes' in water: L.append(('Pond at the end of a river', W.POND, 0))
 	if 'noise' in water: L += [("Line of plain Minecraft's noise", VANILLA, 4)]
@@ -183,7 +183,7 @@ def main():
 	q = a.parse_args(); W.CACHE.mkdir(exist_ok=True); h = q.size / 2; box = (q.at[0] - h, q.at[1] - h, q.at[0] + h, q.at[1] + h); f = W.Frame(box, q.size / q.px); w = W.World(q.seed, f, q.step); P = []
 	for k in q.look:
 		o = look(k, q.set)
-		if q.water == ['trial']: P += [(f'Roll {n}', panel(w, 'trial', o, box, q.step, q.mark, q.per, n)) for n in q.rolls]; continue
+		if q.water == ['trial']: M = trials(w, box, q.per, q.rolls); P += [(f'Roll {n}', panel(w, 'trial', o, box, q.step, q.mark, M[n])) for n in q.rolls]; continue
 		for v in q.water: P.append((TITLES[v] if len(q.look) == 1 else f'Look: {k}', panel(w, v, o, box, q.step, q.mark)))
 	u = q.px / 1150; g = round(64 * u); gap = round(34 * u); T = lambda s, b=False: W.font(round(s * u), b); wd = 2 * g + len(P) * f.w + (len(P) - 1) * gap; X = g; rows = [[]]
 	for t, c, k in legend(q.water, look(next((k for k in q.look if look(k, ())['tint'] == 'cover'), q.look[0]), q.set)):

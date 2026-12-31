@@ -44,15 +44,15 @@ def away(m, cap):                                # distance in cells to the near
 def field(rng, shape, cells):                    # smooth random field, about -1..1
 	h, w = shape; a = rng.normal(size=(int(h / cells) + 4, int(w / cells) + 4)).astype(np.float32); return np.asarray(Image.fromarray(a).resize((int(a.shape[1] * cells), int(a.shape[0] * cells)), Image.BICUBIC))[:h, :w]
 
-def hollows(w, roll=0):                                  # closed hollows of the ground without the old lake beds: water level, width, middle, cells
-	sea = w.sea; y = W.blur(W.grow(w.y.astype(np.float32), ~sea & ~w.lake, 40), 1).astype(float); h, wd = y.shape; F = np.where(sea, 62, np.inf).tolist(); Y = y.tolist(); q = []
+def hollows(w, roll=0, where=None):                                  # closed hollows of the ground without the old lake beds: water level, width, middle, cells
+	sea = w.sea if where is None else w.sea | ~where; y = W.blur(W.grow(w.y.astype(np.float32), ~w.sea & ~w.lake, 40), 1).astype(float); h, wd = y.shape; F = np.where(sea, 62, np.inf).tolist(); Y = y.tolist(); q = []
 	for i, j in np.argwhere(sea & ~(np.roll(sea, 1, 0) & np.roll(sea, -1, 0) & np.roll(sea, 1, 1) & np.roll(sea, -1, 1))): heapq.heappush(q, (62., int(i), int(j)))
 	while q:
 		v, i, j = heapq.heappop(q)
 		for a, b, _ in N8:
 			k, l = i + a, j + b
 			if 0 <= k < h and 0 <= l < wd and F[k][l] == math.inf: F[k][l] = max(v, Y[k][l]); heapq.heappush(q, (F[k][l], k, l))
-	F = np.where(np.isfinite(F) & ~sea, F, 0); L, n = label((F - y > 2) & (F >= HIGH)); R = []; wide = lambda k: 2 * math.sqrt(k * 400 / math.pi); o = np.argsort(L.ravel(), kind='stable'); parts = np.split(o, np.cumsum(np.bincount(L.ravel(), minlength=n + 1))[:-1])[1:]
+	F = np.where(np.isfinite(F) & ~sea, F, 0); L, n = label((F - y > 2) & (F >= HIGH) & (True if where is None else where)); R = []; wide = lambda k: 2 * math.sqrt(k * 400 / math.pi); o = np.argsort(L.ravel(), kind='stable'); parts = np.split(o, np.cumsum(np.bincount(L.ravel(), minlength=n + 1))[:-1])[1:]
 	rng = np.random.default_rng([w.no, roll, 7]); todo = [(float(F.ravel()[c[0]]), np.stack(np.divmod(c, wd), 1)) for c in parts]; full = [wide(len(c)) for c in parts]; tried = set()      # one draw per hollow
 	while todo:                                  # too wide: 1 block lower, in the parts it falls into
 		v, c = todo.pop()
@@ -66,9 +66,9 @@ def hollows(w, roll=0):                                  # closed hollows of the
 		if all(math.hypot(*(e[2] - o[2])) * 20 > g for o in keep): keep.append(e)
 	return keep, R, full
 
-def base(no):                                    # ground, coast and lakes on the grid of the search
-	w = W.World(no, W.Frame((-W.HX, -W.HZ, W.HX, W.HZ), W.CELL)); two = lambda a: a.reshape(a.shape[0] // 2, 2, a.shape[1] // 2, 2).mean((1, 3))
-	sea = two(w.sea) > .5; g = two(W.blur(W.grow(w.y.astype(np.float32), ~w.sea & ~w.lake, 6), 1)); lake = two(w.lake) >= .5; mass, n = label(~sea); area = np.bincount(mass.ravel(), minlength=n + 1) * C * C / 1e6; big = [k for k in range(1, n + 1) if area[k] >= KN['mass']]
+def base(no, w=None):                                    # ground, coast and lakes on the grid of the search
+	w = w or W.World(no, W.Frame((-W.HX, -W.HZ, W.HX, W.HZ), W.CELL)); two = lambda a: a.reshape(a.shape[0] // 2, 2, a.shape[1] // 2, 2).mean((1, 3))
+	sea = two(w.sea) > .5; g = two(W.blur(W.grow(w.y.astype(np.float32), ~w.sea & ~w.lake, 40), 1)); lake = two(w.lake) >= .5; mass, n = label(~sea); area = np.bincount(mass.ravel(), minlength=n + 1) * C * C / 1e6; big = [k for k in range(1, n + 1) if area[k] >= KN['mass']]
 	ll, ln = label(lake); rim = {k: float(np.median(g[ll == k])) for k in range(1, ln + 1)}; low = np.isin(ll, [k for k, v in rim.items() if v < TUNNEL])
 	near = np.zeros(w.sea.shape, bool); r = w.ridges; near[np.clip((r[:, 0] + W.HZ) / W.CELL, 0, near.shape[0] - 1).astype(int), np.clip((r[:, 1] + W.HX) / W.CELL, 0, near.shape[1] - 1).astype(int)] = True
 	mount = away(two(near) > 0, KN['range'] / C + 1) * C < KN['range']; cold = np.bincount(mass.ravel(), (two(w.zone == 0) > .5).ravel(), minlength=n + 1) * C * C / 1e6

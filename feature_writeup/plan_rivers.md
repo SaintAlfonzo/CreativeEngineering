@@ -48,6 +48,11 @@ Row: `biomes #35`. Open decisions: [plan_rivers_decisions.md](plan_rivers_decisi
 | RIV-37 | "keep temperate for the 3 seeds now, other climate tuning will be later and based on temperate" | The trial stays in the temperate band; other bands later, starting from its values | 2026-12-31 | chat 2026-12-31 |
 | RIV-38 | "id like rare huge lakes to be possible, but keep a normal cap" | Cap 600 blocks. A hollow between 600 and 2,000 wide has a 12 % chance to stay one lake | 2026-12-31 | chat 2026-12-31 |
 | RIV-39 | "rivers and streams shoulnd be placable in survival, in creative a body of water can be updated with a creative tool attacking a body of water (river or stream builder, glint on blue/green recolored stick)" | Section 7; `biomes #39` | 2026-12-31 | chat 2026-12-31 |
+| RIV-40 | "lets just use seed 34 for now" | Section 6.0: only seed 34 until the rules stand | 2026-12-31 | chat 2026-12-31 |
+| RIV-41 | "underground rivers should have a low cost to start at points where mountain ranges meet oceans" | Section 6.0 | 2026-12-31 | chat 2026-12-31 |
+| RIV-42 | "underground rivers should have a lower cost to split off, even lower if it is a shorter connection between a lake/ocean/surface river/other_underground_river_or_close_enough_to_loop" | Section 6.0 | 2026-12-31 | chat 2026-12-31 |
+| RIV-43 | "redo the lakes to match closer to reach generation, and update top with the real impact of the basins" | Section 6.0. Read as: lakes like the real generation, and their basins cut into the topographic map | 2026-12-31 | chat 2026-12-31 |
+| RIV-44 | "rivers that route out to the ocean at cliffs (and running as surface rivers up to it) can be placed as waterfalls if the height is too high to cut down" | Section 6.0: a river above sea level that reaches the coast at y 73 or higher falls into the sea; below that it is cut down | 2026-12-31 | chat 2026-12-31 |
 
 ## 1. The evaluation area
 
@@ -136,7 +141,25 @@ Water never runs uphill: every arm that leaves a river has to end at the same he
 
 ## 6. Trial: sea level rivers, high lakes and ponds
 
+### 6.0 Seed 34: lakes, underground rivers, rivers above sea level (RIV-40 to RIV-44)
+
+![Three rolls](seed_preview/topo_34_water.png)
+
+Cliff with a fall of about 51 blocks, at x -3,256, z 2,199: [topo_34_cliff.png](seed_preview/topo_34_cliff.png). Script: `continents_src/water_net.py`, prices in its `KN`.
+
+- **Lakes.** Where the pack's own ground already goes below sea level inland, the lake is that basin with its real shore: the large lake in the south, about 1,060 blocks wide and down to about y 1. The cap of 600
+  does not touch these. The other lakes of the old design were only outlines on flat ground at y 78 to 83. They now grow along low ground from their middle and get a bed of up to 8 blocks.
+- **Height of a lake.** A placed lake stands at the height of its shore. Only when a sea level river runs into it is it cut down to sea level, with valley sides like the river's.
+- **Underground rivers** start where a range line comes within 240 blocks of the sea and follow it. Price per block: 3 on the range line, 8 at 350 blocks from it, 14 in highland, 25 under ground below y 95.
+- **Links** leave underground rivers, sea level rivers and lakes near high ground, and end in the sea, a lake, a river, another underground river, or their own network when that closes a loop. The shorter, the
+  likelier: 95 % up to about 500 blocks, 38 % at 2,000. At least 600 blocks between two links. Three rolls: 3 or 4 links each, most of them 300 to 1,000 blocks long; 7 to 8 km underground in all.
+- **Rivers above sea level:** one leaves every lake above sea level. It never rises, cuts at most 24 deep, and prefers south. On all of seed 34 about 50 per roll: 20 reach water at sea level, 18 the sea, 13
+  another river or lake. 11 or 12 of those 18 or 19 reach the coast at y 73 or higher and fall; the highest starts at about y 138.
+- Missing: streams, side arms, still rivers above sea level, ponds with an outlet.
+
 ### 6.1 Three areas, three rolls each (RIV-34 to RIV-38)
+
+Drawn before the lakes of 6.0: the same command now draws all waters.
 
 One river per 20 km2, on 4,000 x 4,000 blocks of temperate land. The valleys are cut into the ground: 1 in 4 on the plains, up to 1 in 2 near hills.
 
@@ -214,7 +237,7 @@ Mod id `creativestreams`. Each part is built on its own and has its own switch: 
 | 2 | River mods: rules, licenses, what can be used | agent | 2026-12-31 | n/a | |
 | 3 | First questions; the look of the map; design of Creative Streams | owner | 2026-12-31 | n/a | |
 | 4 | Trial in the preview: sea level rivers, high lakes and ponds (section 6), temperate | agent | 2026-12-31 | n/a | |
-| 5 | Trial: underground branches, then flowing rivers, streams and elevated static rivers, on the evaluation area, then seeds 34 to 36 | agent | no | n/a | step 4 |
+| 5 | Trial on seed 34: real lakes, underground rivers with links, rivers above sea level with falls (6.0); then streams and still rivers above sea level; then seeds 35 and 36 | agent | in part | n/a | step 4 |
 | 6 | Creative Streams: water blocks with current, then each part of section 7 | agent | no | not run | step 5; `biomes #34` |
 
 ## Running changes
@@ -224,3 +247,4 @@ Mod id `creativestreams`. Each part is built on its own and has its own switch: 
 - 2026-12-31: RIV-8 to RIV-15 recorded; maps redrawn at 4,000 x 4,000, steepness shown by the height lines alone (RIV-16); mod behavior side by side (river_mods.md 2a); draft of the network rules (section 5).
 - 2026-12-31: RIV-19 to RIV-33: a mod of its own, Creative Streams (section 7); first trial of sea level rivers, high lakes and ponds, nine maps (section 6); RIV-D8 opened.
 - 2026-12-31: RIV-34 to RIV-39: highland tunnels dearer, one river per 20 km2 (frozen 40), rare huge lakes, builder tools; three areas with three rolls each (section 6.1).
+- 2026-12-31: RIV-40 to RIV-44: lakes with real basins, underground rivers along the ranges with links, rivers above sea level with falls at cliffs, on seed 34 (section 6.0).
