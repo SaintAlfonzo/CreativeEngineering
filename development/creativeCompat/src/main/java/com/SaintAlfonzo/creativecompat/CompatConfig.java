@@ -156,14 +156,13 @@ public final class CompatConfig {
 		public final ForgeConfigSpec.ConfigValue<List<? extends String>> netherStartBiomes;
 		public final ForgeConfigSpec.IntValue netherEnd;
 		public final ForgeConfigSpec.ConfigValue<List<? extends String>> colors;
-		public final ForgeConfigSpec.IntValue netherFarTerrain;
-		public final ForgeConfigSpec.BooleanValue netherFarTerrainFog;
+		public final ForgeConfigSpec.IntValue endFarTerrain;
 
 		private Fog(ForgeConfigSpec.Builder b) {
 			b.comment("Fog (client only). What a Nether portal shows has its own distances, [immersive_portals.fog.nether].").push("fog");
 			nether = b.comment(
-					"Fog in the Nether at the distances below. It shows with Distant Horizons too, whose enableVanillaFog = false",
-					"hides the game's fog. Off: the game's own fog, or none with Distant Horizons. Takes effect at once."
+					"Fog in the Nether at the distances below, with Distant Horizons too, which draws no distant terrain there.",
+					"Off: the game's own fog. Takes effect at once."
 			).define("nether", true);
 			netherStart = b.comment(
 					"Blocks from you where the Nether's fog starts (96 = 6 chunks). From there it thickens up to netherEnd. With a short",
@@ -175,9 +174,9 @@ public final class CompatConfig {
 					"minecraft:basalt_deltas=64", "minecraft:soul_sand_valley=64"),
 					com.SaintAlfonzo.creativecompat.fog.FogRules::isDistance);
 			netherEnd = b.comment(
-					"Blocks from you where it hides everything. 0: at the end of what is drawn, which is the render distance, or",
-					"netherFarTerrain below with Distant Horizons where that is farther."
-			).defineInRange("netherEnd", 0, 0, 1024);
+					"Blocks from you where it hides everything (128 = 8 chunks), or the render distance where that is nearer.",
+					"0: always at the render distance."
+			).defineInRange("netherEnd", 128, 0, 1024);
 			colors = b.comment(
 					"Fog color per biome, \"biome=RRGGBB\", in any dimension and through Immersive Portals. A biome not listed keeps",
 					"its own. Empty: every biome keeps its own. Takes effect at once."
@@ -185,21 +184,18 @@ public final class CompatConfig {
 					"minecraft:nether_wastes=5A0C08", "minecraft:basalt_deltas=000000", "minecraft:crimson_forest=C9552F",
 					"minecraft:warped_forest=0C4F54", "minecraft:soul_sand_valley=4B3826"),
 					com.SaintAlfonzo.creativecompat.fog.FogRules::isColor);
-			netherFarTerrain = b.comment(
-					"Distant Horizons: chunks of distant terrain drawn in the Nether while nether above is on. Read when you enter",
-					"the Nether."
-			).defineInRange("netherFarTerrain", 12, 1, 4096);
-			netherFarTerrainFog = b.comment(
-					"Distant Horizons: fog on that distant terrain, at the distances and in the color above. Off: distant terrain",
-					"has no fog, so past the render distance it stands out against the fogged ground. Read when you enter the Nether."
-			).define("netherFarTerrainFog", true);
+			endFarTerrain = b.comment(
+					"Distant Horizons: chunks of distant terrain drawn in the End, instead of the player's own distance. Fog in",
+					"the End's color closes at that edge. 0: Distant Horizons' own settings. Read when you enter the End."
+			).defineInRange("endFarTerrain", 96, 0, 512);
 			b.pop(); // fog
 		}
 	}
 
-	/** Distant Horizons on a dedicated server ({@code compat.DhServerGeneration}). */
+	/** Distant Horizons on a dedicated server ({@code compat.DhServerGeneration}, {@code compat.DhStoredTerrain}). */
 	public static final class DistantHorizons {
 		public final ForgeConfigSpec.BooleanValue serverGeneration;
+		public final ForgeConfigSpec.ConfigValue<List<? extends String>> sendStoredTerrain;
 
 		private DistantHorizons(ForgeConfigSpec.Builder b) {
 			b.comment("Distant Horizons.").push("distant_horizons");
@@ -208,6 +204,13 @@ public final class CompatConfig {
 					"generatorPlan off on the server and for the players on it; DistantHorizons.toml keeps its value, which",
 					"singleplayer uses. Set true before /dh pregen. Read at server start."
 			).define("serverGeneration", true);
+			sendStoredTerrain = b.comment(
+					"Dedicated servers only, while serverGeneration is false: dimensions whose stored distant terrain is sent to",
+					"players, from /dh pregen or from players who were there. \"dimension=chunks\": up to that far from 0, 0;",
+					"\"dimension\" alone: within the bounds of DistantHorizons.toml. Nothing is generated: what is not stored stays",
+					"empty. A dimension not listed sends nothing. Read at server start."
+			).defineListAllowEmpty(List.of("sendStoredTerrain"), () -> List.of("minecraft:the_end=96"),
+					com.SaintAlfonzo.creativecompat.compat.StoredTerrainRules::isArea);
 			b.pop();
 		}
 	}

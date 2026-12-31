@@ -115,9 +115,30 @@ feature_writeup/briefs/worldgen_locate.md "locate #3").
    dh pregen status
    ```
 
-   Nether and End: only with a Creative Worldgen jar whose DH clip is limited to the Overworld (it is from 2026-11-02).
-4. Put `max-tick-time` back, set `continueOnRestart` and `serverGeneration` back to false. Players receive the pregenerated terrain only with
-   Creative Compat's `sendStoredTerrain` patch (plan_server_world.md 1.1, `performance-and-server #74`): the jar on the server must have it. Set
+   The End, whose far view players get (`creative-compat-publish #69`), around its center island and a little past the 96 chunks that are sent. First
+   Chunky while `serverGeneration` is still false: it makes the real chunks, End cities included, which Distant Horizons' own generator leaves
+   out. Then, after the restart with `serverGeneration = true`, Distant Horizons fills in what Chunky's run did not store. About 40,000 chunks each:
+
+   ```
+   chunky world minecraft:the_end
+   chunky center 0 0
+   chunky shape square
+   chunky radius 1600
+   chunky start
+   ```
+
+   ```
+   dh pregen start minecraft:the_end 0 0 100
+   dh pregen status
+   ```
+
+   The Nether needs none: Distant Horizons is off there. Pregenerate the End only with a Creative Worldgen jar whose DH clip is limited to the
+   Overworld (it is from 2026-11-02).
+4. Put `max-tick-time` back, set `continueOnRestart` and `serverGeneration` back to false. Restart: this also gives back the memory the run took.
+   With `serverGeneration = false`, players get the stored terrain of the dimensions in `[distant_horizons] sendStoredTerrain`
+   (`config/creativecompat-common.toml`); the pack lists the End only (`minecraft:the_end=96`). The log says so at the start: "Distant Horizons
+   sends its stored terrain in [minecraft:the_end]". The Overworld is the open part of `performance-and-server #74`
+   ([plan_server_world.md](../feature_writeup/plan_server_world.md) 1.1): it is not sent until it is listed too. For it, set
    `generationCenterChunkX`, `generationCenterChunkZ` and `generationMaxChunkRadius` (625 for a 10,000 block border) in the server's
-   `config/DistantHorizons.toml`. Restart, run the section 3 checks.
-5. Record the DH pregen wall time and the size of the DH data folder in feature_writeup/locate.md 3.7.
+   `config/DistantHorizons.toml`; they do not touch the End. Run the section 3 checks.
+5. Record the DH pregen wall time and the size of the DH data folder in feature_writeup/locate.md 3.7, per dimension.

@@ -46,25 +46,28 @@ public final class FogRules {
 	}
 
 	/**
-	 * The fog of the Nether: from {@code start} it thickens up to the end of what is drawn (the render distance or, where
-	 * it reaches farther, distant terrain; 0 = none), or up to {@code end} if that is nearer and not 0. At least the last
-	 * quarter fades, so a short render distance does not end in a wall.
+	 * The fog of the Nether: from {@code start} it thickens up to {@code end}, or up to the render distance if that is
+	 * nearer or {@code end} is 0. At least the last quarter fades, so a short render distance does not end in a wall.
 	 */
-	public static Span span(float start, int end, float renderDistance, float farTerrain) {
-		float full = Math.max(renderDistance, farTerrain);
-		if (end > 0) full = Math.min(full, end);
+	public static Span span(float start, int end, float renderDistance) {
+		float full = end > 0 ? Math.min(renderDistance, end) : renderDistance;
 		return new Span(Math.min(start, full * 0.75F), full);
 	}
 
 	/**
+	 * The End's distant terrain ({@code compat.DhDimensionView}): fog starts at this share of its distance and is full at
+	 * its edge. Of 96 chunks that is about 1000 blocks, where the outer islands begin as seen from the center island.
+	 */
+	public static final float END_START = 0.65F;
+
+	/**
 	 * Distant Horizons' "exponential squared" fog with these two values stays within 1% of the game's own curve (a
-	 * smoothstep from start to end, in vanilla's and Rubidium's terrain shaders); its linear fog is up to 10% off, which
-	 * shows as a step at the render distance.
+	 * smoothstep from start to end, in vanilla's and Rubidium's terrain shaders); its linear fog is up to 10% off.
 	 */
 	public static final float FAR_DENSITY = 1.54F;
 	public static final float FAR_THICKNESS = 1.14F;
 
-	/** How much fog the game's shaders put on near terrain at a distance, 0 to 1. */
+	/** How much fog the game's shaders put on terrain at a distance, 0 to 1. */
 	public static float near(Span span, float distance) {
 		float x = Math.min(Math.max((distance - span.start()) / (span.end() - span.start()), 0), 1);
 		return x * x * (3 - 2 * x);

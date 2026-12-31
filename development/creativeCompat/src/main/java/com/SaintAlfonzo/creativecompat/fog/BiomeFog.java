@@ -33,8 +33,8 @@ import qouteall.imm_ptl.core.render.context_management.PortalRendering;
  * <p>Distance: after everything else in {@code FogRenderer#setupFog} ({@code mixin.NetherFogMixin}), because Distant
  * Horizons switches vanilla's terrain fog off there ({@code enableVanillaFog = false}). Fluids, Blindness, Darkness and
  * a boss's fog stay, and so does the fog through a portal ({@code portals.PortalFog}). Its start is a value per biome,
- * blended as vanilla blends the fog color, and read once a tick: near and distant terrain ({@code compat.DhDimensionView})
- * take the same {@link #span}.
+ * blended as vanilla blends the fog color, and read once a tick. Distant Horizons draws nothing in the Nether
+ * ({@code mixin.DhIgnoredDimensionMixin}), so this is all the fog there is.
  */
 public final class BiomeFog {
 
@@ -80,15 +80,13 @@ public final class BiomeFog {
 	/** The Nether's fog where the camera is. */
 	public static FogRules.Span span() {
 		Minecraft mc = Minecraft.getInstance();
-		boolean farTerrain = ModList.get().isLoaded("distanthorizons") && com.SaintAlfonzo.creativecompat.compat.DhDimensionView.drawsFarTerrain();
 		if (mc.level == null) {
 			start = CompatConfig.FOG.netherStart.get();
 		} else if (startTick != mc.gui.getGuiTicks()) {
 			startTick = mc.gui.getGuiTicks();
 			start = start(mc.level, mc.gameRenderer.getMainCamera().getPosition());
 		}
-		return FogRules.span(start, CompatConfig.FOG.netherEnd.get(), mc.options.getEffectiveRenderDistance() * 16.0F,
-				farTerrain ? CompatConfig.FOG.netherFarTerrain.get() * 16.0F : 0);
+		return FogRules.span(start, CompatConfig.FOG.netherEnd.get(), mc.options.getEffectiveRenderDistance() * 16.0F);
 	}
 
 	/** The start distances of the biomes around a place, weighted as {@code FogRenderer#setupColor} weights their colors. */

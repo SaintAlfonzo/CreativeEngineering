@@ -611,6 +611,11 @@
 	#generatorPlan off on the server and for the players on it; DistantHorizons.toml keeps its value, which
 	#singleplayer uses. Set true before /dh pregen. Read at server start.
 	serverGeneration = false
+	#Dedicated servers only, while serverGeneration is false: dimensions whose stored distant terrain is sent to
+	#players, from /dh pregen or from players who were there. "dimension=chunks": up to that far from 0, 0;
+	#"dimension" alone: within the bounds of DistantHorizons.toml. Nothing is generated: what is not stored stays
+	#empty. A dimension not listed sends nothing. Read at server start.
+	sendStoredTerrain = ["minecraft:the_end=96"]
 
 #The key that shares the item under the mouse, or the mob looked at, in chat (Shift + T by default).
 [share]
@@ -673,8 +678,8 @@
 
 #Fog (client only). What a Nether portal shows has its own distances, [immersive_portals.fog.nether].
 [fog]
-	#Fog in the Nether at the distances below. It shows with Distant Horizons too, whose enableVanillaFog = false
-	#hides the game's fog. Off: the game's own fog, or none with Distant Horizons. Takes effect at once.
+	#Fog in the Nether at the distances below, with Distant Horizons too, which draws no distant terrain there.
+	#Off: the game's own fog. Takes effect at once.
 	nether = true
 	#Blocks from you where the Nether's fog starts (96 = 6 chunks). From there it thickens up to netherEnd. With a short
 	#render distance it starts at three quarters of the way there at the latest.
@@ -682,20 +687,17 @@
 	netherStart = 96
 	#The same for single biomes, "biome=blocks" (64 = 4 chunks); it changes smoothly where two biomes meet.
 	netherStartBiomes = ["minecraft:basalt_deltas=64", "minecraft:soul_sand_valley=64"]
-	#Blocks from you where it hides everything. 0: at the end of what is drawn, which is the render distance, or
-	#netherFarTerrain below with Distant Horizons where that is farther.
+	#Blocks from you where it hides everything (128 = 8 chunks), or the render distance where that is nearer.
+	#0: always at the render distance.
 	#Range: 0 ~ 1024
-	netherEnd = 0
+	netherEnd = 128
 	#Fog color per biome, "biome=RRGGBB", in any dimension and through Immersive Portals. A biome not listed keeps
 	#its own. Empty: every biome keeps its own. Takes effect at once.
 	colors = ["minecraft:nether_wastes=5A0C08", "minecraft:basalt_deltas=000000", "minecraft:crimson_forest=C9552F", "minecraft:warped_forest=0C4F54", "minecraft:soul_sand_valley=4B3826"]
-	#Distant Horizons: chunks of distant terrain drawn in the Nether while nether above is on. Read when you enter
-	#the Nether.
-	#Range: 1 ~ 4096
-	netherFarTerrain = 12
-	#Distant Horizons: fog on that distant terrain, at the distances and in the color above. Off: distant terrain
-	#has no fog, so past the render distance it stands out against the fogged ground. Read when you enter the Nether.
-	netherFarTerrainFog = true
+	#Distant Horizons: chunks of distant terrain drawn in the End, instead of the player's own distance. Fog in
+	#the End's color closes at that edge. 0: Distant Horizons' own settings. Read when you enter the End.
+	#Range: 0 ~ 512
+	endFarTerrain = 96
 
 #Display names (client only).
 [names]

@@ -5,6 +5,7 @@ import com.SaintAlfonzo.creativecompat.storage.ShareTagContentsTest;
 import com.SaintAlfonzo.creativecompat.client.title.TitlePanoramaTest;
 import com.SaintAlfonzo.creativecompat.compat.FuelTooltipTest;
 import com.SaintAlfonzo.creativecompat.compat.GoggleRulesTest;
+import com.SaintAlfonzo.creativecompat.compat.StoredTerrainRulesTest;
 import com.SaintAlfonzo.creativecompat.compat.WaystoneBreakingTest;
 import com.SaintAlfonzo.creativecompat.compat.jei.ModShortcutsTest;
 import com.SaintAlfonzo.creativecompat.corpse.CorpseHitTest;
@@ -23,6 +24,7 @@ public final class CompatRulesTest {
 		SharedConstants.tryDetectVersion();
 		Bootstrap.bootStrap();
 		FogRulesTest.run();
+		StoredTerrainRulesTest.run();
 		ModShortcutsTest.run();
 		FuelTooltipTest.run();
 		GoggleRulesTest.run();

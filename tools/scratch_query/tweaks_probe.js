@@ -20,7 +20,6 @@
 //   /zct tries DIM X Z R N FEATURE LABEL [mixed|pure]   (mixed: chunks of river and land, pure: river only) N runs of the placement rules of a placed feature (not the plant) from the chunks
 //                                   within R chunks of block X Z: "tries LABEL river=N passed=N per_1000=N", chunks whose middle is a river
 //   /zct vista NAME                 moves NAME, a spectator, to the loaded spot within 24 blocks with the longest free view
-//   /zct farfog on|off              [fog] netherFarTerrainFog in memory (read when the Nether is entered)
 //   /zct cmds NAME CMD ...          which commands NAME may use
 (() => {
 	const $TStr = Java.loadClass('com.mojang.brigadier.arguments.StringArgumentType')
@@ -349,7 +348,6 @@
 			}
 			case 'tries': tries(server, a); return
 			case 'vista': vista(player(server, a[1])); return
-			case 'farfog': Java.loadClass('com.SaintAlfonzo.creativecompat.CompatConfig').FOG.netherFarTerrainFog.set(a[1] == 'on'); out('farfog ' + a[1]); return
 			case 'cmds': {
 				var source = player(server, a[1]).createCommandSourceStack(), root = server.getCommands().getDispatcher().getRoot()
 				out('cmds ' + a[1] + ' level2=' + source.hasPermission(2) + ' ' + a.slice(2).map(x => x + '=' + (root.getChild(x) != null && root.getChild(x).canUse(source) ? 'yes' : 'no')).join(' ') + ' .')

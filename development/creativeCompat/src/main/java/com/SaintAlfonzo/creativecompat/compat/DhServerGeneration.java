@@ -15,7 +15,8 @@ import net.minecraftforge.event.server.ServerAboutToStartEvent;
  * Distant Horizons 3.4 dropped {@code enableServerGeneration}: one {@code generatorPlan} in DistantHorizons.toml now
  * covers singleplayer and dedicated servers, and a server sends its plan to the players on it. With
  * {@code [distant_horizons] serverGeneration = false} the plan is DISABLED on a dedicated server through a DH API
- * override, which is never written to the file. feature_writeup/perf.md 21.
+ * override, which is never written to the file. feature_writeup/perf.md 21. What the server has stored is still sent where
+ * {@link DhStoredTerrain} says so.
  */
 public final class DhServerGeneration {
 
@@ -39,6 +40,7 @@ public final class DhServerGeneration {
 	private static void disable(IDhApiConfig configs) {
 		if (configs.worldGenerator().GeneratorPlan().setValue(EDhApiGeneratorPlan.DISABLED)) {
 			CreativeCompat.LOGGER.info("[creativecompat] Distant Horizons generation is off on this server ([distant_horizons] serverGeneration)");
+			DhStoredTerrain.start(CompatConfig.DISTANT_HORIZONS.sendStoredTerrain.get());
 		} else {
 			CreativeCompat.LOGGER.warn("[creativecompat] Distant Horizons refused to turn its server generation off");
 		}

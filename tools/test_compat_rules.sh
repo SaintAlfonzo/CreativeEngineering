@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # SPDX-License-Identifier: GPL-3.0-only
 # Offline checks of small rules in Creative Compat, against development/creativeCompat/build/classes (run
-# ./gradlew :creativeCompat:compileJava --offline first). tools/compat_rules_test: Nether fog, JEI mod shortcuts, the
+# ./gradlew :creativeCompat:compileJava --offline first). tools/compat_rules_test: Nether fog, stored distant terrain, JEI mod shortcuts, the
 # "Smelts N items" line, hits on empty corpses, the line after a death in the End, tools that break waystones,
 # WTHIT lines that need goggles, the title panorama's pick, record and pictures, the packet tag of items with contents.
 # No game needed.

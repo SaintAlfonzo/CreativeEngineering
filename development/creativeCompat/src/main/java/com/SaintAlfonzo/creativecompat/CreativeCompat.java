@@ -79,14 +79,15 @@ public class CreativeCompat {
 
 		// Known harmless log lines repeated by the hundred thousand (compat/LogSpamFilter, perf.md 19)
 		com.SaintAlfonzo.creativecompat.compat.LogSpamFilter.install();
-		// Distant Horizons per dimension (compat/DhDimensions): no Nether generation is mixin.DhNoGenerationMixin;
-		// the Nether's LOD radius and far fog are API overrides set on the client.
+		// Distant Horizons per dimension (compat/DhDimensions): none in the Nether is mixin.DhIgnoredDimensionMixin and
+		// mixin.DhNoGenerationMixin; the End's distance and far fog are API overrides set on the client.
 		if (FMLEnvironment.dist == Dist.CLIENT && ModList.get().isLoaded("distanthorizons")) {
 			MinecraftForge.EVENT_BUS.register(com.SaintAlfonzo.creativecompat.compat.DhDimensionView.class);
 		}
-		// A dedicated server's own generation switch ([distant_horizons] serverGeneration)
+		// A dedicated server's own generation switch ([distant_horizons] serverGeneration) and its stored terrain (sendStoredTerrain)
 		if (FMLEnvironment.dist == Dist.DEDICATED_SERVER && ModList.get().isLoaded("distanthorizons")) {
 			MinecraftForge.EVENT_BUS.addListener(com.SaintAlfonzo.creativecompat.compat.DhServerGeneration::onServerAboutToStart);
+			MinecraftForge.EVENT_BUS.addListener(com.SaintAlfonzo.creativecompat.compat.DhStoredTerrain::onServerTick);
 		}
 
 		// Moved from Creative Common in the wave 2 carve (plan_wave2_publish.md): the Quark glass shard drops
