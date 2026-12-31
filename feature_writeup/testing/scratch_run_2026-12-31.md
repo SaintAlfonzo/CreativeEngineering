@@ -121,12 +121,23 @@ Reruns of the same day (`a_rerun`, `k_rerun`, `f_rerun`; Creative Delight reinst
 | TP-17 | PASS | Twice stopped under 1.5 GB of free memory (client 5 GB, server 4, then 3). Third time: marker, chronomark and twister open, the looks pass; the metronome was uncharged (opens nothing by design) and the workstation stood one block nearer than the row read. `p_rerun`, both corrected: every screen opens, the looks pass |
 | FGD-42, FGD-43 | PASS | 12,996 chunks of a normal world; counts in the [decisions doc](../plan_1.4.0_leftovers_2_decisions.md), L2-D1 |
 | FTW-01 | PASS | Failed first: 1 glow berry and 1 glow berry pip in one of three caves: a cave vine under a washed-out piece breaks one tick later. Fixed in Creative Worldgen (`FirstTickWater.onSchedule`), installed 09:20. `w_rerun` in a new world: no plant item but 2 jungle saplings (leaves) |
+| CMP-116, CMP-118 | PASS | Boot E1: Chunky 4,225 chunks in 84 s, Distant Horizons 4,096 in 11 s (mostly empty space); End files 31 MB, database 0.7 to 3.5 MB |
+| CMP-119 | PASS | Nothing past 12 chunks. Two earlier runs do not count: in the first the client had no server entry, in the second it logged in at the edge, which the row did not allow for (now it does) |
+| CMP-120, CMP-121, CMP-122 | PASS | 41 of 41 sections within 24 chunks, none past them; the rest of the area without a new login; ten trips; the server's files unchanged. Two faults first, below |
+| CMP-123 | LOOK (owner) | Agent's reading: the towers at 12, 16, 20 and 23 chunks fade into the purple in all four directions, no edge or hole |
 
 **Product FAIL, fixed (HTD-53).** `CanServingsTooltip.line`
 (`development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/food/CanServingsTooltip.java:52`) builds the level as
 `potion.potency.<amplifier>`; vanilla names only 0 to 5, and the Cave Skewer gives Hunger with amplifier 7
 (`development/creativeDelight/src/main/resources/kubejs_startup/hostiledelight/hostile_items.js:51`). Proposed fix: add
 `potion.potency.6` to `potion.potency.9` (`VII` to `X`) to an English lang file of ours.
+
+**Rig fault, fixed (CMP-119 to CMP-121).** The test client joins with `--server`, which leaves no server entry; Distant Horizons takes that
+session for a replay and ignores every message of the server. `CaptureDriver.setServerEntry` sets one at the join.
+
+**Product FAIL, fixed (CMP-120).** 33 of 41 sections came: Distant Horizons 3.4.1 takes a point 8 chunks southeast for the middle of an area
+(`DhChunkPos.centerBlockPos`), so 96 chunks around 0, 0 were about -88 to 103. `DhStoredTerrain.centerChunk` names the chunk that puts the
+middle at 0, 0 (24 -> -28 to 27, 96 -> -100 to 99, on the real classes). Installed 2026-12-31 10:47.
 
 Batch fixes (default 11), expected behavior unchanged unless said:
 
