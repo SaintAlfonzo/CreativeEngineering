@@ -13,7 +13,7 @@
 	"same_kind_gap": {"ruins": 400, "remote": 500, "boats": 900, "pillager_settlements": 500, "surface_dungeons": 500},
 	"depth": {"minecraft:monument": [400, 9999], "philipsruins:ocean_fortress": [400, 9999]},
 	"regions": {
-		"wild_biomes": ["jagged_peaks", "frozen_peaks", "stony_peaks", "stony_spires", "windswept_spires", "haze_mountain", "glacial_chasm", "frozen_cliffs", "snowy_slopes", "ice_spikes", "volcanic_peaks", "volcanic_crater", "scarlet_mountains", "emerald_peaks", "basalt_cliffs", "skylands_spring", "skylands_summer", "skylands_autumn", "skylands_winter", "dark_forest", "warped_mesa", "jungle_mountains", "desert_canyon", "bryce_canyon", "amethyst_canyon", "desert_spires", "caldera", "white_cliffs", "granite_cliffs", "rocky_mountains", "painted_mountains", "snowy_badlands", "rocky_jungle", "yellowstone", "mangrove_swamp", "ice_marsh", "gravel_desert", "amethyst_rainforest", "moonlight_grove", "moonlight_valley", "lavender_forest", "lavender_valley", "sakura_grove", "sakura_valley", "mushroom_fields", "mirage_isles"],
+		"wild_biomes": ["jagged_peaks", "frozen_peaks", "stony_peaks", "stony_spires", "windswept_spires", "haze_mountain", "glacial_chasm", "frozen_cliffs", "snowy_slopes", "ice_spikes", "volcanic_peaks", "volcanic_crater", "scarlet_mountains", "emerald_peaks", "basalt_cliffs", "skylands_spring", "skylands_summer", "skylands_autumn", "skylands_winter", "dark_forest", "warped_mesa", "jungle_mountains", "desert_canyon", "bryce_canyon", "amethyst_canyon", "desert_spires", "caldera", "white_cliffs", "granite_cliffs", "rocky_mountains", "painted_mountains", "snowy_badlands", "rocky_jungle", "yellowstone", "swamp", "orchid_swamp", "mangrove_swamp", "ice_marsh", "gravel_desert", "amethyst_rainforest", "moonlight_grove", "moonlight_valley", "lavender_forest", "lavender_valley", "sakura_grove", "sakura_valley", "mushroom_fields", "mirage_isles"],
 		"wild_bands": [0],
 		"gray": 0.78,
 "wild_height_by_band": [140, 156, 156, 160, 155],
@@ -24,13 +24,15 @@
 		"own": {"swamp": {"biomes": ["swamp"], "least_km2": 0.4, "most": 4, "km2": [0.35, 0.7]}, "mushroom": {"biomes": ["mushroom_fields"], "least_km2": 0.3, "most": 3, "km2": [0.2, 0.4]}},
 		"settled": {
 			"start": {"junction": 1.0, "mouth": 0.95, "lake": 0.85, "group": 0.8, "river": 0.45, "coast": 0.6}, "group": 0.12,
-			"rise": 9, "ahead": 60, "climb": 6, "lift": 25, "closed": 0.5, "river": 45, "shore": 1.4, "hole_bump": 9, "pin_cells": 3,
+			"rise": 9, "ahead": 60, "climb": 6, "lift": 25, "closed": 0.5, "river": 45, "shore": 1.4, "pin_cells": 3,
+			"holes": {"bump": 9, "bump_wider": 40, "lake": 60, "pond": 90},
+			"founding": {"river": 100, "shore": 140, "coast": 180, "edge": 40, "middle": 100, "least_share": 0.18, "widest": 3, "speck_km2": 0.01},
 			"sizes": {
 				"large": {"km2": [3.0, 6.0], "least": 2.0, "reach": 3000, "ease": 0.6, "bend": 1600, "apart": 1000},
 				"moderate": {"km2": [0.9, 2.2], "least": 0.5, "reach": 2800, "ease": 0.9, "bend": 1100, "apart": 550},
 				"small": {"km2": [0.25, 0.7], "least": 0.12, "reach": 1400, "ease": 1, "bend": 700, "apart": 400}},
 			"large": 4, "large_per_band": 2, "large_by_band": [0, 0.9, 1.0, 0.95, 0.4],
-			"moderate_per_100_km2": [0, 1.6, 6, 3.5, 1.5], "small_per_100_km2": [5, 10, 9, 4, 4], "new_land": 0.3},
+			"moderate_per_100_km2": [0, 1.6, 6, 3.5, 1.5], "small_per_100_km2": [5, 10, 9, 4, 4], "new_land": 0.3, "new_type": 0.4},
 		"apart": 1100,
 		"landmass_km2": 14,
 		"chance": 0.12,

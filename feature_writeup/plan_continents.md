@@ -137,6 +137,9 @@ Rows: `biomes #34` to `#36`. Open decisions: [plan_continents_decisions.md](plan
 | CNT-126 | "wilderness needs to cover entire mountain ranges and high/fast changes in altitude. wilderness can leave small holes where flat/even patches are. steep coasts should be wilderness, shallow coasts are valid for settled and eventually placed outlines, any thing above the snowline is wilderness, basalt biomes are wilderness, give me a new wilderness map" | On the map: "looking good", "not too aggressive". Rules and values in section 2.28 | 2026-12-31 | chat 2026-12-31 |
 | CNT-127 | "settled land should be pulled in now. pull the edges in a bit by making changes in elevation more costly. allow more holes in settled to account for small obstacles/forks/island and water etc. lakes should all be wilderness up to their shore. settled marks should center around a river intersection/cluster/lakes or spread out from a coast, with increasing cost for distance and terrain change. the largest possible settled areas get extra cost benefits to grow larger than others would. smaller settled areas can be made as well. few large settlements exist, with usually in the tempreate/warm/cold, sometimes in the deserts/hot, and never in the frozen. more smaller settlements exist, with many moderate/small sized in the temperate, fewer moderate sized in warm, fewer smaller sized in frozen and deserts, and fewer moderate + many small sized in cold. geneate me a new region map" | Section 2.30 | 2026-12-31 | chat 2026-12-31 |
 | CNT-128 | "carve some non-wilderness out of the default wilderness frozen where land is flat and bonus if near mountain ranges" | Section 2.28, wilderness table; replaces the part of STP-36 that made all frozen land wilderness | 2026-12-31 | chat 2026-12-31 |
+| CNT-129 | "regenerate the region map, designate temperate, desert, red desert, terracotta, dry, wet, cold, frozen, swamp, mushroom, settled region, founded region inherits type from settled" | Section 2.30, types | 2026-12-31 | chat 2026-12-31 |
+| CNT-130 | "build swamps as wilderness, widen the holes left by elivation obstacles, widen a hole around ponds and lakes" | Sections 2.28 (biome list) and 2.30 (holes) | 2026-12-31 | chat 2026-12-31 |
+| CNT-131 | "start drawing the 'founding' area, which is a tigher corridoor around rivers, surrounding lakes and ponds, and spreading accross the length of coasts. this should look weblike, and will be the places a settlement or meta structure can attempt to start placing" | Section 2.30, founding area (the start area of STP-38) | 2026-12-31 | chat 2026-12-31 |
 
 ## 1. What makes the continents
 
@@ -888,14 +891,14 @@ Flat means one color per kind: no shading by height, no lighter or darker varian
 - **Sections:** `--at` and `--size` enlarge a part of the saved layers. `--step` works out its ground anew from the pack's noises, and joins it to the saved heights. Biome borders, rivers and climate lines stay those of the saved layers.
 - `--step` runs `detail.py` in the noise programs' folder, whose path is in `tools/.world_map/source.txt`.
 - **Worlds:** seeds 34 to 36 are the approved ones of 2.27 (`seed_preview/layers/`); they are drawn when no seed is given, 39 and 45 as soon as they have layers. `--trial` takes the layers of the structure maps, which hold the larger mushroom islands (STP-D15) and seeds 47 to 49.
-- [Settled areas from close up](seed_preview/map_settled_35.png): `35 --at -1000 11000 --size 5600 --show +wilderness +settled +contours --hatch 'settled=/,#ffe228'`. The map of all three seeds is drawn by `python3 tools/structure_map.py regions 34 35 36`.
+- [Settled areas from close up](seed_preview/map_settled_35.png): `35 --at -1000 11000 --size 5600 --show +wilderness +settled +contours --hatch 'settled=/,#ffe228' 'founding=x,#ffe228'`. The map of all three seeds is drawn by `python3 tools/structure_map.py regions 34 35 36`.
 - Wilderness and settled regions come from `tools/structure_map.py`; the values are in [structure_map_rules.json](seed_preview/structure_map_rules.json), `regions.wild`.
 
-Wilderness (CNT-126 to CNT-128), worked out on the 20-block cells of the layers. The shares overlap.
+Wilderness (CNT-126 to CNT-128, CNT-130), worked out on the 20-block cells of the layers. The shares overlap.
 
 | Rule | Value | Share of the land, seeds 34, 35, 36 (%) |
 |---|---|---:|
-| Listed biomes (STP-31, STP-36) and frozen land that is not open | | 35, 38, 36 |
+| Listed biomes (STP-31, STP-36), swamps (CNT-130) and frozen land that is not open | | 36, 40, 38 |
 | Mountain ranges | From the ridge down to 30 % of the height between foot and crest, at most 900 blocks out | 42, 44, 48 |
 | Fast change of height | 30 blocks or more within 100 blocks | 23, 26, 28 |
 | Steep coasts | Land 26 blocks or more above the sea at the shore, and a fast change of height; other coasts stay open | 7, 9, 10 |
@@ -903,7 +906,7 @@ Wilderness (CNT-126 to CNT-128), worked out on the 20-block cells of the layers.
 | Basalt biomes | Always | 1, 1, 1 |
 | Flat patches left open inside it | 0.05 km2 or more, 13 blocks or less of change within 100 blocks | 2, 1, 1 |
 | Frozen land left open (share of the frozen land) | 85 % flat ground (14 blocks or less within 100) in the 220 blocks around; down to 55 % near a mountain range, fading out over 2,000 blocks; pieces of 0.3 km2 or more | 13, 33, 26 |
-| **All wilderness** | | **60, 63, 67** |
+| **All wilderness** | | **60, 65, 69** |
 
 Every lake is wilderness up to its shore. Small islands are wilderness up to their coast. Settled areas: 2.30.
 
@@ -931,25 +934,42 @@ Seeds 34 to 36, 41 and 44 to 46 had no band that small, their lines are the same
 
 [Seeds 39 to 46](seed_preview/quick_seeds_39_46.png) show the new climate bands. Their skylands come from a first, weaker version of the rule.
 
-### 2.30 Settled areas (CNT-127)
+### 2.30 Settled and founding areas (CNT-127, CNT-129 to CNT-131)
 
-![Wilderness and settled areas of seeds 34 to 36](seed_preview/structure_regions_34_36.png)
+![Wilderness, settled and founding areas of seeds 34 to 36](seed_preview/structure_regions_34_36.png)
 
 `settle()` in `tools/structure_map.py`, on 20-block cells; values in [structure_map_rules.json](seed_preview/structure_map_rules.json), `regions.settled`. The land of the swamp and mushroom villages is chosen before, by its own search (STP-70).
 
 - **Start:** at water. A river junction counts most (1.0), then a river mouth (0.95), a lake (0.85), a group of rivers (up to 0.8), a shallow coast (0.6) and a single river (0.45). No start in a swamp.
 - **Growth:** the cheapest ground first, until the cost or the size of the area is used up. Distance costs more the farther it is from the start. Slopes cost with the square of their height change and from 60 blocks ahead, so the edge stays off the foot of a hill. Climbing, height above or below the start, wooded land and river crossings cost too. Shallow coasts are cheap.
-- **Holes:** bumps of 9 blocks or more between neighboring cells, river forks, broad water. Lakes and wilderness stay out in any case.
+- **Holes:** bumps of 9 blocks or more between neighboring cells and 40 blocks around them, 60 blocks around a lake, 90 blocks around the middle of a pond, river forks, broad water. Wilderness stays out in any case.
 - **Large areas** are placed first, where the land carries most, and grow at 60 % of the cost. At most 4 per world and 2 per climate band; hot land counts 0.4 in the choice, frozen land 0.
-- **Distance to the next area:** 1,000 blocks for a large one, 550 moderate, 400 small. A landmass of 14 km2 or more without a settled area is preferred.
+- **Distance to the next area:** 1,000 blocks for a large one, 550 moderate, 400 small. A landmass of 14 km2 or more without a settled area is preferred, and so is a type the world does not have yet.
 
 | Seeds 34, 35, 36 | Frozen | Cold | Temperate | Warm | Hot |
 |---|---|---|---|---|---|
-| Large, 2.0 to 5.5 km2 | 0, 0, 0 | 1, 0, 2 | 2, 1, 1 | 1, 2, 0 | 0, 1, 0 |
-| Moderate, 0.6 to 1.5 km2 | 0, 0, 0 | 1, 1, 1 | 4, 4, 3 | 2, 3, 2 | 1, 1, 1 |
-| Small, 0.1 to 0.5 km2 | 2, 2, 2 | 8, 6, 9 | 7, 5, 5 | 2, 3, 2 | 3, 2, 2 |
+| Large, 2.1 to 5.4 km2 | 0, 0, 0 | 0, 0, 2 | 2, 0, 1 | 1, 2, 0 | 1, 1, 0 |
+| Moderate, 0.5 to 1.5 km2 | 0, 0, 0 | 1, 1, 1 | 4, 4, 3 | 2, 3, 2 | 1, 1, 1 |
+| Small, 0.1 to 0.5 km2 | 2, 2, 2 | 8, 6, 9 | 7, 5, 5 | 2, 2, 2 | 3, 2, 2 |
 
-Settled land in all, swamp and mushroom villages included: 9, 10 and 8 % of the land.
+Settled land in all, swamp and mushroom villages included: 9, 9 and 7 % of the land.
+
+**Type** (`types()`): one per settled area. Swamp and mushroom areas come from their own search. Areas in the frozen and the cold band are frozen and cold. Every other area takes the type that most of its land has: forest and plains temperate, sand desert, red sand red desert, terracotta terracotta, savanna dry, jungle wet.
+
+| Type | Areas, seeds 34, 35, 36 | km2 |
+|---|---:|---:|
+| Temperate | 13, 9, 9 | 13.3, 4.2, 5.9 |
+| Desert | 2, 3, 2 | 4.8, 4.1, 1.5 |
+| Red desert | 1, 0, 0 | 0.2, 0, 0 |
+| Terracotta | 2, 1, 1 | 0.7, 0.2, 0.2 |
+| Dry | 2, 4, 2 | 2.6, 9.1, 1.5 |
+| Wet | 3, 3, 2 | 1.6, 1.1, 0.4 |
+| Cold | 9, 7, 12 | 2.6, 1.8, 8.4 |
+| Frozen | 2, 2, 2 | 0.4, 0.8, 0.6 |
+| Swamp | 2, 4, 2 | 0.8, 1.4, 1.0 |
+| Mushroom | 3, 3, 3 | 0.9, 0.8, 0.7 |
+
+**Founding area** (`founding()`): where a settlement or a meta structure may start. It lies inside the settled area and has its type. It is the land within 100 blocks of a river, 140 blocks of the hole around a lake or pond, and 180 blocks of the coast. It keeps 40 blocks off the edge of the settled area, except at the water. Where that gives less than 18 % of an area, its strips get wider, up to three times. Swamp and mushroom areas below 18 % use their middle instead, and so does any other area that stays below about 5 %. It covers 28, 26 and 27 % of the settled land.
 
 ## 3. Changing it
 
@@ -1147,3 +1167,4 @@ Land and sea of an 80,000 x 80,000 map take 0.15 seconds outside the game, so st
 - 2026-12-31: CNT-120 to CNT-125: small climate bands take a piece of the next continent, skylands away from spawn, seeds 39 and 45 pinned for previews (2.29); map tool: darker gray, lines only on kept land, climate lines on request, hatching (2.28). No open questions.
 - 2026-12-31: CNT-126: wilderness over whole mountain ranges, steep land and steep coasts, land above the snow line and basalt, with flat patches left open (2.28). No open questions.
 - 2026-12-31: CNT-127, CNT-128: settled areas from river junctions, lakes and coasts, in three sizes by climate band, with holes (2.30); lakes wilderness up to the shore, flat frozen land open (2.28). No open questions.
+- 2026-12-31: CNT-129 to CNT-131: swamps wilderness, wider holes, ten types of settled areas, founding area along rivers, lakes, ponds and coasts (2.28, 2.30). No open questions.

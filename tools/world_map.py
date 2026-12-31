@@ -16,7 +16,7 @@ Overlays: relief contours peaks coast mountains rivers lakes ponds climate sky w
 for biome work and drawn only when asked for (+climate). --show takes
 names (exactly these), or +name and -name (added to and taken from the usual ones); "none" shows no overlay.
 Names for --void and --keep: a kind (map_kinds.csv; in the simple look: what has that color), a family, family/subgroup or biome (biome_groups.csv), "sea", "land".
---hatch NAME=PATTERN[,color][,gap][,width] draws lines over an area; NAME as for --void, or "wilderness", "settled", "sea".
+--hatch NAME=PATTERN[,color][,gap][,width] draws lines over an area; NAME as for --void, or "wilderness", "settled", "founding", "sea".
 Patterns: / \\ - | hatching, x + cross hatching, . dots, // \\\\ xx ++ twice as close: --hatch wilderness=x 'swamp=/,#ffffff'
 With --void or --keep, ranges, water, climate and height lines are drawn only on the land that keeps its color.
 Every overlay is a transparent picture of its own in tools/.world_map/ and is drawn again only when something it depends
@@ -67,7 +67,8 @@ STROKES = {'/': (45,), '\\': (-45,), '-': (0,), '|': (90,), 'x': (45, -45), '+':
 
 def hatch(w, spec, o):                           # lines over an area: NAME=PATTERN[,color][,gap in pixels][,line width]
 	name, _, q = spec.partition('='); q = (q or '/').split(','); f = w.f; u = w.unit; color = next((rgb(v) for v in q[1:] if v[:1] == '#'), (24, 24, 28)); n = [float(v) for v in q[1:] if v[:1] != '#']; gap = (n[0] if n else 11 * u) / (2 if len(q[0]) > 1 else 1); wd = n[1] if len(n) > 1 else 1.3 * u
-	if name in ('wilderness', 'settled'): a = regions(w.no, w.trial); m = f.fit(blur(a[name == 'settled'], 1), a[2] if name == 'settled' else CELL)
+	if name == 'founding': regions(w.no, w.trial); m = f.fit(blur(np.load(CACHE / f'regions_{w.no}{"t" * w.trial}.npz')['found'], 1))
+	elif name in ('wilderness', 'settled'): a = regions(w.no, w.trial); m = f.fit(blur(a[name == 'settled'], 1), a[2] if name == 'settled' else CELL)
 	elif name == 'sea': m = 1 - w.land()
 	else: m = f.fit(blur(voided(w, o['style'], [name], [])[0] & ~w.sea, 1)) * (w.land() > .5)
 	m = np.clip((m - .5) * max(2., 40 / f.bpp) + .5, 0, 1); z, x = np.mgrid[:f.h, :f.w].astype(np.float32); s = np.zeros((f.h, f.w), np.float32)
@@ -227,7 +228,7 @@ def regions(no, trial):                                 # wilderness and settled
 		if str(z['key']) == key: return z['wild'], z['town'], int(z['cell'])
 	sys.path.insert(0, str(ROOT / 'tools')); import structure_map as M
 	with tempfile.TemporaryDirectory() as d: (Path(d) / 'structures_src').mkdir(); (Path(d) / 'structures_src/layers').symlink_to(layers(no, trial).parent); M.SEED = Path(d); W = M.world(no)
-	np.savez_compressed(f, key=key, wild=W['fine_wild'], town=W['fine_town'] > 0, own=W['fine_own'], cell=CELL); return W['fine_wild'], W['fine_town'] > 0, CELL
+	np.savez_compressed(f, key=key, wild=W['fine_wild'], town=W['fine_town'] > 0, own=W['fine_own'], found=W['found'], kind=np.array([0] + [list(M.TYPES).index(W['type'][n]) + 1 if n in W['type'] else 0 for n in range(1, W['fine_town'].max() + 1)], np.uint8)[W['fine_town']], cell=CELL); return W['fine_wild'], W['fine_town'] > 0, CELL
 
 def outline(w, m, cell, color):                  # line around an area, white on its inner side
 	a = w.f.fit(blur(m, 1), cell); near = (a > .03) & (a < .97); u = w.unit; gy, gx = np.gradient(a); d = (a - .5) / np.maximum(np.hypot(gy, gx), 1e-5); return ink([(np.clip(1.6 * u + .5 - abs(d - 2.2 * u), 0, 1) * near * .9, (255, 255, 255)), (np.clip(1.15 * u + .5 - abs(d), 0, 1) * near, color)], w.f)
