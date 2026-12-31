@@ -830,7 +830,7 @@ Share, area and patches of every biome: [biome_survey_34_36_round9.csv](seed_pre
 
 ![Rough look at seeds 39 to 46](seed_preview/quick_seeds_39_46.png)
 
-Made with `quick.py`: the rules of round nine on coarse ground (one point per 50 blocks), without rivers, about ten minutes for eight seeds. Cold and frozen are all the low land of those bands. The temperate sea is painted lukewarm, the frozen one cold. Shores take the color of the land behind them.
+Made with `quick.py`: the rules of round nine on coarse ground (one point per 50 blocks), without rivers, about ten minutes for eight seeds. Cold and frozen are all the low land of those bands. The temperate sea is painted lukewarm, the frozen one cold. Shores take the color of the land behind them. Flower (also the jungle ones, 4 to 7 % of the land) and volcanic biomes (with basalt cliffs and yellowstone, 2 to 3 %) have their own colors (owner, 2026-12-31); special is what remains: rare islands and skylands.
 
 | Seed | Land (%) | Frozen, cold, temperate, warm, hot (% of land) |
 |---|---:|---|

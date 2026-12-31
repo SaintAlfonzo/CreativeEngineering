@@ -1,7 +1,7 @@
 # SPDX-License-Identifier: GPL-3.0-only
-from pangea import *; import pickle      # rough look at many seeds: ground at one point per 50 blocks, no rivers; flat colors for 14 kinds of land and sea: python3 quick.py work 39 ... | python3 quick.py draw out.png 39 ...
+from pangea import *; import pickle      # rough look at many seeds: ground at one point per 50 blocks, no rivers; flat colors for 16 kinds of land and sea: python3 quick.py work 39 ... | python3 quick.py draw out.png 39 ...
 OUT=lambda s: f'{D}quick_{s}.npz'; Q50=STEP//FS
-KIND=dict(warm_ocean=('Warm ocean',(84,205,215)),lukewarm_ocean=('Lukewarm ocean',(58,128,205)),cold_ocean=('Cold ocean',(38,62,132)),desert=('Desert',(242,216,128)),mesa=('Mesa',(205,88,42)),jungle=('Jungle',(48,178,28)),savanna=('Savanna',(178,160,52)),forest=('Forest',(24,98,44)),plains=('Plains',(164,216,104)),swamp=('Swamp',(98,70,44)),mountain=('Mountain',(124,124,128)),cold=('Cold',(240,243,248)),frozen=('Frozen',(148,212,250)),special=('Special',(232,44,196)))
+KIND=dict(warm_ocean=('Warm ocean',(84,205,215)),lukewarm_ocean=('Lukewarm ocean',(58,128,205)),cold_ocean=('Cold ocean',(38,62,132)),desert=('Desert',(242,216,128)),mesa=('Mesa',(205,88,42)),jungle=('Jungle',(48,178,28)),savanna=('Savanna',(178,160,52)),forest=('Forest',(24,98,44)),plains=('Plains',(164,216,104)),swamp=('Swamp',(98,70,44)),mountain=('Mountain',(124,124,128)),cold=('Cold',(240,243,248)),frozen=('Frozen',(148,212,250)),flower=('Flower',(255,128,200)),volcanic=('Volcanic',(112,8,24)),special=('Special',(136,40,214)))
 def work(no):
 	s=seed_of(no); t=time.time(); T=[]; say=lambda v: T.append('%s %.0f'%(v,time.time()-t)); n=WB//STEP; f=f'{D}q7_{s}.npz'
 	with Pool(3) as Q_:
@@ -18,10 +18,10 @@ def kinds():                                   # biome number -> kind; None: tak
 	from famcol import colors; FC=colors(); R={}
 	for k,n in enumerate(LY.NB):
 		if n not in FC: continue
-		f=FC[n][0]; R[k]={'Sand':'desert','Red sand':'desert','Terracotta':'mesa','Savanna':'savanna','Jungle':'jungle','Forest':'forest','Clearing':'forest','Plains':'plains','Swamp':'swamp','Rock':'mountain','Snowy':'cold','Ice':'cold','Coast':None}.get(f,'special')
+		f=FC[n][0]; R[k]={'Sand':'desert','Red sand':'desert','Terracotta':'mesa','Savanna':'savanna','Jungle':'jungle','Forest':'forest','Clearing':'forest','Plains':'plains','Swamp':'swamp','Rock':'mountain','Snowy':'cold','Ice':'cold','Coast':None,'Flower':'flower','Volcanic':'volcanic'}.get(f,'special')
 		if n in ('frozen_peaks','snowy_slopes','frozen_cliffs'): R[k]='mountain'
 		if n=='gravel_desert': R[k]='plains'
-		if n.startswith('amethyst'): R[k]='special'
+		if n.startswith('amethyst'): R[k]='flower'
 	return R
 def panel(no):
 	z=np.load(OUT(seed_of(no))); land,Z,bio=z['land'],z['zone'],z['bio'].copy(); K_=list(KIND); R=kinds(); T=np.full(256,255,np.uint8)
@@ -39,7 +39,7 @@ if __name__=='__main__':
 	if sys.argv[1]=='work':
 		for no in NO: print(*work(no),flush=True)
 		sys.exit()
-	PW,PH,G=460,1150,34; F_=lambda n,b=False: ImageFont.truetype('DejaVuSans-Bold.ttf' if b else 'DejaVuSans.ttf',n); O=Image.new('RGB',(G+len(NO)*(PW+G),190+PH+70),(250,250,248)); d=ImageDraw.Draw(O); d.text((G,18),f'Rough look at seeds {NO[0]} to {NO[-1]}',font=F_(44,True),fill=(24,24,28)); d.text((G,74),'Border 16,000 x 40,000 blocks, north at the top. No rivers, coarse ground. Cold and frozen: all low land of those bands. Special: flower, volcanic and rare island biomes, skylands.',font=F_(24),fill=(92,92,98)); X=G
+	PW,PH,G=460,1150,34; F_=lambda n,b=False: ImageFont.truetype('DejaVuSans-Bold.ttf' if b else 'DejaVuSans.ttf',n); O=Image.new('RGB',(G+len(NO)*(PW+G),190+PH+70),(250,250,248)); d=ImageDraw.Draw(O); d.text((G,18),f'Rough look at seeds {NO[0]} to {NO[-1]}',font=F_(44,True),fill=(24,24,28)); d.text((G,74),'Border 16,000 x 40,000 blocks, north at the top. No rivers, coarse ground. Cold and frozen: all low land of those bands. Flower: also the jungle ones. Special: rare islands and skylands.',font=F_(24),fill=(92,92,98)); X=G
 	for n,c in KIND.values(): d.rectangle((X,120,X+34,146),fill=c,outline=(90,90,95)); d.text((X+42,119),n,font=F_(23),fill=(24,24,28)); X+=70+d.textlength(n,font=F_(23))
 	for k,no in enumerate(NO):
 		no,a,sh,l,nb,bands=panel(no); x=G+k*(PW+G); d.text((x,158),f'Seed {no}',font=F_(28,True),fill=(24,24,28)); d.text((x+150,163),f'{l:.0f} % land',font=F_(22),fill=(92,92,98)); O.paste(Image.fromarray(a).resize((PW,PH),Image.NEAREST),(x,196)); d.rectangle((x,196,x+PW-1,196+PH-1),outline=(24,24,28)); d.text((x,204+PH),' '.join(f'{v:.0f}' for v in bands)+' % by band',font=F_(20),fill=(92,92,98)); print(no,'land %.0f, biomes %d, bands %s'%(l,nb,bands.round().astype(int).tolist()),{n:round(float(v),1) for n,v in zip(KIND,sh) if v})
