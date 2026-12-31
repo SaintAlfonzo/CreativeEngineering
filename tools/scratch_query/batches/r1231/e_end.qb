@@ -1,0 +1,181 @@
+# SPDX-License-Identifier: GPL-3.0-only
+# Run r1231, plan_1.4.0_leftovers_2.md step 7: the End's stored terrain (step 3, ruling M9), server half, WITH Distant Horizons. end.sh runs
+# it: section 1 with a new superflat overworld and the normal End, sections 1 and 2 on the same world, the pairs of e_pair.qb between and
+# after them. No probe: the /reload that brings one in drops Chunky's commands. Section 2 is the shipped 96 chunks and runs last of the
+# whole run. The numbers stay in the server's r1231_end.json. No row has run.
+
+@@section 1
+@@title 1.4.0 leftovers 2, step 3: End pregenerated to 32 chunks, small run
+@@family server/worldgen/features
+@@feature creative_compat
+@@phase server
+@@date 2026-12-31
+@@reviewed 2026-12-31
+@@prep DH=1 level-seed=8675309 difficulty=peaceful spawn-monsters=false spawn-animals=false spawn-npcs=false generate-structures=true view-distance=8 max-tick-time=-1
+@@prep toml creativecompat-common.toml distant_horizons serverGeneration false
+@@prep toml creativecompat-common.toml distant_horizons sendStoredTerrain ["minecraft:the_end=24"]
+@@jars creativecompat creativecommon creativeworldgen creativedevtools
+@@sources feature_writeup/plan_1.4.0_leftovers_2.md deploy/RUNBOOK.md
+@@code development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/compat development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/mixin
+
+## CMP-116 | Dedicated server with Distant Horizons starts without a mixin error, its generation off, and says that it sends the End
+@group A, fresh world
+@commands the boot log
+@pass both lines of Creative Compat are there; no failed Creative Compat mixin, no missing Distant Horizons class
+@fails CompatMixinPlugin, DhServerGeneration, DhStoredTerrain.start
+@odds DhServerPlayerStateMixin is first loaded with a player: the pairs (CMP-119 on) cover it
+@from creative-compat-publish #69; feature_writeup/plan_1.4.0_leftovers_2.md ruling M9; deploy/RUNBOOK.md section 7
+> say CMP116 boot log read
+sleep 1
+bootexpect \[creativecompat\] Distant Horizons generation is off on this server
+bootexpect \[creativecompat\] Distant Horizons sends its stored terrain in \[minecraft:the_end\]
+bootreject (?i)(mixin apply .*creativecompat.*failed|creativecompat\.mixins\.json:\w+.*(failed|error|could not)|NoClassDefFoundError: com/seibel|ClassNotFoundException: com\.seibel)
+
+## CMP-118 | The End made to 32 chunks: Chunky, then Distant Horizons, each timed; files, database and heap before and after
+@group A, fresh world
+@commands four white towers 12, 16, 20 and 23 chunks out on each side (the End is empty there, so they show the fog), 25 chunks of the overworld by Chunky (stored terrain that must not be sent), then runbook 7 steps 2 and 3 with radius 512 and 32: `chunky` with serverGeneration off, a restart with it on, `dh pregen`
+@pass both jobs end; the End database holds sections past 12 chunks, the overworld one too. Numbers are kept and printed: seconds and chunks a second of each job, MB of the End folder and its database, live heap after a full collection
+@fails a pregeneration that never ends: Distant Horizons 3.4.1 itself, or the Overworld-only clip of Creative Worldgen
+@odds without a player the server unloads the End between jobs. Heap: compare small_restart with small, both of one boot
+@from creative-compat-publish #69; feature_writeup/plan_1.4.0_leftovers_2.md ruling M9; deploy/RUNBOOK.md section 7
+> gamerule doMobSpawning false
+> execute in minecraft:the_end run forceload add 192 -64 207 -49
+> execute in minecraft:the_end run forceload add -208 64 -193 79
+> execute in minecraft:the_end run forceload add -64 -208 -49 -193
+> execute in minecraft:the_end run forceload add 64 192 79 207
+> execute in minecraft:the_end run forceload add 256 -16 271 -1
+> execute in minecraft:the_end run forceload add -272 16 -257 31
+> execute in minecraft:the_end run forceload add -16 -272 -1 -257
+> execute in minecraft:the_end run forceload add 16 256 31 271
+> execute in minecraft:the_end run forceload add 320 32 335 47
+> execute in minecraft:the_end run forceload add -336 -32 -321 -17
+> execute in minecraft:the_end run forceload add 32 -336 47 -321
+> execute in minecraft:the_end run forceload add -32 320 -17 335
+> execute in minecraft:the_end run forceload add 368 64 383 79
+> execute in minecraft:the_end run forceload add -384 -64 -369 -49
+> execute in minecraft:the_end run forceload add 64 -384 79 -369
+> execute in minecraft:the_end run forceload add -64 368 -49 383
+sleep 15
+> execute in minecraft:the_end run fill 194 50 -62 205 110 -51 minecraft:white_concrete
+> execute in minecraft:the_end run fill -206 50 66 -195 110 77 minecraft:white_concrete
+> execute in minecraft:the_end run fill -62 50 -206 -51 110 -195 minecraft:white_concrete
+> execute in minecraft:the_end run fill 66 50 194 77 110 205 minecraft:white_concrete
+> execute in minecraft:the_end run fill 258 50 -14 269 110 -3 minecraft:white_concrete
+> execute in minecraft:the_end run fill -270 50 18 -259 110 29 minecraft:white_concrete
+> execute in minecraft:the_end run fill -14 50 -270 -3 110 -259 minecraft:white_concrete
+> execute in minecraft:the_end run fill 18 50 258 29 110 269 minecraft:white_concrete
+> execute in minecraft:the_end run fill 322 50 34 333 110 45 minecraft:white_concrete
+> execute in minecraft:the_end run fill -334 50 -30 -323 110 -19 minecraft:white_concrete
+> execute in minecraft:the_end run fill 34 50 -334 45 110 -323 minecraft:white_concrete
+> execute in minecraft:the_end run fill -30 50 322 -19 110 333 minecraft:white_concrete
+> execute in minecraft:the_end run fill 370 50 66 381 110 77 minecraft:white_concrete
+> execute in minecraft:the_end run fill -382 50 -62 -371 110 -51 minecraft:white_concrete
+> execute in minecraft:the_end run fill 66 50 -382 77 110 -371 minecraft:white_concrete
+> execute in minecraft:the_end run fill -62 50 370 -51 110 381 minecraft:white_concrete
+count Successfully filled \d+ blocks == 16
+> execute in minecraft:the_end run forceload remove all
+> chunky cancel
+> chunky world minecraft:overworld
+> chunky shape square
+> chunky center 0 0
+> chunky radius 400
+> chunky start
+waitlog Task finished for minecraft:overworld 1800
+sleep 30
+> save-all flush
+waitlog Saved the game 300
+shell python3 "$INST/tools/scratch_query/batches/r1231/r1231_end.py" size overworld --dim overworld
+> say small begin
+> save-all flush
+waitlog Saved the game 300
+shell python3 "$INST/tools/scratch_query/batches/r1231/r1231_end.py" size small_before
+shell python3 "$INST/tools/scratch_query/batches/r1231/r1231_end.py" heap small_before
+> chunky cancel
+> chunky world minecraft:the_end
+> chunky shape square
+> chunky center 0 0
+> chunky radius 512
+> chunky start
+shell python3 "$INST/tools/scratch_query/batches/r1231/r1231_end.py" wait "Task finished for minecraft:the_end" 3600
+sleep 60
+> save-all flush
+waitlog Saved the game 300
+shell python3 "$INST/tools/scratch_query/batches/r1231/r1231_end.py" took small_chunky chunky 32
+shell python3 "$INST/tools/scratch_query/batches/r1231/r1231_end.py" size small_chunky
+shell python3 "$INST/tools/scratch_query/batches/r1231/r1231_end.py" heap small_chunky
+edit python3 "$INST/tools/scratch_query/qrun.py" toml config/creativecompat-common.toml distant_horizons serverGeneration true
+restart
+> save-all flush
+waitlog Saved the game 300
+shell python3 "$INST/tools/scratch_query/batches/r1231/r1231_end.py" heap small_restart
+> dh pregen start minecraft:the_end 0 0 32
+waitlog Starting pregen 60
+shell python3 "$INST/tools/scratch_query/batches/r1231/r1231_end.py" wait "Pregen is (complete|cancelled)" 3600
+expect Pregen is complete
+> dh pregen status
+sleep 60
+> save-all flush
+waitlog Saved the game 300
+shell python3 "$INST/tools/scratch_query/batches/r1231/r1231_end.py" took small_pregen pregen 32
+shell python3 "$INST/tools/scratch_query/batches/r1231/r1231_end.py" size small
+shell python3 "$INST/tools/scratch_query/batches/r1231/r1231_end.py" heap small
+shell python3 "$INST/tools/scratch_query/batches/r1231/r1231_end.py" report --to 100
+shell python3 -c "import json; d = json.load(open('r1231_end.json')); print(d['small'], d['overworld']); assert d['small']['sections_past_12'] > 100 and d['overworld']['sections_past_12'] > 50"
+reject (?i)(---- Minecraft Crash Report|OutOfMemoryError)
+reject (Unknown (item|block|block type|entity|dimension|or incomplete command)|Incorrect argument for command|That position is not loaded|Unknown dimension)
+
+@@section 2
+@@title 1.4.0 leftovers 2, step 3: End pregenerated to 100 chunks as shipped, last of the run
+@@family server/worldgen/features
+@@feature creative_compat
+@@phase server
+@@date 2026-12-31
+@@reviewed 2026-12-31
+@@jars creativecompat creativecommon creativeworldgen creativedevtools
+@@sources feature_writeup/plan_1.4.0_leftovers_2.md deploy/RUNBOOK.md
+@@code development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/compat development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/mixin
+
+## CMP-126 | The End made to 100 chunks as the runbook says, timed; stops under 8 GB free
+@group A
+@commands as CMP-118 with radius 1600 and 100, on the same world; the free space is read every 10 s
+@pass both jobs end with 8 GB or more free; the same numbers as CMP-118, for the runbook
+@fails under 8 GB free both jobs are canceled and the row fails: a full disk, no product fault
+@odds the estimate from CMP-118 is low: the small square holds the center island and empty space, the outer islands begin past 60 chunks
+@from creative-compat-publish #69; feature_writeup/plan_1.4.0_leftovers_2.md ruling M9; deploy/RUNBOOK.md section 7
+> say full begin
+> save-all flush
+waitlog Saved the game 300
+shell python3 "$INST/tools/scratch_query/batches/r1231/r1231_end.py" size full_before
+shell python3 "$INST/tools/scratch_query/batches/r1231/r1231_end.py" heap full_before
+> chunky cancel
+> chunky world minecraft:the_end
+> chunky shape square
+> chunky center 0 0
+> chunky radius 1600
+> chunky start
+shell python3 "$INST/tools/scratch_query/batches/r1231/r1231_end.py" wait "Task finished for minecraft:the_end" 10800 --free 8
+sleep 60
+> save-all flush
+waitlog Saved the game 300
+shell python3 "$INST/tools/scratch_query/batches/r1231/r1231_end.py" took full_chunky chunky 100
+shell python3 "$INST/tools/scratch_query/batches/r1231/r1231_end.py" size full_chunky
+shell python3 "$INST/tools/scratch_query/batches/r1231/r1231_end.py" heap full_chunky
+edit python3 "$INST/tools/scratch_query/qrun.py" toml config/creativecompat-common.toml distant_horizons serverGeneration true
+restart
+> save-all flush
+waitlog Saved the game 300
+shell python3 "$INST/tools/scratch_query/batches/r1231/r1231_end.py" heap full_restart
+> dh pregen start minecraft:the_end 0 0 100
+waitlog Starting pregen 60
+shell python3 "$INST/tools/scratch_query/batches/r1231/r1231_end.py" wait "Pregen is (complete|cancelled)" 14400 --free 8
+expect Pregen is complete
+> dh pregen status
+sleep 60
+> save-all flush
+waitlog Saved the game 300
+shell python3 "$INST/tools/scratch_query/batches/r1231/r1231_end.py" took full_pregen pregen 100
+shell python3 "$INST/tools/scratch_query/batches/r1231/r1231_end.py" size full
+shell python3 "$INST/tools/scratch_query/batches/r1231/r1231_end.py" heap full
+shell python3 "$INST/tools/scratch_query/batches/r1231/r1231_end.py" report
+reject (?i)(---- Minecraft Crash Report|OutOfMemoryError)
+reject (Unknown (item|block|block type|entity|dimension|or incomplete command)|Incorrect argument for command|That position is not loaded|Unknown dimension)

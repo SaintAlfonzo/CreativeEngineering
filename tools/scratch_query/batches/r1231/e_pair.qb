@@ -1,0 +1,243 @@
+# SPDX-License-Identifier: GPL-3.0-only
+# Run r1231, plan_1.4.0_leftovers_2.md step 7: the End's stored terrain (step 3, ruling M9), one client joined to the server of e_end.qb, both
+# WITH Distant Horizons, render distance 8. One launch per section, by end.sh, which writes the server's config, empties the client's
+# store of server terrain first and starts the pair: 1 control (sendStoredTerrain empty), 2 small (24 chunks), 3 as shipped (96, after
+# section 2 of e_end.qb). The player stays where the launch before left it, so sections 2 and 3 log in inside the End. No row has run.
+
+@@section 1
+@@title 1.4.0 leftovers 2, step 3: control, a server that sends no stored terrain
+@@family client/world/worldgen
+@@feature creative_compat
+@@phase client
+@@date 2026-12-31
+@@reviewed 2026-12-31
+@@jars creativecompat creativecommon creativeworldgen creativedevtools
+@@sources feature_writeup/plan_1.4.0_leftovers_2.md deploy/RUNBOOK.md
+@@code development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/compat development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/mixin
+
+## CMP-119 | Control, sendStoredTerrain = []: in the End nothing arrives but the chunks around the player
+@group pair
+@client true
+@commands a spectator at the center, then 16 chunks west of it for two minutes; the terrain the client has stored
+@pass at most 4 stored sections farther than 12 chunks from both places; the server log names no dimension; its End files did not grow
+@fails DhStoredTerrain.areas not empty; Distant Horizons itself sending
+@odds sections past 12 chunks here make CMP-120 worthless: another way brings them
+@from creative-compat-publish #69; feature_writeup/plan_1.4.0_leftovers_2.md ruling M9; deploy/RUNBOOK.md section 7
+srv:bootreject sends its stored terrain in
+srv> gamerule doMobSpawning false
+srv> gamemode spectator @a
+srv> effect clear @a
+do [{"screen": "close"}, {"wait": 5}]
+srv> execute in minecraft:the_end run tp @a 0.5 125 0.5 0 5
+do {"wait": "chunks"}
+sleep 20
+srv> execute in minecraft:the_end run tp @a -255.5 125 0.5 -90 5
+do {"wait": "chunks"}
+sleep 120
+cli:shell python3 "$INST/tools/scratch_query/batches/r1231/r1231_end.py" client --at=-16,0 --at=0,0 --max 4
+srv> save-all flush
+srv:waitlog Saved the game 300
+srv:shell python3 "$INST/tools/scratch_query/batches/r1231/r1231_end.py" size control
+srv:shell python3 "$INST/tools/scratch_query/batches/r1231/r1231_end.py" same small control
+srv:reject (?i)(---- Minecraft Crash Report|OutOfMemoryError)
+cli:reject (?i)(---- Minecraft Crash Report|OutOfMemoryError|Network Protocol Error|Disconnected from server)
+srv:reject (Unknown (item|block|block type|entity|dimension|or incomplete command)|Incorrect argument for command|That position is not loaded|Unknown dimension)
+
+@@section 2
+@@title 1.4.0 leftovers 2, step 3: stored End terrain to 24 chunks
+@@family client/world/worldgen
+@@feature creative_compat
+@@phase client
+@@date 2026-12-31
+@@reviewed 2026-12-31
+@@jars creativecompat creativecommon creativeworldgen creativedevtools
+@@sources feature_writeup/plan_1.4.0_leftovers_2.md deploy/RUNBOOK.md
+@@code development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/compat development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/mixin
+
+## CMP-120 | A player who logs in inside the End gets its stored terrain to 24 chunks, once; the server generates nothing
+@group pair
+@client true
+@commands login 16 chunks west of the center; the stored terrain of the client after a minute; three minutes standing still; the server's files before and after
+@pass 90 % or more of the sections within 24 chunks of both the player and the center, none past 24 chunks; at most 3 refusals in the client log; the same chunks and sections on the server as after the pregeneration
+@fails DhServerPlayerStateMixin (told at login), DhStoredTerrain.answer, AnsweredSections (repeats)
+@odds the login message itself is before the row; `cli` lines with the config change are printed for reading
+@from creative-compat-publish #69; feature_writeup/plan_1.4.0_leftovers_2.md ruling M9; deploy/RUNBOOK.md section 7
+srv:bootexpect \[creativecompat\] Distant Horizons sends its stored terrain in \[minecraft:the_end\]
+srv:bootreject (?i)(mixin apply .*creativecompat.*failed|creativecompat\.mixins\.json:\w+.*(failed|error|could not)|NoClassDefFoundError: com/seibel|ClassNotFoundException: com\.seibel)
+cli:bootreject (?i)(mixin apply .*creativecompat.*failed|creativecompat\.mixins\.json:\w+.*(failed|error|could not)|NoClassDefFoundError: com/seibel|ClassNotFoundException: com\.seibel)
+srv> execute as @a run data get entity @s Dimension
+srv:waitlog has the following entity data: "minecraft:the_end" 30
+srv> gamerule doMobSpawning false
+srv> gamemode spectator @a
+srv> effect clear @a
+do [{"screen": "close"}, {"wait": 5}]
+do {"wait": "chunks"}
+sleep 60
+cli:shell python3 "$INST/tools/scratch_query/batches/r1231/r1231_end.py" client --at=-16,0 --reach 24 --min 0.9
+srv> say CMP120 still
+sleep 180
+cli:count (Request rejected by the server|Uncaught Gen Task Exception) <= 3
+cli:shell python3 "$INST/tools/scratch_query/batches/r1231/r1231_end.py" client --at=-16,0 --reach 24 --min 0.9
+cli:shell grep -E "Connection config has been changed" logs/latest.log | tail -4 | cut -c1-600
+srv> save-all flush
+srv:waitlog Saved the game 300
+srv:shell python3 "$INST/tools/scratch_query/batches/r1231/r1231_end.py" size still
+srv:shell python3 "$INST/tools/scratch_query/batches/r1231/r1231_end.py" same small still
+srv:reject (?i)(---- Minecraft Crash Report|OutOfMemoryError)
+cli:reject (?i)(---- Minecraft Crash Report|OutOfMemoryError|Network Protocol Error|Disconnected from server)
+srv:reject (Unknown (item|block|block type|entity|dimension|or incomplete command)|Incorrect argument for command|That position is not loaded|Unknown dimension)
+
+## CMP-121 | End to Overworld: no far terrain is asked for there; back in the End the rest arrives without a new login
+@group pair
+@client true
+@commands the center of the overworld for a minute, whose terrain the server has stored to 25 chunks; then the center of the End
+@pass at most 4 overworld sections past 12 chunks; in the End 90 % or more of the sections that were out of reach from the west side
+@fails DhStoredTerrain.onServerTick, creativecompat$tellIfMoved
+@odds needs CMP-120 in the same launch (its place is the "old" one)
+@from creative-compat-publish #69; feature_writeup/plan_1.4.0_leftovers_2.md ruling M9; deploy/RUNBOOK.md section 7
+srv> execute in minecraft:overworld run tp @a 0.5 -40 0.5 0 5
+do {"wait": "chunks"}
+sleep 60
+cli:shell python3 "$INST/tools/scratch_query/batches/r1231/r1231_end.py" client --dim overworld --at=0,0 --max 4
+srv> execute in minecraft:the_end run tp @a 0.5 125 0.5 0 5
+do {"wait": "chunks"}
+sleep 60
+cli:shell python3 "$INST/tools/scratch_query/batches/r1231/r1231_end.py" client --at=0,0 --old=-16,0 --reach 24 --min 0.9
+cli:count (Request rejected by the server|Uncaught Gen Task Exception) <= 3
+srv:reject (?i)(---- Minecraft Crash Report|OutOfMemoryError)
+cli:reject (?i)(---- Minecraft Crash Report|OutOfMemoryError|Network Protocol Error|Disconnected from server)
+srv:reject (Unknown (item|block|block type|entity|dimension|or incomplete command)|Incorrect argument for command|That position is not loaded|Unknown dimension)
+
+## CMP-122 | Ten trips between the End and the Overworld: no crash, the player is still there
+@group pair
+@client true
+@commands teleport to the overworld and back ten times, all chunks drawn each time
+@pass the server lists one player in the End; no crash report on either side; at most 10 refusals
+@fails DhDimensionView (overrides set and cleared), Distant Horizons' level unload
+@odds a disconnect by timeout on a full memory is the rig
+@from creative-compat-publish #69; feature_writeup/plan_1.4.0_leftovers_2.md ruling M9; deploy/RUNBOOK.md section 7
+repeat 10
+srv> execute in minecraft:overworld run tp @a 0.5 -40 0.5 0 5
+do {"wait": "chunks"}
+sleep 4
+srv> execute in minecraft:the_end run tp @a 0.5 125 0.5 0 5
+do {"wait": "chunks"}
+sleep 4
+end
+srv> list
+srv:waitlog There are 1 of a max 30
+srv> execute as @a run data get entity @s Dimension
+srv:waitlog has the following entity data: "minecraft:the_end" 30
+cli:count (Request rejected by the server|Uncaught Gen Task Exception) <= 10
+srv:reject (?i)(---- Minecraft Crash Report|OutOfMemoryError)
+cli:reject (?i)(---- Minecraft Crash Report|OutOfMemoryError|Network Protocol Error|Disconnected from server)
+srv:reject (Unknown (item|block|block type|entity|dimension|or incomplete command)|Incorrect argument for command|That position is not loaded|Unknown dimension)
+
+## CMP-123 | LOOK: the End from its center in four directions and from the edge, purple fog closing at 24 chunks
+@group pair
+@client true
+@commands a spectator 125 up at the center, then 18 chunks east looking out and back
+@pass LOOK: the four towers on each side fade with distance (12 chunks clear, 16 hardly, 20 half, 23 nearly gone), the fog has the End's dark purple, no hard edge, no hole between near and distant terrain. The server's files as before
+@fails DhDimensionView, FogRules.END_START (0.65), a missing tower: not stored (CMP-118)
+@odds only the center island and the towers are inside 24 chunks; the outer islands are for CMP-127
+@from creative-compat-publish #69; feature_writeup/plan_1.4.0_leftovers_2.md ruling M9; deploy/RUNBOOK.md section 7
+srv> execute in minecraft:the_end run tp @a 0.5 125 0.5 0 5
+do {"wait": "chunks"}
+sleep 20
+shot south hide=hud
+srv> execute in minecraft:the_end run tp @a 0.5 125 0.5 90 5
+do {"wait": "chunks"}
+sleep 5
+shot west hide=hud
+srv> execute in minecraft:the_end run tp @a 0.5 125 0.5 180 5
+do {"wait": "chunks"}
+sleep 5
+shot north hide=hud
+srv> execute in minecraft:the_end run tp @a 0.5 125 0.5 -90 5
+do {"wait": "chunks"}
+sleep 5
+shot east hide=hud
+srv> execute in minecraft:the_end run tp @a 288.5 125 0.5 -90 5
+do {"wait": "chunks"}
+sleep 20
+shot edge_out hide=hud
+srv> execute in minecraft:the_end run tp @a 288.5 125 0.5 90 5
+do {"wait": "chunks"}
+sleep 5
+shot edge_back hide=hud
+look south, west, north, east: towers at 12, 16, 20 and 23 chunks fade into dark purple, the nearest clear, the farthest nearly gone; no ring, no hole
+look edge_out: empty End, purple; edge_back: the center island clear, no cut
+srv> save-all flush
+srv:waitlog Saved the game 300
+srv:shell python3 "$INST/tools/scratch_query/batches/r1231/r1231_end.py" size shots
+srv:shell python3 "$INST/tools/scratch_query/batches/r1231/r1231_end.py" same small shots
+srv:reject (?i)(---- Minecraft Crash Report|OutOfMemoryError)
+cli:reject (?i)(---- Minecraft Crash Report|OutOfMemoryError|Network Protocol Error|Disconnected from server)
+srv:reject (Unknown (item|block|block type|entity|dimension|or incomplete command)|Incorrect argument for command|That position is not loaded|Unknown dimension)
+
+@@section 3
+@@title 1.4.0 leftovers 2, step 3: stored End terrain as shipped, 96 chunks, last of the run
+@@family client/world/worldgen
+@@feature creative_compat
+@@phase client
+@@date 2026-12-31
+@@reviewed 2026-12-31
+@@jars creativecompat creativecommon creativeworldgen creativedevtools
+@@sources feature_writeup/plan_1.4.0_leftovers_2.md deploy/RUNBOOK.md
+@@code development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/compat development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/mixin
+
+## CMP-127 | As shipped: a login in the End gets the stored terrain to 96 chunks; LOOK: the outer islands from the center
+@group pair
+@client true
+@commands login inside the End, the center for six minutes, then shots from the center and from 81 chunks east
+@pass 80 % or more of the sections within 96 chunks, none past them; at most 3 refusals; the server's files as after CMP-126; live heap of the server printed. LOOK: outer islands on the horizon in the four directions, fading into purple from about 62 chunks on
+@fails as CMP-120; 20 requests a second at most (generationRequestRateLimit): 2,100 sections take two minutes or more
+@odds the client holds 96 chunks of terrain with 5 GB of heap: an OutOfMemoryError here is worth a note, the players have more
+@from creative-compat-publish #69; feature_writeup/plan_1.4.0_leftovers_2.md ruling M9; deploy/RUNBOOK.md section 7
+srv:bootexpect \[creativecompat\] Distant Horizons sends its stored terrain in \[minecraft:the_end\]
+srv> execute as @a run data get entity @s Dimension
+srv:waitlog has the following entity data: "minecraft:the_end" 30
+srv> gamerule doMobSpawning false
+srv> gamemode spectator @a
+srv> effect clear @a
+do [{"screen": "close"}, {"wait": 5}]
+srv> execute in minecraft:the_end run tp @a 0.5 125 0.5 0 5
+do {"wait": "chunks"}
+sleep 360
+cli:shell python3 "$INST/tools/scratch_query/batches/r1231/r1231_end.py" client --at=0,0 --reach 96 --min 0.8
+cli:count (Request rejected by the server|Uncaught Gen Task Exception) <= 3
+srv> execute in minecraft:the_end run tp @a 0.5 125 0.5 0 5
+do {"wait": "chunks"}
+sleep 20
+shot south hide=hud
+srv> execute in minecraft:the_end run tp @a 0.5 125 0.5 90 5
+do {"wait": "chunks"}
+sleep 5
+shot west hide=hud
+srv> execute in minecraft:the_end run tp @a 0.5 125 0.5 180 5
+do {"wait": "chunks"}
+sleep 5
+shot north hide=hud
+srv> execute in minecraft:the_end run tp @a 0.5 125 0.5 -90 5
+do {"wait": "chunks"}
+sleep 5
+shot east hide=hud
+srv> execute in minecraft:the_end run tp @a 1300.5 125 0.5 -90 5
+do {"wait": "chunks"}
+sleep 20
+shot edge_out hide=hud
+srv> execute in minecraft:the_end run tp @a 1300.5 125 0.5 90 5
+do {"wait": "chunks"}
+sleep 5
+shot edge_back hide=hud
+look south, west, north, east: outer islands on the horizon, clear below about 62 chunks, then fading into dark purple, gone at 96; no hard edge, no missing squares
+look edge_out: fog closes over the end of the stored terrain; edge_back: the ring of islands and the empty space toward the center
+srv:shell python3 "$INST/tools/scratch_query/batches/r1231/r1231_end.py" heap full_player
+srv> save-all flush
+srv:waitlog Saved the game 300
+srv:shell python3 "$INST/tools/scratch_query/batches/r1231/r1231_end.py" size full_player
+srv:shell python3 "$INST/tools/scratch_query/batches/r1231/r1231_end.py" same full full_player
+srv:shell python3 "$INST/tools/scratch_query/batches/r1231/r1231_end.py" report
+srv:reject (?i)(---- Minecraft Crash Report|OutOfMemoryError)
+cli:reject (?i)(---- Minecraft Crash Report|OutOfMemoryError|Network Protocol Error|Disconnected from server)
+srv:reject (Unknown (item|block|block type|entity|dimension|or incomplete command)|Incorrect argument for command|That position is not loaded|Unknown dimension)

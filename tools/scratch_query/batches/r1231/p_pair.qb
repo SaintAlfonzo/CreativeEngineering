@@ -1,0 +1,496 @@
+# SPDX-License-Identifier: GPL-3.0-only
+# Run r1231, plan_1.4.0_leftovers_2.md step 7: one client joined to its own dedicated server (qrun.py pair), superflat (group A). srv> is the
+# server console, do is the client. One client and a server bot are enough for TP-17: the arm pose is drawn by the client for any other
+# player who holds the projector, and every packet goes from the server to the one client. Section 2 needs the creative menu, which the pack switches off:
+# this launch alone takes `--config config/creativecommon-common.toml:creative_menu:disabled=false`. No row has run.
+
+@@section 1
+@@title Tempad backport: client-only classes and server packets on a dedicated server
+@@family client/world/gameplay
+@@feature immersive_portals
+@@phase client
+@@date 2026-12-31
+@@reviewed 2026-12-31
+@@jars backportedtempad creativedevtools
+@@sources feature_writeup/immersive_portals.md
+@@code development/backportedTempad/src/main/java/earth/terrarium/tempad
+
+## TP-17 | Tempad on a dedicated server: marker, chronomark, metronome and time twister open their screens on the client, the workstation places, a bot holds the projector
+@group pair
+@client true
+@commands the blocks set by the server, each aimed at (target read) and clicked by the client; the workstation placed by the client; the twister used in the air; a server bot beside them with the projector in hand
+@pass each screen opens; the workstation stands; no exception that names Tempad on either side; LOOK: the blocks are drawn, the bot holds the projector with its own arm pose
+@fails client/ClientPacketHandler (packets OpenTimedoorMarker, OpenChronomark, OpenTimeTwister), RudimentaryTempadItem.initializeClient (a client class loaded by the server)
+@odds a target read that names grass or air is the aim (rig), not the product
+@from SQ-TP-17 of scratch_run_2026-11-07.md, not run there for want of a joined client; SQ-TP-17 of r1201d (batch faults: a boot reject that matched another mod's class, an aim at the floor beside the block)
+sleep 5
+do [{"screen": "close"}, {"wait": 5}]
+do {"wait": "jei"}
+srv> op @a
+srv> gamerule doMobSpawning false
+srv> gamerule doDaylightCycle false
+srv> time set noon
+srv> weather clear
+srv> forceload add -16 368 31 399
+sleep 2
+srv> fill -2 -60 374 12 -56 384 minecraft:air
+srv> gamemode creative @a
+srv> effect clear @a
+srv> clear @a
+srv> tp @a 4 -60 376 0 20
+srv> setblock 2 -60 380 tempad:timedoor_projector
+srv> setblock 4 -60 380 tempad:timedoor_marker
+srv> setblock 6 -60 380 tempad:chronomark
+srv> setblock 8 -60 380 tempad:metronome
+srv> pbot spawn tp17b 10.5 -60 378.5 minecraft:overworld creative
+sleep 8
+srv> clear tp17b
+srv> pbot pickup tp17b off
+srv> item replace entity tp17b weapon.mainhand with tempad:timedoor_projector
+srv> pbot lookat tp17b 5.5 -58.4 374.5
+do {"wait": "chunks"}
+do [{"look": {"from": "4.5 -58.38 378.5", "at": "4.5 -59.95 380.5"}}, {"wait": 10}]
+do {"target": true, "expect": "tempad:timedoor_marker"}
+do [{"use": "block"}, {"wait": 30}, {"assert_screen": "TimedoorMarkerScreen"}]
+do [{"screen": "close"}, {"wait": 10}]
+do [{"look": {"from": "6.5 -58.38 378.5", "at": "6.5 -59.95 380.5"}}, {"wait": 10}]
+do {"target": true, "expect": "tempad:chronomark"}
+do [{"use": "block"}, {"wait": 30}, {"assert_screen": "ChronomarkScreen"}]
+do [{"screen": "close"}, {"wait": 10}]
+do [{"look": {"from": "8.5 -58.38 378.5", "at": "8.5 -59.95 380.5"}}, {"wait": 10}]
+do {"target": true, "expect": "tempad:metronome"}
+do [{"use": "block"}, {"wait": 30}, {"assert_screen": "MetronomeScreen"}]
+do [{"screen": "close"}, {"wait": 10}]
+srv> item replace entity @a[name=!tp17b] hotbar.0 with tempad:workstation
+srv> item replace entity @a[name=!tp17b] hotbar.1 with tempad:time_twister
+sleep 1
+do [{"slot": 0}, {"look": {"from": "0.5 -58.38 377.5", "at": "0.5 -61.0 379.5"}}, {"wait": 10}, {"held": true, "expect": "main tempad:workstation"}]
+do [{"use": "block"}, {"wait": 20}]
+srv> execute if entity @a if block 0 -60 379 tempad:workstation run say TP17 workstation stands
+do [{"slot": 1}, {"look": {"from": "0.5 -58.38 377.5", "yaw": 0, "pitch": -60}}, {"wait": 10}, {"held": true, "expect": "main tempad:time_twister"}]
+do [{"use": "item"}, {"wait": 30}, {"assert_screen": "TimeTwisterScreen"}]
+do [{"screen": "close"}, {"wait": 10}]
+srv:expect TP17 workstation stands
+do {"macro": "clean_shot"}
+do [{"look": {"from": "5.5 -57.4 374.5", "at": "5.5 -60 380.5"}}, {"wait": 20}]
+shot blocks hide=hud,hand
+do [{"look": {"from": "8.5 -58.6 376.5", "at": "10.5 -59 378.5"}}, {"wait": 20}]
+shot bot_arm hide=hud,hand
+do {"macro": "clean_shot_end"}
+srv> pbot remove tp17b
+srv> fill -2 -60 374 12 -56 384 minecraft:air
+srv> forceload remove -16 368 31 399
+srv:bootreject (?i)(NoClassDefFoundError|ClassNotFoundException|invalid dist).*(earth[./]terrarium[./]tempad|\btempad:)
+srv:reject (?i)exception.*tempad
+cli:reject (?i)(exception.*tempad|Network Protocol Error)
+srv:reject (Unknown (item|block|block type|entity|or incomplete command)|Incorrect argument for command|Could not set the block|That position is not loaded|No player was found|no such bot|no such item)
+look blocks: projector, marker, chronomark, metronome and workstation are drawn, none purple and black
+look bot_arm: the bot holds the projector, its arm raised in the pose of the item, not hanging
+
+@@section 2
+@@title 1.4.0 leftovers 2, step 2: contents of quivers, Immersive Engineering items and Wardrobe backpacks in the menus
+@@family client/screens/gameplay
+@@feature creative_compat
+@@phase client
+@@date 2026-12-31
+@@reviewed 2026-12-31
+@@jars creativecompat creativecommon creativedevtools
+@@sources feature_writeup/plan_1.4.0_leftovers_2.md
+@@code development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/storage
+
+## CMP-113 | 15 filled items moved one hotbar slot in the creative menu on a dedicated server keep what they hold
+@group pair
+@client true
+@commands a quiver of each mod, 10 Immersive Engineering items and 3 Wardrobe backpacks (no tag on them) in two sets; in the creative menu each moves one hotbar slot; the server's inventory before and after, compared by `r1231_check.py contents`
+@pass the same 8 and 7 items with the same contents, none lost, none doubled, no CEContents key in any stack
+@fails ShareTagContents, CreativeSlotContentsMixin, IeItemContentsMixin, WardrobeBackpackContentsMixin. InventoryScreen instead of the menu: the launch option is missing. Fewer items at the first count: the chest did not take the data (rig)
+@odds slots 45 to 53 are the hotbar on an item tab. The upgrade in the Skyhook is not one it takes: only the storage is tested
+@from storage-and-item-loss #23; feature_writeup/plan_1.4.0_leftovers_2.md ruling M39
+@code development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/storage/ShareTagContents.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/mixin
+pace 0.3
+srv> op @a
+srv> gamerule randomTickSpeed 0
+srv> gamerule doMobSpawning false
+srv> forceload add 100000 0 100015 15
+sleep 3
+srv> fill 100000 120 0 100015 127 15 minecraft:air
+srv> fill 100000 119 0 100015 119 15 minecraft:grass_block
+srv> kill @e[type=minecraft:item]
+srv> gamemode survival @a
+srv> clear @a
+srv> tp @a 100008.5 120 4.5 0 -30
+srv> effect clear @a
+srv> effect give @a minecraft:saturation 5 20 true
+sleep 4
+do {"wait": "chunks"}
+sleep 5
+do [{"screen": "close"}, {"wait": 10}]
+do {"fly": false}
+do {"slot": 8}
+srv> setblock 100002 120 12 minecraft:air
+srv> setblock 100002 120 12 minecraft:chest{Items:[{Slot:0b,id:"supplementaries:quiver",Count:1b,ForgeCaps:{Parent:{Items:[{Slot:0,id:"minecraft:arrow",Count:64b},{Slot:2,id:"minecraft:spectral_arrow",Count:20b}]}}},{Slot:1b,id:"immersiveengineering:toolbox",Count:1b,ForgeCaps:{Parent:{Items:[{Slot:0,id:"immersiveengineering:hammer",Count:1b},{Slot:3,id:"immersiveengineering:wirecoil_copper",Count:12b},{Slot:16,id:"minecraft:iron_ingot",Count:33b}]}}},{Slot:2b,id:"immersiveengineering:revolver",Count:1b,ForgeCaps:{Parent:{Items:[{Slot:0,id:"immersiveengineering:casull",Count:1b},{Slot:1,id:"immersiveengineering:armor_piercing",Count:1b},{Slot:18,id:"immersiveengineering:toolupgrade_revolver_bayonet",Count:1b}]}}},{Slot:3b,id:"immersiveengineering:speedloader",Count:1b,ForgeCaps:{Parent:{Items:[{Slot:0,id:"immersiveengineering:casull",Count:1b},{Slot:5,id:"immersiveengineering:casull",Count:1b},{Slot:7,id:"immersiveengineering:armor_piercing",Count:1b}]}}},{Slot:4b,id:"immersiveengineering:drill",Count:1b,ForgeCaps:{Parent:{Items:[{Slot:0,id:"immersiveengineering:drillhead_steel",Count:1b},{Slot:1,id:"immersiveengineering:toolupgrade_drill_damage",Count:2b}]}}},{Slot:5b,id:"immersiveengineering:buzzsaw",Count:1b,ForgeCaps:{Parent:{Items:[{Slot:0,id:"immersiveengineering:sawblade",Count:1b},{Slot:1,id:"immersiveengineering:toolupgrade_buzzsaw_spareblades",Count:1b},{Slot:3,id:"immersiveengineering:rockcutter",Count:1b},{Slot:4,id:"immersiveengineering:grindingdisk",Count:1b}]}}},{Slot:6b,id:"immersiveengineering:chemthrower",Count:1b,ForgeCaps:{Parent:{Items:[{Slot:0,id:"immersiveengineering:toolupgrade_chemthrower_focus",Count:1b},{Slot:1,id:"immersiveengineering:toolupgrade_chemthrower_multitank",Count:1b}]}}},{Slot:7b,id:"immersiveengineering:railgun",Count:1b,ForgeCaps:{Parent:{Items:[{Slot:0,id:"immersiveengineering:toolupgrade_railgun_scope",Count:1b},{Slot:1,id:"immersiveengineering:toolupgrade_railgun_capacitors",Count:1b}]}}}]}
+srv> clear @a
+srv> item replace entity @a hotbar.0 from block 100002 120 12 container.0
+srv> item replace entity @a hotbar.1 from block 100002 120 12 container.1
+srv> item replace entity @a hotbar.2 from block 100002 120 12 container.2
+srv> item replace entity @a hotbar.3 from block 100002 120 12 container.3
+srv> item replace entity @a hotbar.4 from block 100002 120 12 container.4
+srv> item replace entity @a hotbar.5 from block 100002 120 12 container.5
+srv> item replace entity @a hotbar.6 from block 100002 120 12 container.6
+srv> item replace entity @a hotbar.7 from block 100002 120 12 container.7
+sleep 3
+srv> say CMP113A BEFORE
+srv> execute as @a run data get entity @s Inventory
+sleep 1
+srv> gamemode creative @a
+sleep 1
+do [{"screen": "inventory"}, {"wait": 20}, {"screen_info": true, "expect": "CreativeModeInventoryScreen"}]
+do [{"click_slot": 52}, {"wait": 5}, {"click_slot": 53}, {"wait": 8}]
+do [{"click_slot": 51}, {"wait": 5}, {"click_slot": 52}, {"wait": 8}]
+do [{"click_slot": 50}, {"wait": 5}, {"click_slot": 51}, {"wait": 8}]
+do [{"click_slot": 49}, {"wait": 5}, {"click_slot": 50}, {"wait": 8}]
+do [{"click_slot": 48}, {"wait": 5}, {"click_slot": 49}, {"wait": 8}]
+do [{"click_slot": 47}, {"wait": 5}, {"click_slot": 48}, {"wait": 8}]
+do [{"click_slot": 46}, {"wait": 5}, {"click_slot": 47}, {"wait": 8}]
+do [{"click_slot": 45}, {"wait": 5}, {"click_slot": 46}, {"wait": 8}]
+do [{"screen": "close"}, {"wait": 5}]
+sleep 1
+srv> say CMP113A AFTER
+srv> execute as @a run data get entity @s Inventory
+sleep 1
+srv> say CMP113A END
+sleep 1
+srv:shell python3 "$INST/tools/scratch_query/batches/r1231/r1231_check.py" contents CMP113A 8 BEFORE AFTER --holds supplementaries:quiver immersiveengineering:toolbox immersiveengineering:revolver immersiveengineering:speedloader immersiveengineering:drill immersiveengineering:buzzsaw immersiveengineering:chemthrower immersiveengineering:railgun
+srv> gamemode survival @a
+srv> setblock 100002 120 12 minecraft:air
+srv> setblock 100002 120 12 minecraft:chest{Items:[{Slot:0b,id:"immersiveengineering:powerpack",Count:1b,ForgeCaps:{Parent:{Items:[{Slot:0,id:"immersiveengineering:capacitor_lv",Count:1b},{Slot:2,id:"immersiveengineering:toolupgrade_powerpack_tesla",Count:1b}]}}},{Slot:1b,id:"immersiveengineering:shield",Count:1b,ForgeCaps:{Parent:{Items:[{Slot:0,id:"immersiveengineering:toolupgrade_shield_flash",Count:1b},{Slot:1,id:"immersiveengineering:toolupgrade_shield_magnet",Count:1b}]}}},{Slot:2b,id:"immersiveengineering:skyhook",Count:1b,ForgeCaps:{Parent:{Items:[{Slot:0,id:"immersiveengineering:toolupgrade_shield_magnet",Count:1b}]}}},{Slot:3b,id:"wardrobe:backpack",Count:1b,ForgeCaps:{Parent:{Items:[{Slot:0,id:"minecraft:diamond",Count:5b},{Slot:1,id:"minecraft:bread",Count:7b}]}}},{Slot:4b,id:"wardrobe:large_backpack",Count:1b,ForgeCaps:{Parent:{Items:[{Slot:0,id:"minecraft:emerald",Count:9b},{Slot:2,id:"minecraft:oak_log",Count:11b}]}}},{Slot:5b,id:"wardrobe:travel_backpack",Count:1b,ForgeCaps:{Parent:{Items:[{Slot:0,id:"minecraft:gold_ingot",Count:13b},{Slot:3,id:"minecraft:apple",Count:3b}]}}},{Slot:6b,id:"nock_enough_arrows:quiver",Count:1b,ForgeCaps:{Parent:{Items:[{Slot:0,id:"minecraft:arrow",Count:40b}]}}}]}
+srv> clear @a
+srv> item replace entity @a hotbar.0 from block 100002 120 12 container.0
+srv> item replace entity @a hotbar.1 from block 100002 120 12 container.1
+srv> item replace entity @a hotbar.2 from block 100002 120 12 container.2
+srv> item replace entity @a hotbar.3 from block 100002 120 12 container.3
+srv> item replace entity @a hotbar.4 from block 100002 120 12 container.4
+srv> item replace entity @a hotbar.5 from block 100002 120 12 container.5
+srv> item replace entity @a hotbar.6 from block 100002 120 12 container.6
+sleep 3
+srv> say CMP113B BEFORE
+srv> execute as @a run data get entity @s Inventory
+sleep 1
+srv> gamemode creative @a
+sleep 1
+do [{"screen": "inventory"}, {"wait": 20}, {"screen_info": true, "expect": "CreativeModeInventoryScreen"}]
+do [{"click_slot": 51}, {"wait": 5}, {"click_slot": 52}, {"wait": 8}]
+do [{"click_slot": 50}, {"wait": 5}, {"click_slot": 51}, {"wait": 8}]
+do [{"click_slot": 49}, {"wait": 5}, {"click_slot": 50}, {"wait": 8}]
+do [{"click_slot": 48}, {"wait": 5}, {"click_slot": 49}, {"wait": 8}]
+do [{"click_slot": 47}, {"wait": 5}, {"click_slot": 48}, {"wait": 8}]
+do [{"click_slot": 46}, {"wait": 5}, {"click_slot": 47}, {"wait": 8}]
+do [{"click_slot": 45}, {"wait": 5}, {"click_slot": 46}, {"wait": 8}]
+do [{"screen": "close"}, {"wait": 5}]
+sleep 1
+srv> say CMP113B AFTER
+srv> execute as @a run data get entity @s Inventory
+sleep 1
+srv> say CMP113B END
+sleep 1
+srv:shell python3 "$INST/tools/scratch_query/batches/r1231/r1231_check.py" contents CMP113B 7 BEFORE AFTER --holds immersiveengineering:powerpack immersiveengineering:shield immersiveengineering:skyhook wardrobe:backpack wardrobe:large_backpack wardrobe:travel_backpack nock_enough_arrows:quiver
+srv> gamemode survival @a
+srv:reject (?i)---- Minecraft Crash Report
+cli:reject (?i)(---- Minecraft Crash Report|Network Protocol Error)
+srv> kill @e[type=minecraft:item]
+srv> clear @a
+srv> gamemode creative @a
+srv> gamerule randomTickSpeed 3
+srv> fill 100000 119 0 100015 127 15 minecraft:air
+srv> forceload remove 100000 0 100015 15
+srv:reject (Unknown (item|block|block type|entity|or incomplete command)|Incorrect argument for command|That position is not loaded|No player was found|Failed to parse|Expected )
+
+## CMP-114 | 15 filled items copied with the middle button and dropped from the creative menu: each copy holds the same, the originals stay
+@group pair
+@client true
+@commands middle click on each, the copy put in the free slot, picked up again and dropped outside the menu; the dropped items and the inventory read on the server; the last copy is left in its slot and read there
+@pass the dropped copies are the same 8 and 7 items with the same contents, the inventory still holds the originals, and the last copy too; no CEContents key
+@fails as CMP-113; a copy without contents: the client was not sent them (getShareTag)
+@odds a creative copy of an item copies its contents, on purpose. An item picked up again by the player shows as doubled in the inventory and lost on the ground: rig, not product
+@from storage-and-item-loss #23; feature_writeup/plan_1.4.0_leftovers_2.md ruling M39
+@code development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/storage/ShareTagContents.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/mixin
+pace 0.3
+srv> op @a
+srv> gamerule randomTickSpeed 0
+srv> gamerule doMobSpawning false
+srv> forceload add 100000 0 100015 15
+sleep 3
+srv> fill 100000 120 0 100015 127 15 minecraft:air
+srv> fill 100000 119 0 100015 119 15 minecraft:grass_block
+srv> kill @e[type=minecraft:item]
+srv> gamemode survival @a
+srv> clear @a
+srv> tp @a 100008.5 120 4.5 0 -30
+srv> effect clear @a
+srv> effect give @a minecraft:saturation 5 20 true
+sleep 4
+do {"wait": "chunks"}
+sleep 5
+do [{"screen": "close"}, {"wait": 10}]
+do {"fly": false}
+do {"slot": 8}
+srv> kill @e[type=minecraft:item]
+srv> setblock 100002 120 12 minecraft:air
+srv> setblock 100002 120 12 minecraft:chest{Items:[{Slot:0b,id:"supplementaries:quiver",Count:1b,ForgeCaps:{Parent:{Items:[{Slot:0,id:"minecraft:arrow",Count:64b},{Slot:2,id:"minecraft:spectral_arrow",Count:20b}]}}},{Slot:1b,id:"immersiveengineering:toolbox",Count:1b,ForgeCaps:{Parent:{Items:[{Slot:0,id:"immersiveengineering:hammer",Count:1b},{Slot:3,id:"immersiveengineering:wirecoil_copper",Count:12b},{Slot:16,id:"minecraft:iron_ingot",Count:33b}]}}},{Slot:2b,id:"immersiveengineering:revolver",Count:1b,ForgeCaps:{Parent:{Items:[{Slot:0,id:"immersiveengineering:casull",Count:1b},{Slot:1,id:"immersiveengineering:armor_piercing",Count:1b},{Slot:18,id:"immersiveengineering:toolupgrade_revolver_bayonet",Count:1b}]}}},{Slot:3b,id:"immersiveengineering:speedloader",Count:1b,ForgeCaps:{Parent:{Items:[{Slot:0,id:"immersiveengineering:casull",Count:1b},{Slot:5,id:"immersiveengineering:casull",Count:1b},{Slot:7,id:"immersiveengineering:armor_piercing",Count:1b}]}}},{Slot:4b,id:"immersiveengineering:drill",Count:1b,ForgeCaps:{Parent:{Items:[{Slot:0,id:"immersiveengineering:drillhead_steel",Count:1b},{Slot:1,id:"immersiveengineering:toolupgrade_drill_damage",Count:2b}]}}},{Slot:5b,id:"immersiveengineering:buzzsaw",Count:1b,ForgeCaps:{Parent:{Items:[{Slot:0,id:"immersiveengineering:sawblade",Count:1b},{Slot:1,id:"immersiveengineering:toolupgrade_buzzsaw_spareblades",Count:1b},{Slot:3,id:"immersiveengineering:rockcutter",Count:1b},{Slot:4,id:"immersiveengineering:grindingdisk",Count:1b}]}}},{Slot:6b,id:"immersiveengineering:chemthrower",Count:1b,ForgeCaps:{Parent:{Items:[{Slot:0,id:"immersiveengineering:toolupgrade_chemthrower_focus",Count:1b},{Slot:1,id:"immersiveengineering:toolupgrade_chemthrower_multitank",Count:1b}]}}},{Slot:7b,id:"immersiveengineering:railgun",Count:1b,ForgeCaps:{Parent:{Items:[{Slot:0,id:"immersiveengineering:toolupgrade_railgun_scope",Count:1b},{Slot:1,id:"immersiveengineering:toolupgrade_railgun_capacitors",Count:1b}]}}}]}
+srv> clear @a
+srv> item replace entity @a hotbar.0 from block 100002 120 12 container.0
+srv> item replace entity @a hotbar.1 from block 100002 120 12 container.1
+srv> item replace entity @a hotbar.2 from block 100002 120 12 container.2
+srv> item replace entity @a hotbar.3 from block 100002 120 12 container.3
+srv> item replace entity @a hotbar.4 from block 100002 120 12 container.4
+srv> item replace entity @a hotbar.5 from block 100002 120 12 container.5
+srv> item replace entity @a hotbar.6 from block 100002 120 12 container.6
+srv> item replace entity @a hotbar.7 from block 100002 120 12 container.7
+sleep 3
+srv> say CMP114A BEFORE
+srv> execute as @a run data get entity @s Inventory
+sleep 1
+srv> gamemode creative @a
+sleep 1
+do [{"screen": "inventory"}, {"wait": 20}, {"screen_info": true, "expect": "CreativeModeInventoryScreen"}]
+do [{"click_slot": 45, "button": 2}, {"wait": 5}, {"click_slot": 53}, {"wait": 5}, {"click_slot": 53}, {"wait": 5}, {"click": {"x": 480, "y": 450}}, {"wait": 5}]
+srv> execute as @e[type=minecraft:item,tag=!cmp114] run data merge entity @s {PickupDelay:32767s,Age:-32768s,Tags:["cmp114"]}
+do [{"click_slot": 46, "button": 2}, {"wait": 5}, {"click_slot": 53}, {"wait": 5}, {"click_slot": 53}, {"wait": 5}, {"click": {"x": 480, "y": 450}}, {"wait": 5}]
+srv> execute as @e[type=minecraft:item,tag=!cmp114] run data merge entity @s {PickupDelay:32767s,Age:-32768s,Tags:["cmp114"]}
+do [{"click_slot": 47, "button": 2}, {"wait": 5}, {"click_slot": 53}, {"wait": 5}, {"click_slot": 53}, {"wait": 5}, {"click": {"x": 480, "y": 450}}, {"wait": 5}]
+srv> execute as @e[type=minecraft:item,tag=!cmp114] run data merge entity @s {PickupDelay:32767s,Age:-32768s,Tags:["cmp114"]}
+do [{"click_slot": 48, "button": 2}, {"wait": 5}, {"click_slot": 53}, {"wait": 5}, {"click_slot": 53}, {"wait": 5}, {"click": {"x": 480, "y": 450}}, {"wait": 5}]
+srv> execute as @e[type=minecraft:item,tag=!cmp114] run data merge entity @s {PickupDelay:32767s,Age:-32768s,Tags:["cmp114"]}
+do [{"click_slot": 49, "button": 2}, {"wait": 5}, {"click_slot": 53}, {"wait": 5}, {"click_slot": 53}, {"wait": 5}, {"click": {"x": 480, "y": 450}}, {"wait": 5}]
+srv> execute as @e[type=minecraft:item,tag=!cmp114] run data merge entity @s {PickupDelay:32767s,Age:-32768s,Tags:["cmp114"]}
+do [{"click_slot": 50, "button": 2}, {"wait": 5}, {"click_slot": 53}, {"wait": 5}, {"click_slot": 53}, {"wait": 5}, {"click": {"x": 480, "y": 450}}, {"wait": 5}]
+srv> execute as @e[type=minecraft:item,tag=!cmp114] run data merge entity @s {PickupDelay:32767s,Age:-32768s,Tags:["cmp114"]}
+do [{"click_slot": 51, "button": 2}, {"wait": 5}, {"click_slot": 53}, {"wait": 5}, {"click_slot": 53}, {"wait": 5}, {"click": {"x": 480, "y": 450}}, {"wait": 5}]
+srv> execute as @e[type=minecraft:item,tag=!cmp114] run data merge entity @s {PickupDelay:32767s,Age:-32768s,Tags:["cmp114"]}
+do [{"click_slot": 52, "button": 2}, {"wait": 5}, {"click_slot": 53}, {"wait": 5}, {"click_slot": 53}, {"wait": 5}, {"click": {"x": 480, "y": 450}}, {"wait": 5}]
+srv> execute as @e[type=minecraft:item,tag=!cmp114] run data merge entity @s {PickupDelay:32767s,Age:-32768s,Tags:["cmp114"]}
+srv> say CMP114A DROPPED
+srv> execute as @e[type=minecraft:item,tag=cmp114] run data get entity @s Item
+sleep 1
+srv> say CMP114A KEPT
+srv> execute as @a run data get entity @s Inventory
+sleep 1
+do [{"click_slot": 52, "button": 2}, {"wait": 5}, {"click_slot": 53}, {"wait": 10}]
+do [{"screen": "close"}, {"wait": 5}]
+sleep 1
+srv> say CMP114A COPY
+srv> execute as @a run data get entity @s Inventory[{Slot:8b}]
+srv> say CMP114A END
+sleep 1
+srv:shell python3 "$INST/tools/scratch_query/batches/r1231/r1231_check.py" contents CMP114A 8 BEFORE DROPPED KEPT --holds supplementaries:quiver immersiveengineering:toolbox immersiveengineering:revolver immersiveengineering:speedloader immersiveengineering:drill immersiveengineering:buzzsaw immersiveengineering:chemthrower immersiveengineering:railgun
+srv:expect has the following entity data: \{(?=.*Slot: 8b)(?=.*immersiveengineering:railgun)(?=.*immersiveengineering:toolupgrade_railgun_scope)
+srv> gamemode survival @a
+srv> kill @e[type=minecraft:item]
+srv> setblock 100002 120 12 minecraft:air
+srv> setblock 100002 120 12 minecraft:chest{Items:[{Slot:0b,id:"immersiveengineering:powerpack",Count:1b,ForgeCaps:{Parent:{Items:[{Slot:0,id:"immersiveengineering:capacitor_lv",Count:1b},{Slot:2,id:"immersiveengineering:toolupgrade_powerpack_tesla",Count:1b}]}}},{Slot:1b,id:"immersiveengineering:shield",Count:1b,ForgeCaps:{Parent:{Items:[{Slot:0,id:"immersiveengineering:toolupgrade_shield_flash",Count:1b},{Slot:1,id:"immersiveengineering:toolupgrade_shield_magnet",Count:1b}]}}},{Slot:2b,id:"immersiveengineering:skyhook",Count:1b,ForgeCaps:{Parent:{Items:[{Slot:0,id:"immersiveengineering:toolupgrade_shield_magnet",Count:1b}]}}},{Slot:3b,id:"wardrobe:backpack",Count:1b,ForgeCaps:{Parent:{Items:[{Slot:0,id:"minecraft:diamond",Count:5b},{Slot:1,id:"minecraft:bread",Count:7b}]}}},{Slot:4b,id:"wardrobe:large_backpack",Count:1b,ForgeCaps:{Parent:{Items:[{Slot:0,id:"minecraft:emerald",Count:9b},{Slot:2,id:"minecraft:oak_log",Count:11b}]}}},{Slot:5b,id:"wardrobe:travel_backpack",Count:1b,ForgeCaps:{Parent:{Items:[{Slot:0,id:"minecraft:gold_ingot",Count:13b},{Slot:3,id:"minecraft:apple",Count:3b}]}}},{Slot:6b,id:"nock_enough_arrows:quiver",Count:1b,ForgeCaps:{Parent:{Items:[{Slot:0,id:"minecraft:arrow",Count:40b}]}}}]}
+srv> clear @a
+srv> item replace entity @a hotbar.0 from block 100002 120 12 container.0
+srv> item replace entity @a hotbar.1 from block 100002 120 12 container.1
+srv> item replace entity @a hotbar.2 from block 100002 120 12 container.2
+srv> item replace entity @a hotbar.3 from block 100002 120 12 container.3
+srv> item replace entity @a hotbar.4 from block 100002 120 12 container.4
+srv> item replace entity @a hotbar.5 from block 100002 120 12 container.5
+srv> item replace entity @a hotbar.6 from block 100002 120 12 container.6
+sleep 3
+srv> say CMP114B BEFORE
+srv> execute as @a run data get entity @s Inventory
+sleep 1
+srv> gamemode creative @a
+sleep 1
+do [{"screen": "inventory"}, {"wait": 20}, {"screen_info": true, "expect": "CreativeModeInventoryScreen"}]
+do [{"click_slot": 45, "button": 2}, {"wait": 5}, {"click_slot": 53}, {"wait": 5}, {"click_slot": 53}, {"wait": 5}, {"click": {"x": 480, "y": 450}}, {"wait": 5}]
+srv> execute as @e[type=minecraft:item,tag=!cmp114] run data merge entity @s {PickupDelay:32767s,Age:-32768s,Tags:["cmp114"]}
+do [{"click_slot": 46, "button": 2}, {"wait": 5}, {"click_slot": 53}, {"wait": 5}, {"click_slot": 53}, {"wait": 5}, {"click": {"x": 480, "y": 450}}, {"wait": 5}]
+srv> execute as @e[type=minecraft:item,tag=!cmp114] run data merge entity @s {PickupDelay:32767s,Age:-32768s,Tags:["cmp114"]}
+do [{"click_slot": 47, "button": 2}, {"wait": 5}, {"click_slot": 53}, {"wait": 5}, {"click_slot": 53}, {"wait": 5}, {"click": {"x": 480, "y": 450}}, {"wait": 5}]
+srv> execute as @e[type=minecraft:item,tag=!cmp114] run data merge entity @s {PickupDelay:32767s,Age:-32768s,Tags:["cmp114"]}
+do [{"click_slot": 48, "button": 2}, {"wait": 5}, {"click_slot": 53}, {"wait": 5}, {"click_slot": 53}, {"wait": 5}, {"click": {"x": 480, "y": 450}}, {"wait": 5}]
+srv> execute as @e[type=minecraft:item,tag=!cmp114] run data merge entity @s {PickupDelay:32767s,Age:-32768s,Tags:["cmp114"]}
+do [{"click_slot": 49, "button": 2}, {"wait": 5}, {"click_slot": 53}, {"wait": 5}, {"click_slot": 53}, {"wait": 5}, {"click": {"x": 480, "y": 450}}, {"wait": 5}]
+srv> execute as @e[type=minecraft:item,tag=!cmp114] run data merge entity @s {PickupDelay:32767s,Age:-32768s,Tags:["cmp114"]}
+do [{"click_slot": 50, "button": 2}, {"wait": 5}, {"click_slot": 53}, {"wait": 5}, {"click_slot": 53}, {"wait": 5}, {"click": {"x": 480, "y": 450}}, {"wait": 5}]
+srv> execute as @e[type=minecraft:item,tag=!cmp114] run data merge entity @s {PickupDelay:32767s,Age:-32768s,Tags:["cmp114"]}
+do [{"click_slot": 51, "button": 2}, {"wait": 5}, {"click_slot": 53}, {"wait": 5}, {"click_slot": 53}, {"wait": 5}, {"click": {"x": 480, "y": 450}}, {"wait": 5}]
+srv> execute as @e[type=minecraft:item,tag=!cmp114] run data merge entity @s {PickupDelay:32767s,Age:-32768s,Tags:["cmp114"]}
+srv> say CMP114B DROPPED
+srv> execute as @e[type=minecraft:item,tag=cmp114] run data get entity @s Item
+sleep 1
+srv> say CMP114B KEPT
+srv> execute as @a run data get entity @s Inventory
+sleep 1
+do [{"click_slot": 51, "button": 2}, {"wait": 5}, {"click_slot": 53}, {"wait": 10}]
+do [{"screen": "close"}, {"wait": 5}]
+sleep 1
+srv> say CMP114B COPY
+srv> execute as @a run data get entity @s Inventory[{Slot:8b}]
+srv> say CMP114B END
+sleep 1
+srv:shell python3 "$INST/tools/scratch_query/batches/r1231/r1231_check.py" contents CMP114B 7 BEFORE DROPPED KEPT --holds immersiveengineering:powerpack immersiveengineering:shield immersiveengineering:skyhook wardrobe:backpack wardrobe:large_backpack wardrobe:travel_backpack nock_enough_arrows:quiver
+srv:expect has the following entity data: \{(?=.*Slot: 8b)(?=.*nock_enough_arrows:quiver)(?=.*minecraft:arrow)
+srv> gamemode survival @a
+srv:reject (?i)---- Minecraft Crash Report
+cli:reject (?i)(---- Minecraft Crash Report|Network Protocol Error)
+srv> kill @e[type=minecraft:item]
+srv> clear @a
+srv> gamemode creative @a
+srv> gamerule randomTickSpeed 3
+srv> fill 100000 119 0 100015 127 15 minecraft:air
+srv> forceload remove 100000 0 100015 15
+srv:reject (Unknown (item|block|block type|entity|or incomplete command)|Incorrect argument for command|That position is not loaded|No player was found|Failed to parse|Expected )
+
+## CMP-115 | Survival: the same 15 filled items moved in the inventory, into a chest and back are unchanged and never doubled
+@group pair
+@client true
+@commands each item moved one hotbar slot in the survival inventory, all put into a chest one by one and taken back; the server's data after each step
+@pass the same 8 and 7 items with the same contents after the move, in the chest and back; the chest is empty at the end and the inventory while they are in the chest
+@fails ShareTagContents.read (contents set twice), a menu that writes a client stack back
+@odds survival menus never take a stack from the client, so a loss here is a different fault than in CMP-113
+@from storage-and-item-loss #23; feature_writeup/plan_1.4.0_leftovers_2.md ruling M39
+@code development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/storage/ShareTagContents.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/mixin
+pace 0.3
+srv> op @a
+srv> gamerule randomTickSpeed 0
+srv> gamerule doMobSpawning false
+srv> forceload add 100000 0 100015 15
+sleep 3
+srv> fill 100000 120 0 100015 127 15 minecraft:air
+srv> fill 100000 119 0 100015 119 15 minecraft:grass_block
+srv> kill @e[type=minecraft:item]
+srv> gamemode survival @a
+srv> clear @a
+srv> tp @a 100008.5 120 4.5 0 -30
+srv> effect clear @a
+srv> effect give @a minecraft:saturation 5 20 true
+sleep 4
+do {"wait": "chunks"}
+sleep 5
+do [{"screen": "close"}, {"wait": 10}]
+do {"fly": false}
+do {"slot": 8}
+srv> setblock 100008 120 7 minecraft:chest
+srv> setblock 100002 120 12 minecraft:air
+srv> setblock 100002 120 12 minecraft:chest{Items:[{Slot:0b,id:"supplementaries:quiver",Count:1b,ForgeCaps:{Parent:{Items:[{Slot:0,id:"minecraft:arrow",Count:64b},{Slot:2,id:"minecraft:spectral_arrow",Count:20b}]}}},{Slot:1b,id:"immersiveengineering:toolbox",Count:1b,ForgeCaps:{Parent:{Items:[{Slot:0,id:"immersiveengineering:hammer",Count:1b},{Slot:3,id:"immersiveengineering:wirecoil_copper",Count:12b},{Slot:16,id:"minecraft:iron_ingot",Count:33b}]}}},{Slot:2b,id:"immersiveengineering:revolver",Count:1b,ForgeCaps:{Parent:{Items:[{Slot:0,id:"immersiveengineering:casull",Count:1b},{Slot:1,id:"immersiveengineering:armor_piercing",Count:1b},{Slot:18,id:"immersiveengineering:toolupgrade_revolver_bayonet",Count:1b}]}}},{Slot:3b,id:"immersiveengineering:speedloader",Count:1b,ForgeCaps:{Parent:{Items:[{Slot:0,id:"immersiveengineering:casull",Count:1b},{Slot:5,id:"immersiveengineering:casull",Count:1b},{Slot:7,id:"immersiveengineering:armor_piercing",Count:1b}]}}},{Slot:4b,id:"immersiveengineering:drill",Count:1b,ForgeCaps:{Parent:{Items:[{Slot:0,id:"immersiveengineering:drillhead_steel",Count:1b},{Slot:1,id:"immersiveengineering:toolupgrade_drill_damage",Count:2b}]}}},{Slot:5b,id:"immersiveengineering:buzzsaw",Count:1b,ForgeCaps:{Parent:{Items:[{Slot:0,id:"immersiveengineering:sawblade",Count:1b},{Slot:1,id:"immersiveengineering:toolupgrade_buzzsaw_spareblades",Count:1b},{Slot:3,id:"immersiveengineering:rockcutter",Count:1b},{Slot:4,id:"immersiveengineering:grindingdisk",Count:1b}]}}},{Slot:6b,id:"immersiveengineering:chemthrower",Count:1b,ForgeCaps:{Parent:{Items:[{Slot:0,id:"immersiveengineering:toolupgrade_chemthrower_focus",Count:1b},{Slot:1,id:"immersiveengineering:toolupgrade_chemthrower_multitank",Count:1b}]}}},{Slot:7b,id:"immersiveengineering:railgun",Count:1b,ForgeCaps:{Parent:{Items:[{Slot:0,id:"immersiveengineering:toolupgrade_railgun_scope",Count:1b},{Slot:1,id:"immersiveengineering:toolupgrade_railgun_capacitors",Count:1b}]}}}]}
+srv> clear @a
+srv> item replace entity @a hotbar.0 from block 100002 120 12 container.0
+srv> item replace entity @a hotbar.1 from block 100002 120 12 container.1
+srv> item replace entity @a hotbar.2 from block 100002 120 12 container.2
+srv> item replace entity @a hotbar.3 from block 100002 120 12 container.3
+srv> item replace entity @a hotbar.4 from block 100002 120 12 container.4
+srv> item replace entity @a hotbar.5 from block 100002 120 12 container.5
+srv> item replace entity @a hotbar.6 from block 100002 120 12 container.6
+srv> item replace entity @a hotbar.7 from block 100002 120 12 container.7
+sleep 3
+srv> say CMP115A BEFORE
+srv> execute as @a run data get entity @s Inventory
+sleep 1
+do [{"screen": "inventory"}, {"wait": 10}, {"screen_info": true, "expect": "InventoryScreen"}]
+do [{"click_slot": 43}, {"wait": 5}, {"click_slot": 44}, {"wait": 5}]
+do [{"click_slot": 42}, {"wait": 5}, {"click_slot": 43}, {"wait": 5}]
+do [{"click_slot": 41}, {"wait": 5}, {"click_slot": 42}, {"wait": 5}]
+do [{"click_slot": 40}, {"wait": 5}, {"click_slot": 41}, {"wait": 5}]
+do [{"click_slot": 39}, {"wait": 5}, {"click_slot": 40}, {"wait": 5}]
+do [{"click_slot": 38}, {"wait": 5}, {"click_slot": 39}, {"wait": 5}]
+do [{"click_slot": 37}, {"wait": 5}, {"click_slot": 38}, {"wait": 5}]
+do [{"click_slot": 36}, {"wait": 5}, {"click_slot": 37}, {"wait": 5}]
+do [{"screen": "close"}, {"wait": 5}]
+sleep 1
+srv> say CMP115A MOVED
+srv> execute as @a run data get entity @s Inventory
+sleep 1
+do [{"look": {"from": "100008.5 121.65 4.5", "at": "100008.5 120.5 7.5"}}, {"wait": 10}, {"use": "block"}, {"wait": "screen:ContainerScreen"}, {"wait": 5}]
+do [{"click_slot": 55}, {"wait": 4}, {"click_slot": 1}, {"wait": 4}]
+do [{"click_slot": 56}, {"wait": 4}, {"click_slot": 2}, {"wait": 4}]
+do [{"click_slot": 57}, {"wait": 4}, {"click_slot": 3}, {"wait": 4}]
+do [{"click_slot": 58}, {"wait": 4}, {"click_slot": 4}, {"wait": 4}]
+do [{"click_slot": 59}, {"wait": 4}, {"click_slot": 5}, {"wait": 4}]
+do [{"click_slot": 60}, {"wait": 4}, {"click_slot": 6}, {"wait": 4}]
+do [{"click_slot": 61}, {"wait": 4}, {"click_slot": 7}, {"wait": 4}]
+do [{"click_slot": 62}, {"wait": 4}, {"click_slot": 8}, {"wait": 4}]
+srv> say CMP115A CHEST
+srv> data get block 100008 120 7 Items
+srv> execute as @a run data get entity @s Inventory
+sleep 1
+do [{"click_slot": 1}, {"wait": 4}, {"click_slot": 55}, {"wait": 4}]
+do [{"click_slot": 2}, {"wait": 4}, {"click_slot": 56}, {"wait": 4}]
+do [{"click_slot": 3}, {"wait": 4}, {"click_slot": 57}, {"wait": 4}]
+do [{"click_slot": 4}, {"wait": 4}, {"click_slot": 58}, {"wait": 4}]
+do [{"click_slot": 5}, {"wait": 4}, {"click_slot": 59}, {"wait": 4}]
+do [{"click_slot": 6}, {"wait": 4}, {"click_slot": 60}, {"wait": 4}]
+do [{"click_slot": 7}, {"wait": 4}, {"click_slot": 61}, {"wait": 4}]
+do [{"click_slot": 8}, {"wait": 4}, {"click_slot": 62}, {"wait": 4}]
+do [{"screen": "close"}, {"wait": 5}]
+sleep 1
+srv> say CMP115A BACK
+srv> execute as @a run data get entity @s Inventory
+srv> data get block 100008 120 7 Items
+srv> say CMP115A END
+sleep 1
+srv:shell python3 "$INST/tools/scratch_query/batches/r1231/r1231_check.py" contents CMP115A 8 BEFORE MOVED CHEST BACK --holds supplementaries:quiver immersiveengineering:toolbox immersiveengineering:revolver immersiveengineering:speedloader immersiveengineering:drill immersiveengineering:buzzsaw immersiveengineering:chemthrower immersiveengineering:railgun
+srv> setblock 100002 120 12 minecraft:air
+srv> setblock 100002 120 12 minecraft:chest{Items:[{Slot:0b,id:"immersiveengineering:powerpack",Count:1b,ForgeCaps:{Parent:{Items:[{Slot:0,id:"immersiveengineering:capacitor_lv",Count:1b},{Slot:2,id:"immersiveengineering:toolupgrade_powerpack_tesla",Count:1b}]}}},{Slot:1b,id:"immersiveengineering:shield",Count:1b,ForgeCaps:{Parent:{Items:[{Slot:0,id:"immersiveengineering:toolupgrade_shield_flash",Count:1b},{Slot:1,id:"immersiveengineering:toolupgrade_shield_magnet",Count:1b}]}}},{Slot:2b,id:"immersiveengineering:skyhook",Count:1b,ForgeCaps:{Parent:{Items:[{Slot:0,id:"immersiveengineering:toolupgrade_shield_magnet",Count:1b}]}}},{Slot:3b,id:"wardrobe:backpack",Count:1b,ForgeCaps:{Parent:{Items:[{Slot:0,id:"minecraft:diamond",Count:5b},{Slot:1,id:"minecraft:bread",Count:7b}]}}},{Slot:4b,id:"wardrobe:large_backpack",Count:1b,ForgeCaps:{Parent:{Items:[{Slot:0,id:"minecraft:emerald",Count:9b},{Slot:2,id:"minecraft:oak_log",Count:11b}]}}},{Slot:5b,id:"wardrobe:travel_backpack",Count:1b,ForgeCaps:{Parent:{Items:[{Slot:0,id:"minecraft:gold_ingot",Count:13b},{Slot:3,id:"minecraft:apple",Count:3b}]}}},{Slot:6b,id:"nock_enough_arrows:quiver",Count:1b,ForgeCaps:{Parent:{Items:[{Slot:0,id:"minecraft:arrow",Count:40b}]}}}]}
+srv> clear @a
+srv> item replace entity @a hotbar.0 from block 100002 120 12 container.0
+srv> item replace entity @a hotbar.1 from block 100002 120 12 container.1
+srv> item replace entity @a hotbar.2 from block 100002 120 12 container.2
+srv> item replace entity @a hotbar.3 from block 100002 120 12 container.3
+srv> item replace entity @a hotbar.4 from block 100002 120 12 container.4
+srv> item replace entity @a hotbar.5 from block 100002 120 12 container.5
+srv> item replace entity @a hotbar.6 from block 100002 120 12 container.6
+sleep 3
+srv> say CMP115B BEFORE
+srv> execute as @a run data get entity @s Inventory
+sleep 1
+do [{"screen": "inventory"}, {"wait": 10}, {"screen_info": true, "expect": "InventoryScreen"}]
+do [{"click_slot": 42}, {"wait": 5}, {"click_slot": 43}, {"wait": 5}]
+do [{"click_slot": 41}, {"wait": 5}, {"click_slot": 42}, {"wait": 5}]
+do [{"click_slot": 40}, {"wait": 5}, {"click_slot": 41}, {"wait": 5}]
+do [{"click_slot": 39}, {"wait": 5}, {"click_slot": 40}, {"wait": 5}]
+do [{"click_slot": 38}, {"wait": 5}, {"click_slot": 39}, {"wait": 5}]
+do [{"click_slot": 37}, {"wait": 5}, {"click_slot": 38}, {"wait": 5}]
+do [{"click_slot": 36}, {"wait": 5}, {"click_slot": 37}, {"wait": 5}]
+do [{"screen": "close"}, {"wait": 5}]
+sleep 1
+srv> say CMP115B MOVED
+srv> execute as @a run data get entity @s Inventory
+sleep 1
+do [{"look": {"from": "100008.5 121.65 4.5", "at": "100008.5 120.5 7.5"}}, {"wait": 10}, {"use": "block"}, {"wait": "screen:ContainerScreen"}, {"wait": 5}]
+do [{"click_slot": 55}, {"wait": 4}, {"click_slot": 1}, {"wait": 4}]
+do [{"click_slot": 56}, {"wait": 4}, {"click_slot": 2}, {"wait": 4}]
+do [{"click_slot": 57}, {"wait": 4}, {"click_slot": 3}, {"wait": 4}]
+do [{"click_slot": 58}, {"wait": 4}, {"click_slot": 4}, {"wait": 4}]
+do [{"click_slot": 59}, {"wait": 4}, {"click_slot": 5}, {"wait": 4}]
+do [{"click_slot": 60}, {"wait": 4}, {"click_slot": 6}, {"wait": 4}]
+do [{"click_slot": 61}, {"wait": 4}, {"click_slot": 7}, {"wait": 4}]
+srv> say CMP115B CHEST
+srv> data get block 100008 120 7 Items
+srv> execute as @a run data get entity @s Inventory
+sleep 1
+do [{"click_slot": 1}, {"wait": 4}, {"click_slot": 55}, {"wait": 4}]
+do [{"click_slot": 2}, {"wait": 4}, {"click_slot": 56}, {"wait": 4}]
+do [{"click_slot": 3}, {"wait": 4}, {"click_slot": 57}, {"wait": 4}]
+do [{"click_slot": 4}, {"wait": 4}, {"click_slot": 58}, {"wait": 4}]
+do [{"click_slot": 5}, {"wait": 4}, {"click_slot": 59}, {"wait": 4}]
+do [{"click_slot": 6}, {"wait": 4}, {"click_slot": 60}, {"wait": 4}]
+do [{"click_slot": 7}, {"wait": 4}, {"click_slot": 61}, {"wait": 4}]
+do [{"screen": "close"}, {"wait": 5}]
+sleep 1
+srv> say CMP115B BACK
+srv> execute as @a run data get entity @s Inventory
+srv> data get block 100008 120 7 Items
+srv> say CMP115B END
+sleep 1
+srv:shell python3 "$INST/tools/scratch_query/batches/r1231/r1231_check.py" contents CMP115B 7 BEFORE MOVED CHEST BACK --holds immersiveengineering:powerpack immersiveengineering:shield immersiveengineering:skyhook wardrobe:backpack wardrobe:large_backpack wardrobe:travel_backpack nock_enough_arrows:quiver
+srv:reject (?i)---- Minecraft Crash Report
+cli:reject (?i)(---- Minecraft Crash Report|Network Protocol Error)
+srv> kill @e[type=minecraft:item]
+srv> clear @a
+srv> gamemode creative @a
+srv> gamerule randomTickSpeed 3
+srv> fill 100000 119 0 100015 127 15 minecraft:air
+srv> forceload remove 100000 0 100015 15
+srv:reject (Unknown (item|block|block type|entity|or incomplete command)|Incorrect argument for command|That position is not loaded|No player was found|Failed to parse|Expected )

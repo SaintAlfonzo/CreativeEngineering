@@ -1,0 +1,933 @@
+# SPDX-License-Identifier: GPL-3.0-only
+# Run r1231, plan_1.4.0_leftovers_2.md step 7: live server rows of steps 1 and 2 (452456ace, e6dc76b0c), the start without
+# Distant Horizons (step 3) and two rows rewritten after batch faults
+# (FF-04, PTH-31), in a new superflat world (group A, ground y -61, players stand at -60). One 32 x 32 area per row from x 332032,
+# z 31000. zc3 = tools/scratch_query/c3_probe.js, zpth = zpth_probe.js, copied in by qrun. PTH-31 needs spawn-npcs=true (its targets
+# are MCA villagers). FLV-31 reads the boot log, so it runs on the first day of the boot. No row has run.
+
+@@section 1
+@@title 1.4.0 leftovers 2, step 1: flavors, recipes no item fills, removed items, book, cans
+@@family server/data/food
+@@feature recipes_cooking food_families
+@@phase server
+@@date 2026-12-31
+@@reviewed 2026-12-31
+@@prep difficulty=normal spawn-monsters=true spawn-animals=true spawn-npcs=true
+@@jars creativedelight creativecommon creativecompat creativeatmosphere creativedevtools
+@@sources feature_writeup/plan_1.4.0_leftovers_2.md
+@@code development/creativeDelight/src/main kubejs/server_scripts kubejs/data/creativedelight kubejs/data/creativedevtools
+
+## FO-106 | Boot log: 12 seasoning flavors and 2 pairs, no script error
+@group A
+@family server/load/food
+@commands the boot log, read by `r1231_check.py flavors`
+@pass 12 `[flavor] defined` lines (cheese, onion, garlic, sugar, void pepper, cumin, pepper, chili, honey mustard, buffalo, barbeque, grilled), 2 pairs (onion + garlic, salt + pepper), KubeJS loaded its scripts with 0 errors
+@fails creativedelight/flavors.js (off, flavorLater)
+@from feature_writeup/plan_1.4.0_leftovers_2.md step 1, rulings M24 and M27; food/seasoning
+> say FO106 boot log read
+sleep 1
+shell python3 "$INST/tools/scratch_query/batches/r1231/r1231_check.py" flavors
+bootexpect \[flavor\] defined creativedelight:cheese
+bootreject \[KubeJS (Startup|Server)[^\]]*\]: Error
+bootreject (?i)error (loading|occurred while handling).*(kubejs|creativedelight).*\.js
+
+## CMP-117 | Dedicated server without Distant Horizons starts without a mixin error or a missing class
+@group A
+@family server/load/pack
+@feature creative_compat
+@commands the boot log of this server, which runs without the Distant Horizons jar
+@pass no Distant Horizons jar in mods; no failed Creative Compat mixin, no missing Distant Horizons class, no line about its generation or terrain
+@fails CompatMixinPlugin, CreativeCompat (the listeners of DhStoredTerrain and DhServerGeneration must be behind the mod check)
+@from creative-compat-publish #69; CMP-116 is the same with Distant Horizons
+@code development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/compat/CompatMixinPlugin.java
+> say CMP117 boot log read
+sleep 1
+shell ! ls mods/DistantHorizons-*.jar 2>/dev/null
+bootreject (?i)(mixin apply .*creativecompat.*failed|creativecompat\.mixins\.json:\w+.*(failed|error|could not)|NoClassDefFoundError: com/seibel|ClassNotFoundException: com\.seibel)
+bootreject \[creativecompat\] Distant Horizons
+
+
+## FO-107 | Six flavors are off: ghost pepper, ice, chorus, glowing, blazing sauce and relish season nothing; their items keep their recipes
+@group A
+@commands each item crafted with a food its flavor took before; garlic and cheese as controls; the list of flavor recipes; the recipes that make the six items
+@pass garlic on beef and garlic on popcorn craft, the seven others give no recipe; no flavor recipe has one of the six names; every item still has a recipe
+@fails flavors.js (off: true) or the generated flavorable tags
+@from feature_writeup/plan_1.4.0_leftovers_2.md rulings M24 and M27
+pace 0.4
+> gamerule doMobSpawning false
+> forceload add 332032 31000 332063 31031
+sleep 3
+> pbot spawn fo107 332048.5 -60 31016.5 minecraft:overworld survival
+waitlog \[starter-kit\] .* kit given to fo107 30
+sleep 1
+> clear fo107
+> effect clear fo107
+> pbot pickup fo107 off
+> zc3 craft fo107 minecraft:cooked_beef|creativedelight:garlic_powder|-|-|-|-|-|-|-
+> zc3 craft fo107 corn_delight:popcorn|creativedelight:garlic_powder|-|-|-|-|-|-|-
+> zc3 craft fo107 minecraft:cooked_beef|creativedelight:ghost_pepper_powder|-|-|-|-|-|-|-
+> zc3 craft fo107 creativedelight:blue_lemonade|neapolitan:ice_cubes|-|-|-|-|-|-|-
+> zc3 craft fo107 minecraft:cooked_beef|ends_delight:chorus_sauce|-|-|-|-|-|-|-
+> zc3 craft fo107 minecraft:cooked_beef|hostiledelight:glowingsauce|-|-|-|-|-|-|-
+> zc3 craft fo107 minecraft:cooked_beef|hostiledelight:ardentsauce|-|-|-|-|-|-|-
+> zc3 craft fo107 minecraft:cooked_beef|vintagedelight:relish_jar|-|-|-|-|-|-|-
+> zc3 craft fo107 minecraft:cooked_beef|vintagedelight:relish_bottle|-|-|-|-|-|-|-
+> zc3 craft fo107 corn_delight:popcorn|creativedelight:ghost_pepper_powder|-|-|-|-|-|-|-
+> cdevtest rdetail shapeless/flavor/ max=60
+> cdevtest makes creativedelight:ghost_pepper_powder
+> cdevtest makes neapolitan:ice_cubes
+> cdevtest makes ends_delight:chorus_sauce
+> cdevtest makes hostiledelight:glowingsauce
+> cdevtest makes hostiledelight:ardentsauce
+> cdevtest makes vintagedelight:relish_jar
+count \[c3\] craft: recipe creativedelight:shapeless/flavor/garlic -> 1 (minecraft:cooked_beef|corn_delight:popcorn) nbt \{.*Flavors:\["creativedelight:garlic"\] == 2
+count \[c3\] craft: no recipe == 8
+expect verb=rdetail id=creativedelight:shapeless/flavor/garlic serializer=creativedelight:flavor
+reject verb=rdetail id=creativedelight:shapeless/flavor/\S*(ghost_pepper|ice|chorus|glowing|ardent|relish)
+expect verb=makes item=creativedelight:ghost_pepper_powder n=[1-9]
+expect verb=makes item=neapolitan:ice_cubes n=[1-9]
+expect verb=makes item=ends_delight:chorus_sauce n=[1-9]
+expect verb=makes item=hostiledelight:glowingsauce n=[1-9]
+expect verb=makes item=hostiledelight:ardentsauce n=[1-9]
+expect verb=makes item=vintagedelight:relish_jar n=[1-9]
+> pbot remove fo107
+> forceload remove 332032 31000 332063 31031
+reject (\[cdevtest\] .*(done=0|error=|placed=false)|\[(c3|zpwg9c|zeg)\] (error|no player|unknown)|\[zpth\] error|Unknown (item|block|block type|entity|or incomplete command)|Incorrect argument for command|That position is not loaded|No player was found|no such bot|no such item)
+
+## RC-221 | No recipe has an ingredient that nothing fills
+@group A
+@feature recipes_cooking
+@commands recipes that take the barrier item (what the game shows for an empty tag); the recipes that had one in r1230
+@pass no recipe takes the barrier; the coil, the inverter, the ceiling tile and the punch card take cardboard, the four End's Delight meals the Shulker Mollusk where they had none; the vault from a container and the trim placeholder are gone
+@fails an empty tag in a mod recipe that no script removes or replaces; tags/misctags.js (cardboard), endersdelight/tags.js (shulker meat)
+@from cooking-recipes #4; CQ-RC-221 of r1230 (FAIL, 16 recipes), now without a client
+@code kubejs/data kubejs/server_scripts
+pace 0.4
+> cdevtest uses minecraft:barrier
+> cdevtest tag item forge:cardboard
+> cdevtest tag item forge:shulker_meat
+> cdevtest rdetail powergrid:crafting/copper_coil
+> cdevtest rdetail powergrid:crafting/fe_inverter
+> cdevtest rdetail powergrid:deploying/ceiling_tile
+> cdevtest rdetail powergrid:sequenced_assembly/punch_card
+> cdevtest rdetail ends_delight:food/ender_noodle
+> cdevtest rdetail ends_delight:food/shulker_soup
+> cdevtest rdetail ends_delight:food/stir_fried_shulker_meat
+> cdevtest rdetail ends_delight:food/steamed_dragon_egg_block
+> cdevtest uses dustrial_decor:cardboard
+> cdevtest uses endersdelight:shulker_mollusk
+> cdevtest rdetail design_decor:stonecutting/vault_from_container
+> cdevtest rdetail vintageimprovements:hammering/auto_smithing
+sleep 1
+expect verb=uses item=minecraft:barrier alone=0 shared=0
+expect verb=tag kind=item tag=forge:cardboard n=1 ids=dustrial_decor:cardboard\b
+expect verb=tag kind=item tag=forge:shulker_meat n=1 ids=endersdelight:shulker_mollusk\b
+expect verb=rdetail id=powergrid:crafting/copper_coil .*ingredients=.*dustrial_decor:cardboard
+expect verb=rdetail id=powergrid:crafting/fe_inverter .*ingredients=.*dustrial_decor:cardboard
+expect verb=rdetail id=powergrid:deploying/ceiling_tile .*ingredients=.*dustrial_decor:cardboard
+expect verb=rdetail id=powergrid:sequenced_assembly/punch_card .*dustrial_decor:cardboard
+expect verb=uses id=ends_delight:food/ender_noodle\b
+expect verb=uses id=ends_delight:food/shulker_soup\b
+expect verb=uses id=ends_delight:food/stir_fried_shulker_meat\b
+expect verb=uses id=ends_delight:food/steamed_dragon_egg_block\b
+expect verb=rdetail text=design_decor:stonecutting/vault_from_container n=0
+expect verb=rdetail text=vintageimprovements:hammering/auto_smithing n=0
+reject (\[cdevtest\] .*(done=0|error=|placed=false)|\[(c3|zpwg9c|zeg)\] (error|no player|unknown)|\[zpth\] error|Unknown (item|block|block type|entity|or incomplete command)|Incorrect argument for command|That position is not loaded|No player was found|no such bot|no such item)
+
+## RC-222 | The seven Dustrial Decor recipes that name cardboard take the tag
+@group A
+@feature recipes_cooking
+@family server/data/gameplay
+@commands a script file for this row puts a stick into #forge:cardboard, /reload, the seven recipes read, the file removed, /reload
+@pass the four cardboard armor pieces, the door, the trapdoor and the smooth cardboard list cardboard or a stick, so they take the tag, not the item
+@fails other/misc_mods.js (replaceInput of the cardboard)
+@from cooking-recipes #4
+@code kubejs/server_scripts/other/misc_mods.js
+shell printf '%s\n' "ServerEvents.tags('item', e => e.add('forge:cardboard', 'minecraft:stick'))" > kubejs/server_scripts/zz_r1231_tag.js
+> reload
+waitlog Loaded \d+ pocket computer upgrades 300
+sleep 10
+> cdevtest tag item forge:cardboard
+> cdevtest rdetail dustrial_decor:cardboard_
+> cdevtest rdetail dustrial_decor:smooth_cardboard
+sleep 1
+expect verb=tag kind=item tag=forge:cardboard n=2\b
+count verb=rdetail id=dustrial_decor:(cardboard_(boots|chestplate|leggings|helmet|door|trapdoor)|smooth_cardboard) .*ingredients=(\S*,)?(dustrial_decor:cardboard/minecraft:stick|minecraft:stick/dustrial_decor:cardboard) == 7
+shell rm -f kubejs/server_scripts/zz_r1231_tag.js
+> reload
+waitlog Loaded \d+ pocket computer upgrades 300
+sleep 10
+> cdevtest tag item forge:cardboard
+sleep 1
+expect verb=tag kind=item tag=forge:cardboard n=1\b
+reject (\[cdevtest\] .*(done=0|error=|placed=false)|\[(c3|zpwg9c|zeg)\] (error|no player|unknown)|\[zpth\] error|Unknown (item|block|block type|entity|or incomplete command)|Incorrect argument for command|That position is not loaded|No player was found|no such bot|no such item)
+
+## RC-223 | Shulker Omelette, its mixture and the Ghost Pepper Popcorn Box have no recipe, and can still be given
+@group A
+@feature recipes_cooking
+@commands makes and uses of the three items; /give each to a bot
+@pass no recipe makes or takes one of them (salting the popcorn box included); the bot gets all three
+@fails ends_delight/removed_items.js, ends_delight/recipes.js, flavors.js (removedItems). A mix with salt left for the box: its #salt:can_be_salted tag stayed
+@from cooking-recipes #4; ingredients #48; feature_writeup/plan_1.4.0_leftovers_2.md ruling on the popcorn box
+pace 0.4
+> gamerule doMobSpawning false
+> forceload add 332080 31000 332111 31031
+sleep 3
+> pbot spawn rc223 332096.5 -60 31016.5 minecraft:overworld survival
+waitlog \[starter-kit\] .* kit given to rc223 30
+sleep 1
+> clear rc223
+> effect clear rc223
+> pbot pickup rc223 off
+> cdevtest makes ends_delight:shulker_omelette
+> cdevtest uses ends_delight:shulker_omelette
+> cdevtest makes ends_delight:shulker_omelette_mixture
+> cdevtest uses ends_delight:shulker_omelette_mixture
+> cdevtest makes creativedelight:ghost_pepper_popcorn_box
+> cdevtest uses creativedelight:ghost_pepper_popcorn_box
+> cdevtest makes creativedelight:garlic_popcorn_box
+> give rc223 ends_delight:shulker_omelette
+> give rc223 ends_delight:shulker_omelette_mixture
+> give rc223 creativedelight:ghost_pepper_popcorn_box
+sleep 1
+expect verb=makes item=ends_delight:shulker_omelette n=0\b
+expect verb=uses item=ends_delight:shulker_omelette alone=0 shared=0
+expect verb=makes item=ends_delight:shulker_omelette_mixture n=0\b
+expect verb=uses item=ends_delight:shulker_omelette_mixture alone=0 shared=0
+expect verb=makes item=creativedelight:ghost_pepper_popcorn_box n=0\b
+expect verb=uses item=creativedelight:ghost_pepper_popcorn_box alone=0 shared=0
+expect verb=makes item=creativedelight:garlic_popcorn_box n=[1-9]
+count Gave 1 \[[^\]]+\] to rc223$ == 3
+> pbot remove rc223
+> forceload remove 332080 31000 332111 31031
+reject (\[cdevtest\] .*(done=0|error=|placed=false)|\[(c3|zpwg9c|zeg)\] (error|no player|unknown)|\[zpth\] error|Unknown (item|block|block type|entity|or incomplete command)|Incorrect argument for command|That position is not loaded|No player was found|no such bot|no such item)
+
+## FF-04 | Both sliced potatoes are used by dishes, and no recipe shows a barrier
+@group A
+@feature food_families
+@commands uses of the barrier and of both sliced potatoes, each judged by its own summary line
+@pass nothing takes the barrier; both slices are taken by dishes together with other potatoes (shared 1 or more)
+@fails an empty #forge:sliced_potato(es) tag
+@from dishes/ingredients #28; CQ-FF-04 of r1230 (batch fault twice: its reject also read the list of the potato uses). No reject reads a list here
+@code kubejs/data/creativedelight/kubejs
+pace 0.4
+> cdevtest uses minecraft:barrier
+> cdevtest uses rusticdelight:potato_slices
+> cdevtest uses creativedelight:sliced_sweet_potato
+sleep 1
+expect verb=uses item=minecraft:barrier alone=0 shared=0
+expect verb=uses item=rusticdelight:potato_slices alone=\d+ shared=[1-9]
+expect verb=uses item=creativedelight:sliced_sweet_potato alone=\d+ shared=[1-9]
+reject (\[cdevtest\] .*(done=0|error=|placed=false)|\[(c3|zpwg9c|zeg)\] (error|no player|unknown)|\[zpth\] error|Unknown (item|block|block type|entity|or incomplete command)|Incorrect argument for command|That position is not loaded|No player was found|no such bot|no such item)
+
+## LTP-71 | Book of Tips: diamond and lapis over lapis and book, in 2 x 2; the old X makes nothing
+@group A
+@family server/data/gameplay
+@feature loading_tips
+@commands the new pattern in the top left and in the bottom right of the grid, the old X, the pattern with diamond and book swapped
+@pass one Patchouli guide book that carries the book's id for each of the first two; no recipe for the other two
+@fails misc_mods.js (creativecompat:shaped/book_of_tips)
+@from feature_writeup/plan_1.4.0_leftovers_2.md step 1; replaces LTP-63
+@code kubejs/server_scripts/other/misc_mods.js
+pace 0.4
+> gamerule doMobSpawning false
+> forceload add 332128 31000 332159 31031
+sleep 3
+> pbot spawn ltp71 332144.5 -60 31016.5 minecraft:overworld survival
+waitlog \[starter-kit\] .* kit given to ltp71 30
+sleep 1
+> clear ltp71
+> effect clear ltp71
+> pbot pickup ltp71 off
+> zc3 craft ltp71 minecraft:diamond|minecraft:lapis_lazuli|-|minecraft:lapis_lazuli|minecraft:book|-|-|-|-
+> zc3 craft ltp71 -|-|-|-|minecraft:diamond|minecraft:lapis_lazuli|-|minecraft:lapis_lazuli|minecraft:book
+> zc3 craft ltp71 minecraft:lapis_lazuli|-|minecraft:diamond|-|minecraft:book|-|-|-|minecraft:lapis_lazuli
+> zc3 craft ltp71 minecraft:book|minecraft:lapis_lazuli|-|minecraft:lapis_lazuli|minecraft:diamond|-|-|-|-
+count \[c3\] craft: recipe creativecompat:shaped/book_of_tips -> 1 patchouli:guide_book nbt .*creativecompat:book_of_tips == 2
+count \[c3\] craft: no recipe == 2
+> pbot remove ltp71
+> forceload remove 332128 31000 332159 31031
+reject (\[cdevtest\] .*(done=0|error=|placed=false)|\[(c3|zpwg9c|zeg)\] (error|no player|unknown)|\[zpth\] error|Unknown (item|block|block type|entity|or incomplete command)|Incorrect argument for command|That position is not loaded|No player was found|no such bot|no such item)
+
+## CP-40 | Cans that cure can be eaten at full hunger, cans that only heal or feed cannot
+@group A
+@feature cans
+@commands one bot at 20 hunger tries five cans, then eats all five at 6 hunger
+@pass at full hunger Honey Bottles, Glazed Porkchop and Powdered Milk are eaten to the end, the Strawberry and the Field Salad can do not start; at low hunger all five are eaten
+@fails gen_can_types.py (always for cure and cure_all only), can_types.js
+@odds the other cans that were always edible before (ancient fruit and so on) are not read here
+@from feature_writeup/plan_1.4.0_leftovers_2.md ruling M6 (only direct cures)
+@code tools/gen_can_types.py kubejs/generation_scripts/food/can_types.json development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/food
+pace 0.4
+> gamerule doMobSpawning false
+> forceload add 332176 31000 332207 31031
+sleep 3
+> pbot spawn cp40 332192.5 -60 31016.5 minecraft:overworld survival
+waitlog \[starter-kit\] .* kit given to cp40 30
+sleep 1
+> clear cp40
+> effect clear cp40
+> pbot pickup cp40 off
+> say CP40 full
+> clear cp40
+> effect clear cp40
+> item replace entity cp40 weapon.mainhand with canned_goods:canned_honey_bottles
+> pbot hunger cp40 20 0
+> pbot eat cp40 main
+waitlog verb=pbot\.useitem bot=cp40 end=finish item=canned_goods:canned_honey_bottles 20
+sleep 0.5
+> clear cp40
+> effect clear cp40
+> item replace entity cp40 weapon.mainhand with creativedelight:canned_glazed_porkchop
+> pbot hunger cp40 20 0
+> pbot eat cp40 main
+waitlog verb=pbot\.useitem bot=cp40 end=finish item=creativedelight:canned_glazed_porkchop 20
+sleep 0.5
+> clear cp40
+> effect clear cp40
+> item replace entity cp40 weapon.mainhand with creativedelight:canned_powdered_milk
+> pbot hunger cp40 20 0
+> pbot eat cp40 main
+waitlog verb=pbot\.useitem bot=cp40 end=finish item=creativedelight:canned_powdered_milk 20
+sleep 0.5
+> clear cp40
+> effect clear cp40
+> item replace entity cp40 weapon.mainhand with creativedelight:canned_strawberry
+> pbot hunger cp40 20 0
+> pbot eat cp40 main
+waitlog verb=pbot\.eat bot=cp40 item=creativedelight:canned_strawberry\*1 20
+sleep 0.5
+> clear cp40
+> effect clear cp40
+> item replace entity cp40 weapon.mainhand with creativedelight:canned_field_salad
+> pbot hunger cp40 20 0
+> pbot eat cp40 main
+waitlog verb=pbot\.eat bot=cp40 item=creativedelight:canned_field_salad\*1 20
+sleep 0.5
+> say CP40 low
+> clear cp40
+> effect clear cp40
+> item replace entity cp40 weapon.mainhand with canned_goods:canned_honey_bottles
+> pbot hunger cp40 6 0
+> pbot eat cp40 main
+waitlog verb=pbot\.useitem bot=cp40 end=finish item=canned_goods:canned_honey_bottles 20
+sleep 0.5
+> clear cp40
+> effect clear cp40
+> item replace entity cp40 weapon.mainhand with creativedelight:canned_glazed_porkchop
+> pbot hunger cp40 6 0
+> pbot eat cp40 main
+waitlog verb=pbot\.useitem bot=cp40 end=finish item=creativedelight:canned_glazed_porkchop 20
+sleep 0.5
+> clear cp40
+> effect clear cp40
+> item replace entity cp40 weapon.mainhand with creativedelight:canned_powdered_milk
+> pbot hunger cp40 6 0
+> pbot eat cp40 main
+waitlog verb=pbot\.useitem bot=cp40 end=finish item=creativedelight:canned_powdered_milk 20
+sleep 0.5
+> clear cp40
+> effect clear cp40
+> item replace entity cp40 weapon.mainhand with creativedelight:canned_strawberry
+> pbot hunger cp40 6 0
+> pbot eat cp40 main
+waitlog verb=pbot\.useitem bot=cp40 end=finish item=creativedelight:canned_strawberry 20
+sleep 0.5
+> clear cp40
+> effect clear cp40
+> item replace entity cp40 weapon.mainhand with creativedelight:canned_field_salad
+> pbot hunger cp40 6 0
+> pbot eat cp40 main
+waitlog verb=pbot\.useitem bot=cp40 end=finish item=creativedelight:canned_field_salad 20
+sleep 0.5
+count verb=pbot\.useitem bot=cp40 end=finish item=canned_goods:canned_honey_bottles == 2
+count verb=pbot\.useitem bot=cp40 end=finish item=creativedelight:canned_glazed_porkchop == 2
+count verb=pbot\.useitem bot=cp40 end=finish item=creativedelight:canned_powdered_milk == 2
+expect verb=pbot\.eat bot=cp40 item=creativedelight:canned_strawberry\*1 result=(FAIL|PASS) using=false .*food=20
+count verb=pbot\.useitem bot=cp40 end=finish item=creativedelight:canned_strawberry == 1
+expect verb=pbot\.eat bot=cp40 item=creativedelight:canned_field_salad\*1 result=(FAIL|PASS) using=false .*food=20
+count verb=pbot\.useitem bot=cp40 end=finish item=creativedelight:canned_field_salad == 1
+> pbot remove cp40
+> forceload remove 332176 31000 332207 31031
+reject (\[cdevtest\] .*(done=0|error=|placed=false)|\[(c3|zpwg9c|zeg)\] (error|no player|unknown)|\[zpth\] error|Unknown (item|block|block type|entity|or incomplete command)|Incorrect argument for command|That position is not loaded|No player was found|no such bot|no such item)
+
+## PTH-31 | Spiders, cave spiders and Plantain Spiders cross webs, barbed and razor wire unslowed; zombies do not plan through razor wire
+@group A
+@family server/entities/mobs
+@feature blockrunner
+@commands 11 stone corridors, each closed by 4 blocks of one web or wire or open, an iron golem as target behind it (a villager for the zombies: under this ceiling they do not see a golem's eyes); three spiders per corridor, one zombie, no collision between them, 400 health; 50 s; `r1231_check.py spiders` takes the fastest of each three
+@pass in every spider corridor at least one of three gets through, the fastest in at most 1.5 times the fastest of the open corridor plus 12 ticks; a zombie passes the open corridor, none the razor wire
+@fails WebPaths, SnowPathMixin; the tag passthrough_exempt/cobweb (Plantain Spider). Nobody passes the open corridor: no target (rig). Only razor wire slow: IeRazorWireMixin
+@odds one spider may climb the side wall and hang under the ceiling: that is why each corridor has three, and why wire damage cannot kill them. All three hanging in one corridor: run again
+@from mobs/tweaks #26, B19; SQ-PTH-31 of r1228b and r1230 (batch fault: the only spider of the barbed wire corridor climbed and died of the wire)
+@jars creativeatmosphere blockrunner creativedevtools
+@code development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/surface/WebPaths.java kubejs/data/creativeatmosphere/kubejs/tags/passthrough_tags.js
+pace 0.2
+> gamerule doMobSpawning false
+> forceload add 332224 31000 332255 31063
+sleep 3
+> fill 332225 -61 31000 332241 -56 31044 minecraft:stone
+> pbot spawn pth31 332233.5 -55 31022.5 minecraft:overworld creative
+waitlog \[starter-kit\] .* kit given to pth31 30
+sleep 1
+> clear pth31
+> effect clear pth31
+> pbot pickup pth31 off
+> team add p31
+> team modify p31 collisionRule never
+> fill 332226 -60 31001 332240 -59 31003 minecraft:air
+> fill 332237 -58 31001 332240 -58 31003 minecraft:air
+> summon minecraft:iron_golem 332238.5 -60 31002.5 {PlayerCreated:1b,Tags:["p31t"],NoAI:1b,PersistenceRequired:1b,Attributes:[{Name:"generic.max_health",Base:1000}],Health:1000f}
+> summon minecraft:spider 332227.5 -60 31002.5 {Tags:["p31sopen1","p31m"],NoAI:1b,PersistenceRequired:1b,Silent:1b,Team:"p31",Attributes:[{Name:"generic.max_health",Base:400}],Health:400f}
+> summon minecraft:spider 332227.5 -60 31001.8 {Tags:["p31sopen2","p31m"],NoAI:1b,PersistenceRequired:1b,Silent:1b,Team:"p31",Attributes:[{Name:"generic.max_health",Base:400}],Health:400f}
+> summon minecraft:spider 332227.5 -60 31003.2 {Tags:["p31sopen3","p31m"],NoAI:1b,PersistenceRequired:1b,Silent:1b,Team:"p31",Attributes:[{Name:"generic.max_health",Base:400}],Health:400f}
+> fill 332226 -60 31005 332240 -59 31007 minecraft:air
+> fill 332237 -58 31005 332240 -58 31007 minecraft:air
+> fill 332230 -60 31005 332233 -59 31007 minecraft:cobweb
+> summon minecraft:iron_golem 332238.5 -60 31006.5 {PlayerCreated:1b,Tags:["p31t"],NoAI:1b,PersistenceRequired:1b,Attributes:[{Name:"generic.max_health",Base:1000}],Health:1000f}
+> summon minecraft:spider 332227.5 -60 31006.5 {Tags:["p31sweb1","p31m"],NoAI:1b,PersistenceRequired:1b,Silent:1b,Team:"p31",Attributes:[{Name:"generic.max_health",Base:400}],Health:400f}
+> summon minecraft:spider 332227.5 -60 31005.8 {Tags:["p31sweb2","p31m"],NoAI:1b,PersistenceRequired:1b,Silent:1b,Team:"p31",Attributes:[{Name:"generic.max_health",Base:400}],Health:400f}
+> summon minecraft:spider 332227.5 -60 31007.2 {Tags:["p31sweb3","p31m"],NoAI:1b,PersistenceRequired:1b,Silent:1b,Team:"p31",Attributes:[{Name:"generic.max_health",Base:400}],Health:400f}
+> fill 332226 -60 31009 332240 -59 31011 minecraft:air
+> fill 332237 -58 31009 332240 -58 31011 minecraft:air
+> fill 332230 -60 31009 332233 -59 31011 securitycraft:reinforced_cobweb
+> summon minecraft:iron_golem 332238.5 -60 31010.5 {PlayerCreated:1b,Tags:["p31t"],NoAI:1b,PersistenceRequired:1b,Attributes:[{Name:"generic.max_health",Base:1000}],Health:1000f}
+> summon minecraft:spider 332227.5 -60 31010.5 {Tags:["p31srein1","p31m"],NoAI:1b,PersistenceRequired:1b,Silent:1b,Team:"p31",Attributes:[{Name:"generic.max_health",Base:400}],Health:400f}
+> summon minecraft:spider 332227.5 -60 31009.8 {Tags:["p31srein2","p31m"],NoAI:1b,PersistenceRequired:1b,Silent:1b,Team:"p31",Attributes:[{Name:"generic.max_health",Base:400}],Health:400f}
+> summon minecraft:spider 332227.5 -60 31011.2 {Tags:["p31srein3","p31m"],NoAI:1b,PersistenceRequired:1b,Silent:1b,Team:"p31",Attributes:[{Name:"generic.max_health",Base:400}],Health:400f}
+> fill 332226 -60 31013 332240 -59 31015 minecraft:air
+> fill 332237 -58 31013 332240 -58 31015 minecraft:air
+> fill 332230 -60 31013 332233 -59 31015 createaddition:barbed_wire
+> summon minecraft:iron_golem 332238.5 -60 31014.5 {PlayerCreated:1b,Tags:["p31t"],NoAI:1b,PersistenceRequired:1b,Attributes:[{Name:"generic.max_health",Base:1000}],Health:1000f}
+> summon minecraft:spider 332227.5 -60 31014.5 {Tags:["p31sbarb1","p31m"],NoAI:1b,PersistenceRequired:1b,Silent:1b,Team:"p31",Attributes:[{Name:"generic.max_health",Base:400}],Health:400f}
+> summon minecraft:spider 332227.5 -60 31013.8 {Tags:["p31sbarb2","p31m"],NoAI:1b,PersistenceRequired:1b,Silent:1b,Team:"p31",Attributes:[{Name:"generic.max_health",Base:400}],Health:400f}
+> summon minecraft:spider 332227.5 -60 31015.2 {Tags:["p31sbarb3","p31m"],NoAI:1b,PersistenceRequired:1b,Silent:1b,Team:"p31",Attributes:[{Name:"generic.max_health",Base:400}],Health:400f}
+> fill 332226 -60 31017 332240 -59 31019 minecraft:air
+> fill 332237 -58 31017 332240 -58 31019 minecraft:air
+> fill 332230 -60 31017 332233 -59 31019 immersiveengineering:razor_wire[facing=east]
+> summon minecraft:iron_golem 332238.5 -60 31018.5 {PlayerCreated:1b,Tags:["p31t"],NoAI:1b,PersistenceRequired:1b,Attributes:[{Name:"generic.max_health",Base:1000}],Health:1000f}
+> summon minecraft:spider 332227.5 -60 31018.5 {Tags:["p31srazor1","p31m"],NoAI:1b,PersistenceRequired:1b,Silent:1b,Team:"p31",Attributes:[{Name:"generic.max_health",Base:400}],Health:400f}
+> summon minecraft:spider 332227.5 -60 31017.8 {Tags:["p31srazor2","p31m"],NoAI:1b,PersistenceRequired:1b,Silent:1b,Team:"p31",Attributes:[{Name:"generic.max_health",Base:400}],Health:400f}
+> summon minecraft:spider 332227.5 -60 31019.2 {Tags:["p31srazor3","p31m"],NoAI:1b,PersistenceRequired:1b,Silent:1b,Team:"p31",Attributes:[{Name:"generic.max_health",Base:400}],Health:400f}
+> fill 332226 -60 31021 332240 -59 31023 minecraft:air
+> fill 332237 -58 31021 332240 -58 31023 minecraft:air
+> fill 332230 -60 31021 332233 -59 31023 minecraft:cobweb
+> summon minecraft:iron_golem 332238.5 -60 31022.5 {PlayerCreated:1b,Tags:["p31t"],NoAI:1b,PersistenceRequired:1b,Attributes:[{Name:"generic.max_health",Base:1000}],Health:1000f}
+> summon minecraft:cave_spider 332227.5 -60 31022.5 {Tags:["p31cweb1","p31m"],NoAI:1b,PersistenceRequired:1b,Silent:1b,Team:"p31",Attributes:[{Name:"generic.max_health",Base:400}],Health:400f}
+> summon minecraft:cave_spider 332227.5 -60 31021.8 {Tags:["p31cweb2","p31m"],NoAI:1b,PersistenceRequired:1b,Silent:1b,Team:"p31",Attributes:[{Name:"generic.max_health",Base:400}],Health:400f}
+> summon minecraft:cave_spider 332227.5 -60 31023.2 {Tags:["p31cweb3","p31m"],NoAI:1b,PersistenceRequired:1b,Silent:1b,Team:"p31",Attributes:[{Name:"generic.max_health",Base:400}],Health:400f}
+> fill 332226 -60 31025 332240 -59 31027 minecraft:air
+> fill 332237 -58 31025 332240 -58 31027 minecraft:air
+> fill 332230 -60 31025 332233 -59 31027 immersiveengineering:razor_wire[facing=east]
+> summon minecraft:iron_golem 332238.5 -60 31026.5 {PlayerCreated:1b,Tags:["p31t"],NoAI:1b,PersistenceRequired:1b,Attributes:[{Name:"generic.max_health",Base:1000}],Health:1000f}
+> summon minecraft:cave_spider 332227.5 -60 31026.5 {Tags:["p31crazor1","p31m"],NoAI:1b,PersistenceRequired:1b,Silent:1b,Team:"p31",Attributes:[{Name:"generic.max_health",Base:400}],Health:400f}
+> summon minecraft:cave_spider 332227.5 -60 31025.8 {Tags:["p31crazor2","p31m"],NoAI:1b,PersistenceRequired:1b,Silent:1b,Team:"p31",Attributes:[{Name:"generic.max_health",Base:400}],Health:400f}
+> summon minecraft:cave_spider 332227.5 -60 31027.2 {Tags:["p31crazor3","p31m"],NoAI:1b,PersistenceRequired:1b,Silent:1b,Team:"p31",Attributes:[{Name:"generic.max_health",Base:400}],Health:400f}
+> fill 332226 -60 31029 332240 -59 31031 minecraft:air
+> fill 332237 -58 31029 332240 -58 31031 minecraft:air
+> fill 332230 -60 31029 332233 -59 31031 minecraft:cobweb
+> summon minecraft:iron_golem 332238.5 -60 31030.5 {PlayerCreated:1b,Tags:["p31t"],NoAI:1b,PersistenceRequired:1b,Attributes:[{Name:"generic.max_health",Base:1000}],Health:1000f}
+> summon neapolitan:plantain_spider 332227.5 -60 31030.5 {Tags:["p31pweb1","p31m"],NoAI:1b,PersistenceRequired:1b,Silent:1b,Team:"p31",Attributes:[{Name:"generic.max_health",Base:400}],Health:400f}
+> summon neapolitan:plantain_spider 332227.5 -60 31029.8 {Tags:["p31pweb2","p31m"],NoAI:1b,PersistenceRequired:1b,Silent:1b,Team:"p31",Attributes:[{Name:"generic.max_health",Base:400}],Health:400f}
+> summon neapolitan:plantain_spider 332227.5 -60 31031.2 {Tags:["p31pweb3","p31m"],NoAI:1b,PersistenceRequired:1b,Silent:1b,Team:"p31",Attributes:[{Name:"generic.max_health",Base:400}],Health:400f}
+> fill 332226 -60 31033 332240 -59 31035 minecraft:air
+> fill 332237 -58 31033 332240 -58 31035 minecraft:air
+> fill 332230 -60 31033 332233 -59 31035 immersiveengineering:razor_wire[facing=east]
+> summon minecraft:iron_golem 332238.5 -60 31034.5 {PlayerCreated:1b,Tags:["p31t"],NoAI:1b,PersistenceRequired:1b,Attributes:[{Name:"generic.max_health",Base:1000}],Health:1000f}
+> summon neapolitan:plantain_spider 332227.5 -60 31034.5 {Tags:["p31prazor1","p31m"],NoAI:1b,PersistenceRequired:1b,Silent:1b,Team:"p31",Attributes:[{Name:"generic.max_health",Base:400}],Health:400f}
+> summon neapolitan:plantain_spider 332227.5 -60 31033.8 {Tags:["p31prazor2","p31m"],NoAI:1b,PersistenceRequired:1b,Silent:1b,Team:"p31",Attributes:[{Name:"generic.max_health",Base:400}],Health:400f}
+> summon neapolitan:plantain_spider 332227.5 -60 31035.2 {Tags:["p31prazor3","p31m"],NoAI:1b,PersistenceRequired:1b,Silent:1b,Team:"p31",Attributes:[{Name:"generic.max_health",Base:400}],Health:400f}
+> fill 332226 -60 31037 332240 -59 31039 minecraft:air
+> fill 332237 -58 31037 332240 -58 31039 minecraft:air
+> summon mca:male_villager 332238.5 -60 31038.5 {Tags:["p31t"],NoAI:1b,PersistenceRequired:1b,Attributes:[{Name:"generic.max_health",Base:1000}],Health:1000f}
+> summon minecraft:zombie 332227.5 -60 31038.5 {Tags:["p31zopen1","p31m"],NoAI:1b,PersistenceRequired:1b,Silent:1b,Team:"p31",Attributes:[{Name:"generic.max_health",Base:400}],Health:400f}
+> summon minecraft:zombie 332227.5 -60 31037.8 {Tags:["p31zopen2","p31m"],NoAI:1b,PersistenceRequired:1b,Silent:1b,Team:"p31",Attributes:[{Name:"generic.max_health",Base:400}],Health:400f}
+> fill 332226 -60 31041 332240 -59 31043 minecraft:air
+> fill 332237 -58 31041 332240 -58 31043 minecraft:air
+> fill 332230 -60 31041 332233 -59 31043 immersiveengineering:razor_wire[facing=east]
+> summon mca:male_villager 332238.5 -60 31042.5 {Tags:["p31t"],NoAI:1b,PersistenceRequired:1b,Attributes:[{Name:"generic.max_health",Base:1000}],Health:1000f}
+> summon minecraft:zombie 332227.5 -60 31042.5 {Tags:["p31zrazor1","p31m"],NoAI:1b,PersistenceRequired:1b,Silent:1b,Team:"p31",Attributes:[{Name:"generic.max_health",Base:400}],Health:400f}
+sleep 1
+> zpth watch p31sopen1 1000 2
+> zpth watch p31sopen2 1000 2
+> zpth watch p31sopen3 1000 2
+> zpth watch p31sweb1 1000 2
+> zpth watch p31sweb2 1000 2
+> zpth watch p31sweb3 1000 2
+> zpth watch p31srein1 1000 2
+> zpth watch p31srein2 1000 2
+> zpth watch p31srein3 1000 2
+> zpth watch p31sbarb1 1000 2
+> zpth watch p31sbarb2 1000 2
+> zpth watch p31sbarb3 1000 2
+> zpth watch p31srazor1 1000 2
+> zpth watch p31srazor2 1000 2
+> zpth watch p31srazor3 1000 2
+> zpth watch p31cweb1 1000 2
+> zpth watch p31cweb2 1000 2
+> zpth watch p31cweb3 1000 2
+> zpth watch p31crazor1 1000 2
+> zpth watch p31crazor2 1000 2
+> zpth watch p31crazor3 1000 2
+> zpth watch p31pweb1 1000 2
+> zpth watch p31pweb2 1000 2
+> zpth watch p31pweb3 1000 2
+> zpth watch p31prazor1 1000 2
+> zpth watch p31prazor2 1000 2
+> zpth watch p31prazor3 1000 2
+> zpth watch p31zopen1 1000 2
+> zpth watch p31zopen2 1000 2
+> zpth watch p31zrazor1 1000 2
+> execute as @e[tag=p31m] run data merge entity @s {NoAI:0b}
+waitlog \[zpth\] watch done p31zrazor1 180
+shell python3 "$INST/tools/scratch_query/batches/r1231/r1231_check.py" spiders 332226
+> kill @e[tag=p31m]
+> kill @e[tag=p31t]
+> team remove p31
+> pbot remove pth31
+> fill 332225 -60 31000 332241 -56 31044 minecraft:air
+> fill 332225 -61 31000 332241 -61 31044 minecraft:grass_block
+> kill @e[type=item,x=332224,y=-62,z=31000,dx=32,dy=10,dz=64]
+> forceload remove 332224 31000 332255 31063
+reject (\[cdevtest\] .*(done=0|error=|placed=false)|\[(c3|zpwg9c|zeg)\] (error|no player|unknown)|\[zpth\] (error|watch start \S+ n=0)|Unknown (item|block|block type|entity|or incomplete command)|Incorrect argument for command|That position is not loaded|No player was found|no such bot|no such item)
+## CSW-252 | A freezing body takes 40% of attacks, arrows, TNT, lava, falls, cactus, a stove, a Create lava fan and an Immersive Engineering bullet
+@group A
+@family server/player/effects
+@feature cold_sweat
+@commands two bots without armor in two mirrored cells, one with Freezing (its body really cold: ce_temp_on), one plain; nine real hits, the same on both; `cdevtest hurts` reads each hit before armor
+@pass `r1231_check.py cold`: the largest hit of each kind on the freezing bot is 0.4 of the one on the plain bot (2% off allowed)
+@fails EffectRules.coldLowers, cold_lowers.json, resistFreezing (0.6). "no hit" on both: the setup of that hit (rig)
+@odds the largest hit counts, so regeneration, hunger and the half second after a hit do not matter; Freezing is given again before each hit, so the warm world cannot end it; a new player has no frost damage for an hour, so none mixes in
+@from temperature #191; feature_writeup/plan_1.4.0_leftovers_2.md rulings M7 and M38
+@jars creativeatmosphere creativecommon creativedevtools
+@code development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/temperature development/creativeAtmosphere/src/main/resources/data/creativeatmosphere/damage_tags/cold_lowers.json
+pace 0.2
+> gamerule doMobSpawning false
+> gamerule doDaylightCycle false
+> time set noon
+> weather clear
+> difficulty normal
+> forceload add 332256 31000 332287 31031
+sleep 3
+> fill 332256 -61 31000 332287 -61 31031 minecraft:obsidian
+> fill 332271 -60 31000 332271 -52 31031 minecraft:obsidian
+> pbot spawn cs252f 332263.5 -60 31008.5 minecraft:overworld survival
+waitlog \[starter-kit\] .* kit given to cs252f 30
+sleep 1
+> clear cs252f
+> effect clear cs252f
+> pbot pickup cs252f off
+> pbot spawn cs252c 332279.5 -60 31008.5 minecraft:overworld survival
+waitlog \[starter-kit\] .* kit given to cs252c 30
+sleep 1
+> clear cs252c
+> effect clear cs252c
+> pbot pickup cs252c off
+> pbot vulnerable cs252f on
+> attribute cs252f minecraft:generic.max_health base set 400
+> attribute cs252f minecraft:generic.knockback_resistance base set 1
+> effect give cs252f minecraft:instant_health 1 8 true
+> pbot vulnerable cs252c on
+> attribute cs252c minecraft:generic.max_health base set 400
+> attribute cs252c minecraft:generic.knockback_resistance base set 1
+> effect give cs252c minecraft:instant_health 1 8 true
+> tag cs252f add ce_temp_on
+> summon minecraft:iron_golem 332263.5 -60 31028.5 {Tags:["zr31src"],NoAI:1b,PersistenceRequired:1b}
+> say CSW252 begin
+> cdevtest hurts cs252f 12000
+> cdevtest hurts cs252c 12000
+> tp cs252f 332263.5 -60 31008.5 0 0
+> tp cs252c 332279.5 -60 31008.5 0 0
+> effect give cs252f creativeatmosphere:freezing 300 0 true
+sleep 0.5
+> cdevtest player cs252f
+> say CSW252 seg zombie
+> summon minecraft:zombie 332263.5 -60 31010.0 {Tags:["cs31m"],PersistenceRequired:1b,Silent:1b,ArmorItems:[{},{},{},{id:"minecraft:stone_button",Count:1b}]}
+> summon minecraft:zombie 332279.5 -60 31010.0 {Tags:["cs31m"],PersistenceRequired:1b,Silent:1b,ArmorItems:[{},{},{},{id:"minecraft:stone_button",Count:1b}]}
+sleep 5
+sleep 1.2
+> tp cs252f 332263.5 -60 31008.5 0 0
+> tp cs252c 332279.5 -60 31008.5 0 0
+> effect give cs252f creativeatmosphere:freezing 300 0 true
+sleep 0.5
+> cdevtest player cs252f
+> say CSW252 seg arrow
+> kill @e[tag=cs31m]
+> kill @e[tag=cs31m]
+> summon minecraft:arrow 332263.5 -59.0 31011.0 {Motion:[0.0d,0.0d,-2.0d],damage:3.0d}
+> summon minecraft:arrow 332279.5 -59.0 31011.0 {Motion:[0.0d,0.0d,-2.0d],damage:3.0d}
+sleep 1
+sleep 1.2
+> tp cs252f 332263.5 -60 31008.5 0 0
+> tp cs252c 332279.5 -60 31008.5 0 0
+> effect give cs252f creativeatmosphere:freezing 300 0 true
+sleep 0.5
+> cdevtest player cs252f
+> say CSW252 seg tnt
+> summon minecraft:tnt 332263.5 -60 31011.5 {Fuse:2s}
+> summon minecraft:tnt 332279.5 -60 31011.5 {Fuse:2s}
+sleep 1.5
+sleep 1.2
+> tp cs252f 332263.5 -60 31008.5 0 0
+> tp cs252c 332279.5 -60 31008.5 0 0
+> effect give cs252f creativeatmosphere:freezing 300 0 true
+sleep 0.5
+> cdevtest player cs252f
+> say CSW252 seg lava
+> fill 332263 -60 31007 332263 -60 31007 minecraft:glass
+> fill 332279 -60 31007 332279 -60 31007 minecraft:glass
+> fill 332263 -60 31009 332263 -60 31009 minecraft:glass
+> fill 332279 -60 31009 332279 -60 31009 minecraft:glass
+> execute positioned 332263 -60 31008 run setblock ~1 ~ ~ minecraft:glass
+> execute positioned 332279 -60 31008 run setblock ~1 ~ ~ minecraft:glass
+> execute positioned 332263 -60 31008 run setblock ~-1 ~ ~ minecraft:glass
+> execute positioned 332279 -60 31008 run setblock ~-1 ~ ~ minecraft:glass
+> setblock 332263 -60 31008 minecraft:lava
+> setblock 332279 -60 31008 minecraft:lava
+sleep 1
+> setblock 332263 -60 31008 minecraft:water
+> setblock 332279 -60 31008 minecraft:water
+sleep 1.2
+> tp cs252f 332263.5 -60 31008.5 0 0
+> tp cs252c 332279.5 -60 31008.5 0 0
+> effect give cs252f creativeatmosphere:freezing 300 0 true
+sleep 0.5
+> cdevtest player cs252f
+> say CSW252 seg fall
+> setblock 332263 -60 31008 minecraft:air
+> setblock 332279 -60 31008 minecraft:air
+> fill 332263 -60 31007 332263 -60 31007 minecraft:air
+> fill 332279 -60 31007 332279 -60 31007 minecraft:air
+> fill 332263 -60 31009 332263 -60 31009 minecraft:air
+> fill 332279 -60 31009 332279 -60 31009 minecraft:air
+> execute positioned 332263 -60 31008 run setblock ~1 ~ ~ minecraft:air
+> execute positioned 332279 -60 31008 run setblock ~1 ~ ~ minecraft:air
+> execute positioned 332263 -60 31008 run setblock ~-1 ~ ~ minecraft:air
+> execute positioned 332279 -60 31008 run setblock ~-1 ~ ~ minecraft:air
+> tp cs252f 332263.5 -50 31008.5 0 0
+> tp cs252c 332279.5 -50 31008.5 0 0
+sleep 3
+sleep 1.2
+> tp cs252f 332263.5 -60 31008.5 0 0
+> tp cs252c 332279.5 -60 31008.5 0 0
+> effect give cs252f creativeatmosphere:freezing 300 0 true
+sleep 0.5
+> cdevtest player cs252f
+> say CSW252 seg cactus
+> setblock 332263 -61 31008 minecraft:sand
+> setblock 332279 -61 31008 minecraft:sand
+> setblock 332263 -60 31008 minecraft:cactus
+> setblock 332279 -60 31008 minecraft:cactus
+sleep 1.5
+> setblock 332263 -60 31008 minecraft:air
+> setblock 332279 -60 31008 minecraft:air
+sleep 1.2
+> tp cs252f 332263.5 -60 31008.5 0 0
+> tp cs252c 332279.5 -60 31008.5 0 0
+> effect give cs252f creativeatmosphere:freezing 300 0 true
+sleep 0.5
+> cdevtest player cs252f
+> say CSW252 seg stove
+> setblock 332263 -61 31008 farmersdelight:stove[lit=true]
+> setblock 332279 -61 31008 farmersdelight:stove[lit=true]
+sleep 2
+> setblock 332263 -61 31008 minecraft:obsidian
+> setblock 332279 -61 31008 minecraft:obsidian
+sleep 1.2
+> tp cs252f 332263.5 -60 31008.5 0 0
+> tp cs252c 332279.5 -60 31008.5 0 0
+> effect give cs252f creativeatmosphere:freezing 300 0 true
+sleep 0.5
+> cdevtest player cs252f
+> say CSW252 seg fan
+> fill 332263 -60 31007 332263 -60 31007 minecraft:glass
+> fill 332279 -60 31007 332279 -60 31007 minecraft:glass
+> fill 332263 -60 31009 332263 -60 31009 minecraft:glass
+> fill 332279 -60 31009 332279 -60 31009 minecraft:glass
+> execute positioned 332263 -60 31008 run setblock ~1 ~ ~ minecraft:glass
+> execute positioned 332279 -60 31008 run setblock ~1 ~ ~ minecraft:glass
+> execute positioned 332263 -60 31008 run setblock ~-1 ~ ~ minecraft:glass
+> execute positioned 332279 -60 31008 run setblock ~-1 ~ ~ minecraft:glass
+> setblock 332263 -60 31009 minecraft:iron_bars
+> setblock 332279 -60 31009 minecraft:iron_bars
+> setblock 332263 -60 31010 minecraft:lava
+> setblock 332279 -60 31010 minecraft:lava
+> fill 332263 -59 31010 332263 -59 31011 minecraft:glass
+> fill 332279 -59 31010 332279 -59 31011 minecraft:glass
+> execute positioned 332263 -60 31010 run setblock ~1 ~ ~ minecraft:glass
+> execute positioned 332279 -60 31010 run setblock ~1 ~ ~ minecraft:glass
+> execute positioned 332263 -60 31010 run setblock ~-1 ~ ~ minecraft:glass
+> execute positioned 332279 -60 31010 run setblock ~-1 ~ ~ minecraft:glass
+> setblock 332263 -60 31011 create:encased_fan[facing=north]
+> setblock 332279 -60 31011 create:encased_fan[facing=north]
+> setblock 332263 -60 31012 create:creative_motor[facing=north]{ScrollValue:256}
+> setblock 332279 -60 31012 create:creative_motor[facing=north]{ScrollValue:256}
+sleep 5
+> fill 332263 -60 31010 332263 -60 31012 minecraft:air
+> fill 332279 -60 31010 332279 -60 31012 minecraft:air
+> setblock 332263 -60 31008 minecraft:water
+> setblock 332279 -60 31008 minecraft:water
+sleep 1.2
+> tp cs252f 332263.5 -60 31008.5 0 0
+> tp cs252c 332279.5 -60 31008.5 0 0
+> effect give cs252f creativeatmosphere:freezing 300 0 true
+sleep 0.5
+> cdevtest player cs252f
+> say CSW252 seg revolver
+> fill 332263 -60 31007 332263 -59 31012 minecraft:air
+> fill 332279 -60 31007 332279 -59 31012 minecraft:air
+> fill 332263 -60 31007 332263 -60 31007 minecraft:air
+> fill 332279 -60 31007 332279 -60 31007 minecraft:air
+> fill 332263 -60 31009 332263 -60 31009 minecraft:air
+> fill 332279 -60 31009 332279 -60 31009 minecraft:air
+> execute positioned 332263 -60 31008 run setblock ~1 ~ ~ minecraft:air
+> execute positioned 332279 -60 31008 run setblock ~1 ~ ~ minecraft:air
+> execute positioned 332263 -60 31008 run setblock ~-1 ~ ~ minecraft:air
+> execute positioned 332279 -60 31008 run setblock ~-1 ~ ~ minecraft:air
+> summon immersiveengineering:revolver_shot 332263.5 -59.2 31011.0 {Motion:[0.0d,0.0d,-2.0d],bulletType:"immersiveengineering:casull"}
+> summon immersiveengineering:revolver_shot 332279.5 -59.2 31011.0 {Motion:[0.0d,0.0d,-2.0d],bulletType:"immersiveengineering:casull"}
+sleep 1
+sleep 1.2
+> say CSW252 end
+sleep 1
+shell python3 "$INST/tools/scratch_query/batches/r1231/r1231_check.py" cold CSW252 cs252f cs252c zombie:mob:0.4 arrow:arrow:0.4 tnt:explosion:0.4 lava:lava:0.4 fall:fall:0.4 cactus:cactus:0.4 stove:farmersdelight.stove:0.4 fan:create.fan_lava:0.4 revolver:ieRevolver_casull:0.4
+expect verb=player name=cs252f effects=\S*creativeatmosphere:freezing
+reject verb=player name=cs252c effects=\S*creativeatmosphere:(chilly|cold|freezing)
+> kill @e[tag=zr31src]
+> kill @e[tag=cs31m]
+> pbot remove cs252f
+> pbot remove cs252c
+> fill 332256 -60 31000 332287 -52 31031 minecraft:air
+> fill 332256 -61 31000 332287 -61 31031 minecraft:grass_block
+> kill @e[type=item,x=332256,y=-62,z=31000,dx=32,dy=12,dz=32]
+> forceload remove 332256 31000 332287 31031
+> gamerule doDaylightCycle true
+reject (\[cdevtest\] .*(done=0|error=|placed=false)|\[(c3|zpwg9c|zeg)\] (error|no player|unknown)|\[zr31\] error|Unknown (item|block|block type|entity|or incomplete command)|Incorrect argument for command|That position is not loaded|No player was found|no such bot|no such item)
+
+## CSW-253 | A freezing body takes full damage from drowning, the void, Harming, a sonic boom, a Guardian beam, Wither, sweet berries and the cold itself
+@group A
+@family server/player/effects
+@feature cold_sweat
+@commands the two bots of CSW-252; Harming, Wither and the void are real, the other four are the game's own damage sources given by /zr31; then the hour without frost damage ends for the freezing bot
+@pass each hit is the same on both bots (2% off allowed); frost damage reads 2 (one heart)
+@fails EffectRules.coldLowers: a kind too many
+@odds a real Guardian also strikes a second time as its beam ends, as a melee hit of 6, which is lowered: this row reads the magic part only
+@from temperature #191; feature_writeup/plan_1.4.0_leftovers_2.md rulings M7 and M38
+@jars creativeatmosphere creativecommon creativedevtools
+@code development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/temperature development/creativeAtmosphere/src/main/resources/data/creativeatmosphere/damage_tags/cold_lowers.json
+pace 0.2
+> gamerule doMobSpawning false
+> gamerule doDaylightCycle false
+> time set noon
+> weather clear
+> difficulty normal
+> forceload add 332256 31000 332287 31031
+sleep 3
+> fill 332256 -61 31000 332287 -61 31031 minecraft:obsidian
+> fill 332271 -60 31000 332271 -52 31031 minecraft:obsidian
+> pbot spawn cs253f 332263.5 -60 31008.5 minecraft:overworld survival
+waitlog \[starter-kit\] .* kit given to cs253f 30
+sleep 1
+> clear cs253f
+> effect clear cs253f
+> pbot pickup cs253f off
+> pbot spawn cs253c 332279.5 -60 31008.5 minecraft:overworld survival
+waitlog \[starter-kit\] .* kit given to cs253c 30
+sleep 1
+> clear cs253c
+> effect clear cs253c
+> pbot pickup cs253c off
+> pbot vulnerable cs253f on
+> attribute cs253f minecraft:generic.max_health base set 400
+> attribute cs253f minecraft:generic.knockback_resistance base set 1
+> effect give cs253f minecraft:instant_health 1 8 true
+> pbot vulnerable cs253c on
+> attribute cs253c minecraft:generic.max_health base set 400
+> attribute cs253c minecraft:generic.knockback_resistance base set 1
+> effect give cs253c minecraft:instant_health 1 8 true
+> tag cs253f add ce_temp_on
+> summon minecraft:iron_golem 332263.5 -60 31028.5 {Tags:["zr31src"],NoAI:1b,PersistenceRequired:1b}
+> say CSW253 begin
+> cdevtest hurts cs253f 12000
+> cdevtest hurts cs253c 12000
+> tp cs253f 332263.5 -60 31008.5 0 0
+> tp cs253c 332279.5 -60 31008.5 0 0
+> effect give cs253f creativeatmosphere:freezing 300 0 true
+sleep 0.5
+> cdevtest player cs253f
+> say CSW253 seg drown
+> zr31 hit cs253f drown 6
+> zr31 hit cs253c drown 6
+sleep 1
+sleep 1.2
+> tp cs253f 332263.5 -60 31008.5 0 0
+> tp cs253c 332279.5 -60 31008.5 0 0
+> effect give cs253f creativeatmosphere:freezing 300 0 true
+sleep 0.5
+> cdevtest player cs253f
+> say CSW253 seg sonic
+> zr31 hit cs253f sonic 6
+> zr31 hit cs253c sonic 6
+sleep 1
+sleep 1.2
+> tp cs253f 332263.5 -60 31008.5 0 0
+> tp cs253c 332279.5 -60 31008.5 0 0
+> effect give cs253f creativeatmosphere:freezing 300 0 true
+sleep 0.5
+> cdevtest player cs253f
+> say CSW253 seg beam
+> zr31 hit cs253f beam 6
+> zr31 hit cs253c beam 6
+sleep 1
+sleep 1.2
+> tp cs253f 332263.5 -60 31008.5 0 0
+> tp cs253c 332279.5 -60 31008.5 0 0
+> effect give cs253f creativeatmosphere:freezing 300 0 true
+sleep 0.5
+> cdevtest player cs253f
+> say CSW253 seg berry
+> zr31 hit cs253f berry 6
+> zr31 hit cs253c berry 6
+sleep 1
+sleep 1.2
+> tp cs253f 332263.5 -60 31008.5 0 0
+> tp cs253c 332279.5 -60 31008.5 0 0
+> effect give cs253f creativeatmosphere:freezing 300 0 true
+sleep 0.5
+> cdevtest player cs253f
+> say CSW253 seg harming
+> effect give cs253f minecraft:instant_damage 1 0
+> effect give cs253c minecraft:instant_damage 1 0
+sleep 1
+sleep 1.2
+> tp cs253f 332263.5 -60 31008.5 0 0
+> tp cs253c 332279.5 -60 31008.5 0 0
+> effect give cs253f creativeatmosphere:freezing 300 0 true
+sleep 0.5
+> cdevtest player cs253f
+> say CSW253 seg wither
+> effect give cs253f minecraft:wither 5 0
+> effect give cs253c minecraft:wither 5 0
+sleep 5
+> effect clear cs253f minecraft:wither
+> effect clear cs253c minecraft:wither
+sleep 1.2
+> tp cs253f 332263.5 -60 31008.5 0 0
+> tp cs253c 332279.5 -60 31008.5 0 0
+> effect give cs253f creativeatmosphere:freezing 300 0 true
+sleep 0.5
+> cdevtest player cs253f
+> say CSW253 seg void
+> tp cs253f 332263.5 -140 31008.5
+> tp cs253c 332279.5 -140 31008.5
+sleep 2
+> tp cs253f 332263.5 -60 31008.5
+> tp cs253c 332279.5 -60 31008.5
+sleep 1.2
+> say CSW253 end
+sleep 1
+shell python3 "$INST/tools/scratch_query/batches/r1231/r1231_check.py" cold CSW253 cs253f cs253c drown:drown:1 sonic:sonic_boom:1 beam:indirectMagic:1 berry:sweetBerryBush:1 harming:magic:1 wither:wither:1 void:outOfWorld:1
+expect verb=player name=cs253f effects=\S*creativeatmosphere:freezing
+reject verb=player name=cs253c effects=\S*creativeatmosphere:(chilly|cold|freezing)
+> tp cs253f 332263.5 -60 31008.5
+> zr31 nograce cs253f
+> effect give cs253f creativeatmosphere:freezing 300 0 true
+sleep 8
+expect verb=hurts who=cs253f t=\d+ source=creativeatmosphere\.hypothermia amount=2(\.0)?\b
+> kill @e[tag=zr31src]
+> kill @e[tag=cs31m]
+> pbot remove cs253f
+> pbot remove cs253c
+> fill 332256 -60 31000 332287 -52 31031 minecraft:air
+> fill 332256 -61 31000 332287 -61 31031 minecraft:grass_block
+> kill @e[type=item,x=332256,y=-62,z=31000,dx=32,dy=12,dz=32]
+> forceload remove 332256 31000 332287 31031
+> gamerule doDaylightCycle true
+reject (\[cdevtest\] .*(done=0|error=|placed=false)|\[(c3|zpwg9c|zeg)\] (error|no player|unknown)|\[zr31\] error|Unknown (item|block|block type|entity|or incomplete command)|Incorrect argument for command|That position is not loaded|No player was found|no such bot|no such item)
+
+## CSW-254 | Chilly takes 5% and cold 10% off a zombie's hit
+@group A
+@family server/player/effects
+@feature cold_sweat
+@commands the two bots of CSW-252, one zombie each, first Chilly, then Cold
+@pass the largest hit is 0.95 and 0.90 of the one on the plain bot (2% off allowed)
+@fails resistChilly, resistCold
+@odds a zombie strikes for 3 on Normal, so the steps are 2.85 and 2.7
+@from temperature #191; feature_writeup/plan_1.4.0_leftovers_2.md rulings M7 and M38
+@jars creativeatmosphere creativecommon creativedevtools
+@code development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/temperature development/creativeAtmosphere/src/main/resources/data/creativeatmosphere/damage_tags/cold_lowers.json
+pace 0.2
+> gamerule doMobSpawning false
+> gamerule doDaylightCycle false
+> time set noon
+> weather clear
+> difficulty normal
+> forceload add 332256 31000 332287 31031
+sleep 3
+> fill 332256 -61 31000 332287 -61 31031 minecraft:obsidian
+> fill 332271 -60 31000 332271 -52 31031 minecraft:obsidian
+> pbot spawn cs254f 332263.5 -60 31008.5 minecraft:overworld survival
+waitlog \[starter-kit\] .* kit given to cs254f 30
+sleep 1
+> clear cs254f
+> effect clear cs254f
+> pbot pickup cs254f off
+> pbot spawn cs254c 332279.5 -60 31008.5 minecraft:overworld survival
+waitlog \[starter-kit\] .* kit given to cs254c 30
+sleep 1
+> clear cs254c
+> effect clear cs254c
+> pbot pickup cs254c off
+> pbot vulnerable cs254f on
+> attribute cs254f minecraft:generic.max_health base set 400
+> attribute cs254f minecraft:generic.knockback_resistance base set 1
+> effect give cs254f minecraft:instant_health 1 8 true
+> pbot vulnerable cs254c on
+> attribute cs254c minecraft:generic.max_health base set 400
+> attribute cs254c minecraft:generic.knockback_resistance base set 1
+> effect give cs254c minecraft:instant_health 1 8 true
+> tag cs254f add ce_temp_on
+> summon minecraft:iron_golem 332263.5 -60 31028.5 {Tags:["zr31src"],NoAI:1b,PersistenceRequired:1b}
+> say CSW254 begin
+> cdevtest hurts cs254f 12000
+> cdevtest hurts cs254c 12000
+> tp cs254f 332263.5 -60 31008.5 0 0
+> tp cs254c 332279.5 -60 31008.5 0 0
+> effect give cs254f creativeatmosphere:chilly 300 0 true
+sleep 0.5
+> cdevtest player cs254f
+> say CSW254 seg chilly
+> summon minecraft:zombie 332263.5 -60 31010.0 {Tags:["cs31m"],PersistenceRequired:1b,Silent:1b,ArmorItems:[{},{},{},{id:"minecraft:stone_button",Count:1b}]}
+> summon minecraft:zombie 332279.5 -60 31010.0 {Tags:["cs31m"],PersistenceRequired:1b,Silent:1b,ArmorItems:[{},{},{},{id:"minecraft:stone_button",Count:1b}]}
+sleep 5
+> kill @e[tag=cs31m]
+> kill @e[tag=cs31m]
+sleep 1.2
+> tp cs254f 332263.5 -60 31008.5 0 0
+> tp cs254c 332279.5 -60 31008.5 0 0
+> effect give cs254f creativeatmosphere:cold 300 0 true
+sleep 0.5
+> cdevtest player cs254f
+> say CSW254 seg cold
+> summon minecraft:zombie 332263.5 -60 31010.0 {Tags:["cs31m"],PersistenceRequired:1b,Silent:1b,ArmorItems:[{},{},{},{id:"minecraft:stone_button",Count:1b}]}
+> summon minecraft:zombie 332279.5 -60 31010.0 {Tags:["cs31m"],PersistenceRequired:1b,Silent:1b,ArmorItems:[{},{},{},{id:"minecraft:stone_button",Count:1b}]}
+sleep 5
+> kill @e[tag=cs31m]
+> kill @e[tag=cs31m]
+sleep 1.2
+> say CSW254 end
+sleep 1
+shell python3 "$INST/tools/scratch_query/batches/r1231/r1231_check.py" cold CSW254 cs254f cs254c chilly:mob:0.95 cold:mob:0.9
+expect verb=player name=cs254f effects=\S*creativeatmosphere:chilly
+expect verb=player name=cs254f effects=\S*creativeatmosphere:cold
+reject verb=player name=cs254c effects=\S*creativeatmosphere:(chilly|cold|freezing)
+> kill @e[tag=zr31src]
+> kill @e[tag=cs31m]
+> pbot remove cs254f
+> pbot remove cs254c
+> fill 332256 -60 31000 332287 -52 31031 minecraft:air
+> fill 332256 -61 31000 332287 -61 31031 minecraft:grass_block
+> kill @e[type=item,x=332256,y=-62,z=31000,dx=32,dy=12,dz=32]
+> forceload remove 332256 31000 332287 31031
+> gamerule doDaylightCycle true
+reject (\[cdevtest\] .*(done=0|error=|placed=false)|\[(c3|zpwg9c|zeg)\] (error|no player|unknown)|\[zr31\] error|Unknown (item|block|block type|entity|or incomplete command)|Incorrect argument for command|That position is not loaded|No player was found|no such bot|no such item)

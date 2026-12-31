@@ -1,0 +1,39 @@
+# SPDX-License-Identifier: GPL-3.0-only
+# Run r1231, plan_1.4.0_leftovers_2.md step 7: the open Frostbitten Backport row, in its own bare launch (client_own.sh fbb: Forge, Frostbitten
+# Backport and the capture driver only, own game folder, cache removed). Not part of any shared list. No row has run.
+
+@@section 1
+@@title Frostbitten Backport: the asset cache from a local 26.4 client jar (own launch)
+@@family client/world/mobs
+@@feature frostbitten_backport
+@@phase client
+@@date 2026-12-31
+@@reviewed 2026-12-31
+@@jars frostbittenbackport
+@@sources feature_writeup/frostbitten_backport.md
+@@code development/frostbittenBackport/src/main/java/com/SaintAlfonzo/frostbittenbackport/client/assets
+
+## FBB-36 | Local jar: [assets] localJar names a 26.4 client jar, and the cache fills from it and the launcher's sounds without a download
+@group client own launch (client_own.sh fbb: cache removed, `localJar` set, offline off, the launcher's assets folder linked into the game folder)
+@client true
+@commands the boot log; a Parched summoned and shot
+@pass 275 files built, 106 of them from fbb_localjar/client-26.4.jar and 169 sounds from a local folder; no download, no failure, no chat warning; LOOK: the Parched is textured
+@fails FBClientConfig ([assets] localJar, resolved against the game folder), AssetCache.localJars. "using the cache": the cache folder was not removed (rig)
+@odds the old text wanted `offline = true` with the jar alone. That cannot fill a cache by design: a client jar holds no sounds, and offline skips the launcher's folders too (the comment of the setting says so)
+@from frostbitten_backport.md FBB-36; deferred since r1212 for want of a 26.4 client jar, which the launcher has (26.4-rc-1; all 106 files and 169 sounds match the manifest's SHA-1)
+bootexpect FrostbittenAssets: built 275 files into frostbittenbackport_assets in \d+ ms: .*106 from .*fbb_localjar/client-26\.4\.jar.*169 sounds
+bootreject (?i)FrostbittenAssets:.*(download|could not|unreadable)
+do {"macro": "clean_shot"}
+do {"wait": 60}
+bootreject \[CHAT\].*frostbittenbackport_assets
+do {"cmd": "fill 40 99 -3 50 99 10 minecraft:stone", "allow_fail": true}
+do {"cmd": "fill 40 100 -3 50 104 10 minecraft:air", "allow_fail": true}
+do {"cmd": "summon frostbittenbackport:parched 45.5 100 3.5 {NoAI:1b,PersistenceRequired:1b,Rotation:[180f,0f],Tags:[\"c36\"]}"}
+do {"look": {"from": "45.5 101.62 0", "yaw": 0, "pitch": 10}}
+do {"fly": true}
+do {"wait": 40}
+do {"target": true}
+shot parched_local_jar hide=hud,hand
+do {"cmd": "kill @e[tag=c36]", "allow_fail": true}
+do {"macro": "clean_shot_end"}
+look parched_local_jar: the Parched has its texture, no purple and black

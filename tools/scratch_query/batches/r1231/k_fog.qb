@@ -1,0 +1,154 @@
+# SPDX-License-Identifier: GPL-3.0-only
+# Run r1231, plan_1.4.0_leftovers_2.md step 7: the Nether fog of step 3 (ruling M8), a launch of its own WITH Distant Horizons (client_own.sh
+# fog: --dh, render distance 12, the tests_draft tweaks_probe.js for /zct: the copy in tools/scratch_query has no `fog` and no biome for `vista`). It needs the Creative Compat jar of step 3. No row has run.
+
+@@section 1
+@@title 1.4.0 leftovers 2, step 3: Nether fog full at 8 chunks, no Distant Horizons there (own launch)
+@@family client/world/worldgen
+@@feature creative_compat
+@@phase client
+@@date 2026-12-31
+@@reviewed 2026-12-31
+@@jars creativecompat creativecommon creativedevtools
+@@sources feature_writeup/plan_1.4.0_leftovers_2.md
+@@code development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/fog development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/mixin/NetherFogMixin.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/mixin/DhIgnoredDimensionMixin.java
+
+## CMP-98 | Nether fog with Distant Horizons installed: solid at 8 chunks at render distance 12, from 4 chunks on in basalt deltas and soul sand valley, from 6 in the other three; no distant terrain
+@group client
+@client true
+@commands render distance 12, Distant Horizons on; a spectator in each vanilla Nether biome at the spot of that biome with the longest free view (`/zct vista * BIOME`), the fog distances read there, one shot each; the sizes of Distant Horizons' files
+@pass the game's fog reads 64 to 128 blocks in basalt deltas and soul sand valley and 96 to 128 in the other three; LOOK: nothing shows past the fog
+@odds a spot within about 10 blocks of another biome reads a start between 64 and 96: the blend, accepted in every biome. All of one kind wrong is a FAIL, which the count catches
+@fails BiomeFog, FogRules.span, [fog] netherEnd (128); distant terrain seen: DhIgnoredDimensionMixin. A vista line with free under 60: a closed spot, no FAIL
+@from creative-compat-publish #68 (M8, replaces LA7); CQ-CMP-98 of r1228b (batch fault: `vista *` without a biome moved the soul sand shot out of its biome) and CMP-107 of r1229. The part with netherFarTerrainFog is gone, the setting is
+do [{"screen": "close"}, {"wait": 3}]
+do {"macro": "clean_shot"}
+> gamemode spectator @s
+> gamerule doMobSpawning false
+> effect clear @s
+> execute in minecraft:the_nether positioned 0 70 0 run locate biome minecraft:nether_wastes
+waitlog The nearest minecraft:nether_wastes 300
+capture A The nearest minecraft:nether_wastes is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
+> execute in minecraft:the_nether run tp @s {A1} 70 {A3} 0 0
+do {"wait": "chunks"}
+do {"wait": 200}
+> zct vista * minecraft:nether_wastes
+waitlog \[zct\] (vista|error) 60
+do {"wait": "chunks"}
+do {"wait": 300}
+shot nether_wastes hide=hud
+expect \[zct\] vista biome=minecraft:nether_wastes free=
+> zct fog nether_wastes
+waitlog \[zct\] (fog nether_wastes|error) 30
+expect \[zct\] fog nether_wastes near=(6[4-9]|[78]\d|9[0-6])-128\b
+> execute in minecraft:the_nether positioned 0 70 0 run locate biome minecraft:basalt_deltas
+waitlog The nearest minecraft:basalt_deltas 300
+capture B The nearest minecraft:basalt_deltas is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
+> execute in minecraft:the_nether run tp @s {B1} 70 {B3} 0 0
+do {"wait": "chunks"}
+do {"wait": 200}
+> zct vista * minecraft:basalt_deltas
+waitlog \[zct\] (vista|error) 60
+do {"wait": "chunks"}
+do {"wait": 300}
+shot basalt_deltas hide=hud
+expect \[zct\] vista biome=minecraft:basalt_deltas free=
+> zct fog basalt_deltas
+waitlog \[zct\] (fog basalt_deltas|error) 30
+expect \[zct\] fog basalt_deltas near=(6[4-9]|[78]\d|9[0-6])-128\b
+> execute in minecraft:the_nether positioned 0 70 0 run locate biome minecraft:crimson_forest
+waitlog The nearest minecraft:crimson_forest 300
+capture C The nearest minecraft:crimson_forest is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
+> execute in minecraft:the_nether run tp @s {C1} 70 {C3} 0 0
+do {"wait": "chunks"}
+do {"wait": 200}
+> zct vista * minecraft:crimson_forest
+waitlog \[zct\] (vista|error) 60
+do {"wait": "chunks"}
+do {"wait": 300}
+shot crimson_forest hide=hud
+expect \[zct\] vista biome=minecraft:crimson_forest free=
+> zct fog crimson_forest
+waitlog \[zct\] (fog crimson_forest|error) 30
+expect \[zct\] fog crimson_forest near=(6[4-9]|[78]\d|9[0-6])-128\b
+> execute in minecraft:the_nether positioned 0 70 0 run locate biome minecraft:warped_forest
+waitlog The nearest minecraft:warped_forest 300
+capture D The nearest minecraft:warped_forest is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
+> execute in minecraft:the_nether run tp @s {D1} 70 {D3} 0 0
+do {"wait": "chunks"}
+do {"wait": 200}
+> zct vista * minecraft:warped_forest
+waitlog \[zct\] (vista|error) 60
+do {"wait": "chunks"}
+do {"wait": 300}
+shot warped_forest hide=hud
+expect \[zct\] vista biome=minecraft:warped_forest free=
+> zct fog warped_forest
+waitlog \[zct\] (fog warped_forest|error) 30
+expect \[zct\] fog warped_forest near=(6[4-9]|[78]\d|9[0-6])-128\b
+> execute in minecraft:the_nether positioned 0 70 0 run locate biome minecraft:soul_sand_valley
+waitlog The nearest minecraft:soul_sand_valley 300
+capture E The nearest minecraft:soul_sand_valley is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
+> execute in minecraft:the_nether run tp @s {E1} 70 {E3} 0 0
+do {"wait": "chunks"}
+do {"wait": 200}
+> zct vista * minecraft:soul_sand_valley
+waitlog \[zct\] (vista|error) 60
+do {"wait": "chunks"}
+do {"wait": 300}
+shot soul_sand_valley hide=hud
+expect \[zct\] vista biome=minecraft:soul_sand_valley free=
+> zct fog soul_sand_valley
+waitlog \[zct\] (fog soul_sand_valley|error) 30
+expect \[zct\] fog soul_sand_valley near=(6[4-9]|[78]\d|9[0-6])-128\b
+count \[zct\] fog (basalt_deltas|soul_sand_valley) near=(6[4-9]|7\d)-128\b >= 1
+count \[zct\] fog (nether_wastes|crimson_forest|warped_forest) near=9[0-6]-128\b >= 2
+shell find saves -name 'DistantHorizons.sqlite*' -printf '%P %s bytes\n'
+> execute in minecraft:overworld run tp @s 0 121 0 0 0
+do {"wait": "chunks"}
+> gamemode creative @s
+do {"macro": "clean_shot_end"}
+look each of the five shots: clear near you, thickening evenly, fully fogged at 8 chunks although 12 are drawn; no distant terrain, no ring, no hole in the fog; colors as before: wastes dark red, deltas black-gray, crimson orange-red, warped teal, soul sand valley brown
+look the list of Distant Horizons' files: none under DIM-1, or an empty one (under about 200 KB)
+reject (\[zct\] error|Unknown (item|block|block type|entity|or incomplete command)|Incorrect argument for command|That position is not loaded|No player was found)
+
+## CMP-124 | Ten trips Overworld -> Nether -> Overworld: no crash; the Overworld has its distant terrain and its fog back each time
+@group client
+@client true
+@commands a shot of the overworld from 121 up once its distant terrain is drawn, ten trips to the Nether and back, the same shot again; the Nether's fog read on the last trip
+@pass no crash report; the Nether's fog still ends at 128; LOOK: the two overworld shots show the same distant terrain to the same distance, no Nether fog
+@fails DhIgnoredDimensionMixin (Distant Horizons unloads and loads its levels on every trip), DhDimensionView (no override may stay), BiomeFog (its fog outside the Nether)
+@odds terrain that is only thinner in the second shot is still loading: 15 s of waiting are the limit of this row, look at the distance it reaches
+@from creative-compat-publish #68 (M8: "Overworld -> Nether -> Overworld brings its terrain and fog back")
+> gamemode spectator @s
+> gamerule doDaylightCycle false
+> time set noon
+> weather clear
+> execute in minecraft:overworld run tp @s 0.5 121 0.5 0 10
+do {"wait": "chunks"}
+sleep 30
+shot overworld_before hide=hud
+repeat 10
+> execute in minecraft:the_nether run tp @s 0.5 90 0.5 0 0
+do {"wait": "chunks"}
+sleep 3
+> execute in minecraft:overworld run tp @s 0.5 121 0.5 0 10
+do {"wait": "chunks"}
+sleep 3
+end
+> execute in minecraft:the_nether run tp @s 0.5 90 0.5 0 0
+do {"wait": "chunks"}
+sleep 3
+> zct fog eleventh
+waitlog \[zct\] (fog eleventh|error) 30
+expect \[zct\] fog eleventh near=(6[4-9]|[78]\d|9[0-6])-128\b
+> execute in minecraft:overworld run tp @s 0.5 121 0.5 0 10
+do {"wait": "chunks"}
+sleep 15
+shot overworld_after hide=hud
+> gamerule doDaylightCycle true
+> gamemode creative @s
+look overworld_before and overworld_after: the same view, distant terrain equally far, the same sky and haze, no red or dark fog
+bootreject (?i)(mixin apply .*creativecompat.*failed|creativecompat\.mixins\.json:\w+.*(failed|error|could not)|NoClassDefFoundError: com/seibel|ClassNotFoundException: com\.seibel)
+reject (?i)(---- Minecraft Crash Report|OutOfMemoryError|\[zct\] error)
+reject (Unknown (item|block|block type|entity|or incomplete command)|Incorrect argument for command|That position is not loaded|No player was found)

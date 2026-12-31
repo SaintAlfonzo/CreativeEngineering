@@ -1,0 +1,87 @@
+# SPDX-License-Identifier: GPL-3.0-only
+# Run r1231, plan_1.4.0_leftovers_2.md step 7: mushroom colony rates (step 1, cooking and worldgen) and the lush cave items of CQ-FTW-01, in
+# a NEW normal world, seed 8675309 (group B). Run in order. No probe is used: the /reload that brings one in would drop Chunky's commands.
+# No row has run.
+
+@@section 1
+@@title 1.4.0 leftovers 2, step 1: mushroom colonies in caves; loose plant items in new lush caves
+@@family server/worldgen/features
+@@feature fungi_delight
+@@phase worldgen
+@@date 2026-12-31
+@@reviewed 2026-12-31
+@@prep difficulty=normal spawn-monsters=false spawn-animals=false spawn-npcs=false level-seed=8675309
+@@jars creativeworldgen creativedelight creativedevtools
+@@sources feature_writeup/plan_1.4.0_leftovers_2.md feature_writeup/fungi_delight.md
+@@code development/creativeWorldgen/src/main/resources/packs kubejs/generation_scripts/worldgen/mushroom_spawns.json
+
+## FGD-42 | Mushroom colony rates in the jar: caves 1 in 40 chunks for red and brown, 1 in 5 for inky and morel; lush caves 1 in 8 and 1 in 60; cave carrots as before
+@group B
+@family server/data/farming
+@commands `r1231_check.py rates` on the installed Creative Worldgen jar
+@pass every line ok: 8 colony files and 4 cave carrot files
+@fails mushroom_spawns.json not generated into the jar, or an old jar in mods/
+@from feature_writeup/plan_1.4.0_leftovers_2.md ruling M10
+> say FGD42 jar read
+sleep 1
+shell python3 "$INST/tools/scratch_query/batches/r1231/r1231_check.py" rates 'mods/creativeworldgen-*.jar'
+
+## FGD-43 | Mushroom colonies and cave carrots counted in 12,996 new chunks, against what the rates give in this terrain
+@group B, fresh world
+@commands Chunky radius 900 around 0 0; `r1231_check.py colonies` reads the saved chunks, about 2 minutes
+@pass the count is there: 12,000 chunks or more. Lush caves: red or brown and inky or morel inside the printed range, red and brown ahead; cave carrots inside theirs and in 0.70 to 1.60 % of the stone floors. The cave colonies are only reported, for the owner's question on stone floors (their light rule stays)
+@fails the rates (FGD-42 first). Fewer than 12,000 chunks: Chunky, no product fault
+@odds each range is the expected number with 2.6 standard deviations and the error of the count itself (40 %): about 1 miss by chance in 50 runs. A cave line marked "note" is a number outside its range, no FAIL
+@from feature_writeup/plan_1.4.0_leftovers_2.md ruling M10; farming/wild-crops
+> gamerule doMobSpawning false
+> chunky cancel
+> chunky world minecraft:overworld
+> chunky shape square
+> chunky center 0 0
+> chunky radius 900
+> chunky start
+waitlog Task finished for minecraft:overworld 3600
+> save-all flush
+waitlog Saved the game 300
+shell python3 "$INST/tools/scratch_query/batches/r1231/r1231_check.py" colonies @ --box -900 -900 899 899 --min-chunks 12000 --workers 2
+reject (Unknown (item|block|block type|entity|or incomplete command)|Incorrect argument for command|That position is not loaded)
+
+## FTW-01 | New lush caves: aquifer water washes no plants off the cave floor
+@group B
+@feature perf
+@commands three lush caves in land nobody visited, 9 x 9 chunks each kept loaded for 80 s; the item entities within 64 blocks of the cave
+@pass no seed, azalea, glow berry, small dripleaf or spore blossom item in any of the three; at most 4 moss carpets each
+@fails FirstTickWater and its 3 mixins, `[worldgen.systems] firstTickWater`, `[worldgen.first_tick_water] windowTicks` (600)
+@odds 2 loose moss carpets are Terralith's: its underground witch hut (witchhut_01.nbt) saves them as items, and two huts can stand in reach. Washed-out carpets come with the other plants
+@from pack/server #14; CQ-FTW-01 of r1222 and r1223 (its look passed on 2026-12-24, its item rule counted the hut's 2 carpets as a fault). No client: only the count was open
+@code development/creativeWorldgen/src/main/java/com/SaintAlfonzo/creativeworldgen/worldgen/FirstTickWater.java
+> execute positioned 3000 0 3000 run locate biome minecraft:lush_caves
+waitlog (?i)(nearest minecraft:lush_caves is at|could not find .{0,40}minecraft:lush_caves) 400
+capture A nearest minecraft:lush_caves is at \[(-?\d+), (-?\d+), (-?\d+)\]
+> forceload add {A1-64} {A3-64} {A1+64} {A3+64}
+waitlog Marked \d+ chunks in minecraft:overworld .*to be force loaded 400
+sleep 80
+> cdevtest items {A1} {A2} {A3} 64
+waitlog verb=items done=1 60
+> forceload remove {A1-64} {A3-64} {A1+64} {A3+64}
+> execute positioned -4000 0 3000 run locate biome minecraft:lush_caves
+waitlog (?i)(nearest minecraft:lush_caves is at|could not find .{0,40}minecraft:lush_caves) 400
+capture B nearest minecraft:lush_caves is at \[(-?\d+), (-?\d+), (-?\d+)\]
+> forceload add {B1-64} {B3-64} {B1+64} {B3+64}
+waitlog Marked \d+ chunks in minecraft:overworld .*to be force loaded 400
+sleep 80
+> cdevtest items {B1} {B2} {B3} 64
+waitlog verb=items done=1 60
+> forceload remove {B1-64} {B3-64} {B1+64} {B3+64}
+> execute positioned 3000 0 -4000 run locate biome minecraft:lush_caves
+waitlog (?i)(nearest minecraft:lush_caves is at|could not find .{0,40}minecraft:lush_caves) 400
+capture C nearest minecraft:lush_caves is at \[(-?\d+), (-?\d+), (-?\d+)\]
+> forceload add {C1-64} {C3-64} {C1+64} {C3+64}
+waitlog Marked \d+ chunks in minecraft:overworld .*to be force loaded 400
+sleep 80
+> cdevtest items {C1} {C2} {C3} 64
+waitlog verb=items done=1 60
+> forceload remove {C1-64} {C3-64} {C1+64} {C3+64}
+count verb=items items= == 3
+reject verb=items items=\S*(_seeds|azalea|glow_berries|small_dripleaf|spore_blossom|moss_carpet:([5-9]|\d\d))
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity|or incomplete command)|Incorrect argument for command|That position is not loaded)
