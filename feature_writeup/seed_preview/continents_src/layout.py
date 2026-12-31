@@ -22,7 +22,7 @@ POOL={(0,'Snowy','low'):W('snowy_plains 2.05 cold_shrubland 1.9 wintry_lowlands 
 NORTHERN=[IX[n] for n in ('wintry_forest','snowy_badlands')]; NPEAK=[IX[n] for n in ('scarlet_mountains','emerald_peaks')]      # only in the northernmost fifth of the frozen land; the northernmost summits of a band
 FLOWER={1:('moonlight_valley .5 blooming_plateau .2 blooming_valley .2','moonlight_grove .6 lavender_forest 1.2'),2:('lavender_valley .5 sunflower_plains .4 blooming_plateau .3 sakura_valley .3 blooming_valley .3','sakura_grove 1 flower_forest .6'),3:('amethyst_rainforest 1 amethyst_canyon .6',)*2}      # open, wooded
 FL=dict(share={1:.03,2:.095,3:.095},size=(450,950),apart=1250,blob=2.6); CLEAR=dict(share=.013,size=(150,300),apart=700); OASIS=dict(share=.025,size=(200,420),apart=1000)      # share of the band; blocks across; blob: km²
-SWAMP=dict(km2=(1.6,2.2),apart=4500,floor=62.6,keep=.12); YELLOW=dict(km2=(.7,1.1),apart=3500); CONE=dict(rim=(120,160),foot=(330,430),up=(45,75),deep=(20,60)); STRETCH=(1,1.5)
+SWAMP=dict(km2=(2.,2.9),warm=2,temperate=(2,3),apart=2800,floor=62.6,keep=.12); YELLOW=dict(km2=(.7,1.1),apart=3500); CONE=dict(rim=(120,160),foot=(330,430),up=(45,75),deep=(20,60)); STRETCH=(1,1.5); STRIP=dict(share=.65,wide=(48,16),up=(13,7))      # part of the jungle coast; blocks inland; blocks above the sea
 def low_(a,k=3):
 	for _ in range(k): a=blur(a)
 	return a
@@ -71,7 +71,7 @@ def fill(ids,size,pool,only=None):             # one biome per unit so that ever
 def pieces(L): from survey import label2; return label2(L)
 class Plan:
 	def __init__(self,seed,land,y,Z,A,z0,x0):
-		self.seed=seed; self.land=land.copy(); self.Z=Z; self.z0,self.x0=z0,x0; self.h,self.w=h,w=land.shape; self.y=y.astype(np.float32).copy(); self.y0=y.astype(np.float32).copy(); r=self.r=B.rng(seed,21); n=max(h,w); self.s=lambda b: np.clip(B.soft(r,n,max(3,n*GS//b))[:h,:w],-2.2,2.2); self.own=A.own; self.cost=A.cost; self.wall=A.rg|A.ln; self.ln=A.ln; self.zz=(z0+(np.arange(h)+.5)*GS)[:,None]*np.ones((1,w)); self.xx=(x0+(np.arange(w)+.5)*GS)[None]*np.ones((h,1)); self.info=[]
+		self.seed=seed; self.land=land.copy(); self.Z=Z; self.z0,self.x0=z0,x0; self.h,self.w=h,w=land.shape; self.y=y.astype(np.float32).copy(); self.y0=y.astype(np.float32).copy(); r=self.r=B.rng(seed,21); n=max(h,w); self.s=lambda b: np.clip(B.soft(self.r,n,max(3,n*GS//b))[:h,:w],-2.2,2.2); self.own=A.own; self.cost=A.cost; self.wall=A.rg|A.ln; self.ln=A.ln; self.zz=(z0+(np.arange(h)+.5)*GS)[:,None]*np.ones((1,w)); self.xx=(x0+(np.arange(w)+.5)*GS)[None]*np.ones((h,1)); self.info=[]
 		self.most(); self.bd=np.minimum(B.HZ-np.abs(self.zz),B.HX-np.abs(self.xx)); self.bio=np.full((h,w),NO,np.uint8); self.keep=np.zeros((h,w),bool); self.sky=np.zeros((h,w),np.uint8); self.ys=low_(np.where(land,self.y,62),3); self.dsea=self.far(~land); self.km=land.sum()*4e-4
 		q=pieces(self.land.astype(int)); a=np.bincount(q.ravel())*4e-4; self.main=self.land&(a[q]>=4)      # blobs only start on land of 4 km² or more
 		self.families(); self.tiers(); self.swamps(); self.base(); self.stretch(); self.patches(); self.coast(); self.land0=self.land.copy(); self.islets(); self.skies(); self.dunes(); self.tidy(); self.ensure()
@@ -95,8 +95,10 @@ class Plan:
 		for i,j in old: q[(self.zz-self.zz[i,j])**2+(self.xx-self.xx[i,j])**2<apart**2]=-1e9
 		k=int(q.argmax()); return None if q.flat[k]<-1e8 else divmod(k,self.w)
 	def paint(self,c,name): self.bio[c]=IX[name] if isinstance(name,str) else name; self.keep[c]=True
-	def swamps(self):                          # two or three blobs: one of mangrove in the warm band, one or two of swamp with orchid swamp; low ground, better at a coast
-		r=self.r; sm=low_(self.ys,14); L=[]; near=np.clip(1-self.dsea/900,0,1); todo=[3]+([1,2] if r.random()<.5 else [int(r.choice((1,2)))]); free=self.main&~self.wall; self.swamp=np.zeros((self.h,self.w),bool)
+	def swamps(self):                          # two blobs of mangrove in the warm band, two or three of swamp with orchid swamp in the temperate one; low ground, better at a coast
+		old=self.r; q=[3]+([1,2] if old.random()<.5 else [int(old.choice((1,2)))])      # the draws of the sixth round, so that the other biomes stay where they were
+		for v in q: self.s(3000); old.uniform(); self.s(500); self.s(180); v!=3 and self.s(650)
+		r=self.r=B.rng(self.seed,31); sm=low_(self.ys,14); L=[]; near=np.clip(1-self.dsea/900,0,1); todo=[3,2]*2+[2]*(int(r.integers(SWAMP['temperate'][0],SWAMP['temperate'][1]+1))-2); free=self.main&~self.wall; self.swamp=np.zeros((self.h,self.w),bool)
 		for q in todo:
 			ok=free&(self.Z==q)&(self.dsea>120)&(self.bd>800); p=self.site(-np.maximum(sm-66,0)/9+2.2*near+.7*self.s(3000),ok,SWAMP['apart'],L)
 			if p is None: continue
@@ -104,7 +106,7 @@ class Plan:
 			if q==3: self.paint(c,'mangrove_swamp')
 			else: mix=self.s(650); a=np.quantile(mix[c],.58); self.paint(c,'swamp'); o=mix[c]>a; self.paint((c[0][o],c[1][o]),'orchid_swamp')
 			self.info.append(('swamp','FCTWH'[q],round(len(c[0])*4e-4,2),'coast' if self.dsea[c].min()<60 else 'inland',tuple(int(v) for v in (self.xx[p],self.zz[p]))))
-		k=low_(self.swamp.astype(np.float32),5); k=np.where(self.land,k,0); t=SWAMP['floor']+SWAMP['keep']*np.maximum(self.y-62,0); self.y=np.where((self.y>=62),np.maximum(self.y*(1-k)+np.minimum(t,self.y)*k,62.1),self.y).astype(np.float32)      # the ground sinks to about sea level
+		self.r=old; k=low_(self.swamp.astype(np.float32),5); k=np.where(self.land,k,0); t=SWAMP['floor']+SWAMP['keep']*np.maximum(self.y-62,0); self.y=np.where((self.y>=62),np.maximum(self.y*(1-k)+np.minimum(t,self.y)*k,62.1),self.y).astype(np.float32)      # the ground sinks to about sea level
 	def base(self):
 		r=self.r; big=self.land&~self.keep; un=self.own.astype(np.int64)*100+self.Z*10+self.tier; cold=np.quantile(self.zz[self.land&(self.Z==0)],.2) if (self.land&(self.Z==0)).any() else -1e9; T=('low','high','bare','snow')
 		for q in range(5):
@@ -165,17 +167,14 @@ class Plan:
 				if not f.any(): break
 				v=divmod(int(r.choice(np.flatnonzero(f))),self.w); a=grow(v,int(np.pi*(r.uniform(70,130)/GS/2)**2)+1,np.ones(ok.shape),m); self.paint(a,'caldera'); b=np.zeros(ok.shape,np.float32); b[a]=1; self.y-=low_(b,2)*10
 			self.info.append(('yellowstone',round(len(c[0])*4e-4,2),int(self.y0[p]),tuple(int(v) for v in (self.xx[p],self.zz[p]))))
-	def strips(self):                          # basalt cliffs in long thin stretches along the jungle coast; the ground there rises to a cliff
-		r=self.r; d=self.dsea; ok=self.land&(self.Z==3)&(self.fam==0)&(d<=100+30*self.s(700))&~self.keep&~self.ln; L=[]; got=0.; km=0; want=.0045*self.km; m=np.zeros(ok.shape,bool)
-		while got<want and len(L)<12:
-			p=self.site(self.s(1800)+r.normal(size=ok.shape)*.05,ok&~m,1500,L)
-			if p is None: break
-			L.append(p); c=grow(p,int(r.uniform(.14,.34)/4e-4),np.ones(ok.shape),ok&~m)
-			if len(c[0])<120: continue
-			m[c]=True; got+=len(c[0])*4e-4; km+=max(np.ptp(c[0]),np.ptp(c[1]))*GS/1e3
-		self.paint(m,'basalt_cliffs'); k=low_(m.astype(np.float32),1)*self.land; self.y=np.maximum(self.y,62.1*(k>0)+k*(24+7*np.clip(self.s(400),-1,1))).astype(np.float32); self.info.append(('basalt strips',int(sum(1 for p in L if m[p])),round(got,2),'km long in all',round(km,1)))
+	def strips(self):                          # a thin strip of basalt cliffs at the water along most of the jungle coast; low cliffs, the ground behind stays
+		self.r=B.rng(self.seed,33); d=edt(~self.land,40)*(GS/STEP); hem=self.land&(self.Z==3)&(self.fam==0)&~self.swamp&(self.bio!=IX['volcanic_crater'])&~self.ln; shore=hem&(d<=30); m=np.zeros(hem.shape,bool)
+		if shore.any(): v=self.s(1500)+.35*self.s(500); m=hem&(d<=STRIP['wide'][0]+STRIP['wide'][1]*np.clip(self.s(320),-1,1))&(v>=np.quantile(v[shore],1-STRIP['share']))
+		q=pieces(m.astype(int)); m&=np.bincount(q.ravel())[q]>=10; self.paint(m,'basalt_cliffs'); self.strip=m
+		top=62+STRIP['up'][0]+STRIP['up'][1]*np.clip(self.s(400)+.5*self.s(150),-1,1); self.y=np.where(m,np.maximum(self.y,top),self.y).astype(np.float32)
+		self.info.append(('basalt strips',int((np.bincount(pieces(m.astype(int)).ravel())>0).sum()-1),round(m.sum()*4e-4,2),'share of the jungle coast',round(float((m&shore).sum()/max(shore.sum(),1)),2),'coast km',round(shore.sum()*GS/1e3,1),'y',[int(v) for v in np.percentile(self.y[m],(10,50,90))] if m.any() else []))
 	def coast(self):
-		self.strips()
+		self.strips(); self.r=B.rng(self.seed,32)
 		sl=self.y<70+3*self.s(400); d=self.dsea; g=self.s(1300)+.4*self.s(400); kind=self.s(2600); free=self.land&~self.keep; hot=[IX[n] for n in ('beach','snowy_beach','gravel_beach','stony_shore')]
 		b=free&(d<=70+18*self.s(200))&sl&(g>np.array((-.55,-.35,-.9,-1.2,.6))[self.Z]); nm=np.where(self.Z==0,hot[1],np.where((self.Z<4)&(kind>.75),hot[2],hot[0])); self.bio[b]=nm[b]; self.keep|=b
 		s=free&~b&(self.Z==2)&(d<=130)&(self.y>84)&(self.y<150)&(g>.1); self.bio[s]=hot[3]; self.keep|=s

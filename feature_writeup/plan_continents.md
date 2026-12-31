@@ -112,6 +112,8 @@ Rows: `biomes #34` to `#36`. Open decisions: [plan_continents_decisions.md](plan
 | CNT-101 | "increase the treeline in cold to 156 and snowline to ~175" | Cold band: tree line y 156 (was 138), snow line y 175 (was 160) | 2026-12-31 | chat 2026-12-31 |
 | CNT-102 | "i like seed 35, but i want the other 2 to be tweaked so they get every biome too" | A biome that is missing gets one patch in its own band and height; all 113 land biomes on seeds 34 to 36 | 2026-12-31 | chat 2026-12-31 |
 | CNT-103 | "why arent the dunes and the red oasis sand visibe here? i dont minde these rivers" | Dunes are now in the ground of the preview; red oasis shows as a biome only, its sand is a block change. River rules stay | 2026-12-31 | chat 2026-12-31 |
+| CNT-104 | "id like basalt coasts in jungles, some are nearandthick but a thin strip of basalt cliffs touching the ocean in cliff/beach height should be a common jungle feature, adapt this with the last attempt at thin basalt cliffs" | Section 2.23: a thin strip at the water along 65 % of the jungle coast, thick patches as before. Replaces the strips of CNT-96 | 2026-12-31 | chat 2026-12-31 |
+| CNT-105 | "boost swamp rate, swamps should be temperate and warm" | Section 2.23: two blobs of mangrove in the warm band, two or three of swamp and orchid swamp in the temperate one, none in the cold one. Replaces the 2 to 3 blobs of 2.21 | 2026-12-31 | chat 2026-12-31 |
 
 ## 1. What makes the continents
 
@@ -700,6 +702,57 @@ Share, area and patches of every biome: [biome_survey_34_36_round6.csv](seed_pre
 - Spill between bands: 0.01 km² on seed 34, less on the others; rounding at the edge.
 - Not in the pictures: plants and the ground blocks.
 
+### 2.23 The clustered world, seventh round: basalt coasts and swamps (CNT-104, CNT-105)
+
+![Biome families of seeds 34 to 36](seed_preview/biome_families_34_36_round7.png)
+
+![Rivers, ranges and climate lines of seeds 34 to 36](seed_preview/clustered_34_36_round7.png)
+
+![Basalt on the jungle coast](seed_preview/basalt_coast_34_36.png)
+
+Share, area and patches of every biome: [biome_survey_34_36_round7.csv](seed_preview/biome_survey_34_36_round7.csv).
+
+| | Seed 34 | Seed 35 | Seed 36 |
+|---|---:|---:|---:|
+| Land biomes present, of 113 | 113 | 113 | 113 |
+| Swamp family, % of land (sixth round) | 3.1 (1.3) | 4.3 (1.4) | 3.6 (2.2) |
+| Swamp blobs, warm and temperate | 2, 2 | 2, 3 | 2, 2 |
+| Jungle coast with a thin strip (%) | 64 | 64 | 64 |
+| Thin strips, thick patches (km²) | 0.45, 1.39 | 0.41, 1.36 | 1.05, 1.27 |
+| Rivers (km), ponds at their ends | 198, 22 | 172, 23 | 120, 19 |
+
+- **Thin strips** are 40 to 60 blocks wide and touch the water. The ground is raised to 6 to 20 blocks above the sea; where the coast is already higher it stays, so the middle height is y 77 to 83. The ground behind is not changed.
+- **The old strips** measured the distance to the sea on a grid of 40 blocks and stopped at 7 to 11 km of coast.
+- **Swamps** are 2.0 to 2.9 km² each (was 1.6 to 2.2), at least 2,800 blocks apart, still better at a coast.
+- **What else moved:** coast, ground and climate lines are those of 2.22. The biomes were dealt again where swamps came or went. The same biome as in 2.22 on seed 35: frozen 82 %, cold 59, temperate 38, warm 59, hot 90.
+
+**Most common and rarest** (mean of the three seeds, % of land; the middle biome has 0.6):
+
+| Most common | % | Rarest | % |
+|---|---:|---|---:|
+| Desert | 4.5 | Volcanic crater | 0.02 |
+| Taiga | 3.6 | Volcanic peaks, gravel beach | 0.09 |
+| Forest | 3.6 | Caldera, snowy beach | 0.11 |
+| Plains | 3.5 | Mirage isles, snowy badlands, white cliffs | 0.17 |
+| Red oasis | 2.9 | Mushroom fields | 0.19 |
+| Forested highlands | 2.7 | Warped mesa | 0.20 |
+| Old growth spruce taiga | 2.4 | Moonlight grove, snowy shield | 0.21 |
+
+Skylands float and are not counted. What stands out is CNT-D36.
+
+### 2.24 Size of the world on disk
+
+Measured with `worldsize.py` on two saves of this pack: a finished chunk takes 9 to 10.5 KB at sea and 9 to 14 KB on land, Distant Horizons adds 1.8 to 3.6 KB. The 6.3 KB in [plan_server_world.md](plan_server_world.md) section 5 are too low.
+
+| Border 16,000 x 40,000, all chunks generated | |
+|---|---:|
+| Chunks | 2,500,000 |
+| Overworld | about 28 GB (24 to 31) |
+| Distant Horizons | 4 to 9 GB |
+| Together | 28 to 40 GB |
+
+An estimate: the preview is not a world. Nether, End and what players build come on top.
+
 ## 3. Changing it
 
 In Creative Worldgen, as one step between Minecraft's continent function and Tectonic's curve, so that all users of the number (Tectonic, Terralith's arches and
@@ -887,3 +940,4 @@ Land and sea of an 80,000 x 80,000 map take 0.15 seconds outside the game, so st
 - 2026-12-30: CNT-79 to CNT-87: expected heights by climate band and target shares (2.20). Nothing drawn. Open: CNT-D26 to CNT-D35.
 - 2026-12-30: CNT-88 to CNT-97: families, tree and snow line, swamp and flower blobs, volcano island, basalt coasts; seeds 34 to 36 drawn with them (2.21). No open questions.
 - 2026-12-31: CNT-98 to CNT-103: border 16,000 wide, softer coast limit, islands from the land noise, cold tree line 156 and snow line 175, dunes in the preview, every land biome on seeds 34 to 36 (2.22). No open questions.
+- 2026-12-31: CNT-104, CNT-105: thin basalt strips along the jungle coast, more swamps in the temperate and warm bands (2.23); size of the world on disk (2.24). Open: CNT-D36.

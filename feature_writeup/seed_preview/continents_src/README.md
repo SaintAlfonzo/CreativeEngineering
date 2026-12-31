@@ -41,6 +41,8 @@ Not a maintained tool; they ran in a scratch folder, and the paths in `lib.py` n
 | `pangea.py`, `pangeapic.py`, `pangeastat.py` | Works out one seed that way, draws it (`../seed_*_clustered_*.png`; `seed_22_clustered_world.png` is from the version of commit dca7b3252), measures it |
 | `wetter.py` | More side rivers with ponds and short links in wet land, after `route.py` |
 | `landlines.py` | Land, water and climate lines of many seeds without ground (`../land_breaks_31_38.png`), about 100 seconds for eight |
+| `coastpic.py` | The jungle coast with the most basalt of each seed, up close (`../basalt_coast_34_36.png`) |
+| `worldsize.py` | KB on disk per finished chunk of a save, and the size of Distant Horizons' file |
 | `land7.py` | Land shapes of several seeds, and how much of the line where land is cut off touches land |
 | `pangeagrid.py` | Several worlds side by side (`../clustered_31_38_grid.png`, `../clustered_34_36_grid.png`); run `pangea.py` for each first |
 | `skirt.py` | Ocean biomes along the border by climate band |
