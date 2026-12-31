@@ -1100,17 +1100,36 @@
       ]
     },
     "group/remote": {
-      "note": "Lone camps and cabins: the T&T wandering trader camp, every single-building house mod in the Overworld and the friendly villager tents/camps, and the fresh watchtower (with the other peaceful towers, 2026-10-12). The two Farmer's Structures houses whose biomes come from mods this pack does not have (Aether, Undergarden) stay out. The trader caravan meta takes its slots from the trader camps here (2026-10-30).",
+      "note": "Lone camps and cabins: the T&T wandering trader camp, every single-building house mod in the Overworld and the friendly villager tents/camps, and the fresh watchtower (with the other peaceful towers, 2026-10-12). The two Farmer's Structures houses whose biomes come from mods this pack does not have (Aether, Undergarden) stay out. The trader caravan meta takes its slots from the trader camps here (2026-10-30). The floral houses have a group of their own (2026-12-31).",
       "values": [
         "towns_and_towers:exclusives/village_wandering_trader_camp",
         "#type/house",
         "!#nether",
+        "!beautify:botanist_house_desert",
+        "!beautify:botanist_house_plains",
+        "!beautify:botanist_house_savanna",
+        "!beautify:botanist_house_snowy",
+        "!beautify:botanist_house_taiga",
+        "!small_villager_greenhouse:small_villager_greenhouse",
+        "!villager_flower_house:flower_house",
         "!farmers_structures:aethers",
         "!farmers_structures:undergardens_sea",
         "#mod/villager_camps",
         "watchtower_building:fresh_watchtower",
         "eugene:camp",
         "creativeworldgen:meta/trader_caravan"
+      ]
+    },
+    "group/floral": {
+      "note": "Floral houses: the five Beautify botanist houses, the small villager greenhouse and the flower house (owner, 2026-12-31). A grid of their own, so that biome_frequency can make them more common in flower biomes (land/flower) than elsewhere.",
+      "values": [
+        "beautify:botanist_house_desert",
+        "beautify:botanist_house_plains",
+        "beautify:botanist_house_savanna",
+        "beautify:botanist_house_snowy",
+        "beautify:botanist_house_taiga",
+        "small_villager_greenhouse:small_villager_greenhouse",
+        "villager_flower_house:flower_house"
       ]
     },
     "water_ok": {
@@ -1169,7 +1188,7 @@
       "values": []
     },
     "land/plains": {
-      "note": "Biome fit: Vanilla plains village; Terralith fortified village; T&T plains-type villages + outposts; T&T Tudor village + outpost; Siege weapons (6); It Takes a Pillage bastille + camp; Villager profession houses; Tannery, gothic church, big horse stable; Oak/spruce camps and small buildings; Plains-only buildings; Farmer's aquaculture ponds; Farmer's cooks; Forest ruins (7), forgotten church; Philip's ancient ruins + ancient towers; Philip's field stone / level ruins (5); Philip's field stone rocks; Philip's pumpkin ruins; Old illager + old villager statues; Small cat statues (3); Philip's crypts (2). Spawn in the land/plains biomes. Real tag: creativeworldgen:land/plains.",
+      "note": "Biome fit: Vanilla plains village; Terralith fortified village; T&T plains-type villages + outposts; T&T Tudor village + outpost; Siege weapons (6); It Takes a Pillage bastille + camp; Villager profession houses; Tannery, gothic church, big horse stable; Oak/spruce camps and small buildings; Plains-only buildings; Farmer's aquaculture ponds; Farmer's cooks; Forest ruins (7), forgotten church; Philip's ancient ruins + ancient towers; Philip's field stone / level ruins (5); Philip's field stone rocks; Philip's pumpkin ruins; Old illager + old villager statues; Small cat statues (3); Philip's crypts (2). Beautify botanist house (2026-12-31). Spawn in the land/plains biomes. Real tag: creativeworldgen:land/plains.",
       "values": [
         "hearthandharvest:corn_maze",
         "animal_barn:barn",
@@ -1246,7 +1265,8 @@
         "villager_forge:villager_forge",
         "villager_tannery:tannery",
         "villager_windmill:windmill",
-        "farmers_structures:shepherd_farms"
+        "farmers_structures:shepherd_farms",
+        "beautify:botanist_house_plains"
       ]
     },
     "land/highlands": {
@@ -1392,7 +1412,7 @@
       ]
     },
     "land/flower": {
-      "note": "Biome fit: T&T plains-type villages + outposts; T&T flower forest village + outpost; Villager flower house; Hobbit house. Spawn in the land/flower biomes. Real tag: creativeworldgen:land/flower.",
+      "note": "Biome fit: T&T plains-type villages + outposts; T&T flower forest village + outpost; Villager flower house; Hobbit house. Beautify botanist houses (plains, taiga, savanna), small villager greenhouse (owner, 2026-12-31). Spawn in the land/flower biomes. Real tag: creativeworldgen:land/flower.",
       "values": [
         "eugene:camp",
         "eugene:fake_trader_camp",
@@ -1404,7 +1424,11 @@
         "towns_and_towers:village_flower_forest",
         "towns_and_towers:village_meadow",
         "towns_and_towers:village_sunflower_plains",
-        "villager_flower_house:flower_house"
+        "villager_flower_house:flower_house",
+        "beautify:botanist_house_plains",
+        "beautify:botanist_house_taiga",
+        "beautify:botanist_house_savanna",
+        "small_villager_greenhouse:small_villager_greenhouse"
       ]
     },
     "land/dark_forest": {
@@ -1455,7 +1479,7 @@
       ]
     },
     "land/taiga": {
-      "note": "Biome fit: Vanilla taiga village; Terralith fortified village; T&T taiga / old-growth taiga village + outposts; T&T Swedish village + outpost; Siege weapons (6); It Takes a Pillage bastille + camp; Villager profession houses; Tannery, gothic church, big horse stable; Simply Houses taiga set (4); Small viking house; Hobbit house; Sawmill; Farmer's aquaculture ponds; Forest ruins (7), forgotten church; Philip's ancient ruins + ancient towers; Philip's field stone / level ruins (5); Philip's field stone rocks; Philip's pumpkin ruins; Old illager + old villager statues; Small cat statues (3); Philip's crypts (2). Spawn in the land/taiga biomes. Real tag: creativeworldgen:land/taiga.",
+      "note": "Biome fit: Vanilla taiga village; Terralith fortified village; T&T taiga / old-growth taiga village + outposts; T&T Swedish village + outpost; Siege weapons (6); It Takes a Pillage bastille + camp; Villager profession houses; Tannery, gothic church, big horse stable; Simply Houses taiga set (4); Small viking house; Hobbit house; Sawmill; Farmer's aquaculture ponds; Forest ruins (7), forgotten church; Philip's ancient ruins + ancient towers; Philip's field stone / level ruins (5); Philip's field stone rocks; Philip's pumpkin ruins; Old illager + old villager statues; Small cat statues (3); Philip's crypts (2). T&T snowy taiga, grove and snowy slopes villages: they hold no snow or ice, so they stand in cold land without snow too (owner, 2026-12-31). Beautify botanist house (2026-12-31). Spawn in the land/taiga biomes. Real tag: creativeworldgen:land/taiga.",
       "values": [
         "bighorsestable:big_horse_stable",
         "eugene:camp",
@@ -1520,11 +1544,15 @@
         "villager_forge:villager_forge",
         "villager_tannery:tannery",
         "villager_windmill:windmill",
-        "farmers_structures:squids"
+        "farmers_structures:squids",
+        "towns_and_towers:village_snowy_taiga",
+        "towns_and_towers:village_grove",
+        "towns_and_towers:village_snowy_slopes",
+        "beautify:botanist_house_taiga"
       ]
     },
     "land/snowy": {
-      "note": "Biome fit: Vanilla snowy village; T&T snowy taiga village + outpost; T&T snowy plains outpost; T&T grove / snowy slopes villages + outposts; T&T Swedish village + outpost; Siege weapons (6); It Takes a Pillage bastille + camp; Simply Houses taiga set (4); Small viking house; Igloo, snowy tent; Philip's ancient ruins + ancient towers; Philip's field stone rocks; Philip's pumpkin ruins; Philip's crypts (2). Spawn in the land/snowy biomes. Real tag: creativeworldgen:land/snowy.",
+      "note": "Biome fit: Vanilla snowy village; T&T snowy taiga village + outpost; T&T snowy plains outpost; T&T grove / snowy slopes villages + outposts; T&T Swedish village + outpost; Siege weapons (6); It Takes a Pillage bastille + camp; Simply Houses taiga set (4); Small viking house; Igloo, snowy tent; Philip's ancient ruins + ancient towers; Philip's field stone rocks; Philip's pumpkin ruins; Philip's crypts (2). Beautify botanist house (2026-12-31). Spawn in the land/snowy biomes. Real tag: creativeworldgen:land/snowy.",
       "values": [
         "eugene:pillager_loot_carriage",
         "illager_siege_weapons:ballista",
@@ -1558,7 +1586,8 @@
         "towns_and_towers:village_grove",
         "towns_and_towers:village_snowy_slopes",
         "towns_and_towers:village_snowy_taiga",
-        "farmers_structures:fishs_stew"
+        "farmers_structures:fishs_stew",
+        "beautify:botanist_house_snowy"
       ]
     },
     "land/icy": {
@@ -1569,7 +1598,7 @@
       ]
     },
     "land/desert": {
-      "note": "Biome fit: Vanilla desert village; Terralith fortified desert village; T&T desert outpost; Siege weapons (6); It Takes a Pillage bastille + camp; Desert village temple; Philip's desert ruins; YUNG's desert temple, T&T desert mimic. Vanilla desert pyramid (replacement, 2026-10-12). Spawn in the land/desert biomes. Real tag: creativeworldgen:land/desert.",
+      "note": "Biome fit: Vanilla desert village; Terralith fortified desert village; T&T desert outpost; Siege weapons (6); It Takes a Pillage bastille + camp; Desert village temple; Philip's desert ruins; YUNG's desert temple, T&T desert mimic. Vanilla desert pyramid (replacement, 2026-10-12). T&T badlands and wooded badlands villages (owner, 2026-12-31). Beautify botanist house (2026-12-31). Spawn in the land/desert biomes. Real tag: creativeworldgen:land/desert.",
       "values": [
         "betterdeserttemples:desert_temple",
         "desert_village_temple:village_temple",
@@ -1587,7 +1616,10 @@
         "takesapillage:pillager_camp",
         "terralith:fortified_desert_village",
         "towns_and_towers:mimic_desert",
-        "towns_and_towers:pillager_outpost_desert"
+        "towns_and_towers:pillager_outpost_desert",
+        "towns_and_towers:village_badlands",
+        "towns_and_towers:village_wooded_badlands",
+        "beautify:botanist_house_desert"
       ]
     },
     "land/badlands": {
@@ -1614,7 +1646,7 @@
       ]
     },
     "land/savanna": {
-      "note": "Biome fit: Vanilla savanna village; T&T savanna outpost; Siege weapons (6); It Takes a Pillage bastille + camp; Greek house, country house; Llama stable; Farmer's aquaculture ponds; Farmer's cooks; Philip's ancient ruins + ancient towers; Philip's field stone rocks; Old illager + old villager statues; Small cat statues (3); Philip's crypts (2). Spawn in the land/savanna biomes. Real tag: creativeworldgen:land/savanna.",
+      "note": "Biome fit: Vanilla savanna village; T&T savanna outpost; Siege weapons (6); It Takes a Pillage bastille + camp; Greek house, country house; Llama stable; Farmer's aquaculture ponds; Farmer's cooks; Philip's ancient ruins + ancient towers; Philip's field stone rocks; Old illager + old villager statues; Small cat statues (3); Philip's crypts (2). Beautify botanist house (2026-12-31). Spawn in the land/savanna biomes. Real tag: creativeworldgen:land/savanna.",
       "values": [
         "eugene:pillager_loot_carriage",
         "farmers_structures:aquacultures_cod",
@@ -1643,7 +1675,8 @@
         "takesapillage:pillager_camp",
         "towns_and_towers:pillager_outpost_savanna",
         "villager_country_house:country_house",
-        "farmers_structures:shepherd_farms"
+        "farmers_structures:shepherd_farms",
+        "beautify:botanist_house_savanna"
       ]
     },
     "land/warm_dry": {

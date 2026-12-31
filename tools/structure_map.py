@@ -222,6 +222,7 @@ def regions(w):
 	for q_ in range(5):
 		if not any(c[3] == q_ for c in C): add(np.minimum(w['c_band'], 4) == q_)
 	while left > 0 and add(land): pass
+	L, A = pieces(T > 0); T[A * (CELL / 1000) ** 2 < .3] = 0      # no crumbs beside an area, on small islands least of all (STP-24)
 	w['town'] = T; w['centers'] = C
 
 # ── placement ────────────────────────────────────────────────────────────────
@@ -462,10 +463,10 @@ def region_panel(q):                             # one seed on the base map of t
 		if n not in o['show']: continue
 		a = np.asarray(M.layer(w, n, o)[0], np.float32)
 		if n == 'relief':
-			c = c * (1 + (a[..., None] / 128 - 1) * o['relief']); m = np.clip((f.fit(blur(wild.astype(float), 1), cell) - .5) * 4 + .5, 0, 1) * w.land(); m = m[..., None] * RULES['regions']['gray']; c = c * (1 - m) + np.array(GRAY_OVER, np.float32) * (.75 + .25 * a[..., None] / 128) * m
+			c = c * (1 + (a[..., None] / 128 - 1) * o['relief']); m = np.clip((f.fit(blur(wild.astype(float), 1), FINE) - .5) * 4 + .5, 0, 1) * w.land(); m = m[..., None] * RULES['regions']['gray']; c = c * (1 - m) + np.array(GRAY_OVER, np.float32) * (.75 + .25 * a[..., None] / 128) * m
 		else: k = a[..., 3:] / 255; c = c * (1 - k) + a[..., :3] * k
 	l = ~w.sea; z = np.bincount(w.zone[l], minlength=5) / l.sum() * 100; q = (cell / 1000) ** 2; land = l.sum() * (FINE / 1000) ** 2; P = np.bincount(label(town).ravel())[1:] * q
-	return (no, w.seed, np.clip(c, 0, 255).astype(np.uint8), {}, l.mean() * 100, z, None), (land, wild.sum() * q / land * 100, town.sum() * q / land * 100, sorted(P[P > .3].round(1)))
+	return (no, w.seed, np.clip(c, 0, 255).astype(np.uint8), {}, l.mean() * 100, z, None), (land, wild.sum() * (FINE / 1000) ** 2 / land * 100, town.sum() * q / land * 100, sorted(P[P > .3].round(1)))
 
 GRAY_OVER, SETTLED = (158, 158, 160), (255, 226, 40)
 def region_sheet(nos, trial):

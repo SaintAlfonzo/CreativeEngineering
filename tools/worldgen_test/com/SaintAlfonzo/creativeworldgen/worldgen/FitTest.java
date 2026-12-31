@@ -59,8 +59,8 @@ public class FitTest {
 		String real = Files.readString(Path.of(args[0]));
 		StructureBiomeFits.stage(real);
 		var st = StructureBiomeFits.stagedForTest();
-		// 194: the balloon, sky temple and sky island joined land/open_sky (1.4.0 ruling B9), the underground bunker land/any/deep (L31)
-		check(st.structures().size() == 194 && st.fits().size() == 35, "real fits staged: " + st.structures().size() + " structures, " + st.fits().size() + " fits");
+		// 194: the balloon, sky temple and sky island joined land/open_sky (1.4.0 ruling B9), the underground bunker land/any/deep (L31); 199: the five botanist houses (STP-48)
+		check(st.structures().size() == 199 && st.fits().size() == 35, "real fits staged: " + st.structures().size() + " structures, " + st.fits().size() + " fits");
 		check(st.structures().get("towns_and_towers:village_mushroom_fields").equals(List.of("land/mushroom", "land")),
 				"mushroom village -> land/mushroom + land (was biome_merges.json)");
 		check(st.structures().get("creativeworldgen:sky_island").equals(List.of("land/open_sky"))

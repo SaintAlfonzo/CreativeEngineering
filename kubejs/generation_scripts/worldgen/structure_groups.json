@@ -56,7 +56,9 @@
         "towns_and_towers:exclusives/village_classic": {
           "weight": 100,
           "frequency": 0.1623,
-          "fit_keep": false
+          "fit_keep": false,
+          "enabled": false,
+          "note": "Removed (owner, 2026-12-31): its only biome (Biomes O' Plenty origin valley) is not in this pack."
         },
         "towns_and_towers:exclusives/village_iberian": {
           "weight": 100,
@@ -230,7 +232,9 @@
         "towns_and_towers:exclusives/pillager_outpost_classic": {
           "weight": 100,
           "frequency": 0.2338,
-          "fit_keep": false
+          "fit_keep": false,
+          "enabled": false,
+          "note": "Removed (owner, 2026-12-31): its only biome (Biomes O' Plenty origin valley) is not in this pack."
         },
         "towns_and_towers:exclusives/pillager_outpost_iberian": {
           "weight": 100,
@@ -428,14 +432,14 @@
           "tuned": "fit_keep tower: --fit-rates keeps its density on its own biome list (biome fits, 2026-10-12); kept by the weight strip (user, 2026-10-30); weight x3 by hand (user, 2026-11-01)"
         },
         "mysticrift_pillagers_towers_aris:mangrove_pillager_tower": {
-          "weight": 15,
-          "frequency": 0.038089,
+          "weight": 100,
+          "frequency": 0.6,
           "fit_base": {
             "weight": 5,
             "frequency": 0.5938
           },
           "fit_keep": true,
-          "tuned": "fit_keep tower: --fit-rates keeps its density on its own biome list (biome fits, 2026-10-12); kept by the weight strip (user, 2026-10-30); weight x3 by hand (user, 2026-11-01)"
+          "tuned": "by hand (owner, 2026-12-31): the tower has to spawn; at weight 15, frequency 0.038 a world of 16,000 x 40,000 blocks had under one attempt in its 5 km² of mangrove swamp"
         },
         "mysticrift_pillagers_towers_aris:oak_wood_pillager_tower": {
           "weight": 15,
@@ -1002,31 +1006,6 @@
         "salt": 419617315
       },
       "structures": {
-        "beautify:botanist_house_desert": {
-          "weight": 100,
-          "frequency": 1.0,
-          "fit_keep": false
-        },
-        "beautify:botanist_house_plains": {
-          "weight": 100,
-          "frequency": 1.0,
-          "fit_keep": false
-        },
-        "beautify:botanist_house_savanna": {
-          "weight": 100,
-          "frequency": 1.0,
-          "fit_keep": false
-        },
-        "beautify:botanist_house_snowy": {
-          "weight": 100,
-          "frequency": 1.0,
-          "fit_keep": false
-        },
-        "beautify:botanist_house_taiga": {
-          "weight": 100,
-          "frequency": 1.0,
-          "fit_keep": false
-        },
         "farmers_structures:aquacultures_beach": {
           "weight": 100,
           "frequency": 0.0307,
@@ -1132,11 +1111,6 @@
           "frequency": 1.0,
           "fit_keep": false
         },
-        "small_villager_greenhouse:small_villager_greenhouse": {
-          "weight": 100,
-          "frequency": 1.0,
-          "fit_keep": false
-        },
         "towns_and_towers:exclusives/village_wandering_trader_camp": {
           "weight": 100,
           "frequency": 0.36673,
@@ -1170,11 +1144,6 @@
         "villager_fletcher_house:villager_fletcher_house": {
           "weight": 100,
           "frequency": 1.0,
-          "fit_keep": false
-        },
-        "villager_flower_house:flower_house": {
-          "weight": 100,
-          "frequency": 0.273887,
           "fit_keep": false
         },
         "villager_tannery:tannery": {
@@ -1427,6 +1396,59 @@
           "weight": 850,
           "frequency": 1.0,
           "tuned": "Corn Maze: weight 850, twice its group share at the old 400 (400 / 7233 -> 850 / 7683; owner 2026-11-14, plan_bugfix_1114.md 6.3, TODO locate #6). Was 400 instead of the fitted 987 (H&H port, 2026-11-08); kept by the weight strip"
+        }
+      }
+    },
+    "floral": {
+      "note": "Floral houses: the five Beautify botanist houses, the small villager greenhouse and the flower house (owner, 2026-12-31). A grid of their own, so that biome_frequency can make them more common in flower biomes (land/flower) than elsewhere.",
+      "placement": {
+        "spacing": 28,
+        "separation": 12,
+        "salt": 739120584,
+        "exclusion_zone": {
+          "other_set": "creativeworldgen:group/remote",
+          "chunk_count": 4
+        }
+      },
+      "biome_frequency": {
+        "#creativeworldgen:land/flower": 1.0,
+        "default": 0.3
+      },
+      "structures": {
+        "beautify:botanist_house_desert": {
+          "weight": 100,
+          "frequency": 1.0,
+          "fit_keep": false
+        },
+        "beautify:botanist_house_plains": {
+          "weight": 100,
+          "frequency": 1.0,
+          "fit_keep": false
+        },
+        "beautify:botanist_house_savanna": {
+          "weight": 100,
+          "frequency": 1.0,
+          "fit_keep": false
+        },
+        "beautify:botanist_house_snowy": {
+          "weight": 100,
+          "frequency": 1.0,
+          "fit_keep": false
+        },
+        "beautify:botanist_house_taiga": {
+          "weight": 100,
+          "frequency": 1.0,
+          "fit_keep": false
+        },
+        "small_villager_greenhouse:small_villager_greenhouse": {
+          "weight": 100,
+          "frequency": 1.0,
+          "fit_keep": false
+        },
+        "villager_flower_house:flower_house": {
+          "weight": 100,
+          "frequency": 1.0,
+          "fit_keep": false
         }
       }
     },

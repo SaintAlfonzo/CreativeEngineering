@@ -56,6 +56,16 @@ Open decisions: [plan_structure_placement_decisions.md](plan_structure_placement
 | STP-42 | "d19 rec. d20 rec." | Ships and wrecks by the nearest land, section 5.5; most within 600 blocks of a coast, few to 1,500, almost none beyond | 2026-12-31 | chat 2026-12-31 |
 | STP-43 | "pin the rest" | The other open decisions wait (agent reading: pinned = parked) | 2026-12-31 | chat 2026-12-31 |
 | STP-44 | "draw me a map of the 3 seeds in the new syle communicated with you to draw the biome families with elevation with a wilderness gray overlay and a settled outline"; "add a wilderness outline to the map" | `regions` draws on the base map of `tools/world_map.py` | 2026-12-31 | chat 2026-12-31 |
+| STP-45 | "can you update these worlds to include the larger mushroom islands?" | Two islands per world in the layers of seeds 34 to 36, the smaller at least 0.65 km², nothing else changed, section 1.3. Closes STP-D15 | 2026-12-31 | chat 2026-12-31 |
+| STP-46 | "drop classic village and outpost" | Turned off in `structure_groups.json` | 2026-12-31 | chat 2026-12-31 |
+| STP-47 | "give me iso renders and blocklists of iberian, nilotic, rustic structures, moss house, aether and undergarden, carp house, eugenes castle" | `tools/structure_render.py`, section 1.6; what happens with them: STP-D9 | 2026-12-31 | chat 2026-12-31 |
+| STP-48 | "botinist houses and greenhouses, as well as other structures identified as floral, have a higher chance of spawning in flower biomes" | Group `floral`: five botanist houses, small villager greenhouse, flower house; a slot keeps its house in every case in flower biomes and in 30 % of the cases elsewhere. Snowy and desert botanist houses only in their own land (agent default, unconfirmed) | 2026-12-31 | chat 2026-12-31 |
+| STP-49 | "ensure underground cabins are spawning when undergorund structure work is tackled, and before 1.4.0" | TODO row, target 1.4.0 | 2026-12-31 | chat 2026-12-31 |
+| STP-50 | "ensure the mangrove pillager tower can spawn, identify why its being canceled (probably waterfill)" | Not canceled: water fill does not check it and earth fill lets it stand in water. Its rate was the cause, about 0.03 towers per world; now about 2.5 | 2026-12-31 | chat 2026-12-31 |
+| STP-51 | "snowy village structures join all snowy/cold villages (find any frozen/truely snow villages)" | Viking (snowy taiga), grove and snowy slopes villages also in the cold land without snow (`land/taiga`). Truly snowy: only the vanilla snowy village, 22 % snow and ice; it stays on snow (agent reading) | 2026-12-31 | chat 2026-12-31 |
+| STP-52 | "jungle village structures are all merged" | Both jungle villages and both outposts already share all eight jungle biomes; nothing to change | 2026-12-31 | chat 2026-12-31 |
+| STP-53 | "badlands villages can spawn in deserts (give me iso render, may fit savanna better)" | Badlands and wooded badlands villages added to `land/desert`; savanna: STP-D25 | 2026-12-31 | chat 2026-12-31 |
+| STP-54 | "wilderness needs to cover entire mountain ranges and high/fast changes in altitude ... shallow coasts are valid for settled and eventually placed outlines, any thing above the snowline is wilderness, basalt biomes are wilderness" | Given in the terrain session, full text and values: CNT-126, [plan_continents.md](plan_continents.md) section 2.28 | 2026-12-31 | chat 2026-12-31 |
 
 ## 1. The trial
 
@@ -121,16 +131,17 @@ Mean of 60 rolls inside the border of 16,000 x 40,000; land is 43 to 47 %.
 
 | Structures | Why |
 |---|---|
-| T&T classic village and outpost | List only `biomesoplenty:origin_valley` and `terralith:alpha_islands`; the first is not in the pack, the second not in the clustered world |
+| T&T classic village and outpost | Turned off (STP-46). They list only `biomesoplenty:origin_valley` and `terralith:alpha_islands`; the first is not in the pack, the second not in the clustered world |
 | T&T iberian village and outpost | Dry warm grassland and shrubland of Biomes O' Plenty, BYG, Traverse, Jermsy and Wythers (12 biomes, none in the pack) |
 | T&T nilotic village | Six flooded jungles and savannas of Wythers, not in the pack |
 | T&T rustic village and outpost | 14 autumn forests of Biomes O' Plenty, BYG, Traverse, Wythers and others, none in the pack |
-| Beautify's five botanist houses (desert, plains, savanna, snowy, taiga) | Each has its own biome tag, and the mod ships all five with an empty list, for the pack to fill |
 | Farmer's Structures moss house (`cooks_moss`) | Lists only `minecraft:cherry_grove`, which 1.19.2 does not have |
 | Farmer's Structures Aether and Undergarden houses | Only in dimensions the pack does not have; also turned off |
 | Seven ruined portals, Unwrecked Ships' Nether ship | Turned off by the pack |
 | Vanilla stronghold and fortress, Better Dungeons' small Nether dungeon | Stopped in code by the mods that replace them |
 | Vanilla shipwreck and beached shipwreck, Farmer's carp house, Terralith's underground cabin, Nullscape's phantom nest, Eugene's castle | In no structure set, so nothing ever rolls for them |
+
+Beautify's five botanist houses were on this list because the mod ships their biome tags empty; they have biomes since STP-48.
 
 Not dead: waystone ruins and meteor shower (the first reader missed a tag). The map cannot judge Farmer's sushi house (needs a river, which the map has only as a line) and cave structures.
 
@@ -141,14 +152,20 @@ longest coast (376 km) of 48 seeds looked at. Numbers 39 to 46 belong to [plan_c
 
 ### 1.3 Mushroom islands
 
-The clustered world gave mushroom fields one small natural island. The change makes two islands of their own, 450 blocks or more from every coast as before, but allowed near the border.
-Results on the six seeds: the larger one 1.0 to 1.5 km², the smaller one 0.3 to 0.8 km²; 1,960 blocks or more from the next coast (scraps of their own beside them not counted) and 100 to 240 blocks from the border; ground 66 to 73 high.
-Everything else keeps its random numbers, but 3 to 5 % of the map of seeds 34 to 36 still differs from the references, mostly one biome for a similar one.
-Patch, not applied: [mushroom_islands.patch](seed_preview/structures_src/mushroom_islands.patch).
+Each of the worlds 34 to 36 has two large mushroom islands (STP-45), in the emptiest sea and allowed near the border. Their old small mushroom spots stay.
+
+| Seed | Larger, km² at x, z | Smaller, km² at x, z |
+|---|---|---|
+| 34 | 1.35 at 7070, 8870 | 0.65 at 7480, -19440 |
+| 35 | 0.99 at 7240, 19270 | 0.66 at 7500, 2150 |
+| 36 | 1.01 at 7180, -19230 | 0.65 at 7320, -5200 |
+
+[add_mushroom_islands.py](seed_preview/structures_src/add_mushroom_islands.py) copied them from trial worlds into the approved layers: only open sea, the sea floor around them and its depth changed.
+It has to run again after every new export of the layers. For the generator itself: [mushroom_islands.patch](seed_preview/structures_src/mushroom_islands.patch), written against round nine, not applied.
 
 ### 1.4 Regions
 
-Wilderness is drawn first: the biomes of STP-31 and STP-36, all land of the frozen band, land above 140 to 160 blocks by climate band, steep land and islands under 1 km²
+Wilderness is drawn first: the biomes of STP-31 and STP-36, all land of the frozen band, mountain ranges, steep land and coasts, land above the snow line, basalt (STP-54) and islands under 1 km²
 (mushroom islands excepted). Settled areas follow in the best places of what is left: flat, low, open, mild and near water; every landmass of 14 km² or more gets one, then every
 climate band, then the best places until 20 % of the free land is used. The full list is in [structure_map_rules.json](seed_preview/structure_map_rules.json).
 
@@ -156,23 +173,24 @@ climate band, then the best places until 20 % of the free land is used. The full
 
 | Seed | Land km² | Wilderness | Settled | Areas |
 |---|---:|---:|---:|---:|
-| 34 | 300 | 40 % | 13 % | 10 |
-| 35 | 274 | 47 % | 12 % | 7 |
-| 36 | 277 | 46 % | 12 % | 8 |
+| 34 | 302 | 60 % | 8 % | 6 |
+| 35 | 276 | 66 % | 8 % | 5 |
+| 36 | 278 | 69 % | 7 % | 7 |
 
-These are the approved worlds, without the larger mushroom islands. [Seeds 47 to 49](seed_preview/structure_regions_47_49.png) still show the old look and rules.
+[Seeds 47 to 49](seed_preview/structure_regions_47_49.png) still show the old look and rules.
 
 Village kinds with little land left (km² per world, mean of the three seeds):
 
 | Village | Fitting biomes | Outside wilderness | In settled areas |
 |---|---:|---:|---:|
-| Mushroom | 1.0 | 0.5 | 0 |
-| Snowy, grove, snowy slopes, snowy taiga | 37.8 | 5.4 | 0.5 |
-| Swamp | 12.3 | 4.6 | 0.4 |
-| Jungle, sparse jungle | 23.6 | 7.3 | 0.6 |
-| Beach | 9.7 | 7.3 | 0.9 |
-| Flower forest | 13.0 | 5.2 | 1.0 |
-| Badlands, wooded badlands | 25.7 | 19.1 | 2.3 (none on seed 34) |
+| Mushroom | 2.0 | 1.1 | 0 |
+| Vanilla snowy | 37.5 | 2.2 | 0.9 (none on seed 34) |
+| Viking, grove, snowy slopes (with taiga, STP-51) | 85.4 | 25.6 | 4.8 |
+| Swamp | 12.3 | 3.7 | 0 |
+| Jungle, sparse jungle | 24.0 | 5.5 | 1.4 (none on seed 36) |
+| Beach | 9.7 | 5.1 | 0.6 |
+| Flower forest | 13.4 | 2.8 | 0.4 (none on seed 36) |
+| Badlands, wooded badlands (with desert, STP-53) | 50.1 | 22.6 | 3.5 |
 
 **Biomes no settlement accepts today:** dark forest, haze mountain, stony peaks, jagged peaks, stony spires, windswept spires, frozen peaks, glacial chasm, volcanic peaks, volcanic crater,
 scarlet mountains, emerald peaks, basalt cliffs, the four skylands, stony shore, and the frozen seas. All but stony shore are in the wilderness list. As a map: `outline 34 '!settlements'`.
@@ -193,6 +211,29 @@ Mean of the six seeds, all rules included. Nothing of this is in the pack. Pictu
 Both pictures are still crowded with the trial rules. Six or seven kinds per seed got no start by chance and one fixed place instead.
 
 Settlements, witch huts, vehicles and temples keep today's settings.
+
+### 1.6 Pictures of structures
+
+`python3 tools/structure_render.py structure <id>` puts a structure together from the jars on flat ground and draws it from two corners, without the game; `pieces` draws every building on one sheet, `blocks` writes the block list. Entities, crops and trees are left out. Glassy white blocks belong to mods the pack does not have.
+
+| Structure | Picture | Blocks not in the pack |
+|---|---|---|
+| Iberian village, outpost | [village](renders/structures/exclusives_village_iberian.png), [outpost](renders/structures/exclusives_pillager_outpost_iberian.png) | none |
+| Nilotic village | [village](renders/structures/exclusives_village_nilotic.png) | none; three houses in its list are missing from the mod itself |
+| Rustic village, outpost | [village](renders/structures/exclusives_village_rustic.png), [outpost](renders/structures/exclusives_pillager_outpost_rustic.png) | none |
+| Moss house | [three variants](renders/structures/farmers_moss_house_pieces.png) | pink petals only (2 %) |
+| Carp house | [three variants](renders/structures/farmers_carp_house_pieces.png) | tackle box and worm farm (under 1 %) |
+| Aether houses | [three variants](renders/structures/farmers_aether_pieces.png) | 97 % |
+| Undergarden houses | [five variants](renders/structures/farmers_undergarden_pieces.png) | 96 % |
+| Eugene's castle | [castle](renders/structures/castle.png) | none |
+| Mangrove pillager tower | [tower](renders/structures/mangrove_pillager_tower.png) | |
+| Swamp village, outpost | [village](renders/structures/village_swamp.png), [outpost](renders/structures/pillager_outpost_swamp.png) | |
+| Badlands, wooded badlands village | [badlands](renders/structures/village_badlands.png), [wooded](renders/structures/village_wooded_badlands.png) | |
+| Snowy villages | [Viking](renders/structures/village_snowy_taiga.png), [grove](renders/structures/village_grove.png), [slopes](renders/structures/village_snowy_slopes.png), [vanilla, all houses](renders/structures/vanilla_snowy_village_pieces.png) | |
+| Jungle villages | [jungle](renders/structures/village_jungle.png), [sparse jungle](renders/structures/village_sparse_jungle.png) | |
+| Floral houses | [all seven](renders/structures/floral_houses.png) | |
+
+Block lists: [requested_structures_blocks.csv](renders/structures/requested_structures_blocks.csv).
 
 ## 2. The tool
 
@@ -367,3 +408,4 @@ Seed choice (`performance-and-server #68`) can use `stats` from step 1 on: kinds
 - 2026-12-31: owner's answers taken in (STP-9 to STP-28). Map tool built; settlement work on hold. No setting of the pack was changed.
 - 2026-12-31: STP-29 to STP-35 taken in; densities of today by land type measured. Nothing drawn or built.
 - 2026-12-31: STP-36 to STP-44 taken in; wilderness list extended, regions drawn on the base map of `world_map.py`.
+- 2026-12-31: STP-45 to STP-54 taken in. First settings of the pack changed: classic pair off, floral group, mangrove tower rate, villages in taiga and desert (`structure-rates-and-groups #6`). Larger mushroom islands in the layers, structure pictures, new wilderness on the region map.

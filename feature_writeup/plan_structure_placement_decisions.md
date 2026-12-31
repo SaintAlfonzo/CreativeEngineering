@@ -6,7 +6,7 @@
 Answer by id in chat or after `Answer:`; "rec" takes the recommended option. An answered item becomes a ruling in the
 plan and leaves this file. When it is empty it stays, with a note saying so, for reuse by testing and fixes.
 
-All of these are pinned (owner, 2026-12-31): they wait until their family is tuned.
+Pinned (owner, 2026-12-31), until their family is tuned: D5, D11, D14, D16, D21 to D24. New: D9, D25, D26.
 
 **STP-D5. Village sizes for the dots.** The map knows where a village starts, not how many houses it gets; the game builds that from random pieces.
 
@@ -15,15 +15,24 @@ All of these are pinned (owner, 2026-12-31): they wait until their family is tun
 
 Answer:
 
-**STP-D9. Structures that cannot generate.** List with reasons: plan section 1.1.
+**STP-D9. Structures you asked to see.** All pictures and what they are built of: plan section 1.6. None of them can spawn today.
 
-- a) (rec) Give the seven Towns and Towers members, the five botanist houses and the moss house a fitting biome of this world (iberian to savanna and dry hills, nilotic to desert rivers, rustic to forest, classic to plains, moss house to lush valley); leave the rest off.
-- b) Take them out of the structure sets.
-- c) Leave them as they are.
+| Structure | rec |
+|---|---|
+| Iberian [village](renders/structures/exclusives_village_iberian.png), [outpost](renders/structures/exclusives_pillager_outpost_iberian.png) | savanna and warm dry hills |
+| Nilotic [village](renders/structures/exclusives_village_nilotic.png) | savanna and oases by a river |
+| Rustic [village](renders/structures/exclusives_village_rustic.png), [outpost](renders/structures/exclusives_pillager_outpost_rustic.png) | forest and birch |
+| [Moss house](renders/structures/farmers_moss_house_pieces.png) | flower biomes, with the floral houses |
+| [Carp house](renders/structures/farmers_carp_house_pieces.png) | with the other fish ponds of the same mod |
+| [Eugene's castle](renders/structures/castle.png), 45 x 42 blocks, 55 high | plains and forest, about one per world |
+| [Aether](renders/structures/farmers_aether_pieces.png) and [Undergarden](renders/structures/farmers_undergarden_pieces.png) houses | stay off: 96 to 97 % of their blocks are not in the pack |
+
+- a) (rec) All as in the table.
+- b) Name the ones you want, with another biome where you like.
 
 Answer:
 
-**STP-D11. Settled regions.** Now 7 to 10 per world, 2 to 7 km² each, 12 to 13 % of the land ([seeds 34 to 36](seed_preview/structure_regions_34_36.png)). Every climate band but the frozen one has at least one.
+**STP-D11. Settled regions.** Now 5 to 7 per world, 2 to 6 km² each, 7 to 8 % of the land, less than before because wilderness grew ([seeds 34 to 36](seed_preview/structure_regions_34_36.png)). Every climate band but the frozen one has at least one.
 
 - a) (rec) Keep number and size.
 - b) Fewer and larger: about 6, 5 to 10 km².
@@ -35,14 +44,6 @@ Answer:
 
 - a) (rec) Wait for it, then you travel seed 35 on foot, by horse and by ship along routes the map draws, and note too close, right or too far.
 - b) Now, on a normal world with the trial rates, for a first feeling of distances only.
-
-Answer:
-
-**STP-D15. Mushroom islands.** Two per world, 1.0 to 1.5 and 0.3 to 0.8 km², purple at the edges of [seeds 34 to 36](seed_preview/structure_regions_34_36.png) and [47 to 49](seed_preview/structure_regions_47_49.png). They take the emptiest sea, often a corner in the frozen north. The change also alters 3 to 5 % of the map of your reference seeds 34 to 36, mostly one biome for a similar one.
-
-- a) (rec) Take it over, the smaller island at least 0.6 km² so that it can hold a village too, and save the references again.
-- b) The same, but not in the frozen sea.
-- c) Only for new seeds; 34 to 36 stay exactly as they are, with their one small mushroom island.
 
 Answer:
 
@@ -82,5 +83,21 @@ Answer:
 
 - a) (rec) Wilderness, ships and sea, ruins, houses and camps, sky, pillagers, dungeons, then settled regions, settlements, way signs. You approve each one on the six seeds before the next.
 - b) All families at once, then corrections.
+
+Answer:
+
+**STP-D25. Badlands villages and savanna.** The [badlands village](renders/structures/village_badlands.png) is orange terracotta, the [wooded badlands village](renders/structures/village_wooded_badlands.png) four tents of wool and dark oak. Both may stand in deserts now.
+
+- a) (rec) The tents to savanna as well and out of the desert, the terracotta village in badlands and desert.
+- b) Both in badlands, desert and savanna.
+- c) Both in badlands and savanna, not in the desert.
+
+Answer:
+
+**STP-D26. Villages without settled land.** Swamp villages have no settled land on any of the three worlds, mushroom villages neither, the vanilla snowy village none on seed 34 (plan section 1.4).
+
+- a) (rec) They spawn as remote or extreme settlements, at least one of each kind per world.
+- b) Each gets a small settled area of its own.
+- c) They may be missing from a world.
 
 Answer:

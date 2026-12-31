@@ -12,48 +12,48 @@ Friendly settlements: vanilla and Towns & Towers villages, Terralith fortified v
 
 Grid: spacing 48, separation 12 (members never start closer than 13 chunks = 208 blocks apart). At most 1 structure per 48 x 48 chunks anywhere.
 
-Capped (old combined density above the group grid): 77 biome(s), 80% of the group's area. Largest: `terralith:yellowstone` 1 per 22 -> 43, `minecraft:plains` 1 per 22 -> 40, `terralith:highlands` 1 per 22 -> 40, `terralith:lush_desert` 1 per 24 -> 40, `terralith:brushland` 1 per 25 -> 40, `terralith:rocky_mountains` 1 per 22 -> 40.
+Capped (old combined density above the group grid): 77 biome(s), 80% of the group's area. Largest: `terralith:yellowstone` 1 per 22 -> 45, `minecraft:plains` 1 per 22 -> 40, `terralith:highlands` 1 per 22 -> 40, `terralith:lush_desert` 1 per 22 -> 48, `terralith:brushland` 1 per 25 -> 40, `terralith:rocky_mountains` 1 per 22 -> 40.
 
 | Structure | Weight | Frequency | Mod default 1 per | New 1 per | Ratio | Note |
 |---|---|---|---|---|---|---|
-| `minecraft:village_desert` | 100 | 0.734547 | 28 | 86 | 0.11 |  |
+| `minecraft:village_desert` | 100 | 0.734547 | 28 | 112 | 0.06 |  |
 | `minecraft:village_plains` | 100 | 1.0 | 32 | 115 | 0.08 |  |
 | `minecraft:village_savanna` | 100 | 0.99558 | 29 | 62 | 0.21 |  |
 | `minecraft:village_snowy` | 100 | 1.0 | 28 | 109 | 0.07 |  |
-| `minecraft:village_taiga` | 100 | 1.0 | 30 | 105 | 0.08 |  |
-| `terralith:fortified_desert_village` | 100 | 1.0 | 46 | 74 | 0.39 |  |
-| `terralith:fortified_village` | 100 | 1.0 | 46 | 108 | 0.18 |  |
-| `towns_and_towers:exclusives/village_classic` | 100 | 0.1623 | 53 | 119 | 0.20 |  |
+| `minecraft:village_taiga` | 100 | 1.0 | 30 | 125 | 0.06 |  |
+| `terralith:fortified_desert_village` | 100 | 1.0 | 46 | 96 | 0.23 |  |
+| `terralith:fortified_village` | 100 | 1.0 | 46 | 124 | 0.14 |  |
+| `towns_and_towers:exclusives/village_classic` | 100 | 0.1623 (off) | 53 | - | 0.00 |  |
 | `towns_and_towers:exclusives/village_iberian` | 100 | 1.0 | - | - | - | no biome in this pack |
 | `towns_and_towers:exclusives/village_mediterranean` | 100 | 1.0 | 56 | 72 | 0.61 |  |
 | `towns_and_towers:exclusives/village_nilotic` | 100 | 1.0 | - | - | - | no biome in this pack |
 | `towns_and_towers:exclusives/village_rustic` | 100 | 1.0 | - | - | - | no biome in this pack |
-| `towns_and_towers:exclusives/village_swedish` | 100 | 1.0 | 91 | 106 | 0.75 |  |
+| `towns_and_towers:exclusives/village_swedish` | 100 | 1.0 | 118 | 122 | 0.93 |  |
 | `towns_and_towers:exclusives/village_tudor` | 100 | 1.0 | 85 | 115 | 0.55 |  |
-| `towns_and_towers:village_badlands` | 100 | 0.430191 | 78 | 114 | 0.47 |  |
+| `towns_and_towers:village_badlands` | 100 | 0.430191 | 80 | 124 | 0.42 |  |
 | `towns_and_towers:village_beach` | 100 | 0.171066 | 56 | 122 | 0.21 |  |
-| `towns_and_towers:village_birch_forest` | 100 | 0.361997 | 86 | 158 | 0.30 |  |
+| `towns_and_towers:village_birch_forest` | 100 | 0.361997 | 96 | 169 | 0.32 |  |
 | `towns_and_towers:village_flower_forest` | 100 | 0.41542 | 107 | 172 | 0.39 |  |
-| `towns_and_towers:village_forest` | 100 | 0.457061 | 85 | 138 | 0.38 |  |
-| `towns_and_towers:village_grove` | 100 | 0.499402 | 108 | 154 | 0.49 |  |
+| `towns_and_towers:village_forest` | 100 | 0.457061 | 87 | 140 | 0.38 |  |
+| `towns_and_towers:village_grove` | 100 | 0.499402 | 118 | 173 | 0.46 |  |
 | `towns_and_towers:village_jungle` | 100 | 0.897 | 75 | 72 | 1.09 |  |
 | `towns_and_towers:village_meadow` | 100 | 1.0 | 99 | 115 | 0.74 |  |
 | `towns_and_towers:village_mushroom_fields` | 100 | 0.1623 | 53 | 119 | 0.20 |  |
-| `towns_and_towers:village_old_growth_taiga` | 100 | 0.717581 | 82 | 124 | 0.44 |  |
-| `towns_and_towers:village_snowy_slopes` | 100 | 1.0 | 108 | 109 | 0.98 |  |
-| `towns_and_towers:village_snowy_taiga` | 100 | 0.590369 | 108 | 141 | 0.58 |  |
+| `towns_and_towers:village_old_growth_taiga` | 100 | 0.717581 | 104 | 147 | 0.49 |  |
+| `towns_and_towers:village_snowy_slopes` | 100 | 1.0 | 118 | 122 | 0.93 |  |
+| `towns_and_towers:village_snowy_taiga` | 100 | 0.590369 | 118 | 159 | 0.55 |  |
 | `towns_and_towers:village_sparse_jungle` | 100 | 0.9 | 75 | 72 | 1.10 |  |
 | `towns_and_towers:village_sunflower_plains` | 100 | 0.544825 | 99 | 156 | 0.40 |  |
 | `towns_and_towers:village_swamp` | 100 | 0.582744 | 64 | 77 | 0.70 |  |
-| `towns_and_towers:village_wooded_badlands` | 100 | 0.340365 | 78 | 128 | 0.37 |  |
-| `creativeworldgen:meta/village_towers` | 1 | 1.0 | - | 109 | new |  |
-| `creativeworldgen:meta/fortified_camps` | 1 | 1.0 | - | 184 | new |  |
-| `creativeworldgen:meta/fortified_ruins` | 1 | 1.0 | - | 181 | new |  |
-| `creativeworldgen:meta/town_villages` | 1 | 1.0 | - | 143 | new |  |
-| `eugene:red_roof_castle` | 100 | 1.0 | 97 | 102 | 0.90 |  |
-| `creativeworldgen:meta/meteorite_village` | 1 | 1.0 | - | 275 | new |  |
-| `creativeworldgen:meta/village_siege_camp` | 1 | 1.0 | - | 415 | new |  |
-| `creativeworldgen:meta/village_siege_ring` | 1 | 1.0 | - | 415 | new |  |
+| `towns_and_towers:village_wooded_badlands` | 100 | 0.340365 | 80 | 140 | 0.33 |  |
+| `creativeworldgen:meta/village_towers` | 1 | 1.0 | - | 108 | new |  |
+| `creativeworldgen:meta/fortified_camps` | 1 | 1.0 | - | 203 | new |  |
+| `creativeworldgen:meta/fortified_ruins` | 1 | 1.0 | - | 203 | new |  |
+| `creativeworldgen:meta/town_villages` | 1 | 1.0 | - | 160 | new |  |
+| `eugene:red_roof_castle` | 100 | 1.0 | 97 | 103 | 0.88 |  |
+| `creativeworldgen:meta/meteorite_village` | 1 | 1.0 | - | 273 | new |  |
+| `creativeworldgen:meta/village_siege_camp` | 1 | 1.0 | - | 413 | new |  |
+| `creativeworldgen:meta/village_siege_ring` | 1 | 1.0 | - | 413 | new |  |
 
 ### `pillager_settlements` -> `creativeworldgen:group/pillager_settlements`
 
@@ -66,7 +66,7 @@ Capped (old combined density above the group grid): 70 biome(s), 32% of the grou
 | Structure | Weight | Frequency | Mod default 1 per | New 1 per | Ratio | Note |
 |---|---|---|---|---|---|---|
 | `minecraft:pillager_outpost` | 100 | 1.0 | 121 | 70 | 3.02 |  |
-| `towns_and_towers:exclusives/pillager_outpost_classic` | 100 | 0.2338 | 110 | 76 | 2.11 |  |
+| `towns_and_towers:exclusives/pillager_outpost_classic` | 100 | 0.2338 (off) | 110 | - | 0.00 |  |
 | `towns_and_towers:exclusives/pillager_outpost_iberian` | 100 | 1.0 | - | - | - | no biome in this pack |
 | `towns_and_towers:exclusives/pillager_outpost_mediterranean` | 100 | 1.0 | 163 | 67 | 5.84 |  |
 | `towns_and_towers:exclusives/pillager_outpost_oriental` | 100 | 1.0 | 174 | 67 | 6.78 |  |
@@ -91,7 +91,7 @@ Capped (old combined density above the group grid): 70 biome(s), 32% of the grou
 | `towns_and_towers:pillager_outpost_snowy_taiga` | 100 | 1.0 | 250 | 88 | 8.17 |  |
 | `towns_and_towers:pillager_outpost_sparse_jungle` | 100 | 1.0 | 156 | 52 | 9.03 |  |
 | `towns_and_towers:pillager_outpost_sunflower_plains` | 100 | 1.0 | 208 | 89 | 5.43 |  |
-| `towns_and_towers:pillager_outpost_swamp` | 100 | 0.915151 | 134 | 72 | 3.49 |  |
+| `towns_and_towers:pillager_outpost_swamp` | 100 | 0.915151 | 134 | 73 | 3.35 |  |
 | `towns_and_towers:pillager_outpost_taiga` | 100 | 1.0 | 204 | 90 | 5.18 |  |
 | `towns_and_towers:pillager_outpost_wooded_badlands` | 100 | 1.0 | 171 | 68 | 6.32 |  |
 | `mysticrift_pillagers_towers_aris:acacia_pillager_tower` | 30 | 0.930863 | 190 | 121 | 2.48 |  |
@@ -100,18 +100,18 @@ Capped (old combined density above the group grid): 70 biome(s), 32% of the grou
 | `mysticrift_pillagers_towers_aris:desert_pillager_tower` | 3 | 0.650021 | 180 | 373 | 0.23 |  |
 | `mysticrift_pillagers_towers_aris:end_pillager_tower` | 3 | 0.019706 | 188 | 244 | 0.59 |  |
 | `mysticrift_pillagers_towers_aris:jungle_pillager_tower` | 30 | 0.973476 | 128 | 96 | 1.78 |  |
-| `mysticrift_pillagers_towers_aris:mangrove_pillager_tower` | 15 | 0.038089 | 160 | 803 | 0.04 |  |
-| `mysticrift_pillagers_towers_aris:oak_wood_pillager_tower` | 15 | 0.467934 | 127 | 199 | 0.41 |  |
+| `mysticrift_pillagers_towers_aris:mangrove_pillager_tower` | 100 | 0.6 | 160 | 88 | 3.28 |  |
+| `mysticrift_pillagers_towers_aris:oak_wood_pillager_tower` | 15 | 0.467934 | 127 | 191 | 0.44 |  |
 | `creativeworldgen:meta/pillager_camp_ruin` | 1 | 1.0 | - | 135 | new |  |
 | `creativeworldgen:meta/pillager_camp_ruins` | 1 | 1.0 | - | 130 | new |  |
 | `creativeworldgen:meta/pillager_camp_siege` | 1 | 1.0 | - | 205 | new |  |
-| `creativeworldgen:meta/pillager_great_tower_siege` | 1 | 1.0 | - | 410 | new |  |
+| `creativeworldgen:meta/pillager_great_tower_siege` | 1 | 1.0 | - | 404 | new |  |
 | `creativeworldgen:meta/pillager_stronghold_siege` | 1 | 1.0 | - | 157 | new |  |
 | `creativeworldgen:meta/pillager_tower_siege` | 1 | 1.0 | - | 131 | new |  |
 | `takesapillage:bastille` | 34 | 1.0 | 55 | 131 | 0.18 |  |
 | `takesapillage:pillager_camp` | 87 | 1.0 | 39 | 82 | 0.23 |  |
-| `eugene:fake_trader_camp` | 100 | 1.0 | 200 | 81 | 6.06 |  |
-| `eugene:pillager_camp` | 100 | 1.0 | 58 | 81 | 0.50 |  |
+| `eugene:fake_trader_camp` | 100 | 1.0 | 200 | 82 | 6.03 |  |
+| `eugene:pillager_camp` | 100 | 1.0 | 58 | 82 | 0.50 |  |
 | `creativeworldgen:meta/pillager_camp_meteorite` | 1 | 1.0 | - | 199 | new |  |
 
 ### `ruins` -> `creativeworldgen:group/ruins`
@@ -287,86 +287,97 @@ Lone camps and cabins: the T&T wandering trader camp and every single-building h
 
 Grid: spacing 24, separation 12 (members never start closer than 13 chunks = 208 blocks apart). At most 1 structure per 24 x 24 chunks anywhere.
 
-Capped (old combined density above the group grid): 78 biome(s), 78% of the group's area. Largest: `terralith:yellowstone` 1 per 10 -> 23, `minecraft:plains` 1 per 7 -> 22, `minecraft:forest` 1 per 9 -> 24, `terralith:highlands` 1 per 8 -> 22, `terralith:rocky_mountains` 1 per 8 -> 22, `minecraft:meadow` 1 per 7 -> 22.
+Capped (old combined density above the group grid): 78 biome(s), 78% of the group's area. Largest: `terralith:yellowstone` 1 per 10 -> 23, `minecraft:plains` 1 per 8 -> 22, `minecraft:forest` 1 per 9 -> 24, `terralith:highlands` 1 per 8 -> 22, `terralith:rocky_mountains` 1 per 8 -> 22, `minecraft:meadow` 1 per 7 -> 22.
 
 | Structure | Weight | Frequency | Mod default 1 per | New 1 per | Ratio | Note |
 |---|---|---|---|---|---|---|
-| `beautify:botanist_house_desert` | 100 | 1.0 | - | - | - | empty biome tag: never spawns unless a mod fills it at runtime |
-| `beautify:botanist_house_plains` | 100 | 1.0 | - | - | - | empty biome tag: never spawns unless a mod fills it at runtime |
-| `beautify:botanist_house_savanna` | 100 | 1.0 | - | - | - | empty biome tag: never spawns unless a mod fills it at runtime |
-| `beautify:botanist_house_snowy` | 100 | 1.0 | - | - | - | empty biome tag: never spawns unless a mod fills it at runtime |
-| `beautify:botanist_house_taiga` | 100 | 1.0 | - | - | - | empty biome tag: never spawns unless a mod fills it at runtime |
 | `farmers_structures:aquacultures_beach` | 100 | 0.0307 | 86 | 392 | 0.05 |  |
-| `farmers_structures:aquacultures_common` | 100 | 1.0 | 63 | 101 | 0.39 |  |
-| `farmers_structures:cooks` | 100 | 0.417675 | 53 | 148 | 0.13 |  |
+| `farmers_structures:aquacultures_common` | 100 | 1.0 | 63 | 100 | 0.40 |  |
+| `farmers_structures:cooks` | 100 | 0.417675 | 53 | 147 | 0.13 |  |
 | `farmers_structures:cooks_moss` | 100 | 1.0 | - | - | - | no biome in this pack |
 | `farmers_structures:sushis` | 100 | 0.1058 | 71 | 74 | 0.94 |  |
 | `greek_villager_house:greek_house` | 100 | 1.0 | 45 | 68 | 0.44 |  |
-| `hobbit_house_:hobbit_house` | 100 | 1.0 | 45 | 117 | 0.15 |  |
+| `hobbit_house_:hobbit_house` | 100 | 1.0 | 45 | 116 | 0.15 |  |
 | `minecraft:igloo` | 100 | 0.502816 | 32 | 115 | 0.08 |  |
 | `old_swamp_fisherman_house:fisherman_house` | 100 | 0.147601 | 40 | 125 | 0.10 |  |
-| `sawmillhouse:sawmill` | 100 | 1.0 | 33 | 115 | 0.08 |  |
-| `simply_houses:forest_chapel` | 100 | 0.120438 | 171 | 320 | 0.29 |  |
-| `simply_houses:forest_fort` | 100 | 0.120438 | 171 | 320 | 0.29 |  |
-| `simply_houses:forest_house` | 100 | 0.1196 | 121 | 321 | 0.14 |  |
-| `simply_houses:forest_stonemason` | 100 | 0.1196 | 121 | 321 | 0.14 |  |
-| `simply_houses:plains_house` | 100 | 1.0 | 85 | 141 | 0.36 |  |
-| `simply_houses:plains_mansion` | 100 | 1.0 | 85 | 141 | 0.36 |  |
+| `sawmillhouse:sawmill` | 100 | 1.0 | 33 | 114 | 0.08 |  |
+| `simply_houses:forest_chapel` | 100 | 0.120438 | 171 | 313 | 0.30 |  |
+| `simply_houses:forest_fort` | 100 | 0.120438 | 171 | 313 | 0.30 |  |
+| `simply_houses:forest_house` | 100 | 0.1196 | 121 | 314 | 0.15 |  |
+| `simply_houses:forest_stonemason` | 100 | 0.1196 | 121 | 314 | 0.15 |  |
+| `simply_houses:plains_house` | 100 | 1.0 | 85 | 140 | 0.37 |  |
+| `simply_houses:plains_mansion` | 100 | 1.0 | 85 | 140 | 0.37 |  |
 | `simply_houses:taiga_forge` | 100 | 0.266606 | 122 | 197 | 0.39 |  |
 | `simply_houses:taiga_house` | 100 | 0.266606 | 122 | 197 | 0.39 |  |
 | `simply_houses:taiga_inn` | 100 | 0.266606 | 87 | 197 | 0.19 |  |
 | `simply_houses:taiga_woodcutter` | 100 | 0.266606 | 87 | 197 | 0.19 |  |
 | `small_viking_villager_house:small_viking_house` | 100 | 1.0 | 48 | 102 | 0.22 |  |
-| `small_villager_greenhouse:small_villager_greenhouse` | 100 | 1.0 | 45 | 129 | 0.12 |  |
-| `towns_and_towers:exclusives/village_wandering_trader_camp` | 100 | 0.36673 | 62 | 76 | 0.66 |  |
-| `villager_butcher_house:butcher_house` | 100 | 1.0 | 43 | 132 | 0.11 |  |
-| `villager_cartographer_house:villager_cartographer_house` | 100 | 1.0 | 42 | 132 | 0.10 |  |
-| `villager_cleric_house:villager_cleric_house` | 100 | 1.0 | 39 | 132 | 0.09 |  |
+| `towns_and_towers:exclusives/village_wandering_trader_camp` | 100 | 0.36673 | 92 | 76 | 1.47 |  |
+| `villager_butcher_house:butcher_house` | 100 | 1.0 | 43 | 131 | 0.11 |  |
+| `villager_cartographer_house:villager_cartographer_house` | 100 | 1.0 | 42 | 131 | 0.10 |  |
+| `villager_cleric_house:villager_cleric_house` | 100 | 1.0 | 39 | 131 | 0.09 |  |
 | `villager_country_house:country_house` | 100 | 0.166203 | 50 | 166 | 0.09 |  |
-| `villager_farmer_house:villager_farmer_house` | 100 | 1.0 | 47 | 132 | 0.13 |  |
-| `villager_fletcher_house:villager_fletcher_house` | 100 | 1.0 | 38 | 132 | 0.08 |  |
-| `villager_flower_house:flower_house` | 100 | 0.273887 | 45 | 230 | 0.04 |  |
-| `villager_tannery:tannery` | 100 | 1.0 | 45 | 122 | 0.14 |  |
+| `villager_farmer_house:villager_farmer_house` | 100 | 1.0 | 47 | 131 | 0.13 |  |
+| `villager_fletcher_house:villager_fletcher_house` | 100 | 1.0 | 38 | 131 | 0.08 |  |
+| `villager_tannery:tannery` | 100 | 1.0 | 45 | 121 | 0.14 |  |
 | `ancient_enchantment_temple:temple` | 100 | 0.1264 | 45 | 95 | 0.22 |  |
-| `animal_barn:barn` | 100 | 1.0 | 45 | 141 | 0.10 |  |
-| `bighorsestable:big_horse_stable` | 100 | 1.0 | 40 | 122 | 0.11 |  |
+| `animal_barn:barn` | 100 | 1.0 | 45 | 140 | 0.10 |  |
+| `bighorsestable:big_horse_stable` | 100 | 1.0 | 40 | 121 | 0.11 |  |
 | `desert_village_temple:village_temple` | 100 | 0.293336 | 45 | 77 | 0.34 |  |
 | `desert_watchtower:watchtower` | 110 | 0.342886 | 45 | 76 | 0.35 |  |
 | `forest_watchtower:forest_watchtower` | 135 | 0.954795 | 40 | 91 | 0.19 |  |
-| `gothic_church:church` | 100 | 1.0 | 45 | 122 | 0.14 |  |
+| `gothic_church:church` | 100 | 1.0 | 45 | 121 | 0.14 |  |
 | `llama_stable:llama_stable` | 100 | 1.0 | 45 | 79 | 0.33 |  |
 | `mini_clock_tower:mini_clock_tower` | 108 | 0.740947 | 43 | 86 | 0.25 |  |
-| `plains_villager_tents:big_villager_tent` | 100 | 1.0 | 45 | 141 | 0.10 |  |
+| `plains_villager_tents:big_villager_tent` | 100 | 1.0 | 45 | 140 | 0.10 |  |
 | `saloon:saloon` | 100 | 0.43779 | 28 | 62 | 0.21 |  |
-| `smallhorsestable:horse_stable` | 100 | 1.0 | 34 | 129 | 0.07 |  |
+| `smallhorsestable:horse_stable` | 100 | 1.0 | 34 | 126 | 0.07 |  |
 | `snowy_tents:snowy_tent` | 100 | 1.0 | 23 | 82 | 0.08 |  |
-| `villager_archer_camp:villager_archer_camp` | 100 | 1.0 | 45 | 129 | 0.12 |  |
-| `villager_circus_tent:villager_circus_tent` | 100 | 1.0 | 45 | 129 | 0.12 |  |
+| `villager_archer_camp:villager_archer_camp` | 100 | 1.0 | 45 | 126 | 0.13 |  |
+| `villager_circus_tent:villager_circus_tent` | 100 | 1.0 | 45 | 126 | 0.13 |  |
 | `villager_fish_shop:fish_shop` | 100 | 1.0 | 45 | 69 | 0.43 |  |
-| `villager_fishermans_hut:villager_fishermans_hut` | 100 | 1.0 | 42 | 132 | 0.10 |  |
-| `villager_forge:villager_forge` | 100 | 1.0 | 45 | 132 | 0.12 |  |
+| `villager_fishermans_hut:villager_fishermans_hut` | 100 | 1.0 | 42 | 131 | 0.10 |  |
+| `villager_forge:villager_forge` | 100 | 1.0 | 45 | 131 | 0.12 |  |
 | `villager_gold_washing_facility:villager_gold_washing_facility` | 100 | 1.0 | 50 | 41 | 1.50 |  |
-| `villager_windmill:windmill` | 100 | 1.0 | 50 | 132 | 0.14 |  |
-| `watchtower_building:fresh_watchtower` | 245 | 1.0 | 67 | 67 | 1.00 |  |
-| `creativeworldgen:meta/farmers_camp` | 1 | 1.0 | - | 141 | new |  |
-| `creativeworldgen:meta/house_camp` | 1 | 1.0 | - | 100 | new |  |
-| `creativeworldgen:meta/waysign_camps` | 1 | 1.0 | - | 132 | new |  |
-| `creativeworldgen:meta/waysign_house_camp` | 1 | 1.0 | - | 123 | new |  |
-| `campsite_structures:armorer_campsite` | 60 | 1.0 | 32 | 166 | 0.04 |  |
-| `campsite_structures:butcher_campsite` | 60 | 1.0 | 32 | 166 | 0.04 |  |
-| `campsite_structures:cartographer_campsite` | 60 | 1.0 | 32 | 166 | 0.04 |  |
-| `campsite_structures:cleric_campsite` | 60 | 1.0 | 32 | 166 | 0.04 |  |
-| `campsite_structures:farmer_campsite` | 60 | 1.0 | 32 | 166 | 0.04 |  |
+| `villager_windmill:windmill` | 100 | 1.0 | 50 | 131 | 0.15 |  |
+| `watchtower_building:fresh_watchtower` | 245 | 1.0 | 67 | 67 | 1.01 |  |
+| `creativeworldgen:meta/farmers_camp` | 1 | 1.0 | - | 139 | new |  |
+| `creativeworldgen:meta/house_camp` | 1 | 1.0 | - | 101 | new |  |
+| `creativeworldgen:meta/waysign_camps` | 1 | 1.0 | - | 130 | new |  |
+| `creativeworldgen:meta/waysign_house_camp` | 1 | 1.0 | - | 124 | new |  |
+| `campsite_structures:armorer_campsite` | 60 | 1.0 | 32 | 163 | 0.04 |  |
+| `campsite_structures:butcher_campsite` | 60 | 1.0 | 32 | 163 | 0.04 |  |
+| `campsite_structures:cartographer_campsite` | 60 | 1.0 | 32 | 163 | 0.04 |  |
+| `campsite_structures:cleric_campsite` | 60 | 1.0 | 32 | 163 | 0.04 |  |
+| `campsite_structures:farmer_campsite` | 60 | 1.0 | 32 | 163 | 0.04 |  |
 | `campsite_structures:fisher_campsite` | 15 | 1.0 | 32 | 178 | 0.03 |  |
-| `eugene:camp` | 100 | 1.0 | 59 | 101 | 0.34 |  |
-| `farmers_structures:aquacultures_cod` | 100 | 1.0 | 103 | 101 | 1.04 |  |
+| `eugene:camp` | 100 | 1.0 | 59 | 100 | 0.35 |  |
+| `farmers_structures:aquacultures_cod` | 100 | 1.0 | 103 | 100 | 1.06 |  |
 | `farmers_structures:cacaos` | 100 | 0.1561 | 86 | 86 | 1.00 |  |
 | `farmers_structures:fishs_stew` | 100 | 1.0 | 48 | 82 | 0.34 |  |
 | `farmers_structures:ratatouilles` | 100 | 1.0 | 58 | 48 | 1.46 |  |
-| `farmers_structures:shepherd_farms` | 100 | 1.0 | 186 | 96 | 3.78 |  |
-| `farmers_structures:squids` | 100 | 1.0 | 50 | 117 | 0.18 |  |
-| `creativeworldgen:meta/trader_caravan` | 1 | 1.0 | - | 195 | new |  |
-| `hearthandharvest:corn_maze` | 850 | 1.0 | 32 | 53 | 0.37 |  |
+| `farmers_structures:shepherd_farms` | 100 | 1.0 | 186 | 95 | 3.84 |  |
+| `farmers_structures:squids` | 100 | 1.0 | 50 | 116 | 0.19 |  |
+| `creativeworldgen:meta/trader_caravan` | 1 | 1.0 | - | 194 | new |  |
+| `hearthandharvest:corn_maze` | 850 | 1.0 | 32 | 52 | 0.38 |  |
+
+### `floral` -> `creativeworldgen:group/floral`
+
+Floral houses: the five Beautify botanist houses, the small villager greenhouse and the flower house (owner, 2026-12-31). A grid of their own, so that biome_frequency can make them more common in flower biomes (land/flower) than elsewhere.
+
+Grid: spacing 28, separation 12 (members never start closer than 13 chunks = 208 blocks apart). At most 1 structure per 28 x 28 chunks anywhere. Excluded within 4 chunks of `creativeworldgen:group/remote` grid slots.
+
+Capped (old combined density above the group grid): 65 biome(s), 88% of the group's area. Largest: `terralith:yellowstone` 1 per 20 -> 55, `minecraft:meadow` 1 per 11 -> 30, `minecraft:plains` 1 per 18 -> 55, `terralith:sakura_grove` 1 per 11 -> 30, `terralith:lavender_forest` 1 per 11 -> 30, `terralith:lush_desert` 1 per 20 -> 55.
+
+| Structure | Weight | Frequency | Mod default 1 per | New 1 per | Ratio | Note |
+|---|---|---|---|---|---|---|
+| `beautify:botanist_house_desert` | 100 | 1.0 | 20 | 55 | 0.13 |  |
+| `beautify:botanist_house_plains` | 100 | 1.0 | 20 | 73 | 0.07 |  |
+| `beautify:botanist_house_savanna` | 100 | 1.0 | 20 | 60 | 0.11 |  |
+| `beautify:botanist_house_snowy` | 100 | 1.0 | 20 | 55 | 0.13 |  |
+| `beautify:botanist_house_taiga` | 100 | 1.0 | 20 | 59 | 0.11 |  |
+| `small_villager_greenhouse:small_villager_greenhouse` | 100 | 1.0 | 45 | 66 | 0.47 |  |
+| `villager_flower_house:flower_house` | 100 | 1.0 | 45 | 68 | 0.44 |  |
 
 ### `sky` -> `creativeworldgen:group/sky`
 
