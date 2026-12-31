@@ -266,7 +266,7 @@ before mods load.
   refused).
 - **Rehearsal 2026-12-29** (whole pack, test key, not pushed): 2729 files, 34 s, 51 MB on the public site, no donor jar
   among them, 11 browser downloads (the 9 blocked mods, `Golden crit.zip`, `create_style_pretty_fluid_pipes.zip`).
-- **Site layout (R80, R81):** `v/<version>-<number>/` per version, newest 3; shared `objects/`; `v/index.json`. With the
+- **Site layout (R80, R97):** `v/<version>-<number>/` per version, all kept; shared `objects/`; `v/index.json`. With the
   signed server list the whole pack is about 100 MB on the site (rehearsal, 2026-12-29).
 - **Starter zip:** AutoModpack rc.11, its client presets, name, icon. Placeholders in
   [settings.json](../tools/player_pack/settings.json): memory (`releases #12`), Java arguments.
@@ -546,6 +546,7 @@ Send once PR #607 has passed in the pipeline.
 | R94 | "testing this and the 2 bugfixes are the first and highest priority tasks for the deploy pipeline" | PR #607 and the two rc.12 fixes are tested before other pipeline work | 2026-12-30 | chat 2026-12-30 |
 | R95 | "id like 1 to be implemented, id also like 2 implemented. the server updating chat line should encourage players to leave the game near shutdown and rejoin ... or to wait until the server restarts" | Joiners are told the new version from the last minute of the countdown and while it is checked, then refused until it has passed (changes R71). Last chance line: "server updating in 60 seconds, leave and rejoin now to predownload update" | 2026-12-30 | chat 2026-12-30 |
 | R96 | "id like the next update built and test to cover updating every value ive layed out as updatable including keybinds and configs, as well as the early downloading" | One test update changes every updatable kind of value (brings keybinds back into testing, R62) | 2026-12-30 | chat 2026-12-30 |
+| R97 | "keep every old version of the pack on the git site" | Replaces R81: publishing removes nothing from the site; at 950 MB it stops and the owner decides | 2026-12-31 | chat 2026-12-31 |
 
 ## Order
 
@@ -567,6 +568,8 @@ Send once PR #607 has passed in the pipeline.
 
 ## Running changes
 
+- 2026-12-31: the site keeps every version (R97). Before, `v/test-8` had removed `v/test-5` while a server on `v/test-7` could still
+  roll back to it.
 - 2026-12-31: `rollback` and `world restore <name>` take `now` or minutes like the other timed commands (owner: "all serverpack
   options have time configs"). Launcher test 158/158; every form of the chat command checked against the real code without a game.
 - 2026-12-31: passed in the game: scheduled update at 00:00 (`v/test-5`), `/serverpack logs`, rollback of a version that cannot start

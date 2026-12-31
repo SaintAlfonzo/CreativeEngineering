@@ -2,7 +2,7 @@
 # Server updates, restarts and load guard (2026-12-29)
 
 **Type:** design doc ([layout.md](todo/layout.md) type d). Parent plan:
-[plan_update_pipeline.md](plan_update_pipeline.md) (rulings R62 to R81). Row with the status: `releases #15`. How the
+[plan_update_pipeline.md](plan_update_pipeline.md) (rulings R62 to R81, R97). Row with the status: `releases #15`. How the
 built parts work: section 7.
 
 ## 1. Goal (owner, 2026-12-29)
@@ -88,14 +88,14 @@ watch. The two worlds cannot be merged, so play on the old version since the rol
 Players get a version when they first join a server that runs it. The server says at every join where its pack is
 (`advertised-host` in `automodpack/server.toml`), and the player's game remembers that address for its check at start.
 
-One site with a folder per version (R80), the newest 3 kept (R81):
+One site with a folder per version (R80); every version stays (R97):
 
 - `v/<version>-<number>/` holds the signed documents `head`, `head.sig` and `journal`; `v/index.json` lists the folders,
   newest first. `objects/` is shared, since files are named by their content, so a version costs only its changed files.
 - The launcher takes the newest folder and names it to players with the update: `saintalfonzo.github.io/v/1.4.0-12`.
   After a rollback it names the old one again. Nothing on GitHub changes, and the server needs no token.
-- A player whose server is more than 2 published versions behind can still play, but a new player cannot install that
-  version any more: publishing a fourth removes it.
+- A server can run or go back to any version however many were published since, and new players can still install it.
+- GitHub Pages allows 1 GB per site. Each publish prints the size; past 950 MB it stops before pushing.
 - AutoModpack itself refuses a folder in the address, so players need our patched jar: `AddressHelpers` accepts a folder,
   `LaneConnector` connects without it, `Connection` puts it before the three list names. Players return to the official
   jar (R56) once it can do this. The server runs the official jar.
@@ -165,8 +165,9 @@ The signing and invite tests of the plan follow (R63).
 | # | Decision | By | Date |
 |---|---|---|---|
 | R62 to R79 | Goal in section 1; exact words in the plan's rulings table | owner | 2026-12-29 |
-| R80, R81 | A folder per version on the one site; the newest 3 stay | owner | 2026-12-29 |
+| R80 | A folder per version on the one site | owner | 2026-12-29 |
 | R84, R86, R88, R89 | No memory value of ours; `start.sh` only; no client files or Windows scripts; world backup times in the launcher's settings | owner | 2026-12-30 |
+| R97 | Every version stays on the site (replaces R81, the newest 3) | owner | 2026-12-31 |
 
 ## 7. How the built parts work
 

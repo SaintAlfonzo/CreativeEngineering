@@ -181,8 +181,8 @@ with tempfile.TemporaryDirectory() as t:
 	put('config/b.txt', 'b')
 	answers[:], say[:] = [PASSWORD], ['publish 1.2.0']
 	quiet(pp.publish, home, site, '1.2.0', True)
-	ok('the fourth one drops the oldest and its files', [v['version'] for v in pp.versions(site)] == ['1.2.0', '1.2.0', '1.1.0']
-	   and not os.path.exists(os.path.join(site, 'objects', old)) and len(os.listdir(os.path.join(site, 'v'))) == 4)
+	ok('the fourth one keeps the oldest and its files', [v['version'] for v in pp.versions(site)] == ['1.2.0', '1.2.0', '1.1.0', '1.0.0']
+	   and os.path.isfile(os.path.join(site, 'objects', old)) and len(os.listdir(os.path.join(site, 'v'))) == 5)
 	ok('every version on the site has all its files', all(
 		sha in os.listdir(os.path.join(site, 'objects')) for v in pp.versions(site)
 		for sha in set(pp.pack_files(os.path.join(site, 'v', v['folder'])).values())))

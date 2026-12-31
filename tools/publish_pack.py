@@ -21,7 +21,7 @@ init, publish and check-key ask for the password: run them yourself in a termina
 The files are those of a version staged by tools/build_deploy.py: every path and sha1 comes from
 deploy/history/<version>.json. One publish holds both halves: the signed pack is the players' half, and one of its files
 (kubejs/pack_server_files.json) lists the server's half for tools/server_launcher (design_server_updates.md 3.1).
-The site keeps the newest 3 versions, each in v/<version>-<number>/; the game server names the one it runs. The unmodified AutoModpack jar runs without
+The site keeps every version (R97), each in v/<version>-<number>/; the game server names the one it runs. The unmodified AutoModpack jar runs without
 Minecraft, signs the pack and writes a static export; before anything is pushed the export is checked against that list
 and its signature against the recorded fingerprint. The plain key exists only in /dev/shm while the jar runs.
 
@@ -62,7 +62,6 @@ DOCUMENTS = ('head', 'journal', 'head.sig')
 VERSIONS = 'v'                             # on the site: v/<version>-<number>/ holds the documents of one version
 INDEX = 'v/index.json'                     # the versions on the site, newest first; not signed, only says where to look
 BACKUP_CONFIG = 'simplebackups-common.toml'
-KEEP_VERSIONS = 3                          # R81
 SERVER_LIST = 'kubejs/pack_server_files.json'    # in the pack: the server's half, so the pack's signature covers it
 MIN_PASSWORD = 12
 TEST_FILES = os.path.join(amp.HERE, 'test_files')      # extra files of the small test pack, laid out like the game folder
@@ -787,21 +786,8 @@ def check_history(site, export):
 					   'restore work/ from a backup (or from the machine that published last)')
 
 
-def objects_of(folder, objects):
-	"""Names in objects/ that the version in this folder needs: the pack's files, its policy, the server's files."""
-	with open(os.path.join(folder, 'head'), encoding='utf8') as f:
-		names = {json.load(f)['policySha1']}
-	pack = pack_files(folder)
-	names |= set(pack.values())
-	listing = os.path.join(objects, pack.get(SERVER_LIST, '-'))
-	if os.path.isfile(listing):
-		with open(listing, encoding='utf8') as f:
-			names |= {entry['sha1'] for entry in json.load(f)['files'].values()}
-	return names
-
-
 def update_site(home, site, export, hosted, label):
-	"""Adds the export as the newest version, drops versions past KEEP_VERSIONS and the files only they used."""
+	"""Adds the export as the newest version. Older versions and their files stay (R97)."""
 	objects = os.path.join(site, 'objects')
 	os.makedirs(objects, exist_ok=True)
 	for name in hosted:
@@ -810,7 +796,7 @@ def update_site(home, site, export, hosted, label):
 	with open(os.path.join(export, 'head'), encoding='utf8') as f:
 		number = json.load(f)['journalHead']
 	entry = {'folder': f'{label}-{number}', 'number': number, 'version': label}
-	listed = [entry, *(v for v in versions(site) if v['number'] != number)][:KEEP_VERSIONS]
+	listed = [entry, *(v for v in versions(site) if v['number'] != number)]
 	folder = os.path.join(site, VERSIONS, entry['folder'])
 	os.makedirs(folder, exist_ok=True)
 	for name in DOCUMENTS:
@@ -820,22 +806,13 @@ def update_site(home, site, export, hosted, label):
 	with open(os.path.join(site, INDEX), 'w', encoding='utf8') as f:
 		json.dump({'schema': 1, 'versions': listed}, f, indent=1)
 		f.write('\n')
-	needed = set()
-	for name in os.listdir(os.path.join(site, VERSIONS)):
-		path = os.path.join(site, VERSIONS, name)
-		if name in {v['folder'] for v in listed}:
-			needed |= objects_of(path, objects)
-		elif os.path.isdir(path):
-			shutil.rmtree(path)
-	for name in os.listdir(objects):
-		if name not in needed:
-			os.remove(os.path.join(objects, name))
 	open(os.path.join(site, '.nojekyll'), 'a').close()
 	total = sum(os.path.getsize(os.path.join(d, f)) for d, _, names in os.walk(site) if '.git' not in d.split(os.sep) for f in names)
 	if total > SITE_LIMIT:
 		git(site, 'reset', '--hard', '--quiet')
 		git(site, 'clean', '-fdq', 'objects', VERSIONS)
 		raise Stop(f'the site would be {total / 1e6:.0f} MB; GitHub Pages allows 1 GB. Nothing was pushed.')
+	print(f'the site holds {len(listed)} versions, {total / 1e6:.0f} MB of the {SITE_LIMIT / 1e6:.0f} MB it may have')
 	return entry['folder']
 
 
