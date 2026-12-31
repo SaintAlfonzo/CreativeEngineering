@@ -3,7 +3,7 @@ from areas import *; import heapq               # which biome lies where: famili
 NB=[n.split(':')[1] for n in K.table()[3]]; IX={n:i for i,n in enumerate(NB)}; NO=255
 GAP=(650,1400)                                 # distance between the middles of two areas (one area = one biome per height tier)
 # height where the high part of a family starts, the tree line, the snow line (frozen: the summits; warm, hot: bare tops)
-LINES=((126,185,185),(114,138,160),(114,156,206),(116,186,999),(112,150,999))
+LINES=((126,185,185),(114,156,175),(114,156,206),(116,186,999),(112,150,999))
 FAMILY=(dict(Snowy=.74,Ice=.26),dict(Forest=.60,Plains=.40),dict(Forest=.62,Plains=.38),dict(Jungle=.5,Savanna=.5),dict(Sand=.5,Red=.25,Terra=.25))
 def W(s): v=s.split(); return {IX[a]:float(b) for a,b in zip(v[::2],v[1::2])}
 POOL={(0,'Snowy','low'):W('snowy_plains 2.05 cold_shrubland 1.9 wintry_lowlands .4 snowy_taiga 2.7 siberian_taiga 2 wintry_forest .8'),(0,'Snowy','high'):W('alpine_grove .9 grove .5 windswept_hills .3 windswept_gravelly_hills .3 snowy_slopes .4 snowy_taiga .5 snowy_plains .4'),
@@ -38,9 +38,9 @@ def grow(start,n,cost,ok):                     # the n cells that are cheapest t
 				e=d+l*float(cost[q])
 				if e<best.get(q,1e18): best[q]=e; heapq.heappush(H,(e,q))
 	return tuple(np.array(out).T)
-def provinces(r,mask,cost,shares,gap=3000,least=1700,want=7):      # land of one band in provinces: number of the family for every cell
+def provinces(r,seed,mask,cost,shares,gap=3000,least=1700,want=7):      # land of one band in provinces: number of the family for every cell
 	m_=len(shares); t=np.array(shares)/sum(shares); A=mask.sum()*4e-4; g=np.clip(1000*np.sqrt(A/want)*.85,least,gap)/GS; S=[]; h,w=mask.shape
-	for v in r.permutation(np.flatnonzero(mask)[::7]):
+	for v in steady(seed,26,mask,.15):
 		i,j=divmod(int(v),w)
 		if all((i-a)**2+(j-b)**2>=g*g for a,b in S): S.append((i,j))
 	if not S: return np.zeros(mask.shape,int)
@@ -73,7 +73,8 @@ class Plan:
 	def __init__(self,seed,land,y,Z,A,z0,x0):
 		self.seed=seed; self.land=land.copy(); self.Z=Z; self.z0,self.x0=z0,x0; self.h,self.w=h,w=land.shape; self.y=y.astype(np.float32).copy(); self.y0=y.astype(np.float32).copy(); r=self.r=B.rng(seed,21); n=max(h,w); self.s=lambda b: np.clip(B.soft(r,n,max(3,n*GS//b))[:h,:w],-2.2,2.2); self.own=A.own; self.cost=A.cost; self.wall=A.rg|A.ln; self.ln=A.ln; self.zz=(z0+(np.arange(h)+.5)*GS)[:,None]*np.ones((1,w)); self.xx=(x0+(np.arange(w)+.5)*GS)[None]*np.ones((h,1)); self.info=[]
 		self.most(); self.bd=np.minimum(B.HZ-np.abs(self.zz),B.HX-np.abs(self.xx)); self.bio=np.full((h,w),NO,np.uint8); self.keep=np.zeros((h,w),bool); self.sky=np.zeros((h,w),np.uint8); self.ys=low_(np.where(land,self.y,62),3); self.dsea=self.far(~land); self.km=land.sum()*4e-4
-		self.families(); self.tiers(); self.swamps(); self.base(); self.stretch(); self.patches(); self.coast(); self.land0=self.land.copy(); self.islands(); self.skies(); self.tidy()
+		q=pieces(self.land.astype(int)); a=np.bincount(q.ravel())*4e-4; self.main=self.land&(a[q]>=4)      # blobs only start on land of 4 km² or more
+		self.families(); self.tiers(); self.swamps(); self.base(); self.stretch(); self.patches(); self.coast(); self.land0=self.land.copy(); self.islets(); self.skies(); self.dunes(); self.tidy(); self.ensure()
 	def most(self):                            # the cold band gets the largest share of mountains (from y 150): its heights above the sea are stretched until it leads by 2 %
 		s=lambda y,q: ((y>=150)&self.land&(self.Z==q)).sum()/max(1,(self.land&(self.Z==q)).sum()); goal=max(s(self.y,q) for q in (0,2,3,4))+.02; k=low_((self.Z==1).astype(np.float32),25); k=np.where(self.Z==1,np.clip(k*2-.6,0,1),0); g=1.
 		for g in np.arange(1,1.61,.03):
@@ -86,7 +87,7 @@ class Plan:
 		for q in range(5):
 			m=self.land&(self.Z==q)
 			if m.sum()<50: continue
-			f=provinces(self.r,m,self.cost,list(FAMILY[q].values())); u=self.own[m]; k=len(FAMILY[q]); H=np.zeros((self.own.max()+1,k)); np.add.at(H,(u,f[m]),1); self.fam[m]=H.argmax(1)[u]      # whole areas
+			f=provinces(self.r,self.seed,m,self.cost,list(FAMILY[q].values())); u=self.own[m]; k=len(FAMILY[q]); H=np.zeros((self.own.max()+1,k)); np.add.at(H,(u,f[m]),1); self.fam[m]=H.argmax(1)[u]      # whole areas
 	def tiers(self):                           # 0 low, 1 high, 2 above the tree line, 3 above the snow line
 		wob=4*self.s(500)+3*self.s(180); v=self.ys+wob; L=np.array(LINES)[self.Z]; self.tier=((v>=L[...,0]).astype(np.int8)+(v>=L[...,1])+(v>=L[...,2])); self.tier[self.Z==0]=np.minimum(self.tier[self.Z==0],2); self.v=v
 	def site(self,score,ok,apart=0,old=()):    # best cell
@@ -95,7 +96,7 @@ class Plan:
 		k=int(q.argmax()); return None if q.flat[k]<-1e8 else divmod(k,self.w)
 	def paint(self,c,name): self.bio[c]=IX[name] if isinstance(name,str) else name; self.keep[c]=True
 	def swamps(self):                          # two or three blobs: one of mangrove in the warm band, one or two of swamp with orchid swamp; low ground, better at a coast
-		r=self.r; sm=low_(self.ys,14); L=[]; near=np.clip(1-self.dsea/900,0,1); todo=[3]+([1,2] if r.random()<.5 else [int(r.choice((1,2)))]); free=self.land&~self.wall; self.swamp=np.zeros((self.h,self.w),bool)
+		r=self.r; sm=low_(self.ys,14); L=[]; near=np.clip(1-self.dsea/900,0,1); todo=[3]+([1,2] if r.random()<.5 else [int(r.choice((1,2)))]); free=self.main&~self.wall; self.swamp=np.zeros((self.h,self.w),bool)
 		for q in todo:
 			ok=free&(self.Z==q)&(self.dsea>120)&(self.bd>800); p=self.site(-np.maximum(sm-66,0)/9+2.2*near+.7*self.s(3000),ok,SWAMP['apart'],L)
 			if p is None: continue
@@ -122,7 +123,7 @@ class Plan:
 		t=np.isin(self.bio,[IX[n] for n in ('badlands','eroded_badlands','wooded_badlands')])&self.land; k=low_(t.astype(np.float32),8); a,b=STRETCH; self.f=a+(b-a)*np.clip(.5+.45*self.s(2600)+.12*self.s(900),0,1); u=np.clip((self.y-76)/20,0,1); v=self.y+k*u*u*(3-2*u)*(self.f-1)*(self.y-62); self.y=np.where((k>0)&(v>230),np.maximum(230+(v-230)*.45,np.minimum(self.y,v)),v).astype(np.float32); self.mesa=t      # tops flatten above y 230, so they stay under the world height
 	def sprinkle(self,ok,km2,size,apart,name,note):          # many small patches; name: function of the start cell -> biome
 		r=self.r; got=0.; S=[]; rough=np.exp(.55*self.s(260)); g=(apart/GS)**2; k=0
-		for v in r.permutation(np.flatnonzero(ok)[::5]):
+		for v in steady(self.seed,27,ok,.2):
 			if got>=km2: break
 			p=divmod(int(v),self.w)
 			if self.keep[p] or any((p[0]-a)**2+(p[1]-b)**2<g for a,b in S): continue
@@ -131,7 +132,8 @@ class Plan:
 			S.append(p); self.paint(c,name(p)); got+=len(c[0])*4e-4; k+=1
 		self.info.append((note,k,round(got,2)))
 	def big_flower(self,q,km2):                # one large blob of all flower biomes of a band
-		r=self.r; two=[W(v) for v in FLOWER[q]]; ok=self.land&(self.Z==q)&(self.tier==0)&~self.keep&~self.wall&((self.fam==0) if q==3 else True); p=self.site(self.s(2500)+low_(ok.astype(np.float32),25)*3,ok&(self.dsea>(500 if q==2 else 250)))
+		r=self.r; two=[W(v) for v in FLOWER[q]]; ok=self.main&(self.Z==q)&(self.tier==0)&~self.keep&~self.wall&((self.fam==0) if q==3 else True); g=pieces(ok.astype(int)); v=np.bincount(g.ravel(),weights=ok.ravel())*4e-4; room=ok&(v[g]>=min(1.2*km2,v.max()))      # only where the whole blob fits
+		p=self.site(self.s(2500)+low_(ok.astype(np.float32),25)*3,room&(self.dsea>(500 if q==2 else 250)))
 		if p is None: return 0
 		c=grow(p,int(km2/4e-4),np.exp(.5*self.s(500)+.3*self.s(180)),ok); m=np.zeros(ok.shape,bool); m[c]=True; S=[]
 		for v in r.permutation(len(c[0])):
@@ -186,25 +188,57 @@ class Plan:
 			if len(c[0])<60: continue
 			self.paint(c,'basalt_cliffs'); got+=len(c[0])*4e-4
 		self.info.append(('basalt cliffs',len(L),round(got,2)))
-	def cone(self,p,top=None):                 # a small volcano: foot, ring of peaks, crater
-		r=self.r; z,x=self.zz[p],self.xx[p]; d=np.hypot(self.zz-z,self.xx-x)*(1+.10*self.s(260)); R=r.uniform(*CONE['rim']); F=r.uniform(*CONE['foot']); base=float(self.y[p]); rim=(top or min(235,base+r.uniform(*CONE['up']))); dp=r.uniform(*CONE['deep']); u=np.clip((F-d)/(F-R),0,1); out=np.maximum(self.y,self.y+(rim-self.y)*(u*u*(3-2*u))); v=np.clip(d/R,0,1); m=d<R; self.y=np.where(m,rim-dp*(1-v**2.2),np.where(d<F,out,self.y)).astype(np.float32); c=d<R*1.05; k=(d<R*1.05+r.uniform(70,130))&~c; self.paint(k,'volcanic_peaks'); self.paint(c,'volcanic_crater'); return m,d<F,round(rim),round(dp)
-	def isle(self,p,rad,top,name,flat=.0):     # a new island; flat: share of it that is level on top
-		d=np.hypot(self.zz-self.zz[p],self.xx-self.xx[p])*(1+.20*self.s(420)+.10*self.s(160)); m=(d<rad)&(self.bd>=155); u=np.clip((1-d/rad)/(1-flat),0,1); self.y=np.where(m,63+(top-63)*u**.8,self.y).astype(np.float32); self.land|=m; self.paint(m&(d<rad),name); self.spots.append(p); return m
-	def islands(self):                         # rare islands and the volcano island: the free places farthest from land
-		r=self.r; self.spots=[]; far=self.far(self.land); tie=self.s(2600)*350+r.normal(size=(self.h,self.w))*20; sea=~self.land; south=np.clip((self.zz-self.zz.min())/np.ptp(self.zz),0,1); far0=far
-		def put(name,zones,rad,top,w=0,flat=.0,least=600,score=None,also=True):
-			R=r.uniform(*rad); ok=sea&np.isin(self.Z,zones)&(self.bd>=170+R)&(far0>=least+R); k=int(R//GS)+3
-			for a in ((k,0),(-k,0),(0,k),(0,-k)): ok=ok&np.isin(np.roll(self.Z,a,(0,1)),zones)      # not across a climate line
-			sc=np.minimum(far0,2600)+tie*1.6+w*south*2600; p=self.site(sc if score is None else score,ok&also,2300,self.spots)
-			if p is None: self.info.append((name,'no room')); return None
-			self.isle(p,R,r.uniform(*top),name,flat); self.info.append((name,'across',round(2*R),'from land',int(far0[p]),tuple(int(v) for v in (self.xx[p],self.zz[p])))); return p
-		jungle=self.land&(self.Z==3)&(self.fam==0); hot=self.Z==4; line=np.where(hot.any(0),self.zz[np.minimum(hot.argmax(0),self.h-1),0],B.HZ)      # the only volcano island: it starts off the coast of a jungle, is much cheaper the farther south and stays north of the middle of the hot sea
-		p=put('volcanic_peaks',(3,4),(320,440),(120,130),least=450,score=14000*south**3-1.1*np.maximum(self.far(jungle)-1500,0)+np.minimum(far0,1300)+.5*tie,also=self.zz<=((line+B.HZ)/2)[None]) if jungle.any() else None
-		if p is not None: self.cone(p,r.uniform(165,195))
-		for _ in range(int(r.integers(1,4))): put(str(r.choice(('scarlet_mountains','scarlet_mountains','emerald_peaks'))),(0,1),(150,280),(125,170),w=-.9,least=450)
-		for _ in range(int(r.integers(1,3))): put('mushroom_fields',(0,1,2,3,4),(170,340),(74,92))
-		if r.random()<.6: put('mirage_isles',(0,1,2),(170,300),(80,100))
-		for _ in range(int(r.choice((0,1,2),p=(.2,.45,.35)))): put('warped_mesa',(3,4),(150,340),(95,120),w=.9,flat=.55)
+	def cone(self,p,top,m,wide):               # the volcano: foot, ring of peaks, crater; wide: blocks from its middle to the coast
+		r=self.r; z,x=self.zz[p],self.xx[p]; d=np.hypot(self.zz-z,self.xx-x)*(1+.08*self.s(260)); R=min(r.uniform(*CONE['rim']),.62*max(wide,150)); F=R*2.6; dp=r.uniform(*CONE['deep']); u=np.clip((F-d)/(F-R),0,1); v=np.clip(d/R,0,1); self.y=np.where(m,np.where(d<R,top-dp*(1-v**2.2),np.maximum(self.y,self.y+(top-self.y)*u*u*(3-2*u))),self.y).astype(np.float32); c=(d<R*1.08)&m; self.bio[c]=IX['volcanic_crater']; self.info.append(('volcano rim',round(top),'crater deep',round(dp),'crater across',round(2*R)))
+	def rise(self,m,top,flat=.0):              # an island of the land noise gets a higher middle; its coast stays
+		d=self.far(~m); d=low_(np.where(m,d,0),2); u=np.clip(d/max(d.max(),1)/(1-flat),0,1); self.y=np.where(m,np.maximum(self.y,63+(top-63)*u**.9),self.y).astype(np.float32); return float(d.max())
+	def islets(self):                          # the small islands of the land noise: special biomes where one fits, otherwise a rare one of their band
+		r=self.r; L=pieces(self.land.astype(int)); A=np.bincount(L.ravel(),minlength=L.max()+1)*4e-4; ids=[q for q in np.flatnonzero((A>=.05)&(A<=1.3)) if self.land[L==q].all()]; I=[]
+		for q in ids:
+			m=L==q; I.append(dict(m=m,km=float(A[q]),z=float(self.zz[m].mean()),x=float(self.xx[m].mean()),b=int(np.bincount(self.Z[m]).argmax()),far=float(self.far(self.land&~m)[m].min())))
+		self.free=[v for v in I if v['far']>=240]; jungle=self.far(self.land&(self.Z==3)&(self.fam==0)); hot=self.Z==4; line=float(np.median(self.zz[np.minimum(hot.argmax(0),self.h-1),0][hot.any(0)])); S=lambda v: (v['z']+B.HZ)/(2*B.HZ)
+		def take(name,bands,score,least=.05):
+			c=[v for v in self.free if v['b'] in bands and v['km']>=least and score(v) is not None]
+			if not c: return None
+			v=max(c,key=score); self.free=[u for u in self.free if u is not v]; self.bio[v['m']]=IX[name]; self.keep[v['m']]=True; self.info.append((name,'km2',round(v['km'],2),'from land',round(v['far']),(round(v['x']),round(v['z'])))); return v
+		v=take('volcanic_peaks',(3,4),lambda v: None if v['z']>(line+B.HZ)/2 else 14000*S(v)**3-1.1*max(float(jungle[v['m']].min())-1500,0)+2500*min(v['km'],.5),.16)      # the only volcano: cheaper the farther south, off a jungle, not past the middle of the hot sea
+		if v is None: v=self.made('volcanic_peaks',(3,4),260,lambda: 14000*np.clip((self.zz+B.HZ)/(2*B.HZ),0,1)**3-1.1*np.maximum(jungle-1500,0),self.zz<=(line+B.HZ)/2)
+		if v is not None:
+			top=r.uniform(118,130); d=self.rise(v['m'],top); q=low_(np.where(v['m'],self.far(~v['m']),0),2); self.cone(divmod(int(q.argmax()),self.w),r.uniform(160,190),v['m'],d)
+		take('scarlet_mountains',(0,1),lambda v: -v['z']) and self.rise(self.last('scarlet_mountains'),r.uniform(125,165))
+		if take('warped_mesa',(3,4),lambda v: 3*S(v)+v['km']) is None: self.made('warped_mesa',(3,4),190,lambda: 9000*np.clip((self.zz+B.HZ)/(2*B.HZ),0,1),True)
+		self.rise(self.last('warped_mesa'),r.uniform(95,118),.5)
+		if take('mirage_isles',(0,1,2),lambda v: v['far']/3000+.6*v['km']) is None: self.made('mirage_isles',(0,1,2),190,lambda: self.far(self.land),True)
+		if take('mushroom_fields',(0,1,2,3,4),lambda v: v['far']/3000+v['km']) is None: self.made('mushroom_fields',(0,1,2,3,4),200,lambda: self.far(self.land),True)
+		if len([v for v in self.free if v['b']<2])>1: take('emerald_peaks',(0,1),lambda v: -v['z']) and self.rise(self.last('emerald_peaks'),r.uniform(120,155))
+		for v in self.free:                      # the others: the rarest biome of the band so far
+			have=np.bincount(self.bio[self.land],minlength=256)*4e-4; k=min(self.own_of(v['b']),key=lambda k: have[k]+1e-4*k); self.bio[v['m']]=k; self.keep[v['m']]=True; self.info.append(('island',NB[k],round(v['km'],2),(round(v['x']),round(v['z']))))
+	def last(self,name): return self.bio==IX[name]
+	def made(self,name,bands,rad,score,also):  # only when the land noise has no island that fits: one more, with a ragged coast
+		far=self.far(self.land); ok=~self.land&np.isin(self.Z,bands)&(self.bd>=420+rad)&(far>=450+rad)&also; p=self.site(score()+400*self.s(2600),ok)
+		if p is None: self.info.append((name,'no room')); return None
+		d=np.hypot(self.zz-self.zz[p],self.xx-self.xx[p])*np.clip(1+.24*self.s(520)+.12*self.s(200),.6,1.7); m=d<rad; self.y=np.where(m,63+10*np.clip(1-d/rad,0,1),self.y).astype(np.float32); self.land|=m; self.bio[m]=IX[name]; self.keep|=m; self.info.append((name,'added','km2',round(m.sum()*4e-4,2),(round(float(self.xx[p])),round(float(self.zz[p]))))); return dict(m=m)
+	def own_of(self,q): return [k for (b,_,t),p in POOL.items() if b==q and t in('low','high') for k in p if NB[k] not in ('badlands',)]+[k for v in FLOWER.get(q,()) for k in W(v)]
+	def ensure(self,least=.07):                # every land biome of a band has at least a patch
+		km=lambda k: (self.land&(self.bio==k)).sum()*4e-4; fixed=[]
+		for q in range(5):
+			want=[(k,b,f,t) for (b,f,t),p in POOL.items() if b==q for k in p]+[(k,q,'','low') for v in FLOWER.get(q,()) for k in W(v)]
+			for k,_,f,t in want:
+				if km(k)>=least: continue
+				T=('low','high','bare','snow').index(t); base=self.land&(self.Z==q)&~self.keep&~self.ln; fam=(self.fam==list(FAMILY[q]).index(f)) if f else True; r=self.r
+				for ok in (base&fam&(self.tier==T),base&(self.tier==T),base&fam,base):
+					if ok.sum()>=400: break
+				for _ in range(6):
+					v=int(r.choice(np.flatnonzero(ok))); big=low_(ok.astype(np.float32),8).ravel(); c=np.flatnonzero(ok); c=c[r.integers(0,len(c),40)]; v=int(c[big[c].argmax()]); g=grow(divmod(v,self.w),int(r.uniform(.12,.2)/4e-4),np.exp(.5*self.s(260)),ok)
+					if len(g[0])*4e-4>=least: break
+				self.bio[g]=k; self.keep[g]=True; fixed.append(NB[k])
+		if fixed: self.info.append(('placed so that none is missing',fixed))
+	def dunes(self):                           # Terralith's steep dunes on the red sand: the ground stays the foot of a dune, crests rise from it
+		n=self.h; x0=(n-self.w)//2; w=n*GS; f=[f'{D}du{self.seed}_{k}' for k in range(4)]; run([f"{q} {self.seed} {o} {a} {.25/c} 0 0 0 0 {w} {n} raw terralith:math/dune/{m}" for q,(m,o,a,c) in zip(f,(('height_boost',-10,'.2,.075',1),('height',-6,'1,.5,.7,.625',.15),('twist',-6,'.525,.25,.35',.2),('amount',-12,'1,.85',5)))])
+		hb,h,tw,am=(np.fromfile(q,'<f4').reshape(n,n)[:,x0:x0+self.w] for q in f); [os.remove(q) for q in f]; size=np.interp(am,(-1.1,-1,0,1,1.1),(.7,.75,1.7,.75,.7)); u=(1.6*(1+hb-.6*np.abs(h+tw))**2+size)*(266/6)
+		m=self.land&((self.bio==IX['ancient_sands'])|((self.bio==IX['badlands'])&(self.y<90))); self.dune=m
+		if not m.any(): return
+		lo,hi=np.quantile(u[m],(.25,.995)); k=low_(m.astype(np.float32),5)*m; add=k*np.clip((u-lo)/(hi-lo),0,1.1)*38; self.y=(self.y+add).astype(np.float32); self.info.append(('dunes km2',round(m.sum()*4e-4,1),'crests up to',round(float(add.max())),'middle',round(float(np.median(add[m])))))
 	def skies(self):                           # floating skylands over the sea: one or two groups of each season, the two of a season in different halves of the map
 		r=self.r; far=self.far(self.land); sea=~self.land; L=[]; tie=self.s(1800)*500+self.s(5000)*500
 		for name,zones in (('winter',(0,1)),('summer',(3,4)),('spring',(1,2)),('autumn',(2,3))):
@@ -226,7 +260,7 @@ class Plan:
 			for a,z in ((0,1),(0,-1),(1,0),(-1,0)): q=np.roll(b,(a,z),(0,1)); s=np.roll(self.Z,(a,z),(0,1)); g=(b==-1)&(q>=0)&(s==self.Z); b[g]=q[g]
 		b[b<0]=NO; self.bio=b.astype(np.uint8)
 	def snap(self,own):                        # once the rivers are there: borders between two biomes move onto them
-		m=self.land&~self.keep&(self.bio!=NO)&(own>=0); u=own.astype(np.int64)*100+self.Z*10+self.tier; ids,inv=np.unique(u[m],return_inverse=True); c=np.bincount(inv*256+self.bio[m],minlength=len(ids)*256).reshape(-1,256); self.bio[m]=c.argmax(1)[inv]; self.tidy(); return self
+		m=self.land&~self.keep&(self.bio!=NO)&(own>=0); u=own.astype(np.int64)*100+self.Z*10+self.tier; ids,inv=np.unique(u[m],return_inverse=True); c=np.bincount(inv*256+self.bio[m],minlength=len(ids)*256).reshape(-1,256); self.bio[m]=c.argmax(1)[inv]; self.tidy(); self.ensure(); return self
 	def spread_out(self,k=4):                  # biome under every cell, a few cells out to sea, for the finer grid
 		b=self.bio.astype(int)
 		for _ in range(k):

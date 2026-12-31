@@ -1,11 +1,11 @@
 # SPDX-License-Identifier: GPL-3.0-only
 import os,json,numpy as np; from PIL import Image
 ON=os.environ.get('BOUNDS')=='1'              # one clustered land mass in a wide ocean, inside a rectangular border; off unless asked for
-HX,HZ=7500,20000; KEEP=500; BAND=1000         # half sides of the border; always sea this far in; then the band where land is pulled back
+HX,HZ=8000,20000; KEEP=500; BAND=2600         # half sides of the border; always sea this far in; then the band where land is pulled back
 SIZE,LAND=1.4,.70                            # size of the continents (0.85 without the bounds) and how far they grow (0.68)
 PART,GAP,NECK=.74,1100,1500                              # share of land before the pull, sea between landmasses, necks up to this width between two landmasses are cut
 BACK=800                                      # some stretches of coast are held back up to about this much more
-PULL=.9; TAIL=.04; RC=3500                   # strength at the end of the band, faint pull before it, rounding of the corners
+PULL=.9; SOFT=1.7; TAIL=.04; RC=3500                   # strength at the end of the band, faint pull before it, rounding of the corners
 FAR,ROUND,LEAST=880.,300,.5; RING=430         # deep pools in the center: distance to land, smallest half width, smallest size in km²; width of the deep sea along the border
 OWN=.03; BEND=400                             # share of today's noise (ragged edge of the bands only), height of the waves in the starting lines
 COAST=dict(on=True,land=4.5,sea=.10,shore=.6,off=650,brk=.5,range=.03,gate=(450,1.1),away=9500,wander=(.7,.4),calm=.35,smooth=220,apart=1400,hold=450)      # climate lines look for the sea and for mountain ranges: cost of land, of open sea, added at the shore and gone this far off it (so a line keeps to the middle of a strait or this far from a coast), share of the cost inside a break, cost on the ridge of a range, land this near the ends of a range costs only this, distance from the starting line that costs 1, random part of the cost (long and short) on land, share of it at sea, bends smoothed over away from ranges, least distance between two lines, a line stays on a ridge at least this long
@@ -62,9 +62,26 @@ def north(seed,sea_far):                       # 0 to 1: how much a place belong
 	a,b=NORTH['off']; u=u*np.clip((sea_far-a)/b,0,1); e2=.75*soft(r,n,n*50//3600)+.30*soft(r,n,n*50//1500)+.13*soft(r,n,n*50//600); return u.astype(np.float32),e2.astype(np.float32)
 def more_ranges(e,u,e2):                       # the zero lines of both noises become ranges, a little wider than usual
 	m=e*e2/np.sqrt(e*e+e2*e2+1e-4)*1.6; return np.where(u>0,e*(1-u)+m*u,e).astype(np.float32)
+ROOM=2400                                      # landmasses stop growing outward gradually over this many blocks before the cutoff, so the coast mostly ends by itself
+def room(seed,n0): n=1440; r=rng(seed,23); k=slice((n-n0)//2,(n+n0)//2); x=grid(n,50); d=edge(x,x)-KEEP+heads_all(seed)+soft(r,n,n*50//2600)*420+soft(r,n,n*50//900)*180; return np.clip((d-650)/ROOM,0,1)[k,k].astype(np.float32)
+def heads_all(seed): return heads(seed,1440)
+ISLE=dict(over=1.75,open_=2.35,far=450,least=.07,most=.8,edge=350,per=2,apart=2600)      # small islands of the land noise: how high the noise must be where land was cancelled, how much higher in the open sea; least distance to other land; size in km²; distance to the border; at most so many in each fifth of the way north to south; blocks between two
+def isles_of(seed,land,f0,dist):               # f0: today's land number without the pull (land from 0); dist: blocks to the nearest marked cell
+	n0=len(land); n=1440; r=rng(seed,24); k=slice((n-n0)//2,(n+n0)//2); s=lambda b: soft(r,n,n*50//b)[k,k]; g=.72*s(1500)+.50*s(700)+.26*s(330)+.35*np.clip(f0/max(f0.std(),1e-6),-1,1); g=g/g.std(); x=grid(n0,50); bd=edge(x,x); c=ISLE
+	lost=(f0>=0)|(bd<2600); m=(g>=np.where(lost,c['over'],c['open_'])+np.clip((900-bd)/420,0,2))&~land&(dist(land)>=c['far'])&(bd>=c['edge']+20)
+	from links import label; L=label(m); A=np.bincount(L.ravel())*.0025; A[0]=0; o=np.zeros(m.shape,bool); cut=1.
+	big=np.flatnonzero(A>c['most'])              # too large ones keep only their core
+	for q in big:
+		v=np.sort(g[L==q])[::-1]; o|=(L==q)&(g>=v[min(len(v)-1,int(c['most']*r.uniform(.4,1)/.0025))])
+	o|=(A[L]>=c['least'])&(A[L]<=c['most']); L=label(o); A=np.bincount(L.ravel())*.0025; A[0]=0; C=[]
+	for q in np.flatnonzero(A>=c['least']): i,j=np.nonzero(L==q); C.append((int(q),x[i].mean(),x[j].mean(),A[q]))
+	keep=[]
+	for q,z,w,a in sorted(C,key=lambda v: -min(v[3],.45)-.25*r.random()):      # the better sized ones first, spread over the map
+		if sum(int((k[1]+HZ)//(HZ*2/5))==int((z+HZ)//(HZ*2/5)) for k in keep)<c['per'] and all((z-k[1])**2+(w-k[2])**2>=c['apart']**2 for k in keep): keep.append((q,z,w))
+	return np.isin(L,[k[0] for k in keep])
 def pull(seed,a,t,low):                       # what is added to the raw land number a (land where a>=t); low: smallest value allowed, below it lie the rare islands
 	n0=len(a); n=max(n0,1440); W=n*50; x=grid(n0,50); r=rng(seed,1); d=inside(x,x); cut=slice((n-n0)//2,(n+n0)//2); m=soft(r,n,W//3000)*300+soft(r,n,W//1100)*150+soft(r,n,W//450)*60; back=np.clip(soft(r,n,W//6500)*.6+.15,0,1.5)*BACK; m,back=m[cut,cut],back[cut,cut]; hd=heads(seed,n0); hk=hd/(KEEP-HEAD['least']); back=back*(1-hk); d=d+hd+hk*500      # the bends are drawn for the largest grid, so smaller ones give the same coast
-	u=np.clip((d-KEEP-np.clip(m-60,-700,700)-back)/BAND,0,1); p=PULL*(1-u)**1.5+TAIL*np.clip(1-(d-KEEP-BAND)/2000,0,1); b=np.where(p>0,np.maximum(a-p,low),a); hard=d<KEEP+60+np.clip(m,0,200)*.5
+	u=np.clip((d-KEEP-np.clip(m-60,-700,700)-back)/BAND,0,1); p=PULL*(1-u)**SOFT+TAIL*np.clip(1-(d-KEEP-BAND)/2000,0,1); b=np.where(p>0,np.maximum(a-p,low),a); hard=d<KEEP+60+np.clip(m,0,200)*.5
 	c,mid=rift(seed,n0); c=np.maximum(c,cracks(seed,n0)); b=b+SEP['fill']*mid*u; return np.where(hard,low,np.where(c>0,np.maximum(b-1.5*c,low),b))-a
 LAT=((0,.13,.29,.71,.87,1),(-.72,-.45,-.15,.2,.55,.86))      # share of the way north to south, temperature: the temperate middle is the widest band
 def warmth(u): return np.interp(u,*LAT).astype(np.float32)

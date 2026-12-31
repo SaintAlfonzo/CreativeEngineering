@@ -11,6 +11,7 @@ def drawn(L,h,w,z0,x0,wide=1):                 # lines (z, x in blocks from the 
 		if len(v)>1: d.line([((x-x0)/GS,(z-z0)/GS) for z,x in v],fill=1,width=wide)
 	m=np.array(im); return m|np.roll(m,1,1) if wide==1 else m
 def owners(cost,seeds): c=np.ascontiguousarray(cost,np.float32); s=np.ascontiguousarray(seeds,np.int32); o=np.empty(c.shape,np.int32); _O(c.shape[0],c.shape[1],c.ctypes.data,len(s),s.ctypes.data,o.ctypes.data); return o
+def steady(seed,k,m,part): q=B.rng(seed,k).random(m.shape).ravel(); i=np.flatnonzero(m.ravel()&(q<part)); return i[np.argsort(q[i])]      # some of the marked cells in a random order that hardly changes when the map changes elsewhere
 class Areas:
 	def __init__(self,seed,land,z0,x0,C,P,zone,R=(),lake=None):   # land, zone: cells of 20 blocks; C: ranges, P: climate lines, R: rivers
 		self.seed=seed; self.r=r=B.rng(seed,16); self.land=land; self.z0,self.x0=z0,x0; h,w=land.shape; self.h,self.w=h,w; n=max(h,w); s=lambda b: B.soft(r,n,max(3,n*GS//b))[:h,:w]; self.zone=zone
@@ -28,7 +29,7 @@ class Areas:
 					if r.random()>p: continue
 					m=np.array((-g_[q,1],g_[q,0]))*off; two=[((np.array(v[q]+sg*m)-(z0,x0))/GS).astype(int) for sg in (-1,1)]
 					if all(3<i<h-3 and 3<j<w-3 and land[i,j] and not wall[i,j] and all((i-a)**2+(j-b)**2>=(1.2*off/GS)**2 for k in G.values() for a,b in k) for i,j in two): [put(int(i),int(j)) for i,j in two]
-		for v in r.permutation(np.flatnonzero(land&~(wall|np.roll(wall,6,0)|np.roll(wall,-6,0)|np.roll(wall,6,1)|np.roll(wall,-6,1)))[::3]):
+		for v in steady(seed,25,land&~(wall|np.roll(wall,6,0)|np.roll(wall,-6,0)|np.roll(wall,6,1)|np.roll(wall,-6,1)),.33):
 			i,j=divmod(int(v),w); g=gap[i,j]/GS; k=(i//cs,j//cs)
 			if all((i-q[0])**2+(j-q[1])**2>=g*g for a in (-1,0,1) for b in (-1,0,1) for q in G.get((k[0]+a,k[1]+b),())): G.setdefault(k,[]).append((i,j)); keep.append(v)
 		L=label(land&~wall); A=np.bincount(L.ravel()); has=np.zeros(len(A),bool); has[L.ravel()[keep]]=True; first=np.unique(L,return_index=True); big={int(k):int(v) for k,v in zip(*first) if k and not has[k] and A[k]*GS*GS/1e6>=AREA['least']}; self.seeds=np.array(keep+list(big.values())); self.own=owners(self.cost,self.seeds)

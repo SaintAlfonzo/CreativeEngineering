@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: GPL-3.0-only
-import os,sys; os.environ.update(WB='72000',BOUNDS='1',RF='22000')      # one clustered land mass inside a border of 15,000 x 40,000: ground, climate, sea, water, picture
+import os,sys; os.environ.update(WB='72000',BOUNDS='1',RF='22000')      # one clustered land mass inside a border of 16,000 x 40,000: ground, climate, sea, water, picture
 from finepic import *; import bounds as B; from bigger import shape_big; from wetter import wetter,spread; from areas import Areas,GS,climate_biomes,Y,AREA; import layout as LY
 I0,I1,J0,J1=272,1168,528,912; VX=9500          # the part worked out, in cells of 50 blocks (rows north to south); half width drawn
 P=B.LAND; SET['D'].update(z=B.SIZE,p=B.PART,gap=B.GAP,w=B.NECK,g=400); XZ=B.grid(WB//STEP,STEP); BD=B.edge(XZ,XZ)
@@ -12,7 +12,7 @@ def ground_at(q):                              # height, mountain number and cli
 	if u_.max()>0: e_=ev('tectonic:overworld/erosion'); ev.memo={k:v for k,v in ev.memo.items() if k in NAMES}; ev.given['tectonic:overworld/erosion']=B.more_ranges(e_,u_,at(ne).ravel())
 	T,y=K.params(ev); y=y+B.NORTH['lift']*u_*(y>=62); f=lambda v: np.broadcast_to(v,n*n).reshape(n,n).astype(np.float32); return i0,j0,f(y),f(ev('tectonic:overworld/erosion')),T.astype(np.float32),at
 def coarse(q): return ground_at(q)[:4]
-def fground(q): i,j,y,e,T,at=ground_at(q); np.save(f'{D}gT6_{q[0]}_{i}_{j}.npy',T.astype(np.float16)); return i,j,y
+def fground(q): i,j,y,e,T,at=ground_at(q); return i,j,y
 def early(q): s,i,j=q; return i,j,np.load(f'{D}gT6_{s}_{i}_{j}.npy',mmap_mode='r').reshape(640,640,6)[::2,::2].copy()      # climate on cells of 20 blocks
 def fbiome(q):                                 # biomes of one tile from today's climate, its areas and its bands
 	s,i,j,ts,o,zone,A=q; T=np.load(f'{D}gT6_{s}_{i}_{j}.npy').astype(np.float32); x=(np.arange(640)+.5)*FS/STEP-.5; I=np.clip(np.floor(x).astype(int),-1,128)+1; u=(x-np.floor(x)); at=lambda a: (a[I][:,I]*(1-u)[:,None]+a[I+1][:,I]*u[:,None])*(1-u)[None]+(a[I][:,I+1]*(1-u)[:,None]+a[I+1][:,I+1]*u[:,None])*u[None]
@@ -25,21 +25,21 @@ def fbiome(q):                                 # biomes of one tile from today's
 def low_sea(y): L=label(y<62); return (y<62)&(np.bincount(L.ravel())[L]>=400)
 def distances(sea,cap=80): I=label(~sea); big=~sea&(np.bincount(I.ravel())[I]>=20); return np.minimum(edt(big,cap),1.4*edt(~sea,cap))
 def ground(s,Q_,say):                         # land and height; kept, because later steps do not change it
-	f=f'{D}ground6_{s}.npz'; n=WB//STEP; cells=[(i,j) for i in range(I0,I1,128) for j in range(J0,J1,128)]; q=STEP//FS
-	if os.path.exists(f) and all(os.path.exists(f'{D}gT6_{s}_{i}_{j}.npy') for i,j in cells): z=np.load(f); return z['y'],z['e'],z['yf'],cells
-	a,ld,_=shape_big(s,P); a=(a.astype(np.float32),*B.north(s,edt(~ld))); say('land'); y=np.full((n,n),40,np.float32); e=np.zeros((n,n),np.float32); yf=np.full((NF_,NF_),40,np.float32)
+	f=f'{D}ground7_{s}.npz'; n=WB//STEP; cells=[(i,j) for i in range(I0,I1,128) for j in range(J0,J1,128)]; q=STEP//FS
+	if os.path.exists(f): z=np.load(f); return z['y'],z['e'],z['yf'],z['isl'],cells
+	a,ld,_=shape_big(s,P); isl=reach(B.ISL,100); a=(a.astype(np.float32),*B.north(s,edt(~ld))); say('land'); y=np.full((n,n),40,np.float32); e=np.zeros((n,n),np.float32); yf=np.full((NF_,NF_),40,np.float32)
 	for i,j,y_,e_ in Q_.imap_unordered(coarse,[(s,i,j,128,STEP,a,'c') for i,j in cells]): y[i:i+128,j:j+128]=y_; e[i:i+128,j:j+128]=e_
 	for i,j,y_ in Q_.imap_unordered(fground,[(s,i,j,640,FS,a,'f') for i,j in cells]): u,v=(i-I0)*q,(j-(J0-256))*q; yf[u:u+640,v:v+640]=y_
-	KP=B.KEEP-B.heads(s,n); y=np.where(BD<KP,np.minimum(y,40),y); yf[np.repeat(np.repeat((BD<KP)[I0:I1,I0:I1],q,0),q,1)&(yf>40)]=40; np.savez(f,y=y,e=e,yf=yf); return y,e,yf,cells
-def no_slivers(y,yf):                          # scraps of land that the border limit leaves along its edge turn into sea
-	L=label(y>=62); A=np.bincount(L.ravel()); big=(y>=62)&(A[L]>=120); far=(BD<900)&~reach(big,150); q=STEP//FS
+	KP=np.where(isl,150,B.KEEP-B.heads(s,n)); y=np.where(BD<KP,np.minimum(y,40),y); yf[np.repeat(np.repeat((BD<KP)[I0:I1,I0:I1],q,0),q,1)&(yf>40)]=40; np.savez(f,y=y,e=e,yf=yf,isl=isl); return y,e,yf,isl,cells
+def no_slivers(y,yf,isl):                          # scraps of land that the border limit leaves along its edge turn into sea
+	L=label(y>=62); A=np.bincount(L.ravel()); big=(y>=62)&(A[L]>=120); far=(BD<900)&~reach(big,150)&~isl; q=STEP//FS
 	def opened_(m,k):                          # without strips narrower than 2k+1 cells
 		for f in (np.minimum,np.maximum):
 			for ax in (0,1): m=f.reduce([np.roll(m,z,ax) for z in range(-k,k+1)])
 		return m
-	st=(BD<900)[I0:I1,I0:I1]; v=yf>=62; thin=v&~opened_(v,3)&np.repeat(np.repeat(st,q,0),q,1); yf=np.where(thin,np.minimum(yf,50),yf); n5=I1-I0; full=thin[:n5*q,:n5*q].reshape(n5,q,n5,q).sum((1,3))>=q*q//3; y=y.copy(); c=y[I0:I1,I0:I1]; c[full]=np.minimum(c[full],50); return np.where(far,np.minimum(y,50),y),np.where(np.repeat(np.repeat(far[I0:I1,I0:I1],q,0),q,1),np.minimum(yf,50),yf)
+	st=((BD<900)&~isl)[I0:I1,I0:I1]; v=yf>=62; thin=v&~opened_(v,3)&np.repeat(np.repeat(st,q,0),q,1); yf=np.where(thin,np.minimum(yf,50),yf); n5=I1-I0; full=thin[:n5*q,:n5*q].reshape(n5,q,n5,q).sum((1,3))>=q*q//3; y=y.copy(); c=y[I0:I1,I0:I1]; c[full]=np.minimum(c[full],50); return np.where(far,np.minimum(y,50),y),np.where(np.repeat(np.repeat(far[I0:I1,I0:I1],q,0),q,1),np.minimum(yf,50),yf)
 def make(s,Q_):                                # ground -> climate lines -> layout of the biomes -> rivers -> biome borders move onto the rivers
-	t=time.time(); say=lambda v: print('%-10s %.0f s'%(v,time.time()-t),flush=True); n=WB//STEP; oc=K.table()[3].index('minecraft:ocean'); y,e,yf,cells=ground(s,Q_,say); y,yf=no_slivers(y,yf); say('ground'); sea=low_sea(y); ts,ch,L,C=B.climate(s,y,e,sea,I0,I1,J0,J1); say('climate')
+	t=time.time(); say=lambda v: print('%-10s %.0f s'%(v,time.time()-t),flush=True); n=WB//STEP; oc=K.table()[3].index('minecraft:ocean'); y,e,yf,isl,cells=ground(s,Q_,say); y,yf=no_slivers(y,yf,isl); say('ground'); sea=low_sea(y); ts,ch,L,C=B.climate(s,y,e,sea,I0,I1,J0,J1); say('climate')
 	h,w=(I1-I0)*STEP//GS,(J1-J0)*STEP//GS; z0,x0=I0*STEP-WB/2,J0*STEP-WB/2; q=STEP//FS; v0=(J0-I0)*q; box=(slice(0,h*2),slice(v0,v0+w*2)); Z=B.zones(L,NF_,FS)[box][::2,::2].astype(int); C=[v-WB/2 for v in C]
 	S20=np.asarray(Image.fromarray(sea[I0:I1,J0:J1].astype(np.float32)).resize((w,h),Image.BILINEAR))>.02; Y20=yf[box].reshape(h,2,w,2).mean((1,3)); land=~((yf[box][::2,::2]<62)&S20); AREA['gap']=LY.GAP; P=LY.Plan(s,land,Y20,Z,Areas(s,land,z0,x0,C,L,Z),z0,x0); say('layout')
 	dl=P.y-P.y0; yf[box]+=np.asarray(Image.fromarray(dl.astype(np.float32)).resize((w*2,h*2),Image.BILINEAR)); c50=(slice(I0,I1),slice(J0,J1)); y[c50]+=np.asarray(Image.fromarray(dl.astype(np.float32)).resize((J1-J0,I1-I0),Image.BOX))

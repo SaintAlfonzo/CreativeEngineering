@@ -36,11 +36,12 @@ Not a maintained tool; they ran in a scratch folder, and the paths in `lib.py` n
 | `needs.py`, `groups.py` | From finished worlds: height, spill and climate needs of every land biome; the families of the next round (`../biome_groups.csv`) |
 | `heightchart.py`, `groundby.py` | Average height of all land biomes by family (`../biome_heights.png`), and the map colors per subgroup; height and top blocks of badlands and red oasis |
 | `bandheights.py`, `targets.py`, `bandchart.py`, `groundmix.py` | Land heights per climate band; expected height and target share of every biome (`../biome_targets.csv`); the chart (`../biome_heights_by_band.png`); expected top blocks of the hot band |
-| `layout.py`, `famcol.py`, `layoutstat.py`, `spill.py` | Which biome lies where: families, height tiers, patches, blobs, islands (section 2.21); one color per biome; facts of finished worlds; biomes outside their climate band |
+| `layout.py`, `famcol.py`, `layoutstat.py`, `spill.py` | Which biome lies where: families, height tiers, patches, blobs, islands, dunes (sections 2.21, 2.22); one color per biome; facts of finished worlds; biomes outside their climate band |
 | `areastat.py` | How often the biome differs on both sides of ranges and rivers, and on open land |
 | `pangea.py`, `pangeapic.py`, `pangeastat.py` | Works out one seed that way, draws it (`../seed_*_clustered_*.png`; `seed_22_clustered_world.png` is from the version of commit dca7b3252), measures it |
 | `wetter.py` | More side rivers with ponds and short links in wet land, after `route.py` |
 | `landlines.py` | Land, water and climate lines of many seeds without ground (`../land_breaks_31_38.png`), about 100 seconds for eight |
+| `land7.py` | Land shapes of several seeds, and how much of the line where land is cut off touches land |
 | `pangeagrid.py` | Several worlds side by side (`../clustered_31_38_grid.png`, `../clustered_34_36_grid.png`); run `pangea.py` for each first |
 | `skirt.py` | Ocean biomes along the border by climate band |
 | `scan8.py`, `pick8.py`, `landtest.py` | Looks for seeds with large separate continents; the sheet of eight (`../clustered_seeds_31_38.png`); compares continent sizes |

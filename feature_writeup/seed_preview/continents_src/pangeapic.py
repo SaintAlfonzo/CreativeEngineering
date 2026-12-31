@@ -40,17 +40,17 @@ def framed(im,no,title,lines,bands):
 		else: d.rounded_rectangle((X,yy+2*z,X+36*z,yy+30*z),5*z,fill=c,outline=(110,110,110))
 		d.text((X+46*z,yy),t,font=FT(27),fill=INK); X+=76*z+tw
 	qx=lambda v: g+PX/2+v*V; qy=lambda v: H_+M/2+v*V
-	for wd,co,e in ((round(11*z),(255,255,255),3*z),(round(5*z),(20,20,20),0)): d.rectangle((qx(-7500)-e,qy(-20000)-e,qx(7500)+e,qy(20000)+e),outline=co,width=max(1,wd))
+	for wd,co,e in ((round(11*z),(255,255,255),3*z),(round(5*z),(20,20,20),0)): d.rectangle((qx(-8000)-e,qy(-20000)-e,qx(8000)+e,qy(20000)+e),outline=co,width=max(1,wd))
 	for wd,co in ((11,(255,255,255)),(5,(214,48,49))): wd=max(1,round(wd*z)); k=22*z; d.line((qx(0)-k,qy(0),qx(0)+k,qy(0)),fill=co,width=wd); d.line((qx(0),qy(0)-k,qx(0),qy(0)+k),fill=co,width=wd)
 	for v in range(-20000,20001,5000):
 		t=f'{v:,}'; f=FT(24); tw=d.textlength(t,font=f); tl=Image.new('RGB',(int(tw)+2,max(1,round(30*z))),BG); ImageDraw.Draw(tl).text((0,0),t,font=f,fill=INK2); tl=tl.rotate(90,expand=True); out.paste(tl,(round(g-46*z),round(qy(v)-tl.height/2))); d.line((g-12*z,qy(v),g,qy(v)),fill=INK2,width=2)
-	for v in (-7500,-5000,0,5000,7500): t=f'{v:,}'; f=FT(24); d.text((qx(v)-d.textlength(t,font=f)/2,H_+M+16*z),t,font=f,fill=INK2); d.line((qx(v),H_+M,qx(v),H_+M+12*z),fill=INK2,width=2)
+	for v in (-8000,-5000,0,5000,8000): t=f'{v:,}'; f=FT(24); d.text((qx(v)-d.textlength(t,font=f)/2,H_+M+16*z),t,font=f,fill=INK2); d.line((qx(v),H_+M,qx(v),H_+M+12*z),fill=INK2,width=2)
 	d.text((qx(2500)-60*z,H_+M+16*z),'x (east)',font=FT(24),fill=INK2); f=FT(30,True)
 	for t,yy in (('North',H_+14*z),('South',H_+M-52*z)): d.text((g+PX-d.textlength(t,font=f)-20*z,yy),t,font=f,fill=(255,255,255))
 	return out
 def job2(q):
 	no,bands,to=q; im,w,r,ch=view(no,bands); a=facts(w,r,ch); L=[f'{w["s"]}. 19,000 x 44,000 blocks around 0, 0 (cross), one point per 10 blocks. Light and shade come from the height.',
-		f"Inside the border of 15,000 x 40,000: {a['land']:.0f} % land ({a['km2']:.0f} km²), {a['rivers']:.0f} km of rivers (dashed: underground), {a['lakes']} lakes from 0.02 km², {a['ponds']} ponds at the end of a river"+(f", {a['chains']:.0f} km of mountain chains." if bands else '. Single ponds are left out.'),
+		f"Inside the border of 16,000 x 40,000: {a['land']:.0f} % land ({a['km2']:.0f} km²), {a['rivers']:.0f} km of rivers (dashed: underground), {a['lakes']} lakes from 0.02 km², {a['ponds']} ponds at the end of a river"+(f", {a['chains']:.0f} km of mountain chains." if bands else '. Single ponds are left out.'),
 		f"Deep sea is dark in every climate: a belt along the border, and {a['deep']:.0f} % of the ocean biomes in the center. Worked out outside the game, before any new balancing of the biomes."]
 	o=framed(im,no,f'Seed {no}: clustered world'+(' with mountain chains and climate bands' if bands else ''),L,bands); f=(to or OUT+f'seed_{no}_clustered_')+('bands' if bands else 'world')+'.png'; o.point(lambda v: v&252 if v<252 else v).save(f,optimize=True); return f,o.size,'%.1f MB'%(os.path.getsize(f)/1e6),a
 if __name__=='__main__':

@@ -2,7 +2,7 @@
 from seeds16 import *
 def shape_big(seed,p2,reach_=2500):            # setting D with larger landmasses: each one grows outward into its shallow sea; all land of setting D stays, and the sea of 1,000 blocks between landmasses
 	f,m,rare,w=base(seed,'D',WB); dl=level(SET['D']['p'])-level(p2); n=np.clip(swell(seed,'D',WB,1,'s'),-2.2,2.2); A,b,join=Q['strong']; sw=(A*n+b)*w; new=(f+sw>=0)&(w>0); x=new.astype(np.float32)
-	new|=(morph(morph(x,join,np.maximum),join,np.minimum)>.5)&(w>0); old=(m&(w==0))|new; big=bodies(m&(w==0),20)[0]>0; can=((opened(f+dl,300)>=0)&(f+dl>=0))|big
+	new|=(morph(morph(x,join,np.maximum),join,np.minimum)>.5)&(w>0); old=(m&(w==0))|new; dl=dl*bounds.room(seed,len(m)) if bounds.ON else dl; big=bodies(m&(w==0),20)[0]>0; can=((opened(f+dl,300)>=0)&(f+dl>=0))|big
 	def grow(L,where,steps):                   # each number spreads into the free cells next to it
 		for _ in range(steps):
 			N=L
@@ -15,8 +15,9 @@ def shape_big(seed,p2,reach_=2500):            # setting D with larger landmasse
 		zc,_,_=contest(q(Z),g); L=np.where(~big&(morph(zc.astype(np.float32),g,np.maximum)>.5),0,L); L=np.where(isl>0,0,L); land=old|(L>0); B_=(L>0).astype(np.float32); near=np.zeros(m.shape,np.float32)
 	for q in range(4): near+=.25*(morph(B_,100+q*200,np.maximum)>.5)
 	if bounds.ON: land&=bounds.limit(seed,len(land)); L=np.where(land,L,0)
-	h=f+np.maximum(sw,0)*(L==0)+dl*near*np.clip(1-np.maximum(f,0)/(2*dl),0,1);      # deep inland the ground stays as it is
-	tgt=np.where(land,np.maximum(h,.02),np.where(h>=0,-.02-.3*far(land)/1500,h)); return blur(tgt-f)+bounds.PB,land,L>0
+	if bounds.ON: from sea import edt; bounds.ISL=isl_=bounds.isles_of(seed,land,f-bounds.PB,edt); land=land|isl_
+	h=f+np.maximum(sw,0)*(L==0)+dl*near*np.clip(1-np.maximum(f,0)/np.maximum(2*dl,1e-6),0,1);      # deep inland the ground stays as it is
+	tgt=np.where(land,np.maximum(h,np.where(isl_,.10,.02) if bounds.ON else .02),np.where(h>=0,-.02-.3*far(land)/1500,h)); return blur(tgt-f)+bounds.PB,land,L>0
 def land_now(seed):
 	f,m,rare,w=base(seed,'D',WB); n=np.clip(swell(seed,'D',WB,1,'s'),-2.2,2.2); A,b,join=Q['strong']; sw=(A*n+b)*w; new=(f+sw>=0)&(w>0); x=new.astype(np.float32); new|=(morph(morph(x,join,np.maximum),join,np.minimum)>.5)&(w>0); return (m&(w==0))|new
 c0=slice(int(MG/STEP),int((MG+20000)/STEP))

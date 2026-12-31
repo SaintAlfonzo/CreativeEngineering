@@ -21,4 +21,4 @@ if __name__=='__main__':
 	for n,(f,u,c) in FC.items():
 		for k,(r,o) in enumerate(R): F.setdefault((f,u),[0]*len(R))[k]+=o.get(n,(0,))[0]
 	for k,v in F.items(): print('  ',*k,[round(x,1) for x in v])
-	print('biomes over 2.5 or under .1 %:',[(n,[round(o.get(n,(0,))[0],2) for r,o in R]) for n in FC if (m:=np.mean([o.get(n,(0,))[0] for r,o in R]))>2.8 or m<.1])
+	print('least area km2:',[sorted((round(o.get(n,(0,))[0]*r['land']/100,2),n) for n in FC if 'sky' not in n)[:5] for r,o in R],'skylands',[sorted({i[0] for i in r['info'] if i[0].startswith('sky')}) for r,o in R]); print('biomes over 2.5 or under .1 %:',[(n,[round(o.get(n,(0,))[0],2) for r,o in R]) for n in FC if (m:=np.mean([o.get(n,(0,))[0] for r,o in R]))>2.8 or m<.1])

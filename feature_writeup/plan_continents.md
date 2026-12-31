@@ -106,6 +106,12 @@ Rows: `biomes #34` to `#36`. Open decisions: [plan_continents_decisions.md](plan
 | CNT-95 | "id like the only volcano biome to be the island, remove the inland volcano"; "limit volcano to 1 island, the island should have a sharp decrease in placement cost as farther south"; "spawn the volcano islands off of jungle globs for a starting point, and dont allow past ~halfway down the hot sea" | Section 2.21; replaces the jungle volcanoes of CNT-75 and CNT-84 | 2026-12-30 | chat 2026-12-30 |
 | CNT-96 | "basalt cliffs should also occupy long thin stretches of jungle coast" | Section 2.21, with the patches of CNT-74 | 2026-12-30 | chat 2026-12-30 |
 | CNT-97 | "highlight the jungle flower biomes in a purple outline, give them their own subgroul that behaves like flower in temperate but in jungles" | Amethyst rainforest and amethyst canyon: subgroup "flower" of the jungle family | 2026-12-30 | chat 2026-12-30 |
+| CNT-98 | "id like to expand the border to 16k wide" | Border 16,000 x 40,000 (was 15,000 wide) | 2026-12-31 | chat 2026-12-31 |
+| CNT-99 | "soften the cutoff for land so is almost always naturally stops before hitting the land cuttoff, keep the current land cutofff and border buffer" | Section 2.22: the pull on land starts farther inside; the line where land is cut off and the 500 blocks of sea stay | 2026-12-31 | chat 2026-12-31 |
+| CNT-100 | "id like the small islands added with rare biomes to be generated from the worldgen instead; soften the land canceling and apply a harsh island modifier to anything past the cancel to allow small islands near the land border. occupy these islands with the special biomes when possible, rare biomes from their tempurature otherwise"; then "islands too close to the border and getting cut off, too many overall", "shapes are good though" | Section 2.22: islands come from the land noise, few, clear of the border. Replaces the drawn islands of CNT-57 to CNT-67 and 2.21 | 2026-12-31 | chat 2026-12-31 |
+| CNT-101 | "increase the treeline in cold to 156 and snowline to ~175" | Cold band: tree line y 156 (was 138), snow line y 175 (was 160) | 2026-12-31 | chat 2026-12-31 |
+| CNT-102 | "i like seed 35, but i want the other 2 to be tweaked so they get every biome too" | A biome that is missing gets one patch in its own band and height; all 113 land biomes on seeds 34 to 36 | 2026-12-31 | chat 2026-12-31 |
+| CNT-103 | "why arent the dunes and the red oasis sand visibe here? i dont minde these rivers" | Dunes are now in the ground of the preview; red oasis shows as a biome only, its sand is a block change. River rules stay | 2026-12-31 | chat 2026-12-31 |
 
 ## 1. What makes the continents
 
@@ -665,6 +671,35 @@ The lines waver by a few blocks. Frozen peaks was in the temperate band because 
 - Rivers are 13 to 28 % shorter than in round four: more high ground, less wet land. The river rules are already raised.
 - Not in the pictures: dunes, plants, the ground blocks.
 
+### 2.22 The clustered world, sixth round: wider border, islands, every biome (CNT-98 to CNT-103)
+
+![Biome families of seeds 34 to 36](seed_preview/biome_families_34_36_round6.png)
+
+![Rivers, ranges and climate lines of seeds 34 to 36](seed_preview/clustered_34_36_round6.png)
+
+Share, area and patches of every biome: [biome_survey_34_36_round6.csv](seed_preview/biome_survey_34_36_round6.csv).
+
+| | Seed 34 | Seed 35 | Seed 36 |
+|---|---:|---:|---:|
+| Land biomes present, of 113 | 113 | 113 | 113 |
+| Land, % of the box; km² (round five) | 47; 298 (314) | 42; 272 (281) | 43; 274 (283) |
+| Land per band, frozen, cold, temperate, warm, hot (%) | 13, 27, 27, 12, 21 | 14, 23, 22, 24, 17 | 11, 34, 22, 16, 17 |
+| Land above y 150, same order (%) | 25, 27, 15, 11, 9 | 13, 30, 13, 27, 21 | 11, 30, 16, 17, 29 |
+| Cutoff line that still touches land (%) | 6.4 | 7.5 | 8.1 |
+| Closest land to the border (blocks) | 430 | 350 | 150 |
+| Rivers (km), ponds at their ends | 179, 24 | 181, 29 | 125, 20 |
+| Dunes (km²) | 6.7 | 4.8 | 4.5 |
+
+- **Coast:** the pull on land now fades over 2,600 blocks inside the 500 blocks of sea (was 1,000), and large landmasses stop growing before that, so most coasts end by themselves. The land shapes differ from round five near the west and east coasts, on seed 35 too.
+- **Islands:** where the pull has removed land, peaks of the same noise come back as small islands: at most two in each fifth of the map from north to south, 2,600 blocks apart, 350 blocks or more from the border and weaker toward it. The 150 blocks on seed 36 are a headland.
+- **Their biomes:** first the special ones (volcanic peaks, scarlet mountains, emerald peaks, warped mesa, mirage isles, mushroom fields), then rare ones of the island's climate band.
+- **Every biome:** only seed 34 needed a placed patch (moonlight grove). The smallest are volcanic crater 0.05 km², caldera 0.09, volcanic peaks 0.18.
+- **Blobs** of swamp and flowers start only where the land has room for them.
+- **Dunes:** Terralith's steep kind, on ancient sands and the low red sand of badlands. The foot is at ground level, crests are up to 42 blocks, 9 in the middle.
+- **Rivers follow the biomes.** Moving one flower blob on seed 35 redrew the biomes around it and took its rivers from 126 to 181 km with the same ground, because more jungle and red sand came to lie where rivers are frequent. A later change to the biomes changes the rivers too.
+- Spill between bands: 0.01 km² on seed 34, less on the others; rounding at the edge.
+- Not in the pictures: plants and the ground blocks.
+
 ## 3. Changing it
 
 In Creative Worldgen, as one step between Minecraft's continent function and Tectonic's curve, so that all users of the number (Tectonic, Terralith's arches and
@@ -851,3 +886,4 @@ Land and sea of an 80,000 x 80,000 map take 0.15 seconds outside the game, so st
 - 2026-12-30: CNT-68 to CNT-78: height chart of all land biomes, what badlands and red oasis are made of, high north, volcanoes, clearings, no spill (2.19). Nothing drawn. Open: CNT-D7, CNT-D15 to CNT-D25.
 - 2026-12-30: CNT-79 to CNT-87: expected heights by climate band and target shares (2.20). Nothing drawn. Open: CNT-D26 to CNT-D35.
 - 2026-12-30: CNT-88 to CNT-97: families, tree and snow line, swamp and flower blobs, volcano island, basalt coasts; seeds 34 to 36 drawn with them (2.21). No open questions.
+- 2026-12-31: CNT-98 to CNT-103: border 16,000 wide, softer coast limit, islands from the land noise, cold tree line 156 and snow line 175, dunes in the preview, every land biome on seeds 34 to 36 (2.22). No open questions.
