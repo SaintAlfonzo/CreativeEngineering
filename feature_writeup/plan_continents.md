@@ -76,6 +76,17 @@ Rows: `biomes #34` to `#36`. Open decisions: [plan_continents_decisions.md](plan
 | CNT-65 | "basalt cliffs should spawn as farest south cliffs/peaks, with a bonus for overhanging the southern most edge of the land, and far south small islands without border restirctions" | Section 2.18, volcanic | 2026-12-30 | chat 2026-12-30 |
 | CNT-66 | "yellowstone should have 1-2 small pockets distributed in forest clumps in the cold reagion" | Section 2.18, volcanic | 2026-12-30 | chat 2026-12-30 |
 | CNT-67 | "dont generate anything yet" | Rules and definitions only until the owner says so | 2026-12-30 | chat 2026-12-30 |
+| CNT-68 | "drop near the coast for flower forest, drop wet from amethyst canyon, drop wet from siberian grove" | Section 2.18, scarce biomes | 2026-12-30 | chat 2026-12-30 |
+| CNT-69 | "add reigions of boosted overall height and more mountain ranges in northern blocks of cold and freezing to cover some scares biomes" | Section 2.19, high north; strength is CNT-D15 | 2026-12-30 | chat 2026-12-30 |
+| CNT-70 | "emerald peaks should take the same place as scarlet mountains" | Northernmost peaks and small northern islands, with CNT-64 (answers CNT-D11) | 2026-12-30 | chat 2026-12-30 |
+| CNT-71 | "yellowstone should spawn more frequently in mountains and surround a caldera, tiny caldera pockets should spawn in yellow stone" | Section 2.19; replaces the forest pockets of CNT-66; size is CNT-D17 | 2026-12-30 | chat 2026-12-30 |
+| CNT-72 | "place clearings sprinkled through forest blobs where they fit and loosen their height requirements" | Section 2.19 (answers CNT-D13) | 2026-12-30 | chat 2026-12-30 |
+| CNT-73 | "prevent cold from spilling into frozen, and prevent spill overall" | No spill in any band (answers CNT-D9) | 2026-12-30 | chat 2026-12-30 |
+| CNT-74 | "keep basalt clifs in warm, grouped with tall jungle biomes on coasts, and with volcano biomes" | Section 2.19; replaces CNT-65 | 2026-12-30 | chat 2026-12-30 |
+| CNT-75 | "only volcanos on island with a rare chance for small volcano peak and crater in jungle mountains (similar to the smallest rounded mountain ranges, make crator 'valley' small radius and potentially very deep and surrounded by volcano mountain peaks at highest points)" | Section 2.19 (answers CNT-D10) | 2026-12-30 | chat 2026-12-30 |
+| CNT-76 | "flower forests are in flower family, and flowers are grouped by forest or open within these families" | Answers CNT-D12 | 2026-12-30 | chat 2026-12-30 |
+| CNT-77 | "when rendering, group subfamilies with close shades, and other subgroups in the same family as a similar color but visibly different" | Column `map_color` of [biome_groups.csv](seed_preview/biome_groups.csv) | 2026-12-30 | chat 2026-12-30 |
+| CNT-78 | "150 blocks is the minimum distance from the border for all land" | Replaces the 500 blocks of CNT-29 (answers CNT-D14); the usual pull-back is CNT-D16 | 2026-12-30 | chat 2026-12-30 |
 
 ## 1. What makes the continents
 
@@ -522,6 +533,58 @@ The amount allowed is CNT-D9.
 
 **Clearings.** Shield clearing and valley clearing are treeless grass, dirt and stone with the same features in both. They filled the gap the old rivers left in mountain valleys. No structure, mob or crop depends on them alone; only one flower mix is their own (shield clearing). CNT-D13.
 
+### 2.19 Heights, red oasis, high north (CNT-68 to CNT-78; nothing drawn)
+
+![Average height of the land biomes](seed_preview/biome_heights.png)
+
+Where this section and 2.18 differ, this one counts.
+
+**Dropped needs.** Land that fits, before -> after: flower forest without the coast 0.12 -> 0.67 %, amethyst canyon without wet 0.02 -> 0.58 %, siberian grove without wet 0.02 -> 0.17 %. Siberian grove still needs mountains in the cold band, so it gains most from the high north.
+
+**High north.** Mountain relief covers 11 % of the frozen and 12 % of the cold land now, about as much as in the temperate band (10) and less than in the warm one (15). Ground above y 170 is 7 and 9 %. Biomes that need it: siberian grove, snowy shield, snowy maple forest, grove, scarlet mountains, emerald peaks, caldera.
+
+**Volcanic biomes.**
+
+- Volcano island: up to one, in warm sea, as in 2.18. No volcanic peaks on the warm ranges.
+- Jungle volcano: a rare small cone in jungle mountains. The highest points are a ring of volcanic peaks; inside it lies a narrow, deep crater.
+- Yellowstone: on mountains of the cold band, always around a caldera. Tiny calderas inside it.
+- Basalt cliffs: coast of the warm band, next to rocky jungle and jungle mountains, and beside the volcanoes.
+- Emerald peaks and scarlet mountains: northernmost peaks and small northern islands.
+
+**Clearings.** Shield clearing in cold and valley clearing in temperate forest provinces, at any height.
+
+**Savanna.** Subgroups by what the ground is, for the audit:
+
+| Biome | Ground | Average height now | Group |
+|---|---|---:|---|
+| Ashen savanna | Gravel, blackstone, smooth basalt; baobabs, small bushes | 159 | high |
+| Savanna slopes | Granite and stone; baobabs | 156 | high |
+| Savanna plateau | Plain terracotta | 134 | high |
+| Windswept savanna | Grass, stone, coarse dirt | 79 | low now, high next |
+| Fractured savanna | Grass, coarse dirt, stone; stone spikes, tall trees | 76 | low now, high next |
+| Brushland | Grass, some sand; boulders, tall grass | 102 | low |
+| Arid highlands | Grass, packed mud, coarse dirt; small cliffs, dead bushes | 98 | low |
+| Savanna | Grass | 94 | low |
+| Hot shrubland | Grass, coarse dirt, granite | 94 | low |
+| Shrubland | Grass, coarse dirt, tuff | 89 | low |
+
+**Badlands and red oasis.** Both share one surface rule with eroded and wooded badlands, savanna badlands and snowy badlands.
+
+| | Badlands | Red oasis |
+|---|---|---|
+| From | Minecraft; the pack uses Terralith's copy | Terralith |
+| Land, seeds 34 to 36 | 12.2, 5.2, 6.2 square kilometers | 0.6, 4.6, 5.6 |
+| Average height | 130; 3 % lies below y 74 | 107; none below y 74 |
+| Top block above y 74 | Banded terracotta | Banded terracotta |
+| Top block below y 74 | Red sand | Red sand |
+| Under it | Banded terracotta down to y 63, orange terracotta just below the red sand | The same |
+| Meant by Terralith | The same as now | Red sand, red sandstone about 15 blocks deep |
+| Plants | Dry grass, dead bushes, cactus, sugar cane | Palms, moss, moss carpet, lily pads, dripleaf, flowers, cactus, sugar cane |
+| Other | Extra gold ore | Small lakes, clay, patches of plain terracotta, desert wells, fossils |
+| Mobs | The usual monsters | Husks, fewer zombies, rabbits |
+
+Red oasis has its own rule for red sand and red sandstone, but it also stands in the shared badlands list, which comes first and wins. Terralith's own file has the same order, so this is not a pack edit. It costs the oasis its plants as well: the palms stand only on red sand, moss or grass, and the moss needs red sand, red sandstone or plain terracotta. Taking red oasis out of the shared list brings all of it back (CNT-D7).
+
 ## 3. Changing it
 
 In Creative Worldgen, as one step between Minecraft's continent function and Tectonic's curve, so that all users of the number (Tectonic, Terralith's arches and
@@ -705,3 +768,4 @@ Land and sea of an 80,000 x 80,000 map take 0.15 seconds outside the game, so st
 - 2026-12-30: CNT-49 to CNT-51: climate lines on the ridge or at sea, biome areas that end at ranges, water and (softly) rivers, rivers before biomes; the eight seeds drawn again (2.15).
 - 2026-12-30: CNT-52 to CNT-56: dry provinces, no hot biomes in the warm band, pond offshoots spread along the rivers, on seeds 34 to 36 (2.16); survey of the land biomes (2.17). Open: CNT-D7, CNT-D8.
 - 2026-12-30: CNT-57 to CNT-67: rules for families, rare islands and volcanic biomes, needs of the scarce biomes, spill per band (2.18). Nothing drawn. Open: CNT-D7, CNT-D9 to CNT-D14.
+- 2026-12-30: CNT-68 to CNT-78: height chart of all land biomes, what badlands and red oasis are made of, high north, volcanoes, clearings, no spill (2.19). Nothing drawn. Open: CNT-D7, CNT-D15 to CNT-D25.

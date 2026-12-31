@@ -6,53 +6,93 @@
 Answer by id in chat or after `Answer:`; "rec" takes the recommended option. An answered item becomes a ruling in the
 plan and leaves this file. When it is empty it stays, with a note saying so, for reuse by testing and fixes.
 
-Answered: CNT-D1 to CNT-D6 (CNT-9, CNT-21, CNT-23, CNT-24), CNT-D8 (CNT-58 to CNT-66). All below: [2.18](plan_continents.md).
+Answered: CNT-D1 to CNT-D6, CNT-D8 to CNT-D14 (rulings CNT-9 to CNT-78). All below: [2.19](plan_continents.md).
 
-**CNT-D7. Red sand on the ground** ([2.16](plan_continents.md)). The red sand provinces are mostly banded terracotta, because the badlands rule only lays red sand below y 74.
+**CNT-D7. Ground of badlands and red oasis.** Red oasis was meant to have red sand, palms and moss; a rule that comes first turns it into banded terracotta.
 
-- a (rec): badlands and red oasis get red sand at every height, except on steep slopes, which stay terracotta. Ancient sands stay half red sand, half sand.
-- b: leave the rule; the red sand provinces look like terracotta with a different biome name.
-
-Answer:
-
-**CNT-D9. Spill between climate bands.** Now 14 % foreign land in the frozen band, 7 in temperate, 4 in cold, under 1 in warm and hot.
-
-- a (rec): none, in every band. Climate lines run on ridges and at sea, so the change hardly shows as an edge.
-- b: up to 3 % per band, only within 300 blocks of the climate line.
+- a (rec): red oasis comes out of the shared list and looks as Terralith meant it. Badlands gets red sand on gentle ground at every height and keeps its bands on slopes.
+- b: red oasis as in a; badlands stays terracotta and moves to the terracotta family. Red sand is then red oasis and ancient sands.
 
 Answer:
 
-**CNT-D10. Volcanic peaks on the warm ranges** (0.9 % of the land).
+**CNT-D15. High north: how much.** Mountain relief is 11 to 12 % of the frozen and cold land now.
 
-- a (rec): only on the volcano island; the ranges go to stony peaks, savanna slopes and rocky jungle.
-- b: the island, and a few stay on the ranges.
-
-Answer:
-
-**CNT-D11. Caldera and emerald peaks.**
-
-- a (rec): caldera only as the summit of a Yellowstone pocket; emerald peaks as a rare summit of cold and frozen ranges, about 0.2 % of the land.
-- b: something else.
+- a (rec): two or three regions about 4,000 blocks across, ground 30 blocks higher, mountains about 25 % of the land in frozen and cold. Coastlines of the seeds stay.
+- b: stronger, about 40 %.
+- c: weaker, about 18 %.
 
 Answer:
 
-**CNT-D12. Wooded flower biomes** (flower forest, sakura grove, lavender forest, moonlight grove).
+**CNT-D16. Land near the border.** 150 blocks is the least distance now.
 
-- a (rec): in the flower family, as its wooded half.
-- b: in the forest family; only the open ones are flower biomes.
-
-Answer:
-
-**CNT-D13. Clearings.**
-
-- a (rec): leave them out; nothing needs them.
-- b: strips 40 to 80 blocks wide along the new rivers through shield and highlands.
+- a (rec): continents keep their usual distance of about 1,000 blocks; only headlands and islands come as close as 150.
+- b: continents move closer everywhere, so there is more land and less open sea at the edge.
 
 Answer:
 
-**CNT-D14. How close islands may come to the border** (now 500 blocks for all land).
+**CNT-D17. Yellowstone.** 2.1 % of the land now, in many pieces.
 
-- a (rec): 150 blocks for the rare islands, the volcano and scarlet islands; basalt islands may touch the south border.
-- b: another distance.
+- a (rec): 2 to 4 patches per map of 0.3 to 0.8 square kilometers, each around one caldera of 150 to 250 blocks, plus one or two tiny calderas of 40 to 80 blocks. About 1 % of the land.
+- b: more, about 2 % as now.
+
+Answer:
+
+**CNT-D18. Jungle volcano.**
+
+- a (rec): one map in four has one. Cone 300 to 450 blocks across, crater 50 to 90 across and 60 to 130 deep, lava at the bottom.
+- b: another chance or size.
+
+Answer:
+
+**CNT-D19. Clearings.**
+
+- a (rec): 4 % of the forest land, 80 to 200 blocks across, at least 400 apart.
+- b: rarer, 2 %.
+
+Answer:
+
+**CNT-D20. Share of the families in each band,** in % of the band's land; the rest is coast.
+
+| Band | Now | Proposed (rec) |
+|---|---|---|
+| Frozen | snowy 57, ice 18, flower 10, volcanic 7 | snowy 60, ice 25, rock 5, volcanic 5 |
+| Cold | forest 24, plains 21, flower 18, rock 15, volcanic 8, swamp 3 | forest 33, plains 22, rock 15, flower 12, volcanic 6, swamp 5, snowy peaks 4 |
+| Temperate | forest 41, plains 21, flower 15, rock 4, swamp 2 | forest 40, plains 23, flower 15, rock 8, swamp 5, icy peaks 3 |
+| Warm | jungle 41, savanna 31, volcanic 8, rock 6, swamp 4 | jungle 37, savanna 37, rock 8, swamp 6, volcanic 4 |
+
+Answer:
+
+**CNT-D21. Size of the family provinces.**
+
+- a (rec): as the deserts, 2,000 to 3,400 blocks apart; swamp, rock and flower as smaller patches of 1,000 to 1,800 inside or between them.
+- b: all families the same large size.
+
+Answer:
+
+**CNT-D22. Ashen savanna** (gravel, blackstone and basalt with baobabs).
+
+- a (rec): high savanna, preferably next to basalt cliffs and volcanoes.
+- b: only high savanna.
+
+Answer:
+
+**CNT-D23. Amethyst rainforest and amethyst canyon.**
+
+- a (rec): low jungle, in a shade of its own.
+- b: flower family.
+
+Answer:
+
+**CNT-D24. Snowy badlands** (banded terracotta with snow, in the coldest north).
+
+- a (rec): with the extreme ice biomes, 0.8 % of the land.
+- b: rarer, 0.3 %, as a special find.
+
+Answer:
+
+**CNT-D25. Lone mountains and height rules.** Windswept hills, spires and forest, cloud forest, haze mountain, jungle mountains and fractured savanna lie on the lowest ground now.
+
+- a (rec): all of them move to high ground.
+- b: only jungle mountains and fractured savanna; the others stay low.
 
 Answer:

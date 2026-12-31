@@ -34,6 +34,7 @@ Not a maintained tool; they ran in a scratch folder, and the paths in `lib.py` n
 | `families.py`, `famgrid.py` | Biome families with one color per biome, and the map of several seeds (`../biome_families_34_36.png`) |
 | `survey.py`, `surveycsv.py` | Share, patches and bands of every land biome per seed; joined tables (`../biome_survey_*.csv`) |
 | `needs.py`, `groups.py` | From finished worlds: height, spill and climate needs of every land biome; the families of the next round (`../biome_groups.csv`) |
+| `heightchart.py`, `groundby.py` | Average height of all land biomes by family (`../biome_heights.png`), and the map colors per subgroup; height and top blocks of badlands and red oasis |
 | `areastat.py` | How often the biome differs on both sides of ranges and rivers, and on open land |
 | `pangea.py`, `pangeapic.py`, `pangeastat.py` | Works out one seed that way, draws it (`../seed_*_clustered_*.png`; `seed_22_clustered_world.png` is from the version of commit dca7b3252), measures it |
 | `wetter.py` | More side rivers with ponds and short links in wet land, after `route.py` |
