@@ -568,6 +568,8 @@ Send once PR #607 has passed in the pipeline.
 
 ## Running changes
 
+- 2026-12-31: rollback by hand, world restore and the update after it passed in the game (`v/test-8`, `v/test-9`); scheduled restart under way.
+  Results per test: [design_server_updates.md](design_server_updates.md) section 8.
 - 2026-12-31: the site keeps every version (R97). Before, `v/test-8` had removed `v/test-5` while a server on `v/test-7` could still
   roll back to it.
 - 2026-12-31: `rollback` and `world restore <name>` take `now` or minutes like the other timed commands (owner: "all serverpack
