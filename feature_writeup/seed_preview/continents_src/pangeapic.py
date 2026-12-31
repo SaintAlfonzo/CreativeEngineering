@@ -1,6 +1,11 @@
 # SPDX-License-Identifier: GPL-3.0-only
 from pangea import *; import pickle            # the pictures: biome colors with rivers, lakes and river ponds, 19,000 x 44,000 blocks; 'bands': mountain chains and climate bands on top
 M=int(os.environ.get('M',5500)); V=M/W; PX=round(2*VX*V); X0=round((RF-VX)*V); CHN=(214,40,46); BAND=((40,70,235),(0,150,170),(250,215,40),(255,120,0)); NMB=('Frozen','Cold','Temperate','Warm','Hot'); B.ice(COL,K.table()); LEG=[v for v in LEG if v[0]!='Snow']+[('Snowy','snowy_plains'),('Frozen','ice_spikes')]
+def paint(n,c):                                # own color on the detail map
+	k=[q for q in COL if q.endswith(':'+n)]
+	for q in k: v=list(COL[q]); v[1]=np.array(c,float); COL[q]=tuple(v)
+for n,c in dict(badlands=(172,78,44),eroded_badlands=(158,68,42),wooded_badlands=(138,82,48),painted_mountains=(190,98,66),bryce_canyon=(182,86,40),savanna_badlands=(166,92,56),white_mesa=(204,146,112),red_oasis=(222,136,52),ancient_sands=(232,150,66),volcanic_peaks=(58,50,54),volcanic_crater=(196,66,24),scarlet_mountains=(128,42,50),emerald_peaks=(96,132,110),basalt_cliffs=(84,78,88),skylands_spring=(236,130,196),skylands_summer=(250,214,70),skylands_autumn=(226,120,40),skylands_winter=(226,240,255),rocky_mountains=(124,120,114)).items(): paint(n,c)
+LEG=[(a,'red_oasis' if a=='Red sand' else b) for a,b in LEG]; k=[a for a,_ in LEG].index('Red sand'); LEG.insert(k+1,('Terracotta','badlands')); COL.update({'minecraft:red_oasis':COL['terralith:red_oasis']})
 def view(no,bands=False):
 	s=seed_of(no); w,R=pickle.load(open(f'{D}pangea_{s}.pkl','rb')); A_=loaded(w); s,y,b,sea,x,yf,bf,sf=A_; r=rivers_of(w,R,y,b,sea); r['ponds']=[v for v in r['ponds'] if v[3]>0]; pool=(yf<62)&~sf; Lp=label(pool); pool&=np.bincount(Lp.ravel())[Lp]>=20
 	base=np.asarray(biome(no,A_,M,True),np.float32).copy(); base*=1-(.38*np.clip((56-up(np.where(sea,y,62)[C0,C0],M))/44,0,1))[...,None]      # deep sea darker in every climate
@@ -8,6 +13,8 @@ def view(no,bands=False):
 		m=pool.astype(np.float32)
 		for _ in range(q): m=np.maximum.reduce([m]+[np.roll(m,z,a) for a in (0,1) for z in (1,-1)])
 		a=np.clip((up(blur(m)[CF,CF],M)-.5)*3+.5,0,1)[...,None]*(up(sf[CF,CF].astype(np.float32),M)<.5)[...,None]; base=base*(1-a)+np.array(co,np.float32)*a
+	if 'sky' in w:                             # floating skylands
+		full=np.zeros((NF_,NF_),np.uint8); q_=STEP//FS; v0=(J0-I0)*q_; k=np.repeat(np.repeat(w['sky'],2,0),2,1); full[:k.shape[0],v0:v0+k.shape[1]]=k; k=np.asarray(Image.fromarray(full[CF,CF]).resize((M,M),Image.NEAREST)); g=k>0; c_=np.array([COL[n][1] for n in K.table()[3]],np.float32); base=np.array(base); base[g]=c_[k[g]]; e_=g&~(np.roll(g,1,0)&np.roll(g,-1,0)&np.roll(g,1,1)&np.roll(g,-1,1)); base[e_]=(30,30,40)
 	im=Image.fromarray(np.clip(base,0,255).astype('uint8')); del base; ch=B.ranges(w['e'],w['y'],sea) if bands else []
 	if bands:
 		Q=2; k=M*Q/W; bg=im.resize((M*Q,M*Q),Image.BICUBIC); d=ImageDraw.Draw(bg); L=[v+WB/2 for v in w['lines']]; ln=lambda v,co,wd: d.line([((q-E0)*k,(a-E0)*k) for a,q in v],fill=co,width=max(1,round(wd*M/5500)),joint='curve')      # where a climate line runs on a range, its color lies inside the red

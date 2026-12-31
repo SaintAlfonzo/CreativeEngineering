@@ -4,7 +4,7 @@ from pangeapic import *
 def panel(no): im,w,r,ch=view(no,True); return no,im,w['s'],facts(w,r,ch),(np.bincount(np.digitize(w['tq'][(BD>0)&~low_sea(w['y'])],(-.45,-.15,.2,.55)),minlength=5)/((BD>0)&~low_sea(w['y'])).sum()*100).round().astype(int)
 if __name__=='__main__':
 	NO=[int(v) for v in sys.argv[3:]]; z=M/2500; g=round(70*z); gap=round(36*z); W_=2*g+len(NO)*PX+(len(NO)-1)*gap; top=round((330 if len(NO)>2 else 520)*z); out=Image.new('RGB',(W_,top+round(140*z)+M+round(80*z)),BG); d=ImageDraw.Draw(out); FT=lambda k,b=False: F(round(k*z),b)
-	d.text((g,26*z),sys.argv[2],font=FT(64,True),fill=INK); d.text((g,112*z),'Border 15,000 x 40,000 blocks, north at the top, one point per 10 blocks of ground. Dashed rivers run underground. Ranges are red, climate lines are the four colored lines from west to east. Worked out outside the game.',font=FT(33),fill=INK2); X=g; yy=182*z
+	d.text((g,26*z),sys.argv[2],font=FT(64,True),fill=INK); d.text((g,112*z),'Border 15,000 x 40,000 blocks, north at the top, one point per 10 blocks of ground. Dashed rivers run underground. Ranges are red.',font=FT(33),fill=INK2); X=g; yy=182*z
 	for t,c,k in [('Mountain range',CHN,1),('River',BR[1],1),('Lake',BR[2],0),('Pond at the end of a river',BR[3],0)]+[(t,tuple(int(v) for v in COL['minecraft:'+q][1]),0) for t,q in LEG]+[(f'{NMB[k]} | {NMB[k+1]}',c,1) for k,c in enumerate(BAND)]:
 		tw=d.textlength(t,font=FT(33))
 		if X+60*z+tw>W_-g: X=g; yy+=58*z

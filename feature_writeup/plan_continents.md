@@ -96,6 +96,16 @@ Rows: `biomes #34` to `#36`. Open decisions: [plan_continents_decisions.md](plan
 | CNT-85 | "6 rec, 7 rec, 8 rec with weighted toward single larger swamp, lower freq rock, and lower freq but many small flower" | CNT-D19 a, CNT-D20, CNT-D21 a with these weights; how much lower is CNT-D32 | 2026-12-30 | chat 2026-12-30 |
 | CNT-86 | "9 rec, 10 rec, 11 rarer, 12 rec" | CNT-D22 a, CNT-D23 a, CNT-D24 b (0.3 %), CNT-D25 a | 2026-12-30 | chat 2026-12-30 |
 | CNT-87 | "no generation yet" | Still rules and estimates only | 2026-12-30 | chat 2026-12-30 |
+| CNT-88 | "use 190 for badlands peaks but include variation between todays and the highest"; chosen: 190 as the tallest average | The stretch varies from 1 to 1.5 from place to place (CNT-D26); tops flatten above y 230 | 2026-12-30 | chat 2026-12-30 |
+| CNT-89 | "take the jagged dune pattern and lower it to be used at the current red sand height (peaks should add to height, but 'entrance' into jagged dune biomes would be entering at the bottom of a dune)" | CNT-D27: the foot of a dune lies at today's red sand height (y 74), the crests rise from there, always red sand. Not visible in the previews | 2026-12-30 | chat 2026-12-30 |
+| CNT-90 | "badlands is a terra cotta biome. all these changes will be built at once, old world generation will probably break" | CNT-D28 a; CNT-D29: the red oasis fix comes with the rest | 2026-12-30 | chat 2026-12-30 |
+| CNT-91 | "swamps can be at sea level and on coasts, with a bonus for a blob of swamp to be on the coast. 2-3 swamp blobs should exist, and these will seperate by mangrove/swamp and mix what can be" | CNT-D31: one mangrove blob in the warm band, one or two of swamp mixed with orchid swamp in the cold and temperate ones; no other swamps | 2026-12-30 | chat 2026-12-30 |
+| CNT-92 | "7 rec, plus a larger blob of varied flower biomes, 8 rec, 9 rec, 10 rec" | CNT-D32 a, CNT-D33 a, CNT-D34 a, CNT-D35 a. "5 rec" (CNT-D30) is replaced by CNT-95 | 2026-12-30 | chat 2026-12-30 |
+| CNT-93 | "ra[r]e snowy summits at the highest mountains, mostly rocky peaks. cold gets mostly snowy peaks and rocky peaks at lower peaks. temperate and cold mountains should get a tree line and a snow line; forest biomes dont grow after a certain height (lower in cold ), and peaks are snowy after the snow line (also lower in cold). cold should have most mountains out of any temp band"; "temperate peaks that arent snowy should be stone, no frozen peaks in temperate" | Section 2.21 | 2026-12-30 | chat 2026-12-30 |
+| CNT-94 | Flower patches: "they need to be fewer and 4x larger with about the same area"; "flower biomes should be rarer in cold and just as common in temperate" | 450 to 950 blocks across; 3 % of the cold band (was 7.5), 9.5 % of the temperate one | 2026-12-30 | chat 2026-12-30 |
+| CNT-95 | "id like the only volcano biome to be the island, remove the inland volcano"; "limit volcano to 1 island, the island should have a sharp decrease in placement cost as farther south"; "spawn the volcano islands off of jungle globs for a starting point, and dont allow past ~halfway down the hot sea" | Section 2.21; replaces the jungle volcanoes of CNT-75 and CNT-84 | 2026-12-30 | chat 2026-12-30 |
+| CNT-96 | "basalt cliffs should also occupy long thin stretches of jungle coast" | Section 2.21, with the patches of CNT-74 | 2026-12-30 | chat 2026-12-30 |
+| CNT-97 | "highlight the jungle flower biomes in a purple outline, give them their own subgroul that behaves like flower in temperate but in jungles" | Amethyst rainforest and amethyst canyon: subgroup "flower" of the jungle family | 2026-12-30 | chat 2026-12-30 |
 
 ## 1. What makes the continents
 
@@ -622,6 +632,39 @@ How it is worked out: the land heights of each band on seeds 34 to 36 are measur
 
 **Craters.** Volcanic crater biome in the middle, volcanic peaks around it. Floor 20 to 60 blocks below the rim; deeper where the crater biome reaches onto the inner walls. In-game check once it is built: walk one crater, note rim, floor and lava, and whether the crater biome covers the walls.
 
+### 2.21 The clustered world, fifth round: families and heights (CNT-88 to CNT-97)
+
+![Biome families of seeds 34 to 36](seed_preview/biome_families_34_36_round5.png)
+
+![Rivers, ranges and climate lines of seeds 34 to 36](seed_preview/clustered_34_36_round5.png)
+
+Share, area and patches of every biome: [biome_survey_34_36_round5.csv](seed_preview/biome_survey_34_36_round5.csv). The rules of 2.18 to 2.20 are built into the preview here. Biomes no longer come from the climate table: `layout.py` gives every climate band provinces of one family, and inside a province the height decides.
+
+| | Tree line | Snow line | Above the tree line |
+|---|---:|---:|---|
+| Cold | y 138 | y 160 | Bare rock, then snowy summits |
+| Temperate | y 156 | y 206 | Bare rock; jagged peaks on the highest summits only. No frozen peaks |
+
+The lines waver by a few blocks. Frozen peaks was in the temperate band because the vanilla table has rows for it there.
+
+| | Seed 34 | Seed 35 | Seed 36 |
+|---|---:|---:|---:|
+| Land biomes present | 111 | 113 | 111 |
+| Missing | mirage isles, warped mesa | none | lavender forest, moonlight grove |
+| Land above y 150, frozen, cold, temperate, warm, hot (%) | 26, 28, 13, 13, 10 | 19, 28, 13, 25, 20 | 22, 31, 15, 16, 30 |
+| Sand, red sand, terracotta (% of land) | 11.0, 5.0, 5.4 | 7.9, 5.1, 4.4 | 8.9, 4.8, 4.9 |
+| Swamp blobs | 2 | 3 | 2 |
+| Basalt along the jungle coast (km) | 10.5 | 12.0 | 9.8 |
+| Rivers now, round four (km) | 165, 190 | 166, 195 | 104, 144 |
+
+- Spill between bands: none.
+- High north: three regions with added ranges, two in the cold band and one in the frozen one. Coasts stay. Cold heights are then stretched by 1.12 to 1.21, until the cold band leads.
+- Volcano island: one, off a jungle coast, cheaper the farther south, never past the middle of the hot sea.
+- Headlands and islands come as close as 150 blocks to the border.
+- Frozen band of seed 36: the search for the climate lines used to stop at the first line that did not fit. It now tries half the step, which gives 30 % of the land.
+- Rivers are 13 to 28 % shorter than in round four: more high ground, less wet land. The river rules are already raised.
+- Not in the pictures: dunes, plants, the ground blocks.
+
 ## 3. Changing it
 
 In Creative Worldgen, as one step between Minecraft's continent function and Tectonic's curve, so that all users of the number (Tectonic, Terralith's arches and
@@ -807,3 +850,4 @@ Land and sea of an 80,000 x 80,000 map take 0.15 seconds outside the game, so st
 - 2026-12-30: CNT-57 to CNT-67: rules for families, rare islands and volcanic biomes, needs of the scarce biomes, spill per band (2.18). Nothing drawn. Open: CNT-D7, CNT-D9 to CNT-D14.
 - 2026-12-30: CNT-68 to CNT-78: height chart of all land biomes, what badlands and red oasis are made of, high north, volcanoes, clearings, no spill (2.19). Nothing drawn. Open: CNT-D7, CNT-D15 to CNT-D25.
 - 2026-12-30: CNT-79 to CNT-87: expected heights by climate band and target shares (2.20). Nothing drawn. Open: CNT-D26 to CNT-D35.
+- 2026-12-30: CNT-88 to CNT-97: families, tree and snow line, swamp and flower blobs, volcano island, basalt coasts; seeds 34 to 36 drawn with them (2.21). No open questions.

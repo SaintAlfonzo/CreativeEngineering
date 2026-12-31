@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: GPL-3.0-only
-from pangea import *; import pickle,csv; from families import colors,SEA      # which biomes a world has inside the border and how much land: python3 survey.py out.csv 34 35 36 (OLD=1: the kept worlds from before)
+from pangea import *; import pickle,csv; from famcol import colors,SEA      # which biomes a world has inside the border and how much land: python3 survey.py out.csv 34 35 36 (OLD=1: the kept worlds from before)
 NM=[n.split(':')[1] for n in K.table()[3]]; FC=colors()
 def go(no):
 	s=seed_of(no); w,_=pickle.load(open(f"{D}{'r4_' if os.environ.get('OLD') and os.path.exists(f'{D}r4_{s}.pkl') else 'pangea_'}{s}.pkl",'rb')); _,_,_,_,_,yf,bf,sf=loaded(w); q=STEP//FS; ins=np.repeat(np.repeat((BD>0)[I0:I1,I0:I1],q,0),q,1); c=slice((J0-I0)*q,(J1-I0)*q); land=(ins&~sf)[:,c]; b=bf[:,c]; z=np.repeat(np.repeat(np.digitize(w['tq'],(-.45,-.15,.2,.55))[I0:I1,J0:J1],q,0),q,1); A=land.sum()*1e-4; o={}; L=np.where(land,b.astype(int)+1,0)[::2,::2]; B2=b[::2,::2]; seab=np.bincount(b[(ins[:,c])&~land],minlength=len(NM))*1e-4

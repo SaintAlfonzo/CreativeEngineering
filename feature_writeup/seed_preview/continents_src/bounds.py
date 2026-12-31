@@ -52,15 +52,25 @@ CRACK=dict(size=4300,on=-.05,half=(130,800),ends=700)      # random straits in a
 def cracks(seed,n0):
 	n=1440; W=n*50; k=slice((n-n0)//2,(n+n0)//2); r=rng(seed,13); f=soft(r,n,W//CRACK['size'])+.45*soft(r,n,W//1900)+.13*soft(r,n,W//700); d=np.abs(f)/np.maximum(np.hypot(*np.gradient(f)),.004)*50; a,b=CRACK['half']; h=(a+(b-a)*np.clip(.45+.4*soft(r,n,W//2600),0,1))*np.clip((soft(r,n,W//5000)-CRACK['on']+.5)/.6,0,1)-120*(1-np.clip(soft(r,n,W//5000)+1,0,1)); o=np.clip((h-d)/200,0,1)
 	from links import label; L=label(o>0); return np.where(np.bincount(L.ravel())[L]>=1100,o,0)[k,k]      # short pieces and small rings are left out
+HEAD=dict(least=150,rare=1.25)                 # headlands: in a few stretches the land may come this close to the border (elsewhere KEEP)
+def heads(seed,n0): n=1440; r=rng(seed,19); k=slice((n-n0)//2,(n+n0)//2); return np.clip((soft(r,n,n*50//3500)-HEAD['rare'])/.35,0,1)[k,k]*(KEEP-HEAD['least'])      # blocks closer than KEEP
+NORTH=dict(three=1,rx=(3400,4800),rz=(2500,3400),lift=22,off=(150,650))      # three high regions, two in the cold and one in the frozen land: chance of that one, half sizes, blocks added inland, how far from the coast they begin
+def north(seed,sea_far):                       # 0 to 1: how much a place belongs to a high region; a second erosion noise whose zero lines are the added ranges. sea_far: blocks to the sea on the 1440 grid
+	n=1440; r=rng(seed,20); x=grid(n,50); wob=.22*soft(r,n,n*50//2600)+.10*soft(r,n,n*50//900); u=np.zeros((n,n)); sd=r.choice((-1,1)); C=[(r.uniform(-11800,-9800),sd*r.uniform(2200,4200)),(r.uniform(-10800,-8600),-sd*r.uniform(2200,4200))]      # two in the cold band, one on each side; the third in the frozen one
+	if r.random()<NORTH['three']: C.append((r.uniform(-17200,-15200),r.uniform(-3500,3500)))
+	for z,q in C: d=np.hypot((x[:,None]-z)/r.uniform(*NORTH['rz']),(x[None]-q)/r.uniform(*NORTH['rx'])); u=np.maximum(u,np.clip((1.1-d-wob)/.35,0,1))
+	a,b=NORTH['off']; u=u*np.clip((sea_far-a)/b,0,1); e2=.75*soft(r,n,n*50//3600)+.30*soft(r,n,n*50//1500)+.13*soft(r,n,n*50//600); return u.astype(np.float32),e2.astype(np.float32)
+def more_ranges(e,u,e2):                       # the zero lines of both noises become ranges, a little wider than usual
+	m=e*e2/np.sqrt(e*e+e2*e2+1e-4)*1.6; return np.where(u>0,e*(1-u)+m*u,e).astype(np.float32)
 def pull(seed,a,t,low):                       # what is added to the raw land number a (land where a>=t); low: smallest value allowed, below it lie the rare islands
-	n0=len(a); n=max(n0,1440); W=n*50; x=grid(n0,50); r=rng(seed,1); d=inside(x,x); cut=slice((n-n0)//2,(n+n0)//2); m=soft(r,n,W//3000)*300+soft(r,n,W//1100)*150+soft(r,n,W//450)*60; back=np.clip(soft(r,n,W//6500)*.6+.15,0,1.5)*BACK; m,back=m[cut,cut],back[cut,cut]      # the bends are drawn for the largest grid, so smaller ones give the same coast
+	n0=len(a); n=max(n0,1440); W=n*50; x=grid(n0,50); r=rng(seed,1); d=inside(x,x); cut=slice((n-n0)//2,(n+n0)//2); m=soft(r,n,W//3000)*300+soft(r,n,W//1100)*150+soft(r,n,W//450)*60; back=np.clip(soft(r,n,W//6500)*.6+.15,0,1.5)*BACK; m,back=m[cut,cut],back[cut,cut]; hd=heads(seed,n0); hk=hd/(KEEP-HEAD['least']); back=back*(1-hk); d=d+hd+hk*500      # the bends are drawn for the largest grid, so smaller ones give the same coast
 	u=np.clip((d-KEEP-np.clip(m-60,-700,700)-back)/BAND,0,1); p=PULL*(1-u)**1.5+TAIL*np.clip(1-(d-KEEP-BAND)/2000,0,1); b=np.where(p>0,np.maximum(a-p,low),a); hard=d<KEEP+60+np.clip(m,0,200)*.5
 	c,mid=rift(seed,n0); c=np.maximum(c,cracks(seed,n0)); b=b+SEP['fill']*mid*u; return np.where(hard,low,np.where(c>0,np.maximum(b-1.5*c,low),b))-a
 LAT=((0,.13,.29,.71,.87,1),(-.72,-.45,-.15,.2,.55,.86))      # share of the way north to south, temperature: the temperate middle is the widest band
 def warmth(u): return np.interp(u,*LAT).astype(np.float32)
 SPAN=1.6                                      # temperature from end to end, to turn bends into shares of the way
 def limit(seed,n0):                           # land ends here at the latest: 500 blocks from the border, in bends of about 350 more
-	n=1440; r=rng(seed,6); k=slice((n-n0)//2,(n+n0)//2); x=grid(n0,50); return edge(x,x)>=KEEP+np.clip(350+soft(r,n,32)*130+soft(r,n,72)*110+soft(r,n,150)*60,20,800)[k,k]
+	n=1440; r=rng(seed,6); k=slice((n-n0)//2,(n+n0)//2); x=grid(n0,50); hd=heads(seed,n0); return edge(x,x)>=KEEP-hd+np.clip(350+soft(r,n,32)*130+soft(r,n,72)*110+soft(r,n,150)*60,20,800)[k,k]*(1-hd/(KEEP-HEAD['least']))
 def inland(sea):                              # blocks to the sea; ponds and lakes do not count, sea is already without them
 	from sea import edt; return np.minimum(edt(sea),4000.)
 def ranges(e,h,sea):                          # mountain chains as smooth lines in blocks from the corner
@@ -79,10 +89,11 @@ def usable(v):                                # the stretches of a range that a 
 	c=RANGE; g=np.r_[0,np.cumsum(np.hypot(*np.diff(v,axis=0).T))]; at=lambda q: np.stack([np.interp(q,g,v[:,k]) for k in (0,1)],1); d=np.abs(at(g+500)-at(g-500)); ok=d[:,1]>=c['turn']*d[:,0]; w=min(c['window'],g[-1]); m=np.clip(g,w/2,g[-1]-w/2)
 	ok&=np.hypot(*(at(m+w/2)-at(m-w/2)).T)>=c['ring']*w; z=np.abs(v[-1]-v[0]); ok&=(g[-1]>w)|(z[1]>=c['turn']*z[0]); q=np.flatnonzero(np.diff(np.r_[0,ok.astype(int),0])); return [v[a:b] for a,b in zip(q[::2],q[1::2]) if g[b-1]-g[a]>=c['least']]
 def climate_lines(seed,sea,rg,j0,j1):         # moves the starting lines up to eight times by up to 1,500 blocks until the bands have their least share of the land; keeps the best try
-	n=len(sea); g=grid(n,50); land=~sea&(edge(g,g)>0); mv=np.zeros(4); best=None; keep={}
-	for _ in range(9):
+	n=len(sea); g=grid(n,50); land=~sea&(edge(g,g)>0); mv=np.zeros(4); best=None; keep={}; good=mv.copy()
+	for _ in range(12):
 		P,k=lines_once(seed,sea,rg,j0,j1,mv,keep)
-		if P is None: break                     # moved too far
+		if P is None: mv=(good+mv)/2; continue      # moved too far: half the way
+		good=mv.copy()
 		q=np.bincount(k[land],minlength=5)/land.sum(); miss=np.maximum(np.array(LEASTS)-q,0)
 		bad=float((miss*(3,1,1,1,3)).sum())      # frozen and hot count most
 		if best is None or bad<best[0]-1e-9: best=(bad,P)
@@ -161,8 +172,8 @@ def seafloor(d,bd,seed,dist,opened,pieces):   # how deep a sea cell is, 1 = the 
 def biome_classes(N):                         # the pack's own groups: 0 arid, 1 dry, 2 neither, 3 wet; 4 wetland: swamps and marshes among them
 	B='kubejs/generation_scripts/worldgen/'; s=json.load(open(B+'season_types.json')); t=json.load(open(B+'biome_traits.json'))['biomes']; f=lambda q: 4 if any(k in q for k in ('swamp','marsh','bog')) else 0 if q in s['arid'] else 1 if q in s['dry'] or 'dry' in t.get(q,'').split() else 3 if 'wet' in t.get(q,'').split() or (q in s['tropical'] and 'peaks' not in q) else 2
 	return np.array([f(q) for q in N])
-RIV=dict(cost=(2,1.4,.8,.2,.15),many=(.6,.75,1.3,7,9),end=(24,22,16,7,5))      # river rules by group: cost of a step, chance of a start, weight of an end (16 = neutral, more = avoided)
-DRY=dict(least=.28,tries=((2,.6,24),(1.5,.9,20),(1.1,1.2,16),(.8,2,12),(.6,3,9)))      # a landmass with 3 km² of arid land or more: least km of river per km² there, and what is tried in turn for arid land until it has them (cost, chance of a start, weight of an end)
+RIV=dict(cost=(2,1.4,.8,.2,.15),many=(.8,1.1,2.1,10,11),end=(24,22,16,7,5))      # river rules by group: cost of a step, chance of a start, weight of an end (16 = neutral, more = avoided)
+DRY=dict(least=.42,tries=((2,.6,24),(1.5,.9,20),(1.1,1.2,16),(.8,2,12),(.6,3,9)))      # a landmass with 3 km² of arid land or more: least km of river per km² there, and what is tried in turn for arid land until it has them (cost, chance of a start, weight of an end)
 KNW=dict(far=2000,broken=.25,give_up=.15,crowd=650)      # knobs of route.py that go with them; keeps the total length about where it was (rtest.py)
 GORGE=dict(cost=.13,reach=900,top=170,deep=60)      # jungle rivers: share of the usual cost of high ground, this far around the jungle too; wetter.py may go up to this height; how much deeper the open gorge is cut
 def jungle(b,N):                              # 0 to 1: in and around jungle
