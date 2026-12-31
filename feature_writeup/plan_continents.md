@@ -87,6 +87,15 @@ Rows: `biomes #34` to `#36`. Open decisions: [plan_continents_decisions.md](plan
 | CNT-76 | "flower forests are in flower family, and flowers are grouped by forest or open within these families" | Answers CNT-D12 | 2026-12-30 | chat 2026-12-30 |
 | CNT-77 | "when rendering, group subfamilies with close shades, and other subgroups in the same family as a similar color but visibly different" | Column `map_color` of [biome_groups.csv](seed_preview/biome_groups.csv) | 2026-12-30 | chat 2026-12-30 |
 | CNT-78 | "150 blocks is the minimum distance from the border for all land" | Replaces the 500 blocks of CNT-29 (answers CNT-D14); the usual pull-back is CNT-D16 | 2026-12-30 | chat 2026-12-30 |
+| CNT-79 | "group hot, warm, temperate, cold, and freezing together on the chart. biomes can be grouped if similar family" | Chart in section 2.20 | 2026-12-30 | chat 2026-12-30 |
+| CNT-80 | "raise the badlands sand height to 90 and apply the jagged sand dune pattern, increase badlands terracotta heights by 1.5x average" | Section 2.20 (answers part of CNT-D7); the dunes are Terralith's steep kind of section 6. How they fit the limit: CNT-D26, CNT-D27 | 2026-12-30 | chat 2026-12-30 |
+| CNT-81 | "red oasis should be entirely red sand and count so in biome distribution, merge and fix the terallith sandstone rules" | Section 2.20; when to change the pack: CNT-D29 | 2026-12-30 | chat 2026-12-30 |
+| CNT-82 | "2 rec, 3 rec" | CNT-D15 a: two or three raised regions, mountains about 25 % of frozen and cold land, coastlines stay. CNT-D16 a: only headlands and islands come as close as 150 blocks | 2026-12-30 | chat 2026-12-30 |
+| CNT-83 | "4 1-3 patches" | Yellowstone: 1 to 3 patches per map, each around a caldera (CNT-D17) | 2026-12-30 | chat 2026-12-30 |
+| CNT-84 | "jungle mountains more common on seeds but high seperation, shallow crator of 20 up to 60 deep and even deeper if crater biome starts occupying the sloped down walls, needs an in game check" | Jungle volcanoes, section 2.20 (CNT-D18); count is CNT-D30 | 2026-12-30 | chat 2026-12-30 |
+| CNT-85 | "6 rec, 7 rec, 8 rec with weighted toward single larger swamp, lower freq rock, and lower freq but many small flower" | CNT-D19 a, CNT-D20, CNT-D21 a with these weights; how much lower is CNT-D32 | 2026-12-30 | chat 2026-12-30 |
+| CNT-86 | "9 rec, 10 rec, 11 rarer, 12 rec" | CNT-D22 a, CNT-D23 a, CNT-D24 b (0.3 %), CNT-D25 a | 2026-12-30 | chat 2026-12-30 |
+| CNT-87 | "no generation yet" | Still rules and estimates only | 2026-12-30 | chat 2026-12-30 |
 
 ## 1. What makes the continents
 
@@ -585,6 +594,34 @@ Where this section and 2.18 differ, this one counts.
 
 Red oasis has its own rule for red sand and red sandstone, but it also stands in the shared badlands list, which comes first and wins. Terralith's own file has the same order, so this is not a pack edit. It costs the oasis its plants as well: the palms stand only on red sand, moss or grass, and the moss needs red sand, red sandstone or plain terracotta. Taking red oasis out of the shared list brings all of it back (CNT-D7).
 
+### 2.20 Expected heights by climate band (CNT-79 to CNT-87; an estimate, nothing drawn)
+
+![Expected land heights by climate band](seed_preview/biome_heights_by_band.png)
+
+Every biome with its height now and expected, its share now and its target: [biome_targets.csv](seed_preview/biome_targets.csv).
+
+How it is worked out: the land heights of each band on seeds 34 to 36 are measured. In frozen and cold land mountains are raised to 25 % of the land, and a third of the rest is lifted by 30 blocks. Then each band is filled from its highest ground down: peaks, high subgroups, low subgroups, swamp and coast. Dunes and volcano cones are not in it.
+
+| Change | Average height now -> expected |
+|---|---|
+| High savanna | 128 -> 158 (fractured 76 -> 146, windswept 79 -> 150) |
+| High jungle | 128 -> 159 (jungle mountains 77 -> 150) |
+| High forest | temperate 91 -> 131, cold 95 -> 130 |
+| Stone in cold land | 124 -> 161 (windswept hills and spires 78 -> 138) |
+| Yellowstone | 124 -> 153 |
+| Badlands | 130 -> 169 |
+| Red oasis | 107 -> 103 |
+| Low forest, plains and flowers | 93 to 106 -> about 92 |
+| Swamp | 91 to 94 -> 75 to 80 |
+
+**Badlands.** Red sand up to y 90 instead of 74, which is 21 to 24 % of its land. Above it the terracotta grows to 1.5 times its height over the sea; the estimate does the same for eroded and wooded badlands (CNT-D26).
+
+**Red oasis.** It leaves the shared badlands list. One rule stays: red sand on top, red sandstone below for about 15 blocks, at every height. It counts fully as red sand.
+
+**Top blocks of the hot band**, estimated with these rules: sand 47 %, terracotta 28, red sand 12, other 13. Red sand stays behind because four fifths of the badlands is still terracotta (CNT-D28).
+
+**Craters.** Volcanic crater biome in the middle, volcanic peaks around it. Floor 20 to 60 blocks below the rim; deeper where the crater biome reaches onto the inner walls. In-game check once it is built: walk one crater, note rim, floor and lava, and whether the crater biome covers the walls.
+
 ## 3. Changing it
 
 In Creative Worldgen, as one step between Minecraft's continent function and Tectonic's curve, so that all users of the number (Tectonic, Terralith's arches and
@@ -769,3 +806,4 @@ Land and sea of an 80,000 x 80,000 map take 0.15 seconds outside the game, so st
 - 2026-12-30: CNT-52 to CNT-56: dry provinces, no hot biomes in the warm band, pond offshoots spread along the rivers, on seeds 34 to 36 (2.16); survey of the land biomes (2.17). Open: CNT-D7, CNT-D8.
 - 2026-12-30: CNT-57 to CNT-67: rules for families, rare islands and volcanic biomes, needs of the scarce biomes, spill per band (2.18). Nothing drawn. Open: CNT-D7, CNT-D9 to CNT-D14.
 - 2026-12-30: CNT-68 to CNT-78: height chart of all land biomes, what badlands and red oasis are made of, high north, volcanoes, clearings, no spill (2.19). Nothing drawn. Open: CNT-D7, CNT-D15 to CNT-D25.
+- 2026-12-30: CNT-79 to CNT-87: expected heights by climate band and target shares (2.20). Nothing drawn. Open: CNT-D26 to CNT-D35.
