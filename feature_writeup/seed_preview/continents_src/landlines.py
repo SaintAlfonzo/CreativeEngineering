@@ -6,7 +6,7 @@ def breaks(a):                                 # sea between two lands, by the w
 	def gap(m):                                # length of the sea run a cell lies in, along axis 1; large where it is open at an end
 		o=np.full(m.shape,9999)
 		for i in np.flatnonzero(m.any(1)):
-			e=np.flatnonzero(np.diff(np.r_[1,m[i].astype(int),1])); 
+			e=np.flatnonzero(np.diff(np.r_[1,m[i].astype(int),1]));
 			for p,q in zip(e[::2],e[1::2]): o[i,p:q]=q-p
 		return o
 	h,v=gap(a),gap(a.T).T; i=BD>500; return ((h<=60)&(h<v)&~a&i).sum()*.0025,((v<=60)&(v<h)&~a&i).sum()*.0025

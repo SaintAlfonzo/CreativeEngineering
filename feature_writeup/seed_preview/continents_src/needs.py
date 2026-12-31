@@ -14,7 +14,7 @@ for no in (34,35,36):
 			if m.any(): t=np.load(f'{D}gT_{s}_{i}_{j}.npy',mmap_mode='r').reshape(640,640,6)[2::5,2::5][m].astype(np.float32).copy(); t[:,0]=w['tq'][i:i+128,j:j+128][m]; T.append(t)
 T=np.concatenate(T); tot=bands.sum()
 pickle.dump((NM,bands,{NM[k]:np.concatenate(v) for k,v in Yh.items()},{NM[k]:np.concatenate(v) for k,v in D2.items()},own),open(D+'needs.pkl','wb'))
-print('SPILL per band, % of band land:'); 
+print('SPILL per band, % of band land:');
 for q in range(5): f=np.array([0 if own[n][q] else bands[k,q] for k,n in enumerate(NM)]); print(' ',NB[q],'%.1f'%(f.sum()/bands[:,q].sum()*100),[(NM[k],round(f[k]/bands[:,q].sum()*100,1)) for k in np.argsort(-f)[:8] if f[k]])
 print('NEEDS'); ax='temp humid inland erosion depth weird'.split()
 for n in 'ashen_savanna jungle_mountains siberian_grove snowy_shield amethyst_canyon flower_forest grove glacial_chasm fractured_savanna wintry_lowlands lush_valley savanna_plateau sakura_valley windswept_forest birch_taiga wintry_forest snowy_badlands cloud_forest caldera emerald_peaks yellowstone scarlet_mountains basalt_cliffs volcanic_peaks volcanic_crater savanna_slopes rocky_jungle'.split():

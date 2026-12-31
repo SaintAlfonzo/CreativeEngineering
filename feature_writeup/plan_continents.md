@@ -127,6 +127,7 @@ Rows: `biomes #34` to `#36`. Open decisions: [plan_continents_decisions.md](plan
 | CNT-116 | "generate me a grid of 8 new seeds, using a flat painted warm/cold/lukewarm ocean, desert, mesa, jungle, savanna, forest, plains, swamp, mountain, cold, frozen, special distinct color painting at low quality, for quick eval of general biome generation" | Section 2.27, seeds 39 to 46 | 2026-12-31 | chat 2026-12-31 |
 | CNT-117 | "keep crimson and emerald peaks out of volcanic, they should always be drawn as stone" | Scarlet mountains and emerald peaks: family Rock, stone colors on every map | 2026-12-31 | chat 2026-12-31 |
 | CNT-118 | "communicate the color painting rules to the structure visualizer and tell them to use those colors" | "Flat colors" in section 2.27; the structure maps use the same ones | 2026-12-31 | chat 2026-12-31 |
+| CNT-119 | "simple and full visual ... each part of the overlay should be toggleable and rebuilt on its own and quickly. families should take args to void out ... sections of the map should be able to rendered and generated in higher detail ... wilderness outline on a map with the full biome colors, include elevation" | `tools/world_map.py`, section 2.28; its soft colors replace the bright ones of CNT-118 on the structure maps | 2026-12-31 | chat 2026-12-31 |
 
 ## 1. What makes the continents
 
@@ -834,7 +835,7 @@ Share, area and patches of every biome: [biome_survey_34_36_round9.csv](seed_pre
 
 Made with `quick.py`: the rules of round nine on coarse ground (one point per 50 blocks), without rivers, about ten minutes for eight seeds. Cold and frozen are all the low land of those bands. The temperate sea is painted lukewarm, the frozen one cold. Shores take the color of the land behind them. Flower (also the jungle ones, 4 to 7 % of the land) and volcanic biomes (volcanic peaks, crater, caldera, basalt cliffs, yellowstone; 1 to 1.5 %) have their own colors (owner, 2026-12-31); special is what remains: rare islands and skylands. Scarlet mountains and emerald peaks are stone (CNT-117).
 
-**Flat colors (CNT-118),** for every map that paints kinds of land. Colors: [map_kinds.csv](seed_preview/map_kinds.csv); kind of each land biome: column `map_kind` in [biome_groups.csv](seed_preview/biome_groups.csv). In this order:
+**Flat colors (CNT-118),** for every map that paints kinds of land. Colors: [map_kinds.csv](seed_preview/map_kinds.csv), column `rough_color` (`color` holds the soft ones of 2.28); kind of each land biome: column `map_kind` in [biome_groups.csv](seed_preview/biome_groups.csv). In this order:
 
 1. Sea by climate band, whatever its biome or depth: frozen and cold -> cold ocean, temperate and warm -> lukewarm ocean, hot -> warm ocean.
 2. Land takes the `map_kind` of its biome.
@@ -842,7 +843,7 @@ Made with `quick.py`: the rules of round nine on coarse ground (one point per 50
 4. `land behind` (beach, snowy beach, gravel beach, stony shore) takes the color of the nearest land that is not a shore.
 5. Skylands are drawn last, as special.
 
-Flat means one color per kind: no shading by height, no lighter or darker variants.
+Flat means one color per kind: no shading by height, no lighter or darker variants. For structure work the maps of 2.28 take its place.
 
 | Seed | Land (%) | Frozen, cold, temperate, warm, hot (% of land) |
 |---|---:|---|
@@ -857,6 +858,26 @@ Flat means one color per kind: no shading by height, no lighter or darker varian
 
 - All 113 land biomes are on every one of the eight.
 - The least shares (frozen 13 %, cold 14, temperate 26, warm 14, hot 13) are missed on several seeds, most on 39, 42 and 43: CNT-D38.
+
+### 2.28 The map tool: simple and full, overlays, sections (CNT-119)
+
+`tools/world_map.py` draws the clustered worlds from their saved layers (`--help` lists everything). It replaces `clustered_34_36_round9.png` and the bright structure maps.
+
+| Picture | Command after `python3 tools/world_map.py` |
+|---|---|
+| [Simple](seed_preview/map_simple_34_36.png) | `34 35 36` |
+| [Full](seed_preview/map_full_34_36.png) | `34 35 36 --style full` |
+| [Wilderness, full colors, heights](seed_preview/map_wilderness_34_36.png) | `34 35 36 --style full --show +wilderness +contours +peaks -climate` |
+| [Only some families in color](seed_preview/map_keep_34_36.png) | `34 35 36 --keep jungle swamp` |
+| [One section, finer ground](seed_preview/map_section_35.png) | `35 --at 4500 11000 --size 3200 --step 4 --style full --show +wilderness +contours +peaks` |
+
+- **Colors:** full has the color of every biome ([map_colors.csv](seed_preview/map_colors.csv)). Simple has one color per kind ([map_kinds.csv](seed_preview/map_kinds.csv), `color`): the average of its biomes by land share, a little lighter and clearer. Flower, volcanic and special are set by hand, because their averages are a muddy gray-green.
+- **Overlays:** relief, contours, peaks, coast, mountains, rivers, lakes, ponds, climate, sky, wilderness, settled, border. Each is a transparent picture of its own in `tools/.world_map/` (not tracked), drawn again only when its data, code or options change. `--split` writes them out one by one.
+- **Gray:** `--void` turns kinds, families, subgroups or biomes gray, `--keep` everything else. Gray land has no relief and no height lines.
+- **Sections:** `--at` and `--size` enlarge a part of the saved layers. `--step` works out its ground anew from the pack's noises, and joins it to the saved heights. Biome borders, rivers and climate lines stay those of the saved layers.
+- `--step` runs `detail.py` in the noise programs' folder, whose path is in `tools/.world_map/source.txt`.
+- **Worlds:** seeds 34 to 36 are the approved ones of 2.27 (`seed_preview/layers/`). `--trial` takes the layers of the structure maps, which hold the larger mushroom islands (STP-D15) and seeds 47 to 49.
+- Wilderness and settled regions come from `tools/structure_map.py` and its rules.
 
 ## 3. Changing it
 
@@ -1050,3 +1071,4 @@ Land and sea of an 80,000 x 80,000 map take 0.15 seconds outside the game, so st
 - 2026-12-31: CNT-111 to CNT-114: painted mountains and moonlight grove by weight, smaller temperate swamps, savanna west and jungle east on seed 35 (2.26). Open: CNT-D37.
 - 2026-12-31: CNT-115, CNT-116: seeds 34 to 36 kept as reference worlds for structures, eight new seeds in flat colors (2.27). Open: CNT-D38.
 - 2026-12-31: CNT-117, CNT-118: scarlet mountains and emerald peaks drawn as stone, flat colors written down for the structure maps (2.27). Open: CNT-D38.
+- 2026-12-31: CNT-119: map tool with a simple and a full look, separate overlays, gray families and finer sections (2.28). Open: CNT-D38.

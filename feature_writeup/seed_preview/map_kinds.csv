@@ -1,17 +1,17 @@
-kind,label,color,painted_on
-warm_ocean,Warm ocean,#54cdd7,all sea of the hot band
-lukewarm_ocean,Lukewarm ocean,#3a80cd,all sea of the temperate and warm bands
-cold_ocean,Cold ocean,#263e84,all sea of the frozen and cold bands
-desert,Desert,#f2d880,biomes with map_kind desert
-mesa,Mesa,#cd582a,biomes with map_kind mesa
-jungle,Jungle,#30b21c,biomes with map_kind jungle
-savanna,Savanna,#b2a034,biomes with map_kind savanna
-forest,Forest,#18622c,biomes with map_kind forest outside the frozen and cold bands
-plains,Plains,#a4d868,biomes with map_kind plains outside the frozen and cold bands
-swamp,Swamp,#62462c,biomes with map_kind swamp
-mountain,Mountain,#7c7c80,biomes with map_kind mountain
-cold,Cold,#f0f3f8,"low land (map_kind forest, plains or cold) of the cold band; map_kind cold in the other bands"
-frozen,Frozen,#94d4fa,"low land (map_kind forest, plains or cold) of the frozen band"
-flower,Flower,#ff80c8,biomes with map_kind flower
-volcanic,Volcanic,#700818,biomes with map_kind volcanic
-special,Special,#8828d6,"rare islands, and skylands drawn over the ground"
+kind,label,color,rough_color,painted_on
+warm_ocean,Warm ocean,#6cbece,#54cdd7,all sea of the hot band
+lukewarm_ocean,Lukewarm ocean,#5c97cc,#3a80cd,all sea of the temperate and warm bands
+cold_ocean,Cold ocean,#5a74b1,#263e84,all sea of the frozen and cold bands
+desert,Desert,#debd86,#f2d880,biomes with map_kind desert
+mesa,Mesa,#bd765c,#cd582a,biomes with map_kind mesa
+jungle,Jungle,#57823b,#30b21c,biomes with map_kind jungle
+savanna,Savanna,#928a56,#b2a034,biomes with map_kind savanna
+forest,Forest,#4d6e47,#18622c,biomes with map_kind forest outside the frozen and cold bands
+plains,Plains,#8ca66d,#a4d868,biomes with map_kind plains outside the frozen and cold bands
+swamp,Swamp,#5c5427,#62462c,biomes with map_kind swamp
+mountain,Mountain,#868b8f,#7c7c80,biomes with map_kind mountain
+cold,Cold,#f3f5f7,#f0f3f8,"low land (map_kind forest, plains or cold) of the cold band; map_kind cold in the other bands"
+frozen,Frozen,#a3cff2,#94d4fa,"low land (map_kind forest, plains or cold) of the frozen band"
+flower,Flower,#c58fb4,#ff80c8,biomes with map_kind flower
+volcanic,Volcanic,#5d4a4f,#700818,biomes with map_kind volcanic
+special,Special,#8f6fa8,#8828d6,"rare islands, and skylands drawn over the ground"
