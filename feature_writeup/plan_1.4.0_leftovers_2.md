@@ -47,7 +47,8 @@ All 2026-12-30, owner, in the coordinator session (AskUserQuestion).
 | M29 | "approved, dont build but add to the plan" (the flavor icon grid) | The 13 icons are approved. [Grid](../test_captures/judgement/decisions_2026-12-30/seasoning_icons_grid.png). The jar builds for the new textures are a step of this plan |
 | M30 | Heat-treated glass: "C cast iron grit" | Installed in the source (`textures/tools #3`); jar not built |
 | M31 | "drop the shulker meat (shulker mollusk are the corrent version), and drop shulker omellete and mixture (pin a review in food additions)" | Shulker Omelette and its mixture are removed and hidden on `cooking-recipes #4`; review row `ingredients #48`. The meat items stay removed |
-| M32 | "the ender skewer also needs a recolor, check the rest of the items in the mod for other examples of the yellow" | End's Delight textures with the old meat colors are recolored; previews open |
+| M32 | "the ender skewer also needs a recolor, check the rest of the items in the mod for other examples of the yellow" | End's Delight textures with the old meat colors are recolored; approved 2026-12-30, seven textures installed in the source (`ingredients #48`); jar not built |
+| M33 | Liquid Diet Log: "Approve" (blue cover, green label blended through teal) | Installed in the source (`food/types-and-tuning #35`); jar not built |
 
 ## Order
 
@@ -59,7 +60,7 @@ All 2026-12-30, owner, in the coordinator session (AskUserQuestion).
 | 4 Tips | `tooltips #45` (M11): notes at the top of and inside [loading_tips.md](investigations_1.4.0/loading_tips.md), side-by-side view (item tips joined onto loading tips, several per loading tip where they match), book generated again; show the owner a shot of the view before writing tests | agent | no | not run | AD3 |
 | 5 Small fixes | `blocks/flower-pots #10`, `items/storage-and-item-loss #5` | agent / owner | no | not run | none |
 | 6 Investigation | `performance-and-server #66` | agent | no | not run | none |
-| 6b Build the textures (M19, M21, M23, M27 to M29) | Build and install `creativeDelight` (seasoning icons: `food/seasoning #20`, `seasoning #41`), `creativeBrewing` (`texture-tooling #15`) and `creativeEquipment` (echo tools: `textures/tools #2`) and `creativeAtmosphere` (glass: M30); may go with the builds of steps 1 and 2 | agent | no | not run | none |
+| 6b Build the textures (M19, M21, M23, M27 to M29, M32, M33) | Build and install `creativeDelight` (seasoning icons: `food/seasoning #20`, `seasoning #41`), `creativeBrewing` (`texture-tooling #15`) and `creativeEquipment` (echo tools: `textures/tools #2`) and `creativeAtmosphere` (glass: M30), `solRaspberryPie` (diet log: M33) and `creativeDelight` with its End's Delight member (shulker recolors: M32); may go with the builds of steps 1 and 2 | agent | no | not run | none |
 | 7 Testing | `generators-and-tests #89`: tests of steps 1 to 6b and the faulted and skipped rows `CQ-FF-04`, `SQ-PTH-31`, `CQ-FTW-01`, `FBB-36`, `CQ-CMP-98`, `SQ-TP-17` (rewrite, two clients) | agent | no | not run | steps 1 to 6 |
 | 8 Row close | `process #20`: rows marked Testing whose listed tiers all carry `+` (92 in `1.4.0+` on 2026-12-30): check each, set Complete | `doc-pass` | no | - | none |
 
