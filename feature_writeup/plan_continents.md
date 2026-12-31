@@ -991,6 +991,7 @@ Settled land in all, swamp and mushroom villages included: 9, 9 and 7 % of the l
 
 - **Spot:** the start lies in the founding area, on land where the anchor may stand by its biomes. The score counts the share of the box on the settled area, the distance to the nearest edge or hole, and flat ground. At least 70 % of the box has to fit; the towns reach 91 % or more, the fortified towns 88 % or more.
 - **Remote** is open country outside the wilderness and 500 blocks or more from settled land.
+- **Climate bands** (STP-62): Iberian structures only in the temperate and warm band, rustic ones only in the cold and temperate band. Plains and forest grow in several bands, so the biome lists alone do not keep them apart (`bands` in the rules).
 - **No fit:** two large dry areas, seed 34 at -4264, 8408 and seed 35 at -1336, 10824, where no fortified town may stand on the widest spots. They are marked with a question mark on the map (CNT-D39).
 - Villages with watchtowers, plain villages and all other structures come after these.
 
@@ -1192,3 +1193,4 @@ Land and sea of an 80,000 x 80,000 map take 0.15 seconds outside the game, so st
 - 2026-12-31: CNT-127, CNT-128: settled areas from river junctions, lakes and coasts, in three sizes by climate band, with holes (2.30); lakes wilderness up to the shore, flat frozen land open (2.28). No open questions.
 - 2026-12-31: CNT-129 to CNT-131: swamps wilderness, wider holes, ten types of settled areas, founding area along rivers, lakes, ponds and coasts (2.28, 2.30). No open questions.
 - 2026-12-31: CNT-132, CNT-133: starts of the largest settlements with their size limits, measured footprints (2.31); region map in full color, settled areas pale. Open: CNT-D39.
+- 2026-12-31: Iberian and rustic structures keep to their climate bands (STP-62); three forts changed type, no point moved.

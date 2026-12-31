@@ -550,7 +550,7 @@ def metas(w, z_, K):
 	fortified towns with ruins or camps, villages under siege (most of them remote), then castles and forts where their footprint fits.
 	[(kind, meta, anchor, x, z of the start chunk's middle, chunks of the largest box, area number, share of the box on fit land, note)]"""
 	R = RULES['metas']; num = z_['num']; wild = z_['wild']; land = ~w.sea; band = np.minimum(w.zone, 4); y = np.where(w.sea, 62, w.y).astype(np.float32); rise = spread(y, 2, np.maximum) - spread(y, 2, np.minimum); even = blur((rise <= 12).astype(float), 4); H, W_ = num.shape; km = (FINE / 1000) ** 2
-	half = lambda n: n * 8 // FINE; B = np.array(['minecraft:' + n for n in w.short]); ok_in = lambda i: np.isin(np.array(w.short), [b.split(':')[1] for b in K['pools'].get(i, ())])[w.biome]; out = []; block = np.zeros(num.shape, bool); area = {int(n): (num == n).sum() * km for n in np.unique(num[num > 0]) if z_['own'][num == n][0] == 0}
+	half = lambda n: n * 8 // FINE; B = np.array(['minecraft:' + n for n in w.short]); ok_in = lambda i: np.isin(np.array(w.short), [b.split(':')[1] for b in K['pools'].get(i, ())])[w.biome] & np.logical_and.reduce([np.isin(band, v) for k, v in R['bands'].items() if k in i] or [land]); out = []; block = np.zeros(num.shape, bool); area = {int(n): (num == n).sum() * km for n in np.unique(num[num > 0]) if z_['own'][num == n][0] == 0}
 	rim = np.zeros(num.shape, bool); m = R['border_chunks'] * 16 // FINE; rim[m:-m, m:-m] = True
 	def put(kind, meta, who, fits, score, n, need, apart, note=''):                  # the best cell of `fits`; False when its box has not enough fit land
 		nonlocal block

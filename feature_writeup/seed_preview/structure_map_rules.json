@@ -14,6 +14,7 @@
 	"depth": {"minecraft:monument": [400, 9999], "philipsruins:ocean_fortress": [400, 9999]},
 	"metas": {
 		"border_chunks": 16,
+		"bands": {"iberian": [2, 3], "rustic": [1, 2]},
 		"town": {"chunks": 29, "least_km2": 1.0, "km2_each": 3.0, "most_per_area": 2, "cover": 0.7, "apart": 500},
 		"fortified": {"chunks": 15, "least_km2": 0.5, "km2_each": 6.0, "most_per_area": 1, "cover": 0.7, "apart": 300},
 		"siege": {"chunks": 15, "reach": 80, "remote": 3, "from_settled": 500, "cover_settled": 0.5, "cover_remote": 0.75, "apart": 1200},
