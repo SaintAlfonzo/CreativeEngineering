@@ -1224,4 +1224,4 @@ Land and sea of an 80,000 x 80,000 map take 0.15 seconds outside the game, so st
 - 2026-12-31: CNT-129 to CNT-131: swamps wilderness, wider holes, ten types of settled areas, founding area along rivers, lakes, ponds and coasts (2.28, 2.30). No open questions.
 - 2026-12-31: CNT-132, CNT-133: starts of the largest settlements with their size limits, measured footprints (2.31); region map in full color, settled areas pale. Open: CNT-D39.
 - 2026-12-31: Iberian and rustic structures keep to their climate bands (STP-62); three forts changed type, no point moved.
-- 2026-12-31: CNT-134 to CNT-137: towns start between the chunk with the most settled land and the nearest water, more castles and forts, streets with bridges and a path budget (2.31, 2.32), more villages in savanna. Open: CNT-D40, CNT-D41.
+- 2026-12-31: CNT-134 to CNT-137: towns start between the chunk with the most settled land and the nearest water, more castles and forts, streets with bridges and a path budget (2.31, 2.32), more villages in savanna. Open: CNT-D40.
