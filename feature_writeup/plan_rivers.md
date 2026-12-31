@@ -16,16 +16,23 @@ Row: `biomes #35`. Open decisions: [plan_rivers_decisions.md](plan_rivers_decisi
 | RIV-5 | "smoother downward flowing larger rivers from high starting lakes that merge into ponds/lakes and have streams split off" | Kind 2: large rivers | 2026-12-31 | chat 2026-12-31 |
 | RIV-6 | "sea level rivers should still flow between coasts and sea level lakes, but have much higher cost to cutting through higher terrain, a high priority to follow flat ground, and a higher chance to punch underground rivers through mountains/sharp increases in terrain than cut valleys through medium terrain" | Kind 3: sea level rivers. Changes CNT-23 (open gorge up to y 110, tunnel above) | 2026-12-31 | chat 2026-12-31 |
 | RIV-7 | "investigate other mods that add these features, investigate the content and changes they make and rules they apply, integration w/ existing world gen" | Section 4 | 2026-12-31 | chat 2026-12-31 |
+| RIV-8 | "Mix" (answer to RIV-D1) | Most rivers cross the plains at ground level and fall to the sea near the coast. A few main rivers per continent stay at sea level from coast to coast, in a wide gentle valley or a tunnel | 2026-12-31 | AskUserQuestion 2026-12-31 |
+| RIV-9 | "mountain lakes create flowing rivers, which will connect with the sea level rivers/lakes when possible" | Section 5 | 2026-12-31 | AskUserQuestion 2026-12-31 |
+| RIV-10 | "flowing streams are created from mountain ponds or by splitting off above sea level rivers (flowing or still). flowing streams can flow into or out of other flowing streams and into ponds/lakes/flowing_still_rivers/sea level rivers" | Section 5 | 2026-12-31 | AskUserQuestion 2026-12-31 |
+| RIV-11 | "streams can have 2+ arms that split off and rejoin later, and some may continue on without rejoining" | Section 5 | 2026-12-31 | AskUserQuestion 2026-12-31 |
+| RIV-12 | "'springs' or small water sources in high places that wouldnt support a pond, coming from a rocky mount/crack with magma bubble columns buried under it should be investigated and added later" | Later, a row of its own: `biomes #38` | 2026-12-31 | AskUserQuestion 2026-12-31 |
+| RIV-13 | "underground rivers should have a low cost to splitting off and following mountain ranges, or to create a short split off through steep terrain on a coast to connect to an ocean" | Section 5 | 2026-12-31 | AskUserQuestion 2026-12-31 |
+| RIV-14 | "use the line look, do light coloring based on the steepness of the terrain . use a 4x4k view" | Section 1; replaces the 1,000 x 1,000 view of RIV-1 (answers RIV-D7) | 2026-12-31 | chat 2026-12-31 |
+| RIV-15 | "when flowing, rivers will prefer to run north to south" | Section 5: a lower cost toward the south, for rivers and streams above sea level | 2026-12-31 | chat 2026-12-31 |
 
 ## 1. The evaluation area
 
-Seed 34, x -2,700 to -1,700, z -3,500 to -2,500, in the temperate band. Chosen by measuring every 1,000 x 1,000 window of seeds 34 to 36. It holds a range up to
-y 218, a cliff-edged basin at y 80 behind it, forest (41 %), plains (20 %), swamp, the shore of a large lake, and one planned river. 39 % of it lies above y 130 and
-41 % below 90. The larger frame (x -4,000 to 0, z -5,400 to -1,400) adds the coasts, which river rules need.
+Seed 34, x -4,000 to 0, z -5,400 to -1,400, in the temperate band. It holds a curved range up to y 236, the basin at y 80 behind it, plains, forest, swamp, a large and three small lakes,
+flat and steep coasts. Found by measuring every 1,000 x 1,000 window of seeds 34 to 36; the best one lies in its middle (x -2,700 to -1,700, z -3,500 to -2,500).
 
 ![Evaluation area](seed_preview/topo_34_eval.png)
 
-[Three looks to choose from](seed_preview/topo_34_looks.png): `height` (colors by height), `cover` (forest, plains, swamp, rock), `lines` (height lines every 5 blocks).
+Look: `lines`, height lines with light colors by steepness, from white (flat) over green and yellow to red (steeper than 1 in 1). `height` and `cover` (forest, plains, swamp, rock) stay as options.
 
 `tools/topo_map.py` draws them (`--help`). Every value of the look is in [topo_style.json](seed_preview/topo_style.json); `--set contour=5 shade=0.3` tries one without
 editing. Rivers, lakes, ponds and ranges are the overlays of `tools/world_map.py`, unchanged.
@@ -35,8 +42,6 @@ The ground is the rough one: the pack's own noises, one value per 4 blocks. Tree
 ## 2. Rivers today and in the current design
 
 ![Rivers around the evaluation area](seed_preview/topo_34_rivers.png)
-
-[The same for the evaluation area alone](seed_preview/topo_34_rivers_eval.png).
 
 - **Left, rivers by noise:** the vanilla rule as the pack generates it today, on the pack's ground with its beds. The land shape is the planned one of seed 34, not
   that of a world made today. Purple: where plain Minecraft's noise would put rivers for the same seed; Tectonic doubles its wave length.
@@ -90,13 +95,25 @@ Read in source on 2026-12-31; all rules, constants and links: [river_mods.md](br
 - **Why not all of it:** 64,000 lines, much of them for joining 1,024-block tiles it plans one by one. The clustered world is planned as a whole, so it has no such borders, and
   the preview has to follow the same rules as the game.
 
+## 5. The water network (draft of the rules)
+
+| Kind | Starts | Runs | Ends | Splits |
+|---|---|---|---|---|
+| Sea level river | Coast or sea level lake | Low, flat ground first; wide valley or tunnel, high price for cutting medium ground (RIV-6, RIV-8) | Coast or sea level lake | |
+| Underground river | Leaves a sea level river, at a low price | Along a mountain range, or short and straight through a steep coast (RIV-13) | Sea, or another river | |
+| Large river | Mountain lake (RIV-9) | Downhill, southward if it can (RIV-15); level across the plains at about y 82 | Sea level river or lake if one can be reached, otherwise the sea, a lake or a pond | Streams leave it |
+| Stream | Mountain pond, or a river above sea level (RIV-10) | Downhill, southward if it can | Any other water | Two or more arms; some come back, some go on (RIV-11) |
+| Spring | Rock on high ground | | | Later: RIV-12 |
+
+Water never runs uphill: every arm that leaves a river has to end at the same height or lower. Strengths and numbers come from the trial.
+
 ## Order
 
 | Step | What | Who | Built | Run state | Blocker |
 |---|---|---|---|---|---|
 | 1 | Topographic map tool, evaluation area, rivers today and planned | agent | 2026-12-31 | n/a | |
 | 2 | River mods: rules, licenses, what can be used | agent | 2026-12-31 | n/a | |
-| 3 | First questions; the look of the map | owner | no | n/a | RIV-D1 to RIV-D4 |
+| 3 | First questions; the look of the map | owner | in part | n/a | RIV-D2, RIV-D3 |
 | 4 | Trial of the three kinds in the preview, on the evaluation area, then seeds 34 to 36 | agent | no | n/a | step 3 |
 | 5 | The generator in Creative Worldgen | agent | no | not run | step 4; `biomes #34` |
 
@@ -104,3 +121,4 @@ Read in source on 2026-12-31; all rules, constants and links: [river_mods.md](br
 
 - 2026-12-31: plan made. Evaluation area, `tools/topo_map.py`, `noise_rivers.py`, four pictures, measurements of section 3.
 - 2026-12-31: river mods read (section 4, [river_mods.md](briefs/river_mods.md)); questions RIV-D1 to RIV-D7.
+- 2026-12-31: RIV-8 to RIV-15 recorded; maps redrawn at 4,000 x 4,000 with colors by steepness; mod behavior side by side (river_mods.md 2a); draft of the network rules (section 5).

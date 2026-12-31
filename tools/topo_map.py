@@ -3,10 +3,9 @@
 """
 Topographic map of one section of a clustered world, for the river work (feature_writeup/plan_rivers.md).
 
-  python3 tools/topo_map.py 34 --at -2200 -3000 --size 1000                      the evaluation area, bare ground
-  python3 tools/topo_map.py 34 --at -2200 -3000 --size 1000 --water routes       with the planned routes and ranges
-  python3 tools/topo_map.py 34 --at -2000 -3400 --size 4000 --step 5 --water noise routes --mark -2200 -3000 1000      side by side
-  python3 tools/topo_map.py 34 --at -2200 -3000 --look height cover lines        the same place in several looks
+  python3 tools/topo_map.py 34 --at -2000 -3400                      the evaluation area (4,000 x 4,000), bare ground
+  python3 tools/topo_map.py 34 --at -2000 -3400 --water noise routes     rivers today and planned, with the ranges, side by side
+  python3 tools/topo_map.py 34 --at -2200 -3000 --size 1000 --step 4 --look height cover lines        a small part in several looks
 
 --water: none (lakes only) | noise (where the ridge noise puts rivers: today's pack, its ground with the beds, and the line of
 plain Minecraft's noise) | routes (the design of plan_continents.md section 7). Ranges are drawn with both.
@@ -81,6 +80,8 @@ def panel(w, water, o, box, step, mark):
 	land = np.asarray(sea_land, np.float32); wet = np.zeros_like(land)
 	if N: low = np.clip((62.5 - y) * 1.5 + .5, 0, 1) * (land > .5); wet = low * (abs(N['ridge']) < .15); low = low - wet
 	if o['tint'] == 'height': B = o['bands']; X = [v for v, _ in B]; C = np.array([W.rgb(c) for _, c in B], np.float32); c = np.stack([np.interp(y, X, C[:, k]) for k in range(3)], -1)
+	elif o['tint'] == 'steep':                       # blocks up per block across
+		gy, gx = np.gradient(y, f.bpp); q = W.blur(np.hypot(gy, gx), 2); X = [v for v, _ in o['steep']]; C = np.array([W.rgb(k) for _, k in o['steep']], np.float32); c = np.stack([np.interp(q, X, C[:, k]) for k in range(3)], -1)
 	elif o['tint'] == 'cover':
 		names = list(o['cover']); K = np.array([names.index(W.kind_of(b)) if W.kind_of(b) in names else names.index('other') for b in w.short])[w.biome]; K = W.grow(K, ~w.sea, 12); c = np.zeros((f.h, f.w, 3), np.float32); t = np.zeros((f.h, f.w, 1), np.float32)
 		for k in np.unique(K): m = np.clip((f.fit(W.blur(K == k, 2)) - .5) * 6 + .5, .001, 1)[..., None]; c += m * np.array(W.rgb(o['cover'][names[k]]), np.float32); t += m
@@ -119,16 +120,19 @@ def panel(w, water, o, box, step, mark):
 	return im
 
 def legend(water, o):
-	L = [(f'Height every {o["contour"]} blocks, dark every {o["index"]}', W.rgb(o['contour_color']), 1), ('Cliff', W.rgb(o['cliff_color']), 2), ('Lake', W.LAKE, 0)]
-	if 'routes' in water: L += [('River, dashed underground', W.RIVER, 3), ('Pond at the end of a river', W.POND, 0)]
-	if 'noise' in water: L += [('River by noise, dashed tunnel', W.RIVER, 3), ("Line of plain Minecraft's noise", VANILLA, 4)]
+	L = [(f'Height every {o["contour"]} blocks, dark every {o["index"]}', W.rgb(o['contour_color']), 1), ('Lake', W.LAKE, 0)]
+	if o['cliff_strength']: L.append(('Cliff', W.rgb(o['cliff_color']), 2))
+	if o['tint'] == 'steep': L += [(t, W.rgb(o['steep'][k][1]), 0) for t, k in (('Flat', 0), ('1 up in 5', 2), ('2 in 5', 3), ('7 in 10', 4), ('Steeper than 1 in 1', 5))]
+	if set(water) - {'none'}: L.append(('River, dashed underground', W.RIVER, 3))
+	if 'routes' in water: L.append(('Pond at the end of a river', W.POND, 0))
+	if 'noise' in water: L += [("Line of plain Minecraft's noise", VANILLA, 4)]
 	if o['tint'] == 'cover': L += [({'land behind': 'beach', 'cold': 'cold land'}.get(k, k).capitalize(), W.rgb(c), 0) for k, c in o['cover'].items()]
 	return L + ([('Mountain range', W.MOUNTAIN, 3)] if set(water) - {'none'} else [])
 
 TITLES = {'none': 'Ground', 'noise': 'Rivers by noise (the vanilla rule, as the pack generates today)', 'routes': 'Current design: routes, lakes, ponds'}
 def main():
 	a = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter); A = a.add_argument
-	A('seed', type=int); A('--at', nargs=2, type=int, required=True, metavar=('X', 'Z')); A('--size', type=int, default=1000); A('--step', type=int, default=4, help='blocks; the noises change every 4'); A('--water', nargs='+', choices=tuple(TITLES), default=['none']); A('--look', nargs='+', default=['height']); A('--set', nargs='+', default=[]); A('--px', type=int, default=1400, help='pixels per panel'); A('--mark', nargs=3, type=int, metavar=('X', 'Z', 'SIZE')); A('--title'); A('--out')
+	A('seed', type=int); A('--at', nargs=2, type=int, required=True, metavar=('X', 'Z')); A('--size', type=int, default=4000); A('--step', type=int, default=5, help='blocks; the noises change every 4'); A('--water', nargs='+', choices=tuple(TITLES), default=['none']); A('--look', nargs='+', default=['lines']); A('--set', nargs='+', default=[]); A('--px', type=int, default=1400, help='pixels per panel'); A('--mark', nargs=3, type=int, metavar=('X', 'Z', 'SIZE')); A('--title'); A('--out')
 	q = a.parse_args(); W.CACHE.mkdir(exist_ok=True); h = q.size / 2; box = (q.at[0] - h, q.at[1] - h, q.at[0] + h, q.at[1] + h); f = W.Frame(box, q.size / q.px); w = W.World(q.seed, f, q.step); P = []
 	for k in q.look:
 		o = look(k, q.set)

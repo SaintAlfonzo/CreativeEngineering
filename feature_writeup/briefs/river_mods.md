@@ -43,6 +43,37 @@ Flat temperate land at y 78 to 90 with the sea at 63 needs water that stands 12 
 
 Of the mods read in source, only Streams 0.4.9 has a partial-height surface. The current ones use whole-block steps, and hide them with falls, rapids and a flowing texture.
 
+## 2a. Behavior side by side
+
+Added 2026-12-31 for the choice of water drops and base. Dynamic Waters: its code and the comments in its `Config.java` [src]. Streams Reflowing: its page, changelogs and guides [doc].
+
+**How water goes down**
+
+| Mod | Gentle slope | Steep slope | Cliff | Current |
+|---|---|---|---|---|
+| Dynamic Waters, lowland | Level runs of 96 blocks or more, then one drop | Rapids for 45 % of the drops up to 12: one block down every 6 to 10 | One waterfall, now and then at the head of a canyon of 60 to 220 blocks | Faster in the middle, outside of bends and narrows; pushes players, boats, items; turns Create water wheels |
+| Dynamic Waters, mountain | Level pools | Pool, fall, pool: a fall every 20 to 40 blocks (settings: only at cliffs, to every few blocks) | From 20 blocks and a river over 8 wide: one fall up to 50, cut back into the mountain. Narrower: tiers of up to 12 | Faster where steeper |
+| Streams Reflowing | A planned height per column | Cascades: it lifts the vanilla rule that source blocks stop flowing water, so water runs over the steps | Falls with a pool under them from 10 blocks (from 6 on large rivers) | Yes; one toward the sea in vanilla rivers too |
+| Streams 0.4.9 (1.12) | A true slope: own blocks, 7 heights per block | The same, steeper | Fall | In the block itself; real push |
+| Streams 1.0 | Level per chunk of 16 x 16 | Falls of 3 or more | The same | Stored in invisible air blocks above the water |
+| FreeTerraForged | Whole-block levels | Drops of up to 3 as a column of flowing water | Fall | Not found |
+| TerraFirmaCraft | Sea level only | None | None | 16 directions |
+
+**Where water starts, joins, splits and ends**
+
+| | Dynamic Waters | Streams Reflowing | Streams 0.4.9 | Streams 1.0 |
+|---|---|---|---|---|
+| Starts | Where enough rain gathers; a lake at the head of some lowland rivers; rivers run through mountain lakes | Headwater springs above the sea, lakes at any height | At the shore, grown uphill to several sources | Two springs per 128 x 128 basin |
+| Joins | Yes, a tree | Yes | Yes | Yes, into one main river |
+| Splits and comes back | Lowland: 2 or 3 arms around islands, braided gravel beds. Mountain: islands on wide level stretches | Braids over sand | No | No |
+| Splits and goes elsewhere | Only the arms of a delta | Not mentioned | No | No |
+| Ends | Sea, lowland river, or a lake without outlet | River, sea, swamp; with an addon a dead end sinks and comes out lower as a spring | Sea level water | Main river at sea level |
+| Underground | Off by default: mountain streams dive into slopes, lowland rivers tunnel through hills | Needs the addon Caves Reflowing (its own page was not found) | Tunnels with 8 blocks of room | Tunnels, 16 and 8 high |
+| Favors a direction | No | No | No | Main rivers always east to west |
+
+Nobody has: streams that leave a river for another one, underground rivers that follow a mountain range, or springs with magma and bubble columns. Tectonic's underground rivers follow
+its ridge noise, which is not where the ranges of the clustered world are.
+
 ## 3. Dynamic Waters 15.1.0
 
 Code paths are at commit `ce4263b`, under `src/main/java/com/AdamNew/dynamicwaters/`:

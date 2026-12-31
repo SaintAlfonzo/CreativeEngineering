@@ -13,5 +13,8 @@
 		"from": "height", "tint": "cover", "shade": 0.5,
 		"cover": {"forest": "#bcd6a4", "plains": "#eef0cf", "swamp": "#c0d4c4", "mountain": "#dcd8d0", "flower": "#ecd9e2", "cold": "#dfe9ea", "land behind": "#f0e6c4", "other": "#e8e4d2"}
 	},
-	"lines": {"from": "height", "tint": "none", "shade": 0.22, "contour": 5, "index": 25, "cliff_strength": 0.35}
+	"lines": {
+		"from": "height", "tint": "steep", "shade": 0.18, "contour": 10, "index": 50, "contour_width": 0.8, "index_width": 1.6, "contour_strength": 0.45, "index_strength": 0.8, "cliff_strength": 0.0,
+		"steep": [[0.0, "#fbfaf3"], [0.08, "#f3f4e2"], [0.2, "#e6eecb"], [0.4, "#f6ecb8"], [0.7, "#f6d3a0"], [1.1, "#ecb093"], [1.7, "#d594a0"]]
+	}
 }
