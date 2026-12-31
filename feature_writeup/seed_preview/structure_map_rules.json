@@ -12,6 +12,14 @@
 	"frequency": {},
 	"same_kind_gap": {"ruins": 400, "remote": 500, "boats": 900, "pillager_settlements": 500, "surface_dungeons": 500},
 	"depth": {"minecraft:monument": [400, 9999], "philipsruins:ocean_fortress": [400, 9999]},
+	"metas": {
+		"border_chunks": 16,
+		"town": {"chunks": 29, "least_km2": 1.0, "km2_each": 3.0, "most_per_area": 2, "cover": 0.7, "apart": 500},
+		"fortified": {"chunks": 15, "least_km2": 0.5, "km2_each": 6.0, "most_per_area": 1, "cover": 0.7, "apart": 300},
+		"siege": {"chunks": 15, "reach": 80, "remote": 3, "from_settled": 500, "cover_settled": 0.5, "cover_remote": 0.75, "apart": 1200},
+		"fort": {"bastilles": 1, "forts": 2, "rise": 14, "cover": 0.9, "apart": 1200},
+		"castle": {"island_km2": [0.004, 0.12], "cover": 0.5}
+	},
 	"regions": {
 		"wild_biomes": ["jagged_peaks", "frozen_peaks", "stony_peaks", "stony_spires", "windswept_spires", "haze_mountain", "glacial_chasm", "frozen_cliffs", "snowy_slopes", "ice_spikes", "volcanic_peaks", "volcanic_crater", "scarlet_mountains", "emerald_peaks", "basalt_cliffs", "skylands_spring", "skylands_summer", "skylands_autumn", "skylands_winter", "dark_forest", "warped_mesa", "jungle_mountains", "desert_canyon", "bryce_canyon", "amethyst_canyon", "desert_spires", "caldera", "white_cliffs", "granite_cliffs", "rocky_mountains", "painted_mountains", "snowy_badlands", "rocky_jungle", "yellowstone", "swamp", "orchid_swamp", "mangrove_swamp", "ice_marsh", "gravel_desert", "amethyst_rainforest", "moonlight_grove", "moonlight_valley", "lavender_forest", "lavender_valley", "sakura_grove", "sakura_valley", "mushroom_fields", "mirage_isles"],
 		"wild_bands": [0],

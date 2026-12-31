@@ -3,7 +3,9 @@
 """
 Structure placement maps on the clustered worlds, without the game (feature_writeup/plan_structure_placement.md).
 
-  python3 tools/structure_map.py regions 34 35 36     wilderness in gray and settled areas outlined, on the map of world_map.py;
+  python3 tools/structure_map.py regions 34 35 36     wilderness, settled and founding areas and the largest settlement metas, on the map of world_map.py;
+                                                      one part of one world closer: regions 35 --at X Z --size BLOCKS
+  python3 tools/structure_map.py footprints           real sizes of settlements, forts and camps -> structure_footprints.csv
                                                       --trial: with the larger mushroom islands; nothing placed yet
   python3 tools/structure_map.py outline 34 35 village_plains '!settlements'
                                                       small map, made on request: lines (no fill) around the biomes of each
@@ -542,36 +544,91 @@ def topo_sheet(panels, title, sub, out, bpp, legend):
 	for k, ((head, note, _, _), (p, _)) in enumerate(zip(panels, P)): x = m + k * (w0 + m); D.text((x, y2), head, font=font(F[2], True), fill=INK); D.text((x, y2 + F[2] + 5), note, font=font(F[1]), fill=GRAY); im.paste(p, (x, top)); D.rectangle((x - 1, top - 1, x + w0, top + h0), outline='#808080')
 	Path(out).parent.mkdir(exist_ok=True); im.quantize(255 if big else 64, dither=0).save(out, optimize=True); print(Path(out).relative_to(ROOT), im.size, f'{Path(out).stat().st_size // 1024} KB')
 
+META_KINDS = dict(town=('Town with villages: town and 1 to 3 villages', (255, 255, 255)), fortified=('Fortified town with ruins or camps', (255, 236, 90)), siege=('Village under siege', (255, 70, 60)), fort=('Fort, its own footprint', (30, 30, 34)), castle=('Castle, its own footprint', (255, 150, 235)))
+def metas(w, z_, K):
+	"""Starts of the largest settlement metas (CNT-132), largest first: towns with villages in the widest open spot of the biggest settled areas,
+	fortified towns with ruins or camps, villages under siege (most of them remote), then castles and forts where their footprint fits.
+	[(kind, meta, anchor, x, z of the start chunk's middle, chunks of the largest box, area number, share of the box on fit land, note)]"""
+	R = RULES['metas']; num = z_['num']; wild = z_['wild']; land = ~w.sea; band = np.minimum(w.zone, 4); y = np.where(w.sea, 62, w.y).astype(np.float32); rise = spread(y, 2, np.maximum) - spread(y, 2, np.minimum); even = blur((rise <= 12).astype(float), 4); H, W_ = num.shape; km = (FINE / 1000) ** 2
+	half = lambda n: n * 8 // FINE; B = np.array(['minecraft:' + n for n in w.short]); ok_in = lambda i: np.isin(np.array(w.short), [b.split(':')[1] for b in K['pools'].get(i, ())])[w.biome]; out = []; block = np.zeros(num.shape, bool); area = {int(n): (num == n).sum() * km for n in np.unique(num[num > 0]) if z_['own'][num == n][0] == 0}
+	rim = np.zeros(num.shape, bool); m = R['border_chunks'] * 16 // FINE; rim[m:-m, m:-m] = True
+	def put(kind, meta, who, fits, score, n, need, apart, note=''):                  # the best cell of `fits`; False when its box has not enough fit land
+		nonlocal block
+		s = np.where(fits & rim & ~block, score, -1); p = np.unravel_index(int(s.argmax()), s.shape); h = half(n)
+		if s[p] < 0 or cover[p] < need: return False
+		i = who if isinstance(who, str) else next((a for a in who if ok_in(a)[p]), who[0]); x, z = [int((v * FINE + FINE // 2 - o) // 16 * 16 + 8) for v, o in ((p[1], HX), (p[0], HZ))]
+		out.append((kind, meta, i, x, z, n, int(num[p]), round(float(cover[p]), 2), note)); g = h + apart // FINE; block[max(p[0] - g, 0):p[0] + g + 1, max(p[1] - g, 0):p[1] + g + 1] = True; return True
+	towns = K['towns']; town_ok = np.logical_or.reduce([ok_in(i) for i in towns]); clear = far(num == 0, 14); big = sorted(area, key=lambda a: -area[a])
+	# 1. towns with villages, 2. fortified towns: area by area, the biggest first
+	for kind, meta in (('town', 'town_villages'), ('fortified', 'fortified_ruins or fortified_camps')):
+		q = R[kind]; h = half(q['chunks'])
+		for a in big:
+			if area[a] < q['least_km2'] or kind == 'fortified' and area[a] < R['town']['least_km2'] and any(o[6] == a for o in out): continue
+			cover = blur((num == a).astype(float), h); score = cover + .5 * np.minimum(clear / h, 1) + .25 * even
+			for _ in range(int(min(q['most_per_area'], 1 + area[a] // q['km2_each']))):
+				if put(kind, meta, towns, (num == a) & z_['found'] & town_ok, score, q['chunks'], q['cover'], q['apart']): continue
+				if kind == 'town' and area[a] >= 2 and not any(o[6] == a for o in out): put(kind, meta, 'none', (num == a) & z_['found'], score, q['chunks'], q['cover'], q['apart'], 'no town may stand on this land')      # shown, for the owner to decide (STP-40)
+				break
+	# 3. sieges: small villages, one in a settled area, the others in open country, each in another climate
+	q = R['siege']; small = K['small_villages']; weapon = np.logical_or.reduce([ok_in(i) for i in K['weapons']]); fit = np.logical_or.reduce([ok_in(i) for i in small]) & weapon; used = {o[6] for o in out}; h = half(q['chunks'])
+	cover = blur((num > 0).astype(float), h); put('siege', 'village_siege_ring or village_siege_camp', small, fit & z_['found'] & (z_['own'] == 0) & ~np.isin(num, list(used)), cover + .25 * even, q['chunks'], q['cover_settled'], q['apart'])
+	country = land & ~wild & (num == 0) & ~w.lake & (far(num > 0, q['from_settled'] // FINE + 1) * FINE >= q['from_settled']); r = np.zeros(num.shape, bool); r[((w.rivers[:, 0] + HZ) // FINE).astype(int).clip(0, H - 1), ((w.rivers[:, 1] + HX) // FINE).astype(int).clip(0, W_ - 1)] = True; water = blur((r | w.lake | w.sea).astype(float), 8)
+	cover = blur((land & ~wild & (num == 0) & ~w.lake).astype(float), h); seen = set(); n = 0
+	for b in sorted(range(5), key=lambda b: -(country & fit & (band == b)).sum()):
+		if n < q['remote'] and put('siege', 'village_siege_ring or village_siege_camp', small, country & fit & (band == b), cover + .4 * even + .5 * np.minimum(water, .4), q['chunks'], q['cover_remote'], q['apart'], 'remote'): n += 1
+	# 4. forts and the castle: only as much ground as they cover
+	q = R['fort']; level = land & ~wild & (num == 0) & ~w.lake & (rise <= q['rise'])
+	for who, chunks, count in [(['takesapillage:bastille'], 8, q['bastilles'])] + [(K['forts'], 4, q['forts'])]:
+		cover = blur(level.astype(float), half(chunks))
+		for _ in range(count):
+			left = [f for f in who if f not in {o[2] for o in out}]
+			if not left or not put('fort', 'pillager_stronghold_siege', left, country & np.logical_or.reduce([ok_in(i) for i in left]), cover + .4 * even + .3 * np.minimum(water, .4), chunks, q['cover'], q['apart'], 'remote'): break
+	q = R['castle']; L, A = pieces(land); A = A * km; isle = land & (A >= q['island_km2'][0]) & (A <= q['island_km2'][1]) & (band == 2) & (z_['kind'] == 0); cover = blur(land.astype(float), half(4)); full = np.clip(45 * 42 / 1e6 / np.maximum(A, 1e-6), 0, 1)      # fullest island first, then its high ground
+	put('castle', 'red_roof_castle', 'eugene:red_roof_castle', isle & ok_in('eugene:red_roof_castle'), full + .6 * cover + .004 * (y - 62), 4, q['cover'], 0, 'small island'); return out
+
 def region_panel(q):                             # one seed on the base map of tools/world_map.py: gray over the wilderness under the height lines, settled outline on top
 	import world_map as M
-	no, o = q; f = M.Frame((-HX, -HZ, HX, HZ), o['bpp']); w = M.World(no, f, None, o['trial']); wild, town, cell = M.regions(no, o['trial']); z_ = dict(np.load(M.CACHE / f"regions_{no}{'t' * o['trial']}.npz")); c = np.asarray(M.layer(w, 'base', o)[0], np.float32)[..., :3]
+	no, o, K = q; f = M.Frame(o['box'], o['bpp']); w = M.World(no, f, None, o['trial']); wild, town, cell = M.regions(no, o['trial']); z_ = dict(np.load(M.CACHE / f"regions_{no}{'t' * o['trial']}.npz")); c = np.asarray(M.layer(w, 'base', o)[0], np.float32)[..., :3]
 	for n in [n for n in M.OVER if n not in ('settled', 'peaks')] + ['settled', 'peaks']:
-		if n == 'settled':                           # light: settled, strong: founding, both in the color of the type
-			k = (w.land() * .38)[..., None]; c = c * (1 - k) + np.array((236, 236, 232), np.float32) * k      # pale land, so that the types stand out
+		if n == 'settled':                           # pale: settled, full: founding, both in the color of the type
 			line = lambda a: np.abs(a - .5) / np.maximum(np.hypot(*np.gradient(a)), 1e-5)
 			for kind, color in enumerate(TYPES.values(), 1):
 				if not (area := z_['kind'] == kind).any(): continue
 				a = f.fit(blur(area.astype(float), 1), cell); b = f.fit(blur((area & z_['found']).astype(float), 1), cell); color = np.array(color, np.float32); d = line(a); near = (a > .03) & (a < .97)
-				k = (np.clip((a - .5) * 4 + .5, 0, 1) * .55)[..., None]; c = c * (1 - k) + color * k; k = (np.clip((b - .5) * 4 + .5, 0, 1) * .9)[..., None]; c = c * (1 - k) + color * .82 * k
+				k = (np.clip((a - .5) * 4 + .5, 0, 1) * .78)[..., None]; c = c * (1 - k) + (color * .34 + 255 * .66) * k; k = (np.clip((b - .5) * 4 + .5, 0, 1) * .8)[..., None]; c = c * (1 - k) + color * k
 				k = (np.clip(.7 * w.unit + .5 - line(b), 0, 1) * ((b > .03) & (b < .97)) * .8)[..., None]; c = c * (1 - k) + color * .45 * k
-				for wide, dye in ((2.4, np.array((24, 24, 28), np.float32)), (1.2, np.array((255, 255, 255), np.float32))): k = (np.clip(wide * w.unit + .5 - d, 0, 1) * near)[..., None]; c = c * (1 - k) + dye * k
+				for wide, dye in ((2.4, np.array((24, 24, 28), np.float32)), (1.2, color)): k = (np.clip(wide * w.unit + .5 - d, 0, 1) * near)[..., None]; c = c * (1 - k) + dye * k
 			continue
 		if n not in o['show']: continue
 		a = np.asarray(M.layer(w, n, o)[0], np.float32)
 		if n == 'relief':
 			c = c * (1 + (a[..., None] / 128 - 1) * o['relief']); m = np.clip((f.fit(blur(wild.astype(float), 1), FINE) - .5) * 4 + .5, 0, 1) * np.maximum(w.land(), f.fit((np.load(M.layers(no, o['trial']))['sky'] > 0).astype(float), FINE) > .5); m = m[..., None] * RULES['regions']['gray']; c = c * (1 - m) + np.array(GRAY_OVER, np.float32) * (.75 + .25 * a[..., None] / 128) * m
 		else: k = a[..., 3:] / 255; c = c * (1 - k) + a[..., :3] * k
+	S = metas(w, z_, K); im = Image.fromarray(np.clip(c, 0, 255).astype(np.uint8)); q = 3; im = im.resize((im.width * q, im.height * q), Image.LANCZOS); D = ImageDraw.Draw(im); u = w.unit * q; pt = lambda x, z: f.at([(z, x)], q)[0]; face = M.font(round(15 * u), True)
+	for no_, (kind, _, i, x, z, n, *_) in enumerate(S, 1):
+		dye = META_KINDS[kind][1]; edge = (20, 20, 24) if sum(dye) > 200 else (255, 255, 255)
+		for k, wd in ((n, 1.6),) + (((15, .8),) if kind == 'town' else ()):
+			b = [*pt(x - k * 8, z - k * 8), *pt(x + k * 8, z + k * 8)]
+			for grow, color in ((wd + 1.3, edge), (wd, dye)): e = grow * u / 2 + u * .4; D.rectangle([b[0] - e, b[1] - e, b[2] + e, b[3] + e], outline=color, width=max(1, round(grow * u))) if grow == wd else D.rectangle([b[0] - e - .2 * u, b[1] - e - .2 * u, b[2] + e + .2 * u, b[3] + e + .2 * u], outline=color, width=max(1, round(grow * u + .8 * u)))
+		a, b = pt(x, z); D.ellipse([a - 3.2 * u, b - 3.2 * u, a + 3.2 * u, b + 3.2 * u], fill=dye, outline=edge, width=round(u)); a, b = pt(x + n * 8, z - n * 8); D.text((a + 5 * u, b - 7 * u), str(no_) + ('?' if i == 'none' else ''), font=face, fill=(255, 255, 255), stroke_width=round(2 * u), stroke_fill=(20, 20, 24))
+	c = np.asarray(im.resize((im.width // q, im.height // q), Image.LANCZOS), np.float32)
 	l = ~w.sea; z = np.bincount(w.zone[l], minlength=5) / l.sum() * 100; q = (cell / 1000) ** 2; land = l.sum() * (FINE / 1000) ** 2; L, A = pieces(town); P = A.ravel()[np.unique(L, return_index=True)[1]][1:] * q
-	return (no, w.seed, np.clip(c, 0, 255).astype(np.uint8), {}, l.mean() * 100, z, None), (land, wild.sum() * (FINE / 1000) ** 2 / land * 100, town.sum() * q / land * 100, sorted(P[P > .1].round(1)))
+	return (no, w.seed, np.clip(c, 0, 255).astype(np.uint8), {}, l.mean() * 100, z, None), (land, wild.sum() * (FINE / 1000) ** 2 / land * 100, town.sum() * q / land * 100, sorted(P[P > .1].round(1)), S)
 
 GRAY_OVER = (158, 158, 160)
-def region_sheet(nos, trial):
+def region_sheet(nos, trial, box=(-HX, -HZ, HX, HZ), bpp=14):
 	sys.path.insert(0, str(ROOT / 'tools')); import world_map as M
-	M.CACHE.mkdir(exist_ok=True); o = dict(style='simple', show=set(M.USUAL) | {'contours', 'peaks', 'wilderness'}, void=[], keep=[], rebuild=[], hatch=[], step=None, relief=.8, split=None, trial=trial, bpp=14)
-	with Pool(min(3, len(nos))) as Q: R = Q.map(region_panel, [(n, o) for n in nos], chunksize=1)
-	legend = M.legend; M.legend = lambda o, found: [('Wilderness, outlined with a white edge inside', GRAY_OVER, 0) if v[0].startswith('Wilderness') else v for v in legend(o, found)] + [('Settled: ' + k.replace('_', ' '), v, 0) for k, v in TYPES.items()] + [('Strong color: founding area, where settlements may start', (70, 70, 74), 0)]
-	im = M.sheet([p for p, _ in R], o, 'Wilderness, settled and founding areas', (-HX, -HZ, HX, HZ)); f = SEED / f'structure_regions_{nos[0]}_{nos[-1]}.png'; im.point(lambda v: v & 252 if v < 252 else v).save(f, compress_level=6); print(f.relative_to(ROOT), im.size, f'{f.stat().st_size / 1e6:.1f} MB')
-	for n, (land, a, b, P) in zip(nos, [s for _, s in R]): print(f'seed {n}: land {land:.0f} km2, wilderness {a:.0f} %, settled {b:.0f} % in {len(P)} areas of {P[0]} to {P[-1]} km2')
+	M.CACHE.mkdir(exist_ok=True); o = dict(style='simple', show=set(M.USUAL) | {'contours', 'peaks', 'wilderness'}, void=[], keep=[], rebuild=[], hatch=[], step=None, relief=.8, split=None, trial=trial, bpp=bpp, box=box)
+	P = pack(); size = {r['structure']: int(r['reach']) for r in csv.DictReader(open(SEED / 'structure_footprints.csv'))}; T = P['tags']; V = [i for i in T['meta/villages'] if 'mushroom' not in i and 'swamp' not in i]
+	K = dict(pools=P['pools'], towns=sorted(i for i in T['meta/fortified_towns'] if 'castle' not in i), small_villages=sorted((i for i in V if size.get(i, 80) <= RULES['metas']['siege']['reach']), key=lambda i: size.get(i, 80)), weapons=sorted(T['meta/siege_weapons']), forts=sorted(i for i in T['meta/pillager_strongholds'] if 'bastille' not in i and 'mushroom' not in i))
+	with Pool(min(3, len(nos))) as Q: R = Q.map(region_panel, [(n, o, K) for n in nos], chunksize=1)
+	legend = M.legend; M.legend = lambda o, found: [('Wilderness, outlined with a white edge inside', GRAY_OVER, 0) if v[0].startswith('Wilderness') else v for v in legend(o, found)] + [('Settled: ' + k.replace('_', ' '), v, 0) for k, v in TYPES.items()] + [('Pale: settled area, full color: founding area', (70, 70, 74), 0)] + [(f"{a}, largest box {RULES['metas'][k].get('chunks', 0)} x {RULES['metas'][k].get('chunks', 0)} chunks".replace(', largest box 0 x 0 chunks', ''), c, 1) for k, (a, c) in META_KINDS.items()]
+	im = M.sheet([p for p, _ in R], o, 'Wilderness, settled and founding areas, largest settlements' if box == (-HX, -HZ, HX, HZ) else 'Settled areas, largest settlements', box); part = box != (-HX, -HZ, HX, HZ); f = SEED / (f'structure_metas_{nos[0]}.png' if part else f'structure_regions_{nos[0]}_{nos[-1]}.png'); im.point(lambda v: v & 252 if v < 252 else v).save(f, compress_level=6); print(f.relative_to(ROOT), im.size, f'{f.stat().st_size / 1e6:.1f} MB')
+	if part: return
+	rows = [(n, k, *r[:5], f'{r[5]} x {r[5]}', *r[6:]) for n, (*_, S) in zip(nos, [s for _, s in R]) for k, r in enumerate(S, 1)]
+	with open(SEED / 'structure_meta_points.csv', 'w', newline='') as g: o_ = csv.writer(g, lineterminator='\n'); o_.writerow('seed number kind meta anchor x z box_chunks settled_area share_of_box_fit note'.split()); o_.writerows(rows)
+	for r in rows: print(*r, sep=' | ')
+	for n, (land, a, b, P, _) in zip(nos, [s for _, s in R]): print(f'seed {n}: land {land:.0f} km2, wilderness {a:.0f} %, settled {b:.0f} % in {len(P)} areas of {P[0]} to {P[-1]} km2')
 
 def area_of(name, w, S):                         # the cells a name stands for
 	got = np.zeros(w['biome'].shape, bool)
@@ -602,6 +659,21 @@ def outline(nos, names):
 	label_ = [('Land outside ' + plain(n) if n[0] == '!' else n, c) for n, c in zip(names, LINES)]
 	topo_sheet(out, 'Outlines: ' + ', '.join(a for a, _ in label_), 'White edge = inner side of the line. By biome only: ground checks are not in it, patches under about 60 blocks are smoothed away.', SEED / 'on_request' / ('outline_' + '_'.join(''.join(k if k.isalnum() else '-' for k in n) for n in names)[:60] + '_' + '_'.join(map(str, nos)) + '.png'), 40, label_)
 
+def footprint(i):                                # size in blocks of a jigsaw structure, put together 16 times on flat ground
+	import random, structure_render as S
+	j = S.data('worldgen/structure', i)
+	if not j or 'start_pool' not in j: return None
+	L = []
+	try:
+		for s in range(16): b = np.array([q[2] for q in S.assemble(i, random.Random(s))]); c = (b[0, [0, 2]] + b[0, [3, 5]]) / 2; L.append((*sorted((b[:, 3].max() - b[:, 0].min(), b[:, 5].max() - b[:, 2].min()), reverse=True), max(abs(b[:, [0, 2]] - c).max(), abs(b[:, [3, 5]] - c).max()), len(b)))
+	except TypeError: return None                # vanilla's villages and outpost: their pools are code in 1.19.2, not files
+	a = np.array(L); return i, j.get('max_distance_from_center'), *np.median(a[:, :2], 0).astype(int), *a[:, :2].max(0).astype(int), int(a[:, 2].max()), int(np.median(a[:, 3]))
+def footprints():
+	sys.path.insert(0, str(ROOT / 'tools')); K = pack(); T = K['tags']; ids = {i for g in ('settlements', 'pillager_settlements') for i, _ in K['sets'][g]['mem'] if 'meta/' not in i} | {i for k in ('siege_weapons', 'friendly_camps', 'peaceful_towers') for i in T.get('meta/' + k, ())}; f = SEED / 'structure_footprints.csv'
+	with Pool(8) as Q: R = Q.map(footprint, sorted(ids), chunksize=1)
+	with open(f, 'w', newline='') as g: o = csv.writer(g, lineterminator='\n'); o.writerow('structure max_distance median_x median_z largest_x largest_z reach pieces'.split()); o.writerows(r for r in R if r)
+	print(f'{f.name}: {sum(r is not None for r in R)} measured; not measured: ' + ', '.join(i for i, r in zip(sorted(ids), R) if not r))
+
 def _both(q): w, K = q; return place(w, K, False), place(w, K, True)
 def load(nos):
 	with Pool(min(4, len(nos))) as Q: W = Q.map(world, nos)
@@ -611,12 +683,13 @@ def load(nos):
 	K['flat'] = flatten(M, K); settle_thin(M, K, K['today']); kept.write_text(json.dumps({k: K[k] for k in ('flat', 'thin', 'today')})); return W, K
 
 def main():
-	cmd, args = sys.argv[1], sys.argv[2:]; t = time.time(); nos = [int(a) for a in args if a.isdigit()] if cmd != 'salts' else [int(args[0])]
+	cmd, args = sys.argv[1], sys.argv[2:]; t = time.time(); nos = [int(a) for a in args[:args.index('--at') if '--at' in args else None] if a.isdigit()] if cmd != 'salts' else [int(args[0])]
 	if cmd == 'outline':
 		names = [a for a in args if not a.isdigit()]
 		if not nos or not 1 <= len(names) <= len(LINES): sys.exit(f'outline <seeds> <1 to {len(LINES)} names>')
 		outline(nos, names); print('%.1f s' % (time.time() - t)); return
-	if cmd == 'regions': region_sheet(nos, '--trial' in args); print('%.1f s' % (time.time() - t)); return
+	if cmd == 'footprints': footprints(); print('%.1f s' % (time.time() - t)); return
+	if cmd == 'regions': at_ = args.index('--at') if '--at' in args else None; nos = nos if at_ is None else nos[:1]; X, Z, N = (int(v) for v in (args[at_ + 1], args[at_ + 2], args[args.index('--size') + 1])) if at_ is not None else (0, 0, 0); region_sheet(nos, '--trial' in args, *(() if at_ is None else ((X - N // 2, Z - N // 2, X + N // 2, Z + N // 2), N / 1400))); print('%.1f s' % (time.time() - t)); return
 	W, K = load(nos)
 	if cmd == 'salts':
 		tries = int(args[1]) if len(args) > 1 else 40; w = W[0]; RULES['every_kind'] = False

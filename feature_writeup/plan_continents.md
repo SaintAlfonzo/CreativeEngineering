@@ -140,6 +140,8 @@ Rows: `biomes #34` to `#36`. Open decisions: [plan_continents_decisions.md](plan
 | CNT-129 | "regenerate the region map, designate temperate, desert, red desert, terracotta, dry, wet, cold, frozen, swamp, mushroom, settled region, founded region inherits type from settled" | Section 2.30, types | 2026-12-31 | chat 2026-12-31 |
 | CNT-130 | "build swamps as wilderness, widen the holes left by elivation obstacles, widen a hole around ponds and lakes" | Sections 2.28 (biome list) and 2.30 (holes) | 2026-12-31 | chat 2026-12-31 |
 | CNT-131 | "start drawing the 'founding' area, which is a tigher corridoor around rivers, surrounding lakes and ponds, and spreading accross the length of coasts. this should look weblike, and will be the places a settlement or meta structure can attempt to start placing" | Section 2.30, founding area (the start area of STP-38) | 2026-12-31 | chat 2026-12-31 |
+| CNT-132 | "settlement meta structures should place first. place largest/most complex first, most of them should pick the widest open spot in the biggest settled area (most settlements with subsettlements are here, seiged settlements are smaller (and more frequently remote) and settlements using the castles and forts without sub settlements try to fit a spot that will cover their footprint which is more predictable), place the anchor and build it out first. i know there is a limit to how large a streuture can be chunk wise, id like you to find the points for the largest possible metastructures and mark a max chunk size box around them" | Section 2.31. Lifts STP-19 for this step | 2026-12-31 | chat 2026-12-31 |
+| CNT-133 | "undo the region map paleness and make the settled color pale instead" | Region map: land in full color, settled areas pale, founding areas in the full color of their type | 2026-12-31 | chat 2026-12-31 |
 
 ## 1. What makes the continents
 
@@ -971,6 +973,27 @@ Settled land in all, swamp and mushroom villages included: 9, 9 and 7 % of the l
 
 **Founding area** (`founding()`): where a settlement or a meta structure may start. It lies inside the settled area and has its type. It is the land within 100 blocks of a river, 140 blocks of the hole around a lake or pond, and 180 blocks of the coast. It keeps 40 blocks off the edge of the settled area, except at the water. Where that gives less than 18 % of an area, its strips get wider, up to three times. Swamp and mushroom areas below 18 % use their middle instead, and so does any other area that stays below about 5 %. It covers 28, 26 and 27 % of the settled land.
 
+### 2.31 The largest settlements (CNT-132)
+
+![Settled areas and largest settlements in the south of seed 35](seed_preview/structure_metas_35.png)
+
+`metas()` in `tools/structure_map.py`, values in [structure_map_rules.json](seed_preview/structure_map_rules.json), `metas`. On the maps only: the game still uses its random grid. All points: [structure_meta_points.csv](seed_preview/structure_meta_points.csv). Measured sizes of settlements, forts and camps, 16 tries each: [structure_footprints.csv](seed_preview/structure_footprints.csv) (`structure_map.py footprints`; the five vanilla villages and the vanilla outpost cannot be measured without the game).
+
+**Size limit.** A chunk looks 8 chunks around itself for structures that reach into it. A meta structure therefore keeps its parts within 7 chunks of its start chunk: 15 x 15 chunks, 240 blocks. The villages of a town with villages are structures of their own, 4 to 6 chunks from the town and up to 8 chunks in reach: 29 x 29 chunks, 464 blocks in all. The boxes are these limits, not the usual size: a fortified village is about 124 x 101 blocks.
+
+| Order | Settlement | Box in chunks | Where | Seeds 34, 35, 36 |
+|---:|---|---|---|---:|
+| 1 | Town with 1 to 3 villages | 29 x 29 | Settled areas of 1 km2 or more, biggest first, one per 3 km2 and at most 2 each | 8, 4, 5 |
+| 2 | Fortified town with ruins or camps | 15 x 15 | Settled areas of 0.5 km2 or more, one each, beside a town only where its box fits | 7, 9, 5 |
+| 3 | Village under siege | 15 x 15 | One in a settled area, three remote, each in another climate; only villages that reach 80 blocks or less | 4, 4, 4 |
+| 4 | Fort: one bastille (99 x 99 blocks), two of Towns & Towers (up to 44 x 35) | 8 x 8, 4 x 4 | Remote, on level ground under the whole footprint | 3, 3, 3 |
+| 5 | Castle (45 x 42 blocks) | 4 x 4 | Small temperate island (STP-69), the fuller the better, on high ground | 1, 1, 1 |
+
+- **Spot:** the start lies in the founding area, on land where the anchor may stand by its biomes. The score counts the share of the box on the settled area, the distance to the nearest edge or hole, and flat ground. At least 70 % of the box has to fit; the towns reach 91 % or more, the fortified towns 88 % or more.
+- **Remote** is open country outside the wilderness and 500 blocks or more from settled land.
+- **No fit:** two large dry areas, seed 34 at -4264, 8408 and seed 35 at -1336, 10824, where no fortified town may stand on the widest spots. They are marked with a question mark on the map (CNT-D39).
+- Villages with watchtowers, plain villages and all other structures come after these.
+
 ## 3. Changing it
 
 In Creative Worldgen, as one step between Minecraft's continent function and Tectonic's curve, so that all users of the number (Tectonic, Terralith's arches and
@@ -1168,3 +1191,4 @@ Land and sea of an 80,000 x 80,000 map take 0.15 seconds outside the game, so st
 - 2026-12-31: CNT-126: wilderness over whole mountain ranges, steep land and steep coasts, land above the snow line and basalt, with flat patches left open (2.28). No open questions.
 - 2026-12-31: CNT-127, CNT-128: settled areas from river junctions, lakes and coasts, in three sizes by climate band, with holes (2.30); lakes wilderness up to the shore, flat frozen land open (2.28). No open questions.
 - 2026-12-31: CNT-129 to CNT-131: swamps wilderness, wider holes, ten types of settled areas, founding area along rivers, lakes, ponds and coasts (2.28, 2.30). No open questions.
+- 2026-12-31: CNT-132, CNT-133: starts of the largest settlements with their size limits, measured footprints (2.31); region map in full color, settled areas pale. Open: CNT-D39.

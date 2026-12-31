@@ -228,7 +228,7 @@ def regions(no, trial):                                 # wilderness and settled
 		if str(z['key']) == key: return z['wild'], z['town'], int(z['cell'])
 	sys.path.insert(0, str(ROOT / 'tools')); import structure_map as M
 	with tempfile.TemporaryDirectory() as d: (Path(d) / 'structures_src').mkdir(); (Path(d) / 'structures_src/layers').symlink_to(layers(no, trial).parent); M.SEED = Path(d); W = M.world(no)
-	np.savez_compressed(f, key=key, wild=W['fine_wild'], town=W['fine_town'] > 0, own=W['fine_own'], found=W['found'], kind=np.array([0] + [list(M.TYPES).index(W['type'][n]) + 1 if n in W['type'] else 0 for n in range(1, W['fine_town'].max() + 1)], np.uint8)[W['fine_town']], cell=CELL); return W['fine_wild'], W['fine_town'] > 0, CELL
+	np.savez_compressed(f, key=key, wild=W['fine_wild'], town=W['fine_town'] > 0, own=W['fine_own'], num=W['fine_town'], found=W['found'], kind=np.array([0] + [list(M.TYPES).index(W['type'][n]) + 1 if n in W['type'] else 0 for n in range(1, W['fine_town'].max() + 1)], np.uint8)[W['fine_town']], cell=CELL); return W['fine_wild'], W['fine_town'] > 0, CELL
 
 def outline(w, m, cell, color):                  # line around an area, white on its inner side
 	a = w.f.fit(blur(m, 1), cell); near = (a > .03) & (a < .97); u = w.unit; gy, gx = np.gradient(a); d = (a - .5) / np.maximum(np.hypot(gy, gx), 1e-5); return ink([(np.clip(1.6 * u + .5 - abs(d - 2.2 * u), 0, 1) * near * .9, (255, 255, 255)), (np.clip(1.15 * u + .5 - abs(d), 0, 1) * near, color)], w.f)
@@ -310,7 +310,7 @@ def sheet(P, o, title, box):
 		if x + tw > W - g and rows[-1]: rows.append([]); x = g
 		rows[-1].append((x, t, c, k)); x += tw
 	y0 = round(104 * u); top = round(y0 + len(rows) * 32 * u + 66 * u); out = Image.new('RGB', (W, top + ph + round(44 * u)), (252, 252, 250)); d = ImageDraw.Draw(out); d.text((g, 16 * u), title, font=T(36, True), fill=INK)
-	x0, z0, x1, z1 = box; d.text((g, 64 * u), ('North at the top. ' if box != (-HX, -HZ, HX, HZ) else f'Border {2 * HX:,} x {2 * HZ:,} blocks, north at the top. ') + f'One pixel is {o["bpp"]:g} blocks' + (f', heights worked out every {o["step"]} blocks.' if o['step'] else '.'), font=T(19), fill=INK2)
+	x0, z0, x1, z1 = box; d.text((g, 64 * u), ('North at the top. ' if box != (-HX, -HZ, HX, HZ) else f'Border {2 * HX:,} x {2 * HZ:,} blocks, north at the top. ') + f'One pixel is {o["bpp"]:.3g} blocks' + (f', heights worked out every {o["step"]} blocks.' if o['step'] else '.'), font=T(19), fill=INK2)
 	for r, row in enumerate(rows):
 		for x, t, c, k in row:
 			y = y0 + r * 32 * u
