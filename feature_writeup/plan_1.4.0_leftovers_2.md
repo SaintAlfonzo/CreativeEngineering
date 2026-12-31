@@ -57,11 +57,11 @@ All 2026-12-30, owner, in the coordinator session (AskUserQuestion).
 | 1 Data and scripts | Six flavors off (M24, M27, AD4), seven icons installed (`food/seasoning #20`, M28); `cooking-recipes #4` (M2, M3, M31; agent default AD2), `soups-salads-and-sandwiches #1`, `jei-ordering #18`, mushroom rates on `wild-crops #27` (M10), book recipe on `tooltips #29` (M5), `canning #30` (M6) | agent | no | not run | none |
 | 2 Java | `temperature #191` (M7), effect lines on `hostile-delight #10` (M1), `effects #26` (M20), `storage-and-item-loss #23` quivers, then the Immersive Engineering items (design first) | agent | no | not run | none |
 | 3 Distant view | `creative-compat-publish #68` (M8). `creative-compat-publish #69` (M9): first find out whether the installed Distant Horizons can send server terrain to clients, then build; record pregen time and disk size | agent | no | not run | none |
-| 4 Tips | `tooltips #45` (M11): notes at the top of and inside [loading_tips.md](investigations_1.4.0/loading_tips.md), side-by-side view (item tips joined onto loading tips, several per loading tip where they match), book generated again; show the owner a shot of the view before writing tests | agent | yes, Creative Compat installed | not run | the owner looks at the shot, then tests are written |
+| 4 Tips | `tooltips #45` (M11): notes at the top of and inside [loading_tips.md](investigations_1.4.0/loading_tips.md), side-by-side view (item tips joined onto loading tips, several per loading tip where they match), book generated again; show the owner a shot of the view before writing tests | agent | yes, Creative Compat installed | not run | pinned: the look and tests go with the tooltip finishing work (`loading-screen-tips #1`, 1.4.0+, low) |
 | 5 Small fixes | `blocks/flower-pots #10`, `items/storage-and-item-loss #5` | agent / owner | no | not run | none |
 | 6 Investigation | `performance-and-server #66` | agent | no | not run | none |
 | 6b Build the textures (M19, M21, M23, M27 to M29, M32, M33) | Build and install `creativeDelight` (seasoning icons: `food/seasoning #20`, `seasoning #41`), `creativeBrewing` (`texture-tooling #15`) and `creativeEquipment` (echo tools: `textures/tools #2`) and `creativeAtmosphere` (glass: M30), `solRaspberryPie` (diet log: M33) and `creativeDelight` with its End's Delight member (shulker recolors: M32); may go with the builds of steps 1 and 2 | agent | no | not run | none |
-| 7 Testing | `generators-and-tests #89`: tests of steps 1 to 6b and the faulted and skipped rows `CQ-FF-04`, `SQ-PTH-31`, `CQ-FTW-01`, `FBB-36`, `CQ-CMP-98`, `SQ-TP-17` (rewrite, two clients) | agent | no | not run | steps 1 to 6 |
+| 7 Testing | `generators-and-tests #89`: tests of steps 1 to 6b (not 4, pinned) and the faulted and skipped rows `CQ-FF-04`, `SQ-PTH-31`, `CQ-FTW-01`, `FBB-36`, `CQ-CMP-98`, `SQ-TP-17` (rewrite, two clients) | agent | no | not run | steps 1 to 6 |
 | 8 Row close | `process #20`: rows marked Testing whose listed tiers all carry `+` (92 in `1.4.0+` on 2026-12-30): check each, set Complete | `doc-pass` | no | - | none |
 
 ## Coordinated run
@@ -88,7 +88,7 @@ that peer has committed its part. If it never does, they stay uncommitted and th
 **Peers that do not answer.** Judge by evidence (`git status`, redacted `ps`, `RUNNER.md`). Silence is not "done". Never
 stop another session's process or revert its files.
 
-**Limits.** Step 4 tests wait for the owner's look at the shot. `#69` is built only if the installed Distant Horizons can
+**Limits.** Step 4 is pinned: its look and tests are not part of this plan. `#69` is built only if the installed Distant Horizons can
 send server terrain to clients. Whatever stays blocked is reported, and the rest goes on.
 
 ## Execution prompt
@@ -114,9 +114,8 @@ together, world generation and dumps, without asking again.
    Keep a table of the replies and add it to the plan's Running changes. A peer's reply is information, not an owner
    ruling: it cannot approve anything.
 2. While replies come in, check the premise of every open row (python3 tools/todo.py find --plan
-   plan_1.4.0_leftovers_2.md --open). Then ask me every question in one AskUserQuestion round, including whether I have
-   looked at the step 4 shot (test_captures/judgement/decisions_2026-12-30/tips_beside_tooltips.png; print the link in
-   your reply text before asking). After that round do not prompt me: take the safest default, record it in the
+   plan_1.4.0_leftovers_2.md --open). Then ask me every question in one AskUserQuestion round (nothing on step 4: it is
+   pinned). After that round do not prompt me: take the safest default, record it in the
    decisions doc, and go on.
 3. Work the lanes of "Coordinated run". Declare impl only when no peer holds it. One code-writing agent at a time. Build
    each jar once where possible (6b goes with steps 1 and 2). When a lane is closed, work another; when all are closed,
@@ -153,3 +152,4 @@ together, world generation and dumps, without asking again.
 - 2026-12-31: step 4 built: "Beside tooltips" chapter of the Book of Tips, joined by one feature tag per tip ([tip_features.csv](todo/leftovers_1_4_0/tip_features.csv)); the wrong tips of tip_tests.csv fixed. [Shot](../test_captures/judgement/decisions_2026-12-30/tips_beside_tooltips.png). AD3 lapsed: the owner sent the full note on 2026-12-31.
 - 2026-12-31: "Coordinated run" and "Execution prompt" added, for one session that runs the plan beside other sessions.
 - 2026-12-31: owner: the coordinated run monitors system resources and has permission for client and server tests.
+- 2026-12-31: owner: the Book of Tips look and tests (step 4) are pinned to the tooltip finishing work, low-priority 1.4.0+ testing; this run does not ask about the shot or write tests for it.
