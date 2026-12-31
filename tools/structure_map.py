@@ -16,8 +16,8 @@ Structure placement maps on the clustered worlds, without the game (feature_writ
   python3 tools/structure_map.py stats 34 35 36       counts before and after, kinds missing, kinds that needed a pin
   python3 tools/structure_map.py salts 34 [tries]     how many kinds the best of many random grids still misses
 
-Reads the saved layers of a seed (seed_preview/structures_src/layers), the pack's own structure files through
-tools/structure_tuning_sim.js, each structure's biomes from the live dump (kubejs/exported/worldgen/structuregen.json)
+Reads the saved layers of a seed (seed_preview/layers, else seed_preview/structures_src/layers), the pack's own structure files
+through tools/structure_tuning_sim.js, each structure's biomes from the same files (metas: kubejs/exported/worldgen/structuregen.json)
 and the trial rules in feature_writeup/seed_preview/structure_map_rules.json. Changes nothing in the pack.
 Slots, weighted pick, frequency and meta share are the game's math. Not modeled: overlaps of ranked structures, earth
 fill, surface checks, cave biomes (underground groups are left out), real village sizes.
@@ -138,8 +138,8 @@ def label(m):                                    # connected pieces
 
 GROUPS_ = {r['biome']: (r['family'], r['subgroup']) for r in csv.DictReader(open(SEED / 'biome_groups.csv'))}
 
-def terrain(no):                                 # the saved layers alone, enough for a map
-	z = np.load(SEED / f'structures_src/layers/seed_{no}.npz'); N = [str(v) for v in z['names']]
+def terrain(no):                                 # the saved layers alone, enough for a map; the approved worlds first, as in tools/world_map.py
+	p = SEED / f'layers/seed_{no}.npz'; z = np.load(p if p.exists() else SEED / f'structures_src/layers/seed_{no}.npz'); N = [str(v) for v in z['names']]
 	w = dict(no=no, seed=int(z['seed'][0]), names=N, short=[n.split(':')[1] for n in N], biome=z['biome'], y=z['height'].astype(np.float32), sea=z['sea'], lake=z['lake'], sky=z['sky'], zone=z['zone'], rivers=z['rivers'], ridges=z['ridges'], ponds=z['ponds'])
 	k = CELL // FINE; c = lambda a, f: f(a.reshape(a.shape[0] // k, k, a.shape[1] // k, k), axis=(1, 3))
 	w['c_land'] = c(~w['sea'], np.mean) > .5; w['c_y'] = c(w['y'], np.mean); w['c_rough'] = c(w['y'], np.max) - c(w['y'], np.min)

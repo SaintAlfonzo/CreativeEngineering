@@ -189,9 +189,9 @@ Wilderness is drawn first, then the swamp and mushroom areas (STP-70), then the 
 
 | Seed | Land km² | Wilderness | Settled | Areas |
 |---|---:|---:|---:|---:|
-| 34 | 300 | 61 % | 9 % | 37 |
-| 35 | 274 | 64 % | 7 % | 34 |
-| 36 | 276 | 69 % | 7 % | 32 |
+| 34 | 300 | 60 % | 9 % | 39 |
+| 35 | 274 | 64 % | 9 % | 36 |
+| 36 | 277 | 68 % | 7 % | 35 |
 
 [Seeds 47 to 49](seed_preview/structure_regions_47_49.png) still show the old look and rules.
 
@@ -199,17 +199,19 @@ Land of the village kinds (km² per world, mean of the three seeds):
 
 | Village | Fitting biomes | Outside wilderness | In settled areas |
 |---|---:|---:|---:|
-| Mushroom | 2.0 | 0.2 | 0.5 |
+| Mushroom | 3.0 | 0.2 | 0.8 |
 | Nilotic | 15.4 | 0.2 | 0 |
 | Beach | 9.7 | 6.0 | 0.2 |
-| Vanilla snowy | 37.5 | 9.5 | 0.7 |
-| Flower forest | 13.4 | 3.0 | 0.7 |
+| Vanilla snowy | 37.8 | 9.6 | 0.8 |
+| Flower forest | 13.0 | 2.9 | 0.6 |
 | Swamp | 12.3 | 0.4 | 1.1 |
-| Jungle, sparse jungle | 24.0 | 5.6 | 1.5 |
-| Viking, grove, snowy slopes | 85.4 | 33.5 | 4.8 |
-| Badlands (red sand, desert, savanna) | 72.1 | 34.4 | 6.9 |
-| Iberian | 60.1 | 37.3 | 10.9 |
-| Rustic | 106.9 | 56.4 | 11.9 |
+| Jungle, sparse jungle | 23.6 | 5.4 | 1.2 |
+| Viking, grove, snowy slopes | 85.8 | 34.2 | 5.2 |
+| Badlands (red sand, desert, savanna) | 72.3 | 34.3 | 8.5 |
+| Iberian | 59.9 | 37.4 | 12.3 |
+| Rustic | 107.0 | 57.4 | 12.2 |
+
+About 13 of the 60 km² of Iberian land lie in the cold band, where the same plains, forests and steppes grow (`structure-rates-and-groups #16`).
 
 **Biomes no settlement accepted before STP-55:** dark forest, haze mountain, stony peaks, jagged peaks, stony spires, windswept spires, frozen peaks, glacial chasm, volcanic peaks, volcanic crater,
 scarlet mountains, emerald peaks, basalt cliffs, the four skylands, stony shore, and the frozen seas. As a map: `outline 34 '!settlements'`.
@@ -430,3 +432,4 @@ Seed choice (`performance-and-server #68`) can use `stats` from step 1 on: kinds
 - 2026-12-31: STP-45 to STP-54 taken in. First settings of the pack changed: classic pair off, floral group, mangrove tower rate, villages in taiga and desert (`structure-rates-and-groups #6`). Larger mushroom islands in the layers, structure pictures, new wilderness on the region map.
 - 2026-12-31: STP-55 to STP-70 taken in. Pack: `biome_chance`, `pool_additions.json`, wet ground for swamp structures, new biome fits, fish houses with fish (`structure-rates-and-groups #6`, how it works: [structure_tuning.md](structure_tuning.md) 3.36). Maps: special islands apart, swamp and mushroom areas of their own; the map tool reads the biomes of a structure from the pack files, so an edit shows without a game run. Open work: `#10` to `#15`.
 - 2026-12-31: region map with types and founding areas (CNT-129 to CNT-131). Swamp and mushroom areas are settled and wilderness at once; the trial rates count them as settled.
+- 2026-12-31: largest settlements placed on the map in the clustered world session (CNT-132, [plan_continents.md](plan_continents.md) 2.31; points: [structure_meta_points.csv](seed_preview/structure_meta_points.csv)). The map tool read an older version of worlds 34 to 36; it reads the approved layers now, numbers of 1.4 redone.
