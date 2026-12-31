@@ -2055,6 +2055,9 @@ Scratch run r1126q (2026-11-26, [scratch_run_2026-11-26.md](testing/scratch_run_
 - **End:** distant terrain to `[fog] endFarTerrain = 96` chunks (`compat/DhDimensionView`), purple fog closing at
   that edge. A dedicated server sends what it has stored there, `[distant_horizons] sendStoredTerrain =
   ["minecraft:the_end=96"]`, after a pregeneration (`creative-compat-publish #69`).
+  Measured to 100 chunks (r1231, laptop, server with 6 GB): Chunky 40,401 chunks in 988 s (41 a second), Distant
+  Horizons 35 s after it; End folder 32 -> 239 MB, its database 26 to 30 MB; live server heap 2.2 GB before and after,
+  2.5 GB right after Chunky. With one player who got 2,345 sections in under six minutes: 2.2 GB, nothing generated.
 - The overrides are cleared in every other dimension, also when another world is seen through an Immersive Portals
   portal.
 

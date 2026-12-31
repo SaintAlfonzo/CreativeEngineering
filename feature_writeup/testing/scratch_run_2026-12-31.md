@@ -125,6 +125,8 @@ Reruns of the same day (`a_rerun`, `k_rerun`, `f_rerun`; Creative Delight reinst
 | CMP-119 | PASS | Nothing past 12 chunks. Two earlier runs do not count: in the first the client had no server entry, in the second it logged in at the edge, which the row did not allow for (now it does) |
 | CMP-120, CMP-121, CMP-122 | PASS | 41 of 41 sections within 24 chunks, none past them; the rest of the area without a new login; ten trips; the server's files unchanged. Two faults first, below |
 | CMP-123 | LOOK (owner) | Agent's reading: the towers at 12, 16, 20 and 23 chunks fade into the purple in all four directions, no edge or hole |
+| CMP-126 | PASS | Boot E2: Chunky 40,401 chunks in 988 s, Distant Horizons 40,000 in 35 s; End folder 239 MB, database 30 MB; live heap 2.2 GB |
+| CMP-127 | LOOK (owner) | Checks pass: 1,754 of 1,761 sections within 96 chunks, none past them, the server's files unchanged, live heap 2.2 GB. Agent's reading: outer islands on the horizon in all four directions, fading into the purple |
 
 **Product FAIL, fixed (HTD-53).** `CanServingsTooltip.line`
 (`development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/food/CanServingsTooltip.java:52`) builds the level as

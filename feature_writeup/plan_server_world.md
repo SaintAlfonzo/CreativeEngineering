@@ -155,6 +155,7 @@ only, without DH's own files:
 | 8,000 | 1,000,000 | 28 h | 6 GB |
 | **10,000 (chosen, SWR-11)** | 1,562,500 | 43 h | 9.4 GB |
 
+- The End to 100 chunks, measured (r1231, laptop): 17 minutes and 240 MB, Distant Horizons' files included; 5.1 KB a chunk.
 - The first trial dimension gives the real server's own numbers; the table is redone with them.
 - Simple Backups copies the whole world each time (`onlyModified = false`), and the launcher does so before every update. At 10,000 blocks one
   copy is about 9.4 GB plus Distant Horizons' files, so the 80 GB of R92 hold about eight copies instead of ten; the oldest go first. With one every two hours

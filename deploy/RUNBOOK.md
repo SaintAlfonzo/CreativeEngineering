@@ -117,7 +117,8 @@ feature_writeup/briefs/worldgen_locate.md "locate #3").
 
    The End, whose far view players get (`creative-compat-publish #69`), around its center island and a little past the 96 chunks that are sent. First
    Chunky while `serverGeneration` is still false: it makes the real chunks, End cities included, which Distant Horizons' own generator leaves
-   out. Then, after the restart with `serverGeneration = true`, Distant Horizons fills in what Chunky's run did not store. About 40,000 chunks each:
+   out. Then, after the restart with `serverGeneration = true`, Distant Horizons fills in what Chunky's run did not store. About 40,000 chunks each.
+   Measured on the laptop (r1231, 6 GB heap): Chunky 16.5 minutes, Distant Horizons 35 seconds; End folder 240 MB, 30 MB of it Distant Horizons':
 
    ```
    chunky world minecraft:the_end
@@ -140,5 +141,6 @@ feature_writeup/briefs/worldgen_locate.md "locate #3").
    sends its stored terrain in [minecraft:the_end]". The Overworld is the open part of `performance-and-server #74`
    ([plan_server_world.md](../feature_writeup/plan_server_world.md) 1.1): it is not sent until it is listed too. For it, set
    `generationCenterChunkX`, `generationCenterChunkZ` and `generationMaxChunkRadius` (625 for a 10,000 block border) in the server's
-   `config/DistantHorizons.toml`; they do not touch the End. Run the section 3 checks.
+   `config/DistantHorizons.toml`; they do not touch the End. Distant Horizons 3.4.1 takes a point 8 chunks
+   southeast for that center, so enter both centers 8 lower. Run the section 3 checks.
 5. Record the DH pregen wall time and the size of the DH data folder in feature_writeup/locate.md 3.7, per dimension.
