@@ -66,6 +66,22 @@ Open decisions: [plan_structure_placement_decisions.md](plan_structure_placement
 | STP-52 | "jungle village structures are all merged" | Both jungle villages and both outposts already share all eight jungle biomes; nothing to change | 2026-12-31 | chat 2026-12-31 |
 | STP-53 | "badlands villages can spawn in deserts (give me iso render, may fit savanna better)" | Badlands and wooded badlands villages added to `land/desert`; savanna: STP-D25 | 2026-12-31 | chat 2026-12-31 |
 | STP-54 | "wilderness needs to cover entire mountain ranges and high/fast changes in altitude ... shallow coasts are valid for settled and eventually placed outlines, any thing above the snowline is wilderness, basalt biomes are wilderness" | Given in the terrain session, full text and values: CNT-126, [plan_continents.md](plan_continents.md) section 2.28 | 2026-12-31 | chat 2026-12-31 |
+| STP-55 | "badlands villages should spawn in any red sand biomes and rarer in savannas or deserts" | Every slot in red sand, 3 of 10 elsewhere (new rule `biome_chance`; the 0.3 is an agent default, unconfirmed); its outpost the same. Closes STP-D25 | 2026-12-31 | chat 2026-12-31 |
+| STP-56 | "carp houses should be swapped for existing fish in the pack for now and integrated later when fishing work is done (mark a row in the plan)" | The carp house is already in the pack as the cod pond (cod, pike, perch; 86 % the same blocks). The mod's other fish houses had empty water; they get pike, perch and sea turtles, and blocks of the pack. Later: `structure-rates-and-groups #14` | 2026-12-31 | chat 2026-12-31 |
+| STP-57 | "wooded badlands structure is a remote camp and can spawn anywhere that group can" | Moved from the settlements to group `remote`, new biome fit `land/remote`; its pillager camp has the same biomes | 2026-12-31 | chat 2026-12-31 |
+| STP-58 | "moss house should spawn more frequently in flower biomes and rarer in forests" | In group `floral`: flower biomes and forests, 30 % as often in forests | 2026-12-31 | chat 2026-12-31 |
+| STP-59 | "beautify botinist take their biome wood type first, then flower biomes if possible ... "only botanists with wood that fit will spawn in a biome, including flower" | Oak, acacia and spruce houses only where that wood grows, the sandstone one in deserts; flower biomes count only if the wood fits. Replaces the biome part of STP-48 | 2026-12-31 | chat 2026-12-31 |
+| STP-60 | "swap the snow base on snowy structures when they dont spawn in snowy biomes, add all of the snowy structures that arent constructed from ice or snow, remove any snow, and put them in cold/spruce village pools" | 19 wooden houses of the vanilla snowy village join the taiga village, 6 small ones also the old growth taiga and Viking villages, all without snow (`pool_additions.json`; list and weights are agent defaults, unconfirmed). Snowy tents stand on grass and also in taiga. No other structure with a snow base stands outside snowy biomes | 2026-12-31 | chat 2026-12-31 |
+| STP-61 | "add the swamp village to swamps, it looks sunken already but ensure mud paths are supported by dirt under them with some grass around them and most of the rest of teh base being sunk" | It was in swamps already, its houses level with the ground. Streets get dirt under them where the ground is up to 4 blocks lower, and grass on 45 % of the water beside them; over deeper water the plank bridge stays (numbers are agent defaults, unconfirmed) | 2026-12-31 | chat 2026-12-31 |
+| STP-62 | "iberian villages should spawn in any temperate or warm (not hot) biomes, and rustic should spawn in any temperate or cold. the pillager outposts follow the villages spawns" | New biome fits `land/temperate_warm` (23 biomes) and `land/temperate_cold` (38); swamps and jungles left out (agent default, unconfirmed) | 2026-12-31 | chat 2026-12-31 |
+| STP-63 | "jungle villages should spawn in jungles with few restrictions (can spawn in wilderness, use many trys to place village and to place parts within village, allow more terrain carving than other villages, etc) ... "all jungle villages should be clumped in spawning at any jungle under the same conditions" | Not built: `structure-rates-and-groups #11` | 2026-12-31 | chat 2026-12-31 |
+| STP-64 | "pillager outpost in the swamp should also be sunk ... "mangrove tower should be sunk" | Outpost starts 1 block lower, tower 2 (depths are agent defaults, unconfirmed). The water around them stays, closed rooms stay dry | 2026-12-31 | chat 2026-12-31 |
+| STP-65 | "mushroom biomes and other large edge islands are being pushed too far into the border and cut off as squares. put distance between special biomes like floating islands and special islands ... "mushroom islands should be wilderness, as should floating islands and any other special islands" | On the maps: 2,500 blocks apart, 400 or more from the border, mushroom islands 600; all of them wilderness (section 1.3). In the generator: `structure-rates-and-groups #15` | 2026-12-31 | chat 2026-12-31 |
+| STP-66 | "the towns and towers path behavior from various village types should be swapped for the palette of other villages and swapped into them at random based on village styles that match and size for constructed palettes" | Not built: `structure-rates-and-groups #10` | 2026-12-31 | chat 2026-12-31 |
+| STP-67 | "nilotic should spawn in the most extreme jungle spaces in small clumps with few skirt/beard blocks added to build out the terrain" | Biomes set: jungle mountains, rocky jungle, amethyst canyon and rainforest (`land/jungle_extreme`). Clumps and skirt not built: `structure-rates-and-groups #12` | 2026-12-31 | chat 2026-12-31 |
+| STP-68 | "rustic outpost should spawn more frequently in flower biomes" | Every slot in flower biomes, half elsewhere (the half is an agent default, unconfirmed) | 2026-12-31 | chat 2026-12-31 |
+| STP-69 | "eugenes castle should spawn on small temperate islands and can deform them and smooth to place, the more the castle fills the footprint the better, encourage placing castle at high point of island and keeping high when deforming to place" | Not built: `structure-rates-and-groups #13` | 2026-12-31 | chat 2026-12-31 |
+| STP-70 | "mushroom villages and swamp villages are going to get their own settled land search before settlements are placed" | On the maps, before the other settled areas: up to 4 swamp and 3 mushroom areas per world. Closes STP-D26 | 2026-12-31 | chat 2026-12-31 |
 
 ## 1. The trial
 
@@ -127,7 +143,7 @@ Mean of 60 rolls inside the border of 16,000 x 40,000; land is 43 to 47 %.
    | Forest house (Simply Houses) | 0.98 | 35 % |
 
 
-**Structures that cannot generate** (biomes of the live game, `kubejs/exported/worldgen/structuregen.json`):
+**Structures that cannot generate** (state before STP-55 to STP-70; the Iberian, Nilotic and rustic villages, their outposts and the moss house have biomes since then):
 
 | Structures | Why |
 |---|---|
@@ -150,50 +166,53 @@ Not dead: waystone ruins and meteor shower (the first reader missed a tag). The 
 34, 35 and 36 are the owner's references. 47 is an archipelago of ten landmasses, the largest 36 km²; 48 a supercontinent of 249 km²; 49 five middling landmasses with the
 longest coast (376 km) of 48 seeds looked at. Numbers 39 to 46 belong to [plan_continents.md](plan_continents.md).
 
-### 1.3 Mushroom islands
+### 1.3 Special islands
 
-Each of the worlds 34 to 36 has two large mushroom islands (STP-45), in the emptiest sea and allowed near the border. Their old small mushroom spots stay.
+Mushroom islands, sky islands and mirage isles keep their distance (STP-65): 2,500 blocks from each other, 400 or more from the border, large mushroom islands 600. All of them are wilderness.
+Each of the worlds 34 to 36 has two large mushroom islands (STP-45); their old small mushroom spots stay.
 
-| Seed | Larger, km² at x, z | Smaller, km² at x, z |
-|---|---|---|
-| 34 | 1.35 at 7070, 8870 | 0.65 at 7480, -19440 |
-| 35 | 0.99 at 7240, 19270 | 0.66 at 7500, 2150 |
-| 36 | 1.01 at 7180, -19230 | 0.65 at 7320, -5200 |
+| Seed | Larger, km² at x, z | Smaller, km² at x, z | Sky islands moved |
+|---|---|---|---|
+| 34 | 1.30 at 4100, 6940 | 0.70 at -20, 11200 | summer |
+| 35 | 1.25 at 2960, -1260 | 0.69 at 6960, 4420 | winter |
+| 36 | 1.30 at 5560, -6820 | 0.69 at 6920, -3200 | spring, summer, autumn, both winters |
 
-[add_mushroom_islands.py](seed_preview/structures_src/add_mushroom_islands.py) copied them from trial worlds into the approved layers: only open sea, the sea floor around them and its depth changed.
-It has to run again after every new export of the layers. For the generator itself: [mushroom_islands.patch](seed_preview/structures_src/mushroom_islands.patch), written against round nine, not applied.
+[special_islands.py](seed_preview/structures_src/special_islands.py) made these changes in the approved layers and has to run again after every new export of them.
+For the generator itself: `structure-rates-and-groups #15`, and [mushroom_islands.patch](seed_preview/structures_src/mushroom_islands.patch), written against round nine, not applied.
 
 ### 1.4 Regions
 
-Wilderness is drawn first: the biomes of STP-31 and STP-36, all land of the frozen band, mountain ranges, steep land and coasts, land above the snow line, basalt (STP-54) and islands under 1 km²
-(mushroom islands excepted). Settled areas follow in the best places of what is left: flat, low, open, mild and near water; every landmass of 14 km² or more gets one, then every
-climate band, then the best places until 20 % of the free land is used. The full list is in [structure_map_rules.json](seed_preview/structure_map_rules.json).
+Wilderness is drawn first, then the swamp and mushroom areas (STP-70), then the settled areas. Rules and values of wilderness and settled land:
+[plan_continents.md](plan_continents.md) CNT-126 to CNT-128; numbers in [structure_map_rules.json](seed_preview/structure_map_rules.json).
 
 ![Wilderness and settled areas on seeds 34 to 36](seed_preview/structure_regions_34_36.png)
 
 | Seed | Land km² | Wilderness | Settled | Areas |
 |---|---:|---:|---:|---:|
-| 34 | 302 | 60 % | 8 % | 6 |
-| 35 | 276 | 66 % | 8 % | 5 |
-| 36 | 278 | 69 % | 7 % | 7 |
+| 34 | 300 | 60 % | 10 % | 37 |
+| 35 | 274 | 62 % | 9 % | 36 |
+| 36 | 276 | 68 % | 9 % | 35 |
 
 [Seeds 47 to 49](seed_preview/structure_regions_47_49.png) still show the old look and rules.
 
-Village kinds with little land left (km² per world, mean of the three seeds):
+Land of the village kinds (km² per world, mean of the three seeds):
 
 | Village | Fitting biomes | Outside wilderness | In settled areas |
 |---|---:|---:|---:|
-| Mushroom | 2.0 | 1.1 | 0 |
-| Vanilla snowy | 37.5 | 2.2 | 0.9 (none on seed 34) |
-| Viking, grove, snowy slopes (with taiga, STP-51) | 85.4 | 25.6 | 4.8 |
-| Swamp | 12.3 | 3.7 | 0 |
-| Jungle, sparse jungle | 24.0 | 5.5 | 1.4 (none on seed 36) |
-| Beach | 9.7 | 5.1 | 0.6 |
-| Flower forest | 13.4 | 2.8 | 0.4 (none on seed 36) |
-| Badlands, wooded badlands (with desert, STP-53) | 50.1 | 22.6 | 3.5 |
+| Mushroom | 2.0 | 0.2 | 0.5 |
+| Nilotic | 15.4 | 0.2 | 0 |
+| Beach | 9.7 | 6.0 | 0.5 |
+| Vanilla snowy | 37.5 | 9.5 | 0.5 |
+| Flower forest | 13.4 | 3.1 | 0.8 |
+| Swamp | 12.3 | 3.8 | 1.2 |
+| Jungle, sparse jungle | 24.0 | 5.6 | 1.5 |
+| Viking, grove, snowy slopes | 85.4 | 33.5 | 5.6 |
+| Badlands (red sand, desert, savanna) | 72.1 | 34.4 | 8.1 |
+| Iberian | 60.1 | 37.5 | 12.8 |
+| Rustic | 106.9 | 56.6 | 13.7 |
 
-**Biomes no settlement accepts today:** dark forest, haze mountain, stony peaks, jagged peaks, stony spires, windswept spires, frozen peaks, glacial chasm, volcanic peaks, volcanic crater,
-scarlet mountains, emerald peaks, basalt cliffs, the four skylands, stony shore, and the frozen seas. All but stony shore are in the wilderness list. As a map: `outline 34 '!settlements'`.
+**Biomes no settlement accepted before STP-55:** dark forest, haze mountain, stony peaks, jagged peaks, stony spires, windswept spires, frozen peaks, glacial chasm, volcanic peaks, volcanic crater,
+scarlet mountains, emerald peaks, basalt cliffs, the four skylands, stony shore, and the frozen seas. As a map: `outline 34 '!settlements'`.
 
 ### 1.5 Thinning, trial rules
 
@@ -391,7 +410,7 @@ world and its own biome map; the placement code is the same.
 | Step | What | Who | Built | Run state | Blocker |
 |---|---|---|---|---|---|
 | 1 | Layers of the six seeds, regions, topographic map, outlines, thinning, `compare`, `stats` | agent | yes, `tools/structure_map.py` | run 2026-12-31 | |
-| 2 | Owner agrees on the regions; mushroom change goes into the clustered world | owner, agent | no | not run | STP-D11, D15 |
+| 2 | Owner agrees on the regions; special islands go into the clustered world | owner, agent | no | not run | `biomes #34` |
 | 3 | The remaining rules of 5.2 in the map tool: height and slope, rivers and ridges, distance from spawn, maximum per world, clusters | agent | no | not run | |
 | 4 | The rules in Creative Worldgen | agent | no | not run | `biomes #34` |
 | 5 | Travel in the game, then tuning by family: aquatic, ruins and dungeons, pillagers, metas, sky | agent, owner | no | not run | step 4; STP-D14, D16, D19 to D24 |
@@ -409,3 +428,4 @@ Seed choice (`performance-and-server #68`) can use `stats` from step 1 on: kinds
 - 2026-12-31: STP-29 to STP-35 taken in; densities of today by land type measured. Nothing drawn or built.
 - 2026-12-31: STP-36 to STP-44 taken in; wilderness list extended, regions drawn on the base map of `world_map.py`.
 - 2026-12-31: STP-45 to STP-54 taken in. First settings of the pack changed: classic pair off, floral group, mangrove tower rate, villages in taiga and desert (`structure-rates-and-groups #6`). Larger mushroom islands in the layers, structure pictures, new wilderness on the region map.
+- 2026-12-31: STP-55 to STP-70 taken in. Pack: `biome_chance`, `pool_additions.json`, wet ground for swamp structures, new biome fits, fish houses with fish (`structure-rates-and-groups #6`, how it works: [structure_tuning.md](structure_tuning.md) 3.36). Maps: special islands apart, swamp and mushroom areas of their own; the map tool reads the biomes of a structure from the pack files, so an edit shows without a game run. Open work: `#10` to `#15`.

@@ -281,7 +281,7 @@ final class LocateCensus {
 		if (s instanceof MetaStructure) return "meta";   // its point is assembled, with side effects: not repeated here
 		try {
 			Registry<Biome> biomes = level.registryAccess().registryOrThrow(Registry.BIOME_REGISTRY);
-			Predicate<Holder<Biome>> valid = StructureBiomeRules.filter(s, s.biomes()::contains);
+			Predicate<Holder<Biome>> valid = StructureBiomeRules.filter(s, s.biomes()::contains, seed, pos);
 			StringBuilder out = new StringBuilder();
 			Structure.GenerationContext ctx = new Structure.GenerationContext(level.registryAccess(), generator, generator.getBiomeSource(), randomState,
 					level.getStructureManager(), seed, pos, level, valid);

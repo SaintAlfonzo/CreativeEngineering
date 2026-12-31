@@ -350,14 +350,19 @@ def exclusion_loss(p, set_density):
 	return min(1.0, (2 * ez.get('chunk_count', 0) + 1) ** 2 * d)
 
 
-def member_densities(K, members, pools):
+def member_densities(K, members, pools, chances=None):
 	"""members: {id: (weight, chance)} sharing one grid of K slots per chunk^2 ->
-    {id: {biome: density}}. Vanilla semantics: the pick is among members valid in that biome."""
-	by_biome = defaultdict(float)
+	{id: {biome: density}}. Vanilla semantics: the pick is among members valid in that biome.
+	chances: {id: factor(biome)} from biome_chance: a refused slot goes to the next member, so a lower
+	chance acts like a lower weight, and only a slot that every member refuses stays empty."""
+	chances = chances or {}
+	keep = {sid: {b: chances[sid](b) if sid in chances else 1.0 for b in pools.get(sid, ())} for sid in members}
+	by_biome, none = defaultdict(float), defaultdict(lambda: 1.0)
 	for sid, (w, _) in members.items():
-		for b in pools.get(sid, ()):
-			by_biome[b] += w
-	return {sid: {b: K * c * w / by_biome[b] for b in pools.get(sid, ())}
+		for b, k in keep[sid].items():
+			by_biome[b] += w * k
+			none[b] *= 1 - k
+	return {sid: {b: K * c * w * k / by_biome[b] * (1 - none[b]) if by_biome[b] else 0.0 for b, k in keep[sid].items()}
 			for sid, (w, c) in members.items()}
 
 
@@ -987,6 +992,7 @@ def apply_meta_anchors(pack, doc, dens):
 def doc_densities(pack, doc):
 	"""What structure_groups.json gives each structure by its own entries, ignoring the (possibly just
     edited) group tags: group entries on their group grid, standalone sets with all their members."""
+	chances = {sid: pack.biome_factor({k: v for k, v in c.items() if k != 'note'}) for sid, c in doc.get('biome_chance', {}).items()}
 	plans, set_density = [], {}
 	for name, g in doc.get('groups', {}).items():
 		p = g.get('placement', {})
@@ -1016,7 +1022,7 @@ def doc_densities(pack, doc):
 		K = grid_density(p)
 		if K is None:
 			continue
-		d = member_densities(K * (1 - exclusion_loss(p, set_density)), live, pack.pools)
+		d = member_densities(K * (1 - exclusion_loss(p, set_density)), live, pack.pools, chances)
 		if bf:
 			f = pack.biome_factor(bf)
 			d = {sid: {b: v * f(b) for b, v in m.items()} for sid, m in d.items()}
@@ -1031,6 +1037,7 @@ def new_densities(pack, doc):
 		for sid in pack.group_members(name):
 			owner[sid] = name
 	set_density = {}
+	chances = {sid: pack.biome_factor({k: v for k, v in c.items() if k != 'note'}) for sid, c in doc.get('biome_chance', {}).items()}
 	plans = []
 	for name, g in doc.get('groups', {}).items():
 		p = g['placement']
@@ -1061,7 +1068,7 @@ def new_densities(pack, doc):
 		if K is None:
 			continue
 		K *= 1 - exclusion_loss(p, set_density)
-		d = member_densities(K, live, pack.pools)
+		d = member_densities(K, live, pack.pools, chances)
 		if bf:   # biome_frequency: each member's frequency x the factor of the biome (Creative Common StructureFrequencies)
 			f = pack.biome_factor(bf)
 			d = {sid: {b: v * f(b) for b, v in m.items()} for sid, m in d.items()}
@@ -1247,6 +1254,7 @@ def groups_readme():
 						'piece is at y or higher; under lower dry ground only with lower_chance (0..1, 0 when left out), never '
 						'under the sea floor (Creative Worldgen StructureBiomeRules). A refused slot goes to the next member. '
 						'The estimates report ignores it.'),
+		('biome_chance', 'biome_chance.<structure id>: {"#biome tag" or biome id: chance 0..1, ..., "default": chance}. The structure is rarer in some of its biomes: the first entry that matches the start\'s biome counts (default 1 when left out). A refused slot goes to the next member (Creative Worldgen StructureBiomeRules); a group\'s biome_frequency leaves it empty instead.'),
 	])
 
 

@@ -301,14 +301,14 @@ public final class MetaSlots {
 	 * replacement taking an anchor's slot may only start where the anchor could have (its biomes and biome rules),
 	 * so it never fills a slot the anchor would have passed on to another member.
 	 */
-	public static Predicate<Holder<Biome>> narrowBiomes(Structure s, Predicate<Holder<Biome>> valid) {
+	public static Predicate<Holder<Biome>> narrowBiomes(Structure s, Predicate<Holder<Biome>> valid, long seed, ChunkPos chunk) {
 		Forced f = FORCED.get();
 		if (f == null || f.target != s || s instanceof MetaStructure) return valid;
-		return valid.and(anchorBiomes(f.anchor));
+		return valid.and(anchorBiomes(f.anchor, seed, chunk));
 	}
 
-	private static Predicate<Holder<Biome>> anchorBiomes(Structure anchor) {
-		return StructureBiomeRules.filter(anchor, anchor.biomes()::contains);
+	private static Predicate<Holder<Biome>> anchorBiomes(Structure anchor, long seed, ChunkPos chunk) {
+		return StructureBiomeRules.filter(anchor, anchor.biomes()::contains, seed, chunk);
 	}
 
 	// ── prediction: StructureCheck#canCreateStructure ────────────────────────
@@ -332,7 +332,7 @@ public final class MetaSlots {
 			if (meta) {
 				if (LocatePrediction.fits(a, ctx, b -> true, false).isPresent()) return Optional.of(LocatePrediction.dummy(ctx.chunkPos()));
 			} else {
-				Optional<Structure.GenerationStub> stub = LocatePrediction.fits(structure, ctx, anchorBiomes(a), false);
+				Optional<Structure.GenerationStub> stub = LocatePrediction.fits(structure, ctx, anchorBiomes(a, ctx.seed(), ctx.chunkPos()), false);
 				if (stub.isPresent()) return stub;
 			}
 		}

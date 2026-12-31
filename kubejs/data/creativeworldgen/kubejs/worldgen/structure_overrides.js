@@ -27,6 +27,10 @@
 // ground above it is at y or higher; under lower dry ground only with lower_chance (0 when left out), never under the sea floor
 // (the underground bunker: prefers high terrain). Same Java class; a refused slot goes to the group's next pick.
 //
+// BIOME CHANCE (biome_chance in structure_groups.json, {"structure id": {"#biome tag" | "biome id" | "default": 0..1, note}}): the
+// structure is rarer in some of its biomes. The first entry that matches the start's biome counts. Same Java class; a refused slot
+// goes to the group's next pick (a group's biome_frequency leaves it empty).
+//
 // BIOME FITS (biome_fits.json): a fit is a biome list and the structure tag of the same name (land/oak). A structure
 // in the tag spawns in its fit's biomes plus every parent fit's (land/oak: land/oak + land), never a sibling's, in
 // place of its mod's own list. Each fit is also added as the real biome tag and structure tag creativeworldgen:<fit>
@@ -434,6 +438,28 @@
 			var lower = m.lower_chance === undefined ? 0 : m.lower_chance
 			if (typeof lower !== 'number' || !(lower >= 0 && lower <= 1)) return errors.push(where + '.lower_chance must be a number from 0 to 1')
 			out[id] = { y: m.y, lower_chance: lower }
+		})
+		return out
+	}
+
+	// biome_chance -> { structure id: { "#tag" | "biome" | "default": chance } }, entries in their order; problems go to errors
+	function planBiomeChance(chanceDoc, allIds, absentIds, errors) {
+		var out = {}
+		Object.keys(chanceDoc).sort().forEach(function (id) {
+			var where = 'structure_groups.json biome_chance.' + id
+			var c = chanceDoc[id]
+			if (absentIds[id]) return
+			if (allIds.indexOf(id) < 0) return errors.push(where + ': unknown structure')
+			if (!c || typeof c !== 'object') return errors.push(where + ' must be an object')
+			var got = {}
+			Object.keys(c).forEach(function (k) {
+				if (k === 'note') return
+				if (k !== 'default' && !/^#?[a-z0-9_.-]+:[a-z0-9_.\/-]+$/.test(k)) return errors.push(where + ': ' + k + ' is no biome id, #biome_tag or default')
+				if (typeof c[k] !== 'number' || !(c[k] >= 0 && c[k] <= 1)) return errors.push(where + '.' + k + ' must be a number from 0 to 1')
+				got[k] = c[k]
+			})
+			if (!Object.keys(got).length) return errors.push(where + ' lists no chance')
+			out[id] = got
 		})
 		return out
 	}
@@ -960,6 +986,7 @@
 		if (!support.ok && metaPlans.length) warnings.push('meta structures not built: ' + support.why + '; their group slots go to the other members')
 		var biomeRules = planBiomeRules(doc.biome_rules || {}, tagDefs, tagMembers, errors)
 		var surfaceMin = planSurfaceMin(doc.surface_min || {}, allIds, gate.absentIds, errors)
+		var biomeChance = planBiomeChance(doc.biome_chance || {}, allIds, gate.absentIds, errors)
 		var fitsDoc = readJson(FITS_PATH)
 		if (!fitsDoc) warnings.push('could not read ' + FITS_PATH + ': no biome fits')
 		var biomeFits = planBiomeFits((fitsDoc && fitsDoc.fits) || {}, tagDefs, tagMembers, errors, warnings)
@@ -1171,8 +1198,9 @@
 			priority: priority,
 			biomeRules: biomeRules,
 			surfaceMin: surfaceMin,
+			biomeChance: biomeChance,
 			biomeFits: biomeFits,
-			report: buildReport(groupPlans, setPlans, biomeRules, surfaceMin, biomeFits, tagDefs, tagMembers, allIds, warnings, freqCount, metaPlans, owner, priority, test),
+			report: buildReport(groupPlans, setPlans, biomeRules, surfaceMin, biomeChance, biomeFits, tagDefs, tagMembers, allIds, warnings, freqCount, metaPlans, owner, priority, test),
 			warnings: warnings,
 			summary: (settings.groups ? '' : 'GROUPS OFF, ') + (test && test.applied.length ? 'TEST OVERRIDES (' + test.applied.length + '), ' : '') + (density !== 1 ? 'DEBUG density x' + density + ', ' : '')
 				+ groupPlans.length + ' groups, ' + Object.keys(files).length + ' structure_sets written ('
@@ -1218,7 +1246,7 @@
 		return parts.join(', ')
 	}
 
-	function buildReport(groupPlans, setPlans, biomeRules, surfaceMin, biomeFits, tagDefs, tagMembers, allIds, warnings, freqCount, metaPlans, owner, priority, test) {
+	function buildReport(groupPlans, setPlans, biomeRules, surfaceMin, biomeChance, biomeFits, tagDefs, tagMembers, allIds, warnings, freqCount, metaPlans, owner, priority, test) {
 		var lines = []
 		var out = function (s) { lines.push(s) }
 		reportHeader(lines)
@@ -1264,6 +1292,11 @@
 		Object.keys(surfaceMin).forEach(function (id) {
 			out('Surface minimum: ' + code(id) + ' starts where the ground above it is at y ' + surfaceMin[id].y + ' or higher, under lower dry ground '
 				+ (surfaceMin[id].lower_chance > 0 ? 'with chance ' + surfaceMin[id].lower_chance : 'never') + '.')
+			out('')
+		})
+		Object.keys(biomeChance).forEach(function (id) {
+			out('Biome chance: ' + code(id) + ' ' + Object.keys(biomeChance[id]).map(function (k) { return (k === 'default' ? 'other biomes' : code(k)) + ' ' + biomeChance[id][k] }).join(', ')
+				+ '; the first match counts, a refused slot goes to the next member.')
 			out('')
 		})
 
@@ -1475,6 +1508,7 @@
 			MetaSlots.stageReplacements('{}')
 			StructureBiomeRules.stage('{}')
 			StructureBiomeRules.stageSurfaceMin('{}')
+			StructureBiomeRules.stageBiomeChance('{}')
 			StructureBiomeFits.stage('{}')
 			writeReport(buildErrorReport(result.title || 'Errors', result.errors))
 			return
@@ -1493,6 +1527,7 @@
 		})
 		StructureBiomeRules.stage(toJson(rules))
 		StructureBiomeRules.stageSurfaceMin(toJson(result.surfaceMin))
+		StructureBiomeRules.stageBiomeChance(toJson(result.biomeChance))
 		StructureBiomeFits.stage(toJson(fitStage(result.biomeFits)))
 		result.warnings.forEach(function (w) { console.warn(TAG + w) })
 		console.info(TAG + result.summary)

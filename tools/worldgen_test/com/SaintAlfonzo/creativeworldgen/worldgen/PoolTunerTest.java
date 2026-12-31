@@ -84,6 +84,20 @@ public class PoolTunerTest {
 		PoolTuner.rebindProcessors(access);
 		check(invalid(pools, lists)[0] == 0, "a second run changes nothing");
 
+		// 3. pool_additions.json: pieces added once, savable, in the pool's own lists (the real file is checked by the script)
+		String two_ = "{\"pools\": {\"minecraft:village/taiga/houses\": [{\"piece\": \"minecraft:village/snowy/houses/snowy_farm_1\", \"weight\": 2, \"processors\": \"minecraft:empty\"},"
+				+ "{\"piece\": \"a:b\", \"weight\": 1, \"processors\": \"no:such_list\"}], \"no:pool\": []}}";
+		check(PoolTuner.addPieces(access, two_) == 1, "one piece added; an unknown list and an unknown pool are skipped");
+		check(PoolTuner.addPieces(access, two_) == 0, "not a second time");
+		int farms = 0;
+		for (StructurePoolElement el : (List<StructurePoolElement>) templates.get(pools.get(new net.minecraft.resources.ResourceLocation("minecraft:village/taiga/houses"))))
+			if (PoolTuner.elementKey(el).equals("minecraft:village/snowy/houses/snowy_farm_1")) {
+				farms++;
+				if (StructurePoolElement.CODEC.encodeStart(ops, el).result().isEmpty()) farms = -9;
+			}
+		check(farms == 2, "weight 2 in the list generation reads, and the piece saves");
+		check(invalid(pools, lists)[0] == 0, "its processor list is the registry set's own");
+
 		System.out.println(fails == 0 ? "ALL " + checks + " CHECKS PASSED" : fails + " FAILED of " + checks);
 		System.exit(fails == 0 ? 0 : 1);
 	}

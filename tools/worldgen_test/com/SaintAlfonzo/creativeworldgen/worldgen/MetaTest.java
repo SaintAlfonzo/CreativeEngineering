@@ -287,14 +287,14 @@ public class MetaTest {
 				"the swamp hut takes " + hutConv / (double) hutKept + " of the YUNG hut's kept slots (share 0.1), none it rejected, none of the circle's");
 		check(directVanilla == nn, "the swamp hut picked by its own weight never generates (" + directVanilla + "/" + nn + ")");
 		Predicate<Holder<net.minecraft.world.level.biome.Biome>> any = b -> true;
-		check(MetaSlots.narrowBiomes(vanillaHut, any) == any, "outside a conversion a replacement keeps its own biome check");
+		check(MetaSlots.narrowBiomes(vanillaHut, any, seed, new ChunkPos(cx, 3)) == any, "outside a conversion a replacement keeps its own biome check");
 		cx = 0;
 		for (conv = null; cx < 1000 && (conv == null || !conv.convert()); cx++) conv = MetaSlots.decide(wIdx, hut, seed, cx, 3);
 		cx--;
 		MetaSlots.beginConversion(conv.targetEntry(), entry(hut, "ns:hut", 172), new ChunkPos(cx, 3));
-		Predicate<Holder<net.minecraft.world.level.biome.Biome>> narrowed = MetaSlots.narrowBiomes(vanillaHut, any);
+		Predicate<Holder<net.minecraft.world.level.biome.Biome>> narrowed = MetaSlots.narrowBiomes(vanillaHut, any, seed, new ChunkPos(cx, 3));
 		check(!MetaSlots.decide(wIdx, vanillaHut, seed, cx, 3).skip() && narrowed.test(swampB) && !narrowed.test(plainsB)
-				&& MetaSlots.narrowBiomes(circle, any) == any,
+				&& MetaSlots.narrowBiomes(circle, any, seed, new ChunkPos(cx, 3)) == any,
 				"in the YUNG hut's slot the swamp hut generates, only where the YUNG hut's biomes allow it");
 		MetaSlots.endConversion();
 		MetaSlots.Index both = MetaSlots.build(List.of(new StructureSet(List.of(entry(hut, "ns:hut", 172), entry(vanillaHut, "ns:swamp_hut", 1),

@@ -7,7 +7,8 @@
     "moving a structure": "Edit the group/* tags in structure_tags.json, then run python3 tools/gen_structure_groups.py: it adds the new member with a weight and frequency fitted to its mod default and leaves everything else alone. A tagged member with no entry here still works (the game fills in a rough default and flags it).",
     "estimates": "python3 tools/gen_structure_groups.py --check rewrites structure_group_estimates.md: expected structures per area for every structure, from its real biome areas.",
     "biome_frequency": "Group-level, optional: {\"#biome tag\" | \"biome id\": factor 0..1, ..., \"default\": factor}. Every member's frequency x the factor of the biome at its generation point (first match, else default; default 1 when left out). Rolled by patcherMod in generation and /locate alike. The vehicles: harsh 1.0, elsewhere 0.5.",
-    "surface_min": "surface_min.<structure id>: {y, lower_chance}. The structure starts where the ground above its first piece is at y or higher; under lower dry ground only with lower_chance (0..1, 0 when left out), never under the sea floor (Creative Worldgen StructureBiomeRules). A refused slot goes to the next member. The estimates report ignores it."
+    "surface_min": "surface_min.<structure id>: {y, lower_chance}. The structure starts where the ground above its first piece is at y or higher; under lower dry ground only with lower_chance (0..1, 0 when left out), never under the sea floor (Creative Worldgen StructureBiomeRules). A refused slot goes to the next member. The estimates report ignores it.",
+    "biome_chance": "biome_chance.<structure id>: {\"#biome tag\" or biome id: chance 0..1, ..., \"default\": chance}. The structure is rarer in some of its biomes: the first entry that matches the start's biome counts (default 1 when left out). A refused slot goes to the next member (Creative Worldgen StructureBiomeRules); a group's biome_frequency leaves it empty instead."
   },
   "groups": {
     "settlements": {
@@ -92,7 +93,7 @@
         },
         "towns_and_towers:village_badlands": {
           "weight": 100,
-          "frequency": 0.430191,
+          "frequency": 1.0,
           "fit_keep": false
         },
         "towns_and_towers:village_beach": {
@@ -163,11 +164,6 @@
         "towns_and_towers:village_swamp": {
           "weight": 100,
           "frequency": 0.582744,
-          "fit_keep": false
-        },
-        "towns_and_towers:village_wooded_badlands": {
-          "weight": 100,
-          "frequency": 0.340365,
           "fit_keep": false
         },
         "creativeworldgen:meta/village_towers": {
@@ -1021,11 +1017,6 @@
           "frequency": 0.417675,
           "fit_keep": false
         },
-        "farmers_structures:cooks_moss": {
-          "weight": 100,
-          "frequency": 1.0,
-          "fit_keep": false
-        },
         "farmers_structures:sushis": {
           "weight": 100,
           "frequency": 0.1058,
@@ -1396,11 +1387,16 @@
           "weight": 850,
           "frequency": 1.0,
           "tuned": "Corn Maze: weight 850, twice its group share at the old 400 (400 / 7233 -> 850 / 7683; owner 2026-11-14, plan_bugfix_1114.md 6.3, TODO locate #6). Was 400 instead of the fitted 987 (H&H port, 2026-11-08); kept by the weight strip"
+        },
+        "towns_and_towers:village_wooded_badlands": {
+          "weight": 100,
+          "frequency": 1.0,
+          "fit_keep": false
         }
       }
     },
     "floral": {
-      "note": "Floral houses: the five Beautify botanist houses, the small villager greenhouse and the flower house (owner, 2026-12-31). A grid of their own, so that biome_frequency can make them more common in flower biomes (land/flower) than elsewhere.",
+      "note": "Floral houses: the five Beautify botanist houses, the moss house, the small villager greenhouse and the flower house (owner, 2026-12-31). A grid of their own, so that biome_frequency can make them more common in flower biomes (land/flower) than elsewhere. A botanist stands only where its wood grows (land/oak, land/acacia, land/spruce; the sandstone one in deserts); the two spruce houses share one weight.",
       "placement": {
         "spacing": 28,
         "separation": 12,
@@ -1431,12 +1427,12 @@
           "fit_keep": false
         },
         "beautify:botanist_house_snowy": {
-          "weight": 100,
+          "weight": 50,
           "frequency": 1.0,
           "fit_keep": false
         },
         "beautify:botanist_house_taiga": {
-          "weight": 100,
+          "weight": 50,
           "frequency": 1.0,
           "fit_keep": false
         },
@@ -1446,6 +1442,11 @@
           "fit_keep": false
         },
         "villager_flower_house:flower_house": {
+          "weight": 100,
+          "frequency": 1.0,
+          "fit_keep": false
+        },
+        "farmers_structures:cooks_moss": {
           "weight": 100,
           "frequency": 1.0,
           "fit_keep": false
@@ -2340,6 +2341,23 @@
       "y": 100,
       "lower_chance": 0.15,
       "note": "Prefers high ground: 37 blocks above the sea, about the highest quarter of the land or more. The chance under lower ground puts about 3 of 4 bunkers under high ground (L35, owner, 2026-12-29)."
+    }
+  },
+  "biome_chance": {
+    "towns_and_towers:village_badlands": {
+      "#creativeworldgen:land/badlands": 1.0,
+      "default": 0.3,
+      "note": "Red sand first, rarer in deserts and savannas (owner, 2026-12-31)."
+    },
+    "towns_and_towers:pillager_outpost_badlands": {
+      "#creativeworldgen:land/badlands": 1.0,
+      "default": 0.3,
+      "note": "Follows the village."
+    },
+    "towns_and_towers:exclusives/pillager_outpost_rustic": {
+      "#creativeworldgen:land/flower": 1.0,
+      "default": 0.5,
+      "note": "More often in flower biomes (owner, 2026-12-31)."
     }
   },
   "priority": {

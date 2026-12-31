@@ -941,7 +941,8 @@
         "eugene:red_roof_castle",
         "creativeworldgen:meta/meteorite_village",
         "creativeworldgen:meta/village_siege_ring",
-        "creativeworldgen:meta/village_siege_camp"
+        "creativeworldgen:meta/village_siege_camp",
+        "!towns_and_towers:village_wooded_badlands"
       ]
     },
     "group/pillager_settlements": {
@@ -1103,6 +1104,7 @@
       "note": "Lone camps and cabins: the T&T wandering trader camp, every single-building house mod in the Overworld and the friendly villager tents/camps, and the fresh watchtower (with the other peaceful towers, 2026-10-12). The two Farmer's Structures houses whose biomes come from mods this pack does not have (Aether, Undergarden) stay out. The trader caravan meta takes its slots from the trader camps here (2026-10-30). The floral houses have a group of their own (2026-12-31).",
       "values": [
         "towns_and_towers:exclusives/village_wandering_trader_camp",
+        "towns_and_towers:village_wooded_badlands",
         "#type/house",
         "!#nether",
         "!beautify:botanist_house_desert",
@@ -1112,6 +1114,7 @@
         "!beautify:botanist_house_taiga",
         "!small_villager_greenhouse:small_villager_greenhouse",
         "!villager_flower_house:flower_house",
+        "!farmers_structures:cooks_moss",
         "!farmers_structures:aethers",
         "!farmers_structures:undergardens_sea",
         "#mod/villager_camps",
@@ -1129,7 +1132,8 @@
         "beautify:botanist_house_snowy",
         "beautify:botanist_house_taiga",
         "small_villager_greenhouse:small_villager_greenhouse",
-        "villager_flower_house:flower_house"
+        "villager_flower_house:flower_house",
+        "farmers_structures:cooks_moss"
       ]
     },
     "water_ok": {
@@ -1265,8 +1269,7 @@
         "villager_forge:villager_forge",
         "villager_tannery:tannery",
         "villager_windmill:windmill",
-        "farmers_structures:shepherd_farms",
-        "beautify:botanist_house_plains"
+        "farmers_structures:shepherd_farms"
       ]
     },
     "land/highlands": {
@@ -1397,7 +1400,8 @@
         "villager_archer_camp:villager_archer_camp",
         "villager_circus_tent:villager_circus_tent",
         "villager_tannery:tannery",
-        "farmers_structures:shepherd_farms"
+        "farmers_structures:shepherd_farms",
+        "farmers_structures:cooks_moss"
       ]
     },
     "land/birch": {
@@ -1425,10 +1429,8 @@
         "towns_and_towers:village_meadow",
         "towns_and_towers:village_sunflower_plains",
         "villager_flower_house:flower_house",
-        "beautify:botanist_house_plains",
-        "beautify:botanist_house_taiga",
-        "beautify:botanist_house_savanna",
-        "small_villager_greenhouse:small_villager_greenhouse"
+        "small_villager_greenhouse:small_villager_greenhouse",
+        "farmers_structures:cooks_moss"
       ]
     },
     "land/dark_forest": {
@@ -1548,7 +1550,10 @@
         "towns_and_towers:village_snowy_taiga",
         "towns_and_towers:village_grove",
         "towns_and_towers:village_snowy_slopes",
-        "beautify:botanist_house_taiga"
+        "towns_and_towers:pillager_outpost_grove",
+        "towns_and_towers:pillager_outpost_snowy_slopes",
+        "towns_and_towers:pillager_outpost_snowy_taiga",
+        "snowy_tents:snowy_tent"
       ]
     },
     "land/snowy": {
@@ -1586,8 +1591,7 @@
         "towns_and_towers:village_grove",
         "towns_and_towers:village_snowy_slopes",
         "towns_and_towers:village_snowy_taiga",
-        "farmers_structures:fishs_stew",
-        "beautify:botanist_house_snowy"
+        "farmers_structures:fishs_stew"
       ]
     },
     "land/icy": {
@@ -1618,8 +1622,8 @@
         "towns_and_towers:mimic_desert",
         "towns_and_towers:pillager_outpost_desert",
         "towns_and_towers:village_badlands",
-        "towns_and_towers:village_wooded_badlands",
-        "beautify:botanist_house_desert"
+        "beautify:botanist_house_desert",
+        "towns_and_towers:pillager_outpost_badlands"
       ]
     },
     "land/badlands": {
@@ -1639,9 +1643,7 @@
         "takesapillage:bastille",
         "takesapillage:pillager_camp",
         "towns_and_towers:pillager_outpost_badlands",
-        "towns_and_towers:pillager_outpost_wooded_badlands",
         "towns_and_towers:village_badlands",
-        "towns_and_towers:village_wooded_badlands",
         "villager_gold_washing_facility:villager_gold_washing_facility"
       ]
     },
@@ -1676,7 +1678,8 @@
         "towns_and_towers:pillager_outpost_savanna",
         "villager_country_house:country_house",
         "farmers_structures:shepherd_farms",
-        "beautify:botanist_house_savanna"
+        "towns_and_towers:village_badlands",
+        "towns_and_towers:pillager_outpost_badlands"
       ]
     },
     "land/warm_dry": {
@@ -1774,7 +1777,8 @@
       "note": "Biome fit: Oak towers. Spawn in the land/oak biomes. Real tag: creativeworldgen:land/oak.",
       "values": [
         "mini_clock_tower:mini_clock_tower",
-        "mysticrift_pillagers_towers_aris:oak_wood_pillager_tower"
+        "mysticrift_pillagers_towers_aris:oak_wood_pillager_tower",
+        "beautify:botanist_house_plains"
       ]
     },
     "land/spruce": {
@@ -1782,13 +1786,16 @@
       "values": [
         "forest_watchtower:forest_watchtower",
         "watchtower_building:abandoned_watchtower",
-        "watchtower_building:fresh_watchtower"
+        "watchtower_building:fresh_watchtower",
+        "beautify:botanist_house_snowy",
+        "beautify:botanist_house_taiga"
       ]
     },
     "land/acacia": {
       "note": "Biome fit: Acacia tower (Mysticrift). Spawn in the land/acacia biomes. Real tag: creativeworldgen:land/acacia.",
       "values": [
-        "mysticrift_pillagers_towers_aris:acacia_pillager_tower"
+        "mysticrift_pillagers_towers_aris:acacia_pillager_tower",
+        "beautify:botanist_house_savanna"
       ]
     },
     "land/mangrove": {
@@ -2205,6 +2212,33 @@
         "!minecraft:buried_treasure",
         "!farmers_structures:ratatouilles",
         "!farmers_structures:squids"
+      ]
+    },
+    "land/temperate_warm": {
+      "note": "Climate: temperate and warm land, not hot (no desert, no badlands): plains, woods, flower fields, savannas, shrublands (Iberian villages and their outposts; owner, 2026-12-31). Without the wilderness biomes; swamps and jungles have villages of their own.",
+      "values": [
+        "towns_and_towers:exclusives/village_iberian",
+        "towns_and_towers:exclusives/pillager_outpost_iberian"
+      ]
+    },
+    "land/temperate_cold": {
+      "note": "Climate: temperate and cold land, snowy land included: plains, woods, flower fields, shrublands, taigas (rustic villages and their outposts; owner, 2026-12-31). Without the wilderness biomes.",
+      "values": [
+        "towns_and_towers:exclusives/village_rustic",
+        "towns_and_towers:exclusives/pillager_outpost_rustic"
+      ]
+    },
+    "land/jungle_extreme": {
+      "note": "Biome type: the wildest jungles: mountains, rocks, amethyst canyon and rainforest (Nilotic villages; owner, 2026-12-31).",
+      "values": [
+        "towns_and_towers:exclusives/village_nilotic"
+      ]
+    },
+    "land/remote": {
+      "note": "Every biome in which a lone house or camp of group/remote has a place (the tents of the wooded badlands village and its pillager camp; owner, 2026-12-31).",
+      "values": [
+        "towns_and_towers:village_wooded_badlands",
+        "towns_and_towers:pillager_outpost_wooded_badlands"
       ]
     }
   }

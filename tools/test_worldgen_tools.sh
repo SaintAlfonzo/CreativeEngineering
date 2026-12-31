@@ -9,6 +9,8 @@
 #   6. MetaTest: meta structures (codec on the real meta_structures.json and bad input, the anchor's frequency roll, reach and clearance)
 #   7. FitTest: biome fits (the node sim's staged fits parsed by StructureBiomeFits, bad input, fit unions, value-based membership)
 #  7b. SurfaceMinTest: structures that prefer high ground (surface_min in structure_groups.json) and the roll for lower ground
+#  7c. BiomeChanceTest: biome_chance in structure_groups.json and its roll; WetGround (ground under swamp streets, water around
+#      sunk structures)
 #   8. LocateTest: locate counters (misses before a hit, stages, batch capture) and Distant Horizons' fake seabed roll
 #   9. tools/check_worldgen_json.py: kubejs/data worldgen JSON has the keys 1.19.2's codecs require (ported 1.20 data)
 #  10. PoolTunerTest: canonical pool order, processor lists of pieces added in code rebound to the world's registry
@@ -74,12 +76,28 @@ node tools/structure_tuning_sim.js "$T/fits_report.md" "$T/fits" > /dev/null
 java -cp "$T/stub:$T/test:$CP" com.SaintAlfonzo.creativeworldgen.worldgen.FitTest "$T/fits/fits.json" 2>&1 | grep -E '^(ok|FAIL|ALL|[0-9]+ FAILED)|Exception|Error' || status=1
 echo "== 7b. surface minimum (the underground bunker)"
 java -cp "$T/stub:$T/test:$CP" com.SaintAlfonzo.creativeworldgen.worldgen.SurfaceMinTest "$T/fits/rules_surface_min.json" 2>&1 | grep -E '^(ok|FAIL|ALL|[0-9]+ FAILED)|Exception|Error' || status=1
+echo "== 7c. chances per biome, streets and sunk structures in shallow water"
+java -cp "$T/stub:$T/test:$CP" com.SaintAlfonzo.creativeworldgen.worldgen.BiomeChanceTest "$T/fits/rules_biome_chance.json" 2>&1 | grep -E '^(ok|FAIL|ALL|[0-9]+ FAILED)|Exception|Error' || status=1
 echo "== 8. locate"
 java -cp "$T/stub:$T/test:$CP" com.SaintAlfonzo.creativeworldgen.worldgen.LocateTest 2>&1 | grep -E '^(ok|FAIL|ALL|[0-9]+ FAILED)|Exception|Error' || status=1
 echo "== 9. worldgen JSON shape (1.19.2 codecs)"
 python3 tools/check_worldgen_json.py || status=1
 echo "== 10. pool order + processor rebind"
 java -cp "$T/stub:$T/test:$CP" com.SaintAlfonzo.creativeworldgen.worldgen.PoolTunerTest 2>&1 | grep -E '^(ok|FAIL|ALL|[0-9]+ FAILED)|Exception|Error' || status=1
+python3 - <<'PY' || status=1
+import json, os, sys
+sys.path.insert(0, 'tools')
+import structure_render as S
+bad = 0
+for pool, rows in json.load(open('kubejs/generation_scripts/worldgen/pool_additions.json'))['pools'].items():
+	for r in rows:
+		ns, name = r['processors'].split(':')
+		own = os.path.exists(f'development/creativeWorldgen/src/main/resources/data/{ns}/worldgen/processor_list/{name}.json')
+		got = S.template(r['piece'])
+		if not got or not own or r['weight'] < 1: bad += 1; print('FAIL', pool, r)
+print('FAIL pool_additions.json' if bad else 'ok   pool_additions.json: every piece has a template, every processor list is ours')
+sys.exit(bad > 0)
+PY
 echo "== 11. biome tuner disk cache"
 wait "$step11" || true
 cat "$T/step11.out"

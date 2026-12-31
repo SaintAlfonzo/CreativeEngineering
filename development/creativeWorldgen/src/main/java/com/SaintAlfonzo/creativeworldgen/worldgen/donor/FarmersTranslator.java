@@ -38,6 +38,8 @@ import java.util.TreeMap;
  * <li>Templates: items {@code count} -> {@code Count} with the few components 1.19.2 has as {@code tag}; blocks 1.19.2
  * lacks are mapped ({@link #mapBlock}) or become air with their block entity dropped; entities of mods or keys 1.19.2
  * does not know are stripped.</li>
+ * <li>The piranha and the turtle house keep their animals and tools: Aquaculture's become pike, sea turtles and vanilla
+ * items ({@link #FISH_FOR}, {@link #mapName}) until the pack's own fishing work (STP-56).</li>
  * <li>The cod pond and the fish stew hut get variants where some fish are Upgrade Aquatic pike and perch.</li>
  * <li>The carp pond (gone from 1.0.6, spawns without fish here) gets an empty structure set.</li>
  * </ul>
@@ -60,6 +62,13 @@ final class FarmersTranslator {
 			"fish_stew_spawn", "minecraft:salmon");
 	private static final String PIKE = "upgrade_aquatic:pike";
 	private static final String PERCH = "upgrade_aquatic:perch";
+	/** Aquaculture's animals and its fish mount (not in the pack) -> what stands in. */
+	private static final Map<String, String> FISH_FOR = Map.of(
+			"aquaculture:tambaqui", PIKE,
+			"aquaculture:carp", PERCH,
+			"aquaculture:box_turtle", "minecraft:turtle",
+			"aquaculture:arrau_turtle", "minecraft:turtle",
+			"aquaculture:oak_fish_mount", "minecraft:item_frame");
 	/** Variant suffix -> the fish at index i (of the template's fish, in order) becomes ... (null = stays). */
 	private static final String[] FISH_VARIANTS = {"pike", "perch", "pike_perch"};
 
@@ -227,6 +236,12 @@ final class FarmersTranslator {
 			CompoundTag entity = entities.getCompound(i);
 			CompoundTag nbt = entity.getCompound("nbt");
 			String id = nbt.getString("id");
+			String standIn = FISH_FOR.get(id);
+			if (standIn != null && ForgeRegistries.ENTITY_TYPES.containsKey(new ResourceLocation(standIn))) {
+				count("entities mapped " + id);
+				nbt.putString("id", id = standIn);
+				nbt.remove("Variant");
+			}
 			if (!ForgeRegistries.ENTITY_TYPES.containsKey(new ResourceLocation(id))) {
 				count("entities dropped " + id);
 				continue;
@@ -320,6 +335,41 @@ final class FarmersTranslator {
 				return "minecraft:sand";
 			case "minecraft:suspicious_gravel":
 				return "minecraft:gravel";
+			// Aquaculture and Aquaculture Delight, until the pack's own fishing work
+			case "aquaculture:worm_farm":
+				return "minecraft:composter";
+			case "aquaculture:tackle_box":
+				return "minecraft:barrel";
+			case "aquaculture:iron_fishing_rod":
+				return "minecraft:fishing_rod";
+			case "aquaculture:iron_hook":
+				return "minecraft:tripwire_hook";
+			case "aquaculture:fishing_line":
+			case "aquaculture:worm":
+				return "minecraft:string";
+			case "aquaculture:bobber":
+				return "minecraft:feather";
+			case "aquaculture:iron_fillet_knife":
+				return "farmersdelight:iron_knife";
+			case "aquaculture:fish_fillet_raw":
+				return "farmersdelight:cod_slice";
+			case "aquaculture:fish_fillet_cooked":
+				return "farmersdelight:cooked_cod_slice";
+			case "aquaculture:carp":
+				return PERCH;
+			case "aquaculture:tambaqui":
+				return PIKE;
+			case "aquaculture:box_turtle":
+			case "aquaculture:arrau_turtle":
+			case "aquaculture:starshell_turtle":
+				return "minecraft:scute";
+			case "aquaculturedelight:halaszle":
+			case "aquaculturedelight:unusual_fish_soup":
+			case "aquaculturedelight:turtle_meat_dish":
+			case "aquaculture:turtle_soup":
+				return "farmersdelight:fish_stew";
+			case "aquaculturedelight:cooked_small_turtle_meat":
+				return "minecraft:dried_kelp";
 			default:
 				break;
 		}
@@ -355,6 +405,7 @@ final class FarmersTranslator {
 				changed = true;
 			}
 			case "minecraft:suspicious_sand", "minecraft:suspicious_gravel" -> state.remove("Properties");
+			case "aquaculture:tackle_box" -> props.remove("waterlogged");   // a barrel keeps the facing, a composter the level
 			default -> {
 			}
 		}
@@ -368,7 +419,7 @@ final class FarmersTranslator {
 			count("blocks mapped " + name);
 			state.putString("Name", to);
 		}
-		return changed && (name.equals("minecraft:decorated_pot") || name.startsWith("minecraft:suspicious_"));
+		return changed && (name.equals("minecraft:decorated_pot") || name.startsWith("minecraft:suspicious_") || name.startsWith("aquaculture:"));
 	}
 
 	private static int parse(String value, int fallback) {

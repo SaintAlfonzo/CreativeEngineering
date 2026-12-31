@@ -127,7 +127,15 @@ ServerEvents.tags('worldgen/structure', function (e) {
 		// matching (Creative Common refuses them), so they keep their own placement (owner call TODO structures/earthfill
 		// #17). the carp pond: a 4-layer dirt bowl under its grass rim, start height -4
 		'farmers_structures:aquacultures_carp',
+		// STP-61, STP-64: the swamp outpost one block (start height -1: its first course of slabs lies in the mud) and
+		// the mangrove tower two (-2: roots and the grass pad under water, the stairs begin at the surface)
+		'towns_and_towers:pillager_outpost_swamp', 'mysticrift_pillagers_towers_aris:mangrove_pillager_tower',
 	])
+	// Structures in shallow water (Creative Worldgen WetGround; STP-61, STP-64). paths: dirt under the streets, packed mud
+	// instead of planks and some grass beside them where the ground is at most 4 blocks down. sunk: the air a sunk
+	// template saves does not cut a hole into the water around it.
+	global.tags.add(e, 'creativeworldgen:wet_ground/paths', ['towns_and_towers:village_swamp'])
+	global.tags.add(e, 'creativeworldgen:wet_ground/sunk', ['towns_and_towers:pillager_outpost_swamp', 'mysticrift_pillagers_towers_aris:mangrove_pillager_tower'])
 
 	// Seabed clearance (TODO structures/terrain #7; Creative Common SeabedClearance): underground structures at a fixed
 	// height (Terralith's caves y -40..40, Subterrestrial's land cabins y 6..48) whose box top comes within 8 blocks of

@@ -71,6 +71,13 @@ import java.util.function.Predicate;
  * and never under the sea floor or a river bed (ground below sea level). The chance is a roll from the world seed, the
  * chunk and the structure. A refused slot goes to the set's next pick, as for a wrong biome. /locate skips such slots too
  * (LocatePrediction#fits reads the same column and roll: a jigsaw's generation point is the middle of its first piece).
+ *
+ * BIOME CHANCE: biome_chance in structure_groups.json ({"structure id": {"#biome tag" | "biome id": 0.3, "default": 1}}, staged
+ * on its own) makes a structure rarer in some of its biomes than in others: a badlands village may stand in a desert, but
+ * more often on red sand. The first entry the start's biome matches counts ("default", 1 when left out, for the rest), against
+ * one roll per world seed, chunk and structure. It is part of the biome check ({@link #filter(Structure, Predicate, long,
+ * ChunkPos)}), so a refused slot goes to the set's next pick, unlike a group's biome_frequency, which leaves the slot empty;
+ * /locate and the metas that take this structure's slot make the same roll.
  */
 public final class StructureBiomeRules {
 
@@ -98,6 +105,15 @@ public final class StructureBiomeRules {
 	private static volatile Map<Structure, ActiveMin> minActive = Map.of();
 
 	record ActiveMin(SurfaceMin min, int idHash) {}
+
+	/** Keeps the biome_chance roll apart from the other rolls of the same structure in the same chunk. */
+	private static final int CHANCE_SALT = 0x2C1B3C6D;
+
+	/** biome_chance, staged by structure_overrides.js: structure id -> its chances. */
+	private static volatile Map<String, StructureFrequencies.Factors> stagedChance = Map.of();
+	private static volatile Map<Structure, ActiveChance> chanceActive = Map.of();
+
+	record ActiveChance(StructureFrequencies.Factors chances, int idHash) {}
 
 	private StructureBiomeRules() {}
 
@@ -143,6 +159,26 @@ public final class StructureBiomeRules {
 		stagedMin = out;
 	}
 
+	/** {"structure id": {"#biome tag" | "biome id" | "default": 0..1}}; "{}" clears. Bad input stages nothing and is logged. */
+	public static void stageBiomeChance(String json) {
+		Map<String, StructureFrequencies.Factors> out = new LinkedHashMap<>();
+		try {
+			for (Map.Entry<String, JsonElement> e : JsonParser.parseString(json).getAsJsonObject().entrySet()) {
+				Map<String, Float> raw = new LinkedHashMap<>();
+				for (Map.Entry<String, JsonElement> c : e.getValue().getAsJsonObject().entrySet()) {
+					float chance = c.getValue().getAsFloat();
+					if (!(chance >= 0 && chance <= 1)) throw new IllegalArgumentException(e.getKey() + " " + c.getKey() + " " + chance + " outside 0..1");
+					raw.put(c.getKey(), chance);
+				}
+				out.put(e.getKey(), StructureFrequencies.Factors.parse(raw));
+			}
+		} catch (RuntimeException e) {
+			LOG.error("[structure-biome-rules] bad biome_chance from structure_overrides.js, staging nothing: {}", e.toString());
+			out.clear();
+		}
+		stagedChance = out;
+	}
+
 	// ── lifecycle ────────────────────────────────────────────────────────────
 
 	@SubscribeEvent(priority = EventPriority.HIGH)
@@ -157,10 +193,13 @@ public final class StructureBiomeRules {
 		staged = Map.of();
 		minActive = Map.of();
 		stagedMin = Map.of();
+		chanceActive = Map.of();
+		stagedChance = Map.of();
 	}
 
 	static void activate(MinecraftServer server) {
 		minActive = Map.of();
+		chanceActive = Map.of();
 		if (!WorldgenConfig.structureBiomeRulesEnabled()) {
 			active = Map.of();
 			surfaceActive = Map.of();
@@ -168,6 +207,7 @@ public final class StructureBiomeRules {
 			return;
 		}
 		activateSurfaceMin(server.registryAccess().registryOrThrow(Registry.STRUCTURE_REGISTRY));
+		activateBiomeChance(server.registryAccess().registryOrThrow(Registry.STRUCTURE_REGISTRY));
 		if (staged.isEmpty()) {
 			active = Map.of();
 			surfaceActive = Map.of();
@@ -219,6 +259,22 @@ public final class StructureBiomeRules {
 					e.getKey(), e.getValue().y(), e.getValue().lowerChance());
 		}
 		minActive = min;
+	}
+
+	private static void activateBiomeChance(Registry<Structure> structures) {
+		Map<Structure, ActiveChance> chances = new IdentityHashMap<>();
+		for (Map.Entry<String, StructureFrequencies.Factors> e : stagedChance.entrySet()) {
+			Structure s = structures.get(new ResourceLocation(e.getKey()));
+			if (s == null) LOG.warn("[structure-biome-rules] biome_chance: {} is not registered; skipped", e.getKey());
+			else chances.put(s, activeChance(e.getKey(), e.getValue()));
+		}
+		chanceActive = chances;
+		if (!chances.isEmpty()) LOG.info("[structure-biome-rules] biome_chance: {} structure(s) start more rarely in some of their biomes: {}",
+				chances.size(), String.join(", ", stagedChance.keySet()));
+	}
+
+	static ActiveChance activeChance(String id, StructureFrequencies.Factors chances) {
+		return new ActiveChance(chances, LegacyIds.seed(id).hashCode() ^ CHANCE_SALT);
 	}
 
 	static ActiveMin activeMin(String id, SurfaceMin min) {
@@ -280,6 +336,15 @@ public final class StructureBiomeRules {
 		minActive = table;
 	}
 
+	/** Headless tests: install a biome_chance table directly / read the staged one. */
+	static void setBiomeChanceForTest(Map<Structure, ActiveChance> table) {
+		chanceActive = table;
+	}
+
+	static Map<String, StructureFrequencies.Factors> stagedBiomeChanceForTest() {
+		return stagedChance;
+	}
+
 	static Map<String, SurfaceMin> stagedSurfaceMinForTest() {
 		return stagedMin;
 	}
@@ -331,6 +396,15 @@ public final class StructureBiomeRules {
 			}
 		}
 		return start;
+	}
+
+	/** {@link #filter(Structure, Predicate)} for a start in this chunk: also this slot's biome_chance roll. */
+	public static Predicate<Holder<Biome>> filter(Structure structure, Predicate<Holder<Biome>> valid, long seed, ChunkPos chunk) {
+		Predicate<Holder<Biome>> rules = filter(structure, valid);
+		ActiveChance a = chanceActive.get(structure);
+		if (a == null) return rules;
+		double roll = StructureFrequencies.roll(seed, chunk.x, chunk.z, a.idHash());
+		return holder -> rules.test(holder) && roll < a.chances().at(holder);
 	}
 
 	/** ChunkGenerator#tryGenerateStructure: the structure's valid-biome check, minus the biomes a rule keeps it out of. */

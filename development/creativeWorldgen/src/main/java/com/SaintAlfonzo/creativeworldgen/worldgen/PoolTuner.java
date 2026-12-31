@@ -59,7 +59,9 @@ import java.util.regex.Pattern;
  *  1. rewrites pool_config.json from what it found (new pools/pieces added with current = original,
  *     your current/enabled edits kept, pieces that vanished kept only if you had edited them);
  *  2. resolves pool_tags.json (same value syntax as structure_tags.json) into per-piece multipliers;
- *  3. rebuilds every pool whose weights changed, and writes pool_tag_report.md.
+ *  3. adds the pieces of pool_additions.json first (pieces of one village in the pool of another; {@link #addPieces}),
+ *     so that they are tuned like any mod's piece;
+ *  4. rebuilds every pool whose weights changed, and writes pool_tag_report.md.
  *
  * Pool order: the pools reach this event in an order that changes from one JVM run to the next (some mod rebuilds
  * them through an identity-hashed collection; the 10 versions of pool_tag_report.md in git list the desert houses in
@@ -163,6 +165,11 @@ public final class PoolTuner {
 	public static void onServerAboutToStart(ServerAboutToStartEvent event) {
 		LootContainerSwaps.load();
 		try {
+			addPieces(event.getServer().registryAccess(), WorldgenFiles.readText(ADDITIONS));
+		} catch (Throwable t) {
+			LOG.error("[pool-tuning] {} not read, no pieces added", ADDITIONS, t);
+		}
+		try {
 			rebindProcessors(event.getServer().registryAccess());
 		} catch (Throwable t) {
 			LOG.error("[pool-tuning] processor lists not rebound; pieces added in code may be dropped when a chunk reloads", t);
@@ -173,6 +180,46 @@ public final class PoolTuner {
 		} catch (Throwable t) {
 			LOG.error("[pool-tuning] failed, pools left at their mod/vanilla weights", t);
 		}
+	}
+
+	static final String ADDITIONS = BiomeLayoutTuner.WORLDGEN_DIR + "pool_additions.json";
+
+	/**
+	 * pool_additions.json: {"pools": {"pool id": [{"piece": "template id", "weight": 2, "processors": "list id"}]}}. Rigid pieces
+	 * that leave out their saved air, like the vanilla village houses. A pool that already has the piece (the same pool object
+	 * in a second world of one session) keeps it once. Returns how many were added.
+	 */
+	static int addPieces(RegistryAccess access, String json) throws IllegalAccessException {
+		if (json == null) return 0;
+		Registry<StructureTemplatePool> pools = access.registryOrThrow(Registry.TEMPLATE_POOL_REGISTRY);
+		Registry<StructureProcessorList> lists = access.registryOrThrow(Registry.PROCESSOR_LIST_REGISTRY);
+		int added = 0;
+		for (Map.Entry<String, com.google.gson.JsonElement> e : parseLenient(json).getAsJsonObject("pools").entrySet()) {
+			StructureTemplatePool pool = pools.get(new ResourceLocation(e.getKey()));
+			if (pool == null) {
+				LOG.warn("[pool-tuning] pool_additions.json: no pool {}", e.getKey());
+				continue;
+			}
+			List<Pair<StructurePoolElement, Integer>> raw = rawTemplates(pool);
+			Set<String> have = new LinkedHashSet<>();
+			for (Pair<StructurePoolElement, Integer> p : raw) have.add(elementKey(p.getFirst()));
+			for (com.google.gson.JsonElement el : e.getValue().getAsJsonArray()) {
+				com.google.gson.JsonObject o = el.getAsJsonObject();
+				String piece = o.get("piece").getAsString();
+				Optional<Holder<StructureProcessorList>> list = lists.getHolder(ResourceKey.create(Registry.PROCESSOR_LIST_REGISTRY,
+						new ResourceLocation(o.get("processors").getAsString())));
+				if (list.isEmpty()) {
+					LOG.warn("[pool-tuning] pool_additions.json: {} names an unknown processor list {}; skipped", piece, o.get("processors"));
+					continue;
+				}
+				if (!have.add(piece)) continue;
+				raw.add(Pair.of(StructurePoolElement.legacy(piece, list.get()).apply(StructureTemplatePool.Projection.RIGID), Math.max(1, o.get("weight").getAsInt())));
+				added++;
+			}
+			writePool(pool, raw);
+		}
+		LOG.info("[pool-tuning] {} piece(s) of pool_additions.json added to {} pool(s)", added, parseLenient(json).getAsJsonObject("pools").size());
+		return added;
 	}
 
 	/**

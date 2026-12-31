@@ -80,12 +80,13 @@ def pack():
 	import gen_structure_groups as g
 	P = g.Pack(); doc = json.loads(g.GROUPS.read_text())
 	live = json.loads((ROOT / 'kubejs/exported/worldgen/structuregen.json').read_text())['structures']
-	pools = {i: frozenset(live[i]['biomes']['resolved']) if i in live else P.pool_all.get(i, frozenset()) for i in P.all_ids}
+	dump = lambda i: i in live and (i.startswith('creativeworldgen:meta/') or not P.pool_all.get(i))      # the pack files know an edit before the game has run; only the metas are read from the dump
+	pools = {i: frozenset(live[i]['biomes']['resolved']) if dump(i) else P.pool_all.get(i, frozenset()) for i in P.all_ids}
 	wet = {b for b in frozenset().union(*pools.values()) if b.endswith('ocean') or b.endswith('river')}; pools = {i: v if i in P.tag_members['water_ok'] else v - wet for i, v in pools.items()}      # biome_rules.water: not in the dump
 	S = {}
 	with tempfile.TemporaryDirectory() as t:
 		subprocess.run(['node', str(ROOT / 'tools/structure_tuning_sim.js'), t + '/report.md', t], check=True, stdout=subprocess.DEVNULL)
-		freq = json.loads(Path(t, 'frequencies.json').read_text()); factor = json.loads(Path(t, 'biome_frequency.json').read_text())
+		freq = json.loads(Path(t, 'frequencies.json').read_text()); factor = json.loads(Path(t, 'biome_frequency.json').read_text()); chance = json.loads(Path(t, 'rules_biome_chance.json').read_text())
 		for n in doc['groups']:
 			if n in RULES['left_out']: continue
 			d = json.loads(Path(t, f'creativeworldgen/worldgen/structure_set/group/{n}.json').read_text())
@@ -102,7 +103,7 @@ def pack():
 				for i, sh in sorted(l): C[a].append((i, at, min(1, at + sh))); at = min(1, at + sh)
 			S[n] = dict(p=d['placement'], mem=mem, conv=C, skip={i for l in conv.values() for i, _ in l}, freq=freq.get('creativeworldgen:group/' + n, {}))
 	peace = doc['priority']['peaceful']
-	return dict(sets=S, pools=pools, harsh=g.resolve_biome_tag('creativeworldgen:harsh', P._raw, {}), harsh_groups=[k.split('group/')[1] for k in factor],
+	return dict(sets=S, pools=pools, chance={i: [(k == 'default' or sorted(P.biome_entry(k)), v) for k, v in c.items()] for i, c in chance.items()}, harsh=g.resolve_biome_tag('creativeworldgen:harsh', P._raw, {}), harsh_groups=[k.split('group/')[1] for k in factor],
 		hostile=[h for h in peace['hostile']], big=set(P.tag_members.get('priority/big_settlements', ())), tags=P.tag_members)
 
 # ── layers and regions ───────────────────────────────────────────────────────
@@ -329,6 +330,7 @@ def place(w, K, new, salt=None, only=None):
 					if j < 0: break
 				s, v = left.pop(i); tot -= v
 				if s in S['skip'] or b not in fit[s]: continue
+				if s in K['chance'] and roll(seed, cx, cz, jhash(legacy(s)) ^ 0x2C1B3C6D) >= next((v for e, v in K['chance'][s] if e is True or N[b] in e), 1.): continue      # biome_chance: the slot goes to the next member
 				f = S['freq'].get(s, 1.) if not new or s not in T['frequency'] else T['frequency'][s]
 				if new and s in T['depth']:
 					lo, hi = T['depth'][s]; e = at(w['shore'], x, z)
@@ -576,7 +578,7 @@ def outline(nos, names):
 def _both(q): w, K = q; return place(w, K, False), place(w, K, True)
 def load(nos):
 	with Pool(min(4, len(nos))) as Q: W = Q.map(world, nos)
-	K = pack(); M = [w for w in W if w['no'] in RULES['measured_on']] or W[:3]; key = hashlib.sha256(repr((json.dumps(RULES), [(n, sorted(s['p'].items(), key=str), s['mem'], sorted(s['conv'].items()), sorted(s['freq'].items())) for n, s in K['sets'].items()], sorted((i, sorted(v)) for i, v in K['pools'].items()))).encode() + b''.join(w['biome'].tobytes() + w['sea'].tobytes() for w in M) + Path(__file__).read_bytes()).hexdigest()[:16]
+	K = pack(); M = [w for w in W if w['no'] in RULES['measured_on']] or W[:3]; key = hashlib.sha256(repr((json.dumps(RULES), K['chance'], [(n, sorted(s['p'].items(), key=str), s['mem'], sorted(s['conv'].items()), sorted(s['freq'].items())) for n, s in K['sets'].items()], sorted((i, sorted(v)) for i, v in K['pools'].items()))).encode() + b''.join(w['biome'].tobytes() + w['sea'].tobytes() for w in M) + Path(__file__).read_bytes()).hexdigest()[:16]
 	kept = Path(tempfile.gettempdir()) / f'structure_map_{key}.json'        # the slow part, made again when a rule, a layer or a pack file changes
 	if kept.exists(): K.update(json.loads(kept.read_text())); return W, K
 	K['flat'] = flatten(M, K); settle_thin(M, K, K['today']); kept.write_text(json.dumps({k: K[k] for k in ('flat', 'thin', 'today')})); return W, K

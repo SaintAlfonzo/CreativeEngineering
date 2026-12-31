@@ -138,6 +138,8 @@ Needs `farmers_upstream/` in the game folder (and on the server) and the Creativ
   pools and templates (Aether, Undergarden, Afterdark, Deeper and Darker, flesh, Bumblezone) are not served.
 - **Fish:** the cod pond and the stew hut pools get 3 extra pieces each: every second fish a pike, a perch, or alternating
   pike / perch (1 in 4 ponds keeps cod only). Needs Upgrade Aquatic.
+- **Other fish houses** (STP-56 of [plan_structure_placement.md](plan_structure_placement.md)): Aquaculture's fish, turtles, items and blocks become ones of the pack: pike, perch, sea turtles, item frame,
+  composter, barrel, Farmer's Delight items. The piranha and turtle houses had empty water before. The real ones come with the fishing work: `structure-rates-and-groups #14`.
 - **Carp:** the donor serves an empty `aquacultures_carp_with_all`, and the pack tags no longer name the carp pond.
 - **Pack data:** land fits in `structure_tags.json` (cacaos `land/jungle`, fishs_stew `land/snowy`, ratatouilles `land/swamp`,
   squids `land/taiga` + `land/dark_forest`, shepherd farms and the cod pond with the old cook / carp fits), the first four plus

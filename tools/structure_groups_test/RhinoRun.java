@@ -12,7 +12,7 @@ import java.util.*;
  */
 public class RhinoRun {
 	static final Map<String, String> files = new TreeMap<>();
-	static String report, staged, biomeFactors, rules, surfaceMin, fits, replacements, priority;
+	static String report, staged, biomeFactors, rules, surfaceMin, biomeChance, fits, replacements, priority;
 	static final List<String> logs = new ArrayList<>();
 	static final Map<String, List<String>> tags = new TreeMap<>();
 	static final Map<String, List<String>> biomeTags = new TreeMap<>();
@@ -28,6 +28,7 @@ public class RhinoRun {
 		public void stageBiomeFactors(String j) { biomeFactors = j; }
 		public void stageRules(String j) { rules = j; }
 		public void stageSurfaceMin(String j) { surfaceMin = j; }
+		public void stageBiomeChance(String j) { biomeChance = j; }
 		public void stageFits(String j) { fits = j; }
 		public void stageReplacements(String j) { replacements = j; }
 		public void stagePriority(String j) { priority = j; }
@@ -62,7 +63,7 @@ public class RhinoRun {
 			"global.NCH = { cfgClass: function (m, c) { try { return Java.loadClass('com.SaintAlfonzo.' + m + '.' + c) } catch (err) { return null } } };",
 			"var Java = { loadClass: function (n) {",
 			"  if (n.indexOf('StructureBiomeFits') >= 0) { if (__HOST.noPatcher()) throw new Error('Class not found ' + n); return { stage: function (j) { __HOST.stageFits(j) } } }",
-			"  if (n.indexOf('StructureBiomeRules') >= 0) { if (__HOST.noPatcher()) throw new Error('Class not found ' + n); return { stage: function (j) { __HOST.stageRules(j) }, stageSurfaceMin: function (j) { __HOST.stageSurfaceMin(j) } } }",
+			"  if (n.indexOf('StructureBiomeRules') >= 0) { if (__HOST.noPatcher()) throw new Error('Class not found ' + n); return { stage: function (j) { __HOST.stageRules(j) }, stageSurfaceMin: function (j) { __HOST.stageSurfaceMin(j) }, stageBiomeChance: function (j) { __HOST.stageBiomeChance(j) } } }",
 			"  if (n.indexOf('StructureFrequencies') >= 0) { if (__HOST.noPatcher()) throw new Error('Class not found ' + n); return { stage: function (j) { __HOST.stage(j) }, stageBiomeFactors: function (j) { __HOST.stageBiomeFactors(j) } } }",
 			"  if (n.indexOf('MetaStructure') >= 0) { if (__HOST.noPatcher()) throw new Error('Class not found ' + n); return {} }",
 			"  if (n.indexOf('PlacementPriority') >= 0) { if (__HOST.noPatcher()) throw new Error('Class not found ' + n); return { stage: function (j) { __HOST.stagePriority(j) } } }",
@@ -90,6 +91,7 @@ public class RhinoRun {
 		if (staged != null) Files.writeString(out.resolve("frequencies.raw.json"), staged);
 		if (biomeFactors != null) Files.writeString(out.resolve("biome_frequency.raw.json"), biomeFactors);
 		if (rules != null) Files.writeString(out.resolve("rules.raw.json"), rules);
+		if (biomeChance != null) Files.writeString(out.resolve("rules_biome_chance.raw.json"), biomeChance);
 		if (surfaceMin != null) Files.writeString(out.resolve("rules_surface_min.raw.json"), surfaceMin);
 		if (report != null) Files.writeString(out.resolve("report.md"), report);
 		if (fits != null) Files.writeString(out.resolve("fits.raw.json"), fits);

@@ -24,7 +24,7 @@ import java.util.function.Predicate;
  *
  * ChunkGenerator#tryGenerateStructure (m_223104_, private) stores {@code structure.biomes()::contains} in a
  * local (slot 14) and passes it to Structure#generate, which rejects a start whose biome fails it. The
- * rules narrow that predicate for every structure a rule keeps out of some biomes, and a replacement taking
+ * rules narrow that predicate for every structure a rule keeps out of some biomes or that is rarer in some of them, and a replacement taking
  * another structure's slot (worldgen/MetaSlots) also needs that structure's biomes.
  *
  * The generated start (slot 15, as in ChunkGeneratorEarthFillMixin) goes through surface_min and the rules' surface check:
@@ -39,8 +39,11 @@ public class ChunkGeneratorStructureBiomeRulesMixin {
 			+ "Lnet/minecraft/world/level/ChunkPos;Lnet/minecraft/core/SectionPos;)Z";
 
 	@ModifyVariable(method = TRY_GENERATE, at = @At("STORE"), index = 14, require = 1, remap = false)
-	private Predicate<Holder<Biome>> creativeengineering$applyBiomeRules(Predicate<Holder<Biome>> valid, StructureSet.StructureSelectionEntry entry) {
-		return MetaSlots.narrowBiomes(entry.structure().value(), StructureBiomeRules.filter(entry.structure().value(), valid));
+	private Predicate<Holder<Biome>> creativeengineering$applyBiomeRules(Predicate<Holder<Biome>> valid, StructureSet.StructureSelectionEntry entry,
+			StructureManager structureManager, RegistryAccess registryAccess, RandomState randomState,
+			StructureTemplateManager templateManager, long seed, ChunkAccess chunk) {
+		return MetaSlots.narrowBiomes(entry.structure().value(), StructureBiomeRules.filter(entry.structure().value(), valid, seed, chunk.getPos()),
+				seed, chunk.getPos());
 	}
 
 	@ModifyVariable(method = TRY_GENERATE, at = @At("STORE"), index = 15, require = 1, remap = false)

@@ -39,6 +39,7 @@ let staged = null
 let biomeFactors = null
 let rules = null
 let surfaceMin = null
+let biomeChance = null
 let replacements = null
 let priority = null
 const logs = []
@@ -46,7 +47,7 @@ const log = level => (...a) => logs.push(level + a.join(' '))
 const classes = {
 	'com.SaintAlfonzo.creativecommon.util.WorldgenFiles': { writeText: (p, text) => { if (p === REAL_REPORT) report = text }, readText: p => readText(p) },
 	'com.SaintAlfonzo.creativeworldgen.worldgen.StructureFrequencies': { stage: json => { staged = JSON.parse(json) }, stageBiomeFactors: json => { biomeFactors = JSON.parse(json) } },
-	'com.SaintAlfonzo.creativeworldgen.worldgen.StructureBiomeRules': { stage: json => { rules = JSON.parse(json) }, stageSurfaceMin: json => { surfaceMin = JSON.parse(json) } },
+	'com.SaintAlfonzo.creativeworldgen.worldgen.StructureBiomeRules': { stage: json => { rules = JSON.parse(json) }, stageSurfaceMin: json => { surfaceMin = JSON.parse(json) }, stageBiomeChance: json => { biomeChance = JSON.parse(json) } },
 	'com.SaintAlfonzo.creativeworldgen.worldgen.StructureBiomeFits': { stage: json => { fits = JSON.parse(json) } },
 	'com.SaintAlfonzo.creativeworldgen.worldgen.WorldgenConfig': { structureDensity: () => density, structureGroupsEnabled: () => !groupsOff, metaStructuresEnabled: () => !noMeta, structureReplacementsEnabled: () => true, testOverrides: () => !!testArg },
 	'com.SaintAlfonzo.creativeworldgen.worldgen.MetaStructure': {},
@@ -99,6 +100,7 @@ if (staged) {
 	console.log('frequency table: ' + count + ' structure(s) in ' + Object.keys(staged).length + ' set(s)')
 }
 if (biomeFactors) Object.entries(biomeFactors).forEach(([set, f]) => console.log('biome frequency ' + set + ': ' + JSON.stringify(f)))
+if (biomeChance) Object.entries(biomeChance).forEach(([id, c]) => console.log('biome chance: ' + id + ' ' + JSON.stringify(c)))
 if (surfaceMin) Object.entries(surfaceMin).forEach(([id, m]) => console.log('surface min: ' + id + ' under ground at y ' + m.y + '+, lower with chance ' + m.lower_chance))
 if (rules) Object.entries(rules).forEach(([n, r]) => console.log('biome rule ' + n + ': ' + r.biomes.join(' ') + ', ' + r.allow.length + ' allowed'))
 if (priority) console.log('priority: ' + Object.keys(priority.ranks).length + ' ranked, companions ' + Object.keys(priority.companions).join(' '))
@@ -119,6 +121,7 @@ if (filesOut) {
 	if (staged) fs.writeFileSync(path.join(filesOut, 'frequencies.json'), JSON.stringify(staged, null, 2))
 	if (biomeFactors) fs.writeFileSync(path.join(filesOut, 'biome_frequency.json'), JSON.stringify(biomeFactors, null, 2))
 	if (rules) fs.writeFileSync(path.join(filesOut, 'rules.json'), JSON.stringify(rules, null, 2))
+	if (biomeChance) fs.writeFileSync(path.join(filesOut, 'rules_biome_chance.json'), JSON.stringify(biomeChance, null, 2))
 	if (surfaceMin) fs.writeFileSync(path.join(filesOut, 'rules_surface_min.json'), JSON.stringify(surfaceMin, null, 2))
 	if (fits) fs.writeFileSync(path.join(filesOut, 'fits.json'), JSON.stringify(fits, null, 2))
 	if (replacements) fs.writeFileSync(path.join(filesOut, 'replacements.json'), JSON.stringify(replacements, null, 2))

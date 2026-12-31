@@ -119,7 +119,7 @@ public final class LocatePrediction {
 	 */
 	public static Optional<Structure.GenerationStub> fits(Structure s, Structure.GenerationContext ctx, Predicate<Holder<Biome>> also,
 			boolean count) {
-		Predicate<Holder<Biome>> biomes = StructureBiomeRules.filter(s, s.biomes()::contains).and(also);
+		Predicate<Holder<Biome>> biomes = StructureBiomeRules.filter(s, s.biomes()::contains, ctx.seed(), ctx.chunkPos()).and(also);
 		Structure.GenerationContext sub = new Structure.GenerationContext(ctx.registryAccess(), ctx.chunkGenerator(), ctx.biomeSource(), ctx.randomState(),
 				ctx.structureTemplateManager(), ctx.seed(), ctx.chunkPos(), ctx.heightAccessor(), biomes);
 		try {

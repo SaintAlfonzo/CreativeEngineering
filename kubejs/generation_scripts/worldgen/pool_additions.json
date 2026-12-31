@@ -1,0 +1,170 @@
+{
+  "_readme": [
+    "Village pieces added to other jigsaw pools (Creative Worldgen PoolTuner#addPieces, before pool_config.json and pool_tags.json, which see them like any mod's piece).",
+    "pools: {pool id: [{piece: template id, weight, processors: processor list id}]}. A piece the pool already has is skipped.",
+    "Today (owner, 2026-12-31): the wooden houses of the vanilla snowy village in the spruce villages of cold land, without their snow (creativeworldgen:no_snow; real snowfall covers them again in snowy biomes). Left out: every house with walls of snow or ice."
+  ],
+  "pools": {
+    "minecraft:village/taiga/houses": [
+      {
+        "piece": "minecraft:village/snowy/houses/snowy_armorer_house_1",
+        "weight": 2,
+        "processors": "creativeworldgen:no_snow"
+      },
+      {
+        "piece": "minecraft:village/snowy/houses/snowy_armorer_house_2",
+        "weight": 2,
+        "processors": "creativeworldgen:no_snow"
+      },
+      {
+        "piece": "minecraft:village/snowy/houses/snowy_butchers_shop_1",
+        "weight": 2,
+        "processors": "creativeworldgen:no_snow"
+      },
+      {
+        "piece": "minecraft:village/snowy/houses/snowy_cartographer_house_1",
+        "weight": 2,
+        "processors": "creativeworldgen:no_snow"
+      },
+      {
+        "piece": "minecraft:village/snowy/houses/snowy_farm_1",
+        "weight": 2,
+        "processors": "creativeworldgen:no_snow"
+      },
+      {
+        "piece": "minecraft:village/snowy/houses/snowy_fisher_cottage",
+        "weight": 2,
+        "processors": "creativeworldgen:no_snow"
+      },
+      {
+        "piece": "minecraft:village/snowy/houses/snowy_fletcher_house_1",
+        "weight": 2,
+        "processors": "creativeworldgen:no_snow"
+      },
+      {
+        "piece": "minecraft:village/snowy/houses/snowy_library_1",
+        "weight": 2,
+        "processors": "creativeworldgen:no_snow"
+      },
+      {
+        "piece": "minecraft:village/snowy/houses/snowy_masons_house_1",
+        "weight": 2,
+        "processors": "creativeworldgen:no_snow"
+      },
+      {
+        "piece": "minecraft:village/snowy/houses/snowy_masons_house_2",
+        "weight": 2,
+        "processors": "creativeworldgen:no_snow"
+      },
+      {
+        "piece": "minecraft:village/snowy/houses/snowy_medium_house_2",
+        "weight": 2,
+        "processors": "creativeworldgen:no_snow"
+      },
+      {
+        "piece": "minecraft:village/snowy/houses/snowy_small_house_2",
+        "weight": 2,
+        "processors": "creativeworldgen:no_snow"
+      },
+      {
+        "piece": "minecraft:village/snowy/houses/snowy_small_house_3",
+        "weight": 2,
+        "processors": "creativeworldgen:no_snow"
+      },
+      {
+        "piece": "minecraft:village/snowy/houses/snowy_small_house_6",
+        "weight": 2,
+        "processors": "creativeworldgen:no_snow"
+      },
+      {
+        "piece": "minecraft:village/snowy/houses/snowy_small_house_7",
+        "weight": 2,
+        "processors": "creativeworldgen:no_snow"
+      },
+      {
+        "piece": "minecraft:village/snowy/houses/snowy_tannery_1",
+        "weight": 2,
+        "processors": "creativeworldgen:no_snow"
+      },
+      {
+        "piece": "minecraft:village/snowy/houses/snowy_temple_1",
+        "weight": 2,
+        "processors": "creativeworldgen:no_snow"
+      },
+      {
+        "piece": "minecraft:village/snowy/houses/snowy_tool_smith_1",
+        "weight": 2,
+        "processors": "creativeworldgen:no_snow"
+      },
+      {
+        "piece": "minecraft:village/snowy/houses/snowy_weapon_smith_1",
+        "weight": 2,
+        "processors": "creativeworldgen:no_snow"
+      }
+    ],
+    "kaisyn:village/old_growth_taiga_polish/houses": [
+      {
+        "piece": "minecraft:village/snowy/houses/snowy_fletcher_house_1",
+        "weight": 1,
+        "processors": "creativeworldgen:no_snow"
+      },
+      {
+        "piece": "minecraft:village/snowy/houses/snowy_medium_house_2",
+        "weight": 1,
+        "processors": "creativeworldgen:no_snow"
+      },
+      {
+        "piece": "minecraft:village/snowy/houses/snowy_small_house_2",
+        "weight": 1,
+        "processors": "creativeworldgen:no_snow"
+      },
+      {
+        "piece": "minecraft:village/snowy/houses/snowy_small_house_3",
+        "weight": 1,
+        "processors": "creativeworldgen:no_snow"
+      },
+      {
+        "piece": "minecraft:village/snowy/houses/snowy_small_house_6",
+        "weight": 1,
+        "processors": "creativeworldgen:no_snow"
+      },
+      {
+        "piece": "minecraft:village/snowy/houses/snowy_small_house_7",
+        "weight": 1,
+        "processors": "creativeworldgen:no_snow"
+      }
+    ],
+    "kaisyn:village/snowy_taiga_viking/houses": [
+      {
+        "piece": "minecraft:village/snowy/houses/snowy_fletcher_house_1",
+        "weight": 2,
+        "processors": "creativeworldgen:no_snow"
+      },
+      {
+        "piece": "minecraft:village/snowy/houses/snowy_medium_house_2",
+        "weight": 2,
+        "processors": "creativeworldgen:no_snow"
+      },
+      {
+        "piece": "minecraft:village/snowy/houses/snowy_small_house_2",
+        "weight": 2,
+        "processors": "creativeworldgen:no_snow"
+      },
+      {
+        "piece": "minecraft:village/snowy/houses/snowy_small_house_3",
+        "weight": 2,
+        "processors": "creativeworldgen:no_snow"
+      },
+      {
+        "piece": "minecraft:village/snowy/houses/snowy_small_house_6",
+        "weight": 2,
+        "processors": "creativeworldgen:no_snow"
+      },
+      {
+        "piece": "minecraft:village/snowy/houses/snowy_small_house_7",
+        "weight": 2,
+        "processors": "creativeworldgen:no_snow"
+      }
+    ]
+  }
+}

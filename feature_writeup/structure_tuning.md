@@ -2415,6 +2415,22 @@ About 3 of 4 of its starts are under high ground; it takes slots from the ancien
 
 **Wild cave carrots:** 6 tries a chunk in lush caves (60 before), about 1.1 % of the moss, as in other caves.
 
+### 3.36 Chance by biome, added village pieces, wet ground
+
+Rulings STP-55 to STP-68 of [plan_structure_placement.md](plan_structure_placement.md), row `structure-rates-and-groups #6`. New chunks only.
+
+- **`biome_chance`** (`structure_groups.json`, top level, per structure): chance 0 to 1 per biome or biome tag, `default` for the rest; the first entry that matches counts. A refused slot goes to
+  the next member, while a group's `biome_frequency` leaves it empty. The roll comes from seed, chunk and structure id, so generation, metas and `/locate` agree (`StructureBiomeRules`).
+  Used by the badlands village and outpost (red sand 1.0, else 0.3) and the rustic outpost (flower 1.0, else 0.5).
+- **`pool_additions.json`** (`kubejs/generation_scripts/worldgen/`): village pieces added to other jigsaw pools with a weight and a processor list (`PoolTuner#addPieces`), before the pool weights are set.
+  The processor list `creativeworldgen:no_snow` takes snow layers off and turns snow blocks into grass blocks. Used by 19 wooden houses of the vanilla snowy village.
+- **Wet ground** (`WetGround`, structure tags `creativeworldgen:wet_ground/paths` and `/sunk` in `terrain_adaptation.js`): `paths` puts dirt under village streets up to 4 blocks above the ground, turns the plank
+  bridge there back into packed mud and 45 % of the water beside it into grass; over deeper water the bridge stays. `sunk` is for structures that start below the ground: their open air no longer cuts a dry hole into
+  the water, closed rooms stay dry. Swamp village; swamp outpost (start -1) and mangrove tower (start -2).
+- **Biome fits:** `land/temperate_warm`, `land/temperate_cold`, `land/jungle_extreme`, `land/remote`.
+
+`snowy_tent.json` (pool) and `mangrove_pillager_tower.json` are edited by hand; `tools/port_structure_jars.py` would write them without the edits.
+
 ## 4. Limits and decisions
 
 - **Only structure_set documents are written, never the structure.** Frequency, `locate_offset` and on/off all live
@@ -3880,6 +3896,15 @@ Drafted rows, linted and dry-run only; none has run. Boot groups, setup and rigs
 - [ ] **ST-341:** ([f_world.qb](todo/build_1_4_0/tests_draft/f_world.qb)) Woodland mansion farm rooms grow a crop of the biome, no wheat. Action: a mansion placed in a dark forest dimension; the prep turned every 1x2 room into the wheat room, so farm rooms are certain; farmland, biome crops and old crops counted. Expected: farmland and biome crops on it are there, no wheat, carrots, potatoes or beetroots in the mansion box.
 - [ ] **ST-342:** ([b_world.qb](todo/build_1_4_0/tests_draft/b_world.qb)) Island structure at y 150 to 230, at least 16 above high ground. Action: `/place structure creativeworldgen:sky_island` eight times in a flat world with ground at y 64 and four times in one with ground at y 200; the lowest block of each read from the saved chunks. Expected: low ground: every lowest block at y 150 to 230, not all alike; high ground: at y 216 to 230.
 - [ ] **ST-343:** ([b_world.qb](todo/build_1_4_0/tests_draft/b_world.qb)) Old refinery: one ore a pile, by depth. Action: `/place structure terralith:underground/old_refinery` 30 times in the flat stone world; `structure_check.py piles`. Expected: 30 piles of 9 blocks, each of one ore of its band: y 17 and up coal, copper or iron; 0 to 16 iron, gold or redstone; below 0 deepslate gold, redstone, lapis or diamond; at least four kinds in all (before: iron everywhere).
+
+### Structure placement tests, STP-55 to STP-68 (open)
+
+- [ ] **ST-349:** Swamp village on wet ground. Action: `/place structure towns_and_towers:village_swamp` in a swamp with shallow water. Expected: streets lie on dirt, no planks over water up to 4 blocks deep, grass on part of the water's edge; houses as before.
+- [ ] **ST-350:** Sunk structures in water. Action: `/place structure towns_and_towers:pillager_outpost_swamp` and `/place structure mysticrift_pillagers_towers_aris:mangrove_pillager_tower` in shallow water. Expected: 1 and 2 blocks deeper than the ground, no dry hole in the water around them, no water inside closed rooms.
+- [ ] **ST-351:** Snowy houses without snow. Action: `/place structure minecraft:village_taiga` in a taiga without snow, three times. Expected: some houses of the snowy village, no snow on or under them.
+- [ ] **ST-352:** Fish houses. Action: `/locate` and visit the piranha, turtle and cod houses of Farmer's Structures. Expected: fish or sea turtles in the water, no missing blocks.
+- [ ] **ST-353:** `/locate structure towns_and_towers:exclusives/village_iberian`, `village_rustic`, `village_nilotic` and `farmers_structures:cooks_moss`. Expected: an answer each, and the structure stands there.
+- [ ] **ST-354:** Badlands village by biome. Action: `/cwglocate census` over red sand and over desert. Expected: about 3 of 10 as many per area in the desert, and `/locate` finds only villages that stand.
 
 ### 1.4.0 leftovers tests (open)
 
