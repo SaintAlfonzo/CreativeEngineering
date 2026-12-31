@@ -95,6 +95,7 @@ Memory:   set memory= in updater/settings.properties. Other Java options go into
 Start:    sh start.sh. Players use TCP port 25565.
 Service:  the new folder holds ce2-server.service; its first lines say how to install it.
 Settings: updater/settings.properties (times for update checks and restarts, world backups, how long backups are kept).
+Logs:     python3 collect_amp_logs.py <server folder> <step> saves them, names and addresses masked, to ~/amp_logs/.
 Commands: type "serverpack" in the console for the list. "serverpack update" installs a new version, with a backup
           before it; a version that crashes is taken back by itself.
 
@@ -211,6 +212,7 @@ def build(home, site):
 				info.size, info.mode = len(data), 0o755 if rel.endswith('.sh') else 0o644
 				z.addfile(info, io.BytesIO(data))
 	values = {'archive': ARCHIVE, 'sha256': amp.file_hash(archive, 'sha256')}
+	shutil.copyfile(os.path.join(amp.ROOT, 'tools', 'collect_amp_logs.py'), os.path.join(out, 'collect_amp_logs.py'))
 	for name, body in (('setup.sh', SETUP_SH), ('README.txt', README % {**conf, 'site': url})):
 		for key, value in values.items():
 			body = body.replace(f'@{key}@', value)
