@@ -240,8 +240,8 @@ It starts the game, so only in a run the owner asked for.
 
 On the test server and the `Test` client, with the throwaway key. The agent publishes the versions.
 
-Results up to 2026-12-31 16:35, from the owner's reports, the client's log and the server's logs up to 01:00 on that day. The server's logs of the
-later tests have not been read yet.
+Results up to 2026-12-31 17:39, from the owner's reports and the logs of client and server. The logs hold 14 server starts: 13 of good
+versions, whose only error is the missing `server.properties` of a new server's first start, and the broken `test-6`.
 
 | Test | Do | Passes when | Result |
 |---|---|---|---|
@@ -249,11 +249,11 @@ later tests have not been read yet.
 | 2 Join | Import the new starter zip, join with the invite | The pack downloads; after the restart you are in the world | Passed 2026-12-30 with a fresh import; the 3 blocked files were already in `Downloads` |
 | 3 Update | After a new version is published: `/serverpack update now`, stay online | You are disconnected; joining is refused for about 2 minutes; then your game downloads the new version | Passed 2026-12-30 (`test-4`): joins refused until the check was over, about 2 minutes after the start |
 | 4 Rollback | After a broken version is published: `/serverpack update now` | The server comes back by itself on the version before, with the world, and says so in chat | Passed 2026-12-31 (`test-6`): back in on `test-5` 54 seconds after the stop |
-| 5 By itself | Set `update.check` and `restart.at` in `updater/settings.properties` a few minutes ahead, `serverpack restart now` | Warnings appear in chat; the update and the restart happen | Update passed 2026-12-31 (`test-5`): countdown from 00:00, stopped 00:10, checked 00:12. Scheduled restart: running since 2026-12-31 16:34 |
+| 5 By itself | Set `update.check` and `restart.at` in `updater/settings.properties` a few minutes ahead, `serverpack restart now` | Warnings appear in chat; the update and the restart happen | Update passed 2026-12-31 (`test-5`): countdown from 00:00, stopped 00:10, checked 00:12. Scheduled restart: not run yet (set for 2026-12-31 18:00) |
 | 6 Foreign key | Start the server as set up, run `/automodpack invite <address>`, put what it prints into Edit Server, join | The game shows "Server identity mismatch" and downloads nothing: the server made its own key, the pack is signed by ours | Not run |
 | 7 AutoModpack's own invite | Stop the server, copy `~/ce_publish_dummy/out/invite_test/signing-key` to `automodpack/credentials/signing-key`, start, run the command again, put the result into Edit Server, join | The command prints the same line as `publish_pack.py invite`; the pack syncs | Not run |
 | 8 Early download | After a new version is published: `/serverpack update 2`; at the 60-second line leave and rejoin | The game downloads the version while the old one still runs; you are turned away until the server is back | Passed: during the check 2026-12-30 (`test-4`), at the 60-second line 2026-12-31 (`test-7`) |
-| 9 Logs | `/serverpack logs test`, then stop the server and run `java -jar updater/launcher.jar --logs stopped` | Chat names the zip in `updater/logs/`; both open, without player names or addresses | Chat passed 2026-12-31: 17 files, name and addresses masked. `--logs` with the server stopped: not run |
+| 9 Logs | `/serverpack logs test`, then stop the server and run `java -jar updater/launcher.jar --logs stopped` | Chat names the zip in `updater/logs/`; both open, without player names or addresses | Chat passed 2026-12-31: 17 files, name and addresses masked. With the server stopped: passed 2026-12-31, 30 files, nothing unmasked found |
 | 10 Cancel | `/serverpack restart 5`, then `/serverpack cancel` | Chat says "canceled" and the server keeps running | Passed 2026-12-31 |
 | 11 Rollback by hand | After an update, place a few blocks, then `/serverpack rollback now` | The server runs the version before, with its world: the blocks are gone | Passed 2026-12-31 (`test-9` to `test-8`) |
 | 12 World restore | After test 11: `/serverpack world list`, then `/serverpack world restore <name> now` | The blocks are back, the version stays | Passed 2026-12-31 on `test-8`; an unknown name was refused; `update now` to `test-9` afterwards worked |
@@ -275,8 +275,8 @@ then sign code for every player.
 
 **Not covered**
 
-- Tests 6 and 7, and `--logs` with the server stopped.
+- Tests 6 and 7, and the scheduled restart.
 - A keybind or setting the player changed: whether an update leaves it alone (`releases #21`).
 - A broken version that also stops the players' games (`releases #23`).
-- The browser download buttons with the present AutoModpack jar; they passed on 2026-12-29 with an older one.
+- The browser download links with the present AutoModpack jar, under GameMode (its fix #605); they passed on 2026-12-29 with an older jar.
 - More than one player, Windows, and the whole pack: all of this ran with the small test pack of 44 files.
