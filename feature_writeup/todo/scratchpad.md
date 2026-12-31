@@ -122,124 +122,56 @@ feature_writeup/texture_sources/source_unknown.csv
 
 ## Idea, Notes, Changes (Human scratchpad, don't write up or add to plans unless directed) 
 
-- pack rename
-    - delightful engineering
+- slimes have small chance to spawn in different colors, dependent on the surface biome then spawn in on slime chunks, color set per biome, swamp is normal, light purple, and dark green. underground can be gray, white, black, red, yellow, orange, blue, pink, dark purple. all drop the same slime item
+    - slimes and blue slimes rarely spawn as medium cubes in the world at night in normal mob pool, similar to witches in 
+    
+- different world border in end, square and smaller, cut after amplified biomes if added at edges
 
-- server 'mailbox' for players that can deliver announcements, game updates, gifts/rewards, player communication, guide books on updates
-    - could be a chat line tool '/mail', less cool but easier
-    - through wares system?
+- mirage isles false dh data?
+    - keep as data even though its simply water, replace if terrain changes their, show distant island with same look as a mirage isle
 
-- slime jar/bucket
-    - serve same purpose, can transfer a slime between a bucket and jar
-    - slime jar can fit in curios info slot that renders compass on the hotbar, bucket cant. add altimeter and clock in slot too, investigate other informational items that could fit, idealy if they change sprite
+- sugar cube is 2x2 sugar, block of sugar cubes is 3x3 of sugar cubes, horses eat sugar cubes, sugar cubes and blocks of sugar not transferable in any way unless through sugar
 
-- slime enemies apply sticky of slime/magma cream with sticky color
-- need a magma cream block, try honey and slime block recolors with different versions of the magma cream sprite as source palette
+- map wraparound
+    - minimap curve rendering
 
-- animals that die with poision or wither drop an equal amount of rotten flesh instead of their meat
+- patches of thin ice in large open frozen water, small to huge, cant support boats or players or most mobs, passive mobs cant pathfind thin ice while hostile and villagers can, add ice and snow mounds, icicles on large generated ice sheets, slows traversal, sliding into icicles on boat has decent chance to break the boat based on speed 
 
-- wear wooden, iron buckets on head
-    - give defense, set bonuses (only show set bonus tooltip when equipped)
+- normal fall speed from diving boots in end deals identical fall damage
 
-- use iso renders for game icons, button art, previews, pack showcases
+- trash slot engineer recolor
+    - trash slot explanation hover 'place items here to trash them'
+    - trash slot should not allow trashing named or enchanted items (config), add option for '3 press' of new item overtop to delete these items
 
-- animals killed by other animals for food drop less meat and bones in place of those that dont drop
+- dynamic villager trades (reroll every day), so 1 villager cant be relied on
 
-- steel cauldron holds 
+- recall potion, magic mirror to return to spawnpoint. only one /home so spawn point could be different for utility. use magic mirror to go to spawn/hub buy crouch click through to cycle modes?
 
-- humanoid enemies break down doors by opening them in normal, require door rienforcement and add door locks to all doors
-- securitycraft
-    - reiforcemnt
-        - hopefully a block state, totally remove otherwise
-        - dont dim, show in wthit and on break attempts
-    - modules
-        - tedious, count cost in original device craft and allow all functions on placements
+- automated test suite run in server to evaluate stability after update in development stage, fake player bots
 
-- water flows through partial blocks like fence and gates, similar to original update aquatic waterlogging snapshot behavior
+- find a way to merge jei info pages into a scrollable/tababble within jei for long notes (dont change tab, also allows scrolling)
 
-- soaping (through wet sponge next to soap) is a create fan recipe
-- bellows as simplified slower create fan, can soap items and blocks in front of it, smokes/washs/soaps/freezes but doesnt smelt/blast/superheat, processes 1 item at a time
-    - jei page parity, ponder scene
-
-- washing and dyeing containers/storage blocks item retention audits
-
-- rename flint and steel to fire striker, keep flint and steel and jei lookup key
-- cook any soup or stew in a cauldron
-- stem tooltips while wearing goggles
-    - existing, physical properties of materials and stem jokes
-    - vacuum tube, ic functionality and history
-    - electron tube: a primative charge cell that functions similar to a vacuum tube. rename to redstone tube?
-
-- industrial heat sources
-    - should heat rooms
-    - allows boosting heat up to hot or burning, depending on room size and machine type and count
-
-
-- day linked mechanics, 'stardew' progression
-    - add interactable widget screen for calendar item
-        - render 28 days
-        - allow players to set repeating reminders, on days of the week or number of days
-        - event reminders on serrver
-    - potential features tied to days passing
-        - single growth step at dawn
-            - cheese production and aging
-            - brewing and alcohol aging
-            - fruit tree 
-            - cow milk tank refill
-            - crop growth
-                - growth % value is stored with crop and stage reflects to update it after certain milestones
-                - this allows more granular growth behavior
-            - animal breeding cooldowns
-        - variety per day
-            - trades changing, server events/sales cycling
-            - weather (rain/thunder/clear all day)
-            - daily luck variation
-        - new restrictions and features
-            - bonemeal a crop once per day to give it a growth boost that night, emits particles when bonemealed and shows in wthit, never instanly grows crops. applies to all fertilizers, some are better than others
-            - watering can gives watered state to crops each day
-                - boosts growth in temperate and cold
-                - provides a very small boost in warm wet biomes
-                - avoids a small growth penalty in warm dry
-                - avoids a large penalty in arid
-                - provides a large penalty in frozen or winter 
-                - fertilizing watering can waters and fertilizes crops at the same time
-            - shorten days down again to compensate, still longer than vanilla
-            - weather totems
-    - other notes
-        - magic bonemeal, behaves as vanilla bonemeal without limits
-
-- shit
-    - monkeys and gorillas throw manure brick
-    - horses drop manure slowly, more rapidly when being ridden
-    - large animals drop manure
-    - mooshrooms poop mushrooms and mushroom colonies (planted), turn grasses to podzol and podzol to mycelium
-    - mooblooms poop their flowers on the ground (planted)
-    - animals drop manure layers when they are cramped, manure layers have low chance to poision 1 for 15 seconds when walking through, increasing as layers increase
-- horses can kick the player if they walk behind an untamed horse, unique death message
-- mud fluid
-    - slow moving like lava
-    - half hitbox, so 1 mud fluid block can only be submerged to knees 1/2 a block
-- other stardew mechanics
-    - bundles as quests, wares delivery bundle mechanic
-    - moss growing on trees
-        - can be tied to daily growth
-    - mushroooms, mushroom colonies, and moss growing on stumps on grass near other mushrooms/moss/greenery
-
-- disable auto emptying bottles when using for air underwater with heat in offhand
-
-- drop outline tints on special framed blocks, like sticky, target, pressure plates and doors (intake 2026-12-28 -> plan_creative_frames.md)
-
-- death to freezing leaves corps vertically frozen in place
-    - add frost overlay and capture player arm/leg/head positions upon death and set corpse articultiono to be the same
-    - corpse changes to frostbitten when emptied and despawns after timer just like other corpses
-    - integrate with bleedout mod, can be thawed by others in this time
-
-- greenhouse rooms
-    - require at least a partial glass ceiling
-    - allow non rectangle rooms
-    - crops in room without sky access have slight penalty
-
-- no canned bell pepper medleys, stuffed bell peppers
-- kegs and wine aging should be affected by room temp, audit current aging/temp checks and merge into primary room temp check 
-
-- finish tipsy and intoxicated merge
+- hub 
+    - tokens
+        - purchased w/ coins
+            - cap per daily buy
+        - found in loot
+        - found in loot boxes when opened
+            - loot boxes
+                - found in loot and dropped by mobs, rock theme
+                - item that must be brough somewhere else/do a process to open, like using mechanical press, asking a smith to smash it open for an emerald trade
+                - randomized output, ore, gems, scrap, etc
+                - stardew mechanic, geode or cobblestone encased item?
+                    - different tiers of encased, cobblestone vs deepslate vs obsidian
+                    - cobblestone requires cutting board hammering or hammering manual craft
+                    - deepslate requires mechanical press
+                    - obsidian requires helve hammer
+                    - each can be opened by a villager trade for an emerald cost unlocked at certain levels
+                    - trade or craft for 'cracked' item that can be used like xp nugget to open for random reward
+        - used for all novelty/gambling/cosmetic economy 
+        - 100x multiplier , so values are much cheaper than coins
+        - coins buy resources, unlocks, food, etc
+        - shops take coins and tokens, shows exchange rate and is always exact for convinence
+    - viewports
+        - take tokens
+        - puts the player in spectator, teleports them to a structrue/biome in the world, chunkloads the area, and gives them 30s/60s to fly around and see things. chat command to exit, count down at 15, 5, 3,2,1

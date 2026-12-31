@@ -74,10 +74,14 @@ Run doc: [scratch_run_2026-12-22.md](scratch_run_2026-12-22.md) section 8.
 
 - **CQ-CSIX-01** In a game, run a long train over a long route with the world map open -> the drawn train sits where the real one is, along its whole length | `mod-integration #218`
 
-## Capture walkthrough position (2026-12-28)
+## Capture walkthrough position (2026-12-31)
 
-Shots up to number 84 are judged; verdicts are on the TODO rows. The walkthrough goes oldest capture first and
-continues at the checks captured from 2026-12-18 20:40 on. About 115 tests in this file still have no verdict.
+The walkthrough goes most impactful first (owner, 2026-12-31): 1.4.0 rows, then gameplay, rendering and crash looks,
+then screens and JEI, then names and tooltips. Judged 2026-12-31, verdicts on the TODO rows: CQ-RPI-41, CQ-GR-59,
+CQ-BP-06, CQ-MG-61 (gelatin and Prepared Flesh still open), CQ-BUG-07, CQ-STD-13, CQ-VH-02, CQ-FO-62 (fail,
+textures/food #11), CQ-OXD-01 (fail). CQ-PRT-01 moved to an in-game check.
+Capture again first: CQ-FDI-11, CQ-LB-02, CQ-PS15B-05 (shots out of date), CQ-TX-01 (many crops at many stages),
+CQ-OXD-01 (both door halves).
 Every open look of the 1.4.0 and 1.4.0+ rows with its pictures, oldest first: [owner_looks.md](../todo/open_testing_1_4/owner_looks.md) (2026-12-30).
 
 ## Portal look of the r1225 run (owner, 2026-12-26)
@@ -1242,7 +1246,7 @@ Each wants your eyes; the readings are the orchestrator's from the pictures ([ru
 - **CQ-TP-13** Sprint-jump, walk and fly into a same-dimension timedoor whose target faces another way -> you come out along the exit facing at about the same speed, never stopped or thrown back | [immersive_portals.md](../immersive_portals.md)
 - **CQ-TP-14** Client started with `-Duser.language=de -Duser.country=DE`: Portal Setup offsets -2.5 / 0.25 / 1, edit, reopen -> dots, not commas; edits and values kept | [immersive_portals.md](../immersive_portals.md)
 - **CQ-TP-17** Tempad Timeline app after two walks, a night slept and another walk; relog -> entries read `Day N, HH:MM` as the title bar clock, a higher day after sleeping, kept after a relog | [immersive_portals.md](../immersive_portals.md)
-- **CQ-PRT-01** look through a lit Nether portal both ways; then change `[immersive_portals.fog.nether]` start / end, then `enabled = false` -> the far side is clear for 8 blocks past the portal and fully fogged by 32, the surface is tinted purple; the fog follows the config and is gone when off | [immersive_portals.md](../immersive_portals.md)
+- **CQ-PRT-01** (in game only; screenshots cannot judge it, owner, 2026-12-31) look through a lit Nether portal both ways; then change `[immersive_portals.fog.nether]` start / end, then `enabled = false` -> the far side is clear for 8 blocks past the portal and fully fogged by 32, the surface is tinted purple; the fog follows the config and is gone when off | [immersive_portals.md](../immersive_portals.md)
 - **CQ-PRT-02** look through a gun portal pair; set `[portalgun] opaquePortals = true`; look again, walk through, dye one side red -> see-through by default; on: a solid disc in each portal's color, no view through, walking through still works, the dyed side is red | [immersive_portals.md](../immersive_portals.md)
 - **CQ-PRT-03** stand between two facing mirrors 6 blocks apart; walk 20 blocks away and back; look at a mirror facing open land -> at most 4 reflections deep; plain glass past 12 blocks; the reflected land fades to full fog by 32 blocks | [immersive_portals.md](../immersive_portals.md)
 - **SQ-PG-01c** build a Nether portal frame, light it with Flint and Terrasteel, go through and back -> you arrive standing in the frame, not lifted onto the obsidian | [immersive_portals.md](../immersive_portals.md)

@@ -100,12 +100,12 @@ def select(versions, statuses):
 
 
 def owner_judged(i, day, rows):
-	"""True when a log entry of one of the rows records the owner's verdict on id i on or after that day."""
+	"""True when a log entry of one of the rows records the owner's verdict on id i, or closes its screenshot look, on or after that day."""
 	bare = re.sub(r'^[CS]Q-', '', i)
 	for t in rows:
 		for e in re.split(r'; (?=\d{4}-\d\d-\d\d )', t['log']):
 			if re.search(r'owner look', e, re.I) and re.search(rf'(?<![\w])(?:[CS]Q-)?{re.escape(bare)}(?!\d)', e) \
-					and re.search(r'\b(pass|fail)', e, re.I) and e[:10] >= day:
+					and re.search(r'\b(pass|fail)|screenshot look closed', e, re.I) and e[:10] >= day:
 				return True
 	return False
 

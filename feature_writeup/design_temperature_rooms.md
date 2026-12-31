@@ -53,7 +53,7 @@ player standing in one room.
 - Filled in by the agent (D7), all config values: a source adds its level value times `min(1, full / air blocks)` to the
   whole room (full: 2000, Hearth 12000, Boiler and Icebox 2000; D8), summed and capped at that source's own level; the room then moves toward outside by 10% of the difference
   (the flat exchange).
-- Rooms count for players, mobs and kegs, in the Overworld only. A room inside a cave uses the surface value of its
+- Rooms count for players, mobs and kegs, in the Overworld only as built; D9 adds the Nether and the End. A room inside a cave uses the surface value of its
   column, without depth, as its outside.
 - Dev tool: `/elementstemp room` prints size, pull, sources and value, and outlines the room with particles.
 
@@ -73,6 +73,7 @@ None open. D1 to D8 are in the log.
 | D6 | Room heating replaces the Hearth, Boiler and Icebox flat effect | owner | 2026-12-15 |
 | D7 | Design approved: the agent fills the gaps; rooms count for players, mobs and kegs, Overworld only; leaves do not seal. The formula numbers are the agent's, to be tuned in game | owner | 2026-12-16 |
 | D8 | Room sizes as Cold Sweat's, big rooms allowed (CA-30). Agent defaults (2026-12-17): largest room 12000 (the Hearth's volume), campfires and furnaces whole up to 2000 (CA-Q8, CA-Q9) | owner | 2026-12-16 |
+| D9 | "temp rooms should work for sealed rooms with air in the end, temp rooms should also work in the nether" (replaces the "Overworld only" part of D7; not built, `temperature #188`, `#189`) | owner | 2026-12-30 |
 
 ## 7. Build steps handed over
 

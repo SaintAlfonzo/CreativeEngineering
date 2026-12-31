@@ -23,6 +23,12 @@ Rows: `python3 tools/todo.py find --plan plan_server_world.md --open`. Open deci
 | SWR-9 | "server assume at least 100gigs will be availible for backups" | Whole-world backups stay; space in the pipeline plan, R92 (answers SWR-D4) | 2026-12-30 | chat 2026-12-30 |
 | SWR-10 | "build a plan to build the tool*", "and give me a visualization" | [plan_seed_preview.md](plan_seed_preview.md), with pictures | 2026-12-30 | chat 2026-12-30 |
 | SWR-11 | "10k is the border radius" | World border 10,000 blocks from the center; replaces SWR-7 (answers SWR-D5) | 2026-12-30 | chat 2026-12-30 |
+| SWR-12 | "10k by 40 k, check visualizations" | World border is a 10,000 by 40,000 rectangle; replaces the square of SWR-11; axis and center wait on SWR-D6 (`performance-and-server #79`) | 2026-12-30 | AskUserQuestion 2026-12-30 |
+| SWR-13 | "end gen and flesh stay pinned, as do newly build structures. overworld generation shape and structure placement/frequency/seperation/other knobs are executed" | 1.4.0 carries overworld generation shape and structure placement, frequency, separation and other settings; End generation, flesh and new structures stay later | 2026-12-30 | AskUserQuestion 2026-12-30 |
+| SWR-14 | "full lengths, try 15k by 40k instead" | World border 15,000 by 40,000 blocks, full side lengths; replaces the 10,000 by 40,000 of the row above; long axis waits on SWR-D6 | 2026-12-30 | AskUserQuestion 2026-12-30 |
+| SWR-15 | "decide from renders, break down the climate difference by vertical vs horizontal. if the forced ocean skirt after a radius is used, cold climates should generate in the north and warm climates in the south, with a gradient going from both extremes" | The long axis is picked from renders with a climate breakdown per orientation; with the forced ocean skirt, cold generates north and warm south, grading between | 2026-12-30 | AskUserQuestion 2026-12-30 |
+| SWR-16 | "natural coasts from 1k-3k" | The ocean skirt is a natural coast that falls 1,000 to 3,000 blocks inside the border | 2026-12-30 | AskUserQuestion 2026-12-30 |
+| SWR-17 | "Explored area only" | The map overlay shows explored area only | 2026-12-30 | AskUserQuestion 2026-12-30 |
 
 ## 1. Pregenerated distant terrain does not reach players with today's settings
 
@@ -104,6 +110,9 @@ unread, and do not speak DH. Two additions:
 Both fit the existing design: DH's message classes are public, and the stand-ins already answer other mods' messages.
 What stays out: encryption, drawing, and movement physics.
 
+Network and ping test (owner, 2026-12-30): run it during the server stress test, on the rented server. From players'
+homes (Central US), record ping, jitter, packet loss and download speed, idle and while the stand-ins load the server.
+
 Runs: 1, 5, 10, 20, 40 stand-ins, each for 3 minutes, first standing still, then flying apart (every one asks for new terrain), with DH's
 server options from 2.1. A step ends the series when the average tick stays over 50 ms. The numbers of the test computer only rank the
 options; the last series runs on the real server before it opens.
@@ -177,3 +186,30 @@ coordinates as their center, and 0, 0 has to stay inside the border for the End 
 - 2026-12-30: SWR-D1 to SWR-D4 answered (SWR-6 to SWR-9); patch designed (1.1); Blueprint's own copy of the seed found (section 4); tool moved to its own plan.
 - 2026-12-30: SWR-D5 asks whether the border grows; a moved spawn moves every center (section 6).
 - 2026-12-30: SWR-D5 answered: 10,000 (SWR-11).
+
+## Scratchpad intake: world layout (2026-12-30)
+
+| Item (owner's words) | Class | Finding | Row |
+|---|---|---|---|
+| rectangle world border: keeps players close in 1 axis, long distance in the other, keeps file sizes small | conflict | SWR-11 rules a 10,000 block radius; vanilla's border is square only | `performance-and-server #79` |
+| forced continent: clamp continents past a distance from spawn, only low feature oceans after that, world border after ocean skirt | clear | continents are `biomes #34` ([plan_continents.md](plan_continents.md)) | `performance-and-server #79` |
+| seed choice: most/all biomes and structure families present within the world border | clear | seed preview and trial rows | `performance-and-server #68`, `#69`, `#75` |
+| map drawing: rivers, lakes, ponds, mountain ranges, oceans as a xaeros overlay, train drawing or via romana drawing | open | Via Romana map view is `mod-integration #246` | `performance-and-server #80` |
+
+## Owner notes, verbatim
+
+```text
+- map drawing
+    - show rivers, lakes, ponds, mountain ranges, oceans as a xaeros overlay, use train drawing or via romana drawing
+
+- rectangle world border
+    - keeps players close in 1 axis
+    - allows long distance exploration in the other
+    - keeps file sizes small
+
+- seed choice
+    - ensure most/all biomes and structure families are present within the world border
+
+- forced continent
+    - custom worldgen that clamps continents from generating past a distance from spawn, only generate low feature oecans after that, world border after ocean skirt
+```
