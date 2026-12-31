@@ -8,18 +8,13 @@ def view(no,bands=False):
 		m=pool.astype(np.float32)
 		for _ in range(q): m=np.maximum.reduce([m]+[np.roll(m,z,a) for a in (0,1) for z in (1,-1)])
 		a=np.clip((up(blur(m)[CF,CF],M)-.5)*3+.5,0,1)[...,None]*(up(sf[CF,CF].astype(np.float32),M)<.5)[...,None]; base=base*(1-a)+np.array(co,np.float32)*a
-	if bands:                                  # lines between the climate classes, specks under 1.75 km² left out
-		t=w['tq']
-		for _ in range(5): t=blur(t)
-		big=lambda m: (np.bincount((L:=label(m)).ravel())[L]>=700)&m
-		for k,(v,c) in enumerate(zip((-.45,-.15,.2,.55),BAND)):
-			a=t>v; a=big(a); a=~big(~a); f=np.where(a,np.maximum(t-v,.002),np.minimum(t-v,-.002)); f=up(blur(blur(f))[C0,C0],M); gy,gx=np.gradient(f); g=np.maximum(np.hypot(gx,gy),1e-9); dist=abs(f)/g
-			for wd,co in ((9,(18,18,34)),(5.4,c)): z=np.clip(wd*M/11000+.5-dist,0,1)[...,None]; base=base*(1-z)+np.array(co,np.float32)*z
 	im=Image.fromarray(np.clip(base,0,255).astype('uint8')); del base; ch=B.ranges(w['e'],w['y'],sea) if bands else []
 	if bands:
-		Q=2; k=M*Q/W; bg=im.resize((M*Q,M*Q),Image.BICUBIC); d=ImageDraw.Draw(bg)
-		for wd,co in ((17,DK),(9,CHN)):
-			for v in ch: d.line([((q-E0)*k,(a-E0)*k) for a,q in v],fill=co,width=max(1,round(wd*M/5500)),joint='curve')
+		Q=2; k=M*Q/W; bg=im.resize((M*Q,M*Q),Image.BICUBIC); d=ImageDraw.Draw(bg); L=[v+WB/2 for v in w['lines']]; ln=lambda v,co,wd: d.line([((q-E0)*k,(a-E0)*k) for a,q in v],fill=co,width=max(1,round(wd*M/5500)),joint='curve')      # where a climate line runs on a range, its color lies inside the red
+		for v in L: ln(v,(18,18,34),19)
+		for v in ch: ln(v,DK,23)
+		for v in ch: ln(v,CHN,16)
+		for v,co in zip(L,BAND): ln(v,co,9)
 		im=bg.resize((M,M),Image.LANCZOS)
 	return water(im,r,WIN,3.4*M/5500,Q=2,cols=BR[1:],case=DK).crop((X0,0,X0+PX,M)),w,r,ch
 def facts(w,r,ch):

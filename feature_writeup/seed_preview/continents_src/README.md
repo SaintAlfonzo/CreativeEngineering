@@ -28,6 +28,8 @@ Not a maintained tool; they ran in a scratch folder, and the paths in `lib.py` n
 | `waterpic.py` | Biome colors with only rivers, lakes and the ponds at the end of a river (`../seed_22_biomes_water.png`); run `fine.py` for the seed first |
 | `colors.py`, `tops.py` | The biome colors (`COL`); `seeds16.py` looks for them in a folder `viz` next to the programs' folder |
 | `bounds.py` | The clustered world (`BOUNDS=1`, off by default): pull on land near the border, breaks and cracks, climate lines, deep sea along the border, river weights by biome group |
+| `areas.py`, `own.c` | Biome areas that end at ranges, water, climate lines and rivers (`AREA`, `UNLIKE`, `FROM`); build with `gcc -O2 -shared -fPIC -o own.so own.c -lm` |
+| `areastat.py` | How often the biome differs on both sides of ranges and rivers, and on open land |
 | `pangea.py`, `pangeapic.py`, `pangeastat.py` | Works out one seed that way, draws it (`../seed_*_clustered_*.png`; `seed_22_clustered_world.png` is from the version of commit dca7b3252), measures it |
 | `wetter.py` | More side rivers with ponds and short links in wet land, after `route.py` |
 | `landlines.py` | Land, water and climate lines of many seeds without ground (`../land_breaks_31_38.png`), about 100 seconds for eight |

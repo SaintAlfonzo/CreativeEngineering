@@ -57,6 +57,9 @@ Rows: `biomes #34` to `#36`. Open decisions: [plan_continents_decisions.md](plan
 | CNT-46 | "climate lines can follow break lines for further and higher/lower before breaking off, climate lines need to be somewhere between curviness now and original curviness that went back on itself, climate band start and end point can and should be at different vertical positions so the lines take unique routes"; "when a temp band follows a coast it should follow the center of the ocean between 2 bodies or a certain distance from the coast" | Section 2.14, climate | 2026-12-30 | chat 2026-12-30 |
 | CNT-47 | "that looks great", "but keep going" | The shapes of [land_breaks_31_38.png](seed_preview/land_breaks_31_38.png) are accepted; eight seeds in full | 2026-12-30 | chat 2026-12-30 |
 | CNT-48 | "use warm ocean up to the border on the warmest south end, keep luke warm on the east and west edges" | Section 2.14, sea; the floor along the south border stays deep, only the biome is Warm Ocean | 2026-12-30 | chat 2026-12-30 |
+| CNT-49 | "temp lines following mountain ranges should follow extremely close so either side of the mountain is different. breaks and joins should connect and disconnect cleanly" | Section 2.15, climate lines | 2026-12-30 | chat 2026-12-30 |
+| CNT-50 | "temp lines following coasts should follow more clean and aggressively, avoiding crossing any land when possible" | Section 2.15, climate lines; tightens CNT-46 | 2026-12-30 | chat 2026-12-30 |
+| CNT-51 | "biome lines should also be seperated by mountain ranges and waterline seperations aggressively, and softer seperation accross rivers (so rivers should be placed before biomes" | Section 2.15, order and biome areas | 2026-12-30 | chat 2026-12-30 |
 
 ## 1. What makes the continents
 
@@ -356,7 +359,7 @@ The numbers of 2.12 are the first round; this table replaces them (`bounds.py`):
 ### 2.14 The clustered world, third round (CNT-40 to CNT-48)
 
 - [Land, water and climate lines, seeds 31 to 38](seed_preview/land_breaks_31_38.png): the shapes the owner accepted (CNT-47).
-- [The same eight in full](seed_preview/clustered_31_38_grid.png): biomes, rivers, lakes, mountain ranges, climate lines.
+- The same eight in full: drawn again with the rules of 2.15, see there; the picture of this round is in commit e8bbe0c43.
 
 The table replaces the matching lines of 2.13; the pictures of single seeds in 2.12 and 2.13 show the rounds before. Everything else stays. Settings: `bounds.py`.
 
@@ -375,7 +378,28 @@ The table replaces the matching lines of 2.13; the pictures of single seeds in 2
 | Colors | Ice blue: ice, frozen or glacial by name, and Siberian Taiga and Rocky Mountains, the frozen kinds without snow cover. White: every other snowy biome | |
 
 North-south breaks gave more straits running north to south, but the owner turned them down (CNT-44); their code is gone.
-Still to fix: a few thin, straight slivers of land about 525 blocks from the west and east border (seeds 36 and 37).
+The thin, straight slivers of land near the west and east border (seeds 36 and 37) are gone since 2.15.
+
+### 2.15 The clustered world, fourth round (CNT-49 to CNT-51)
+
+- [Seeds 31 to 38 in full](seed_preview/clustered_31_38_grid.png): biomes, rivers, lakes, mountain ranges, climate lines.
+
+Replaces the matching lines of 2.14; everything else stays. Settings: `COAST` in `bounds.py`, `AREA`, `UNLIKE` and `FROM` in `areas.py`.
+
+Order: ground -> climate lines -> biome areas -> draft biomes -> rivers -> biome areas again, now ending at rivers too -> biomes. The draft is needed because the number of rivers depends on how wet the land is.
+
+| Part | Now | Measured on the eight seeds |
+|---|---|---|
+| Climate lines on a range | The line is the ridge line itself, and the temperature changes class exactly there. It follows a range for at least 450 blocks or not at all, and is smoothed only between ranges | 12 to 18 % of the length along ranges |
+| Climate lines at sea | Land costs 45 times as much as open sea; a line keeps to the middle of a strait or about 650 blocks off the coast | 70 to 86 % of the length at sea, middle distance to the coast 600 to 670 blocks. Over open land 0 to 6 %, seed 31 18 %: its continent reaches from side to side and leaves no way around |
+| Biome areas | Land is split into areas 1,200 to 2,500 blocks apart. Each has one humidity class and one variant, near what the noise gives there but unlike its neighbors | |
+| What ends an area | Ranges, climate lines and water: hard. Rivers: soft, an area may reach across. Along a range an area starts on each side every 650 blocks, along a river every 1,700 blocks one time in three | The biome 100 blocks to both sides differs at 73 to 89 % of the places along ranges, 56 to 64 % along rivers, 39 to 42 % on open land. Before, on seeds 32, 35 and 36: 50 to 62, 47 to 53 and 49 to 51 % |
+| Scraps near the border | Strips and specks that the border limit leaves along its edge turn into sea | Closest land 525 to 675 blocks from the border |
+| Land | As before | 39 to 51 %. Frozen 13 to 28 %, cold 9 to 26, temperate 17 to 31, warm 9 to 34, hot 14 to 29 |
+| Rivers | As before, on the new biomes | 121 to 216 km. Per square kilometer: arid land 0.25 to 0.63 km, ordinary land 0.41 to 0.63 |
+
+Not met everywhere: cold (least 14 %), temperate (26) and warm (14) fall short on some seeds; keeping the lines off land comes first.
+For the mod: climate lines, areas and rivers depend on the whole map, so they have to be worked out once when the world is made, not chunk by chunk.
 
 ## 3. Changing it
 
@@ -557,3 +581,4 @@ Land and sea of an 80,000 x 80,000 map take 0.15 seconds outside the game, so st
 - 2026-12-30: CNT-28 to CNT-32: the clustered world, drawn on seed 22 (2.12).
 - 2026-12-30: CNT-33 to CNT-39: larger continents, wide temperate band, deep pools, wet land with more rivers; four seeds in detail (2.13).
 - 2026-12-30: CNT-40 to CNT-48: random west-east breaks and cracks, climate lines that follow straits and ranges, desert and jungle rivers, Warm Ocean in the south; eight seeds (2.14).
+- 2026-12-30: CNT-49 to CNT-51: climate lines on the ridge or at sea, biome areas that end at ranges, water and (softly) rivers, rivers before biomes; the eight seeds drawn again (2.15).

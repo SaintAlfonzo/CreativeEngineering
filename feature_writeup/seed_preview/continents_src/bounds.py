@@ -8,7 +8,7 @@ BACK=800                                      # some stretches of coast are held
 PULL=.9; TAIL=.04; RC=3500                   # strength at the end of the band, faint pull before it, rounding of the corners
 FAR,ROUND,LEAST=880.,300,.5; RING=430         # deep pools in the center: distance to land, smallest half width, smallest size in km²; width of the deep sea along the border
 OWN=.03; BEND=400                             # share of today's noise (ragged edge of the bands only), height of the waves in the starting lines
-COAST=dict(on=True,land=1.4,sea=.10,shore=.45,off=650,brk=.45,range=.04,wide=350,away=7500,wander=(.8,.45),smooth=280,apart=1900)      # climate lines look for the sea and for mountain ranges: cost of land, of open sea, added at the shore and gone this far off it (so a line keeps to the middle of a strait or this far from a coast), share of the cost inside a break, cost on a range, how far a range is felt, distance from the starting line that costs as much as land, random part of the cost (long and short), bends smoothed over, least distance between two lines
+COAST=dict(on=True,land=4.5,sea=.10,shore=.6,off=650,brk=.5,range=.03,gate=(450,1.1),away=9500,wander=(.7,.4),calm=.35,smooth=220,apart=1400,hold=450)      # climate lines look for the sea and for mountain ranges: cost of land, of open sea, added at the shore and gone this far off it (so a line keeps to the middle of a strait or this far from a coast), share of the cost inside a break, cost on the ridge of a range, land this near the ends of a range costs only this, distance from the starting line that costs 1, random part of the cost (long and short) on land, share of it at sea, bends smoothed over away from ranges, least distance between two lines, a line stays on a ridge at least this long
 LEASTS=(.13,.14,.26,.14,.13)                  # least share of the land for frozen, cold, temperate, warm and hot; the starting lines move until every band has it
 ENDS=dict(differ=(1500,6500),apart=3600)       # climate lines: how much farther north or south the east end starts than the west end; least distance between the ends of two lines
 RANGE=dict(least=700,turn=.8,ring=.5,window=5000)      # which parts of a range a line may follow: least length in blocks, at least this much east-west per north-south, ends of a stretch at least this share of its length apart (less = a ring)
@@ -78,10 +78,10 @@ def ranges(e,h,sea):                          # mountain chains as smooth lines 
 def usable(v):                                # the stretches of a range that a climate line may follow: running more east-west than north-south, and not part of a ring
 	c=RANGE; g=np.r_[0,np.cumsum(np.hypot(*np.diff(v,axis=0).T))]; at=lambda q: np.stack([np.interp(q,g,v[:,k]) for k in (0,1)],1); d=np.abs(at(g+500)-at(g-500)); ok=d[:,1]>=c['turn']*d[:,0]; w=min(c['window'],g[-1]); m=np.clip(g,w/2,g[-1]-w/2)
 	ok&=np.hypot(*(at(m+w/2)-at(m-w/2)).T)>=c['ring']*w; z=np.abs(v[-1]-v[0]); ok&=(g[-1]>w)|(z[1]>=c['turn']*z[0]); q=np.flatnonzero(np.diff(np.r_[0,ok.astype(int),0])); return [v[a:b] for a,b in zip(q[::2],q[1::2]) if g[b-1]-g[a]>=c['least']]
-def climate_lines(seed,sea,on,j0,j1):         # moves the starting lines up to eight times by up to 1,500 blocks until the bands have their least share of the land; keeps the best try
+def climate_lines(seed,sea,rg,j0,j1):         # moves the starting lines up to eight times by up to 1,500 blocks until the bands have their least share of the land; keeps the best try
 	n=len(sea); g=grid(n,50); land=~sea&(edge(g,g)>0); mv=np.zeros(4); best=None; keep={}
 	for _ in range(9):
-		P,k=lines_once(seed,sea,on,j0,j1,mv,keep)
+		P,k=lines_once(seed,sea,rg,j0,j1,mv,keep)
 		if P is None: break                     # moved too far
 		q=np.bincount(k[land],minlength=5)/land.sum(); miss=np.maximum(np.array(LEASTS)-q,0)
 		bad=float((miss*(3,1,1,1,3)).sum())      # frozen and hot count most
@@ -93,11 +93,15 @@ def climate_lines(seed,sea,on,j0,j1):         # moves the starting lines up to e
 			if up>=dn: mv[int(np.flatnonzero(spare[:b]>0)[-1]):b]-=step
 			else: mv[b:b+1+int(np.flatnonzero(spare[b+1:]>0)[0])]+=step
 	return best[1]
-def lines_once(seed,sea,on,j0,j1,mv,keep):         # the four lines as points (z, x), west to east: cheapest way between their two ends over a map of costs; they may turn back on themselves. on: stretches of ranges they may follow
+def lines_once(seed,sea,rg,j0,j1,mv,keep):         # the four lines as points (z, x), west to east: cheapest way between their two ends over a map of costs; they may turn back on themselves. rg: stretches of ranges they may follow, as points in blocks from the corner
 	from sea import edt; from route import ways; c=COAST; n=len(sea); m=(1440-n)//2; x=grid(n,50)
 	if not keep:                               # the map of costs, once
 		r=rng(seed,14); d=np.minimum(edt(~sea),4000.); near=np.where(sea,c['sea']+c['shore']*(1-np.clip(d/c['off'],0,1))**1.5,c['land']); near=np.where(sea&(rift(seed,n)[0]>0),near*c['brk'],near)
-		w1,w2=soft(r,1440,1440*50//2600),soft(r,1440,1440*50//1000); near=near*np.exp(c['wander'][0]*w1+c['wander'][1]*w2)[m:m+n,m:m+n]; k=np.clip(edt(on)/c['wide'],0,1) if on.any() else 1.; near=np.where(k<1,np.minimum(near,c['range']+(near-c['range'])*k),near); keep['near']=near
+		w1,w2=soft(r,1440,1440*50//2600),soft(r,1440,1440*50//1000); near=near*np.exp((c['wander'][0]*w1+c['wander'][1]*w2)[m:m+n,m:m+n]*np.where(sea,c['calm'],1)); on=np.zeros((n,n),bool); G=[]
+		for i,v in enumerate(rg):
+			g=np.r_[0,np.cumsum(np.hypot(*np.diff(v,axis=0).T))]; u=np.arange(0,g[-1],20); v=np.stack([np.interp(u,g,v[:,q]) for q in (0,1)],1); G.append(np.c_[v-n*25,np.full(len(v),i),np.arange(len(v))]); k=(v/50).astype(int); on[k[:,0],k[:,1]]=True
+			for e in (v[0],v[-1]): d2=np.hypot(x[:,None]+n*25-e[0],x[None]+n*25-e[1]); near=np.where((d2<c['gate'][0])&~sea,np.minimum(near,c['gate'][1]),near)      # land between the end of a range and the coast
+		keep['near']=np.where(on,c['range'],near); keep['ridge']=np.concatenate(G) if G else np.zeros((0,4))
 	near=keep['near']; block=np.zeros((n,n),bool); block[:,:j0]=block[:,j1+1:]=True; zone=np.zeros((n,n),int); out=[]; S=[s[m:m+n]+v for s,v in zip(bandlines(seed),mv)]; need=lambda q: max(0,*(S[q][j]+c['apart']+700-S[q+1][j] for j in (j0,j1)))
 	for _ in range(12):                        # moved lines push their neighbors, so they keep their distance at both ends
 		for q in range(3): e=need(q); S[q]=S[q]-e/2; S[q+1]=S[q+1]+e/2
@@ -108,9 +112,34 @@ def lines_once(seed,sea,on,j0,j1,mv,keep):         # the four lines as points (z
 		b[a,j0]=b[z,j1]=False; g=np.zeros((n,n),bool); g[z,j1]=True; end,_,prev,_=ways(near+((x[:,None]-s[None])/c['away'])**2,b,(a,j0),goal=g); p=[(z,j1)]
 		if end is None: return None,None
 		while p[-1]!=(a,j0): v=int(prev[p[-1]]); p.append((v//n,v%n))
-		p=(np.array(p[::-1])+.5)*50-n*25; l=np.r_[0,np.cumsum(np.hypot(*np.diff(p,axis=0).T))]; u=np.linspace(0,l[-1],int(l[-1]/25)); p=np.stack([np.interp(u,l,p[:,i]) for i in (0,1)],1); w=np.arange(-40,41)*25; w=np.exp(-.5*(w/c['smooth'])**2); w/=w.sum(); p=np.stack([np.convolve(np.r_[2*p[0,i]-p[40:0:-1,i],p[:,i],2*p[-1,i]-p[-2:-42:-1,i]],w,'valid') for i in (0,1)],1); out.append(p)
+		p=clean((np.array(p[::-1])+.5)*50-n*25,keep['ridge']); out.append(p)
 		M=drawn(p,n); u=north_of(M); zone+=~u; block|=u|(edt(M,int(c['apart']/50)+1)<c['apart'])
 	return out,zone
+def even(p,step=20): l=np.r_[0,np.cumsum(np.hypot(*np.diff(p,axis=0).T))]; u=np.linspace(0,l[-1],max(2,int(l[-1]/step)+1)); return np.stack([np.interp(u,l,p[:,i]) for i in (0,1)],1)
+def calm(p):                                  # smoothed, both ends stay where they are
+	p=even(p)
+	for _ in range(int((COAST['smooth']/20)**2*2)): p[1:-1]=(p[:-2]+2*p[1:-1]+p[2:])/4
+	return p
+def clean(p,ridge):                           # on a range the line is the ridge itself, point by point; between ranges it is smooth and starts and ends exactly on them
+	if not len(ridge): return calm(p)
+	near=[]; at=[]
+	for q in p: d=np.hypot(ridge[:,0]-q[0],ridge[:,1]-q[1]); k=int(d.argmin()); at.append(k); near.append(d[k]<=45)
+	near=np.array(near); at=np.array(at); out=[]; last=0; i=0
+	while i<len(p):
+		if not near[i]: i+=1; continue
+		j=i; id_=ridge[at[i],2]
+		while j+1<len(p) and (near[j+1] and ridge[at[j+1],2]==id_ or j+2<len(p) and near[j+2] and ridge[at[j+2],2]==id_): j+=1
+		a,b=at[i],at[j]
+		if ridge[b,2]==id_ and abs(b-a)*20>=COAST['hold']:
+			s=ridge[a:b+1,:2] if b>=a else ridge[b:a+1,:2][::-1]; f=np.concatenate([out[-1][-1:] if out else p[:1],p[last+1:i],s[:1]])
+			out.append(calm(f)); out.append(s); last=j
+		i=j+1
+	out.append(calm(np.concatenate([out[-1][-1:] if out else p[:1],p[last+1:]]))); return np.concatenate(out)
+def zones(P,n,step):                          # which band a cell lies in, 0 = frozen to 4 = hot, exact on a grid of n x n cells of this size around 0, 0
+	from PIL import ImageDraw; k=np.zeros((n,n),np.uint8); w=n*step/2
+	for p in P: im=Image.new('1',(n,n)); q=[((b+w)/step-.5,(a+w)/step-.5) for a,b in p]; ImageDraw.Draw(im).polygon([(-9,q[0][1]),*q,(n+9,q[-1][1]),(n+9,n+9),(-9,n+9)],fill=1); k+=np.asarray(im)
+	return k
+def held(t,k): lo=np.array((-9,-.45,-.15,.2,.55))[k]+.004; hi=np.array((-.45,-.15,.2,.55,9))[k]-.004; return np.clip(t,lo,hi)      # temperature stays inside its band, so the bands change exactly on the lines
 def drawn(p,n):                               # a line as cells, carried on straight to both sides of the grid
 	i=np.clip(((p+n*25)/50).astype(int),0,n-1); M=np.zeros((n,n),bool); M[i[:,0],i[:,1]]=True; M[i[0,0],:i[0,1]+1]=True; M[i[-1,0],i[-1,1]:]=True; return M
 def north_of(M): from links import label; L=label(~M); return L==L[0,0]
@@ -122,10 +151,7 @@ def climate(seed,y,e,sea,i0,i1,j0,j1):        # share of the way north to south 
 	from seeds16 import blur; n=len(y); h=y; f=e
 	for _ in range(6): h=blur(h)
 	for _ in range(4): f=blur(f)
-	g=np.hypot(*np.gradient(f)); ch=(np.abs(f)<np.maximum(g*1.6,.02))&(h>108)&~sea; on=np.zeros((n,n),bool)
-	for v in ranges(e,y,sea):
-		for p in usable(v): i=np.clip((p/50).astype(int),0,n-1); on[i[:,0],i[:,1]]=True
-	L=climate_lines(seed,sea,on,j0,j1); return shares(L,n)[0],ch,L
+	g=np.hypot(*np.gradient(f)); ch=(np.abs(f)<np.maximum(g*1.6,.02))&(h>108)&~sea; C=ranges(e,y,sea); L=climate_lines(seed,sea,[p for v in C for p in usable(v)],j0,j1); return shares(L,n)[0],ch,L,C
 def seafloor(d,bd,seed,dist,opened,pieces):   # how deep a sea cell is, 1 = the deep sea starts; d: blocks to land; dist, opened, pieces: from pangea.py
 	from seeds16 import blur; n=len(d); r=rng(seed,3); w1,w2=soft(r,n,n*50//2500),soft(r,n,n*50//700); s=d
 	for _ in range(10): s=blur(s)
