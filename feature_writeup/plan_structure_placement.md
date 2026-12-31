@@ -22,12 +22,12 @@ Open decisions: [plan_structure_placement_decisions.md](plan_structure_placement
 | STP-8 | "several other knobs and optimizations/tweaks i can make on the structure placement i already have and in new ways" | Section 5 | 2026-12-31 | chat 2026-12-31 |
 | STP-9 | "use 34-36, generate 3 more that you think would be useful for testing/showcase or just unique" | The set is 34, 35, 36, 47, 48, 49 (section 1.2) | 2026-12-31 | chat 2026-12-31 |
 | STP-10 | "frequency and scale of the structure closeness is going to need some in game eval and travel of these seeds" | Numbers from the map are only a start; the owner judges by traveling. How: STP-D14 | 2026-12-31 | chat 2026-12-31 |
-| STP-11 | "every structure in a family should be placed at least once" | Goal for every seed used. How in the game: STP-D7, STP-D8 | 2026-12-31 | chat 2026-12-31 |
+| STP-11 | "every structure in a family should be placed at least once" | Goal for every seed used. How in the game: STP-D7, STP-30 | 2026-12-31 | chat 2026-12-31 |
 | STP-12 | "mushroom village rate will need to be increased, outer island gen may need to be tweaked so larger mushroom islands can spawn to hold villages and structures, remove mushroom restrictions on spawning near the border but keep restritions on spawning far from coasts" | Two larger mushroom islands per world, section 1.3; the village rate waits for the settlement step | 2026-12-31 | chat 2026-12-31 |
 | STP-13 | "list the structures that cant generate and why" | Section 1.1; what to do with them: STP-D9 | 2026-12-31 | chat 2026-12-31 |
 | STP-14 | "id like the new knobs built" | All of section 5.2. First in the map tool, then in Creative Worldgen in the form of STP-D7 | 2026-12-31 | chat 2026-12-31 |
 | STP-15 | "crowded village areas will place as regions on the map, a first priority will be drawing these regions in ideal places. flat/clear and tame terrain attracts crowded areas, but random settlements can spawn anywhere" | Section 1.4; regions come before any other tuning | 2026-12-31 | chat 2026-12-31 |
-| STP-16 | "wilderness regions of no settlements should also be placed before settlements, in loctions that are too extreme like mountain tops, floating islands, ice bergs or ice sheets, and list any others that dont support villagers" | Section 1.4; more biomes: STP-D10 | 2026-12-31 | chat 2026-12-31 |
+| STP-16 | "wilderness regions of no settlements should also be placed before settlements, in loctions that are too extreme like mountain tops, floating islands, ice bergs or ice sheets, and list any others that dont support villagers" | Section 1.4; more biomes: STP-31, STP-D10 | 2026-12-31 | chat 2026-12-31 |
 | STP-17 | "the most frequent structures should be made  more rare to give space to rarer ones" | The `even_out` rule: a group's cut comes from its common kinds | 2026-12-31 | chat 2026-12-31 |
 | STP-18 | "ocean needs to be much thinner, start w/ 2x on everything" | Every sea group keeps half of its starts, section 1.5 | 2026-12-31 | chat 2026-12-31 |
 | STP-19 | "dont start on settlement placement yet" | Regions are drawn only; settlements keep today's settings on every map until the owner says go | 2026-12-31 | chat 2026-12-31 |
@@ -40,6 +40,22 @@ Open decisions: [plan_structure_placement_decisions.md](plan_structure_placement
 | STP-26 | "some meta structures, like the pillager raid, are more common on remote settlements" | Step 6, section 5.4 | 2026-12-31 | chat 2026-12-31 |
 | STP-27 | "remote settlements wont place in or near a settled location. remote settlements have a greater minimum distance between them than settledarea settlements" | Step 6, section 5.4 | 2026-12-31 | chat 2026-12-31 |
 | STP-28 | "some remote settlements can choose locations in otherwise unsettleable locations, like small islands or extreme mountains or cold; these settlements are small and attempt placement by finding the best locations in spawn barred places, these are a minority and should be called extreme settlements" | Step 6, section 5.4. Narrows STP-16: wilderness is empty except for these | 2026-12-31 | chat 2026-12-31 |
+| STP-29 | "structure gen is wide open at this point, so i want to do the same as worldgen and basically tune every world to generate structures in a way i like" | Every family gets rules by place, not only fewer starts; section 5.5 | 2026-12-31 | chat 2026-12-31 |
+| STP-30 | "a last pass of missed structures should be attempted after it failed to place at least once" | After all other placing, each kind still missing gets one more try at a fitting place. Closes STP-D8; details STP-D18 | 2026-12-31 | chat 2026-12-31 |
+| STP-31 | "dark forest, warped mesa, certain flowers (lay them out, what they have, the tweaks ive made), jungle mountain, canyons, spires, caldera, white cliffs are wilderness, identify others" | Added: dark forest, warped mesa, jungle mountains, desert canyon, bryce canyon, amethyst canyon, desert spires, caldera, white cliffs (stony and windswept spires, ice spikes and glacial chasm were in). Flowers: STP-D17; others: STP-D10 | 2026-12-31 | chat 2026-12-31 |
+| STP-32 | "settlements wait until wilderness is correct" | Order: wilderness, then settled regions, then settlements | 2026-12-31 | chat 2026-12-31 |
+| STP-33 | "sky villages can float over land or sea, and have a higher chance over sea (set by a short-moderate distance from a shore, keep away from border)" | Section 5.5. Closes STP-D12; numbers STP-D23 | 2026-12-31 | chat 2026-12-31 |
+| STP-34 | "shipwrecks will spawn near certain land biomes by type and frequency, ruins spawn at different freqs in differrent families/biomes, houses/camps do the same" | Section 5.5; STP-D19 to D22. Replaces STP-D13 | 2026-12-31 | chat 2026-12-31 |
+| STP-35 | "way signs will come after settled areas" | Way signs are placed after settlements | 2026-12-31 | chat 2026-12-31 |
+| STP-36 | "granite cliffs, rocky mountains, pained mountians, snowy badlands, rocky jungle, yellowstone, mangrove swamp, ice marsh, all frozen biomes, gravel desert are all wilderness, as are amethyst canyon and rainforest, moonlight grove and valley, lavender forest and valley, sakura grove and valley are wilderness, the other flowers are settled" | In the rules. "All frozen biomes" = all land of the frozen band (agent reading, unconfirmed). Closes STP-D10, D17 | 2026-12-31 | chat 2026-12-31 |
+| STP-37 | "the settled area is where villages and settlements can extend to and place valid (ensure this is reflected in plataue check)" | No piece of a settlement outside its settled area; the game's ground check (earth fill, [structure_tuning.md](structure_tuning.md) 3.13 and 3.28) has to use the same border. That this is the check meant is unconfirmed | 2026-12-31 | chat 2026-12-31 |
+| STP-38 | "valid village start locations are tigher, in a smaller perimiter of the settled area (unless touching coast) or a certain distance from a river/lake_or_bigger, this may look more weblike than a blob but dont tighten the web too much to restrict most of the placement" | A second, smaller area inside the settled one, section 5.4; not drawn yet ("no starting outline yet") | 2026-12-31 | chat 2026-12-31 |
+| STP-39 | "metastructuets will try to place first in the start region, then extra settlements, and any other sttlement adjacent structures (like way signs, later) and then other structure types" | Order of placing, section 5.4 | 2026-12-31 | chat 2026-12-31 |
+| STP-40 | "come to me if a pass doesnt find a fit" | The last pass never loosens a rule by itself; it lists what is missing and why. Closes STP-D18 | 2026-12-31 | chat 2026-12-31 |
+| STP-41 | "i want work done on these seeds first, but then after im satisfied with generation i with that style/mechanic of spawning structures to be applied to every generated world" | Seeds 34 to 36 first. The rules end up in Creative Worldgen for any seed, so nothing may depend on a list made by hand. Closes STP-D7 | 2026-12-31 | chat 2026-12-31 |
+| STP-42 | "d19 rec. d20 rec." | Ships and wrecks by the nearest land, section 5.5; most within 600 blocks of a coast, few to 1,500, almost none beyond | 2026-12-31 | chat 2026-12-31 |
+| STP-43 | "pin the rest" | The other open decisions wait (agent reading: pinned = parked) | 2026-12-31 | chat 2026-12-31 |
+| STP-44 | "draw me a map of the 3 seeds in the new syle communicated with you to draw the biome families with elevation with a wilderness gray overlay and a settled outline" | `regions` draws on the base map of `tools/world_map.py` | 2026-12-31 | chat 2026-12-31 |
 
 ## 1. The trial
 
@@ -105,10 +121,12 @@ Mean of 60 rolls inside the border of 16,000 x 40,000; land is 43 to 47 %.
 
 | Structures | Why |
 |---|---|
-| T&T classic village and classic outpost | Only on Terralith's alpha islands, which the clustered world does not have |
-| T&T iberian, nilotic and rustic villages; iberian and rustic outposts | Only biomes of worldgen mods the pack does not have |
-| Beautify's five botanist houses (desert, plains, savanna, snowy, taiga) | Beautify ships their biome tags empty |
-| Farmer's Structures moss house (`cooks_moss`) | Only in cherry groves, which 1.19.2 does not have |
+| T&T classic village and outpost | List only `biomesoplenty:origin_valley` and `terralith:alpha_islands`; the first is not in the pack, the second not in the clustered world |
+| T&T iberian village and outpost | Dry warm grassland and shrubland of Biomes O' Plenty, BYG, Traverse, Jermsy and Wythers (12 biomes, none in the pack) |
+| T&T nilotic village | Six flooded jungles and savannas of Wythers, not in the pack |
+| T&T rustic village and outpost | 14 autumn forests of Biomes O' Plenty, BYG, Traverse, Wythers and others, none in the pack |
+| Beautify's five botanist houses (desert, plains, savanna, snowy, taiga) | Each has its own biome tag, and the mod ships all five with an empty list, for the pack to fill |
+| Farmer's Structures moss house (`cooks_moss`) | Lists only `minecraft:cherry_grove`, which 1.19.2 does not have |
 | Farmer's Structures Aether and Undergarden houses | Only in dimensions the pack does not have; also turned off |
 | Seven ruined portals, Unwrecked Ships' Nether ship | Turned off by the pack |
 | Vanilla stronghold and fortress, Better Dungeons' small Nether dungeon | Stopped in code by the mods that replace them |
@@ -130,27 +148,34 @@ Patch, not applied: [mushroom_islands.patch](seed_preview/structures_src/mushroo
 
 ### 1.4 Regions
 
-Wilderness is drawn first: biomes that are too extreme, land above 140 to 160 blocks by climate band, steep land and
-islands under 1 km²; frozen sea counts as wilderness too. Then settled regions
-in the best places of what is left: flat, low, open, mild and near water. Every landmass of 14 km² or more gets one, then every climate band, then the best places until 20 % of
-the free land is used. Regions are 2 to 7 km² and at least 1,100 blocks apart.
+Wilderness is drawn first: the biomes of STP-31 and STP-36, all land of the frozen band, land above 140 to 160 blocks by climate band, steep land and islands under 1 km²
+(mushroom islands excepted). Settled areas follow in the best places of what is left: flat, low, open, mild and near water; every landmass of 14 km² or more gets one, then every
+climate band, then the best places until 20 % of the free land is used. The full list is in [structure_map_rules.json](seed_preview/structure_map_rules.json).
 
-![Regions on seeds 34 to 36](seed_preview/structure_regions_34_36.png)
+![Wilderness and settled areas on seeds 34 to 36](seed_preview/structure_regions_34_36.png)
 
-![Regions on seeds 47 to 49](seed_preview/structure_regions_47_49.png)
-
-| Seed | Land km² | Wilderness | Settled | Regions |
+| Seed | Land km² | Wilderness | Settled | Areas |
 |---|---:|---:|---:|---:|
-| 34 | 300 | 18 % | 17 % | 12 |
-| 35 | 274 | 22 % | 16 % | 9 |
-| 36 | 276 | 23 % | 16 % | 11 |
-| 47 | 218 | 31 % | 16 % | 8 |
-| 48 | 296 | 28 % | 15 % | 10 |
-| 49 | 286 | 24 % | 16 % | 9 |
+| 34 | 300 | 40 % | 13 % | 10 |
+| 35 | 274 | 47 % | 12 % | 7 |
+| 36 | 277 | 46 % | 12 % | 8 |
+
+These are the approved worlds, without the larger mushroom islands. [Seeds 47 to 49](seed_preview/structure_regions_47_49.png) still show the old look and rules.
+
+Village kinds with little land left (km² per world, mean of the three seeds):
+
+| Village | Fitting biomes | Outside wilderness | In settled areas |
+|---|---:|---:|---:|
+| Mushroom | 1.0 | 0.5 | 0 |
+| Snowy, grove, snowy slopes, snowy taiga | 37.8 | 5.4 | 0.5 |
+| Swamp | 12.3 | 4.6 | 0.4 |
+| Jungle, sparse jungle | 23.6 | 7.3 | 0.6 |
+| Beach | 9.7 | 7.3 | 0.9 |
+| Flower forest | 13.0 | 5.2 | 1.0 |
+| Badlands, wooded badlands | 25.7 | 19.1 | 2.3 (none on seed 34) |
 
 **Biomes no settlement accepts today:** dark forest, haze mountain, stony peaks, jagged peaks, stony spires, windswept spires, frozen peaks, glacial chasm, volcanic peaks, volcanic crater,
-scarlet mountains, emerald peaks, basalt cliffs, the four skylands, stony shore, and the frozen seas. All but dark forest and stony shore are in the wilderness list; it adds
-frozen cliffs, snowy slopes and ice spikes. As a map: `outline 34 '!settlements'`.
+scarlet mountains, emerald peaks, basalt cliffs, the four skylands, stony shore, and the frozen seas. All but stony shore are in the wilderness list. As a map: `outline 34 '!settlements'`.
 
 ### 1.5 Thinning, trial rules
 
@@ -285,7 +310,34 @@ All but the last three only remove starts, so no rate goes up. The map tests a r
 | Remote settlements | Outside, and not near, the settled regions | Plain villages; raids and sieges by pillagers more common | Larger gap than in settled regions |
 | Extreme settlements | In barred places: small islands, extreme mountains, cold | Small ones only, a minority; each takes the best spot in its barred area | Rare |
 
+Two areas (STP-37, STP-38): the settled area is the limit for every piece; the start area inside it is smaller, but reaches the edge where that is a coast, and follows rivers and
+lakes at a set distance. Order of placing (STP-39): settlement metas in the start area, more settlements, structures that belong to settlements (way signs later), then all other
+families, and a last pass that reports what is still missing (STP-30, STP-40).
+
 To investigate: paths from a village to the nearest river or coast when it does not stand on water.
+
+### 5.5 Rules by place
+
+Starts per 10 km² today, mean of the six seeds (`stats` settings, no trial rules). Except in desert and mesa, ruins hardly care where they are:
+
+| Land | Ruins | Houses, camps | Pillagers |
+|---|---:|---:|---:|
+| Jungle | 141 | 10 | 23 |
+| Swamp | 139 | 49 | 26 |
+| Flower | 139 | 41 | 27 |
+| Forest | 132 | 57 | 26 |
+| Cold | 131 | 58 | 26 |
+| Mountain | 129 | 30 | 15 |
+| Plains | 128 | 60 | 24 |
+| Frozen | 124 | 45 | 26 |
+| Savanna | 121 | 54 | 28 |
+| Mesa | 44 | 50 | 30 |
+| Desert | 39 | 26 | 30 |
+
+Ships by coast (STP-42): vanilla wrecks and trading ships off plains, forest and savanna; pillager ships and longships off cold and frozen coasts; warships and rafts off jungle
+and swamp; graveyards off basalt cliffs, white cliffs and stony shores.
+
+Today ships are even over all seas (17 per 10 km²), and so are sea ruins and wrecks (351 to 396). Sky villages: about 125 per world, two thirds over the sea, 44 % of those within 500 blocks of a shore.
 
 ## 6. Accuracy
 
@@ -298,10 +350,10 @@ world and its own biome map; the placement code is the same.
 | Step | What | Who | Built | Run state | Blocker |
 |---|---|---|---|---|---|
 | 1 | Layers of the six seeds, regions, topographic map, outlines, thinning, `compare`, `stats` | agent | yes, `tools/structure_map.py` | run 2026-12-31 | |
-| 2 | Owner agrees on the regions; mushroom change goes into the clustered world | owner, agent | no | not run | STP-D10, D11, D12, D15 |
+| 2 | Owner agrees on the regions; mushroom change goes into the clustered world | owner, agent | no | not run | STP-D11, D15 |
 | 3 | The remaining rules of 5.2 in the map tool: height and slope, rivers and ridges, distance from spawn, maximum per world, clusters | agent | no | not run | |
-| 4 | The rules in Creative Worldgen | agent | no | not run | STP-D7, STP-D8; `biomes #34` |
-| 5 | Travel in the game, then tuning by family: aquatic, ruins and dungeons, pillagers, metas, sky | agent, owner | no | not run | step 4; STP-D13, D14 |
+| 4 | The rules in Creative Worldgen | agent | no | not run | `biomes #34` |
+| 5 | Travel in the game, then tuning by family: aquatic, ruins and dungeons, pillagers, metas, sky | agent, owner | no | not run | step 4; STP-D14, D16, D19 to D24 |
 | 6 | Settlements (section 5.4) | agent, owner | no | not run | the owner's go (STP-19); STP-D5 |
 | 7 | Overlap, rank and typical sizes; check against a census in the game | agent | no | not run | STP-D5; the owner's go for a scratch run |
 | 8 | Other views of section 3, `watch`, `try`, `page`; underground with cave biomes | agent | no | not run | step 7 |
@@ -313,3 +365,5 @@ Seed choice (`performance-and-server #68`) can use `stats` from step 1 on: kinds
 
 - 2026-12-31: plan written after a trial on seeds 34 to 36 (section 1). No setting of the pack was changed.
 - 2026-12-31: owner's answers taken in (STP-9 to STP-28). Map tool built; settlement work on hold. No setting of the pack was changed.
+- 2026-12-31: STP-29 to STP-35 taken in; densities of today by land type measured. Nothing drawn or built.
+- 2026-12-31: STP-36 to STP-44 taken in; wilderness list extended, regions drawn on the base map of `world_map.py`.

@@ -11,7 +11,7 @@ R.sort(); print(len(R),'members; mean 0:',sum(r[0]==0 for r in R),'| mean<1:',su
 print('missing per world: mean %.1f, best %d'%(np.mean([sum(c[1][(r[2],r[3])]==0 for r in R if r[0]>0) for c in C]),min(sum(c[1][(r[2],r[3])]==0 for r in R if r[0]>0) for c in C)))
 for r in R:
 	if r[0]<3: print('%.2f absent %.0f%% %s %s'%(r[0],r[1]*100,r[2],r[3]))
-print('top'); 
+print('top');
 for r in R[::-1][:22]: print('%.0f %s %s'%(r[0],r[2],r[3]))
 # distances, from the first roll of each map
 for no,o in d['first'].items():

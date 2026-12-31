@@ -6,25 +6,12 @@
 Answer by id in chat or after `Answer:`; "rec" takes the recommended option. An answered item becomes a ruling in the
 plan and leaves this file. When it is empty it stays, with a note saying so, for reuse by testing and fixes.
 
+All of these are pinned (owner, 2026-12-31): they wait until their family is tuned.
+
 **STP-D5. Village sizes for the dots.** The map knows where a village starts, not how many houses it gets; the game builds that from random pieces.
 
 - a) (rec) One scratch run places every village kind about 50 times and writes down houses, villagers and width. The dots use the average per kind; the final seed gets its real sizes later.
 - b) No run: three fixed sizes (house, village, town).
-
-Answer:
-
-**STP-D7. How the rules get into the game.** Distances to coast, river and ridge and the regions are known to the map tool, not to the game.
-
-- a) (rec) The tool writes one small file per seed with regions, distances and fixed places; the game looks them up. Exactly what the map shows, but a world with another seed has only the simple rules.
-- b) The game works everything out itself for any seed. More Java, slower world creation, and rivers and ridges only roughly.
-
-Answer:
-
-**STP-D8. Kinds that are still missing.** Six or seven kinds per seed get no start by chance, such as the cherry pillager tower, the snowy beach outpost and the fisher campsite.
-
-- a) (rec) Best random grid first; what is still missing gets one fixed place in a fitting biome.
-- b) Best random grid only; a kind may be missing.
-- c) Fixed places for everything rare, chosen by you on the map.
 
 Answer:
 
@@ -36,36 +23,11 @@ Answer:
 
 Answer:
 
-**STP-D10. More wilderness biomes.** Settlements may stand in these today, but they are rough or strange: eroded badlands, bryce canyon, desert spires, dunes, gravel desert, caldera, yellowstone, amethyst canyon, white cliffs, ice marsh, warped mesa, mirage isles, swamps, jungle mountains. Dark forest and stony shore accept none today and are not in the list.
-
-- a) (rec) Add dark forest, eroded badlands, bryce canyon, desert spires, caldera, yellowstone, amethyst canyon, white cliffs, warped mesa and jungle mountains.
-- b) Add all of them, swamps and dunes too.
-- c) Keep the list as it is.
-
-Answer:
-
-**STP-D11. Settled regions.** Now 8 to 12 per world, 2 to 7 km² each, 15 to 17 % of the land ([seeds 34 to 36](seed_preview/structure_regions_34_36.png), [47 to 49](seed_preview/structure_regions_47_49.png)). Every climate band has at least one, the frozen north and the desert too.
+**STP-D11. Settled regions.** Now 7 to 10 per world, 2 to 7 km² each, 12 to 13 % of the land ([seeds 34 to 36](seed_preview/structure_regions_34_36.png)). Every climate band but the frozen one has at least one.
 
 - a) (rec) Keep number and size.
 - b) Fewer and larger: about 6, 5 to 10 km².
 - c) More and smaller: about 18, 1 to 3 km².
-- d) As now, but none in the frozen north and at most one in the desert.
-
-Answer:
-
-**STP-D12. Floating islands.** You named them as wilderness, but the pack has sky villages, which float by themselves.
-
-- a) (rec) The four skyland biomes stay empty; sky villages keep floating over other land.
-- b) Sky villages may also be over skylands.
-- c) No sky villages over any wilderness.
-
-Answer:
-
-**STP-D13. What else follows the regions.** The map can make any group rarer or more common in settled land and in wilderness.
-
-- a) (rec) Ruins, dungeons and pillager forts more in the wilderness; way signs and lone houses more near settled land.
-- b) Only settlements follow the regions.
-- c) Pillagers around the edge of settled land, everything else even.
 
 Answer:
 
@@ -89,5 +51,36 @@ Answer:
 - a) (rec) A quarter of today for sea ruins and for ruins on land, a third for ships and dungeons.
 - b) Stay at half until you have traveled a world.
 - c) A quarter for everything but monuments.
+
+Answer:
+
+**STP-D21. Ruins by land.** Table: plan section 5.5.
+
+- a) (rec) Many in jungle, swamp and dark forest; medium in forest, savanna, mesa and desert; few in plains, cold and flower; very few in mountains and frozen land.
+- b) Many in all wilderness, few in all settled land, whatever the biome.
+- c) Both: a by biome, then doubled in wilderness.
+
+Answer:
+
+**STP-D22. Houses and camps by land.** 
+
+- a) (rec) Most in forest, cold and savanna, some in plains and along coasts, few in desert, mountain and frozen, almost none in jungle and swamp; none inside settled regions.
+- b) The same, but also inside settled regions.
+- c) Even everywhere, only fewer.
+
+Answer:
+
+**STP-D23. Sky villages.** About 125 per world today, counting those with small islands around them.
+
+- a) (rec) About 20 per world: 14 over sea, 200 to 1,000 blocks from a shore, 6 over land; 1,500 blocks or more from the border and 2,000 from each other.
+- b) About 40 with the same rules.
+- c) About 8, as rare landmarks.
+
+Answer:
+
+**STP-D24. Order of tuning.** 
+
+- a) (rec) Wilderness, ships and sea, ruins, houses and camps, sky, pillagers, dungeons, then settled regions, settlements, way signs. You approve each one on the six seeds before the next.
+- b) All families at once, then corrections.
 
 Answer:

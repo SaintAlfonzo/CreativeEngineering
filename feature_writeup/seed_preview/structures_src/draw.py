@@ -14,7 +14,7 @@ def grp(n):
 z=np.load(f'{SP}/layers/seed_{no}.npz'); N=[str(v) for v in z['names']]; gr=[grp(n) for n in N]; lut=np.array([[int(G[a][i:i+2],16) for i in (1,3,5)] for a in gr],np.float32); b=z['biome']; base=lut[b]
 h=z['height'].astype(np.float32); sh=np.clip((np.roll(h,1,0)-np.roll(h,-1,0)+np.roll(h,1,1)-np.roll(h,-1,1))*-1.1,-26,26); sh[z['sea']]=0; base=np.clip(base+sh[...,None],0,255); base[z['lake']]=(96,140,200)
 im0=Image.fromarray(base.astype('uint8')); d=ImageDraw.Draw(im0); px=lambda p: [((x+8000)/20,(y+20000)/20) for x,y in p]
-def lines(d,a,c,w): 
+def lines(d,a,c,w):
 	for i in np.unique(a[:,2]): v=a[a[:,2]==i][:,1::-1]; d.line(px(v),fill=c,width=w,joint='curve')
 lines(d,z['rivers'],(84,128,196),2)
 o=pickle.load(open(SP+'/out/roll1.pkl','rb')); S=o['first'][no]; tg=o['tags']; big=tg['priority/big_settlements']|{'creativeworldgen:meta/town_villages','creativeworldgen:meta/fortified_ruins','creativeworldgen:meta/fortified_camps'}

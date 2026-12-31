@@ -62,7 +62,7 @@ def world(no,dseed=0,CTX=None):
 					j-=w
 					if j<0: break
 				i,w=left.pop(k); tot-=w
-				if i in S['skip'] or b not in pools_ix(i,fit): 
+				if i in S['skip'] or b not in pools_ix(i,fit):
 					if tot<=0: break
 					continue
 				if roll(seed,x,z_,h[i])<F.get(i,1.)*fb:

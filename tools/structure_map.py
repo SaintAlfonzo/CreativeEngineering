@@ -3,7 +3,8 @@
 """
 Structure placement maps on the clustered worlds, without the game (feature_writeup/plan_structure_placement.md).
 
-  python3 tools/structure_map.py regions 34 35 36     topographic map with the wilderness and settled regions, nothing placed yet
+  python3 tools/structure_map.py regions 34 35 36     wilderness in gray and settled areas outlined, on the map of world_map.py;
+                                                      --trial: with the larger mushroom islands; nothing placed yet
   python3 tools/structure_map.py outline 34 35 village_plains '!settlements'
                                                       small map, made on request: lines (no fill) around the biomes of each
                                                       name. A name is a structure or group (where it may spawn), a map kind
@@ -150,7 +151,7 @@ def world(no):                                   # with distances and regions
 def regions(w):
 	"""Wilderness first (0 settlements), then settled regions in the best of what is left."""
 	R = RULES['regions']; land = w['c_land']; sh = np.array(w['short']); b = w['c_biome']
-	wild_b = np.isin(sh, R['wild_biomes'])[b]; high = w['c_y'] >= np.array(R['wild_height_by_band'])[np.minimum(w['c_band'], 4)]; steep = blur(w['c_rough'].astype(float), 1) >= R['wild_rough']
+	wild_b = np.isin(sh, R['wild_biomes'])[b] | np.isin(w['c_band'], R['wild_bands']); high = w['c_y'] >= np.array(R['wild_height_by_band'])[np.minimum(w['c_band'], 4)]; steep = blur(w['c_rough'].astype(float), 1) >= R['wild_rough']
 	m = land & (wild_b | high | steep); m = land & (blur(m.astype(float), 2) > .5) | land & wild_b & (blur(wild_b.astype(float), 1) > .4)
 	L = label(m); A = np.bincount(L.ravel()) * (CELL / 1000) ** 2; A[0] = 0; isl = label(land); IA = np.bincount(isl.ravel()) * (CELL / 1000) ** 2; IA[0] = 0; w['small'] = land & (IA[isl] < R['small_island_km2']) & (sh != 'mushroom_fields')[b]; w['wild'] = m & (A[L] >= R['wild_least_km2']) | w['small']; w['ice'] = ~land & np.isin(sh, ['frozen_ocean', 'deep_frozen_ocean'])[b]
 	fam = [GROUPS_.get(n, ('', '')) for n in sh]; op = np.array([R['open'].get('/'.join(f), R['open'].get(f[0], .3)) for f in fam])[b]
@@ -404,6 +405,31 @@ def topo_sheet(panels, title, sub, out, bpp, legend):
 	for k, ((head, note, _, _), (p, _)) in enumerate(zip(panels, P)): x = m + k * (w0 + m); D.text((x, y2), head, font=font(F[2], True), fill=INK); D.text((x, y2 + F[2] + 5), note, font=font(F[1]), fill=GRAY); im.paste(p, (x, top)); D.rectangle((x - 1, top - 1, x + w0, top + h0), outline='#808080')
 	Path(out).parent.mkdir(exist_ok=True); im.quantize(255 if big else 64, dither=0).save(out, optimize=True); print(Path(out).relative_to(ROOT), im.size, f'{Path(out).stat().st_size // 1024} KB')
 
+def region_panel(q):                             # one seed on the base map of tools/world_map.py: gray over the wilderness under the height lines, settled outline on top
+	import world_map as M
+	no, o = q; f = M.Frame((-HX, -HZ, HX, HZ), o['bpp']); w = M.World(no, f, None, o['trial']); wild, town, cell = M.regions(no, o['trial']); c = np.asarray(M.layer(w, 'base', o)[0], np.float32)[..., :3]
+	for n in M.OVER:
+		if n == 'settled':                           # yellow in a dark casing: the ranges are red already
+			a = f.fit(blur(town.astype(float), 1), cell); d = np.abs(a - .5) / np.maximum(np.hypot(*np.gradient(a)), 1e-5); near = (a > .03) & (a < .97)
+			for wide, color in ((3.4, (24, 24, 28)), (1.9, SETTLED)): k = (np.clip(wide * w.unit + .5 - d, 0, 1) * near)[..., None]; c = c * (1 - k) + np.array(color, np.float32) * k
+			continue
+		if n not in o['show']: continue
+		a = np.asarray(M.layer(w, n, o)[0], np.float32)
+		if n == 'relief':
+			c = c * (1 + (a[..., None] / 128 - 1) * o['relief']); m = np.clip((f.fit(blur(wild.astype(float), 1), cell) - .5) * 4 + .5, 0, 1) * w.land(); m = m[..., None] * RULES['regions']['gray']; c = c * (1 - m) + np.array(GRAY_OVER, np.float32) * (.75 + .25 * a[..., None] / 128) * m
+		else: k = a[..., 3:] / 255; c = c * (1 - k) + a[..., :3] * k
+	l = ~w.sea; z = np.bincount(w.zone[l], minlength=5) / l.sum() * 100; q = (cell / 1000) ** 2; land = l.sum() * (FINE / 1000) ** 2; P = np.bincount(label(town).ravel())[1:] * q
+	return (no, w.seed, np.clip(c, 0, 255).astype(np.uint8), {}, l.mean() * 100, z, None), (land, wild.sum() * q / land * 100, town.sum() * q / land * 100, sorted(P[P > .3].round(1)))
+
+GRAY_OVER, SETTLED = (158, 158, 160), (255, 226, 40)
+def region_sheet(nos, trial):
+	sys.path.insert(0, str(ROOT / 'tools')); import world_map as M
+	M.CACHE.mkdir(exist_ok=True); o = dict(style='simple', show=set(M.USUAL) | {'contours', 'peaks'}, void=[], keep=[], rebuild=[], hatch=[], step=None, relief=.8, split=None, trial=trial, bpp=14)
+	with Pool(min(3, len(nos))) as Q: R = Q.map(region_panel, [(n, o) for n in nos], chunksize=1)
+	legend = M.legend; M.legend = lambda o, found: legend(o, found) + [('Wilderness', GRAY_OVER, 0), ('Settled area', SETTLED, 1)]
+	im = M.sheet([p for p, _ in R], o, 'Wilderness and settled areas', (-HX, -HZ, HX, HZ)); f = SEED / f'structure_regions_{nos[0]}_{nos[-1]}.png'; im.point(lambda v: v & 252 if v < 252 else v).save(f, compress_level=6); print(f.relative_to(ROOT), im.size, f'{f.stat().st_size / 1e6:.1f} MB')
+	for n, (land, a, b, P) in zip(nos, [s for _, s in R]): print(f'seed {n}: land {land:.0f} km2, wilderness {a:.0f} %, settled {b:.0f} % in {len(P)} areas of {P[0]} to {P[-1]} km2')
+
 def area_of(name, w, S):                         # the cells a name stands for
 	got = np.zeros(w['biome'].shape, bool)
 	for part in name.split('+'):
@@ -447,13 +473,7 @@ def main():
 		names = [a for a in args if not a.isdigit()]
 		if not nos or not 1 <= len(names) <= len(LINES): sys.exit(f'outline <seeds> <1 to {len(LINES)} names>')
 		outline(nos, names); print('%.1f s' % (time.time() - t)); return
-	if cmd == 'regions':
-		with Pool(min(4, len(nos))) as Q: W = Q.map(world, nos)
-		out = []
-		for w in W:
-			q = CELL ** 2 / 1e6; land = w['c_land'].sum(); C = w['centers']; wild, town = w['wild'].sum() / land * 100, (w['town'] > 0).sum() / land * 100
-			out.append((f"Seed {w['no']}", f'land {land * q:.0f} km², wilderness {wild:.0f} %, settled {town:.0f} % in {len(C)} regions', w, [(w['wild'], '#000000'), (w['town'] > 0, '#ff0000')])); print(f"seed {w['no']}: land {land * q:.0f} km2, wilderness {wild:.0f} %, settled {town:.0f} % in {len(C)} regions of {min(c[2] for c in C)} to {max(c[2] for c in C)} km2, per band north to south {[sum(c[3] == k for c in C) for k in range(5)]}")
-		topo_sheet(out, 'Wilderness and settled regions', '16,000 x 40,000 blocks each, north at the top. Outlines only, white edge = inner side. Wilderness is drawn first, settled regions take flat, low, open land near water. Nothing is placed yet.', SEED / f'structure_regions_{nos[0]}_{nos[-1]}.png', 20, [('Settled region', '#ff0000'), ('Wilderness, no settlements', '#000000')]); print('%.1f s' % (time.time() - t)); return
+	if cmd == 'regions': region_sheet(nos, '--trial' in args); print('%.1f s' % (time.time() - t)); return
 	W, K = load(nos)
 	if cmd == 'salts':
 		tries = int(args[1]) if len(args) > 1 else 40; w = W[0]; RULES['every_kind'] = False
