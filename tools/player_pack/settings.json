@@ -46,6 +46,15 @@
   "Unwrecked Ships Plus 1.19-1.0.4 Forge.jar",
   "volcanic_caverns-1.19.2-1.2.2.jar"
  ],
+ "test_pack": {
+  "_note": "Small test pack only: resource packs left out of, and added to, the ones switched on in this instance.",
+  "drop_packs": [
+   "Lower Shield.zip"
+  ],
+  "add_packs": [
+   "Fancy_Beds-v4.2.zip"
+  ]
+ },
  "test_server": {
   "minecraft": "1.19.2",
   "forge": "43.3.9",

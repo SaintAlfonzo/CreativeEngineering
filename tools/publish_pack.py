@@ -443,6 +443,9 @@ def listed_pack(path):
 	rows = read_list(path)
 	mods = {row['file']: listed_jar(row['file']) for row in rows}
 	enabled, _ = bd.enabled_resource_packs()
+	changes = amp.settings().get('test_pack', {})
+	enabled = [p for p in enabled if p[len('file/'):] not in changes.get('drop_packs', [])]
+	enabled += [f'file/{name}' for name in changes.get('add_packs', []) if f'file/{name}' not in enabled]
 	found = {f'mods/{name}': (source, file_hash(source)) for name, source in mods.items()}
 	for entry in enabled:
 		if entry.startswith('file/') and not bd.players_own_pack(entry):
@@ -460,8 +463,15 @@ def listed_pack(path):
 		for n in names:
 			source = os.path.join(d, n)
 			found[os.path.relpath(source, TEST_FILES).replace(os.sep, '/')] = (source, file_hash(source))
+	# options.txt of test_files/ is not a file of its own: its lines join the ones options_txt() writes.
+	extra, keys = found.pop('options.txt', None), ''
+	if extra:
+		with open(extra[0], encoding='utf8') as f:
+			keys = f.read()
 	server = {f'mods/{row["file"]}': found[f'mods/{row["file"]}'] for row in rows if row['side'] == 'both'}
-	return {'resourcePackOrder': enabled, 'stamps': bd.jar_stamps({'mods': mods}), 'serverFiles': server}, found
+	server.update({path: found[path] for path in found
+				   if path.startswith(('kubejs/server_scripts/', 'kubejs/startup_scripts/'))})
+	return {'optionsExtra': keys, 'resourcePackOrder': enabled, 'stamps': bd.jar_stamps({'mods': mods}), 'serverFiles': server}, found
 
 
 def download_links():
@@ -825,7 +835,7 @@ def publish(home, site, version, push, listing=None):
 		else:
 			record, found = staged_version(version, folder) if version else working_tree(folder)
 		text, for_server = server_list(home, record, label)
-		want = stage(home, found, options_txt(record), label, text)
+		want = stage(home, found, options_txt(record) + record.get('optionsExtra', ''), label, text)
 	password = ask_password('Password for the signing key: ')
 	print('building and signing (looks every mod up on Modrinth and CurseForge)...')
 	export = sign(home, password)
