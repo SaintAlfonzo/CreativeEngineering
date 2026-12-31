@@ -49,6 +49,14 @@ All 2026-12-30, owner, in the coordinator session (AskUserQuestion).
 | M31 | "drop the shulker meat (shulker mollusk are the corrent version), and drop shulker omellete and mixture (pin a review in food additions)" | Shulker Omelette and its mixture are removed and hidden on `cooking-recipes #4`; review row `ingredients #48`. The meat items stay removed |
 | M32 | "the ender skewer also needs a recolor, check the rest of the items in the mod for other examples of the yellow" | End's Delight textures with the old meat colors are recolored; approved 2026-12-30, seven textures installed in the source (`ingredients #48`), with Display Delight's placed grilled shulker and ender skewer ("swap the right side yellow shulker too", "install all new swaps"); jar not built |
 | M33 | Liquid Diet Log: "Approve" (blue cover, green label blended through teal) | Installed in the source (`food/types-and-tuning #35`); jar not built |
+| M34 | Healing cans (M6): "dont give direct heals eat all the time, just direct cures" (2026-12-31) | Only cans that cure (`cure`, `cure_all`) skip the hunger check; cans that heal or give Regeneration need hunger. Narrows M6 |
+| M35 | Mushroom colonies (M10): "each color, 40 redbrown and 5 inky/morel, keep flipped in lush", confirmed as "Inky and morel common in caves" (2026-12-31) | Tried in 1 of N chunks, each type: caves red and brown 40, inky and morel 5; lush caves red and brown 8, inky and morel 60. Replaces the ratios of M10 |
+| M36 | Ghost Pepper Popcorn Box: "Hide until food additions" (2026-12-31) | Hidden in JEI, no recipe, id kept |
+| M37 | `blocks/flower-pots #10`: "1.4.0+ testing row" (2026-12-31) | Moved to `1.4.0+`; no placement change here |
+| M38 | Cold (M7, AD1): "Other mods' heat" ticked, "Magic attacks by mobs" not (2026-12-31) | Other mods' heat damage is lowered by cold too; magic attacks by mobs are not |
+| M39 | `storage-and-item-loss #23`: "Build both" (2026-12-31) | Immersive Engineering items and Wardrobe backpacks are fixed as well as the quivers |
+| M40 | Step 4: "Yes, pinned" (2026-12-31) | No look or tests of the Book of Tips in this run |
+| M41 | r1224 recordings: "Yes, delete recordings"; other sessions' files: "Commit all of these" (2026-12-31) | Reports first, then only the raw recordings of `perf/sessions/r1224` go. The other sessions' open files are committed separately; the 3 staged nested jar deletions are not |
 
 ## Order
 
@@ -153,3 +161,18 @@ together, world generation and dumps, without asking again.
 - 2026-12-31: "Coordinated run" and "Execution prompt" added, for one session that runs the plan beside other sessions.
 - 2026-12-31: owner: the coordinated run monitors system resources and has permission for client and server tests.
 - 2026-12-31: owner: the Book of Tips look and tests (step 4) are pinned to the tooltip finishing work, low-priority 1.4.0+ testing; this run does not ask about the shot or write tests for it.
+- 2026-12-31 05:35: coordinated run started. All eight peers answered within minutes, so lanes A, B and C are open:
+
+  | Session | State | Gradle, game, dump, impl | Files it holds |
+  |---|---|---|---|
+  | Overworld macrogeneration finalization | working, one more commit | none | `tools/structure_map.py`, `tools/structure_paths.py`, `seed_preview/*`, `plan_continents*.md`, rows in `todo.csv` |
+  | Seed preview structure regions screenshot checks | waiting on the owner | none | `user_checks.md`, `qopen.py`, `owner_looks.md`, log lines in `todo.csv` |
+  | Loading tips tooltip notes | finished | none | rows in `todo.csv`, ruling B168 in `plan_1.4.0_build.md` |
+  | Coordinator | finished | none | none |
+  | Structure placement tuning visualizations | finished unless the owner answers | none; asks before taking `impl` | none |
+  | #ne (outline and prompt session) | finished | none | none |
+  | AMP | waiting on the owner | none; the owner may start the ATLauncher instance `Test` here | rows releases #19, #21 to #23 in `todo.csv`; wants word when Creative Common is installed again |
+  | Pipeline | waiting on the owner | none; gave up `impl` | rows releases #18 to #21 in `todo.csv` |
+
+  Nobody claims the staged deletions in `tools/.nested_jars/` or the untracked `plan_*.md` files of 2026-12-31.
+- 2026-12-31: free disk was 7.2 GiB at the start, under the limit. `tools/perf/report_backlog.py --apply` writes the missing reports and then deletes those recordings (session r1224 and 49 run recordings).

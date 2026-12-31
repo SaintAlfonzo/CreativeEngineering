@@ -2,7 +2,8 @@
 # SPDX-License-Identifier: GPL-3.0-only
 """Write the missing reports of old perf recordings, then delete the raw recordings (feature_writeup/perf.md 14).
 
-    report_backlog.py [--apply]      without --apply it lists the work
+    report_backlog.py [--apply] [--runs-only] [--jobs N]      without --apply it lists the work;
+                                     --runs-only leaves perf/sessions alone, --jobs writes N run reports at a time (default 1)
 
 1. Closed sessions (not perf/sessions/CURRENT) with unprocessed recordings: session_report.py process + summary.
 2. Recordings in perf/runs/<run>/<step>/srv/perf/exit/ (runs without a session):
@@ -19,6 +20,7 @@ import shutil
 import subprocess
 import sys
 import time
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 INST = Path(__file__).resolve().parents[2]
@@ -71,12 +73,13 @@ idle.ready = False
 
 
 def main():
-	apply = '--apply' in sys.argv
+	apply, runs_only = '--apply' in sys.argv, '--runs-only' in sys.argv
+	jobs = int(sys.argv[sys.argv.index('--jobs') + 1]) if '--jobs' in sys.argv else 1
 	cur = INST / 'perf/sessions/CURRENT'
 	cur = cur.read_text().strip() if cur.exists() else ''
 	todo = []
 	for d in sorted((INST / 'perf/sessions').iterdir()):
-		if not d.is_dir() or d.name == cur:
+		if runs_only or not d.is_dir() or d.name == cur:
 			continue
 		n = sum(1 for b in (d / 'boots').glob('*') if not (b / 'ticks.tsv').exists() and (list(b.glob('*.jfr')) or (b / 'repo').is_dir()))
 		if n:
@@ -104,9 +107,11 @@ def main():
 		session_report.write_md(str(d), s, None)
 		left = [b.name for b in (d / 'boots').glob('*') if not (b / 'ticks.tsv').exists() and list(b.glob('*.jfr'))]
 		failed += ['%s/%s' % (d.name, b) for b in left]
-	for i, (f, run, step) in enumerate(recs):
+
+	def one(item):
+		i, (f, run, step) = item
 		if not f.exists():
-			continue
+			return
 		idle()
 		out = INST / 'perf/reports/runs' / run / ('%s_%d.html' % (step, i))
 		out.parent.mkdir(parents=True, exist_ok=True)
@@ -122,6 +127,9 @@ def main():
 			say('FAILED %s/%s: %s' % (run, step, (r.stderr.strip().splitlines() or ['?'])[-1][:200]))
 		if i % 25 == 24:
 			say('%d/%d run recordings' % (i + 1, len(recs)))
+
+	with ThreadPoolExecutor(jobs) as pool:
+		list(pool.map(one, enumerate(recs)))
 	say('finished; %d failed and kept: %s; free %.1f GB' % (len(failed), ' '.join(failed), qclean.free_gb(INST)))
 
 
