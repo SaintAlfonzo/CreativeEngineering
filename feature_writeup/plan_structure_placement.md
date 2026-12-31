@@ -55,7 +55,7 @@ Open decisions: [plan_structure_placement_decisions.md](plan_structure_placement
 | STP-41 | "i want work done on these seeds first, but then after im satisfied with generation i with that style/mechanic of spawning structures to be applied to every generated world" | Seeds 34 to 36 first. The rules end up in Creative Worldgen for any seed, so nothing may depend on a list made by hand. Closes STP-D7 | 2026-12-31 | chat 2026-12-31 |
 | STP-42 | "d19 rec. d20 rec." | Ships and wrecks by the nearest land, section 5.5; most within 600 blocks of a coast, few to 1,500, almost none beyond | 2026-12-31 | chat 2026-12-31 |
 | STP-43 | "pin the rest" | The other open decisions wait (agent reading: pinned = parked) | 2026-12-31 | chat 2026-12-31 |
-| STP-44 | "draw me a map of the 3 seeds in the new syle communicated with you to draw the biome families with elevation with a wilderness gray overlay and a settled outline" | `regions` draws on the base map of `tools/world_map.py` | 2026-12-31 | chat 2026-12-31 |
+| STP-44 | "draw me a map of the 3 seeds in the new syle communicated with you to draw the biome families with elevation with a wilderness gray overlay and a settled outline"; "add a wilderness outline to the map" | `regions` draws on the base map of `tools/world_map.py` | 2026-12-31 | chat 2026-12-31 |
 
 ## 1. The trial
 

@@ -408,7 +408,7 @@ def topo_sheet(panels, title, sub, out, bpp, legend):
 def region_panel(q):                             # one seed on the base map of tools/world_map.py: gray over the wilderness under the height lines, settled outline on top
 	import world_map as M
 	no, o = q; f = M.Frame((-HX, -HZ, HX, HZ), o['bpp']); w = M.World(no, f, None, o['trial']); wild, town, cell = M.regions(no, o['trial']); c = np.asarray(M.layer(w, 'base', o)[0], np.float32)[..., :3]
-	for n in M.OVER:
+	for n in [n for n in M.OVER if n not in ('settled', 'peaks')] + ['settled', 'peaks']:
 		if n == 'settled':                           # yellow in a dark casing: the ranges are red already
 			a = f.fit(blur(town.astype(float), 1), cell); d = np.abs(a - .5) / np.maximum(np.hypot(*np.gradient(a)), 1e-5); near = (a > .03) & (a < .97)
 			for wide, color in ((3.4, (24, 24, 28)), (1.9, SETTLED)): k = (np.clip(wide * w.unit + .5 - d, 0, 1) * near)[..., None]; c = c * (1 - k) + np.array(color, np.float32) * k
@@ -424,9 +424,9 @@ def region_panel(q):                             # one seed on the base map of t
 GRAY_OVER, SETTLED = (158, 158, 160), (255, 226, 40)
 def region_sheet(nos, trial):
 	sys.path.insert(0, str(ROOT / 'tools')); import world_map as M
-	M.CACHE.mkdir(exist_ok=True); o = dict(style='simple', show=set(M.USUAL) | {'contours', 'peaks'}, void=[], keep=[], rebuild=[], hatch=[], step=None, relief=.8, split=None, trial=trial, bpp=14)
+	M.CACHE.mkdir(exist_ok=True); o = dict(style='simple', show=set(M.USUAL) | {'contours', 'peaks', 'wilderness'}, void=[], keep=[], rebuild=[], hatch=[], step=None, relief=.8, split=None, trial=trial, bpp=14)
 	with Pool(min(3, len(nos))) as Q: R = Q.map(region_panel, [(n, o) for n in nos], chunksize=1)
-	legend = M.legend; M.legend = lambda o, found: legend(o, found) + [('Wilderness', GRAY_OVER, 0), ('Settled area', SETTLED, 1)]
+	legend = M.legend; M.legend = lambda o, found: [('Wilderness, outlined with a white edge inside', GRAY_OVER, 0) if v[0].startswith('Wilderness') else v for v in legend(o, found)] + [('Settled area', SETTLED, 1)]
 	im = M.sheet([p for p, _ in R], o, 'Wilderness and settled areas', (-HX, -HZ, HX, HZ)); f = SEED / f'structure_regions_{nos[0]}_{nos[-1]}.png'; im.point(lambda v: v & 252 if v < 252 else v).save(f, compress_level=6); print(f.relative_to(ROOT), im.size, f'{f.stat().st_size / 1e6:.1f} MB')
 	for n, (land, a, b, P) in zip(nos, [s for _, s in R]): print(f'seed {n}: land {land:.0f} km2, wilderness {a:.0f} %, settled {b:.0f} % in {len(P)} areas of {P[0]} to {P[-1]} km2')
 
