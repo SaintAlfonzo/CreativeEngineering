@@ -148,12 +148,58 @@ def world(no):                                   # with distances and regions
 	w['coast'] = far(~w['c_land']) * CELL; w['shore'] = far(w['c_land']) * CELL    # blocks from land to the sea, and from the sea to land
 	regions(w); return w
 
+def spread(a, k, f):                             # f = np.maximum or np.minimum over a square of 2k + 1 cells
+	for ax in (0, 1):
+		q = np.pad(a, [(k, k) if v == ax else (0, 0) for v in (0, 1)], 'edge'); a = f.reduce([np.take(q, range(s, s + a.shape[ax]), ax) for s in range(2 * k + 1)])
+	return a
+
+def pieces(m):                                   # number and size in cells of the connected piece every cell lies in, row by row; fast on the fine cells
+	runs = []; up = []; old = []
+	def top(a):
+		while up[a] != a: up[a] = up[up[a]]; a = up[a]
+		return a
+	for i, row in enumerate(m):
+		e = np.flatnonzero(np.diff(np.r_[0, row.astype(np.int8), 0])); new = []; o = 0
+		for a, b in zip(e[::2].tolist(), e[1::2].tolist()):
+			n = len(up); up.append(n); runs.append((i, a, b)); new.append((a, b, n))
+			while o < len(old) and old[o][1] <= a: o += 1
+			q = o
+			while q < len(old) and old[q][0] < b: x, y = top(old[q][2]), top(n); up[max(x, y)] = min(x, y); q += 1
+		old = new
+	L = np.zeros(m.shape, np.int32)
+	for n, (i, a, b) in enumerate(runs): L[i, a:b] = top(n) + 1
+	return L, np.bincount(L.ravel(), minlength=len(up) + 1)[L]
+
+def wilderness(w, R):
+	"""Land without settlements, on the layer cells (owner, STP-31, STP-36 and the mountain and coast rules): its biomes and all
+	frozen land, everything above the snow line, whole mountain ranges down to their foot, fast changes of height, steep coasts.
+	Flat patches stay open as holes. w['why']: what made a cell wild, for the statistics."""
+	sea = w['sea']; land = ~sea; y = np.where(sea, 62, w['y']); km = (FINE / 1000) ** 2; sh = np.array(w['short']); B = w['biome']; z = np.minimum(w['zone'], 4); q = R['wild']
+	named = land & (np.isin(sh, R['wild_biomes'])[B] | np.isin(z, R['wild_bands'])); basalt = land & np.isin(sh, q['basalt'])[B]
+	rise = spread(y, 2, np.maximum) - spread(y, 2, np.minimum)                     # change of height within 100 blocks; the sea counts as its surface
+	snow = land & (y >= np.array(q['snow_line_by_band'])[z]); steep = land & (rise >= q['steep'])
+	# mountain ranges: from the ridge line down to the foot. crest: height of the nearest ridge; foot: lowest ground around it
+	crest = np.zeros(y.shape, np.float32); i = ((w['ridges'][:, 0] + HZ) // FINE).astype(int).clip(0, y.shape[0] - 1); j = ((w['ridges'][:, 1] + HX) // FINE).astype(int).clip(0, y.shape[1] - 1); crest[i, j] = y[i, j]
+	for _ in range(q['range_reach'] // FINE): g = spread(crest, 1, np.maximum); crest = np.where(crest > 0, crest, g)
+	foot = blur(spread(y[::2, ::2], q['range_reach'] // FINE // 2, np.minimum), 6).repeat(2, 0).repeat(2, 1); mount = land & (crest > 0) & (y >= foot + q['range_foot'] * (crest - foot)) & (crest - foot >= 40)
+	high = land & (y >= np.array(R['wild_height_by_band'])[z]); m = steep | mount | high; m = land & (blur(m.astype(float), 2) > .5)
+	# coasts: the strip within 120 blocks of the sea is wild where the land behind it stands high, and open where it is shallow
+	near = land & (spread(sea, 6, np.maximum)); cliff = near & (spread(np.where(land, y, 62), 3, np.maximum) - 62 >= q['steep_coast']) & (spread(rise, 2, np.maximum) >= q['steep']); cliff = near & (blur(cliff.astype(float), 2) > .5); m = np.where(near, cliff | m & (rise >= q['steep']), m)
+	flat = blur((rise <= q['flat']).astype(float), 2) > .75; flat &= land; L, A = pieces(flat); flat &= A * km >= q['hole_km2']
+	keep = named | snow; m = m & ~flat | keep; m &= land
+	L, A = pieces(land & ~m); m |= land & ~m & (A * km < q['fill_km2']) & ~flat              # small gaps that are not flat belong to it
+	lake = w['lake'] & land; L, A = pieces(lake); shore = spread(lake, 2, np.maximum) & land & ~lake; near_ = spread(L, 2, np.maximum)      # a lake is wild as a whole or not at all, as most of its shore is
+	n = np.bincount(near_[shore], minlength=L.max() + 1); i = np.bincount(near_[shore], weights=m[shore], minlength=L.max() + 1); m = np.where(lake, (i > n / 2)[L], m)
+	L, A = pieces(land & ~m); m |= land & ~m & (A * km < q['speck_km2'])
+	L, A = pieces(m); m &= (A * km >= R['wild_least_km2']); w['fine_wild'] = m | basalt | spread(basalt, 1, np.maximum) & land
+	w['why'] = {'biome or frozen': named, 'snow line': snow, 'mountain range': mount, 'steep': steep, 'steep coast': cliff, 'basalt': basalt, 'flat hole': flat & (blur(m.astype(float), 12) > .5) & ~m}
+
 def regions(w):
 	"""Wilderness first (0 settlements), then settled regions in the best of what is left."""
 	R = RULES['regions']; land = w['c_land']; sh = np.array(w['short']); b = w['c_biome']
-	wild_b = np.isin(sh, R['wild_biomes'])[b] | np.isin(w['c_band'], R['wild_bands']); high = w['c_y'] >= np.array(R['wild_height_by_band'])[np.minimum(w['c_band'], 4)]; steep = blur(w['c_rough'].astype(float), 1) >= R['wild_rough']
-	m = land & (wild_b | high | steep); m = land & (blur(m.astype(float), 2) > .5) | land & wild_b & (blur(wild_b.astype(float), 1) > .4)
-	L = label(m); A = np.bincount(L.ravel()) * (CELL / 1000) ** 2; A[0] = 0; isl = label(land); IA = np.bincount(isl.ravel()) * (CELL / 1000) ** 2; IA[0] = 0; w['small'] = land & (IA[isl] < R['small_island_km2']) & (sh != 'mushroom_fields')[b]; w['wild'] = m & (A[L] >= R['wild_least_km2']) | w['small']; w['ice'] = ~land & np.isin(sh, ['frozen_ocean', 'deep_frozen_ocean'])[b]
+	wilderness(w, R); k = CELL // FINE; isl = label(land); IA = np.bincount(isl.ravel()) * (CELL / 1000) ** 2; IA[0] = 0; w['small'] = land & (IA[isl] < R['small_island_km2']) & (sh != 'mushroom_fields')[b]
+	w['wild'] = land & (w['fine_wild'].reshape(land.shape[0], k, land.shape[1], k).mean((1, 3)) >= .5) | w['small']; L, A = pieces(~w['sea']); tiny = ~w['sea'] & (A * (FINE / 1000) ** 2 < R['small_island_km2']) & (sh != 'mushroom_fields')[w['biome']]      # small islands up to their coast
+	w['fine_wild'] |= spread(np.repeat(np.repeat(w['small'], k, 0), k, 1), k, np.maximum) & tiny; w['ice'] = ~land & np.isin(sh, ['frozen_ocean', 'deep_frozen_ocean'])[b]
 	fam = [GROUPS_.get(n, ('', '')) for n in sh]; op = np.array([R['open'].get('/'.join(f), R['open'].get(f[0], .3)) for f in fam])[b]
 	flat = np.clip(1 - w['c_rough'] / 26, 0, 1); low = np.clip(1 - (w['c_y'] - 74) / 60, 0, 1); tame = np.array(R['tame_by_band'])[np.minimum(w['c_band'], 4)]
 	wet = np.clip(1 - np.minimum(far(w['c_river'] | w['c_lake']) * CELL, w['coast']) / 700, 0, 1); q = R['weights']

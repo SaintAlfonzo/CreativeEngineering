@@ -134,6 +134,7 @@ Rows: `biomes #34` to `#36`. Open decisions: [plan_continents_decisions.md](plan
 | CNT-123 | "dont draw the temp band line for any of these structure visuals, keep them for the biome stuff" | Section 2.28: climate lines only with `+climate` | 2026-12-31 | chat 2026-12-31 |
 | CNT-124 | "hatching and cross hatching should be an option to enable when needed, detailed" | Section 2.28, `--hatch` | 2026-12-31 | chat 2026-12-31 |
 | CNT-125 | "pin seed 39, 45 as interesting seeds taht should be used in previews" | "dont generate those seeds now, just use them in the future in grid previes": grid previews show seeds 34, 35, 36, 39 and 45 from the next one on, section 2.29 | 2026-12-31 | chat 2026-12-31 |
+| CNT-126 | "wilderness needs to cover entire mountain ranges and high/fast changes in altitude. wilderness can leave small holes where flat/even patches are. steep coasts should be wilderness, shallow coasts are valid for settled and eventually placed outlines, any thing above the snowline is wilderness, basalt biomes are wilderness, give me a new wilderness map" | On the map: "looking good", "not too aggressive". Rules and values in section 2.28 | 2026-12-31 | chat 2026-12-31 |
 
 ## 1. What makes the continents
 
@@ -873,7 +874,7 @@ Flat means one color per kind: no shading by height, no lighter or darker varian
 |---|---|
 | [Simple](seed_preview/map_simple_34_36.png) | `34 35 36 --show +climate` |
 | [Full](seed_preview/map_full_34_36.png) | `34 35 36 --style full --show +climate` |
-| [Wilderness, full colors, heights](seed_preview/map_wilderness_34_36.png) | `34 35 36 --style full --show +wilderness +contours +peaks` |
+| [Wilderness, full colors, heights](seed_preview/map_wilderness_34_36.png) | `34 35 36 --style full --show +wilderness +contours +peaks --hatch 'wilderness=/'` |
 | [Only some families in color](seed_preview/map_keep_34_36.png) | `34 35 36 --keep jungle swamp --hatch 'swamp=/,#e8dca8'` |
 | [One section, finer ground, wilderness cross hatched](seed_preview/map_section_35.png) | `35 --at 4500 11000 --size 3200 --step 4 --show +wilderness +contours +peaks --hatch wilderness=x 'flower=.,#ffffff'` |
 
@@ -885,7 +886,22 @@ Flat means one color per kind: no shading by height, no lighter or darker varian
 - **Sections:** `--at` and `--size` enlarge a part of the saved layers. `--step` works out its ground anew from the pack's noises, and joins it to the saved heights. Biome borders, rivers and climate lines stay those of the saved layers.
 - `--step` runs `detail.py` in the noise programs' folder, whose path is in `tools/.world_map/source.txt`.
 - **Worlds:** seeds 34 to 36 are the approved ones of 2.27 (`seed_preview/layers/`); they are drawn when no seed is given, 39 and 45 as soon as they have layers. `--trial` takes the layers of the structure maps, which hold the larger mushroom islands (STP-D15) and seeds 47 to 49.
-- Wilderness and settled regions come from `tools/structure_map.py` and its rules.
+- Wilderness and settled regions come from `tools/structure_map.py`; the values are in [structure_map_rules.json](seed_preview/structure_map_rules.json), `regions.wild`.
+
+Wilderness (CNT-126), worked out on the 20-block cells of the layers. The shares overlap.
+
+| Rule | Value | Share of the land, seeds 34, 35, 36 (%) |
+|---|---|---:|
+| Listed biomes and all frozen land (STP-31, STP-36) | | 36, 42, 38 |
+| Mountain ranges | From the ridge down to 30 % of the height between foot and crest, at most 900 blocks out | 42, 44, 48 |
+| Fast change of height | 30 blocks or more within 100 blocks | 23, 26, 28 |
+| Steep coasts | Land 26 blocks or more above the sea at the shore, and a fast change of height; other coasts stay open | 7, 9, 10 |
+| Above the snow line | y 185 frozen, 175 cold, 206 temperate; none in warm and hot | 6, 5, 7 |
+| Basalt biomes | Always | 1, 1, 1 |
+| Flat patches left open inside it | 0.05 km2 or more, 13 blocks or less of change within 100 blocks | 2, 1, 1 |
+| **All wilderness** | | **60, 66, 69** |
+
+A lake is wilderness as a whole or not at all, as most of its shore is. Small islands are wilderness up to their coast. Settled regions take 7 to 9 % of the land.
 
 ### 2.29 Round ten: small climate bands, skylands away from spawn, seeds for previews (CNT-120, CNT-121, CNT-125)
 
@@ -1105,3 +1121,4 @@ Land and sea of an 80,000 x 80,000 map take 0.15 seconds outside the game, so st
 - 2026-12-31: CNT-117, CNT-118: scarlet mountains and emerald peaks drawn as stone, flat colors written down for the structure maps (2.27). Open: CNT-D38.
 - 2026-12-31: CNT-119: map tool with a simple and a full look, separate overlays, gray families and finer sections (2.28). Open: CNT-D38.
 - 2026-12-31: CNT-120 to CNT-125: small climate bands take a piece of the next continent, skylands away from spawn, seeds 39 and 45 pinned for previews (2.29); map tool: darker gray, lines only on kept land, climate lines on request, hatching (2.28). No open questions.
+- 2026-12-31: CNT-126: wilderness over whole mountain ranges, steep land and steep coasts, land above the snow line and basalt, with flat patches left open (2.28). No open questions.

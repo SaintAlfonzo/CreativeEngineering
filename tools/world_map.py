@@ -67,7 +67,7 @@ STROKES = {'/': (45,), '\\': (-45,), '-': (0,), '|': (90,), 'x': (45, -45), '+':
 
 def hatch(w, spec, o):                           # lines over an area: NAME=PATTERN[,color][,gap in pixels][,line width]
 	name, _, q = spec.partition('='); q = (q or '/').split(','); f = w.f; u = w.unit; color = next((rgb(v) for v in q[1:] if v[:1] == '#'), (24, 24, 28)); n = [float(v) for v in q[1:] if v[:1] != '#']; gap = (n[0] if n else 11 * u) / (2 if len(q[0]) > 1 else 1); wd = n[1] if len(n) > 1 else 1.3 * u
-	if name in ('wilderness', 'settled'): a = regions(w.no, w.trial); m = f.fit(blur(a[name == 'settled'], 1), a[2])
+	if name in ('wilderness', 'settled'): a = regions(w.no, w.trial); m = f.fit(blur(a[name == 'settled'], 1), a[2] if name == 'settled' else CELL)
 	elif name == 'sea': m = 1 - w.land()
 	else: m = f.fit(blur(voided(w, o['style'], [name], [])[0] & ~w.sea, 1)) * (w.land() > .5)
 	m = np.clip((m - .5) * max(2., 40 / f.bpp) + .5, 0, 1); z, x = np.mgrid[:f.h, :f.w].astype(np.float32); s = np.zeros((f.h, f.w), np.float32)
@@ -227,11 +227,11 @@ def regions(no, trial):                                 # wilderness and settled
 		if str(z['key']) == key: return z['wild'], z['town'], int(z['cell'])
 	sys.path.insert(0, str(ROOT / 'tools')); import structure_map as M
 	with tempfile.TemporaryDirectory() as d: (Path(d) / 'structures_src').mkdir(); (Path(d) / 'structures_src/layers').symlink_to(layers(no, trial).parent); M.SEED = Path(d); W = M.world(no)
-	np.savez_compressed(f, key=key, wild=W['wild'], town=W['town'] > 0, cell=M.CELL); return W['wild'], W['town'] > 0, M.CELL
+	np.savez_compressed(f, key=key, wild=W['fine_wild'], town=W['town'] > 0, cell=M.CELL); return W['fine_wild'], W['town'] > 0, M.CELL
 
 def outline(w, m, cell, color):                  # line around an area, white on its inner side
 	a = w.f.fit(blur(m, 1), cell); near = (a > .03) & (a < .97); u = w.unit; gy, gx = np.gradient(a); d = (a - .5) / np.maximum(np.hypot(gy, gx), 1e-5); return ink([(np.clip(1.6 * u + .5 - abs(d - 2.2 * u), 0, 1) * near * .9, (255, 255, 255)), (np.clip(1.15 * u + .5 - abs(d), 0, 1) * near, color)], w.f)
-def wilderness(w): a, _, c = regions(w.no, w.trial); return outline(w, a, c, WILD)
+def wilderness(w): a, _, c = regions(w.no, w.trial); return outline(w, a, CELL, WILD)
 def settled(w): _, a, c = regions(w.no, w.trial); return outline(w, a, c, TOWN)
 def border(w):                                   # cross at 0, 0 (the edge of the panel is the border)
 	f = w.f; (x, y), = f.at([(0, 0)]); im = Image.new('RGBA', (f.w, f.h)); d = ImageDraw.Draw(im); k = 9 * w.unit

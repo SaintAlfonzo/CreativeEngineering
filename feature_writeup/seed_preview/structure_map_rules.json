@@ -17,7 +17,7 @@
 		"wild_bands": [0],
 		"gray": 0.78,
 "wild_height_by_band": [140, 156, 156, 160, 155],
-		"wild_rough": 48,
+		"wild": {"steep": 30, "steep_coast": 26, "flat": 13, "range_reach": 900, "range_foot": 0.3, "hole_km2": 0.05, "fill_km2": 0.3, "speck_km2": 0.02, "snow_line_by_band": [185, 175, 206, 999, 999], "basalt": ["basalt_cliffs", "volcanic_peaks", "volcanic_crater", "caldera"]},
 		"wild_least_km2": 0.15,
 		"small_island_km2": 1.0,
 		"share": 0.2,
