@@ -22,6 +22,7 @@ import java.util.stream.Stream;
 /** Changes the server's files: plan, back up, apply, put back. Only ever called while the game is stopped, except plan(). */
 final class Installer {
 	private static final Pattern HOST_LINE = Pattern.compile("(?m)^(\\s*advertised-host\\s*=\\s*).*$");
+	private static final Pattern FOLDER_LINE = Pattern.compile("(?m)^\\s*advertised-documents-path\\s*=.*\\R?");
 	private static final String TOML = "automodpack/server.toml";
 	private final Path server, updater;
 	private final String siteHost;
@@ -187,20 +188,26 @@ final class Installer {
 	}
 
 	/** Players' games fetch the version whose folder the server names at the join. */
-	private void name(Pack pack) throws IOException {
+	void name(Pack pack) throws IOException {
 		Path toml = server.resolve(TOML);
 		if (!Files.exists(toml)) return;
 		String text = Files.readString(toml);
 		Matcher m = HOST_LINE.matcher(text);
 		if (!m.find()) throw new IOException(TOML + " has no advertised-host line");
-		Files.writeString(toml, m.replaceFirst("$1" + Matcher.quoteReplacement('"' + siteHost + "/v/" + pack.folder + '"')));
+		text = m.replaceFirst("$1" + Matcher.quoteReplacement('"' + siteHost + '"'));
+		// The folder line goes right after the host line, so it stays in the same table.
+		text = FOLDER_LINE.matcher(text).replaceAll("");
+		Matcher host = HOST_LINE.matcher(text);
+		host.find();
+		text = text.substring(0, host.end()) + "\nadvertised-documents-path = \"/v/" + pack.folder + '"' + text.substring(host.end());
+		Files.writeString(toml, text);
 	}
 
 	/** The folder automodpack/server.toml names, or null: how a fresh server knows what it runs. */
 	String namedFolder() throws IOException {
 		Path toml = server.resolve(TOML);
 		if (!Files.exists(toml)) return null;
-		Matcher m = Pattern.compile("(?m)^\\s*advertised-host\\s*=\\s*\"[^\"/]+/v/([A-Za-z0-9._-]+)\"").matcher(Files.readString(toml));
+		Matcher m = Pattern.compile("(?m)^\\s*advertised-documents-path\\s*=\\s*\"/v/([A-Za-z0-9._-]+)\"").matcher(Files.readString(toml));
 		return m.find() ? m.group(1) : null;
 	}
 

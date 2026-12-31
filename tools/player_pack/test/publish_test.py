@@ -281,9 +281,10 @@ with tempfile.TemporaryDirectory() as t:
 		   and seen == ['RESULT accepted ' + token(n) for n in (2, 0, 2)])
 	with open(os.path.join(site, 'objects', pp.pack_files(pp.newest(site))[pp.SERVER_LIST]), encoding='utf8') as f:
 		listing = json.load(f)['files']
-	ok('server list: the server\'s half, AutoModpack from Modrinth, the launcher from the site',
+	ok('server list: the server\'s half, our AutoModpack build and the launcher from the site',
 	   {'config/a.txt', 'kubejs/server_scripts/s.js', 'updater/launcher.jar'} <= set(listing) and not any(p.startswith('pack_config/') for p in listing)
-	   and listing[f'mods/{settings["automodpack"]["file"]}']['url'] == settings['automodpack']['url']
+	   and 'url' not in listing[f'mods/{settings["automodpack"]["file"]}']
+	   and os.path.isfile(os.path.join(site, 'objects', listing[f'mods/{settings["automodpack"]["file"]}']['sha1']))
 	   and os.path.isfile(os.path.join(site, 'objects', listing['updater/launcher.jar']['sha1'])))
 	record = {'files': {'mods': {'a.jar': 1}, 'client_mods': {'c.jar': 1}, 'server': {'LaunchServer.sh': 1, 'LaunchServer.bat': 1, 'perf/dump.sh': 1, 'perf/dump.ps1': 1},
 						'kubejs': {'assets/x/lang/en_us.json': 1, 'client_scripts/c.js': 1, 'server_scripts/s.js': 1, 'data/x/tags/items/t.json': 1,
@@ -309,7 +310,7 @@ with tempfile.TemporaryDirectory() as t:
 	with open(os.path.join(server, 'updater', 'settings.properties'), 'w') as f:
 		f.write(f'site=http://127.0.0.1:{web.server_port}\nfingerprint={fingerprint}\nwarn=1s\nupdate.check=\n')
 	with open(os.path.join(server, 'automodpack', 'server.toml'), 'w') as f:
-		f.write(f'advertised-host = "127.0.0.1/v/{pp.versions(serve)[2]["folder"]}"\n')
+		f.write(f'advertised-host = "127.0.0.1"\nadvertised-documents-path = "/v/{pp.versions(serve)[2]["folder"]}"\n')
 	run = subprocess.Popen(['java', '-jar', 'updater/launcher.jar', 'java', '-Xmx64m', '-cp', os.pathsep.join([classes, amp.classpath(home)]), 'FakeGame'], cwd=server, text=True,
 						   stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
 	threading.Timer(40, run.kill).start()

@@ -93,8 +93,21 @@ public final class LauncherLink {
 		}
 	}
 
-	/** While an update is being checked nobody may join: a rollback would take their play away. */
+	/**
+	 * What to tell somebody who may not join now, or null when joins are open: an update is about to start or is being
+	 * checked, and a rollback would take their play away.
+	 */
+	public String closedReason() {
+		Path file = folder.resolve("closed");
+		if (!Files.exists(file)) return null;
+		try {
+			return Files.readString(file).strip();
+		} catch (IOException e) {
+			return "The server is updating. Try again in a few minutes.";
+		}
+	}
+
 	public boolean closed() {
-		return Files.exists(folder.resolve("closed"));
+		return closedReason() != null;
 	}
 }

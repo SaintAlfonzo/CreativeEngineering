@@ -429,6 +429,23 @@ crashes at start, then its fix; a game server whose own key differs from the pac
 signature is compared with the invite); an unsigned and a wrongly signed pack; Packet Fixer beside AutoModpack's login; a host
 whose proxy may drop login messages.
 
+## Message to the AutoModpack developer (draft, `releases #21`; the owner sends it)
+
+Send once PR #607 has passed in the pipeline.
+
+> Thank you. AutoModpack is excellent, and this is exactly the solution I needed: signed packs, static hosting and now
+> version folders do everything I was hoping to build around it. The turnaround on the fixes has been remarkably fast, and
+> I agree with the license.
+>
+> With #607 I no longer need any change to the jar. Two smaller things came up while building around it:
+>
+> 1. With `modpack-host = false` and a pack signed on another machine, `/automodpack invite` prints the game server's own
+>    fingerprint, so that invite is refused. A setting for the publisher's fingerprint would fix it.
+> 2. My publishing script calls internal classes (`SigningKeyStore`, `HeadSignature`) to create a key, print its
+>    fingerprint and verify a published head. Commands for those in the standalone jar would remove that.
+>
+> Would you like me to write either of these, or would you rather implement them yourself?
+
 ## Owner rulings
 
 | # | Item (owner's words) | Ruling | Date | Source |
@@ -526,6 +543,9 @@ whose proxy may drop login messages.
 | R91 | "world edit is enabled" | WorldEdit stays on the server | 2026-12-30 | chat 2026-12-30 |
 | R92 | "server assume at least 100gigs will be availible for backups" | `world.backups.space` starts at 80 GB, the other 20 GB are for update backups; whole copies stay (answers SWR-D4) | 2026-12-30 | chat 2026-12-30 |
 | R93 | "move our patch to rc12 with just the version change. the invite will be built here" | AutoModpack 5.0.0-rc.12 everywhere; players get it with only the version-folder change (rc.12 has the GitHub Pages and GameMode fixes; narrows R80). Invites come from `publish_pack.py invite`, not `/automodpack invite` on the server | 2026-12-30 | chat 2026-12-30 |
+| R94 | "testing this and the 2 bugfixes are the first and highest priority tasks for the deploy pipeline" | PR #607 and the two rc.12 fixes are tested before other pipeline work | 2026-12-30 | chat 2026-12-30 |
+| R95 | "id like 1 to be implemented, id also like 2 implemented. the server updating chat line should encourage players to leave the game near shutdown and rejoin ... or to wait until the server restarts" | Joiners are told the new version from the last minute of the countdown and while it is checked, then refused until it has passed (changes R71). Last chance line: "server updating in 60 seconds, leave and rejoin now to predownload update" | 2026-12-30 | chat 2026-12-30 |
+| R96 | "id like the next update built and test to cover updating every value ive layed out as updatable including keybinds and configs, as well as the early downloading" | One test update changes every updatable kind of value (brings keybinds back into testing, R62) | 2026-12-30 | chat 2026-12-30 |
 
 ## Order
 
@@ -547,6 +567,8 @@ whose proxy may drop login messages.
 
 ## Running changes
 
+- 2026-12-30: the owner's test of update 2 (`v/test-2`) worked in game. Early download built in the launcher and Creative Common
+  (R95; launcher test 141/141, not in a game). PR #607 is being built from source.
 - 2026-12-30: moved to AutoModpack 5.0.0-rc.12 (R93); the client jar is `-ce4`, three classes. Publish test 60/60, launcher test
   134/134; not run in a game. The test pack has to be published again, then the server setup rebuilt.
 - 2026-12-29: D50, D51 answered (R80, R81), owner: "start the build". Built: version folders and the signed server list in

@@ -25,7 +25,8 @@ public final class ClientCheck {
 		Files.createDirectories(game.resolve("mods"));
 		ClientStorage storage = ClientStorage.open(game);
 		ConnectionInfo info = new ConnectionInfo(InetSocketAddress.createUnresolved("127.0.0.1", 25565),
-				AddressHelpers.format("localhost" + version, port), ModpackConnectionMode.HTTP, null);
+				AddressHelpers.format("localhost", port), ModpackConnectionMode.HTTP, null);
+		info.documentsPath = version;
 		info.expectedSigningFingerprint = fingerprint;
 		var result = ManifestFetcher.requestServerModpackContentAsync(storage, info, null, false, modpackId).get(40, TimeUnit.SECONDS);
 		if (result.successful()) System.out.println("RESULT accepted " + result.content().contentToken);

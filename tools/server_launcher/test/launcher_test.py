@@ -92,7 +92,7 @@ class Case:
 		for path, text in files.items():
 			write(text, self.server, path.replace('@world', 'world'))
 		write('level-name=world\n', self.server, 'server.properties')
-		write(f'[network]\nadvertised-host = "127.0.0.1/v/{folder}"\nadvertised-port = 443\n', self.server, 'automodpack', 'server.toml')
+		write(f'[network]\nadvertised-host = "127.0.0.1"\nadvertised-documents-path = "/v/{folder}"\nadvertised-port = 443\n', self.server, 'automodpack', 'server.toml')
 		write('played', self.server, 'world', 'region', 'r.0.0.mca')
 		write('level', self.server, 'world', 'level.dat')
 		lib = os.path.join(self.server, 'updater', 'lib')
@@ -195,7 +195,7 @@ def update(c):
 	c.ok('a config the pack changed is replaced, a dropped one goes', read(s, 'config', 'changed.toml') == 'two'
 		 and not os.path.exists(os.path.join(s, 'config', 'gone.toml')))
 	c.ok('world config is updated', read(s, 'world', 'serverconfig', 's.toml') == 'two')
-	c.ok('players are sent to the new folder', f'advertised-host = "127.0.0.1/v/{folder}"' in read(s, 'automodpack', 'server.toml'))
+	c.ok('players are sent to the new folder', f'advertised-documents-path = "/v/{folder}"' in read(s, 'automodpack', 'server.toml'))
 	c.ok('the launcher waits for its next start', read(s, 'updater', 'launcher-next.jar') == 'next launcher')
 	saved = os.path.join(s, 'updater', 'backups', os.listdir(os.path.join(s, 'updater', 'backups'))[0])
 	c.ok('the backup holds world and old files', read(saved, 'world', 'region', 'r.0.0.mca') == 'played' and read(saved, 'files', 'mods', 'old.jar') == 'old')
@@ -418,6 +418,30 @@ def nothing_runs(c):
 	c.exits(3)
 
 
+def early(c):
+	"""The last minute of a countdown sends joiners to the new version; canceling sends them back."""
+	old = c.publish('1.0', ONE)
+	c.set_up(old, ONE, warn='8s')
+	c.start()
+	c.sees('Done (')
+	new = c.publish('1.1', two())
+	s = c.server
+	address = lambda folder: f'advertised-documents-path = "/v/{folder}"' in read(s, 'automodpack', 'server.toml')
+	closed = os.path.join(s, 'updater', 'closed')
+	said = lambda line: line in read(s, 'world', 'log.txt')
+	c.type('serverpack update')
+	c.sees('update in 8 seconds')
+	time.sleep(1.5)
+	c.ok('joiners are sent to the new version', address(new) and 'download it now' in read(closed))
+	c.ok('the game reloads the address and says so', said('console automodpack config reload')
+		 and said('console say server updating in 8 seconds, leave and rejoin now to predownload update'))
+	c.type('serverpack cancel')
+	c.sees('canceled')
+	time.sleep(0.5)
+	c.ok('canceled: old address, joins open', address(old) and not os.path.exists(closed))
+	c.stop()
+
+
 def schedule(c):
 	soon = lambda s: (datetime.datetime.now() + datetime.timedelta(seconds=s)).strftime('%H:%M:%S')
 	folder = c.publish('1.0', ONE)
@@ -483,7 +507,7 @@ def settings_file(c):
 	c.stop()
 
 
-CASES = [settings_file, update, new_server, crash_on_start, crash_after_join, refused, by_hand, cut_off, hangs, in_game, crash_loop, nothing_runs, schedule, terminated]
+CASES = [settings_file, update, new_server, crash_on_start, crash_after_join, refused, by_hand, cut_off, hangs, in_game, early, crash_loop, nothing_runs, schedule, terminated]
 
 
 def run(root, classes, case):

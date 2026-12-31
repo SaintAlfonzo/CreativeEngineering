@@ -34,9 +34,9 @@ public final class ServerPack {
 	private ServerPack() {
 	}
 
-	/** Asked by the login mixin, on a network thread. */
-	public static boolean closed() {
-		return LINK != null && LINK.closed();
+	/** Asked by the login mixin when a join is decided. */
+	public static String closedReason() {
+		return LINK == null ? null : LINK.closedReason();
 	}
 
 	@SubscribeEvent

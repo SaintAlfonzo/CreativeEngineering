@@ -1,22 +1,12 @@
 {
  "_note": "Settings of tools/publish_pack.py and tools/build_starter_zip.py (feature_writeup/plan_update_pipeline.md). null = placeholder, left out of the zip.",
  "automodpack": {
-  "version": "5.0.0-rc.12",
-  "file": "automodpack-5.0.0-rc.12.jar",
-  "url": "https://cdn.modrinth.com/data/k68glP2e/versions/iZOB94Ds/automodpack-5.0.0-rc.12.jar",
-  "sha256": "2cf2fcca82ef5466b684c49e248b82623bbb0f157723f74cffa6793cb1d9c1e5",
-  "client_fix": {
-   "_note": "Players only: the pinned jar with three classes patched for a folder in the pack address (several versions on one site). An official version replaces it once it can do that.",
-   "file": "automodpack-5.0.0-rc.12-ce4.jar",
-   "patch": "tools/player_pack/automodpack_client_fix.patch",
-   "source_url": "https://raw.githubusercontent.com/Skidamek/AutoModpack/v5.0.0-rc.12/",
-   "sources": {
-    "core/src/main/java/pl/skidam/automodpack_core/protocol/Connection.java": "ce6d2f9ee9c3abf1ade4657c0f665520baf059e2debc608772c9f07f18715b5b",
-    "core/src/main/java/pl/skidam/automodpack_core/protocol/LaneConnector.java": "0cee99bb616eba149eeed4d390126824304ecc0f2e9eb7ddbd6f2651a12bc370",
-    "core/src/main/java/pl/skidam/automodpack_core/net/AddressHelpers.java": "45cca7c95b4d6abc26fa538025785fdbe3c83f74a59749349274c64ebc5accca"
-   },
-   "sha256": "893017767505ee15891cfce4d0dcbca9726415065b066af16bc4b211546e1a71"
-  }
+  "_note": "A local build of AutoModpack pull request 607 (commit 031b9525bebb87db5a7ef72dfcc46a6ab1bd4ccf), Forge 1.19.2 only, unchanged: ./gradlew oneJar -Pautomodpack.targets=1.19.2-forge with Java 25. An official release replaces it once it holds the pull request (plan_update_pipeline.md R94).",
+  "version": "5.0.0-rc.12-pr607",
+  "file": "automodpack-5.0.0-rc.12-pr607.jar",
+  "url": null,
+  "local": "jar_archive/automodpack/automodpack-5.0.0-rc.12-pr607.jar",
+  "sha256": "90374bc25d866bb402e84194b062b3fa1bddb9bb8141d0fb1f02657399f16dbb"
  },
  "site": {
   "url": "https://saintalfonzo.github.io",

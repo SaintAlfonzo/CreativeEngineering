@@ -463,8 +463,8 @@ def listed_pack(path):
 		for n in names:
 			source = os.path.join(d, n)
 			found[os.path.relpath(source, TEST_FILES).replace(os.sep, '/')] = (source, file_hash(source))
-	# options.txt of test_files/ is not a file of its own: its lines join the ones options_txt() writes.
-	extra, keys = found.pop('options.txt', None), ''
+	# keybinds.txt of test_files/ is not a file of its own: its lines join the ones options_txt() writes.
+	extra, keys = found.pop('keybinds.txt', None), ''
 	if extra:
 		with open(extra[0], encoding='utf8') as f:
 			keys = f.read()
@@ -510,7 +510,8 @@ def server_list(home, record, label):
 	files, hosted, foreign = {}, {}, []
 	pin = conf['automodpack']
 	jar, launcher = amp.amp_jar(home), amp.launcher_jar(home)
-	links[file_hash(jar)] = pin['url']
+	if pin['url']:
+		links[file_hash(jar)] = pin['url']
 	extra = {f'mods/{pin["file"]}': (jar, file_hash(jar)), 'updater/launcher.jar': (launcher, file_hash(launcher))}
 	for path, (source, sha) in sorted({**record.get('serverFiles', {}), **extra}.items()):
 		entry = files[path] = {'sha1': sha, 'size': os.path.getsize(source)}

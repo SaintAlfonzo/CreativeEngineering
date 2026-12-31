@@ -58,6 +58,7 @@ public final class Launcher {
 		Pack pack;
 		Installer.Plan plan;
 		Path from;
+		boolean announced;                      // players are already sent to the new version
 
 		Job(Kind kind, Duration in, List<Duration> warnings) {
 			this.kind = kind;
@@ -76,6 +77,7 @@ public final class Launcher {
 		void run() throws IOException;
 	}
 
+	private static final Duration EARLY = Duration.ofMinutes(1);
 	private final Path server, updater, stateFile, closed;
 	private Settings settings;
 	private final Site site;
@@ -209,6 +211,9 @@ public final class Launcher {
 		while (true) {
 			if (shuttingDown) return 0;
 			setClosed(state.phase == State.Phase.CHECKING);
+			// Stopped in the last minute of a countdown: the game must not send players to a version it does not run.
+			if ((state.phase == State.Phase.NONE || state.phase == State.Phase.WATCHING) && state.installed != null
+					&& state.installed.folder != null) installer.name(state.installed);
 			trimRecordings();
 			Files.deleteIfExists(updater.resolve("request.json"));
 			game = new Game(server, prepare());
@@ -284,6 +289,7 @@ public final class Launcher {
 	/** The game ended without being asked by the launcher. Returns an exit code, or -1 to start again. */
 	private int ended() throws IOException {
 		boolean crashed = game.crashed();
+		withdraw(job);
 		if (!crashed) {
 			log("the game was stopped by a command");
 			return 0;
@@ -324,8 +330,39 @@ public final class Launcher {
 		};
 		Duration due = null;
 		while (!job.warnings.isEmpty() && left.compareTo(job.warnings.peek()) <= 0) due = job.warnings.poll();
-		if (due != null && !left.isNegative()) game.command("say " + what + " in " + Settings.words(due));
+		if (job.kind == Kind.UPDATE && !job.announced && !left.isNegative() && !left.isZero() && left.compareTo(EARLY) <= 0) {
+			announce(left);
+			if (due != null && due.compareTo(EARLY) == 0) due = null;      // the last chance line said it
+		}
+		if (due != null && !left.isNegative()) {
+			String advice = job.kind == Kind.UPDATE && due.compareTo(EARLY) > 0
+					? ". Leave near the restart and rejoin to download the update early, or wait until the server restarts" : "";
+			game.command("say " + what + " in " + Settings.words(due) + advice);
+		}
 		return left.isNegative() || left.isZero();
+	}
+
+	/** From here a join is told the new version, downloads it and is then turned away until the server runs it. */
+	private void announce(Duration left) {
+		long seconds = Math.min(EARLY.toSeconds(), (left.toMillis() + 999) / 1000);
+		try {
+			installer.name(job.pack);
+			Files.writeString(closed, "The server is about to restart for an update. Your game can download it now; join again in a few minutes.\n");
+			job.announced = true;
+		} catch (IOException e) {
+			log("players cannot be sent to the new version early: " + e);
+			return;
+		}
+		game.command("automodpack config reload");
+		game.command("say server updating in " + seconds + " seconds, leave and rejoin now to predownload update");
+	}
+
+	/** Back to the version the server runs, after a countdown that was canceled or cut short. */
+	private void withdraw(Job planned) throws IOException {
+		if (planned == null || !planned.announced) return;
+		planned.announced = false;
+		if (state.installed != null && state.installed.folder != null) installer.name(state.installed);
+		setClosed(false);
 	}
 
 	private boolean stopGame() {
@@ -337,6 +374,8 @@ public final class Launcher {
 
 	private void perform(Job due) throws IOException {
 		boolean clean = stopGame();
+		// Before anything is saved: the backup must hold the old version's address.
+		withdraw(due);
 		if (due.kind == Kind.RESTART) return;
 		if (!clean) {
 			tell("the game did not stop cleanly, so nothing was changed; starting it again");
@@ -469,6 +508,9 @@ public final class Launcher {
 				case "cancel" -> {
 					tell(job == null ? "nothing to cancel" : "canceled");
 					if (job != null) game.command("say Canceled: the server keeps running");
+					boolean sent = job != null && job.announced;
+					withdraw(job);
+					if (sent) game.command("automodpack config reload");
 					job = null;
 				}
 				case "restart" -> plan(new Job(Kind.RESTART, arg.isEmpty() ? lead() : delay(arg), settings.warnings()));
@@ -676,7 +718,7 @@ public final class Launcher {
 
 	/** Creative Common refuses joins while this file is there. */
 	private void setClosed(boolean yes) throws IOException {
-		if (yes) Files.writeString(closed, "an update is being checked\n");
+		if (yes) Files.writeString(closed, "The server is checking an update. Try again in a few minutes.\n");
 		else Files.deleteIfExists(closed);
 	}
 
