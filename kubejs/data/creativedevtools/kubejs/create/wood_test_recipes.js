@@ -36,6 +36,13 @@ ServerEvents.recipes(e => {
 			continue;
 		}
 
+		// A form the pack does not have (i.na, the barrier) would make a grid nobody can fill (cooking-recipes #4)
+		var missing = seqForms.filter(form => i[form + '_' + species] === i.na);
+		if (missing.length) {
+			console.log('[woodCrafting] SKIPPED ' + species + ', no item for: ' + missing.join(', '));
+			continue;
+		}
+
 		var entries = [];
 		for (var f = 0; f < seqForms.length; f++) {
 			var field = seqForms[f] + '_' + species;
@@ -44,8 +51,6 @@ ServerEvents.recipes(e => {
 			if (deployItem === undefined || deployItem === null) {
 				console.log('[woodCrafting] MISSING: global.item.' + field + ' is not defined — substituting i.none');
 				deployItem = i.none;
-			} else if (deployItem === i.na) {
-				console.log('[woodCrafting] WARNING: ' + field + ' is i.na — placing gray decal into ' + species + ' grid');
 			}
 
 			entries.push({ letter: alphabet[f], item: deployItem });

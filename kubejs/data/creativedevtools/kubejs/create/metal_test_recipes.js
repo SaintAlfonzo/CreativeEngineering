@@ -33,6 +33,13 @@ ServerEvents.recipes(e => {
 			continue;
 		}
 
+		// A form the pack does not have (i.na, the barrier) would make a grid nobody can fill (cooking-recipes #4)
+		var missing = seqForms.filter(form => i[form + '_' + metal] === i.na);
+		if (missing.length) {
+			console.log('[mechCrafting] SKIPPED ' + metal + ', no item for: ' + missing.join(', '));
+			continue;
+		}
+
 		var entries = [];
 		for (var f = 0; f < seqForms.length; f++) {
 			var field = seqForms[f] + '_' + metal;
@@ -41,8 +48,6 @@ ServerEvents.recipes(e => {
 			if (deployItem === undefined || deployItem === null) {
 				console.log('[mechCrafting] MISSING: global.item.' + field + ' is not defined — substituting i.none');
 				deployItem = i.none;
-			} else if (deployItem === i.na) {
-				console.log('[mechCrafting] WARNING: ' + field + ' is i.na — placing gray decal into ' + metal + ' grid');
 			}
 
 			entries.push({ letter: alphabet[f], item: deployItem });

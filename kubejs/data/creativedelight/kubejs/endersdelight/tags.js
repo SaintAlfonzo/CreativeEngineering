@@ -11,7 +11,9 @@ ServerEvents.tags('item', e => {
 	t.storageBlock(e, 'chorus_fruit', i.chorus_crate)
 	t.add(e, i.t_chorus_pie_slice, i.chorus_pie_slice)
 	// Shulker meat: End's meat and slice merge onto Ender's mollusk and filet, the only shulker meat (swap list
-	// merges_ends_delight.json; owner ruling, ingredients #46)
+	// merges_ends_delight.json; owner ruling, ingredients #46). The mollusk fills the tag End's meals take, which the merge
+	// left empty (cooking-recipes #4)
+	t.add(e, i.t_shulker_meat, i.shulker_mollusk)
 })
 
 ServerEvents.tags('block', e => {

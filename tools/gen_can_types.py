@@ -606,6 +606,11 @@ def scaled_effects(src, dur, fixed_ticks=None):
 	return out
 
 
+def cures(acts):
+	"""A serving that ends effects is eaten at full hunger too; one that only heals is not (canning #30, ruling M34)."""
+	return any(a.split()[0] in ('cure', 'cure_all') for a in acts or [])
+
+
 def scaled_acts(food_id, dur):
 	"""CODE_ACTS of a food, the amounts scaled like effect lengths. Not a teleport's reach: a third of the golden 32 is
 	less than a plain chorus fruit's 16 (ruling L36)."""
@@ -735,7 +740,7 @@ def build(foods, names, keymap_all, keymap_base, types):
 			c['modifier'] = fixed['modifier']
 			c['meat'] = bool(spec.get('meat') or fixed.get('meat'))
 			c['fast'] = bool(spec['fast'])
-			c['always'] = bool(fixed.get('always'))
+			c['always'] = bool(fixed.get('always')) or cures(fixed.get('acts'))
 			c['glow'] = False
 			c['effects'] = []
 			if fixed.get('acts'):
@@ -761,6 +766,7 @@ def build(foods, names, keymap_all, keymap_base, types):
 			acts = opts['acts'] if 'acts' in opts else scaled_acts(src['id'], spec['dur'])
 			if acts:
 				c['acts'] = acts
+				c['always'] = c['always'] or cures(acts)
 		c['sources'] = sources
 		inputs = opts.get('input', sources)
 		if opts.get('norecipe'):

@@ -1864,7 +1864,7 @@ if (global.CD) global.CD.genPut('can_types', 'minecraft', {
    "modifier": 0.1,
    "meat": false,
    "fast": false,
-   "always": false,
+   "always": true,
    "glow": false,
    "effects": [],
    "acts": [

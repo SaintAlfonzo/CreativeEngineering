@@ -372,7 +372,7 @@
 - **Fixed:** Campfires no longer burn their own cooked output.
 - **Fixed:** Canned sushi (rice rolls) is removed; sushi cannot be canned.
 - **Fixed:** Ghast tentacles and their recipes are removed from Hostile Delight; Hostile Delight items have new names.
-- **Fixed:** Seasoned food shows the overlay of the last seasoning added; a setting switches it to the first. Six flavors use the salt overlay.
+- **Fixed:** Seasoned food shows the overlay of the last seasoning added; a setting switches it to the first.
 - **Fixed:** An empty hand takes back a placed Display Delight dish. Crouch-click picks up any placed dish even with a full hand, a full feast, a full cake or pie, placed piles, coaster drinks and unripe cheese wheels.
 - **Fixed:** A lone grape stem takes seeds, and planted grapes grow leaves. The last grape juice returns its bottle.
 - **Fixed:** Kegs read heat and cold blocks with body temperature on. Outdoors a heat block next to a keg or wine rack makes it warm [no effect]: one in mild weather, two in chilly weather.
@@ -447,7 +447,7 @@
 ## Cooking and Food <!-- icon: farmersdelight:cooking_pot -->
 
 - **Changed:** A food holds 1 flavor or salt [2 and salt]; Grilled food holds 3, salt included [4 and salt].
-- **Changed:** Cooked fish takes garlic, onion, pepper powder, chili powder, cumin, honey mustard, buffalo sauce, ghost pepper, barbeque, chorus, glowing, blazing, relish and salt, not sugar or cheese.
+- **Changed:** Cooked fish takes garlic, onion, pepper powder, chili powder, cumin, honey mustard, buffalo sauce, barbeque and salt, not sugar or cheese.
 - **New:** The Grill cooks any meat; food left on it twice as long becomes Burnt Food (was Burnt Skewer), which composts a little.
 - **Changed:** Soups, stews, skewers and golden foods have new hunger values; raw skewers and meat cultures can be eaten.
 - **Changed:** Raw meat gives Hunger 30 % of the time, raw chicken also Poison 10 % of the time; raw fish gives no Hunger.

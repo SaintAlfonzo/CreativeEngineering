@@ -7074,7 +7074,7 @@
    "modifier": 0.8,
    "meat": false,
    "fast": false,
-   "always": false,
+   "always": true,
    "glow": false,
    "effects": [],
    "acts": [
@@ -10594,7 +10594,7 @@
    "modifier": 0.1,
    "meat": false,
    "fast": false,
-   "always": false,
+   "always": true,
    "glow": false,
    "effects": [],
    "acts": [

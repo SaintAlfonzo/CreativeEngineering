@@ -14,7 +14,9 @@ ServerEvents.recipes(e => {
 		//######################### Eggs #########################
 		// No furnace egg dishes (R13, plan_small_fixes_1116.md): the smoker and campfire forms stay
 		R.remove({ id: 'ends_delight:food_smelting/fried_dragon_egg' }, e)
-		R.remove({ id: 'ends_delight:food_smelting/shulker_omelette' }, e)
+		// Shulker Omelette and its mixture are out until a review (cooking-recipes #4, ingredients #48): no recipes, hidden by
+		// Creative Delight's kubejs_startup/ends_delight/removed_items.js
+		;[i.shulker_omelette, i.shulker_omelette_mixture].forEach(id => R.remove({ output: id }, e))
 		// The dragon egg cracks like the Artificial Dragon Egg (ends_delight:crack_non_hatchable_dragon_egg; cakes-and-pies
 		// #1). It comes back after every dragon kill (repackedEnds mixin.DragonEggEachKillMixin).
 		R.fdCutting(i.dragon_egg, i.nether_star, [i.liquid_dragon_egg, i.half_dragon_egg_shell], e, 'crack_dragon_egg')

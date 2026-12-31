@@ -43,6 +43,8 @@
 //   add        item_dict values (items or tags) added after the families
 //   remove     item_dict values (items) taken out last
 //   A flavor with no foods gets no craft.
+//   off        true: switched off until its own icon exists (moved to global.flavorLater below): no crafts, foods, pairs,
+//              effects or overlay; its item, recipes and trades stay (optional)
 //   needs      Creative Delight member (or mod) id the flavor's item comes from; the flavor's tag and crafts are
 //              skipped while it is off (optional)
 //   icon: the overlay drawn on flavored food is <ns>:item/seasoned/<path> (textureswapper/seasoning/make_seasoning.py)
@@ -91,12 +93,12 @@ global.flavor = {
 	// Popcorn, skewers, meat and fish, and the sugar desserts above.
 	ghost_pepper: { id: 'creativedelight:ghost_pepper', name: 'Ghost Pepper', item: i.ghost_pepper_powder, saturation: 2,
 		combines: ['sugar'], needs: 'vintagedelight', families: sweetPairFamilies.concat(meatsAndFish), add: popcorn.concat(skewers),
-		remove: sweetPairRemove },
+		remove: sweetPairRemove, off: true },
 	// Ice (food/seasoning #3 leftovers; owner ruling R26): Neapolitan's ice cubes in a cold drink: juices,
 	// smoothies, lemonades and sodas
 	// (warm drinks, teas, coffees and milk drinks stay out). No overlay icon yet (art list).
 	ice: { id: 'creativedelight:ice', name: 'Ice', item: i.t_ice_cubes, saturation: 2, needs: 'neapolitan',
-		families: ['drink/juice', 'drink/smoothie', 'drink/lemonade', 'drink/soda'], add: [] },
+		families: ['drink/juice', 'drink/smoothie', 'drink/lemonade', 'drink/soda'], add: [], off: true },
 	// Ender's Delight's crushed void pepper
 	void_pepper: { id: 'creativedelight:void_pepper', name: 'Void Pepper', item: i.crushed_voidpepper, // G5 (needs: its tag and crafts are skipped while endersadditions is off)
 		saturation: 2, needs: 'endersadditions', families: [], add: popcorn },
@@ -121,13 +123,13 @@ global.flavor = {
 	// Sauces from other mods' items (R5): End's Delight chorus sauce, Hostile Delight glowing and ardent sauce, Vintage
 	// Delight relish. On cooked skewers, meat and fish like the Barbeque's Delight sauces, while that member is on.
 	chorus_sauce: { id: 'creativedelight:chorus_sauce', name: 'Chorus Sauce', kind: 'sauce', item: i.chorus_sauce, // G5 (needs)
-		saturation: 2, needs: 'ends_delight', families: meatsAndFish, add: grilledSkewers },
+		saturation: 2, needs: 'ends_delight', families: meatsAndFish, add: grilledSkewers, off: true },
 	glowing_sauce: { id: 'creativedelight:glowing_sauce', name: 'Glowing Sauce', kind: 'sauce', item: i.glowingsauce, // G5 (needs)
-		saturation: 2, needs: 'hostiledelight', families: meatsAndFish, add: grilledSkewers },
+		saturation: 2, needs: 'hostiledelight', families: meatsAndFish, add: grilledSkewers, off: true },
 	ardent_sauce: { id: 'creativedelight:ardent_sauce', name: 'Blazing Sauce', kind: 'sauce', item: i.ardentsauce, // G5 (needs)
-		saturation: 2, effects: [{ effect: ef.fire_resistance, duration: 600, amplifier: 0 }], needs: 'hostiledelight', families: meatsAndFish, add: grilledSkewers },
+		saturation: 2, effects: [{ effect: ef.fire_resistance, duration: 600, amplifier: 0 }], needs: 'hostiledelight', families: meatsAndFish, add: grilledSkewers, off: true },
 	relish: { id: 'creativedelight:relish', name: 'Relish', kind: 'sauce', item: [i.relish_jar, i.relish_bottle],
-		saturation: 2, needs: 'vintagedelight', families: meatsAndFish, add: grilledSkewers },
+		saturation: 2, needs: 'vintagedelight', families: meatsAndFish, add: grilledSkewers, off: true },
 	// Grilled (food/seasoning #13, #22): put on only by the Grill when a flipped raw skewer or meat finishes (station: no
 	// craft, no foods). It also adds [food] grilledFlavorSlots flavor slots. Does not count toward
 	// [food] maxFlavors unless grilledCountsTowardMax. Combines with any flavor.
@@ -142,6 +144,18 @@ global.flavorPairs = [
 	['salt', 'pepper', 1],
 	['sugar', 'ghost_pepper', 1],
 ]
+
+// Flavors switched off (`off` above; plan_1.4.0_leftovers_2.md M24, M27): out of global.flavor, so no
+// craft, food tag, pair, effect or overlay. flavor_lang.js still names them for food that already carries one.
+global.flavorLater = {}
+Object.keys(global.flavor).forEach(key => {
+	if (!global.flavor[key].off) return
+	global.flavorLater[key] = global.flavor[key]
+	delete global.flavor[key]
+})
+global.flavorPairs = global.flavorPairs.filter(p => !global.flavorLater[p[0]] && !global.flavorLater[p[1]])
+// Its popcorn takes the ghost pepper flavor, so the box has no recipe meanwhile: hidden, the id stays (M36)
+if (global.flavorLater.ghost_pepper && global.has('corn_delight')) global.removedItems.push(global.item.ghost_pepper_popcorn_box)
 
 StartupEvents.registry('item', e => {
 	// Milled powders (food/seasoning #28): Creative Delight's own items. Art: textureswapper/palette_swap.py on Barbeque's
@@ -162,7 +176,7 @@ StartupEvents.registry('item', e => {
 	}
 	Object.keys(global.flavor).forEach(key => {
 		var s = global.flavor[key]
-		var combines = (s.combines || []).map(k => {
+		var combines = (s.combines || []).filter(k => !global.flavorLater[k]).map(k => {
 			if (!global.flavor[k]) throw new Error('[flavor] ' + key + ' combines with unknown flavor ' + k)
 			return global.flavor[k].id
 		})

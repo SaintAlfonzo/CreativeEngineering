@@ -13,7 +13,7 @@ if (global.CD) global.CD.genPut('can_types', 'buzzier_bees', {
    "modifier": 0.8,
    "meat": false,
    "fast": false,
-   "always": false,
+   "always": true,
    "glow": false,
    "effects": [],
    "acts": [

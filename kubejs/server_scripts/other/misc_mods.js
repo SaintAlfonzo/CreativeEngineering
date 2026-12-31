@@ -140,6 +140,13 @@ R.createSplashing(i.weathered_cardboard_box, i.cardboard_box, e)
 // The cardboard sheet is merged into Dustrial Decor's cardboard (startup_scripts/removed/item_merges.js,
 // merges/materials #1): its own craft goes, recipes that took it take the cardboard
 R.remove({id: 'design_decor:crafting/cardboard_sheet'}, e)
+// Recipes that name the cardboard take the tag (tags/misctags.js; cooking-recipes #4)
+R.replaceInput({ input: i.cardboard }, i.cardboard, i.t_cardboard, e)
+
+// Leftovers with an ingredient no item fills (cooking-recipes #4): the Item Vault from a container (the containers left the
+// pack, above) and Vintage Improvements' armor trim placeholder, which only fills a JEI page
+R.remove({ id: 'design_decor:stonecutting/vault_from_container' }, e)
+R.remove({ id: 'vintageimprovements:hammering/auto_smithing' }, e)
 
 // ============================================================
 // Incubation
@@ -193,9 +200,9 @@ R.replaceInput({ id: 'botania:redstone_root' }, i.fern, [i.t_grass_like, i.t_tal
 // Book of Tips (tooltips #29): the loading screen tips as a Patchouli book (tools/gen_tip_book.py)
 // ============================================================
 
-// The book in the middle of an X; with four items the X lacks one end
+// 2x2: diamond and lapis over lapis and book
 if (Platform.isLoaded('patchouli')) {
-	R.shaped(Item.of(i.guide_book, 1, { 'patchouli:book': 'creativecompat:book_of_tips' }), ['L D', ' B ', '  L'],
+	R.shaped(Item.of(i.guide_book, 1, { 'patchouli:book': 'creativecompat:book_of_tips' }), ['DL', 'LB'],
 		{ L: i.lapis, D: i.diamond, B: i.book }, e, 'book_of_tips')
 }
 

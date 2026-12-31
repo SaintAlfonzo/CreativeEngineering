@@ -12488,6 +12488,7 @@ i.smooth_cardboard_vertical_slab           = 'dustrial_decor:smooth_cardboard_ve
 i.wrapped_chains                           = 'dustrial_decor:wrapped_chains';
 i.wrapped_gold_chains                      = 'dustrial_decor:wrapped_gold_chains';
 i.yellow_neon_light                        = 'dustrial_decor:yellow_neon_light';
+i.t_cardboard                              = '#forge:cardboard';   // i.cardboard, or paper without Dustrial Decor (cooking-recipes #4)
 
 // ===== mca  -  51 new  (57 items, 6 already mapped) =====
 i.mca_blueprint                    = 'mca:blueprint';
@@ -12806,7 +12807,7 @@ i.purpur_knife                = 'ends_delight:purpur_knife';
 i.t_storage_chorus_fruit  = '#forge:storage_blocks/chorus_fruit';   // both chorus crates
 i.t_cookable_fungi        = '#creativedelight:cookable_fungi';  // End's crimson fungus inputs (mod-additions #15)
 i.t_chorus_pie_slice      = '#creativedelight:chorus_pie_slice';
-i.t_shulker_meat          = '#forge:shulker_meat';                  // End's raw shulker meat + slice, Ender's filet
+i.t_shulker_meat          = '#forge:shulker_meat';                  // Ender's mollusk (End's meat and slice merge away)
 i.t_spices                = '#creativedelight:spices';          // seasoning work (briefs/food_seasoning.md); void pepper only so far
 
 // ===== nethersdelight non-food (Creative Delight repackedNethers, nethers_delight.md 4.9) =====

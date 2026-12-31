@@ -47,6 +47,9 @@ ServerEvents.tags('item', e => {
 	t.add(e, 'forge:seeds', [i.tobacco_seeds, i.hamimelon_seeds, i.lemon_seeds])
 
 	t.add(e, i.t_animal_fat, [i.animal_fat, i.tallow, i.animal_oil_bottle])
+
+	// Cardboard: Power Grid's recipes take the tag, which no mod fills (cooking-recipes #4). Paper without Dustrial Decor
+	t.add(e, i.t_cardboard, global.has('dustrial_decor') ? i.cardboard : i.paper)
 })
 
 console.log('misc tags finished')

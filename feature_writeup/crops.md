@@ -737,8 +737,9 @@ in [crops_by_biome.md](crops_by_biome.md). Rates and tiers: [plan_food_farming.m
 
 - Snowy biomes keep only berries, trees and mint. Icy biomes and Frozen River have no wild crops, and Snowy Badlands has
   no cactus.
-- Morel, inky cap and the mushroom colonies are about 100 attempts per 1000 chunks of a biome, caves counted; rooted dirt
-  patches in caves are 1 in 96 chunks; huge morel and huge inky cap 1 in 40.
+- Cave mushroom colonies (owner, 2026-12-31, wild-crops #27), chunks tried per kind: brown and red 1 in 40, inky cap and
+  morel 1 in 5; on lush cave moss brown and red 1 in 8, inky cap and morel 1 in 60. Rooted dirt patches in caves are 1 in 96
+  chunks; huge morel and huge inky cap 1 in 40.
 - **Jungle rivers.** Rivers are one biome everywhere, so sugar cane and rice use the placement modifier
   `creativedelight:biome_nearby` (`crops/BiomeNearby`): a second sugar cane patch and the only river rice. Since 1.4.0
   (ruling B138) they place where the chunk holds both a river and a jungle biome and the nearest land, by the river
