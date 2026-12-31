@@ -67,7 +67,7 @@ def more_ranges(e,u,e2):                       # the zero lines of both noises b
 ROOM=2400                                      # landmasses stop growing outward gradually over this many blocks before the cutoff, so the coast mostly ends by itself
 def room(seed,n0): n=1440; r=rng(seed,23); k=slice((n-n0)//2,(n+n0)//2); x=grid(n,50); d=edge(x,x)-KEEP+heads_all(seed)+soft(r,n,n*50//2600)*420+soft(r,n,n*50//900)*180; return np.clip((d-650)/ROOM,0,1)[k,k].astype(np.float32)
 def heads_all(seed): return heads(seed,1440)
-ISLE=dict(over=1.75,open_=2.35,far=450,least=.07,most=.8,edge=350,per=2,apart=2600)      # small islands of the land noise: how high the noise must be where land was cancelled, how much higher in the open sea; least distance to other land; size in km²; distance to the border; at most so many in each fifth of the way north to south; blocks between two
+ISLE=dict(over=1.75,open_=2.35,far=450,least=.07,most=.8,edge=350,per=2,apart=2600)      # small islands of the land noise: how high the noise must be where land was canceled, how much higher in the open sea; least distance to other land; size in km²; distance to the border; at most so many in each fifth of the way north to south; blocks between two
 def isles_of(seed,land,f0,dist):               # f0: today's land number without the pull (land from 0); dist: blocks to the nearest marked cell
 	n0=len(land); n=1440; r=rng(seed,24); k=slice((n-n0)//2,(n+n0)//2); s=lambda b: soft(r,n,n*50//b)[k,k]; g=.72*s(1500)+.50*s(700)+.26*s(330)+.35*np.clip(f0/max(f0.std(),1e-6),-1,1); g=g/g.std(); x=grid(n0,50); bd=edge(x,x); c=ISLE
 	lost=(f0>=0)|(bd<2600); m=(g>=np.where(lost,c['over'],c['open_'])+np.clip((900-bd)/420,0,2))&~land&(dist(land)>=c['far'])&(bd>=c['edge']+20)

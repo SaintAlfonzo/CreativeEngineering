@@ -33,7 +33,7 @@ from PIL import Image, ImageDraw, ImageFont
 ROOT = Path(__file__).resolve().parent.parent
 SEED = ROOT / 'feature_writeup/seed_preview'
 CACHE = ROOT / 'tools/.world_map'
-PINNED = (34, 35, 36, 39, 45)                    # seeds for grid previews (owner, 2026-12-31); drawn as soon as they have saved layers
+PINNED = (34, 35, 36, 39, 45)                    # seeds for grid previews (CNT-125); drawn as soon as they have saved layers
 HX, HZ, CELL = 8000, 20000, 20                   # half the border, blocks per cell of the saved layers
 rgb = lambda c: tuple(int(c[i:i + 2], 16) for i in (1, 3, 5))
 table = lambda n, k: {r[k]: r for r in csv.DictReader(open(SEED / n, encoding='utf-8'))}
@@ -43,7 +43,7 @@ VOID, VOID_SEA, INK, INK2, CASE = (156, 156, 156), (184, 184, 184), (30, 30, 34)
 MOUNTAIN, RIVER, POND, LAKE, WILD, TOWN = (176, 62, 52), (92, 172, 232), (168, 226, 250), (74, 142, 216), (20, 20, 22), (200, 40, 44)
 BAND = ((62, 84, 214), (0, 140, 156), (240, 200, 60), (240, 124, 24)); BANDS = ('Frozen', 'Cold', 'Temperate', 'Warm', 'Hot')
 OVER = ('relief', 'contours', 'coast', 'lakes', 'rivers', 'ponds', 'sky', 'mountains', 'climate', 'settled', 'wilderness', 'peaks', 'border')      # drawn in this order
-USUAL = ('relief', 'coast', 'lakes', 'rivers', 'ponds', 'sky', 'mountains', 'border')      # climate lines only on request (owner, 2026-12-31)
+USUAL = ('relief', 'coast', 'lakes', 'rivers', 'ponds', 'sky', 'mountains', 'border')      # climate lines only on request (CNT-123)
 INSIDE = ('lakes', 'rivers', 'ponds', 'mountains', 'climate', 'contours', 'peaks')      # with --void or --keep only where the land has kept its color
 font = lambda k, b=False: ImageFont.truetype('DejaVuSans-Bold.ttf' if b else 'DejaVuSans.ttf', k)
 
