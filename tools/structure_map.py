@@ -343,7 +343,7 @@ def place(w, K, new, salt=None, only=None):
 			if b not in can or (near and (cx, cz) in near): continue
 			k = thin
 			if new and n in T['zones']:
-				q = T['zones'][n]; k *= q['wild'] if at(w['wild'], x, z) else q['settled'] if at(w['town'], x, z) else q['country']
+				q = T['zones'][n]; k *= q['settled'] if at(w['town'], x, z) else q['wild'] if at(w['wild'], x, z) else q['country']      # swamp and mushroom areas are both
 			if k <= 0: continue
 			r = Rnd(seed); a1, a2 = r.long(), r.long(); r = Rnd((cx * a1) ^ (cz * a2) ^ seed); left, tot = list(S['mem']), total; k *= (1. if b in harsh else .5) if n in K['harsh_groups'] else 1.
 			while left and tot > 0:
