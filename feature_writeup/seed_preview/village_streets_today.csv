@@ -1,0 +1,31 @@
+village,houses,street_blocks,surface,over_water
+minecraft:village_desert,17,394,smooth_sandstone 93%,smooth_sandstone 93%
+minecraft:village_plains,20,515,"dirt_path 88%, grass_block 12%",oak_planks 98%
+minecraft:village_savanna,18,748,"dirt_path 51%, farmland 16%, grass_block 14%, wheat 13%","acacia_planks 64%, farmland 16%, wheat 13%"
+minecraft:village_snowy,14,328,"dirt_path 77%, grass_block 23%","spruce_planks 96%, water 4%"
+minecraft:village_taiga,16,395,"dirt_path 77%, grass_block 22%","spruce_planks 96%, water 4%"
+terralith:fortified_desert_village,16,394,smooth_sandstone 99%,smooth_sandstone 99%
+terralith:fortified_village,14,343,"deepslate 65%, basalt 29%, cobbled_deepslate 5%",deepslate 100%
+towns_and_towers:exclusives/village_classic,68,860,gravel 100%,oak_planks 100%
+towns_and_towers:exclusives/village_iberian,20,788,"packed_mud 39%, mud_bricks 30%, rooted_dirt 21%, dirt 10%",spruce_planks 100%
+towns_and_towers:exclusives/village_mediterranean,36,282,"andesite_slab 41%, cobblestone 25%, cracked_stone_bricks 19%, stone_bricks 14%","andesite_slab 41%, cobblestone 24%, cracked_stone_bricks 19%, stone_bricks 13%"
+towns_and_towers:exclusives/village_nilotic,18,0,,
+towns_and_towers:exclusives/village_rustic,21,484,"dirt_path 61%, coarse_dirt 17%, rooted_dirt 14%, grass_block 9%",spruce_planks 100%
+towns_and_towers:exclusives/village_swedish,24,497,"stone 80%, grass_block 20%","stone 80%, grass_block 20%"
+towns_and_towers:exclusives/village_tudor,26,384,"tuff 54%, mossy_stone_bricks 36%, grass_block 10%",spruce_planks 100%
+towns_and_towers:village_badlands,62,780,"jungle_planks 38%, coarse_dirt 23%, rooted_dirt 19%, dirt 16%",jungle_planks 97%
+towns_and_towers:village_beach,4,0,,
+towns_and_towers:village_birch_forest,23,590,"cobblestone 46%, grass_block 29%, gravel 24%",birch_planks 98%
+towns_and_towers:village_flower_forest,30,728,"cobblestone 61%, gravel 26%, grass_block 11%",spruce_planks 96%
+towns_and_towers:village_forest,28,629,"grass_block 45%, mossy_cobblestone 30%, mossy_stone_bricks 19%, cracked_stone_bricks 5%",water 100%
+towns_and_towers:village_grove,0,0,,
+towns_and_towers:village_jungle,20,426,"grass_path 79%, grass_block 16%, dirt_path 5%","grass_path 79%, water 16%, jungle_planks 5%"
+towns_and_towers:village_meadow,30,631,"stone_slab 51%, gravel 20%, stone_bricks 16%, andesite_slab 13%","stone_slab 51%, gravel 20%, stone_bricks 16%, andesite_slab 13%"
+towns_and_towers:village_mushroom_fields,19,288,"deepslate 39%, smooth_basalt 24%, basalt 20%, cobbled_deepslate 17%",spruce_planks 100%
+towns_and_towers:village_old_growth_taiga,26,437,"gravel 52%, stone_bricks 20%, cracked_stone_bricks 16%, polished_andesite 13%","gravel 51%, stone_bricks 21%, cracked_stone_bricks 15%, polished_andesite 13%"
+towns_and_towers:village_snowy_slopes,0,0,,
+towns_and_towers:village_snowy_taiga,28,562,"dirt_path 75%, grass_block 22%","spruce_planks 95%, water 5%"
+towns_and_towers:village_sparse_jungle,24,629,"yellow_concrete 18%, farmland 18%, coarse_dirt 15%, wheat 14%, packed_mud 14%","jungle_planks 59%, farmland 18%, wheat 14%"
+towns_and_towers:village_sunflower_plains,0,16,"gravel 38%, andesite_slab 31%, cobblestone 31%","gravel 38%, andesite_slab 31%, cobblestone 31%"
+towns_and_towers:village_swamp,20,639,"cobbled_deepslate 39%, mud 24%, smooth_basalt 16%, mangrove_roots 10%","dark_oak_planks 80%, mangrove_roots 10%"
+towns_and_towers:village_wooded_badlands,4,0,,

@@ -22,14 +22,24 @@
 		"fort": {"deep": 5, "island": 4, "remote": 2, "bastille": {"deep": 1, "island": 0, "remote": 1}, "same": 3, "rise": 16, "cover": 0.8, "apart": 900},
 		"castle": {"island_km2": [0.004, 0.12], "small_islands": 2, "cover_island": 0.5, "deep": 3, "island": 1, "remote": 0, "rise": 20, "cover": 0.8, "apart": 1200}
 	},
-	"also_in_savanna": ["terralith:fortified_village", "terralith:fortified_desert_village", "towns_and_towers:exclusives/village_mediterranean", "towns_and_towers:exclusives/village_iberian", "towns_and_towers:village_wooded_badlands"],
+	"savanna": {"in": ["terralith:fortified_village", "towns_and_towers:exclusives/village_mediterranean", "towns_and_towers:exclusives/village_iberian", "towns_and_towers:village_wooded_badlands"], "out": {"terralith:fortified_desert_village": ["terralith:savanna_badlands"], "towns_and_towers:village_badlands": []}},
 	"paths": {
 		"budget": {"town": 1000, "fortified": 800, "siege": 250},
 		"cost": {"found": 0.7, "settled": 1.0, "open": 2.0, "wild": 5.0, "bridge": 0.8, "water": 8.0},
 		"bridge_turn": 4.0, "bridge_longest": 64, "slope_free": 0.12, "slope": 12.0, "to_water": 0.5, "crowd": 4.0, "least_cost_wins": 2.5,
 		"house_rise": 10, "tries": 4,
-		"style": {"temperate": "tudor", "wet": "tudor", "swamp": "tudor", "cold": "mediterranean", "frozen": "mediterranean", "dry": "mediterranean", "desert": "own", "red_desert": "own", "terracotta": "mediterranean"},
-		"styles": {"tudor": ["minecraft:tuff", "kaisyn:village/exclusives/street_tudor"], "mediterranean": ["minecraft:andesite_slab", "kaisyn:village/exclusives/street_mediterranean"], "swedish": ["minecraft:stone", "kaisyn:village/exclusives/street_swedish"], "iberian": ["minecraft:packed_mud", "kaisyn:village/exclusives/iberian/street_iberian"]}
+		"gaps": {"small": 0.4, "medium": 0.2, "large": 0.0},
+		"surface": {
+			"temperate": {"small": {"dirt_path": 6, "coarse_dirt": 2}, "medium": {"gravel": 4, "cobblestone": 4, "dirt_path": 1}, "large": {"stone_bricks": 4, "mossy_stone_bricks": 3, "tuff": 3}},
+			"cold": {"small": {"dirt_path": 5, "gravel": 3}, "medium": {"gravel": 4, "andesite": 3, "cobblestone": 3}, "large": {"stone_bricks": 4, "andesite": 3, "cracked_stone_bricks": 2}},
+			"frozen": {"small": {"gravel": 5, "coarse_dirt": 3}, "medium": {"cobbled_deepslate": 5, "gravel": 3}, "large": {"deepslate_bricks": 5, "cracked_deepslate_bricks": 2, "cobbled_deepslate": 2}},
+			"dry": {"small": {"dirt_path": 5, "coarse_dirt": 4}, "medium": {"packed_mud": 5, "mud_bricks": 3, "coarse_dirt": 1}, "large": {"mud_bricks": 5, "packed_mud": 2, "granite": 2}},
+			"desert": {"small": {"packed_mud": 5, "sandstone": 3}, "medium": {"sandstone": 4, "mud_bricks": 4, "smooth_sandstone": 2}, "large": {"cut_sandstone": 4, "smooth_sandstone": 3, "polished_granite": 2}},
+			"red_desert": {"small": {"coarse_dirt": 4, "red_sandstone": 3}, "medium": {"cut_red_sandstone": 4, "terracotta": 4}, "large": {"cut_red_sandstone": 3, "smooth_sandstone": 4, "terracotta": 2}},
+			"terracotta": {"small": {"coarse_dirt": 5, "packed_mud": 3}, "medium": {"packed_mud": 4, "granite": 3, "mud_bricks": 2}, "large": {"polished_granite": 3, "bricks": 4, "mud_bricks": 2}},
+			"wet": {"small": {"dirt_path": 5, "rooted_dirt": 3}, "medium": {"mossy_cobblestone": 5, "gravel": 3}, "large": {"mossy_stone_bricks": 5, "stone_bricks": 3, "mossy_cobblestone": 2}},
+			"swamp": {"small": {"packed_mud": 4, "mud": 4}, "medium": {"packed_mud": 4, "mud_bricks": 4}, "large": {"mud_bricks": 5, "mossy_cobblestone": 3}}
+		}
 	},
 	"regions": {
 		"wild_biomes": ["jagged_peaks", "frozen_peaks", "stony_peaks", "stony_spires", "windswept_spires", "haze_mountain", "glacial_chasm", "frozen_cliffs", "snowy_slopes", "ice_spikes", "volcanic_peaks", "volcanic_crater", "scarlet_mountains", "emerald_peaks", "basalt_cliffs", "skylands_spring", "skylands_summer", "skylands_autumn", "skylands_winter", "dark_forest", "warped_mesa", "jungle_mountains", "desert_canyon", "bryce_canyon", "amethyst_canyon", "desert_spires", "caldera", "white_cliffs", "granite_cliffs", "rocky_mountains", "painted_mountains", "snowy_badlands", "rocky_jungle", "yellowstone", "swamp", "orchid_swamp", "mangrove_swamp", "ice_marsh", "gravel_desert", "amethyst_rainforest", "moonlight_grove", "moonlight_valley", "lavender_forest", "lavender_valley", "sakura_grove", "sakura_valley", "mushroom_fields", "mirage_isles"],

@@ -6,12 +6,14 @@
 Answer by id in chat or after `Answer:`; "rec" takes the recommended option. An answered item becomes a ruling in the
 plan and leaves this file. When it is empty it stays, with a note saying so, for reuse by testing and fixes.
 
-Answered: CNT-D1 to CNT-D39 (rulings CNT-9 to CNT-137). CNT-D41 (badlands village in savanna) was already answered by STP-55: it stays, rarer than in red sand.
+Answered: CNT-D1 to CNT-D39 (rulings CNT-9 to CNT-139). CNT-D41 (badlands village in savanna): out, CNT-138.
 
-**CNT-D40. Pavement of the towns.** The fortified village has dark streets today (deepslate and basalt), the fortified desert village smooth sandstone. The maps try a Towns & Towers pattern instead. All seven side by side: [street pavements](renders/structures/street_styles.png); on the towns: [seed 35](seed_preview/structure_streets_35.png).
+**CNT-D40. Street surface by climate and size.** Every village has a surface of its own today ([list](seed_preview/village_streets_today.csv)). The trial table has nine climates and three sizes: trodden, gravel or cobblestone, paved ([picture](renders/structures/street_surfaces.png)). Which villages follow it?
 
-- (a) By climate, as drawn: Tudor (tuff and mossy stone brick, with grass in the gaps) in temperate land, Mediterranean (stone brick, cobblestone, andesite, closed) in cold and dry land, smooth sandstone in the desert. **rec**
-- (b) Mediterranean everywhere but the desert.
-- (c) As (a), but Iberian (mud brick and dirt) in dry land. Fits the savanna, but is partly dirt instead of stone.
+- (a) All villages; what a village has today is replaced. One rule, but the Iberian, Tudor or Mediterranean village loses its own pattern outside its climate.
+- (b) The fortified towns, vanilla's villages and the plain Towns & Towers ones follow the table. Villages with a building style (Iberian, Tudor, Mediterranean, Swedish, Rustic, Classic) keep their pattern and change only with size: gaps and dirt when small, closed when large. **rec**
+- (c) Only the towns.
+
+Name any cell of the picture that should have other blocks; desert and red desert are the least convincing.
 
 Answer:

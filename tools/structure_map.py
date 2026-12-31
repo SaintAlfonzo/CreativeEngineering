@@ -695,7 +695,7 @@ def street_sheets(nos):
 GRAY_OVER = (158, 158, 160)
 def meta_pools():                                # anchors of the largest settlements
 	P = pack(); size = {r['structure']: int(r['reach']) for r in csv.DictReader(open(SEED / 'structure_footprints.csv'))}; T = P['tags']; V = [i for i in T['meta/villages'] if 'mushroom' not in i and 'swamp' not in i]
-	for i in RULES['also_in_savanna']: P['pools'][i] = {*P['pools'].get(i, ()), *(b if ':' in b else next((n for v in P['pools'].values() for n in v if n.split(':')[1] == b), b) for b, (g, _) in GROUPS_.items() if g == 'Savanna')}      # STP trial, not in the pack yet
+	sav = {n for v in P['pools'].values() for n in v if GROUPS_.get(n.split(':')[1], ('',))[0] == 'Savanna'}; q = RULES['savanna']; P['pools'].update({i: {*P['pools'].get(i, ())} | sav for i in q['in']} | {i: {*P['pools'].get(i, ())} - sav - {*v} for i, v in q['out'].items()})      # CNT-137, CNT-138, until the pack has them
 	return dict(pools=P['pools'], towns=sorted(i for i in T['meta/fortified_towns'] if 'castle' not in i), small_villages=sorted((i for i in V if size.get(i, 80) <= RULES['metas']['siege']['reach']), key=lambda i: size.get(i, 80)), weapons=sorted(T['meta/siege_weapons']), forts=sorted(i for i in T['meta/pillager_strongholds'] if 'bastille' not in i and 'mushroom' not in i))
 
 def region_sheet(nos, trial, box=(-HX, -HZ, HX, HZ), bpp=14):

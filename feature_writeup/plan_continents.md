@@ -145,7 +145,9 @@ Rows: `biomes #34` to `#36`. Open decisions: [plan_continents_decisions.md](plan
 | CNT-134 | "metastructures should find the chunk that has the most founder land and settled land in the max size around it, and choose the starting point as somewhere between the center and the closest body of water in the max size (if there is water, and if the center isnt on top of water. other wise just place towards center and or away from the water where possible" | Section 2.31, `settle_at()`; replaces the widest open spot of CNT-132 | 2026-12-31 | chat 2026-12-31 |
 | CNT-135 | "settlements building should have low cost to building bridges over rivers. metastructure anchors also get a high path budget, and their path style is usually a stone/brick and new towns and towers village path pattern that looks 'fancy'" | Section 2.32, `tools/structure_paths.py`; which pavement: CNT-D40 | 2026-12-31 | chat 2026-12-31 |
 | CNT-136 | "increase the lone castle and fort settlements, with higher spawns in extreme wilderness as well as islands" | Section 2.31: 5 castles and 12 or 13 forts per world, before 1 and 3. Widens STP-69 (small temperate islands) | 2026-12-31 | chat 2026-12-31 |
-| CNT-137 | "terralith fortified, mediterranean, iberian, and wooded badlands camp can spawn in savannas" | Answers CNT-D39. Both Terralith fortified villages. In the map rules (`also_in_savanna`), in the pack with the structure build | 2026-12-31 | chat 2026-12-31 |
+| CNT-137 | "terralith fortified, mediterranean, iberian, and wooded badlands camp can spawn in savannas" | Answers CNT-D39. Both Terralith fortified villages. In the map rules (`savanna`), in the pack with the structure build | 2026-12-31 | chat 2026-12-31 |
+| CNT-138 | "drop fortified desert village and bandlands from savana" | Takes both out of all savanna biomes, savanna badlands too for the desert village. Changes CNT-137 (only the fortified village is left of the two) and STP-55 (badlands village rarer in savanna) | 2026-12-31 | chat 2026-12-31 |
+| CNT-139 | "village path surface is a worldgen item that needs to be solved, depends on climate and size" | Section 2.33, row `structure-rates-and-groups #17`; table of blocks: CNT-D40 | 2026-12-31 | chat 2026-12-31 |
 
 ## 1. What makes the continents
 
@@ -988,7 +990,7 @@ Settled land in all, swamp and mushroom villages included: 9, 9 and 7 % of the l
 | Order | Settlement | Box in chunks | Where | Seeds 34, 35, 36 |
 |---:|---|---|---|---:|
 | 1 | Town with 1 to 3 villages | 29 x 29 | Settled areas of 1 km2 or more, biggest first, one per 3 km2 and at most 2 each | 9, 6, 5 |
-| 2 | Fortified town with ruins or camps | 15 x 15 | Settled areas of 0.5 km2 or more, one each, beside a town only where its box fits | 8, 10, 7 |
+| 2 | Fortified town with ruins or camps | 15 x 15 | Settled areas of 0.5 km2 or more, one each, beside a town only where its box fits | 9, 10, 7 |
 | 3 | Village under siege | 15 x 15 | One in a settled area, three remote, each in another climate; only villages that reach 80 blocks or less | 4, 4, 4 |
 | 4 | Castle (45 x 42 blocks) | 4 x 4 | Up to 2 on small temperate islands (STP-69), 3 in deep wilderness, 1 on another island; temperate and warm band | 5, 5, 5 |
 | 5 | Fort: bastille (99 x 99 blocks), forts of Towns & Towers (up to 44 x 35) | 8 x 8, 4 x 4 | 6 in deep wilderness, 4 on islands, 3 remote; at most 3 of one kind | 12, 13, 13 |
@@ -997,7 +999,7 @@ Settled land in all, swamp and mushroom villages included: 9, 9 and 7 % of the l
 - **Start:** halfway from the best chunk to the nearest water in the box, on the nearest founding land where the anchor may stand, 40 blocks or more from the water. No water in the box: as close to the best chunk as possible. Best chunk on water: beside it, away from the water. Water is sea, lakes, ponds and rivers above ground.
 - **Deep wilderness** is 300 blocks or more inside the wilderness; high ground first. **Islands** have 0.02 to 3 km2. **Remote** is open country outside the wilderness. Islands and remote spots lie 500 blocks or more from settled land. The ground under the footprint has to be level.
 - **Climate bands** (STP-62): Iberian structures only in the temperate and warm band, rustic ones only in the cold and temperate band. Plains and forest grow in several bands, so the biome lists alone do not keep them apart (`bands` in the rules).
-- **Savanna** (CNT-137): both fortified villages, the Mediterranean and Iberian village and the wooded badlands camp. All of them: [savanna villages](renders/structures/savanna_villages.png).
+- **Savanna** (CNT-137, CNT-138): the fortified village, the Mediterranean and Iberian village and the wooded badlands camp. All of them: [savanna villages](renders/structures/savanna_villages.png).
 - Villages with watchtowers, plain villages and all other structures come after these.
 
 ### 2.32 Streets of the towns (CNT-135)
@@ -1018,12 +1020,29 @@ The pieces are the town's own puzzle pieces, joined as the game joins them. The 
 | Lake or sea | 8, never more than 15 % of a piece |
 
 - Slopes above 12 % cost more, as do streets close together and turns on a bridge. Streets lean toward the nearest water.
-- **Path budget:** 1,000 for a town with villages, 800 for a fortified town, 250 for a village under siege. The 45 towns of the three seeds get 899 to 1,730 blocks of street (middle 1,266) and 17 to 40 houses (middle 30); the same towns get about 310 to 380 blocks and 14 houses in the game today. 32 of them have a bridge. A town that uses less than 60 % of its budget is tried again, up to 4 times.
+- **Path budget:** 1,000 for a town with villages, 800 for a fortified town, 250 for a village under siege. The 46 towns of the three seeds get 899 to 1,730 blocks of street (middle 1,246) and 17 to 42 houses (middle 30); the same towns get about 310 to 380 blocks and 14 houses in the game today. 31 of them have a bridge. A town that uses less than 60 % of its budget is tried again, up to 4 times.
 - **Order:** streets, then their ends, then houses. A street that ends over water is taken away. Houses need dry ground that rises 10 blocks or less, and each kind comes once before one comes twice.
-- **Pavement:** the towns' street blocks are swapped for a Towns & Towers pattern: Tudor in temperate land, Mediterranean in cold and dry land; the desert keeps smooth sandstone. [Patterns](renders/structures/street_styles.png), open: CNT-D40.
+- **Surface:** by climate and size, section 2.33.
 - **Bridges** exist in the game already: Towns & Towers and vanilla turn street blocks over water into planks. The fortified villages have no such rule and need one.
-- Heights and water come from one value per 20 blocks, so small bumps are missing.
+- **Heights** count for the choice only: price of slopes, houses on ground that rises 10 blocks or less. The pieces themselves are laid flat: no steps in the streets, no height per house, no cutting or filling. The ground in the 15 x 15 chunk box rises 11 blocks for the middle town, 21 at most. Heights and water come from one value per 20 blocks, so small bumps are missing.
 - **For the game:** the choice by price and the budget need Java in the jigsaw placement of Creative Worldgen; pavement and bridges are processor lists.
+
+### 2.33 Street surface by climate and size (CNT-139)
+
+![Proposed street surface of every climate and size](renders/structures/street_surfaces.png)
+
+A trial on the maps, values in the rules file, `paths`: `surface` (blocks and their weights) and `gaps` (share of the edge blocks left out: small 40 %, medium 20 %, large none). The picture is drawn by `tools/structure_paths.py`.
+
+| Size | Streets | Villages |
+|---|---|---|
+| Small | Trodden: dirt path, coarse dirt, mud | under 300 blocks of street; on the maps villages under siege |
+| Medium | Gravel, cobblestone, packed mud | 300 to 800 blocks, most villages |
+| Large | Paved: bricks and cut stone | over 800 blocks: towns with a path budget |
+
+- Climate is the type of the settled area (2.30), so one village has one surface. Bridges keep planks.
+- Today every village has a surface of its own, whatever its size: [village_streets_today.csv](seed_preview/village_streets_today.csv). Over water 15 of the 25 villages with streets lay planks; these do not: desert, fortified desert village, fortified village, mediterranean, swedish, forest, jungle, meadow, old growth taiga, sunflower plains.
+- Desert and red desert are the weak spots: sandstone on sand hardly shows, the mixes with mud brick and granite look spotted.
+- For the game: a step after the pieces are placed that swaps the street blocks, or one processor list for each climate and size. It meets `structure-rates-and-groups #10` (STP-66: street patterns swapped between villages); both should be one table.
 
 ## 3. Changing it
 
@@ -1225,3 +1244,4 @@ Land and sea of an 80,000 x 80,000 map take 0.15 seconds outside the game, so st
 - 2026-12-31: CNT-132, CNT-133: starts of the largest settlements with their size limits, measured footprints (2.31); region map in full color, settled areas pale. Open: CNT-D39.
 - 2026-12-31: Iberian and rustic structures keep to their climate bands (STP-62); three forts changed type, no point moved.
 - 2026-12-31: CNT-134 to CNT-137: towns start between the chunk with the most settled land and the nearest water, more castles and forts, streets with bridges and a path budget (2.31, 2.32), more villages in savanna. Open: CNT-D40.
+- 2026-12-31: CNT-138, CNT-139: desert village and badlands village out of savanna, street surface by climate and size as a trial (2.33). Open: CNT-D40.

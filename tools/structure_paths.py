@@ -6,7 +6,8 @@ The pieces are the settlement's own jigsaw pieces and join as in the game (tools
 choice: every street piece that fits gets a price from the ground under it, cheap ones win more often, and a path budget says
 how much street there is. A river costs hardly more than land and becomes a bridge, still water, slopes and wilderness are
 expensive. Streets first, then their ends, then the houses. Values: seed_preview/structure_map_rules.json, "paths".
-  python3 tools/structure_paths.py                    the pavements a town can get, on one sheet
+  python3 tools/structure_paths.py                    the proposed street surfaces, on one sheet
+  python3 tools/structure_paths.py today              the streets of every village as they are -> village_streets_today.csv
 
 Heights and water come from the saved layers (one value per 20 blocks), so small bumps are missing.
 """
@@ -175,6 +176,17 @@ class Plan:
 		return pieces if self.phase < 3 else None
 
 
+def surface(q, mix, gaps, rnd):
+	"""Street blocks of one piece: {(x, z): block} from a mix {block: weight}; edges leave gaps to the grass."""
+	names, weights = [S.full(n) for n in mix], list(mix.values())
+	out = {}
+	for x, z in q:
+		edge = sum((x + a, z + b) in q for a, b in ((1, 0), (-1, 0), (0, 1), (0, -1))) < 4
+		if not (edge and rnd.random() < gaps):
+			out[x, z] = (rnd.choices(names, weights)[0], ())
+	return out
+
+
 def build(sid, g, rule, kind, style, seed):
 	"""(blocks, counts): the settlement around 0, 0; streets lie on y 0 of the ground."""
 	best = None
@@ -188,7 +200,8 @@ def build(sid, g, rule, kind, style, seed):
 			break
 	pieces, plan, rnd = best
 	into, bridge, length = {}, 0, 0
-	own = rule['styles'].get(rule['style'].get(style, 'own'))
+	size = 'small' if kind == 'siege' else 'large'
+	mix = rule['surface'].get(style, rule['surface']['temperate'])[size]
 	for el, _, b, r, _ in pieces:
 		for loc in S.locations(el):
 			if not S.template(loc):
@@ -199,12 +212,15 @@ def build(sid, g, rule, kind, style, seed):
 			q = {}
 			S.place(loc, b[:3], r, q, True)
 			main = Counter(st[0] for st in q.values()).most_common(1)[0][0] if q else None
+			paved = surface({(x, z) for (x, _, z), st in q.items() if st[0] == main}, mix, rule['gaps'][size], rnd)
 			length += len(q) / 3
 			for (x, y, z), st in q.items():
 				if g.wet[min(max(z + g.reach, 0), 2 * g.reach - 1), min(max(x + g.reach, 0), 2 * g.reach - 1)]:
 					st, bridge = PLANKS, bridge + 1
-				elif st[0] == main and own and kind != 'siege':
-					st = S.processed((own[0], ()), S.rules(own[1]), 'minecraft:grass_block', rnd)
+				elif st[0] == main:
+					st = paved.get((x, z))
+					if not st:
+						continue
 				else:
 					st = S.processed(st, S.lists_of(el, loc), 'minecraft:grass_block', rnd)
 				into.setdefault((x, 0, z), st)
@@ -242,20 +258,52 @@ def top(blocks, reach, biome):
 	return Image.fromarray(c.astype(np.uint8), 'RGBA')
 
 
-def styles():
-	"""One crossing or corner of every pavement a town can get, with straight pieces: renders/structures/street_styles.png"""
-	e = 'kaisyn:village/exclusives/'
-	L = [('Tudor: tuff, mossy stone brick', e + 'tudor/streets/crossroad_01', e + 'street_tudor'), ('Mediterranean: stone brick, cobble, andesite', e + 'mediterranean/streets/promenade/promenade_03', e + 'street_mediterranean'),
-		('Swedish: stone', e + 'swedish/streets/crossroad_03', e + 'street_swedish'), ('Iberian: mud brick, dirt', e + 'iberian/streets/crossroad_03', e + 'iberian/street_iberian'), ('Rustic: dirt path, coarse dirt', e + 'rustic/streets/crossroad_03', e + 'street_rustic'),
-		('Fortified village, today: deepslate, basalt', 'terralith:village/fortified/roads/inter1', 'terralith:village/fortified/road'), ('Fortified desert village: smooth sandstone', 'terralith:village/desert/roads/inter1', 'terralith:village/desert/road')]
-	out = []
-	for name, loc, rules in L:
-		b = {}
-		S.place(loc, (0, 0, 0), 0, b, True, S.rules(rules), random.Random(3))
-		b = {(x, 0, z): st for (x, _, z), st in b.items()}
-		out.append((S.draw(S.ground(b, ('minecraft:grass_block', ()), 3), S.Look(9, 'plains', 0)), name))
-	S.sheet(out, 'Street pavements', S.OUT / 'street_styles.png', 3)
+def surfaces():
+	"""Proposed street surface of every climate and size, on one crossing: renders/structures/street_surfaces.png"""
+	r = json.loads((ROOT / 'feature_writeup/seed_preview/structure_map_rules.json').read_text())['paths']
+	q = {}
+	S.place('kaisyn:village/exclusives/mediterranean/streets/promenade/promenade_03', (0, 0, 0), 0, q, True)
+	q, out = {(x, z) for x, _, z in q}, []
+	soil = {'dry': ('savanna', 'grass_block'), 'desert': ('desert', 'sand'), 'red_desert': ('desert', 'red_sand'), 'terracotta': ('badlands', 'terracotta'), 'wet': ('jungle', 'grass_block'), 'swamp': ('swamp', 'grass_block'), 'cold': ('snowy', 'grass_block'), 'frozen': ('snowy', 'snow_block')}
+	for climate, m in r['surface'].items():
+		tint, ground = soil.get(climate, ('plains', 'grass_block'))
+		for size in ('small', 'medium', 'large'):
+			b = {(x, 0, z): (f'minecraft:{ground}', ()) for x, z in q}
+			b.update({(x, 0, z): st for (x, z), st in surface(q, m[size], r['gaps'][size], random.Random(3)).items()})
+			out.append((S.draw(S.ground(b, (f'minecraft:{ground}', ()), 3), S.Look(9, tint, 0)), f"{climate.replace('_', ' ').capitalize()}, {size}: {', '.join(n.replace('_', ' ') for n in m[size])}"))
+	S.sheet(out, 'Street surface by climate and size of the village', S.OUT / 'street_surfaces.png', 3)
+
+
+def today(i):
+	"""Streets of one village as the game builds them: houses, blocks of street, surface on land and over water (six tries)."""
+	soils, houses, long = {'minecraft:grass_block': Counter(), 'minecraft:water': Counter()}, [], []
+	for s in range(6):
+		rnd = random.Random(s)
+		pieces, n = S.assemble(i, rnd), 0
+		houses.append(sum('house' in p[1] and END not in p[1] for p in pieces))
+		for el, loc, _, r, _ in pieces:
+			if is_road(loc) or END in loc:
+				for soil, c in soils.items():
+					q = {}
+					S.place(loc, (0, 0, 0), 0, q, True, S.lists_of(el, loc), rnd, soil)
+					c.update(st[0].split(':')[1] for st in q.values())
+				n += len(q)
+		long.append(n / 3)
+	text = lambda c: ', '.join(f'{k} {v / sum(c.values()):.0%}' for k, v in c.most_common(5) if v / sum(c.values()) > .04)
+	return i, round(float(np.median(houses))), round(float(np.median(long))), *(text(c) for c in soils.values())
+
+
+def list_today():
+	import csv, structure_map as M
+	from multiprocessing import Pool
+	t = M.pack()['tags']
+	with Pool(6) as p:
+		rows = p.map(today, sorted(set(t['meta/villages']) | {i for i in t['meta/fortified_towns'] if 'castle' not in i}), chunksize=1)
+	with open(M.SEED / 'village_streets_today.csv', 'w', newline='') as f:
+		o = csv.writer(f, lineterminator='\n')
+		o.writerow('village houses street_blocks surface over_water'.split())
+		o.writerows(rows)
 
 
 if __name__ == '__main__':
-	styles()
+	list_today() if sys.argv[1:] == ['today'] else surfaces()

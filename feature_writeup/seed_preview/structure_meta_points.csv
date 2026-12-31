@@ -5,53 +5,54 @@ seed,number,kind,meta,anchor,x,z,box_chunks,settled_area,share_of_box_fit,note,b
 34,4,town,town_villages,terralith:fortified_village,1304,3928,29 x 29,6,1.0,,1336,3912
 34,5,town,town_villages,terralith:fortified_village,4232,-168,29 x 29,7,1.0,,4232,-104
 34,6,town,town_villages,terralith:fortified_village,2888,-232,29 x 29,7,1.0,,2888,-232
-34,7,town,town_villages,terralith:fortified_desert_village,-4168,9272,29 x 29,8,0.95,,-4248,9304
+34,7,town,town_villages,terralith:fortified_village,-4168,9272,29 x 29,8,0.95,,-4248,9304
 34,8,town,town_villages,terralith:fortified_village,1656,1736,29 x 29,14,1.0,,1656,1736
 34,9,town,town_villages,terralith:fortified_village,-3592,-2776,29 x 29,12,0.9,,-3608,-2824
 34,10,fortified,fortified_ruins or fortified_camps,terralith:fortified_desert_village,-2296,16312,15 x 15,9,0.95,,-2296,16264
 34,11,fortified,fortified_ruins or fortified_camps,terralith:fortified_village,1384,3176,15 x 15,6,0.99,,1384,3192
 34,12,fortified,fortified_ruins or fortified_camps,terralith:fortified_village,3224,-1064,15 x 15,7,0.79,,3224,-984
-34,13,fortified,fortified_ruins or fortified_camps,terralith:fortified_desert_village,-4296,8376,15 x 15,8,1.0,,-4328,8456
+34,13,fortified,fortified_ruins or fortified_camps,terralith:fortified_village,-4296,8376,15 x 15,8,1.0,,-4328,8456
 34,14,fortified,fortified_ruins or fortified_camps,terralith:fortified_village,-4472,-3208,15 x 15,12,1.0,,-4488,-3224
 34,15,fortified,fortified_ruins or fortified_camps,terralith:fortified_village,-5576,-9464,15 x 15,10,1.0,,-5544,-9448
 34,16,fortified,fortified_ruins or fortified_camps,terralith:fortified_village,4872,2056,15 x 15,13,0.96,,4904,2136
 34,17,fortified,fortified_ruins or fortified_camps,terralith:fortified_village,-1176,-2984,15 x 15,11,0.99,,-1144,-2968
-34,18,siege,village_siege_ring or village_siege_camp,towns_and_towers:village_badlands,-2472,13496,15 x 15,17,0.99,,-2456,13496
-34,19,siege,village_siege_ring or village_siege_camp,towns_and_towers:village_badlands,-24,15512,15 x 15,0,0.94,remote,-72,15576
-34,20,siege,village_siege_ring or village_siege_camp,towns_and_towers:village_sunflower_plains,5816,-13576,15 x 15,0,1.0,remote,5816,-13576
-34,21,siege,village_siege_ring or village_siege_camp,towns_and_towers:village_snowy_slopes,-2872,-17416,15 x 15,0,1.0,remote,-2872,-17416
-34,22,castle,red_roof_castle,eugene:red_roof_castle,-6856,-392,4 x 4,0,1.0,small island,-6856,-392
-34,23,castle,red_roof_castle,eugene:red_roof_castle,-4808,2888,4 x 4,0,1.0,deep wilderness,-4808,2888
-34,24,castle,red_roof_castle,eugene:red_roof_castle,-1512,2056,4 x 4,0,1.0,deep wilderness,-1512,2056
-34,25,castle,red_roof_castle,eugene:red_roof_castle,-488,5768,4 x 4,0,1.0,deep wilderness,-488,5768
-34,26,castle,red_roof_castle,eugene:red_roof_castle,6168,-3944,4 x 4,0,1.0,island,6168,-3944
-34,27,fort,pillager_stronghold_siege,takesapillage:bastille,1144,-11464,8 x 8,0,1.0,deep wilderness,1144,-11464
-34,28,fort,pillager_stronghold_siege,towns_and_towers:pillager_outpost_old_growth_taiga,3928,3208,4 x 4,0,1.0,deep wilderness,3928,3208
-34,29,fort,pillager_stronghold_siege,towns_and_towers:pillager_outpost_old_growth_taiga,-776,-14184,4 x 4,0,1.0,deep wilderness,-776,-14184
-34,30,fort,pillager_stronghold_siege,towns_and_towers:pillager_outpost_grove,616,-12552,4 x 4,0,1.0,deep wilderness,616,-12552
-34,31,fort,pillager_stronghold_siege,towns_and_towers:pillager_outpost_old_growth_taiga,344,2024,4 x 4,0,1.0,deep wilderness,344,2024
-34,32,fort,pillager_stronghold_siege,towns_and_towers:pillager_outpost_grove,-4744,-8856,4 x 4,0,1.0,deep wilderness,-4744,-8856
-34,33,fort,pillager_stronghold_siege,towns_and_towers:pillager_outpost_badlands,-6088,17896,4 x 4,0,1.0,island,-6088,17896
-34,34,fort,pillager_stronghold_siege,towns_and_towers:pillager_outpost_grove,6888,-15704,4 x 4,0,1.0,island,6888,-15704
-34,35,fort,pillager_stronghold_siege,towns_and_towers:exclusives/pillager_outpost_iberian,-4184,-456,4 x 4,0,1.0,island,-4184,-456
-34,36,fort,pillager_stronghold_siege,takesapillage:bastille,-3352,-11608,8 x 8,0,1.0,remote,-3352,-11608
-34,37,fort,pillager_stronghold_siege,towns_and_towers:exclusives/pillager_outpost_rustic,4136,-2264,4 x 4,0,1.0,remote,4136,-2264
-34,38,fort,pillager_stronghold_siege,towns_and_towers:exclusives/pillager_outpost_rustic,-4744,-10216,4 x 4,0,1.0,remote,-4744,-10216
-35,1,town,town_villages,terralith:fortified_desert_village,-712,11208,29 x 29,8,1.0,,-728,11224
+34,18,fortified,fortified_ruins or fortified_camps,terralith:fortified_village,-2472,13496,15 x 15,17,0.99,,-2456,13496
+34,19,siege,village_siege_ring or village_siege_camp,towns_and_towers:village_snowy_slopes,2168,-13832,15 x 15,20,0.93,,2184,-13896
+34,20,siege,village_siege_ring or village_siege_camp,towns_and_towers:village_badlands,-24,15512,15 x 15,0,0.94,remote,-72,15576
+34,21,siege,village_siege_ring or village_siege_camp,towns_and_towers:village_sunflower_plains,5816,-13576,15 x 15,0,1.0,remote,5816,-13576
+34,22,siege,village_siege_ring or village_siege_camp,towns_and_towers:village_snowy_slopes,-2872,-17416,15 x 15,0,1.0,remote,-2872,-17416
+34,23,castle,red_roof_castle,eugene:red_roof_castle,-6856,-392,4 x 4,0,1.0,small island,-6856,-392
+34,24,castle,red_roof_castle,eugene:red_roof_castle,-4808,2888,4 x 4,0,1.0,deep wilderness,-4808,2888
+34,25,castle,red_roof_castle,eugene:red_roof_castle,-1512,2056,4 x 4,0,1.0,deep wilderness,-1512,2056
+34,26,castle,red_roof_castle,eugene:red_roof_castle,-488,5768,4 x 4,0,1.0,deep wilderness,-488,5768
+34,27,castle,red_roof_castle,eugene:red_roof_castle,6168,-3944,4 x 4,0,1.0,island,6168,-3944
+34,28,fort,pillager_stronghold_siege,takesapillage:bastille,1144,-11464,8 x 8,0,1.0,deep wilderness,1144,-11464
+34,29,fort,pillager_stronghold_siege,towns_and_towers:pillager_outpost_old_growth_taiga,3928,3208,4 x 4,0,1.0,deep wilderness,3928,3208
+34,30,fort,pillager_stronghold_siege,towns_and_towers:pillager_outpost_old_growth_taiga,-776,-14184,4 x 4,0,1.0,deep wilderness,-776,-14184
+34,31,fort,pillager_stronghold_siege,towns_and_towers:pillager_outpost_grove,616,-12552,4 x 4,0,1.0,deep wilderness,616,-12552
+34,32,fort,pillager_stronghold_siege,towns_and_towers:pillager_outpost_old_growth_taiga,344,2024,4 x 4,0,1.0,deep wilderness,344,2024
+34,33,fort,pillager_stronghold_siege,towns_and_towers:pillager_outpost_grove,-4744,-8856,4 x 4,0,1.0,deep wilderness,-4744,-8856
+34,34,fort,pillager_stronghold_siege,towns_and_towers:pillager_outpost_badlands,-6088,17896,4 x 4,0,1.0,island,-6088,17896
+34,35,fort,pillager_stronghold_siege,towns_and_towers:pillager_outpost_grove,6888,-15704,4 x 4,0,1.0,island,6888,-15704
+34,36,fort,pillager_stronghold_siege,towns_and_towers:exclusives/pillager_outpost_iberian,-4184,-456,4 x 4,0,1.0,island,-4184,-456
+34,37,fort,pillager_stronghold_siege,takesapillage:bastille,-3352,-11608,8 x 8,0,1.0,remote,-3352,-11608
+34,38,fort,pillager_stronghold_siege,towns_and_towers:exclusives/pillager_outpost_rustic,4136,-2264,4 x 4,0,1.0,remote,4136,-2264
+34,39,fort,pillager_stronghold_siege,towns_and_towers:exclusives/pillager_outpost_rustic,-4744,-10216,4 x 4,0,1.0,remote,-4744,-10216
+35,1,town,town_villages,terralith:fortified_village,-712,11208,29 x 29,8,1.0,,-728,11224
 35,2,town,town_villages,terralith:fortified_village,-1496,10968,29 x 29,8,1.0,,-1496,10984
 35,3,town,town_villages,terralith:fortified_desert_village,-4392,15352,29 x 29,10,0.99,,-4408,15304
 35,4,town,town_villages,terralith:fortified_desert_village,-4008,16104,29 x 29,10,1.0,,-4024,16088
 35,5,town,town_villages,terralith:fortified_village,-1704,7448,29 x 29,9,0.95,,-1752,7448
 35,6,town,town_villages,terralith:fortified_village,-888,-3976,29 x 29,13,0.96,,-824,-3992
-35,7,fortified,fortified_ruins or fortified_camps,terralith:fortified_desert_village,-904,9912,15 x 15,8,1.0,,-952,9832
+35,7,fortified,fortified_ruins or fortified_camps,terralith:fortified_village,-904,9912,15 x 15,8,1.0,,-952,9832
 35,8,fortified,fortified_ruins or fortified_camps,terralith:fortified_village,-1144,6696,15 x 15,9,0.95,,-1112,6712
 35,9,fortified,fortified_ruins or fortified_camps,terralith:fortified_village,-1624,-4312,15 x 15,13,1.0,,-1624,-4312
 35,10,fortified,fortified_ruins or fortified_camps,terralith:fortified_village,-3448,1608,15 x 15,12,1.0,,-3512,1672
-35,11,fortified,fortified_ruins or fortified_camps,terralith:fortified_desert_village,-5704,8616,15 x 15,17,0.98,,-5704,8616
+35,11,fortified,fortified_ruins or fortified_camps,terralith:fortified_village,-5704,8616,15 x 15,17,0.98,,-5704,8616
 35,12,fortified,fortified_ruins or fortified_camps,terralith:fortified_village,-5528,-8312,15 x 15,11,1.0,,-5528,-8328
 35,13,fortified,fortified_ruins or fortified_camps,terralith:fortified_village,-4792,2504,15 x 15,14,0.88,,-4728,2552
 35,14,fortified,fortified_ruins or fortified_camps,terralith:fortified_desert_village,-2936,13912,15 x 15,19,1.0,,-2872,13944
-35,15,fortified,fortified_ruins or fortified_camps,terralith:fortified_desert_village,232,5384,15 x 15,18,0.98,,232,5384
+35,15,fortified,fortified_ruins or fortified_camps,terralith:fortified_village,232,5384,15 x 15,18,0.98,,232,5384
 35,16,fortified,fortified_ruins or fortified_camps,terralith:fortified_village,216,-3576,15 x 15,15,0.94,,216,-3576
 35,17,siege,village_siege_ring or village_siege_camp,towns_and_towers:village_badlands,-2952,16824,15 x 15,35,1.0,,-2904,16744
 35,18,siege,village_siege_ring or village_siege_camp,towns_and_towers:village_snowy_slopes,-2488,-7656,15 x 15,0,0.81,remote,-2536,-7608
@@ -82,11 +83,11 @@ seed,number,kind,meta,anchor,x,z,box_chunks,settled_area,share_of_box_fit,note,b
 36,5,town,town_villages,terralith:fortified_desert_village,1528,15112,29 x 29,15,1.0,,1528,15112
 36,6,fortified,fortified_ruins or fortified_camps,terralith:fortified_village,-5256,-14328,15 x 15,8,0.94,,-5224,-14328
 36,7,fortified,fortified_ruins or fortified_camps,terralith:fortified_desert_village,1432,14376,15 x 15,15,0.86,,1368,14376
-36,8,fortified,fortified_ruins or fortified_camps,terralith:fortified_desert_village,-3736,10136,15 x 15,13,1.0,,-3656,10104
+36,8,fortified,fortified_ruins or fortified_camps,terralith:fortified_village,-3736,10136,15 x 15,13,1.0,,-3656,10104
 36,9,fortified,fortified_ruins or fortified_camps,terralith:fortified_village,-3672,-4904,15 x 15,10,1.0,,-3672,-4904
 36,10,fortified,fortified_ruins or fortified_camps,terralith:fortified_village,1896,5256,15 x 15,12,0.72,,1864,5304
 36,11,fortified,fortified_ruins or fortified_camps,terralith:fortified_village,-6872,-15144,15 x 15,9,1.0,,-6872,-15192
-36,12,fortified,fortified_ruins or fortified_camps,terralith:fortified_desert_village,-3544,12424,15 x 15,14,1.0,,-3544,12424
+36,12,fortified,fortified_ruins or fortified_camps,terralith:fortified_village,-3544,12424,15 x 15,14,1.0,,-3544,12424
 36,13,siege,village_siege_ring or village_siege_camp,towns_and_towers:village_snowy_slopes,2936,-16008,15 x 15,17,1.0,,2888,-16008
 36,14,siege,village_siege_ring or village_siege_camp,towns_and_towers:village_snowy_slopes,-5032,-7272,15 x 15,0,1.0,remote,-5032,-7272
 36,15,siege,village_siege_ring or village_siege_camp,towns_and_towers:village_badlands,1032,17912,15 x 15,0,0.78,remote,1096,17976
