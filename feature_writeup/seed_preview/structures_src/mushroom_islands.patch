@@ -1,0 +1,32 @@
+--- a/feature_writeup/seed_preview/continents_src/layout.py
++++ b/feature_writeup/seed_preview/continents_src/layout.py
+@@ -23,6 +23,7 @@
+ FLOWER={1:('moonlight_valley .5 blooming_plateau .2 blooming_valley .2','moonlight_grove 1.5 lavender_forest 1'),2:('lavender_valley .5 sunflower_plains .4 blooming_plateau .3 sakura_valley .3 blooming_valley .3','sakura_grove 1 flower_forest .6'),3:('amethyst_rainforest 1 amethyst_canyon .6',)*2}      # open, wooded
+ FL=dict(share={1:.03,2:.095,3:.095},size=(450,950),apart=1250,blob=2.6); CLEAR=dict(share=.013,size=(150,300),apart=700); OASIS=dict(share=.035,size=(200,420),apart=1000)      # share of the band; blocks across; blob: km²
+ SWAMP=dict(km2={3:(2.,2.9),2:(1.5,2.2)},warm=2,temperate=(2,3),apart=2800,floor=62.6,keep=.12); YELLOW=dict(km2=(.7,1.1),apart=3500); CONE=dict(rim=(120,160),foot=(330,430),up=(45,75),deep=(20,60)); STRETCH=(1,1.5); STRIP=dict(share=.40,up=(13,7),patch=(.3,.45),most=4)      # part of the jungle coast; blocks above the sea; thick patches: km², how many
++MUSH=dict(across=((560,660),(380,460)),edge=60)      # mushroom islands: half width of the large and the small one; least distance of the coast to the border
+ SMALL=dict(red_oasis=(.16,(500,900),1400))      # small patches of their own: share of the red sand land; blocks across; apart
+ SIDE={-4580275824698940846:{3:('Jungle','Savanna')}}      # wishes for one seed: band -> its two families, the first in the east, the second in the west
+ SHORE=(dict(snowy_beach=.85),dict(gravel_beach=.38,beach=.4),dict(gravel_beach=.27,beach=.58),dict(gravel_beach=.24,beach=.6),dict(beach=.4)); CLIFF=({},dict(white_cliffs=.28),dict(white_cliffs=.16,stony_shore=.3),{},{})      # parts of the low and of the high coast per climate band
+@@ -227,15 +228,17 @@
+ 		if take('warped_mesa',(3,4),lambda v: 3*S(v)+v['km']) is None: self.made('warped_mesa',(3,4),190,lambda: 9000*np.clip((self.zz+B.HZ)/(2*B.HZ),0,1),True)
+ 		self.rise(self.last('warped_mesa'),r.uniform(95,118),.5)
+ 		if take('mirage_isles',(0,1,2),lambda v: v['far']/3000+.6*v['km']) is None: self.made('mirage_isles',(0,1,2),190,lambda: self.far(self.land),True)
+-		if take('mushroom_fields',(0,1,2,3,4),lambda v: v['far']/3000+v['km']) is None: self.made('mushroom_fields',(0,1,2,3,4),200,lambda: self.far(self.land),True)
++		old=self.r; self.r=B.rng(self.seed,41)      # a random stream of its own: the rest of the seed stays as it was
++		for lo,hi in MUSH['across']: self.made('mushroom_fields',(0,1,2,3,4),self.r.uniform(lo,hi),lambda: self.far(self.land),True,MUSH['edge'])      # islands of their own, large enough for a village; far from every coast, but the border may be near
++		self.r=old
+ 		if len([v for v in self.free if v['b']<2])>1: take('emerald_peaks',(0,1),lambda v: -v['z']) and self.rise(self.last('emerald_peaks'),r.uniform(120,155))
+ 		for v in self.free:                      # the others: the rarest biome of the band so far
+ 			have=np.bincount(self.bio[self.land],minlength=256)*4e-4; k=min(self.own_of(v['b']),key=lambda k: have[k]+1e-4*k); self.bio[v['m']]=k; self.keep[v['m']]=True; self.info.append(('island',NB[k],round(v['km'],2),(round(v['x']),round(v['z']))))
+ 	def last(self,name): return self.bio==IX[name]
+-	def made(self,name,bands,rad,score,also):  # only when the land noise has no island that fits: one more, with a ragged coast
+-		far=self.far(self.land); ok=~self.land&np.isin(self.Z,bands)&(self.bd>=420+rad)&(far>=450+rad)&also; p=self.site(score()+400*self.s(2600),ok)
++	def made(self,name,bands,rad,score,also,edge=420):  # only when the land noise has no island that fits: one more, with a ragged coast
++		far=self.far(self.land); ok=~self.land&np.isin(self.Z,bands)&(self.bd>=edge+rad)&(far>=450+rad)&also; p=self.site(score()+400*self.s(2600),ok)
+ 		if p is None: self.info.append((name,'no room')); return None
+-		d=np.hypot(self.zz-self.zz[p],self.xx-self.xx[p])*np.clip(1+.24*self.s(520)+.12*self.s(200),.6,1.7); m=d<rad; self.y=np.where(m,63+10*np.clip(1-d/rad,0,1),self.y).astype(np.float32); self.land|=m; self.bio[m]=IX[name]; self.keep|=m; self.info.append((name,'added','km2',round(m.sum()*4e-4,2),(round(float(self.xx[p])),round(float(self.zz[p]))))); return dict(m=m)
++		d=np.hypot(self.zz-self.zz[p],self.xx-self.xx[p])*np.clip(1+.24*self.s(520)+.12*self.s(200),.6,1.7); d=d+rad*np.clip(1.4-self.bd/(170+60*np.clip(self.s(520),-1,1)),0,2)*(edge<420); m=d<rad; self.y=np.where(m,63+10*np.clip(1-d/rad,0,1),self.y).astype(np.float32); self.land|=m; self.bio[m]=IX[name]; self.keep|=m; self.info.append((name,'added','km2',round(m.sum()*4e-4,2),(round(float(self.xx[p])),round(float(self.zz[p]))))); return dict(m=m)
+ 	def own_of(self,q): return [k for (b,_,t),p in POOL.items() if b==q and t in('low','high') for k in p if NB[k] not in ('badlands',)]+[k for v in FLOWER.get(q,()) for k in W(v)]
+ 	def ensure(self,least=.07):                # every land biome of a band has at least a patch
+ 		km=lambda k: (self.land&(self.bio==k)).sum()*4e-4; fixed=[]

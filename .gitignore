@@ -128,3 +128,6 @@ __pycache__/
 # Copper, Architect's Palette, Twigs, IE, Quark, Mojang) pasted side by side for owner review. The Abnormals License
 # forbids publishing copies, so they stay local and are never committed.
 /feature_writeup/caves_and_chasms/*.png
+
+# Maps that tools/structure_map.py outline draws on request; cheap to make again.
+/feature_writeup/seed_preview/on_request/

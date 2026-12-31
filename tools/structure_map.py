@@ -1,0 +1,475 @@
+#!/usr/bin/env python3
+# SPDX-License-Identifier: GPL-3.0-only
+"""
+Structure placement maps on the clustered worlds, without the game (feature_writeup/plan_structure_placement.md).
+
+  python3 tools/structure_map.py regions 34 35 36     topographic map with the wilderness and settled regions, nothing placed yet
+  python3 tools/structure_map.py outline 34 35 village_plains '!settlements'
+                                                      small map, made on request: lines (no fill) around the biomes of each
+                                                      name. A name is a structure or group (where it may spawn), a map kind
+                                                      ("Cold", as painted), a family or family/subgroup of biome_groups.csv, or a biome;
+                                                      several joined by + are one line; ! in front = the land outside it
+  python3 tools/structure_map.py compare 34 [family]  today's settings beside structure_map_rules.json
+  python3 tools/structure_map.py stats 34 35 36       counts before and after, kinds missing, kinds that needed a pin
+  python3 tools/structure_map.py salts 34 [tries]     how many kinds the best of many random grids still misses
+
+Reads the saved layers of a seed (seed_preview/structures_src/layers), the pack's own structure files through
+tools/structure_tuning_sim.js, each structure's biomes from the live dump (kubejs/exported/worldgen/structuregen.json)
+and the trial rules in feature_writeup/seed_preview/structure_map_rules.json. Changes nothing in the pack.
+Slots, weighted pick, frequency and meta share are the game's math. Not modeled: overlaps of ranked structures, earth
+fill, surface checks, cave biomes (underground groups are left out), real village sizes.
+"""
+import csv, hashlib, json, subprocess, sys, tempfile, time
+from collections import Counter, defaultdict
+from multiprocessing import Pool
+from pathlib import Path
+import numpy as np
+from PIL import Image, ImageDraw, ImageFont
+
+ROOT = Path(__file__).resolve().parent.parent
+SEED = ROOT / 'feature_writeup/seed_preview'
+WG = ROOT / 'kubejs/generation_scripts/worldgen'
+CELL, FINE, HX, HZ = 80, 20, 8000, 20000        # region cell and layer cell in blocks; half sides of the border
+RULES = json.loads((SEED / 'structure_map_rules.json').read_text())
+
+# ── the game's random numbers ────────────────────────────────────────────────
+M48, MUL, M64 = (1 << 48) - 1, 0x5DEECE66D, (1 << 64) - 1
+
+class Rnd:                                       # java.util.Random as WorldgenRandom uses it
+	def __init__(s, seed): s.s = (seed ^ MUL) & M48
+	def bits(s, b):
+		s.s = (s.s * MUL + 11) & M48; r = s.s >> (48 - b)
+		return r - (1 << b) if b == 32 and r >> 31 else r
+	def below(s, n):
+		if n & (n - 1) == 0: return (n * s.bits(31)) >> 31
+		while True:
+			r = s.bits(31); m = r % n
+			if r - m + n - 1 < (1 << 31): return m
+	def long(s): return (s.bits(32) << 32) + s.bits(32)
+
+def slots(seed, p):                              # RandomSpreadStructurePlacement: one chunk per cell
+	sp, n, tri = p['spacing'], p['spacing'] - p['separation'], p.get('spread_type') == 'triangular'
+	out = []
+	for rx in range(-(HX // 16 // sp) - 2, HX // 16 // sp + 2):
+		for rz in range(-(HZ // 16 // sp) - 2, HZ // 16 // sp + 2):
+			r = Rnd(rx * 341873128712 + rz * 132897987541 + seed + p['salt'])
+			f = (lambda: (r.below(n) + r.below(n)) // 2) if tri else (lambda: r.below(n))
+			x = f(); out.append((rx * sp + x, rz * sp + f()))
+	return out
+
+def jhash(t):
+	h = 0
+	for c in t: h = (h * 31 + ord(c)) & 0xffffffff
+	return h - (1 << 32) if h >> 31 else h
+
+def mix(z):
+	z &= M64; z = ((z ^ (z >> 30)) * 0xBF58476D1CE4E5B9) & M64; z = ((z ^ (z >> 27)) * 0x94D049BB133111EB) & M64
+	return z ^ (z >> 31)
+
+def roll(seed, x, z, h):                         # StructureFrequencies.roll
+	a = mix(seed ^ 0x6A09E667F3BCC909); a = mix(a + x * 0x9E3779B97F4A7C15); a = mix(a + z * 0xC2B2AE3D27D4EB4F)
+	return (mix(a + h * 0x165667B19E3779F9) >> 11) * 2.0 ** -53
+
+legacy = lambda i: i.replace('creativeworldgen:', 'creativeengineering:')
+
+# ── the pack's structure settings ────────────────────────────────────────────
+
+def pack():
+	sys.path.insert(0, str(ROOT / 'tools'))
+	import gen_structure_groups as g
+	P = g.Pack(); doc = json.loads(g.GROUPS.read_text())
+	live = json.loads((ROOT / 'kubejs/exported/worldgen/structuregen.json').read_text())['structures']
+	pools = {i: frozenset(live[i]['biomes']['resolved']) if i in live else P.pool_all.get(i, frozenset()) for i in P.all_ids}
+	wet = {b for b in frozenset().union(*pools.values()) if b.endswith('ocean') or b.endswith('river')}; pools = {i: v if i in P.tag_members['water_ok'] else v - wet for i, v in pools.items()}      # biome_rules.water: not in the dump
+	S = {}
+	with tempfile.TemporaryDirectory() as t:
+		subprocess.run(['node', str(ROOT / 'tools/structure_tuning_sim.js'), t + '/report.md', t], check=True, stdout=subprocess.DEVNULL)
+		freq = json.loads(Path(t, 'frequencies.json').read_text()); factor = json.loads(Path(t, 'biome_frequency.json').read_text())
+		for n in doc['groups']:
+			if n in RULES['left_out']: continue
+			d = json.loads(Path(t, f'creativeworldgen/worldgen/structure_set/group/{n}.json').read_text())
+			mem = [(s['structure'], s['weight']) for s in d['structures']]; ids = {i for i, _ in mem}; conv = defaultdict(list)
+			for i in ids:
+				a = P.meta.get(i, {}).get('anchor')
+				if a: A, share = P.meta_entries(a if isinstance(a, list) else [a]), float(P.meta[i].get('share', 0))
+				elif i in P.replaces: A, share = {P.replaces[i]}, P.converted[i]
+				else: continue
+				for k in A & ids: conv[k].append((i, share))
+			C = {}
+			for a, l in conv.items():
+				at = 0; C[a] = []
+				for i, sh in sorted(l): C[a].append((i, at, min(1, at + sh))); at = min(1, at + sh)
+			S[n] = dict(p=d['placement'], mem=mem, conv=C, skip={i for l in conv.values() for i, _ in l}, freq=freq.get('creativeworldgen:group/' + n, {}))
+	peace = doc['priority']['peaceful']
+	return dict(sets=S, pools=pools, harsh=g.resolve_biome_tag('creativeworldgen:harsh', P._raw, {}), harsh_groups=[k.split('group/')[1] for k in factor],
+		hostile=[h for h in peace['hostile']], big=set(P.tag_members.get('priority/big_settlements', ())), tags=P.tag_members)
+
+# ── layers and regions ───────────────────────────────────────────────────────
+
+def blur(a, k):
+	for ax in (0, 1):
+		q = np.cumsum(np.pad(a, [(k + 1, k) if v == ax else (0, 0) for v in (0, 1)], 'edge'), ax)
+		a = (np.take(q, range(2 * k + 1, q.shape[ax]), ax) - np.take(q, range(0, q.shape[ax] - 2 * k - 1), ax)) / (2 * k + 1)
+	return a
+
+def far(m, cap=60):                              # cells to the nearest marked cell (octagonal steps), up to cap
+	d = np.where(m, 0., 1e6)
+	for _ in range(cap):
+		e = np.pad(d, 1, constant_values=1e6); s = np.minimum.reduce([e[:-2, 1:-1], e[2:, 1:-1], e[1:-1, :-2], e[1:-1, 2:]]) + 1
+		t = np.minimum.reduce([e[:-2, :-2], e[:-2, 2:], e[2:, :-2], e[2:, 2:]]) + 1.414; n = np.minimum(d, np.minimum(s, t))
+		if (n == d).all(): break
+		d = n
+	return np.minimum(d, cap)
+
+def label(m):                                    # connected pieces
+	L = np.zeros(m.shape, int); k = 0; H, W = m.shape
+	for i, j in zip(*np.nonzero(m)):
+		if L[i, j]: continue
+		k += 1; L[i, j] = k; st = [(i, j)]
+		while st:
+			a, b = st.pop()
+			for c, d in ((a + 1, b), (a - 1, b), (a, b + 1), (a, b - 1)):
+				if 0 <= c < H and 0 <= d < W and m[c, d] and not L[c, d]: L[c, d] = k; st.append((c, d))
+	return L
+
+GROUPS_ = {r['biome']: (r['family'], r['subgroup']) for r in csv.DictReader(open(SEED / 'biome_groups.csv'))}
+
+def terrain(no):                                 # the saved layers alone, enough for a map
+	z = np.load(SEED / f'structures_src/layers/seed_{no}.npz'); N = [str(v) for v in z['names']]
+	w = dict(no=no, seed=int(z['seed'][0]), names=N, short=[n.split(':')[1] for n in N], biome=z['biome'], y=z['height'].astype(np.float32), sea=z['sea'], lake=z['lake'], sky=z['sky'], zone=z['zone'], rivers=z['rivers'], ridges=z['ridges'])
+	k = CELL // FINE; c = lambda a, f: f(a.reshape(a.shape[0] // k, k, a.shape[1] // k, k), axis=(1, 3))
+	w['c_land'] = c(~w['sea'], np.mean) > .5; w['c_y'] = c(w['y'], np.mean); w['c_rough'] = c(w['y'], np.max) - c(w['y'], np.min)
+	w['c_biome'] = w['biome'][k // 2::k, k // 2::k]; w['c_band'] = w['zone'][k // 2::k, k // 2::k]; w['c_lake'] = c(w['lake'], np.mean) > .3
+	return w
+
+def world(no):                                   # with distances and regions
+	w = terrain(no); r = np.zeros(w['c_land'].shape, bool); i = ((w['rivers'][:, 0] + HZ) // CELL).astype(int); j = ((w['rivers'][:, 1] + HX) // CELL).astype(int); ok = (i >= 0) & (i < r.shape[0]) & (j >= 0) & (j < r.shape[1]); r[i[ok], j[ok]] = True; w['c_river'] = r
+	w['coast'] = far(~w['c_land']) * CELL; w['shore'] = far(w['c_land']) * CELL    # blocks from land to the sea, and from the sea to land
+	regions(w); return w
+
+def regions(w):
+	"""Wilderness first (0 settlements), then settled regions in the best of what is left."""
+	R = RULES['regions']; land = w['c_land']; sh = np.array(w['short']); b = w['c_biome']
+	wild_b = np.isin(sh, R['wild_biomes'])[b]; high = w['c_y'] >= np.array(R['wild_height_by_band'])[np.minimum(w['c_band'], 4)]; steep = blur(w['c_rough'].astype(float), 1) >= R['wild_rough']
+	m = land & (wild_b | high | steep); m = land & (blur(m.astype(float), 2) > .5) | land & wild_b & (blur(wild_b.astype(float), 1) > .4)
+	L = label(m); A = np.bincount(L.ravel()) * (CELL / 1000) ** 2; A[0] = 0; isl = label(land); IA = np.bincount(isl.ravel()) * (CELL / 1000) ** 2; IA[0] = 0; w['small'] = land & (IA[isl] < R['small_island_km2']) & (sh != 'mushroom_fields')[b]; w['wild'] = m & (A[L] >= R['wild_least_km2']) | w['small']; w['ice'] = ~land & np.isin(sh, ['frozen_ocean', 'deep_frozen_ocean'])[b]
+	fam = [GROUPS_.get(n, ('', '')) for n in sh]; op = np.array([R['open'].get('/'.join(f), R['open'].get(f[0], .3)) for f in fam])[b]
+	flat = np.clip(1 - w['c_rough'] / 26, 0, 1); low = np.clip(1 - (w['c_y'] - 74) / 60, 0, 1); tame = np.array(R['tame_by_band'])[np.minimum(w['c_band'], 4)]
+	wet = np.clip(1 - np.minimum(far(w['c_river'] | w['c_lake']) * CELL, w['coast']) / 700, 0, 1); q = R['weights']
+	s = q['flat'] * flat + q['low'] * low + q['clear'] * op + q['tame'] * tame + q['water'] * wet; free = land & ~w['wild']; s = np.where(free, s, 0); w['score'] = s
+	near = blur(s, 7); rng = np.random.default_rng(abs(w['seed']) % 2 ** 63); H, W_ = s.shape; noise = np.asarray(Image.fromarray(rng.normal(size=(H // 14, W_ // 14)).astype(np.float32)).resize((W_, H), Image.BICUBIC)); near = near * (1 + R['chance'] * noise)
+	T = np.zeros(s.shape, int); left = R['share'] * free.sum(); C = []; yy, xx = np.mgrid[:H, :W_]
+	block = np.zeros(s.shape, bool)
+	def add(where):
+		nonlocal left, block
+		c = np.where(where & free & ~block, near, -1); p = np.unravel_index(int(c.argmax()), c.shape)
+		if c[p] <= 0: return False
+		n = int(rng.uniform(*R['km2']) / (CELL / 1000) ** 2 * np.clip(near[p] / .6, .6, 1.25)); ok = free & ~block & (isl == isl[p]); cost = 1.35 - s; d = np.full(s.shape, 1e9); d[p] = 0
+		for _ in range(70):                          # spreads along flat, open land first
+			e = np.pad(d, 1, constant_values=1e9); m_ = np.minimum.reduce([e[:-2, 1:-1], e[2:, 1:-1], e[1:-1, :-2], e[1:-1, 2:]]) + cost; m2 = np.minimum.reduce([e[:-2, :-2], e[:-2, 2:], e[2:, :-2], e[2:, 2:]]) + 1.414 * cost; v = np.where(ok, np.minimum(d, np.minimum(m_, m2)), 1e9)
+			if (v == d).all(): break
+			d = v
+		f = np.sort(d[d < 1e8]); lim = f[min(n, len(f)) - 1]; g = blur((d <= lim).astype(float), 1) > .45; g &= ok; k = len(C) + 1; T[g] = k; left -= g.sum(); block |= far(g, R['apart'] // CELL + 2) * CELL < R['apart']; C.append((int(p[1] * CELL - HX), int(p[0] * CELL - HZ), round(float(g.sum()) * (CELL / 1000) ** 2, 1), int(min(w['c_band'][p], 4)))); return True
+	for k in np.argsort(-IA)[:12]:                   # every large landmass gets one, then every climate band, then the best places
+		if IA[k] >= R['landmass_km2']: add(isl == k)
+	for q_ in range(5):
+		if not any(c[3] == q_ for c in C): add(np.minimum(w['c_band'], 4) == q_)
+	while left > 0 and add(land): pass
+	w['town'] = T; w['centers'] = C
+
+# ── placement ────────────────────────────────────────────────────────────────
+at = lambda a, x, z: a[min(max((z + HZ) // CELL, 0), a.shape[0] - 1), min(max((x + HX) // CELL, 0), a.shape[1] - 1)]
+
+def place(w, K, new, salt=None, only=None):
+	"""Starts as (group, structure, anchor, x, z, biome, pinned). new: with the trial rules; salt: {group: other salt}."""
+	N, seed, B = w['names'], w['seed'], w['biome']; T = RULES; out = []; ix = {n: i for i, n in enumerate(N)}; harsh = {ix[b] for b in K['harsh'] if b in ix}; placement = {}
+	for n, S in K['sets'].items():
+		p = dict(S['p']); p.update(T['grids'].get(n, {}) if new and n not in T['untouched'] else {}); p['salt'] = (salt or {}).get(n, p['salt']); placement[n] = p
+	sl = {}
+	def slot_of(n):
+		if n not in sl: sl[n] = slots(seed, placement[n])
+		return sl[n]
+	every = new
+	for n, S in K['sets'].items():
+		if only and n not in only: continue
+		new = every and n not in T['untouched']
+		fit = {i: frozenset(ix[b] for b in K['pools'].get(i, ()) if b in ix) for i, _ in S['mem']}; can = set().union(*[f for i, f in fit.items() if i not in S['skip']]); ex = S['p'].get('exclusion_zone'); near = None
+		if ex:
+			c = ex['chunk_count']; o = ex['other_set'].split('group/')[1]; grid = slot_of(o)
+			if new: grid = [(int(x) >> 4, int(z) >> 4) for g_, _, _, x, z, _, _ in out if g_ == o]      # real settlements instead of every slot of their grid
+			near = {(x, z) for a, b in grid for x in range(a - c, a + c + 1) for z in range(b - c, b + c + 1)}
+		h = {i: jhash(legacy(i)) for i, _ in S['mem']}; mh = {a: jhash('meta-share:' + legacy(a)) for a in S['conv']}; total = sum(v for _, v in S['mem']); thin = K['thin'].get(n, 1.) if new else 1.; flat = K['flat'] if new else {}
+		for cx, cz in slot_of(n):
+			x, z = cx * 16 + 8, cz * 16 + 8
+			if abs(x) >= HX or abs(z) >= HZ or (new and min(HX - abs(x), HZ - abs(z)) < T['border_margin']): continue
+			b = int(B[(z + HZ) // FINE, (x + HX) // FINE])
+			if b not in can or (near and (cx, cz) in near): continue
+			k = thin
+			if new and n in T['zones']:
+				q = T['zones'][n]; k *= q['wild'] if at(w['wild'], x, z) else q['settled'] if at(w['town'], x, z) else q['country']
+			if k <= 0: continue
+			r = Rnd(seed); a1, a2 = r.long(), r.long(); r = Rnd((cx * a1) ^ (cz * a2) ^ seed); left, tot = list(S['mem']), total; k *= (1. if b in harsh else .5) if n in K['harsh_groups'] else 1.
+			while left and tot > 0:
+				j = r.below(tot); i = 0
+				for i, (_, v) in enumerate(left):
+					j -= v
+					if j < 0: break
+				s, v = left.pop(i); tot -= v
+				if s in S['skip'] or b not in fit[s]: continue
+				f = S['freq'].get(s, 1.) if not new or s not in T['frequency'] else T['frequency'][s]
+				if new and s in T['depth']:
+					lo, hi = T['depth'][s]; e = at(w['shore'], x, z)
+					if not lo <= e <= hi: f *= .25
+				if roll(seed, cx, cz, h[s]) < min(1., f * flat.get(s, 1.)) * k:
+					got = s
+					if s in S['conv']:
+						u = roll(seed, cx, cz, mh[s])
+						for m, lo, hi in S['conv'][s]:
+							if lo <= u < hi and b in fit[m]: got = m
+					out.append((n, got, s, x, z, N[b], False))
+				break
+	return after(w, K, out, every, only)
+
+def after(w, K, out, new, only):
+	P = {g: np.array([(o[3], o[4]) for o in out if o[0] == g] or [(1e9, 1e9)]) for g in ('settlements', 'remote')}
+	out = [o for o in out if not (o[0] in K['hostile'] and (np.abs(P['settlements'] - (o[3], o[4])).max(1).min() < 192 or np.abs(P['remote'] - (o[3], o[4])).max(1).min() < 64))]
+	if not new: return out
+	G = RULES['same_kind_gap']; keep = []; seen = defaultdict(list)
+	for o in sorted(out, key=lambda o: roll(w['seed'], o[3], o[4], 77)):      # a fixed random order, so it does not matter which chunk comes first
+		g = G.get(o[0], 0)
+		if g and any((o[3] - a) ** 2 + (o[4] - b) ** 2 < g * g for a, b in seen[o[2]]): continue
+		seen[o[2]].append((o[3], o[4])); keep.append(o)
+	if RULES['every_kind']: keep += pins(w, K, keep, only)
+	return keep
+
+def pins(w, K, out, only):
+	"""One place for every kind that is still missing and has a biome on this map."""
+	have = {(o[0], o[1]) for o in out} | {(o[0], o[2]) for o in out}; B = w['c_biome']; ix = {n: i for i, n in enumerate(w['names'])}; add = []; rng = np.random.default_rng(abs(w['seed']) % 2 ** 62); H, W_ = B.shape; yy, xx = np.mgrid[:H, :W_]; margin = np.minimum(HX - np.abs(xx * CELL - HX), HZ - np.abs(yy * CELL - HZ)) >= RULES['border_margin']
+	for n, S in K['sets'].items():
+		if n in RULES['untouched'] or only and n not in only: continue
+		pts = [(o[3], o[4]) for o in out if o[0] == n]
+		for i, _ in S['mem']:
+			if (n, i) in have: continue
+			p = [ix[b] for b in K['pools'].get(i, ()) if b in ix]; m = np.isin(B, p) & margin
+			if n == 'settlements': m &= ~w['wild'] | np.isin(B, [ix['minecraft:mushroom_fields']])
+			if not m.any(): continue
+			I = np.argwhere(m); I = I[rng.integers(0, len(I), 60)]; q = I[:, ::-1] * CELL + CELL // 2 - (HX, HZ)
+			d = np.min([np.hypot(q[:, 0] - a, q[:, 1] - b) for a, b in pts], 0) if pts else np.zeros(len(q)); v = q[int(d.argmax())]; pts.append(tuple(v)); add.append((n, i, i, int(v[0]), int(v[1]), w['names'][B[(v[1] + HZ) // CELL, (v[0] + HX) // CELL]], True))
+	return add
+
+def _today(q): return [(o[0], o[2]) for o in place(q[0], q[1], False)]
+def flatten(W, K):
+	"""Chance factor per kind, so that a group keeps "thin" of its starts and the cut comes from its common kinds."""
+	with Pool(min(4, len(W))) as Q: c = Counter(v for l in Q.map(_today, [(w, K) for w in W]) for v in l)
+	out = {}; e = RULES['even_out']; K['today'] = Counter()
+	for (g, _), v in c.items(): K['today'][g] += v
+	for n, S in K['sets'].items():
+		m = {i: v for (g, i), v in c.items() if g == n}
+		if not m: continue
+		goal = sum(m.values()); med = np.median(list(m.values())); want = {i: v * (med / v) ** e for i, v in m.items()}; top = {i: m[i] / max(S['freq'].get(i, 1.), 1e-6) for i in m}; k = 1.
+		for _ in range(30): k *= goal / max(sum(min(k * want[i], top[i]) for i in m), 1e-6)      # nothing can be more common than its slots allow
+		for i in m: out[i] = float(min(k * want[i], top[i]) / m[i])
+	return out
+
+def _trial(q): return Counter(o[0] for o in place(q[0], q[1], True) if not o[6])
+def settle_thin(W, K, today):
+	"""The gap, depth and border rules remove starts too: adjusts the chance until a group really keeps its "thin" share."""
+	K['thin'] = dict(RULES['thin'])
+	for _ in range(3):
+		with Pool(min(4, len(W))) as Q: c = sum(Q.map(_trial, [(w, K) for w in W]), Counter())
+		K['thin'] = {n: v * float(np.clip(RULES['thin'][n] * today[n] / max(c[n], 1), .3, 3)) if today[n] else v for n, v in K['thin'].items()}
+
+# ── pictures ─────────────────────────────────────────────────────────────────
+RED, YELLOW, WHITE, BLACK, INK, GRAY = '#ff0000', '#ffee00', '#ffffff', '#000000', '#191919', '#666666'     # markers: none of them is a map color
+rgb = lambda c: [int(c[i:i + 2], 16) for i in (1, 3, 5)]
+WATER = '#3a80cd'                                # rivers and lakes, which the previews do not draw
+font = lambda k, b=False: ImageFont.truetype('/usr/share/fonts/truetype/dejavu/DejaVuSans%s.ttf' % ('-Bold' if b else ''), k)
+
+KINDS = {r['kind']: r for r in csv.DictReader(open(SEED / 'map_kinds.csv'))}       # colors and rules shared with the overworld previews: plan_continents.md 2.27
+KIND = {r['biome']: r['map_kind'] for r in csv.DictReader(open(SEED / 'biome_groups.csv'))}
+
+def paint(w):
+	"""Kind of every layer cell, as a number in KINDS."""
+	if 'paint' in w: return w['paint']
+	K = list(KINDS); ix = K.index; back = 255; low = [ix('forest'), ix('plains'), ix('cold')]; z = w['zone']; sea = w['sea']
+	a = np.array([back if KIND.get(n, 'land behind') == 'land behind' else ix(KIND[n]) for n in w['short']], np.uint8)[w['biome']]
+	m = np.isin(a, low); a[m & (z == 1)] = ix('cold'); a[m & (z == 0)] = ix('frozen')
+	a = np.where(sea, np.array([ix('cold_ocean')] * 2 + [ix('lukewarm_ocean')] * 2 + [ix('warm_ocean')], np.uint8)[np.minimum(z, 4)], a)
+	for _ in range(200):                             # shores and river biomes take the nearest land behind them
+		todo = (a == back) & ~sea
+		if not todo.any(): break
+		src = np.pad(np.where(sea, back, a), 1, constant_values=back); n = np.full(a.shape, back, np.uint8)
+		for q in (src[:-2, 1:-1], src[2:, 1:-1], src[1:-1, :-2], src[1:-1, 2:]): n = np.where(n == back, q, n)
+		if (n[todo] == back).all(): break
+		a = np.where(todo, n, a)
+	a[a == back] = ix('plains'); a[w['sky'] > 0] = ix('special'); w['paint'] = a.astype(np.uint8); return w['paint']
+
+def colored(w, bpp):                             # flat: one color per kind, no shading
+	a = fit(paint(w), bpp); c = np.array([rgb(v['color']) for v in KINDS.values()], np.uint8)[a]; c[fit(w['lake'].astype(np.uint8), bpp) > 0] = rgb(WATER); return c
+
+def rivers(d, w, bpp, width):
+	for i in np.unique(w['rivers'][:, 2]): d.line([((x + HX) / bpp, (z + HZ) / bpp) for z, x, _ in w['rivers'][w['rivers'][:, 2] == i]], fill=WATER, width=width)
+
+def shown(w): return {k for i, k in enumerate(KINDS) if (paint(w) == i).any()}
+
+def base(w, bpp):
+	im = Image.fromarray(colored(w, bpp)); rivers(ImageDraw.Draw(im), w, bpp, 1); return im, shown(w)
+
+def dots(im, L, bpp):                            # L: x, z, radius, color, shape
+	d = ImageDraw.Draw(im)
+	for x, z, r, c, s in sorted(L, key=lambda v: v[2]):
+		X, Y = (x + HX) / bpp, (z + HZ) / bpp
+		if r <= 1.5: d.rectangle((X - 1, Y - 1, X + 1, Y + 1), fill=c); continue
+		for q, f in ((r + 1.5, 'white' if c in (RED, BLACK) else 'black'), (r, c)):
+			if s == 'o': d.ellipse((X - q, Y - q, X + q, Y + q), fill=f)
+			elif s == 's': d.rectangle((X - q, Y - q, X + q, Y + q), fill=f)
+			else: d.polygon([(X, Y - q * 1.25), (X + q * 1.15, Y + q), (X - q * 1.15, Y + q)], fill=f)
+
+def family(o, K, name):
+	g, i = o[0], o[1]
+	if name == 'settlements':
+		return None if g != 'settlements' else (RED, 'o', 6, 'Fortified town') if i in K['big'] or 'town_' in i or 'fortified_' in i else (YELLOW, 'o', 3.6, 'Village')
+	if name == 'aquatic':
+		if g in ('boats', 'ocean_dungeons'): return RED, 't', 4, 'Ship, monument'
+		if g == 'ocean_ruins': return (YELLOW, 's', 1, 'Wreck') if 'wreck' in i else (WHITE, 'o', 1, 'Sunken ruin')
+	if name == 'land':
+		if g in ('ruins', 'surface_dungeons', 'desert_temples', 'jungle_temples', 'entrance_dungeons', 'witch_huts'): return (BLACK, 'o', 2 if g == 'ruins' else 3, 'Ruin, dungeon')
+		if g in ('pillager_settlements', 'vehicles'): return RED, 's', 3, 'Pillagers'
+		if g == 'remote': return YELLOW, 't', 2.4, 'Lone house, camp'
+
+def sheet(panels, title, sub, out, bpp):
+	"""panels: (heading, world, starts, family)."""
+	w0, h0, m, top = 2 * HX // bpp, 2 * HZ // bpp, 22, 150; im = Image.new('RGB', (max(len(panels) * (w0 + m) + m, 1300), top + h0 + 130), 'white'); D = ImageDraw.Draw(im); D.text((m, 12), title, font=font(27, True), fill=INK); D.text((m, 50), sub, font=font(16), fill=GRAY); K_ = set()
+	for k, (head, w, L, fam, K) in enumerate(panels):
+		X = m + k * (w0 + m); b, kinds = base(w, bpp); pts = []; cnt = Counter()
+		for o in L:
+			f = family(o, K, fam)
+			if f: pts.append((o[3], o[4], f[2], f[0], f[1])); cnt[(f[3], f[0], f[1])] += 1
+		dots(b, pts, bpp); im.paste(b, (X, top)); D.rectangle((X - 1, top - 1, X + w0, top + h0), outline='#9c9c9c'); D.text((X, 82), head, font=font(19, True), fill=INK); q = X; yy = 110; K_ |= kinds
+		for (n, c, s), v in sorted(cnt.items(), key=lambda t: t[0]):
+			t = f'{n} {v:,}'; wd = D.textlength(t, font=font(14)) + 28
+			if q + wd > X + w0 + m and q > X: q = X; yy += 19
+			D.ellipse((q, yy + 2, q + 12, yy + 14), fill=c, outline='#606060') if s == 'o' else D.rectangle((q, yy + 2, q + 12, yy + 14), fill=c, outline='#606060') if s == 's' else D.polygon([(q + 6, yy + 1), (q + 13, yy + 14), (q - 1, yy + 14)], fill=c, outline='#606060'); D.text((q + 17, yy), t, font=font(14), fill=INK); q += wd
+	q, y = m, top + h0 + 14
+	for a, c in [(v['label'], v['color']) for k, v in KINDS.items() if k in K_] + [('River, lake', WATER)]:
+		wd = D.textlength(a, font=font(15)) + 38
+		if q + wd > im.width - m: q = m; y += 27
+		D.rectangle((q, y, q + 19, y + 18), fill=c, outline='#9c9c9c'); D.text((q + 25, y), a, font=font(15), fill=INK); q += wd
+	im.quantize(255, dither=0).save(out, optimize=True); print(Path(out).relative_to(ROOT), im.size)
+
+# ── topographic map: one color per class, contour lines, outlines without fill ──
+LINES = ['#000000', '#ff0000', '#0000ff', '#ff00ff']            # outlines, in the order the names were given
+
+def fit(a, bpp):                                 # layer or region cells to picture size
+	return np.asarray(Image.fromarray(a).resize((2 * HX // bpp, 2 * HZ // bpp), Image.NEAREST if a.dtype == np.uint8 else Image.BOX if bpp >= FINE else Image.BILINEAR))
+
+def edge(m, k):                                  # the k outermost pixels inside m
+	i = m
+	for _ in range(k): e = np.pad(i, 1, constant_values=True); i = i & e[:-2, 1:-1] & e[2:, 1:-1] & e[1:-1, :-2] & e[1:-1, 2:]
+	return m & ~i
+
+def topo(w, bpp, outlines, step=20, peaks=8):
+	"""outlines: (mask, color). The line is colored with a white edge on its inner side, so the inside can be told."""
+	a = colored(w, bpp).astype(np.float32); h = fit(blur(w['y'], 1).astype(np.float32), bpp); sea = fit(w['sea'].astype(np.uint8), bpp) > 0; lake = fit(w['lake'].astype(np.uint8), bpp) > 0
+	v = np.floor((h - 63) / step); up = lambda q: (q != np.roll(q, 1, 0)) | (q != np.roll(q, 1, 1)); same = ~up(sea)
+	line = up(v) & same & ~lake; index = up(np.floor(v / 5)) & same & ~lake & ~sea; a[line] *= .72; a[index] *= .45; a[up(sea)] = 25
+	im = Image.fromarray(a.astype('uint8')); rivers(ImageDraw.Draw(im), w, bpp, 2 if bpp <= 24 else 1)
+	a = np.array(im); k = 3 if bpp <= 24 else 2
+	for m, color in outlines: q = fit(m.astype(np.uint8), bpp) > 0; a[edge(q, 2 * k - 1)] = 255; a[edge(q, k)] = rgb(color)
+	im = Image.fromarray(a); d = ImageDraw.Draw(im); top = np.where(w['c_land'], w['c_y'], 0).copy(); f = font(12)
+	for _ in range(peaks):                           # spot heights
+		i, j = np.unravel_index(int(top.argmax()), top.shape)
+		if top[i, j] < 120: break
+		x, y = (j + .5) * CELL / bpp, (i + .5) * CELL / bpp; g = 2500 // CELL; top[max(i - g, 0):i + g, max(j - g, 0):j + g] = 0
+		d.polygon([(x, y - 5), (x + 5, y + 4), (x - 5, y + 4)], fill='black', outline='white'); d.text((x + 7, y - 7), str(int(w['c_y'][i, j])), font=f, fill='black', stroke_width=2, stroke_fill='white')
+	return im, shown(w)
+
+def topo_sheet(panels, title, sub, out, bpp, legend):
+	"""panels: (heading, line below it, world, outlines); legend: (name, line color)."""
+	big = bpp <= 24; F = (26, 15, 18, 14) if big else (18, 12, 14, 12); w0, h0, m = 2 * HX // bpp, 2 * HZ // bpp, 20; wide = max(len(panels) * (w0 + m) + m, 900); lh = F[3] + 10
+	def rows(d, y, draw):
+		q = m
+		for n, c, line in [(n, c, True) for n, c in legend] + [(v['label'], v['color'], False) for n, v in KINDS.items() if n in have] + [('River, lake', WATER, False), ('Contour every 20 blocks, dark every 100; triangle = peak height', '#404040', None)]:
+			e = d.textlength(n, font=font(F[3])) + 44
+			if q + e > wide - m and q > m: q = m; y += lh
+			if draw:
+				if line: d.rectangle((q, y, q + 20, y + 14), fill='white', outline=c, width=3)
+				elif line is None: d.line((q, y + 5, q + 20, y + 5), fill='#a0a0a0'); d.line((q, y + 10, q + 20, y + 10), fill=c, width=2)
+				else: d.rectangle((q, y, q + 20, y + 14), fill=c, outline='#808080')
+				d.text((q + 26, y - 1), n, font=font(F[3]), fill=INK)
+			q += e
+		return y + lh
+	P = [topo(w, bpp, o) for _, _, w, o in panels]; have = set().union(*(k for _, k in P)); D = ImageDraw.Draw(Image.new('RGB', (9, 9))); y1 = 22 + F[0] + F[1] + 8; y2 = rows(D, y1, False) + 6; top = y2 + F[2] + F[1] + 14
+	im = Image.new('RGB', (wide, top + h0 + m), 'white'); D = ImageDraw.Draw(im); D.text((m, 8), title, font=font(F[0], True), fill=INK); D.text((m, 16 + F[0]), sub, font=font(F[1]), fill=GRAY); rows(D, y1, True)
+	for k, ((head, note, _, _), (p, _)) in enumerate(zip(panels, P)): x = m + k * (w0 + m); D.text((x, y2), head, font=font(F[2], True), fill=INK); D.text((x, y2 + F[2] + 5), note, font=font(F[1]), fill=GRAY); im.paste(p, (x, top)); D.rectangle((x - 1, top - 1, x + w0, top + h0), outline='#808080')
+	Path(out).parent.mkdir(exist_ok=True); im.quantize(255 if big else 64, dither=0).save(out, optimize=True); print(Path(out).relative_to(ROOT), im.size, f'{Path(out).stat().st_size // 1024} KB')
+
+def area_of(name, w, S):                         # the cells a name stands for
+	got = np.zeros(w['biome'].shape, bool)
+	for part in name.split('+'):
+		p = part.strip(); q = p.lower(); hit = {i for i in S if i == p or i.split(':')[1] == p}; f = {n for n, g in GROUPS_.items() if q in (g[0].lower(), '/'.join(g).lower())}; k = [i for i, (n, v) in enumerate(KINDS.items()) if q in (n, v['label'].lower())]
+		if not hit and k: got |= np.isin(paint(w), k); continue
+		b = {b.split(':')[1] for i in hit for b in S[i]} if hit else f or {n for n in w['short'] if n == p.split(':')[-1]}
+		if not b: sys.exit(f'{p}: no structure, group, map kind, family or biome of that name')
+		got |= np.array([n in b for n in w['short']])[w['biome']]
+	return got
+
+def outline(nos, names):
+	W = [terrain(n) for n in nos]
+	plain = lambda n: n.lstrip('!'); known = {n for w in W for n in w['short']} | {n for k, v in KINDS.items() for n in (k, v['label'].lower())} | {k.lower() for g in GROUPS_.values() for k in (g[0], '/'.join(g))}; S = {}
+	if any(p.strip().lower() not in known for n in names for p in plain(n).split('+')):   # only a structure or group needs the pack's files
+		K = pack(); S = {i: set(v) for i, v in K['pools'].items()}
+		for s in K['sets'].values():                  # a meta structure only replaces its anchors, so it stands where they can
+			for i in s['skip']: S[i] = S[i] & set().union(*(S[a] for a, l in s['conv'].items() if a not in s['skip'] and any(m[0] == i for m in l)))
+		for g, s in K['sets'].items(): S['group:' + g] = set().union(*(S.get(i, ()) for i, _ in s['mem']))
+	out = []
+	for w in W:
+		L, note = [], []
+		for n, c in zip(names, LINES):
+			m = area_of(plain(n), w, S); ground = ~w['sea']
+			if n[0] == '!': m = ground & ~m
+			L.append((blur(m.astype(float), 1) > .5, c)); note.append(f'{m.sum() * (FINE / 1000) ** 2:.0f} km²')
+		out.append((f"Seed {w['no']}", ', '.join(note), w, L))
+	label_ = [('Land outside ' + plain(n) if n[0] == '!' else n, c) for n, c in zip(names, LINES)]
+	topo_sheet(out, 'Outlines: ' + ', '.join(a for a, _ in label_), 'White edge = inner side of the line. By biome only: ground checks are not in it, patches under about 60 blocks are smoothed away.', SEED / 'on_request' / ('outline_' + '_'.join(''.join(k if k.isalnum() else '-' for k in n) for n in names)[:60] + '_' + '_'.join(map(str, nos)) + '.png'), 40, label_)
+
+def _both(q): w, K = q; return place(w, K, False), place(w, K, True)
+def load(nos):
+	with Pool(min(4, len(nos))) as Q: W = Q.map(world, nos)
+	K = pack(); M = [w for w in W if w['no'] in RULES['measured_on']] or W[:3]; key = hashlib.sha256(repr((json.dumps(RULES), [(n, sorted(s['p'].items(), key=str), s['mem'], sorted(s['conv'].items()), sorted(s['freq'].items())) for n, s in K['sets'].items()], sorted((i, sorted(v)) for i, v in K['pools'].items()))).encode() + b''.join(w['biome'].tobytes() + w['sea'].tobytes() for w in M) + Path(__file__).read_bytes()).hexdigest()[:16]
+	kept = Path(tempfile.gettempdir()) / f'structure_map_{key}.json'        # the slow part, made again when a rule, a layer or a pack file changes
+	if kept.exists(): K.update(json.loads(kept.read_text())); return W, K
+	K['flat'] = flatten(M, K); settle_thin(M, K, K['today']); kept.write_text(json.dumps({k: K[k] for k in ('flat', 'thin', 'today')})); return W, K
+
+def main():
+	cmd, args = sys.argv[1], sys.argv[2:]; t = time.time(); nos = [int(a) for a in args if a.isdigit()] if cmd != 'salts' else [int(args[0])]
+	if cmd == 'outline':
+		names = [a for a in args if not a.isdigit()]
+		if not nos or not 1 <= len(names) <= len(LINES): sys.exit(f'outline <seeds> <1 to {len(LINES)} names>')
+		outline(nos, names); print('%.1f s' % (time.time() - t)); return
+	if cmd == 'regions':
+		with Pool(min(4, len(nos))) as Q: W = Q.map(world, nos)
+		out = []
+		for w in W:
+			q = CELL ** 2 / 1e6; land = w['c_land'].sum(); C = w['centers']; wild, town = w['wild'].sum() / land * 100, (w['town'] > 0).sum() / land * 100
+			out.append((f"Seed {w['no']}", f'land {land * q:.0f} km², wilderness {wild:.0f} %, settled {town:.0f} % in {len(C)} regions', w, [(w['wild'], '#000000'), (w['town'] > 0, '#ff0000')])); print(f"seed {w['no']}: land {land * q:.0f} km2, wilderness {wild:.0f} %, settled {town:.0f} % in {len(C)} regions of {min(c[2] for c in C)} to {max(c[2] for c in C)} km2, per band north to south {[sum(c[3] == k for c in C) for k in range(5)]}")
+		topo_sheet(out, 'Wilderness and settled regions', '16,000 x 40,000 blocks each, north at the top. Outlines only, white edge = inner side. Wilderness is drawn first, settled regions take flat, low, open land near water. Nothing is placed yet.', SEED / f'structure_regions_{nos[0]}_{nos[-1]}.png', 20, [('Settled region', '#ff0000'), ('Wilderness, no settlements', '#000000')]); print('%.1f s' % (time.time() - t)); return
+	W, K = load(nos)
+	if cmd == 'salts':
+		tries = int(args[1]) if len(args) > 1 else 40; w = W[0]; RULES['every_kind'] = False
+		for g in ('settlements', 'remote', 'pillager_settlements'):
+			on = {i for i, _ in K['sets'][g]['mem'] if any(b in w['names'] and (w['biome'] == w['names'].index(b)).any() for b in K['pools'].get(i, ()))}; out = []
+			for k in range(tries): o = place(w, K, True, {g: K['sets'][g]['p']['salt'] + 7919 * k} if k else None, only=('settlements', g)); got = {v for q in o if q[0] == g for v in (q[1], q[2])}; out.append(len(on - got))
+			print(f"{g}: {len(on)} kinds possible; missing with today's grid {out[0]}, middle of {tries} grids {int(np.median(out))}, best {min(out)}, worst {max(out)}")
+		return
+	with Pool(min(4, len(W))) as Q: R = Q.map(_both, [(w, K) for w in W])
+	if cmd == 'compare':
+		for f in [a for a in args if not a.isdigit()] or ['aquatic', 'land']:
+			sheet([(f"Seed {w['no']}, {h}", w, l, f, K) for w, r in zip(W, R) for h, l in zip(('today', 'trial rules'), r)], {'settlements': 'Settlements', 'aquatic': 'At sea', 'land': 'On land, without settlements'}[f] + ": today's settings and the trial rules", '16,000 x 40,000 blocks each, north at the top. Overlaps, ground checks and real sizes are not in it.', SEED / f'structure_compare_{f}.png', 32)
+	for w, (a, b) in zip(W, R):
+		q = CELL ** 2 / 1e6; land = w['c_land'].sum(); print(f"seed {w['no']}: land {land * q:.0f} km2, wilderness {w['wild'].sum() / land * 100:.0f} %, settled {(w['town'] > 0).sum() / land * 100:.0f} % in {len(w['centers'])} regions of {min(c[2] for c in w['centers'])} to {max(c[2] for c in w['centers'])} km2; pins {sum(o[6] for o in b)}: " + ', '.join(o[1].split(':')[1] for o in b if o[6]))
+	if cmd == 'stats':
+		for n in K['sets']: print(f'{n:22s} today {np.mean([sum(o[0] == n for o in a) for a, _ in R]):8.0f}   trial {np.mean([sum(o[0] == n for o in b) for _, b in R]):8.0f}')
+	print('%.1f s' % (time.time() - t))
+
+if __name__ == '__main__': main()

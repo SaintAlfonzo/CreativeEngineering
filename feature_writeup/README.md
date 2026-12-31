@@ -257,6 +257,7 @@ Status is in each doc's header and in the TODO rows, not here.
 | Server world: seed preview, seed trial, pregeneration, Distant Horizons on the server (plan, 2026-12-30) | [plan_server_world.md](plan_server_world.md), [decisions](plan_server_world_decisions.md) | nothing built |
 | Seed preview tool (build plan with pictures, 2026-12-30) | [plan_seed_preview.md](plan_seed_preview.md), [decisions](plan_seed_preview_decisions.md) | nothing built |
 | Continents: size, distance, offset for the chosen seed (plan with previews, 2026-12-30) | [plan_continents.md](plan_continents.md), [decisions](plan_continents_decisions.md) | nothing built |
+| Structure placement: maps and tuning (plan with trial maps, 2026-12-31) | [plan_structure_placement.md](plan_structure_placement.md), [decisions](plan_structure_placement_decisions.md) | map tool built (`tools/structure_map.py`), nothing in the pack changed; settlements on hold |
 | Distant Horizons threads and generator plans, test plan (2026-12-27; pinned, high priority, 1.4.0) | [plan_dh_threads.md](plan_dh_threads.md) | [perf.md](perf.md) 21 |
 | Batch plan: pre-scratch fix pass (2026-11-02) | [plan_prescratch_fixes.md](old_plans_need_execute/plan_prescratch_fixes.md) | several |
 | Batch plan: fixes from the 2026-11-02/03 scratch runs | [plan_scratch_bugfix_1103.md](old_plans_need_execute/plan_scratch_bugfix_1103.md) | several |
