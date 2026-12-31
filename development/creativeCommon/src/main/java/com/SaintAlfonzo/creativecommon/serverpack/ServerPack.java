@@ -3,10 +3,13 @@ package com.SaintAlfonzo.creativecommon.serverpack;
 
 import java.io.IOException;
 import java.nio.file.Path;
+import java.util.function.Function;
 
 import com.mojang.brigadier.arguments.IntegerArgumentType;
 import com.mojang.brigadier.arguments.StringArgumentType;
+import com.mojang.brigadier.builder.ArgumentBuilder;
 import com.mojang.brigadier.builder.LiteralArgumentBuilder;
+import com.mojang.brigadier.context.CommandContext;
 import com.mojang.logging.LogUtils;
 
 import net.minecraft.ChatFormatting;
@@ -43,22 +46,25 @@ public final class ServerPack {
 	public static void onCommands(RegisterCommandsEvent event) {
 		if (event.getCommandSelection() != Commands.CommandSelection.DEDICATED) return;
 		var root = Commands.literal("serverpack").requires(s -> s.hasPermission(ADMIN));
-		for (String word : new String[] {"check", "cancel", "rollback", "status"}) root.then(plain(word, word));
-		for (String word : new String[] {"update", "restart", "stop"}) {
-			root.then(plain(word, word).then(plain("now", word + " now"))
-					.then(Commands.argument("minutes", IntegerArgumentType.integer(1, 24 * 60))
-							.executes(c -> ask(c.getSource(), word + " " + IntegerArgumentType.getInteger(c, "minutes")))));
-		}
+		for (String word : new String[] {"check", "cancel", "status"}) root.then(plain(word, word));
+		for (String word : new String[] {"update", "restart", "rollback", "stop"}) root.then(timed(Commands.literal(word), c -> word));
 		root.then(plain("logs", "logs").then(Commands.argument("name", StringArgumentType.word())
 				.executes(c -> ask(c.getSource(), "logs " + StringArgumentType.getString(c, "name")))));
 		root.then(Commands.literal("world").then(plain("list", "world list")).then(Commands.literal("restore")
-				.then(Commands.argument("name", StringArgumentType.word())
-						.executes(c -> ask(c.getSource(), "world restore " + StringArgumentType.getString(c, "name"))))));
+				.then(timed(Commands.argument("name", StringArgumentType.word()), c -> "world restore " + StringArgumentType.getString(c, "name")))));
 		event.getDispatcher().register(root);
 	}
 
 	private static LiteralArgumentBuilder<CommandSourceStack> plain(String word, String command) {
 		return Commands.literal(word).executes(c -> ask(c.getSource(), command));
+	}
+
+	/** The command alone (the launcher's own delay), with "now", or with a number of minutes. */
+	private static <T extends ArgumentBuilder<CommandSourceStack, T>> T timed(T node, Function<CommandContext<CommandSourceStack>, String> command) {
+		return node.executes(c -> ask(c.getSource(), command.apply(c)))
+				.then(Commands.literal("now").executes(c -> ask(c.getSource(), command.apply(c) + " now")))
+				.then(Commands.argument("minutes", IntegerArgumentType.integer(1, 24 * 60))
+						.executes(c -> ask(c.getSource(), command.apply(c) + " " + IntegerArgumentType.getInteger(c, "minutes"))));
 	}
 
 	private static int ask(CommandSourceStack source, String command) {

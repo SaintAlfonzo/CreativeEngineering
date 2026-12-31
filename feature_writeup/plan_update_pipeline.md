@@ -567,6 +567,10 @@ Send once PR #607 has passed in the pipeline.
 
 ## Running changes
 
+- 2026-12-31: `rollback` and `world restore <name>` take `now` or minutes like the other timed commands (owner: "all serverpack
+  options have time configs"). Launcher test 158/158; every form of the chat command checked against the real code without a game.
+- 2026-12-31: passed in the game: scheduled update at 00:00 (`v/test-5`), `/serverpack logs`, rollback of a version that cannot start
+  (`v/test-6`), `cancel`, early download in the last minute (`v/test-7`).
 - 2026-12-30: `v/test-4` joined: all 44 files as published, server and client scripts, config, sprint key, mods and resource packs
   changed; the early download worked during the server's check. Not covered: the 60-second line, a setting changed by the player.
 - 2026-12-30: `v/test-5` published: `/serverpack logs` and a new launcher (it takes over when `start.sh` is started again). Launcher

@@ -102,8 +102,9 @@ One site with a folder per version (R80), the newest 3 kept (R81):
 
 ### 3.4 Command and schedule
 
-`/serverpack` for the console and permission level 4: `check`, `update [now|minutes]`, `cancel`, `rollback`,
-`restart [minutes]`, `status`, `logs [name]`, `world list`, `world restore`. It writes a request file that the launcher reads; without the launcher it says so.
+`/serverpack` for the console and permission level 4: `check`, `update`, `rollback`, `restart`, `stop`,
+`world restore <name>`, `cancel`, `status`, `logs [name]`, `world list`. The first five after `check` take `now` or a number of
+minutes at the end; without one, `stop` is at once and the others wait for the longest warning time (10 minutes). It writes a request file that the launcher reads; without the launcher it says so.
 
 `logs` saves the logs of the last day in one zip in `updater/logs/`, with addresses, player names, ids and tokens masked
 (the files and masks of `tools/collect_amp_logs.py`). With the server stopped: `java -jar updater/launcher.jar --logs <name>`.
@@ -192,8 +193,8 @@ with the game's start command after it. Everything of its own is in `updater/`:
 | `launcher-next.jar` | A newer launcher; the start script swaps it in |
 | `launcher.log` | What it did |
 
-- Console: `serverpack check`, `update [now|minutes]`, `cancel`, `rollback`, `restart [now|minutes]`, `stop`, `status`,
-  `world list`, `world restore <name>`.
+- Console: `serverpack check`, `update [now|minutes]`, `cancel`, `rollback [now|minutes]`, `restart [now|minutes]`,
+  `stop [now|minutes]`, `status`, `logs [name]`, `world list`, `world restore <name> [now|minutes]`.
 - Exit codes: 0 stopped by a command, 3 gave up, 1 could not start.
 - A file an admin edited (`config/`, `defaultconfigs/`, the world's `serverconfig/`) is replaced only when the pack
   changed it.

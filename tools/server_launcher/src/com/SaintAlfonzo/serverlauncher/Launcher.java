@@ -42,8 +42,8 @@ public final class Launcher {
 	private static final DateTimeFormatter TIME = DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss");
 	private static final int GAVE_UP = 3;
 	private static final String JAVA_OPTIONS = "user_jvm_args.txt";
-	private static final String HELP = "serverpack check | update [now|<minutes>] | cancel | rollback | restart [now|<minutes>] | stop | status | logs [name] | "
-			+ "world list | world restore <name>";
+	private static final String HELP = "serverpack check | update [now|<minutes>] | cancel | rollback [now|<minutes>] | restart [now|<minutes>] | stop [now|<minutes>] | status | logs [name] | "
+			+ "world list | world restore <name> [now|<minutes>]";
 	private static Path logFile;
 
 	private enum Kind {
@@ -548,11 +548,11 @@ public final class Launcher {
 
 	private void world(String[] w) throws IOException {
 		List<Path> aside = installer.list(installer.setAside());
-		if (w.length == 3 && w[1].equals("restore")) {
+		if ((w.length == 3 || w.length == 4) && w[1].equals("restore")) {
 			Path from = aside.stream().filter(p -> p.getFileName().toString().equals(w[2])).findFirst().orElse(null);
 			if (from == null) throw new IllegalArgumentException("no such world; see: serverpack world list");
 			installer.info(from);
-			Job j = new Job(Kind.WORLD, lead(), settings.warnings());
+			Job j = new Job(Kind.WORLD, w.length == 3 ? lead() : delay(w[3]), settings.warnings());
 			j.from = from;
 			plan(j);
 			tell("restoring " + w[2] + "; the present world goes into a backup");
