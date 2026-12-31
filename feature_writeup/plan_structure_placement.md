@@ -127,21 +127,23 @@ Mean of 60 rolls inside the border of 16,000 x 40,000; land is 43 to 47 %.
 1. **The sea is the most crowded place.** Sea ruins and wrecks alone are 40 for every settlement.
 2. **There is no wilderness.** The next settlement is about 610 to 630 blocks away (median), and 0 to 2 % of the land is more than 1,500 blocks from one.
    Every climate band has about the same density, 9 to 15 per 10 km².
-3. **The world is finite, so rare kinds can be missing.** Ten surface members average below one per world:
+3. **The world is finite, so rare kinds can be missing.** Counted again with the settings after STP-55 to STP-70 on eleven worlds (34 to 36, 39, 45, 47 to 49 and three
+   random seeds: 928990717423884246, 2684286551336394920, 57193613370739455), 30 random grids each. Land kinds outside ruins and dungeons: 192. Eight average below one per world:
 
-   | Member | Mean per world | Worlds without it |
-   |---|---:|---:|
-   | T&T snowy beach outpost | 0.07 | 93 % |
-   | Farmer's aquaculture house (beach) | 0.18 | 83 % |
-   | Cherry pillager tower | 0.28 | 73 % |
-   | Mushroom fields village | 0.35 | 68 % |
-   | Mushroom fields outpost | 0.47 | 57 % |
-   | Fisher campsite | 0.78 | 43 % |
-   | Flower house | 0.83 | 47 % |
-   | Desert pillager tower | 0.90 | 43 % |
-   | Flower forest village | 0.98 | 37 % |
-   | Forest house (Simply Houses) | 0.98 | 35 % |
+   | Member | Mean per world | Worlds without it | Cause |
+   |---|---:|---:|---|
+   | T&T snowy beach outpost | 0.11 | 89 % | 2.7 km² of snowy beach |
+   | Meteor shower | 0.12 | 89 % | rare version of a meteorite |
+   | Farmer's aquaculture house (beach) | 0.16 | 85 % | frequency 0.03 |
+   | Cherry pillager tower | 0.40 | 66 % | 3.1 km² of sakura land |
+   | Desert pillager tower | 0.45 | 63 % | weight 3 |
+   | Mushroom fields village | 0.46 | 62 % | 3.0 km², frequency 0.16 |
+   | Fisher campsite | 0.64 | 54 % | beaches only, weight 15 |
+   | Flower forest village | 0.75 | 50 % | 12.9 km², frequency 0.42 |
+   | Forest house (Simply Houses) | 1.02 | 40 % | frequency 0.12; the fort, chapel and stonemason the same |
 
+   With its own grid every world lacks 8 to 15 kinds, seeds 34, 35 and 36 lack 9, 8 and 8. Only the End pillager tower never appears, as meant: it belongs to the End.
+   No kind at sea, among ruins or among surface dungeons is below 6 per world. Not counted: Nether, End, underground, and starts canceled by terrain or overlaps.
 
 **Structures that cannot generate** (state before STP-55 to STP-70; the Iberian, Nilotic and rustic villages, their outposts and the moss house have biomes since then):
 
@@ -155,11 +157,12 @@ Mean of 60 rolls inside the border of 16,000 x 40,000; land is 43 to 47 %.
 | Farmer's Structures Aether and Undergarden houses | Only in dimensions the pack does not have; also turned off |
 | Seven ruined portals, Unwrecked Ships' Nether ship | Turned off by the pack |
 | Vanilla stronghold and fortress, Better Dungeons' small Nether dungeon | Stopped in code by the mods that replace them |
-| Vanilla shipwreck and beached shipwreck, Farmer's carp house, Terralith's underground cabin, Nullscape's phantom nest, Eugene's castle | In no structure set, so nothing ever rolls for them |
+| Vanilla shipwreck and beached shipwreck, Farmer's carp house, Terralith's underground cabin, Nullscape's phantom nest | In no structure set, so nothing ever rolls for them |
 
 Beautify's five botanist houses were on this list because the mod ships their biome tags empty; they have biomes since STP-48.
 
 Not dead: waystone ruins and meteor shower (the first reader missed a tag). The map cannot judge Farmer's sushi house (needs a river, which the map has only as a line) and cave structures.
+Eugene's castle is not dead either: `eugene:castle` was split into the red roof castle (settlement), the undead castle (surface dungeon) and the ruined drum tower (ruin).
 
 ### 1.2 Seeds
 
