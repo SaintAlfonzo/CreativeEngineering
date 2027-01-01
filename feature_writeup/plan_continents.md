@@ -1102,6 +1102,7 @@ islands, biomes) see the same coasts:
    found in it, and there the number is lowered smoothly to shallow sea. The result per region is kept in memory.
 3. The islands (2.5) are worked out in the same regions, after the links. The swell may raise the sea floor and sink small islands, but never lowers
    open sea: a trial that did had 1 to 6 % of the map in the range of the rare islands and far more deep sea (CNT-11).
+4. The ground is raised by 4.3 blocks (RIV-115, [plan_rivers.md](plan_rivers.md) section 8): the game builds it that much lower than all maps of this plan show it. The step goes into the height (`offset`), not into the land number.
 
 - Each region must come out the same, whichever chunk asks first. Test: the same area generated in two orders.
 - The cost is not known yet; it is measured before anything else, chunk generation with and without.

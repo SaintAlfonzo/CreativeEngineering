@@ -97,8 +97,8 @@ def main():
 	for w in worlds:
 		shutil.copy2(w, to)
 	save = os.path.join(game, "saves", "CreativePreview")
-	if os.path.isdir(a.save) and not os.path.exists(save):
-		shutil.copytree(a.save, save, ignore=shutil.ignore_patterns("session.lock", "playerdata"))
+	if os.path.isdir(a.save) and not os.path.exists(os.path.join(save, "level.dat")):
+		shutil.copytree(a.save, save, ignore=shutil.ignore_patterns("session.lock", "playerdata"), dirs_exist_ok=True)
 		p = os.path.join(save, "level.dat")
 		d = gzip.open(p).read()
 		key = b"\x01\x00\x0dallowCommands"
@@ -107,7 +107,8 @@ def main():
 		i = d.index(key) + len(key)
 		with gzip.open(p, "wb") as f:
 			f.write(d[:i] + b"\x01" + d[i + 1:])
-	print(f"{len(jars)} mods, {len(worlds)} world files, save {'there' if os.path.exists(save) else 'missing'}")
+	there = os.path.exists(os.path.join(save, "level.dat"))
+	print(f"{len(jars)} mods, {len(worlds)} world files, save {'there' if there else 'missing'}")
 
 
 if __name__ == "__main__":
