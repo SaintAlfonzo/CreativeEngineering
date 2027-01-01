@@ -9,7 +9,7 @@ Q = W.CELL
 KN = dict(smooth=8, carve=10, cut=24, south=.85, north=1.2, to_sea=900,           # above sea level: blocks forward per block down that still flow smoothly, deepest cut made to get there (steeper than that is a waterfall), deepest cut of a route, price by direction, extra price of the coast as an end
 	ridge=3., free=230, side=5., highland=14., low=25., roof=78, wander=1.1, pull=.55,          # underground: price near the range line, blocks to each side that cost no more, added at 350 blocks from it, in highland, under ground below 95; least ground above; strength of the meanders, of water at sea level nearby
 		other=2.2, other_p=.3, high=.6,                                  # links that touch no lake or river at sea level: price, chance; least share of a link under mountain or highland
-	alone=800, split=2600, split_apart=600, tries=90, loop=1200)                     # least length of an underground river that touches no other, length (blocks) at which a split off becomes rare, distance between two, starts tried, how close another part of the network must be for a loop
+	alone=434, split=2600, split_apart=600, tries=90, loop=1200)                     # least length of an underground river that touches no other, length (blocks) at which a split off becomes rare, distance between two, starts tried, how close another part of the network must be for a loop
 
 def lakes(w, roll):                              # basins of the ground itself below sea level; the placed lakes get a grown shape
 	rng = np.random.default_rng([w.no, roll, 11]); low = (w.y < 62.5) & ~w.sea; L, n = label(low); c = np.bincount(L.ravel(), minlength=n + 1); real = np.isin(L, np.flatnonzero(c >= 12)) & low
@@ -87,8 +87,8 @@ def underground(w, roll, g, sea, mass, only, rivers, lake, mount):   # rivers at
 		p = dijkstra(ridge, [s], stop, 1000, 12000)
 		if not p: continue
 		last = next((f for t, f in tips if t == p[-1]), []); ride.append((np.mean([D[v] for v in p]), max(D[v] for v in p), np.mean([g[v] >= S.TUNNEL for v in p]), np.median([g[v] for v in p]))); add(foot[::-1][:-1] + p + last[1:], 'range'); used += [s, p[-1]]
-	high = -np.minimum.reduce([np.roll(np.roll(-g, a, 0), b, 1) for a in range(-6, 7, 2) for b in range(-6, 7, 2)]); rim = [(-1, tuple(v)) for v in np.argwhere(lake & land & (away(~lake, 2) <= 1.5) & (high >= S.TUNNEL + 10)).tolist()][::3]; size = -1
-	for t in range(KN['tries']):                                             # split offs, the shorter the likelier; the first half of the tries looks only for lakes and rivers
+	high = -np.minimum.reduce([np.roll(np.roll(-g, a, 0), b, 1) for a in range(-6, 7, 2) for b in range(-6, 7, 2)]); rim = [(-1, tuple(v)) for v in np.argwhere(lake & land & (away(~lake, 2) <= 1.5) & (high >= S.TUNNEL + 10)).tolist()][::3]; size = -1; tries = round(KN['tries'] * max(1, land.sum() * C * C / 2e7))
+	for t in range(tries):                                             # split offs, the shorter the likelier; the first half of the tries looks only for lakes and rivers
 		if size != len(net): size = len(net); pool = rim + [(k, v) for k, (p, c, down) in enumerate(net) for v in c if land[v] and (under[v] or high[v] >= S.TUNNEL)]
 		if not pool: break
 		k, s = pool[rng.integers(len(pool))]
@@ -105,7 +105,7 @@ def underground(w, roll, g, sea, mass, only, rivers, lake, mount):   # rivers at
 		i, j = s; m = np.full_like(price, 1e9); b = (slice(max(i - 65, 0), i + 66), slice(max(j - 65, 0), j + 66)); m[b] = far[b]; p = dijkstra(m, [s], stop, 320, 2600)
 		if not p: continue
 		n = sum(math.hypot(a[0] - b[0], a[1] - b[1]) for a, b in zip(p, p[1:])) * C; roofed = np.mean([g[v] >= S.TUNNEL for v in p]); e = p[-1]; kind = 'lake or river' if lake[e] or surface[e] or (top and under[e]) else 'coast' if coast(e) else 'underground'
-		if roofed < KN['high'] or rng.random() > np.clip(1.15 - n / KN['split'], .08, .95) or any(math.hypot(p[-1][0] - a, p[-1][1] - b) * C < 400 for a, b in used) or (kind != 'lake or river' and (t < KN['tries'] / 2 or 2 * sum(k != 'range' and k != 'lake or river' for _, k in out) >= sum(k != 'range' for _, k in out) or rng.random() > KN['other_p'])): continue
+		if roofed < KN['high'] or rng.random() > np.clip(1.15 - n / KN['split'], .08, .95) or any(math.hypot(p[-1][0] - a, p[-1][1] - b) * C < 400 for a, b in used) or (kind != 'lake or river' and (t < tries / 2 or 2 * sum(k != 'range' and k != 'lake or river' for _, k in out) >= sum(k != 'range' for _, k in out) or rng.random() > KN['other_p'])): continue
 		add(p, kind); used += [s, p[-1]]
 	return out, ride
 
@@ -129,11 +129,11 @@ def walk(m, s):                                  # the farthest cell inside a ma
 			if 0 <= e[0] < m.shape[0] and 0 <= e[1] < m.shape[1] and m[e] and d + t < D.get(e, 1e18): D[e] = d + t; heapq.heappush(q, (d + t, e))
 	return last, D[last] * C
 
-def still_rivers(w, roll, g, sea, mass, only, U, rivers, lake, mount):      # one height from end to end on flat ground of a highland biome, both ends fed by a tunnel that climbs at 45 degrees
+def still_rivers(w, roll, g, sea, mass, only, U, mount):      # one height from end to end on flat ground of a highland biome, both ends drain at 45 degrees into underground rivers that are there already; to be fed by flowing rivers later (RIV-56)
 	rng = np.random.default_rng([w.no, roll, 41]); land = np.isin(mass, list(only)); b = np.isin(w.biome, [k for k, n in enumerate(w.short) if str(n) in HIGHLAND]); b = b.reshape(g.shape[0], 2, g.shape[1], 2).mean((1, 3)) >= .5; pad = np.pad(g, 1, 'edge')
 	near = [pad[1 + i:pad.shape[0] - 1 + i, 1 + j:pad.shape[1] - 1 + j] for i in (-1, 0, 1) for j in (-1, 0, 1)]; flat = np.maximum.reduce(near) - np.minimum.reduce(near) <= UP['flat']; ok = b & flat & land & ~mount; L, n = label(b & land); size = np.bincount(L.ravel(), minlength=n + 1); noise = np.exp(.9 * field(rng, g.shape, 5)); out = []
-	water = lake.copy(); shore = away(sea, 2); price = np.where(g >= S.TUNNEL, np.where(mount, KN['ridge'], KN['highland']), np.where(land, 60., 1e9)) * np.exp(.5 * field(rng, g.shape, 5))
-	for p in [p for p, _ in U] + [e[0] for e in rivers]:
+	water = np.zeros_like(sea); price = np.where(g >= S.TUNNEL, np.where(mount, KN['ridge'], KN['highland']), np.where(land, 60., 1e9)) * np.exp(.5 * field(rng, g.shape, 5))
+	for p, _ in U:
 		for v in cells(p): water[v] = True
 	for k in np.flatnonzero(size >= 40)[1:]:
 		m = (L == k) & ok
@@ -152,7 +152,7 @@ def still_rivers(w, roll, g, sea, mass, only, U, rivers, lake, mount):      # on
 			if not q: continue
 			H = math.floor(min(g[v] for v in q)) - 1; climbs = []; used = []
 			for end in (q[0], q[-1]):
-				tail = dijkstra(price, [end], lambda c, n: (1, 0) if water[c] and not any(math.hypot(c[0] - u[0], c[1] - u[1]) * C < UP['apart'] for u in used) else (KN['other'], 0) if shore[c] <= 1.01 else None, H - 62, UP['reach'])
+				tail = dijkstra(price, [end], lambda c, n: (1, 0) if water[c] and not any(math.hypot(c[0] - u[0], c[1] - u[1]) * C < UP['apart'] for u in used) else None, H - 62, UP['reach'])
 				if tail: used.append(tail[-1]); climbs.append(smooth(tail, 5))
 			if len(climbs) < 2: continue
 			parts = []
@@ -228,7 +228,9 @@ def trial(w, box, per, roll, static=False):                    # everything in o
 		(at_sea if (open_ & m).any() or lv < 66 else still).append((lv, m))
 	for lv, c in high:
 		if len(c) * Q * Q >= math.pi * 3600: m = np.zeros_like(w.sea); m[tuple(np.asarray(c).T)] = True; still.append((lv, m))
-	U, ride = underground(w, roll, g, sea, mass, only, R, low, mount); U = joined(U); E = still_rivers(w, roll, g, sea, mass, only, U, R, low, mount); U += [(c, 'to a climb') for _, _, q in E for c, _ in q if len(c) > 1]; climbs = [k for _, _, q in E for _, k in q]; A = [] if static else above(w, roll, g, sea, only, mass, R, two(real | (sum((m for _, m in at_sea), np.zeros_like(real)) > 0)) >= .5, [(lv, two(m) >= .5) for lv, m in still])
+	U = []; ride = []; at = lambda p: int(mass[tuple(np.clip(np.floor((p[len(p) // 2] + (W.HZ, W.HX)) / C).astype(int), 0, np.array(mass.shape) - 1))])
+	for k in sorted(only): a, b = underground(w, roll, g, sea, mass, {k}, [e for e in R if at(e[0]) == k], low, mount); U += a; ride += b       # one landmass at a time: the same rivers whatever the map shows
+	U = joined(U); E = [] if static else still_rivers(w, roll, g, sea, mass, only, U, mount); U += [(c, 'to a climb') for _, _, q in E for c, _ in q if len(c) > 1]; climbs = [k for _, _, q in E for _, k in q]; A = [] if static else above(w, roll, g, sea, only, mass, R, two(real | (sum((m for _, m in at_sea), np.zeros_like(real)) > 0)) >= .5, [(lv, two(m) >= .5) for lv, m in still])
 	if static: still = []; ponds = []
 	h, wd = y.shape; view = tuple(slice(max(int(a) - 2, 0), int(a + n * s / Q) + 3) for a, n in (((z0 + W.HZ) / Q, h), ((x0 + W.HX) / Q, wd))); fine = W.Frame((x0, z0, x0 + wd * s, z0 + h * s), s); wob = field(np.random.default_rng([w.no, 5]), (h, wd), 9) * .14 + field(np.random.default_rng([w.no, 6]), (h, wd), 4) * .07; big_ = lambda m: (lambda v: (v > .12) & (v + np.clip(wob, -.33, .33) > .5))(fine.fit(W.blur(m, 1))); hill = np.clip((W.blur(y, 6) - 84) / 12, 0, 1); slope = .25 + .25 * hill; sea_f = fine.fit(w.sea) > .5
 	natural = (y < 62.5) & ~(fine.fit(W.blur(w.sea, 1)) > .02); L, n = label(natural); c = np.bincount(L.ravel(), minlength=n + 1); natural &= c[L] * s * s >= 2500

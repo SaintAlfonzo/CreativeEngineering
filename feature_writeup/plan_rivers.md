@@ -63,6 +63,12 @@ Row: `biomes #35`. Open decisions: [plan_rivers_decisions.md](plan_rivers_decisi
 | RIV-52 | "i like the underground rolls of a and b. the only issue i see in these is the small underground river on roll b, branches can be short but individual underground rivers must be much longer" | Section 6.0: rolls 1 and 2 of seed 34 are the reference; an underground river that touches no other is at least 800 blocks long | 2026-12-31 | chat 2026-12-31 |
 | RIV-53 | "dont include the mountain lakes or ponds, or the flowing rivers until the static water is finished" | Maps show still water only (`--static`); confirms the reading of RIV-50 | 2026-12-31 | chat 2026-12-31 |
 | RIV-54 | "climbing rivers should only climb in highland biomes, up to flat rivers on tall flat ground" | Section 6.0. Replaces the climb to a sea level river in RIV-49 and answers RIV-D10: the tunnels stay at sea level | 2026-12-31 | chat 2026-12-31 |
+| RIV-55 | "dont include waterfalls and elevated rivers in the previews" | Maps show water at sea level only: sea, lakes, rivers, underground rivers (`--static`) | 2026-12-31 | chat 2026-12-31 |
+| RIV-56 | "in the future, these elevated rivers will only come from flowing rivers at height that level out when they path through flatt land, and these flowing rivers will come from elevated lakes" | Section 7: lake above sea level -> flowing river -> still river on flat ground. No still river starts from a tunnel | 2026-12-31 | chat 2026-12-31 |
+| RIV-57 | "the 'climbing' rivers just refers to the tunnel path; the water flows downward at a 45 degree angle, with current flowing downward and toward the downward tunnels as well" | Section 7: a tunnel drains a still river down into an underground river | 2026-12-31 | chat 2026-12-31 |
+| RIV-58 | "the underground river part itself must be at least half the length of the southwestern most under river to spawn, and elevated still rivers can only attatch to already existing under rivvers" | Section 6.0: that river is 868 blocks long, so at least 434; replaces the 800 of RIV-52. Branches may still be short | 2026-12-31 | chat 2026-12-31 |
+| RIV-59 | "mark a note to investigate very slow wavelike currents in the ocean for anything not in motion toward spawn" | `biomes #42`. Read as: what does not move by itself drifts toward spawn | 2026-12-31 | chat 2026-12-31 |
+| RIV-60 | "give me a rough group of 10x10k seeds (6 seeds) to preview this generation with" | Section 6.0, seeds 34 to 36 and 47 to 49 | 2026-12-31 | chat 2026-12-31 |
 
 ## 1. The evaluation area
 
@@ -151,12 +157,14 @@ Water never runs uphill: every arm that leaves a river has to end at the same he
 
 ## 6. Trial: sea level rivers, high lakes and ponds
 
-### 6.0 Seed 34: lakes, underground rivers, rivers above sea level (RIV-40 to RIV-54)
+### 6.0 Seed 34: lakes, underground rivers, rivers above sea level (RIV-40 to RIV-60)
 
-![Still water, three rolls](seed_preview/topo_34_still.png)
+![Six seeds, 10,000 x 10,000 each](seed_preview/topo_six_seeds.png)
 
-Still rivers on tall flat ground, around x 900, z -9,400: [topo_34_highland.png](seed_preview/topo_34_highland.png). Set aside until the still water is finished (RIV-53), drawn before RIV-52:
-[topo_34_water.png](seed_preview/topo_34_water.png) with lakes and rivers above sea level, and the cliff with a waterfall of 73 blocks around x -3,290, z 2,210, [topo_34_cliff.png](seed_preview/topo_34_cliff.png).
+Seed 34 up close, three rolls: [topo_34_still.png](seed_preview/topo_34_still.png). Set aside until the water at sea level is finished (RIV-53, RIV-55), older rules: [topo_34_water.png](seed_preview/topo_34_water.png) with
+lakes and rivers above sea level, and the cliff with a waterfall of 73 blocks around x -3,290, z 2,210, [topo_34_cliff.png](seed_preview/topo_34_cliff.png).
+Six seeds: one roll each, height lines every 12 blocks, one point per 10 blocks, each section placed where the temperate band is largest (seed 34: around the known area). Seeds 47 to 49 use the worlds of the structure maps.
+
 Script: `continents_src/water_net.py`, prices in its `KN`.
 
 - **Lakes.** Where the pack's own ground already goes below sea level inland, the lake is that basin with its real shore: the large lake in the south, about 1,060 blocks wide and down to about y 1. The cap of 600
@@ -165,12 +173,12 @@ Script: `continents_src/water_net.py`, prices in its `KN`.
 - **Underground rivers** start where a range line comes within 240 blocks of the sea and follow the range. Up to 230 blocks to each side of the line cost the same, so they meander there, pulled toward sea level
   lakes and rivers nearby. They stay under ground of y 95 or higher (96 to 100 % of their length in the three rolls); mean distance from the line 90 to 195 blocks, largest 330. A river may end in a lake on the way.
 - **Links** leave underground rivers, sea level rivers and lakes near high ground. The first half of the tries looks only for lakes and rivers at sea level; links to the coast or between two tunnels are allowed up to
-  the same number. At least 60 % of a link lies under ground of y 95 or higher. The shorter, the likelier; at least 600 blocks between two links. Three rolls: 2, 2 and 0 links; 5.9 to 8.3 km underground in all.
-  In each roll the range itself also opens into the large lake. An underground river that touches no other and is shorter than 800 blocks is dropped; branches may be short.
-- **Still rivers above sea level** lie in highland biomes (temperate, forested, alpine and arid highlands, windswept and cloud forest, birch taiga, shield, yellowstone, haze mountain), outside the ranges, on ground that
-  differs by at most 28 blocks within 120. One height from end to end, at least 400 blocks along the planning grid (330 and more as drawn), cut up to about 17 deep. Each end is fed by a tunnel at sea level, from
-  an underground river, a river or lake at sea level or the coast, that climbs the last stretch straight at 45 degrees with at least 5 blocks of ground above it. The area holds one of 370 blocks at y 134 or 135,
-  because its highland is hilly; the large land in the north 12 or 13 per roll, 330 to 1,570 blocks long, at y 104 to 141.
+  the same number. At least 60 % of a link lies under ground of y 95 or higher. The shorter, the likelier; at least 600 blocks between two links. Three rolls: 2, 2 and 0 links; 5.7 to 8.3 km underground in all.
+  In each roll the range itself also opens into the large lake. An underground river that touches no other and is shorter than 434 blocks is dropped; branches may be short.
+  Rivers are worked out per landmass, more tries on more than 20 km², so they are the same whatever section a map shows.
+- **Still rivers above sea level** (not drawn now; the trial still starts them from tunnels, to be replaced by RIV-56): in highland biomes, outside the ranges, where the ground differs by at most 28 blocks within 120; one
+  height from end to end, cut up to about 17 deep. Both ends drain into underground rivers that are there already (RIV-58), straight down at 45 degrees. Room for them on seed 34: one of 370 blocks in the area, whose
+  highland is hilly; 12 or 13 on the large land in the north, 330 to 1,570 blocks long, y 104 to 141 (counted before RIV-58).
 - **Rivers above sea level:** one leaves every lake above sea level. It never rises, cuts at most 24 deep, and prefers south. On all of seed 34 about 50 per roll: 20 reach water at sea level, 18 the sea, 13
   another river or lake. 11 or 12 of those 18 or 19 reach the coast at y 73 or higher and fall; the highest starts at about y 138.
 - **Waterfalls:** a flowing river goes down at most 1 block in 8, as plain water does. Where the ground is steeper, the bed is cut up to 10 blocks deep to keep that slope; what is still steeper, and at least 3 blocks high,
@@ -236,7 +244,9 @@ Mod id `creativestreams`. Each part is built on its own and has its own switch: 
 - **Holding water in:** a bank one block above the water near every drop, a raised bank on the downhill side of a slope, new sources only where water is closed in on all four sides, a pool under each fall.
 - **Waterfalls** are steep stretches of the same flowing water, step over step like a very steep stream, wherever a flowing river cannot go down smoothly (RIV-45). Later: sheer and overhanging falls (`biomes #40`).
 - **Underground rivers, later** (after elevated static rivers, `biomes #41`): into a higher lake, level if possible, otherwise turning up near the end into its bed with the end of the tunnel flooded.
-- **Climbing tunnels:** in highland biomes a tunnel climbs straight at 45 degrees up to a still river on tall flat ground (RIV-54).
+- **Still rivers above sea level** begin where a flowing river from a higher lake reaches tall flat ground and levels out (RIV-56).
+- **Downward tunnels:** in highland biomes such a still river may drain into an underground river that is there already, straight down at 45 degrees (RIV-54, RIV-58). The water flows down, and the current of the still
+  river runs toward the tunnel (RIV-57).
 
 - **In survival** nobody can place river or stream water: picking it up gives plain water. **In creative** two tools, the river builder and the stream builder, change a body of water when they attack it: a stick
   recolored blue and one recolored green, with the enchantment glint. Texture: the vanilla stick through `palette_swap.py`; the owner picks the palettes. Exact effect: RIV-D9.
@@ -273,3 +283,4 @@ Mod id `creativestreams`. Each part is built on its own and has its own switch: 
 - 2026-12-31: RIV-40 to RIV-44: lakes with real basins, underground rivers along the ranges with links, rivers above sea level with falls at cliffs, on seed 34 (section 6.0).
 - 2026-12-31: RIV-45 to RIV-51: waterfalls wherever a river cannot go down smoothly, meandering underground rivers that mostly link lakes and rivers, map of sea level water only; RIV-D10 opened.
 - 2026-12-31: RIV-52 to RIV-54: short separate underground rivers dropped, still rivers on tall flat ground with climbing tunnels, maps with still water only; RIV-D10 answered.
+- 2026-12-31: RIV-55 to RIV-60: maps without elevated rivers, six seeds of 10,000 x 10,000, least length 434, rivers per landmass; tunnels drain still rivers downward; ocean currents noted.
