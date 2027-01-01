@@ -477,6 +477,8 @@ They only name the mod's templates and never copy them, and load only while Reva
 - 58 % of the pillager ships lie in the northern and southern sixth of the world, which hold 36 % of the sea. 51 % of the villager ships lie in the middle third from east to west, with 27 % of the sea.
 - **New groups for villagers** (agent proposal, unconfirmed): merchant convoy, 2 or 3 villager ships with up to 2 rafts (two in five starts); floating market, the Towns & Towers ship village with 1 or 2 ships and 2 to 4 rafts.
 - The ship village may only stand in deep ocean biomes today. Villager ships now keep to shallow water, so seed 35 gets just 2 of them.
+- The [ship village](renders/structures/village_ocean.png) is 10 boats on 78 x 74 blocks and reaches 2 blocks under the surface block; [the whole market](renders/structures/floating_market_mock.png), put together for the picture. Its start pool is empty two times out of three, so only one start in three would build until that is changed. The maps do not count this.
+- The ships by kind of coast (STP-42, section 5.5) are not in the trial yet; pillager or villager ships are picked by sea biome only.
 
 **Wrecks** (STP-71, STP-72, STP-83, STP-84)
 
