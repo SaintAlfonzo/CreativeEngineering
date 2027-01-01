@@ -29,7 +29,9 @@ JEIEvents.hideItems(e => {
 // ============================================================
 // Book of Tips (tooltips #29): its book.json makes no book item of its own, so Creative Compat without the pack's pages
 // lists no empty book
+// Dragon egg: no creative tab in 1.19.2, so JEI leaves it out (jei-coverage #34; owner, 2026-11-22: list every obtainable item)
 JEIEvents.addItems(e => {
+	e.add(global.item.dragon_egg);
 	if (Platform.isLoaded('patchouli')) e.add(Item.of(global.item.guide_book, 1, { 'patchouli:book': 'creativecompat:book_of_tips' }));
 });
 

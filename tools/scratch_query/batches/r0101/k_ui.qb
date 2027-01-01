@@ -105,6 +105,8 @@ expect \[zui\] tip campfire .* text=Campfires place unlit and cook four items
 expect \[zui\] tip bombs .* text=Bombs hurt mobs but break only fragile blocks
 do {"tooltip_text": "supplementaries:bomb", "expect": "Throwable explosive, breaks only fragile blocks"}
 do {"tooltip_text": "supplementaries:sack", "expect": "more than 3 filled sacks will overencumber"}
+do {"tooltip_text": "supplementaries:safe", "expect": "Acts as a fireproof shulker box"}
+do {"tooltip_text": "supplementaries:safe", "expect": "Key Lockable"}
 do {"tooltip_text": "supplementaries:quiver", "expect": "Swap between up to 9 different arrows"}
 do {"tooltip_text": "supplementaries:quiver", "expect": "Hold \\[R\\] and scroll to swap"}
 do {"tooltip_text": "domesticationinnovation:sinister_carrot", "expect": "Turns a zombie horse into a skeleton horse"}
@@ -209,7 +211,7 @@ reject (\[zui\] error|Unknown (item|block|block type|entity|or incomplete comman
 ## LTP-70 | Two matchmaker's rings marry two unmarried villagers
 @group client
 @client true
-@commands the Gift button of Minecraft Comes Alive's villager screen with two matchmaker's rings in the hand, another unmarried villager 3 blocks away
+@commands the Gift button of Minecraft Comes Alive's villager screen with two matchmaker's rings in the hand, four more grown villagers within 5 blocks (MCA may have given one a spouse at birth)
 @pass the villager is aimed at, its screen opens and both rings are used up; LOOK: hearts or the ring
 @fails MatchmakersRingItem. `Age` not 1 or 0: babies. A summon with data skips the genes and, at Age 0, MCA never sets the age state (the babies of r1229); a chat line of the villager names a refusal
 @from interface #46; tips creativecompat:hold_two_matchmakers_rings_and_use_one_on_a; repairs LTP-70 of r1229 (batch fault), replaces LTP-29
@@ -230,6 +232,14 @@ do {"wait": "chunks"}
 > summon mca:female_villager 101243.5 120 4.5
 > data merge entity @e[type=mca:female_villager,x=101243.5,y=120,z=4.5,distance=..4,limit=1,sort=nearest] {NoAI:1b,Age:1,PersistenceRequired:1b,Tags:["ltp70b"]}
 > tp @e[tag=ltp70b,limit=1] 101243.5 120 4.5 180 0
+> summon mca:female_villager 101241.5 120 7.5
+> data merge entity @e[type=mca:female_villager,x=101241.5,y=120,z=7.5,distance=..1,limit=1,sort=nearest] {NoAI:1b,Age:1,PersistenceRequired:1b,Tags:["ltp70c"]}
+> summon mca:male_villager 101238.5 120 4.5
+> data merge entity @e[type=mca:male_villager,x=101238.5,y=120,z=4.5,distance=..1,limit=1,sort=nearest] {NoAI:1b,Age:1,PersistenceRequired:1b,Tags:["ltp70c"]}
+> summon mca:female_villager 101239.5 120 7.5
+> data merge entity @e[type=mca:female_villager,x=101239.5,y=120,z=7.5,distance=..1,limit=1,sort=nearest] {NoAI:1b,Age:1,PersistenceRequired:1b,Tags:["ltp70c"]}
+# a candidate must be grown and unmarried; what the game holds about each, for a refusal
+> execute as @e[tag=ltp70b] run data get entity @s
 > gamemode survival @s
 > data get entity @e[tag=ltp70,limit=1] Age
 expect has the following entity data: [01]\b
@@ -375,7 +385,7 @@ do {"wait": 20}
 do {"wait": "chunks"}
 > gamemode survival @s
 do [{"fly": false}, {"slot": 0}, {"wait": 10}]
-> setblock 106104 120 5 farmersrespite:kettle[facing=north,lid=true,support=none]{CETankFluid:{FluidName:"create_central_kitchen:green_tea",Amount:1},CETankLevel:4}
+> setblock 106104 120 5 farmersrespite:kettle[facing=north,lid=true,support=none,water_level=4]{CETankFluid:{FluidName:"create_central_kitchen:green_tea",Amount:1},CETankLevel:4}
 do [{"look": {"from": "106104.5 121.65 3.0", "at": "106104.5 120.2 5.5"}}, {"wait": 10}, {"target": true, "expect": "block farmersrespite:kettle"}]
 do [{"screen": "jei_recipes:farmersrespite:green_tea"}, {"wait": 5}, {"jei_tab": true}]
 do [{"screen": "close"}, {"wait": 3}]
@@ -422,7 +432,7 @@ reject (\[zui\] error|Unknown (item|block|block type|entity|or incomplete comman
 @client true
 @family client/jei/interface
 @commands the JEI pages of Dioxide and Collapsing, Dioxide again after 3 s, and of the two effects with the longest texts (Toxin 577 characters, Burning 416)
-@pass text: both effects have their rewritten description; their page has one slot that holds more than one item, the page of Poison is not collapsed; LOOK: as the look line says
+@pass text: both effects have their rewritten description; Dioxide's page has one item slot beside the effect's own, with more than one item in it; Collapsing has none, nothing in the pack gives it (effects.md); the page of Poison is not collapsed; LOOK: as the look line says
 @fails JeedEffectPageMixin, JeedEffectCategoryMixin, JeedPageTextMixin; [jei] effectTextHeight 135, collapsedEffects. No page opens: JEI does not list the effect
 @from ui/effects #10 (B17); step6_3c_results.md test Effect page; replaces CQ-DUMP-06, a food dump row that never tested this
 @code development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/compat/jei/EffectPages.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/mixin/JeedEffectCategoryMixin.java
@@ -442,11 +452,11 @@ shot dioxide
 do {"wait": 60}
 shot dioxide_later
 > zui slots dioxide
-expect \[zui\] slots dioxide recipes=\d+ slots=1 items=([2-9]|\d\d+)\b
+expect \[zui\] slots dioxide recipes=\d+ slots=2 items=1/([2-9]|\d\d+)\b
 do [{"screen": "jei_recipes:effect:hostiledelight:collapsing"}, {"wait": 10}]
 shot collapsing
 > zui slots collapsing
-expect \[zui\] slots collapsing recipes=\d+ slots=1 items=([2-9]|\d\d+)\b
+expect \[zui\] slots collapsing recipes=\d+ slots=1 items=1\b
 do [{"screen": "jei_recipes:effect:creativecommon:toxin"}, {"wait": 10}]
 shot toxin
 do [{"screen": "jei_recipes:effect:creativeatmosphere:burning"}, {"wait": 10}]
@@ -936,6 +946,7 @@ do {"tooltip_text": "immersivepetroleum:asphalt", "expect": "0: *Asphalt Concret
 > fill 106443 119 0 106445 119 31 create_dd:black_asphalt_block
 do [{"look": {"from": "106434.5 121.62 1.5", "yaw": 0, "pitch": 0}}, {"wait": 30}]
 > say BR114 stone
+do [{"walk": 40, "keys": "forward"}, {"player_pos": true}]
 do [{"look": {"from": "106439.5 121.62 1.5", "yaw": 0, "pitch": 0}}, {"wait": 30}]
 > say BR114 concrete
 > attribute @s minecraft:generic.movement_speed modifier value get 23237052-61ad-11eb-ae93-0242ac130002
@@ -1477,7 +1488,7 @@ do {"wait": 20}
 do {"wait": "chunks"}
 > gamerule sendCommandFeedback true
 > solrp reset @s
-> solrp carrot reset @s
+> solrp reset @s carrot
 > effect clear @s
 > clear @s
 > gamemode survival @s
@@ -1528,7 +1539,7 @@ do [{"hover": "off"}, {"screen": "close"}, {"wait": 3}]
 > effect clear @s
 > clear @s
 > solrp reset @s
-> solrp carrot reset @s
+> solrp reset @s carrot
 > gamemode creative @s
 > gamerule sendCommandFeedback false
 > gamerule fallDamage true
@@ -1567,7 +1578,7 @@ do {"wait": 20}
 do {"wait": "chunks"}
 > gamerule sendCommandFeedback true
 > solrp reset @s
-> solrp carrot reset @s
+> solrp reset @s carrot
 > effect clear @s
 > clear @s
 > gamemode survival @s
@@ -1620,7 +1631,7 @@ do [{"hover": "off"}, {"click_widget": "Cancel"}, {"wait": 10}]
 do [{"click_widget": {"class": "TipButton", "n": 0}}, {"wait": 10}, {"click_widget": {"class": "Button", "n": 0}}, {"wait": 15}, {"widgets": true, "expect": "\"Confirm\""}]
 shot change_panel
 > zui panel change
-expect \[zui\] panel change 1: .*\[yellow\]
+expect \[zui\] panel change n=21\b
 count \[zui\] panel change \d+: .*Hearts? == 1
 expect \[zui\] panel change \d+: 5 Hearts
 count \[zui\] panel change \d+: .+ \+[0-9.]+ == 10
@@ -1647,7 +1658,7 @@ do [{"hover": "off"}, {"screen": "close"}, {"wait": 3}]
 > effect clear @s
 > clear @s
 > solrp reset @s
-> solrp carrot reset @s
+> solrp reset @s carrot
 > gamemode creative @s
 > gamerule sendCommandFeedback false
 > gamerule fallDamage true
@@ -1660,13 +1671,13 @@ look drop_panel: 16 red lines in 3 columns of 6, 6 and 4: "2 Hearts", ten stats 
 look change_panel: the yellow "switches off" line, then "5 Hearts" once, ten stats summed (Armor +3, toughness +3), slots, Speed "(permanent buff)", and a last cell "+7"; change_rest lists the 7: Effect Slot 3, Haste, Strength, Resistance, then Night Vision "(this slot)", Jump Boost "(slot 2)", Water Breathing "(slot 3)"
 look after_drop: slot 1 Jump Boost, slot 2 Water Breathing, slot 3 grayed
 
-## CQ-RPI-131 | Food Dictionary: the sort button on the foods not eaten yet goes through seven orders; eaten foods keep their own
+## CQ-RPI-131 | Food Dictionary: the sort button on the foods not eaten yet goes through eight orders; eaten foods keep their own
 @group client
 @family client/screens/food
 @feature raspberry_pie
 @client true
-@commands 5 foods eaten; one click on the eaten page; seven clicks on the first page of foods not eaten, the config file read after each
-@pass the eaten click changes `eatenSort` only; the seven clicks give NAME, EASIEST, HARDEST, HIGHEST_FOOD, HIGHEST_SATURATION, HIGHEST_DIVERSITY, MOD_NAME in `uneatenSort` and leave `eatenSort`; LOOK: icon, tooltip and order
+@commands 5 foods eaten; one click on the eaten page; eight clicks on the first page of foods not eaten, the config file read after each
+@pass the eaten click changes `eatenSort` only; the eight clicks give NAME, EASIEST, HARDEST, HIGHEST_FOOD, HIGHEST_SATURATION, HIGHEST_DIVERSITY, CUSTOM (the pack fills customOrder, food-tuning #15), MOD_NAME in `uneatenSort` and leave `eatenSort`; LOOK: icon, tooltip and order
 @fails CarrotBookScreenMixin page ranges, FoodDictionarySort.cycleUneaten. Every check one page off: another page order in the dictionary (batch fault)
 @from raspberry-pie-publish #48; step 5 test line 7
 @code development/solRaspberryPie/src/main/java/com/SaintAlfonzo/solraspberrypie/mixin/client/CarrotBookScreenMixin.java development/solRaspberryPie/src/main/java/com/SaintAlfonzo/solraspberrypie/client/FoodDictionarySort.java
@@ -1686,7 +1697,7 @@ do {"wait": 20}
 do {"wait": "chunks"}
 > gamerule sendCommandFeedback true
 > solrp reset @s
-> solrp carrot reset @s
+> solrp reset @s carrot
 > effect clear @s
 > clear @s
 > gamemode survival @s
@@ -1739,6 +1750,9 @@ do [{"click_widget": {"class": "Button", "n": 2}}, {"wait": 10}]
 shell f=config/solraspberrypie-client.toml; grep -E 'eatenSort = ' $f; grep -q 'uneatenSort = "HIGHEST_DIVERSITY"' $f && grep -qE '(^|[[:space:]])eatenSort = "LATEST_EATEN"' $f
 shot uneaten_highest_diversity
 do [{"click_widget": {"class": "Button", "n": 2}}, {"wait": 10}]
+shell f=config/solraspberrypie-client.toml; grep -E 'eatenSort = ' $f; grep -q 'uneatenSort = "CUSTOM"' $f && grep -qE '(^|[[:space:]])eatenSort = "LATEST_EATEN"' $f
+shot uneaten_custom
+do [{"click_widget": {"class": "Button", "n": 2}}, {"wait": 10}]
 shell f=config/solraspberrypie-client.toml; grep -E 'eatenSort = ' $f; grep -q 'uneatenSort = "MOD_NAME"' $f && grep -qE '(^|[[:space:]])eatenSort = "LATEST_EATEN"' $f
 shot uneaten_back
 do {"screen": "close"}
@@ -1747,7 +1761,7 @@ do [{"hover": "off"}, {"screen": "close"}, {"wait": 3}]
 > effect clear @s
 > clear @s
 > solrp reset @s
-> solrp carrot reset @s
+> solrp reset @s carrot
 > gamemode creative @s
 > gamerule sendCommandFeedback false
 > gamerule fallDamage true
@@ -1785,7 +1799,7 @@ do {"wait": 20}
 do {"wait": "chunks"}
 > gamerule sendCommandFeedback true
 > solrp reset @s
-> solrp carrot reset @s
+> solrp reset @s carrot
 > effect clear @s
 > clear @s
 > gamemode survival @s
@@ -1868,7 +1882,7 @@ do [{"hover": "off"}, {"screen": "close"}, {"wait": 3}]
 > effect clear @s
 > clear @s
 > solrp reset @s
-> solrp carrot reset @s
+> solrp reset @s carrot
 > gamemode creative @s
 > gamerule sendCommandFeedback false
 > gamerule fallDamage true
@@ -1907,7 +1921,7 @@ do {"wait": 20}
 do {"wait": "chunks"}
 > gamerule sendCommandFeedback true
 > solrp reset @s
-> solrp carrot reset @s
+> solrp reset @s carrot
 > effect clear @s
 > clear @s
 > gamemode survival @s
@@ -1986,7 +2000,7 @@ do [{"hover": "off"}, {"screen": "close"}, {"wait": 3}]
 > effect clear @s
 > clear @s
 > solrp reset @s
-> solrp carrot reset @s
+> solrp reset @s carrot
 > gamemode creative @s
 > gamerule sendCommandFeedback false
 > gamerule fallDamage true

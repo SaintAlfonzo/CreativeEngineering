@@ -31,7 +31,7 @@
 	// the lists of the game's classes are often immutable, which Rhino cannot call
 	function list(c) { return new $ZList(c) }
 	function streamed(s) {
-		return Java.loadClass('org.apache.commons.lang3.stream.Streams').stream(s).collect(Java.loadClass('java.util.stream.Collectors').toList())
+		return Java.loadClass('org.apache.commons.lang3.stream.Streams')['stream(java.util.stream.Stream)'](s).collect(Java.loadClass('java.util.stream.Collectors').toList())
 	}
 	function jei() {
 		return $ZFields.readDeclaredStaticField(Java.loadClass('com.SaintAlfonzo.cdevcapture.compat.CaptureJeiPlugin'), 'runtime', true)
@@ -57,7 +57,7 @@
 		var runs = [], n = 0
 		for (var k = 0; k < found.size(); k++) {
 			var st = found.get(k)
-			if (idOf(st) != 'minecraft:enchanted_book' || !st.hasTag()) continue
+			if (idOf(st) != 'minecraft:enchanted_book' || st.getTag() == null) continue
 			var on = st.getTag().getList('StoredEnchantments', 10)
 			if (on.size() != 1) continue
 			n++
@@ -112,7 +112,14 @@
 		try {
 			var a = String(line).split(' '), mc = $ZMc.getInstance()
 			switch (a[0]) {
-			case 'fov': kept[a[1]] = Number(mc.player.getFieldOfViewModifier()); out('fov ' + a[1] + ' ' + kept[a[1]].toFixed(6)); return
+			case 'fov': {
+				var eff = mc.options.fovEffectScale(), was = Number(eff.get())
+				if (was != 1) eff.set(Java.loadClass('java.lang.Double').valueOf(1))
+				kept[a[1]] = Number(mc.player.getFieldOfViewModifier())
+				if (was != 1) eff.set(Java.loadClass('java.lang.Double').valueOf(was))
+				out('fov ' + a[1] + ' ' + kept[a[1]].toFixed(6) + ' option=' + was + ' walk=' + Number(mc.player.getAbilities().getWalkingSpeed()).toFixed(3) + ' speed='
+					+ Number(mc.player.getAttributeValue(Java.loadClass('net.minecraft.world.entity.ai.attributes.Attributes').MOVEMENT_SPEED)).toFixed(3)); return
+			}
 			case 'fovshare': {
 				var whole = kept[a[3]] - kept[a[1]]
 				if (!(whole > 0.005)) { out('error the bonus at share 1 widens the view by ' + whole); return }
@@ -178,7 +185,7 @@
 				out('overlay ' + a[1] + ' time=' + time + ' text=' + (line == null || Number(time) <= 0 ? '-' : line.getString())); return
 			}
 			case 'claims': {
-				var $Map = Java.loadClass('com.SaintAlfonzo.creativecompat.claims.FtbClaims$Highlighter'), hl = new $Map(), dim = mc.level.dimension()
+				var $Map = Java.loadClass('com.SaintAlfonzo.creativecompat.claims.FtbClaims$Highlighter'), hl = new $Map(), dim = Java.loadClass('net.minecraft.world.level.Level').OVERWORLD
 				var tip = hl.getChunkHighlightSubtleTooltip(dim, parseInt(a[2]), parseInt(a[3]))
 				out('claims ' + a[1] + ' ' + hl.chunkIsHighlit(dim, parseInt(a[2]), parseInt(a[3])) + ' tip=' + (tip == null ? '-' : tip.getString())); return
 			}
@@ -194,9 +201,9 @@
 			}
 			case 'tip': { var one = tipOf(a[2]); out('tip ' + a[1] + ' weight=' + one.weight() + ' shows=' + one.shows(reader()) + ' text=' + one.textFor(reader())); return }
 			case 'deck': {
-				var deck = new (Java.loadClass('com.SaintAlfonzo.creativecommon.loadingtips.TipDeck'))(tips(), new (Java.loadClass('java.util.Random'))(7)), heavy = 0, plain = 0
+				var deck = new (Java.loadClass('com.SaintAlfonzo.creativecommon.loadingtips.TipDeck'))(tips(), new (Java.loadClass('java.util.Random'))(7)), heavy = 0, plain = 0, draw = 0
 				tipOf(a[1]); tipOf(a[2])
-				for (var draw = 0; draw < 200000 && plain < 20; draw++) {
+				for (; draw < 200000 && plain < 20; draw++) {
 					var got = String(deck.next(x => true).id())
 					if (got == a[1]) heavy++
 					if (got == a[2]) plain++

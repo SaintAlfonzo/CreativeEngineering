@@ -34,8 +34,8 @@ fixed key (its own name lookup) and stores eaten foods without order.
 
 - **Uneaten foods:** client config `[foodDictionary] uneatenSort` in `solraspberrypie-client.toml`: `MOD_NAME`
   (default: mod id, then name), `NAME` (A-Z), `EASIEST` (lowest Apple Pie complexity first, then lower nutrition),
-  `HIGHEST_FOOD` (nutrition), `HIGHEST_SATURATION` (saturation points: nutrition x modifier x 2), `HIGHEST_DIVERSITY`
-  (complexity; was `HARDEST`), `CUSTOM` (since 2026-11-20, plan_diet_books_r2.md A8). A config still on a removed value
+  `HARDEST` (highest complexity first, then higher nutrition; back since 2026-11-24), `HIGHEST_FOOD` (nutrition), `HIGHEST_SATURATION` (saturation points: nutrition x modifier x 2), `HIGHEST_DIVERSITY`
+  (base diversity), `CUSTOM` (since 2026-11-20, plan_diet_books_r2.md A8). A config still on a removed value
   resets to the default.
 - **Custom order:** `[foodDictionary] customOrder`, item ids listed first in their order, the rest after (uneaten
   order; mod and name when that is `CUSTOM` too). The pack ships it filled with 1621 foods in JEI's order

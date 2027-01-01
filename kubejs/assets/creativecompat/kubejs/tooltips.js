@@ -166,7 +166,10 @@ ItemEvents.tooltip(e => {
 
 	addTooltipPattern(e, 'supplementaries:present*', ['Pack items for player w/ message, only recipient can open', col.norm]);
 	addTooltipPattern(e, 'supplementaries:trapped_present*', ['Pack items for player w/ message, only recipient can open', col.norm]);
-	addTooltipPattern(e, 'supplementaries:sack*', ['Retains 16-slot inventory when picked up, more than 3 filled sacks will overencumber the player, can be dyed', col.norm]);
+	// Supplementaries' Quark preview (QuarkClientCompatImpl.onItemTooltipEvent) drops every line of a sack or safe that does
+	// not start with a color code; the reset code draws nothing and keeps the line
+	var keep = '\u00a7r'
+	addTooltipPattern(e, 'supplementaries:sack*', [keep + 'Retains 16-slot inventory when picked up, more than 3 filled sacks will overencumber the player, can be dyed', col.norm]);
 
 	addTooltips(e,
 		[i.faucet, ['Drains blocks containing fluid into inventory below, waterlogged blocks act as infinite source', col.uncm]],
@@ -198,8 +201,8 @@ ItemEvents.tooltip(e => {
 		[i.heavy_key, ['Unique key that cannot be copied', col.epic]],
 		[i.lock_block, ['Emits a pulse when unlocked', col.norm]],
 		[i.safe,
-			['Acts as a fireproof shulker box', col.epic],
-			['Key Lockable', col.norm, {italic: true}]],
+			[keep + 'Acts as a fireproof shulker box', col.epic],
+			[keep + 'Key Lockable', col.norm, {italic: true}]],
 		[i.tall_netherite_door, ['Key Lockable', col.norm, {italic: true}]],
 		[i.short_netherite_door, ['Key Lockable', col.norm, {italic: true}]],
 		[i.statue, ['Holds items, waves when powered', col.norm]],
