@@ -94,7 +94,7 @@ def labels(im, y, land, o, u):                   # height numbers on the index l
 
 def panel(w, water, o, box, step, mark, made=None):
 	fine = w.fine
-	if water == 'trial': w.fine, wet_, R_, under_, ponds, falls, _, climbs = made; w.__dict__.pop('land_', None)
+	if water == 'trial': w.fine, wet_, R_, under_, ponds, falls, _, climbs = made; high_ = _['raised']; w.__dict__.pop('land_', None)
 	f, u = w.f, w.unit; y = w.height().astype(np.float32); N = noise(w, box, step) if water == 'noise' else None; sea_land = w.land()
 	if N: y = np.where(sea_land > .5, N['ground'], y)
 	for _ in range(int(o['smooth'])): y = W.blur(y)
@@ -156,6 +156,9 @@ def panel(w, water, o, box, step, mark, made=None):
 		if v < 100: break
 		if v < whole[max(i - r // 3, 0):i + r // 3, max(j - r // 3, 0):j + r // 3].max(): continue      # the flank of a higher one
 		d.polygon((j - 5 * u, i + 4 * u, j + 5 * u, i + 4 * u, j, i - 5 * u), fill=W.INK); s = f'{v:.0f}'; tw = T.getlength(s); d.text((j + 8 * u if j + tw + 14 * u < f.w else j - 8 * u - tw, i - 9 * u), s, font=T, fill=W.INK, stroke_width=round(2.4 * u), stroke_fill=(255, 255, 255))
+	if water == 'trial':
+		for lv, wide, x, z in high_:
+			(a, b), = f.at([(z, x)]); a, b = (a, b) if 0 < a < f.w and 0 < b < f.h else (-99, -99); s = str(lv); tw = T.getlength(s); a += 0 if wide / f.bpp > 2 * tw else wide / f.bpp * .6 + tw / 2 + 5 * u; d.text((a - tw / 2, b - 9 * u), s, font=T, fill=(255, 255, 255), stroke_width=round(1.6 * u), stroke_fill=HIGH_LAKE)
 	if mark: (a, b), (e, g) = f.at([(mark[1] - mark[2] / 2, mark[0] - mark[2] / 2), (mark[1] + mark[2] / 2, mark[0] + mark[2] / 2)]); d.rectangle((a, b, e, g), outline=(255, 255, 255), width=round(6 * u)); d.rectangle((a + 1.5 * u, b + 1.5 * u, e - 1.5 * u, g - 1.5 * u), outline=(200, 30, 40), width=round(3 * u))
 	return im
 
@@ -163,7 +166,7 @@ def lake_world(no, box, px, step, roll):           # the world with the lakes of
 	src = W.SEED / 'continents_src/lake_basins.py'; n = hashlib.md5(src.read_bytes() + W.layers(no).read_bytes()).hexdigest()[:8]; a = W.CACHE / f'lakes_{no}_{roll}_{n}.npz'; b = [int(math.floor(v / 100) * 100) if k < 2 else int(math.ceil(v / 100) * 100) for k, v in enumerate(box)]; g = W.CACHE / f'lakeground_{no}_{roll}_{n}_{"_".join(map(str, b))}_{step}.npz'
 	for f, arg in ((a, ['build', no, roll, W.layers(no), a]), (g, ['ground', *b, step, a, g])):
 		if not f.exists(): subprocess.run([sys.executable, str(src), *map(str, arg)], check=True, cwd=W.ROOT)
-	old = W.layers; W.layers = lambda *_: a; w = W.World(no, W.Frame(box, px), None); W.layers = old; w.fine = (np.load(g)['height'].astype(np.float32), step, b[0], b[1]); return w
+	old = W.layers; W.layers = lambda *_: a; w = W.World(no, W.Frame(box, px), None); W.layers = old; w.made = a; w.fine = (np.load(g)['height'].astype(np.float32), step, b[0], b[1]); return w
 
 def trials(no, box, px, step, per, rolls, static=False):      # several rolls at the same time
 	with Pool(min(3, len(rolls))) as p: return dict(zip(rolls, p.starmap(trial, [(no, box, px, step, per, r, static) for r in rolls])))
@@ -178,7 +181,7 @@ def legend(water, o, static=False):
 	L = [(f'Height every {o["contour"]} blocks, ' + ('local peaks dark' if o.get('crowd') else f'dark every {o["index"]}'), W.rgb(o['contour_color']), 1), ('Sea level lake' if 'trial' in water else 'Lake', W.LAKE, 0)]
 	if o['cliff_strength']: L.append(('Cliff', W.rgb(o['cliff_color']), 2))
 	if o['tint'] == 'steep': L += [(t, W.rgb(o['steep'][k][1]), 0) for t, k in (('Flat', 0), ('1 up in 5', 2), ('2 in 5', 3), ('7 in 10', 4), ('Steeper than 1 in 1', 5))]
-	if 'trial' in water: L += [('Sea level river in its valley', W.RIVER, 0), ('River under ground', TUNNEL, 3), ('Underground river without a roof', OPEN, 0)] + [('Tunnel down at 45 degrees', CLIMB, 0), ('Rivers above sea level, still and flowing', ABOVE, 0), ('Lake above sea level', HIGH_LAKE, 0), ('Waterfall', FALL, 0), ('High pond', W.POND, 0)][:0 if static else None]
+	if 'trial' in water: L += [('Sea level river in its valley', W.RIVER, 0), ('River under ground', TUNNEL, 3), ('Underground river without a roof', OPEN, 0), ('Lake above sea level, height of its water', HIGH_LAKE, 0)] + [('Tunnel down at 45 degrees', CLIMB, 0), ('Rivers above sea level, still and flowing', ABOVE, 0), ('Waterfall', FALL, 0), ('High pond', W.POND, 0)][:0 if static else None]
 	elif set(water) - {'none'}: L.append(('River, dashed underground', W.RIVER, 3))
 	if 'routes' in water: L.append(('Pond at the end of a river', W.POND, 0))
 	if 'noise' in water: L += [("Line of plain Minecraft's noise", VANILLA, 4)]

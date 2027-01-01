@@ -46,6 +46,7 @@ Not a maintained tool; they ran in a scratch folder, and the paths in `lib.py` n
 | `sea_rivers.py` | Trial of Creative Streams: sea level rivers by number and roll, high lakes and ponds (`../sea_rivers_34_count.png`), also used by `tools/topo_map.py --water trial` (`../topo_*_rolls.png`); prices in `KN` |
 | `lake_basins.py` | Sea level lakes made by the terrain: lowers the land value at chosen spots and works out the ground anew; `tools/topo_map.py --water trial` runs it and keeps the result in `tools/.world_map` |
 | `water_net.py` | Lakes with real basins, underground rivers and links, (`../topo_six_seeds.png`, `../topo_34_still.png`), still rivers on highlands, flowing rivers with waterfalls (`../topo_34_water.png`, `../topo_34_cliff.png`), on top of `sea_rivers.py` |
+| `high_lakes.py` | Lakes a little above sea level on flat ground: basins of `lake_basins.py` lifted to the height of the spot; used by `water_net.py` |
 | `detail.py` | Finer ground of one section for `tools/world_map.py --step` |
 | `biomecolors.py`, `mkcolors.py` | Color, kind and land share of every biome; from them `../map_colors.csv` and the soft colors in `../map_kinds.csv` |
 | `skytry.py` | Skylands by distance from spawn, old rule against new, many draws (needs the old `layout.py` as `layout_r9.py`) |

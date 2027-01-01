@@ -185,7 +185,7 @@ Six seeds: one roll each, height lines every 12 blocks, one point per 10 blocks,
 
 Scripts: `continents_src/lake_basins.py` (lakes), `sea_rivers.py` (rivers at sea level), `water_net.py` (the rest); numbers in their `KN`.
 
-- **Order (RIV-69):** 1. lakes, as part of the terrain; 2. rivers of the lakes; 3. continent rivers; 4. underground rivers along the ranges; 5. links between those and lakes, surface rivers and near coasts.
+- **Order (RIV-69, RIV-77):** 1. lakes, as part of the terrain; 2. rivers of the lakes; 3. continent rivers; 4. underground rivers along the ranges; 5. links between those and lakes, surface rivers and near coasts; 6. lakes a little above sea level.
 - **Lakes at sea level** are terrain. The pack makes oceans where its land value falls below about -0.22 (inland median 0.13); where that happens inland, a lake with a natural shore and bed appears. To get more of them the
   value is lowered at chosen spots to about -0.26, fading out over two to three radii, and the ground is worked out anew with the pack's own noises. Spots: 70 % of the lakes of the old design that lie on ground below y 90,
   outside the ranges and 300 blocks or more from the sea; and a smaller one near a large lake that has no company (RIV-62). Up to 600 blocks wide, rarely up to 1,000. In the mod this is a term in the land value.
@@ -228,6 +228,13 @@ Scripts: `continents_src/lake_basins.py` (lakes), `sea_rivers.py` (rivers at sea
   | 49 | 13 -> 16 | 20 -> 7 | 12 -> 9 |
 
   Of the 44 links now, 31 end at a cliff, 11 at a lake or river, 1 at a plain coast, 1 at another tunnel. Only one of these 42 range rivers has a single end at its range (seed 47, RIV-73).
+- **Lakes a little above sea level** (RIV-63 to RIV-65, RIV-77; first version, `continents_src/high_lakes.py`) are placed last, as features:
+  - Where: flat ground of y 65 to 96 (at most 9 blocks between the lowest and highest tenth around the lake), away from ranges, 350 blocks or more from the sea, 260 from a river or tunnel, 700 from another lake.
+  - How many: about one per 12 km² of land; 130 to 560 blocks wide asked for. On the six maps 39 lakes, 125 to 493 wide, water at y 69 to 89, most at 75 to 82, where the plains are.
+  - Shape: the ground is worked out as if a sea level lake were there, with the same noises, and that basin is lifted to the height of the spot. Shore and bed are therefore those of a terrain lake. On seed 34 the middle
+    depth is 5 to 9 blocks, like sea level lakes of that size (6 to 9).
+  - Water level: 1 block under the lowest tenth of the ground around it, then lower until the shore closes, so no dams are needed. In the mod small gaps in the shore (up to 1 % of it on seed 34) have to be filled by a block or two.
+  - No outlet yet: flowing rivers from these lakes come next.
 - **Still rivers above sea level** (not drawn now; the trial still starts them from tunnels, to be replaced by RIV-56): in highland biomes, outside the ranges, where the ground differs by at most 28 blocks within 120; one
   height from end to end, cut up to about 17 deep. Both ends drain into underground rivers that are there already (RIV-58), straight down at 45 degrees. Room for them on seed 34: one of 370 blocks in the area, whose
   highland is hilly; 12 or 13 on the large land in the north, 330 to 1,570 blocks long, y 104 to 141 (counted before RIV-58).
@@ -339,3 +346,4 @@ Mod id `creativestreams`. Each part is built on its own and has its own switch: 
 - 2026-12-31: RIV-61 to RIV-67: sea level lakes made by the terrain (`lake_basins.py`), lakes before rivers, rivers between lakes and seas, rivers end near a coast; both maps redrawn.
 - 2026-12-31: RIV-68 to RIV-70: order and ends of the river draws, lakes passed over by chance, one color for everything under ground; both maps redrawn.
 - 2026-12-31: RIV-71 to RIV-78: links between places that are far apart by water, cliffs first, 600 blocks between tunnels, ranges with one end at the sea, fewer range rivers, more continent rivers, open parts in pink; both maps redrawn.
+- 2026-12-31: first version of the lakes a little above sea level (`high_lakes.py`), on both maps.
