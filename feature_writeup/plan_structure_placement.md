@@ -161,6 +161,20 @@ Open decisions: [plan_structure_placement_decisions.md](plan_structure_placement
 | STP-147 | "ocean monuments sshould ahve at least 750 blocks of seperation, and have an average seperation of 1500 blocks" | Section 5.8. Average read as the mean distance to the nearest other monument | 2027-01-01 | chat 2027-01-01 |
 | STP-148 | "monuments should spawn on or shortly above the sea bed, without huge pillars lifting the monument to the surface" | Section 5.8; needs code: `structure-rates-and-groups #27` | 2027-01-01 | chat 2027-01-01 |
 | STP-149 | "after that is underwater ruins and other structures, break down all of the sources/categories of these and some iso renders to show the categories for me to give rules on" | Section 5.9; rules open: STP-D32 | 2027-01-01 | chat 2027-01-01 |
+| STP-150 | "monuments should spawn in deep warm oceans, and spawn in deep frozen oceans as frozen monuments" | Section 5.8; confirms deep warm of STP-146. Frozen: Philip's frozen prismarine, frozen prismarine bricks, frozen dark prismarine and frozen sea lantern, one for each block of a monument. `structures/new #6` | 2027-01-01 | chat 2027-01-01 |
+| STP-151 | "ruin guardian statue shouldnt spawn" | Taken out of Philip's ocean ruins | 2027-01-01 | chat 2027-01-01 |
+| STP-152 | "big mossy should be frozen - temperate (cold), all the minecraft warms should be in warm/hot (warm) and the minecraft colds in cold. hopo cold is in cold, and hopo warm is in warm" | Cold: frozen, cold and normal sea; warm: lukewarm and warm, deep warm too. Vanilla lays the brick, cracked and mossy version of a cold ruin on top of each other, so mossy ones cannot stand alone | 2027-01-01 | chat 2027-01-01 |
+| STP-153 | "philips ruins ocean ruin 1-11 should generate in any climate, with the gravel/sand swapped for the local seabed, the ruins with prismarine only spawn in deep oceans, and ruins with sandstone only spawn in warm oceans" | Section 5.10. Prismarine: 1, 2, 3, 5, 6, 7, 8, 11. Sandstone: 9, 10. Neither: 4. Traces ignored: six sandstone blocks in 8, one prismarine block in 10. Strictness open: STP-D33 | 2027-01-01 | chat 2027-01-01 |
+| STP-154 | "hopo large sunk towns and buildings only spawn in deep oceans, and the size/connecteness and freq needs to be tuned further" | Deep warm included. Open: STP-D35 | 2027-01-01 | chat 2027-01-01 |
+| STP-155 | "ocean fortresses should only spawn in deep oceans and swap the gravel/sand for the local seabed, and spawn in the same pools/rules as ocean monuments (swap to frozen prismarine as well) at a lower frequency, about a third of all monuments" | One pool with the monuments and the same distances; one site in three is a fortress. Frozen stairs, slabs and walls do not exist: STP-D34 | 2027-01-01 | chat 2027-01-01 |
+| STP-156 | "hopo fossils should spawn 50-75% covered, most commonly in deep and warm oceans, but in any ocean biome" | Read as: most in deep seas and in warm seas. Sunk by half to three quarters of their height; the four flat ones (9, 16, 17, 19) get seabed strewn over as much of them | 2027-01-01 | chat 2027-01-01 |
+| STP-157 | "ocean cabin should spawn in deep oceans, with the sand swapped for the local seabed, and relatively common to offset the hidden aspect" | Needs the sea floor as its height instead of y 24 to 44, its cover level with the seabed | 2027-01-01 | chat 2027-01-01 |
+| STP-158 | "metastructures should follow their anchor structure" | Groups appear where and as often as their main structure; which structures are anchors: STP-D36 | 2027-01-01 | chat 2027-01-01 |
+| STP-159 | "all ruins have a small minumum distance from shore (100 blocks)" | Fossils and cabins as well: agent default, unconfirmed | 2027-01-01 | chat 2027-01-01 |
+| STP-160 | "small ruins should spawn relatively uniformly with slight denser and thinner areas in shallow oceans, and less frequently in deep oceans" | Section 5.10; numbers open: STP-D35 | 2027-01-01 | chat 2027-01-01 |
+| STP-161 | "ocean meteroites almost exclusively spawn in deep oceans" | Hit ruins and monuments, and lone meteorites at sea (4 on seed 35 today) | 2027-01-01 | chat 2027-01-01 |
+| STP-162 | "sunken towns (in deep oceans only) should spawn in clusters" | Section 5.10 | 2027-01-01 | chat 2027-01-01 |
+| STP-163 | "break down any structures not ruled on or potential holes you see" | Section 5.11; STP-D33 to STP-D39 | 2027-01-01 | chat 2027-01-01 |
 
 ## 1. The trial
 
@@ -709,6 +723,37 @@ Counts from `structures_src/ocean_sites.py`; no picture yet (STP-143).
 - **The sunken towns** are the largest source of loot in the sea: about 1,600 on seed 35, one every 161 blocks, with about 90 containers each.
 - Guardians and skeletons of the sunken towns never appear: the mod looks for them under a wrong path (`structure-contents #8`).
 
+### 5.10 Sea ruins, towns, fortresses, fossils, cabins: trial (STP-150 to STP-162)
+
+Counts from `structures_src/ocean_sites.py all <seed>`; no picture yet (STP-143). Every number without a ruling is an agent default, unconfirmed, and stands at the top of that file.
+
+| | Rule of the trial | Seeds 34, 35, 36 | Nearest of its kind, middle value | Today, seed 35 |
+|---|---|---|---:|---:|
+| Monuments | Section 5.8, two sites in three | 40, 37, 37 | 1,280 | 68 |
+| Fortresses | The same sites, one in three | 20, 18, 19 | 2,042 | 812 |
+| Sunken towns | 12 clusters of 3 to 5 towns in deep sea, 2,500 blocks apart; towns 170 to 420 blocks from the middle; 210 from monuments | 45, 44, 45 | 228 | 1,608 |
+| Small ruins | 6 per km² in shallow and 2 in deep sea; denser and thinner areas about 1,500 blocks wide, by about a third | 1,066, 1,165, 1,178 | 251 | 7,680 |
+| of them vanilla / Hopo / Philip's | By climate; Philip's 5 % in cold shallows (only ruin 4 fits there), 15 % in warm shallows, 40 % in the deep | 453 / 492 / 220 on seed 35 | | 2,921 / 2,858 / 1,901 |
+| Fossils | Per km²: 0.8 in shallow cold sea, 2 in shallow warm and in deep sea, 3 in deep warm sea | 591, 585, 586 | 369 | 1,690 |
+| Cabins | 4 per km² of deep sea | 712, 739, 696 | 288 | 14,912 |
+
+- All together 2,588 on seed 35, one every 190 blocks.
+- **Water above:** at 100 blocks from the shore the sea is about 11 deep. Six small ruins are 10 to 13 blocks high; a ruin only stands where 2 blocks of water stay above it.
+- **Local seabed:** ground matching (structure_tuning.md section 3.8) does this for grass and dirt already. It needs a second family for sand and gravel, in the lowest layers of Philip's ruins, fortresses and cabins. Ruin 1 also stands on dirt.
+- **Deep warm sea** has to be added to the biome lists of all of these; it is missing from `#minecraft:is_ocean` too.
+
+### 5.11 Without a rule, and holes (STP-163)
+
+| | What | Seed 35 | Question |
+|---|---|---:|---|
+| 1 | Ruins with magma around volcano biomes (STP-120) | 0 | which ruins, how many: STP-D37 |
+| 2 | Buried treasure | about 550 | beaches, 1.5 % of the chunks; no rule yet: STP-D38 |
+| 3 | Lakes and rivers | 0 ruins | none, or a few: STP-D38 |
+| 4 | Monuments, fortresses and towns against ships, floating markets, graveyards, coral reefs, spawn | not checked | distances: STP-D39 |
+| 5 | Cabins and other rooms under the sea floor | about 15,400 deepslate cabins | with the underground structures |
+| 6 | Icebergs, reefs, sea plants, geodes, corpses, lakes, shore (the features, rivers, lakes and shore of 5.7) | | families and rules: STP-D32 |
+| 7 | Symbols and colors of all of these on the maps | | STP-D32 |
+
 ## 6. Accuracy
 
 Order of gain: overlap and rank between groups with typical sizes; cave biomes; exact sizes; earth fill last, as a measured share per structure.
@@ -754,3 +799,4 @@ Seed choice (`performance-and-server #68`) can use `stats` from step 1 on: kinds
 - 2027-01-01: STP-129 to STP-136: sixth round on seed 35; forts away from villages, villagers away from pillagers, raiding parties, blockades in the middle of real straits, 1,500 blocks without pillagers around spawn, equal numbers of ships (section 5.6). Settlement points of seeds 34 to 36 redone.
 - 2027-01-01: STP-137 to STP-143: rafts off the grid, ships off coast forts, rafts 200 blocks from pillagers; everything else in the water laid out (section 5.7). No pictures. Open: STP-D32.
 - 2027-01-01: STP-144 to STP-149: coast forts 150 blocks from the sea, ocean monuments on the sea bed of the far deep sea (5.8), sea ruins by source with pictures (5.9). Open: STP-D32.
+- 2027-01-01: STP-150 to STP-163: rules for sea ruins, sunken towns, fortresses, fossils and cabins, placed on seeds 34 to 36 (5.10); what is still without a rule (5.11). Open: STP-D32 to STP-D39.
