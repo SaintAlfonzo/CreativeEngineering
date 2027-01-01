@@ -2,74 +2,68 @@
 
 Rows: `releases #18`, `releases #20`. No reply names another issue, and plain confirmations stay short (owner, 2026-12-31).
 
-## 1. New issue
+## 1. New issue (Feature Request form)
 
-Title: `Connection: TE makes GitHub Pages close the connection after every answer, so first installs lose files`
+**Title**
 
-> ### Bug description
->
-> With a pack on GitHub Pages, a first install often fails on a few small files. Every request carries
-> `Connection: TE` (`Connection.TE_OFFER`). GitHub Pages reads a `Connection` header without `keep-alive` as "close", so it answers one
-> request and drops the connection with the rest of the pipeline on it. Each file then depends on retries, and some run out of them.
->
-> If the pack also has files for the browser, the manual download screen never opens, because the lost files have no page to open.
->
-> ### Steps to reproduce
->
-> The header alone:
->
-> ```
-> curl --http1.1 -s -D - -o /dev/null -H "TE: gzip" -H "Connection: TE" https://pages.github.com/
->   Connection: close
-> curl --http1.1 -s -D - -o /dev/null -H "TE: gzip" -H "Connection: keep-alive, TE" https://pages.github.com/
->   Connection: keep-alive
-> ```
->
-> In the game: put a static export with several small files on GitHub Pages, and join with a client that has no stored objects. It is
-> timing, so it can take a few tries.
->
-> ### Expected behavior
->
-> All files download over a connection that stays open.
->
-> ### Actual behavior
->
-> 38 of 44 files arrived. Three small ones failed, and the three browser files were never offered:
->
-> ```
-> Permanently failed to download options.txt (REMOTE_SOURCE)
-> Permanently failed to download config/curios-client.toml (REMOTE_SOURCE)
-> Permanently failed to download kubejs/client_scripts/pipeline_test.js (REMOTE_SOURCE)
-> java.io.IOException: One or more selected modpack objects could not be acquired
->     at pl.skidam.automodpack_core.client.Acquisition.notAcquired(Acquisition.java:240)
-> ```
->
-> Joining again fetched the rest.
->
-> ### Versions
->
-> Minecraft 1.19.2, Forge 43.3.9, ATLauncher, Ubuntu 22.04. AutoModpack 5.0.0-rc.12, built from 031b952. `main` still had the same
-> line on 2026-12-31.
->
-> ### Other information
->
-> This one change fixed it for me:
->
-> ```java
-> private static final String TE_OFFER = "TE: " + WireCodec.offeredEncodings() + "\r\nConnection: keep-alive, TE\r\n";
-> ```
->
-> Results with the jar's own `DownloadClient` against my live site, 9 files, in half of the runs with 3 more that the site answers with 404:
->
-> | | Runs that lost files | Retried takes per run | Lanes |
-> |---|---|---|---|
-> | 031b952 unchanged | 11 of 16 | 4 to 21 | 4 to 5 |
-> | with the change | 0 of 24 | 0 | 1 |
->
-> The changed line has been tested in that harness, not in a game yet. In plain sockets, 6 requests on one connection got 1 answer with
-> `Connection: TE` (16 of 16 tries) and all 6 with `keep-alive, TE`, or with `TE` and no `Connection` header (16 of 16 each).
->
-> Disclosure: investigated and drafted with Claude (AI). First seen in a real client.
+```text
+Keep connections to GitHub Pages open: send "Connection: keep-alive, TE"
+```
+
+**Motivation**
+
+````markdown
+With a pack on GitHub Pages, a first install often loses a few small files and stops. In my last one, 38 of 44 files arrived:
+
+```
+Permanently failed to download options.txt (REMOTE_SOURCE)
+Permanently failed to download config/curios-client.toml (REMOTE_SOURCE)
+Permanently failed to download kubejs/client_scripts/pipeline_test.js (REMOTE_SOURCE)
+java.io.IOException: One or more selected modpack objects could not be acquired
+```
+
+The three files that need the browser were never offered, because the manual download screen does not open when another file is lost. Joining again fetched the rest.
+
+The cause is the `Connection: TE` header on every request. GitHub Pages reads a `Connection` header without `keep-alive` as "close": it answers one request and drops the connection with the rest of the pipeline on it. Each file then depends on retries, and some run out of them.
+````
+
+**Description**
+
+````markdown
+Name `keep-alive` next to `TE` in `Connection.TE_OFFER`:
+
+```java
+private static final String TE_OFFER = "TE: " + WireCodec.offeredEncodings() + "\r\nConnection: keep-alive, TE\r\n";
+```
+
+The header alone shows the difference:
+
+```
+curl --http1.1 -s -D - -o /dev/null -H "TE: gzip" -H "Connection: TE" https://pages.github.com/
+  Connection: close
+curl --http1.1 -s -D - -o /dev/null -H "TE: gzip" -H "Connection: keep-alive, TE" https://pages.github.com/
+  Connection: keep-alive
+```
+
+Results with the jar's own `DownloadClient` against my live site:
+
+| | Runs that lost files | Retried takes per run | Lanes |
+|---|---|---|---|
+| now | 11 of 16 | 4 to 21 | 4 to 5 |
+| with the change | 0 of 24 | 0 | 1 |
+
+I tested the change in that harness, not in a game yet.
+````
+
+**Other information**
+
+````markdown
+This is really a bug report with a one-line fix.
+
+AutoModpack 5.0.0-rc.12, built from 031b952; `main` had the same line on 2026-12-31. Minecraft 1.19.2, Forge 43.3.9, ATLauncher, Ubuntu 22.04.
+
+Investigated and drafted with Claude (AI). First seen in a real client.
+````
 
 ## 2. Reply to #604 (gzip ranges, closed)
 
