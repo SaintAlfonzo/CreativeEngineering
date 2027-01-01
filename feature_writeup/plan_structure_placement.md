@@ -134,11 +134,12 @@ Open decisions: [plan_structure_placement_decisions.md](plan_structure_placement
 | STP-120 | "volcano biomes spawn many volcanic runes around them (standard runes with magma in them)" | Read as ruins; waits for the ruins round, `structure-rates-and-groups #24` | 2027-01-01 | chat 2027-01-01 |
 | STP-121 | "a infrequent blanket of driftwood should cover the footprint and a skirt of all the floating islands" | On the sea under sky islands, in deep water too; an exception to STP-81 | 2027-01-01 | chat 2027-01-01 |
 | STP-122 | "keep for eval, most of these seem to be from metastructures. break up the pillager metastructure placement pattern (a straight line of 5 is seen), and soften its north/south preference and give them a far far east and west boost, up to the end of average land generation" | Ship totals stay for now. Softens STP-92. Read as: the boost grows to 5,400 blocks east and west, the mean end of land on nine worlds, and stays level beyond | 2027-01-01 | AskUserQuestion 2027-01-01 |
-| STP-123 | "longship, blocky pillager ship, warship, t&t pillager ship should not have biome variants. trading ship, ship village, all rafts can get wood swaps based on nearest coast and new versions if none exist" | Section 5.6, wood; wrecks in acacia and mangrove: STP-D32 | 2027-01-01 | AskUserQuestion 2027-01-01 |
+| STP-123 | "longship, blocky pillager ship, warship, t&t pillager ship should not have biome variants. trading ship, ship village, all rafts can get wood swaps based on nearest coast and new versions if none exist" | Section 5.6, wood; wrecks: STP-128 | 2027-01-01 | AskUserQuestion 2027-01-01 |
 | STP-124 | "size for now, partial has rare treasure, mark the position treasure recs as a creative loot item" | Section 5.6, loot; by position: `loot-tables #10` | 2027-01-01 | AskUserQuestion 2027-01-01 |
 | STP-125 | "already noted. pillager ships without wood variants dont get one" | No ship type is tied to a climate or depth | 2027-01-01 | AskUserQuestion 2027-01-01 |
 | STP-126 | "Fewer: 20% and 10%" | Share of the wreck pieces in frozen seas that lie on the ice, shallow and deep | 2027-01-01 | AskUserQuestion 2027-01-01 |
 | STP-127 | "soften blocking attempts, should just be a cluster at or in the mouth or rivers and forks. stagger position and keep all parallel but facing different directions." | Replaces the line across a strait of STP-97; section 5.6 | 2027-01-01 | AskUserQuestion 2027-01-01 |
+| STP-128 | "wrecks also get wood swaps, 75% on land or inland water, follows the villager ship swap rate otherwise" | Section 5.6, wood; closes STP-D32. Replaces the 50 % of STP-98 for wrecks, and "always" for debris in lakes and rivers (STP-111). Debris in the sea stays at the 50 % of STP-112 (agent reading, unconfirmed) | 2027-01-01 | chat 2027-01-01 |
 
 ## 1. The trial
 
@@ -517,12 +518,13 @@ Where no ruling names a number it is an agent default, unconfirmed; all of them 
 - **Merchant convoy:** 2 or 3 villager ships with up to 2 rafts. **Floating market:** the Towns & Towers ship village with 1 or 2 ships and 2 to 4 rafts, in shallow water too (STP-101).
 - The [ship village](renders/structures/village_ocean.png) is 10 boats on 78 x 74 blocks and reaches 2 blocks under the surface block; [the whole market](renders/structures/floating_market_mock.png), put together for the picture. Its start pool is empty two times out of three, so only one start in three would build until that is changed. The maps do not count this.
 
-**Wood** (STP-98, STP-99, STP-102, STP-104, STP-109, STP-112, STP-123): the share that takes the wood of the nearest coast; the rest is random. The nearest coast is the nearest land biome behind the beach; its wood is an agent table (`wood_of`).
+**Wood** (STP-98, STP-99, STP-102, STP-104, STP-109, STP-112, STP-123, STP-128): the share that takes the wood of the nearest coast; the rest is random. The nearest coast is the nearest land biome behind the beach; its wood is an agent table (`wood_of`).
 
 | | Wood of the nearest coast | Woods that exist |
 |---|---|---|
-| Partial and mostly full wrecks | about 50 % | oak, spruce, birch, jungle, dark oak |
-| Debris in the sea; in lakes and rivers | 50 %; always | the same |
+| Partial and mostly full wrecks at sea | about two thirds, as villager ships | oak, spruce, birch, jungle, dark oak; the others by swapping the wood |
+| Debris at sea | 50 % | the same |
+| Every wreck piece on land (beach, desert), in lakes and in rivers | 75 % | the same |
 | Villager ships | about two thirds | Unwrecked Ships in all seven; trading ship and ship village in one, the others by swapping the wood |
 | Rafts | always | one, the others by swapping the wood |
 | Pillager ships | Unwrecked Ships always; the others one wood | all seven; one |
@@ -617,3 +619,4 @@ Seed choice (`performance-and-server #68`) can use `stats` from step 1 on: kinds
 - 2027-01-01: STP-96 to STP-100 noted for the next round (sky villages, straits, wood by coast, ghost ships); nothing built.
 - 2027-01-01: STP-101 to STP-121: fourth round on seed 35; straits, village ships, fort and castle islands, sky islands, river mouths, deserts and the wood of the coast on the map (section 5.6).
 - 2027-01-01: STP-122 to STP-127: fifth round; fleets as staggered clusters in straits, forks and river mouths, more of them far east and west, fewer wrecks on the ice, loot by size (section 5.6).
+- 2027-01-01: STP-128: wrecks get wood swaps; shares in section 5.6. The maps do not draw the wood of single pieces.
