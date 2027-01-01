@@ -155,6 +155,12 @@ Open decisions: [plan_structure_placement_decisions.md](plan_structure_placement
 | STP-141 | "mark a note that the straights/choke points that blockades identify should spawn pillager camps around them more frequently, during surface structure work" | Later: `structure-rates-and-groups #26` | 2027-01-01 | chat 2027-01-01 |
 | STP-142 | "next up is the rest of the water structures and feautes. lay out everything left in the water and ill give them families and visualization rules, in the same style ast the s35 water visuals" | Section 5.7. Ends the pins of STP-78, STP-86 and STP-116 | 2027-01-01 | chat 2027-01-01 |
 | STP-143 | "dont generate any graphics yet, regenerate the ships graphics that changed when the rest of the ocean graphics are made" | The ship pictures still show the sixth round | 2027-01-01 | chat 2027-01-01 |
+| STP-144 | "coastal forts should only be 150 blocks from sea, island forts can be closer. show just these forts, like the coastal villages, in the visuals when they are generated" | Coast fort: 150 blocks or less from the sea. Changes the 300 of STP-138. Inland forts stay off the sea maps | 2027-01-01 | chat 2027-01-01 |
+| STP-145 | "counts on ships look good" | 259 / 260 / 258 settled | 2027-01-01 | chat 2027-01-01 |
+| STP-146 | "ocean monument spawning is first. these should only spawn in deep oceans, and have a higher frequency farther from coast" | Section 5.8. Deep warm sea counts as deep (vanilla leaves it out): agent default, unconfirmed | 2027-01-01 | chat 2027-01-01 |
+| STP-147 | "ocean monuments sshould ahve at least 750 blocks of seperation, and have an average seperation of 1500 blocks" | Section 5.8. Average read as the mean distance to the nearest other monument | 2027-01-01 | chat 2027-01-01 |
+| STP-148 | "monuments should spawn on or shortly above the sea bed, without huge pillars lifting the monument to the surface" | Section 5.8; needs code: `structure-rates-and-groups #27` | 2027-01-01 | chat 2027-01-01 |
+| STP-149 | "after that is underwater ruins and other structures, break down all of the sources/categories of these and some iso renders to show the categories for me to give rules on" | Section 5.9; rules open: STP-D32 | 2027-01-01 | chat 2027-01-01 |
 
 ## 1. The trial
 
@@ -521,7 +527,7 @@ Where no ruling names a number it is an agent default, unconfirmed; all of them 
 | Blockades at river mouths | Rivers from 3,000 blocks; three in ten, at least one | 4 |
 | Pillagers off a coastal village | One in five villages, 240 to 420 blocks off the shore, three in four a fleet; none within 600 blocks of a blockade | 28 of 122 villages, 21 fleets |
 | Villager ships off a coastal village | Medium 1, large 2, town or fortified village 3; 60 to 160 blocks off the shore. The village touches the coast | At 27 villages |
-| Fort islands, coast forts, castle islands | 1 to 3 pillager ships off a fort, 1 or 2 villager ships off a castle, 100 to 240 blocks off the shore. Coast: fort up to 300 blocks from the sea (STP-138) | 4 and 1 forts, 3 castles; 8 forts inland have none |
+| Fort islands, coast forts, castle islands | 1 to 3 pillager ships off a fort, 1 or 2 villager ships off a castle, 100 to 240 blocks off the shore. Coast: fort up to 150 blocks from the sea (STP-144) | 4 and 1 forts, 3 castles; 8 forts inland have none |
 | Beside sky islands and sky villages | A merchant convoy 40 to 150 blocks from the edge, never below it | 1 and 6 |
 | Rafts on large lakes, on large rivers | 30 % per lake from 0.1 km², 10 % per river from 3,000 blocks, tunnels included | 3, 2 |
 | Pillager boats in wilderness rivers | Up to 10, at least 1,500 blocks apart, river at sea level, not on a lake | 10 |
@@ -610,10 +616,10 @@ Sea of seed 35: 366 km², shallow / deep per climate: frozen 36 / 40, cold 27 / 
 |---|---:|---:|---|---|---|
 | Small ruins, cold (vanilla) | 1,663 | 193 | frozen, cold, normal | 1 to 9 houses | |
 | Small ruins, warm (vanilla) | 1,258 | 152 | lukewarm, shallow warm | 1 to 9 houses | |
-| Small ruins, cold (Hopo) | 1,696 | 187 | frozen, cold, normal | 7 x 7 x 7 | 30 kinds |
-| Small ruins, warm (Hopo) | 1,162 | 160 | lukewarm, shallow warm | 9 x 7 x 8 | 30 kinds |
+| Small ruins, cold (Hopo) | 1,696 | 187 | frozen, cold, normal | 7 x 7 x 7 | 40 kinds |
+| Small ruins, warm (Hopo) | 1,162 | 160 | lukewarm, shallow warm | 9 x 7 x 8 | 40 kinds |
 | Sea ruins (Philip's) | 1,901 | 225 | all | 10 x 7 x 10, up to 18 | 11 kinds and a guardian statue |
-| Large ruins (Hopo) | 1,608 | 161 | deep, not warm | 53 x 24 x 57, up to 98 | copper, coral, food, materials, prismarine, stone |
+| Large ruins (Hopo) | 1,608 | 161 | deep, not warm | mostly 50 to 90 each way and 24 high, up to 160 | copper, coral, food, materials, prismarine, stone |
 | Ocean fortress (Philip's) | 812 | 240 | deep, not warm | 55 x 21 x 43 | guardians and drowned |
 | Fossils (Hopo) | 1,690 | 165 | cold and lukewarm, shallow and deep; shallow normal | 12 x 4 x 12, up to 26 | 20 kinds |
 | Ocean monument (vanilla) | 68 | 1,075 | deep, not warm | 58 x 23 x 58 | guardians |
@@ -662,6 +668,47 @@ About 2.5 times as many deep-sea structures as before the sea depth was changed:
 - **Deep warm sea is nearly empty** (29 km² on seed 35): `minecraft:deep_warm_ocean` is Terralith's and missing from the tag `#minecraft:is_ocean`, and it is missing from the structures' biome lists too. It gets wrecks, Philip's ruins and cabins, but no other ruins, fossils, fortresses, monuments, corpses or seashells, and hardly any sea animals.
 - Vanilla's and Hopo's small ruins do the same job in the same places: 5,779 in all, more than half of all sea ruins.
 
+### 5.8 Ocean monuments (STP-146 to STP-148)
+
+Counts from `structures_src/ocean_sites.py`; no picture yet (STP-143).
+
+| Seeds 34, 35, 36 | |
+|---|---|
+| Monuments | 60, 55, 56 (68 on seed 35 with today's rates) |
+| Distance to the nearest other | at least 806, 762, 784 blocks; mean 1,567, 1,573, 1,497 |
+| Per 10 km² of deep sea, by distance from the shore: up to 600 / 1,000 / 1,500 blocks / beyond | 0.7 / 2.3 / 4.8 / 4.7; 0.7 / 2.3 / 4.4 / 5.6; 0.9 / 1.9 / 4.1 / 5.2 |
+
+- **Place:** the whole building and 60 blocks around it lie in deep sea, 200 blocks or more from the border. The chance rises with the square of the distance up to 1,800 blocks from a shore. The 60, 200 and 1,800 are agent defaults, unconfirmed.
+- **Today** they roll on a grid of 512 blocks with 112 blocks at least between two, wherever the deep sea is. In the game the new rule needs the placement code of `structure-rates-and-groups #5`.
+- **Height:** vanilla always builds the monument from y 39 to 61, just under the surface, and fills columns from it down to the floor. Over a deep floor these are the huge pillars.
+  Planned: move the whole building down when it is placed, onto the sea floor under it, so that columns only even out the slope. A few blocks above the floor at most; where the floor under the 58 x 58 blocks is too uneven, no monument.
+  Also to move: its rooms, the guardians' area, the struck monument's meteorite, and the rebuild when a half-made monument is loaded from disk.
+
+### 5.9 Sea ruins and other sea structures by source (STP-149)
+
+[One of each in one scale](renders/structures/sea_structures_by_source.png), [cold beside warm](renders/structures/sea_ruins_cold_and_warm.png). Water is left out. Counts: section 5.7. Loot and mobs are what the mods' files hold.
+
+| | Source and kind | Kinds | What it is | Sea | Loot and mobs | Picture |
+|---|---|---|---|---|---|---|
+| A | Vanilla, cold | 8 small, 4 big | Collapsed huts of stone brick, mossy and cracked, polished granite | frozen, cold, normal | a chest, drowned | [all](renders/structures/sea_ruins_vanilla_cold_pieces.png) |
+| B | Vanilla, warm | 8 small, 4 big | The same in sandstone | lukewarm, shallow warm | a chest, drowned | [all](renders/structures/sea_ruins_vanilla_warm_pieces.png) |
+| C | Hopo small, cold | 30 stone, 10 with copper roofs | Nearly whole huts, towers, pavilions | frozen, cold, normal | 2 containers, drowned in some | [all](renders/structures/sea_ruins_hopo_cold_pieces.png) |
+| D | Hopo small, warm | 30 sandstone, 10 with copper roofs | The same in sandstone | lukewarm, shallow warm | 3 containers | [all](renders/structures/sea_ruins_hopo_warm_pieces.png) |
+| E | Philip's, stone | 6 (1, 4, 5, 6, 10, 11) | Broken towers and rubble, one large castle | all | a chest in most; drowned or guardian spawners in some | [all of Philip's](renders/structures/sea_ruins_philips_pieces.png) |
+| F | Philip's, prismarine | 4 (2, 3, 7, 8) | Arches, a broken dome | all | as above | the same |
+| G | Philip's, sandstone | 1 (9) | Low walls | all, also frozen | as above | the same |
+| H | Philip's, guardian statue | 1 | A guardian 18 blocks across, 1 in 12 of Philip's ruins | all | 5 chests, 2 guardian spawners | the same |
+| I | Hopo large: sunken town | 20 buildings (a 21st, coral 4, is never picked), 2 streets | 2 to 11 buildings joined by lamp-lit streets, themes mixed: copper, coral, food, materials, prismarine | deep, not warm | about 18 containers per building, armed drowned | [town](renders/structures/underwater_ruins.png), [buildings](renders/structures/sea_ruins_hopo_large_pieces.png) |
+| J | Philip's ocean fortress | 1 | A flat ruined hall with prismarine towers | deep, not warm | 11 chests, guardians and drowned | [fortress](renders/structures/ocean_fortress.png) |
+| K | Hopo fossils | 20 | Skeletons, spines, skulls of bone blocks | cold, lukewarm, shallow normal | none | [all](renders/structures/sea_fossils_pieces.png) |
+| L | Subterrestrial ocean cabin | 1 main room, 4 ends | Small prismarine shelter under sand | all | 1 or 2 chests | [cabin](renders/structures/ocean_cabin.png) |
+| M | Groups | 3 | Ruin with small ruins around it, ruin with a meteorite, monument with a meteorite | | | none: the meteorite is made by code |
+
+- **Cold and warm** differ in material only: stone brick against sandstone. Philip's ruins do not look at the climate: prismarine, stone and sandstone stand in every sea.
+- **A and C, B and D** do the same job in the same seas.
+- **The sunken towns** are the largest source of loot in the sea: about 1,600 on seed 35, one every 161 blocks, with about 90 containers each.
+- Guardians and skeletons of the sunken towns never appear: the mod looks for them under a wrong path (`structure-contents #8`).
+
 ## 6. Accuracy
 
 Order of gain: overlap and rank between groups with typical sizes; cave biomes; exact sizes; earth fill last, as a measured share per structure.
@@ -706,3 +753,4 @@ Seed choice (`performance-and-server #68`) can use `stats` from step 1 on: kinds
 - 2027-01-01: STP-128: wrecks get wood swaps; shares in section 5.6. The maps do not draw the wood of single pieces.
 - 2027-01-01: STP-129 to STP-136: sixth round on seed 35; forts away from villages, villagers away from pillagers, raiding parties, blockades in the middle of real straits, 1,500 blocks without pillagers around spawn, equal numbers of ships (section 5.6). Settlement points of seeds 34 to 36 redone.
 - 2027-01-01: STP-137 to STP-143: rafts off the grid, ships off coast forts, rafts 200 blocks from pillagers; everything else in the water laid out (section 5.7). No pictures. Open: STP-D32.
+- 2027-01-01: STP-144 to STP-149: coast forts 150 blocks from the sea, ocean monuments on the sea bed of the far deep sea (5.8), sea ruins by source with pictures (5.9). Open: STP-D32.

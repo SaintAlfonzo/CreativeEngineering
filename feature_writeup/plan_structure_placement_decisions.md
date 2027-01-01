@@ -8,7 +8,7 @@ plan and leaves this file. When it is empty it stays, with a note saying so, for
 
 Pinned (owner, 2026-12-31), until their family is tuned: D5, D14, D16, D21 to D24. New: D32.
 
-**STP-D32. Families and map rules for the rest of the water.** List with counts: plan section 5.7.
+**STP-D32. Families and map rules for the rest of the water.** List with counts: plan section 5.7. Monuments are settled (5.8). Next: sea ruins and other structures, lines A to M of section 5.9.
 
 For each line of the list: its family, its place and rate, and how it is drawn (symbol, color, which map, or not at all).
 

@@ -5,7 +5,7 @@
   python3 tools/structure_render.py structure <id> [<id> ...] [--seed N] [--ground BLOCK] [--biome KIND]
   python3 tools/structure_render.py pieces <name> <template prefix> [<template prefix> ...]
   python3 tools/structure_render.py blocks <file stem> <id> [<id> ...]
-  python3 tools/structure_render.py compare <file stem> <id> [<id> ...] [--ground BLOCK] [--biome KIND] [--cols N]
+  python3 tools/structure_render.py compare <file stem> <id> [<id> ...] [--ground BLOCK] [--biome KIND] [--cols N] [--dry]
   python3 tools/structure_render.py vanilla <Mojang's server jar>
 
 structure  one example of each worldgen structure: jigsaw structures are put together from their pools on flat ground
@@ -330,7 +330,7 @@ def rules(ref):
 				continue
 			st = u['output_state']
 			l.append((full(i['block']) if 'block' in i else full(i['block_state']['Name']) if 'block_state' in i else None, i.get('probability', 1),
-				full(w['block']) if 'block' in w else None, (full(st['Name']), tuple(sorted((k.lower(), v.lower()) for k, v in (st.get('Properties') or {}).items())))))
+				full(w['block']) if 'block' in w else None, (full(st['Name']), tuple(sorted((k.lower(), str(v).lower()) for k, v in (st.get('Properties') or {}).items())))))
 		out.append(l)
 	return out
 
@@ -717,11 +717,16 @@ def block_list(ids, stem):
 	print(f'{out.relative_to(R.ROOT)} {len(rows)} rows; not in the pack: {sorted({r[2] for r in rows if r[6] == "NO"})}')
 
 
-def compared(sid, seed, soil, st, biome, px):
+def dried(b):
+	return {p: st for p, st in b.items() if st[0] not in ('minecraft:water', 'minecraft:flowing_water')}
+
+
+def compared(sid, seed, soil, st, biome, px, dry=False):
 	b, n = build(sid, seed, soil)
+	b = dried(b) if dry else b
 	e = extent(b)
 	name = sid.split('/')[-1].split(':')[-1].replace('_', ' ').capitalize()
-	return draw(ground(b, state_text(st)) if st else b, Look(px, biome, 0)), f'{name} ({split(sid)[0]}): {e[0]} x {e[2]} blocks, {n} pieces'
+	return draw(ground(b, state_text(st)) if st else b, Look(px, biome, 0)), f'{name} ({split(sid.replace("template:", ""))[0]}): {e[0]} x {e[2]} blocks' + (f', {n} pieces' if n > 1 else '')
 
 
 def main():
@@ -733,6 +738,7 @@ def main():
 	a.add_argument('--biome', default='plains', choices=sorted(TINT))
 	a.add_argument('--px', type=int, help='half the width of a block in pixels')
 	a.add_argument('--cols', type=int)
+	a.add_argument('--dry', action='store_true', help='leave the water out, for structures on the sea floor')
 	o = a.parse_args()
 	soil = full((o.ground or 'grass_block').split('[')[0])
 	if o.what == 'vanilla':
@@ -742,23 +748,25 @@ def main():
 		print('vanilla pools written')
 	elif o.what == 'compare':
 		with Pool(4) as q:
-			sheet(q.starmap(compared, [(i, o.seed, soil, o.ground, o.biome, o.px or 4) for i in o.names[1:]], chunksize=1), o.names[0].replace('_', ' ').capitalize(), OUT / f'{o.names[0]}.png', o.cols)
+			sheet(q.starmap(compared, [(i, o.seed, soil, o.ground, o.biome, o.px or 4, o.dry) for i in o.names[1:]], chunksize=1), o.names[0].replace('_', ' ').capitalize(), OUT / f'{o.names[0]}.png', o.cols)
 	elif o.what == 'blocks':
 		block_list(o.names[1:], o.names[0])
 	elif o.what == 'pieces':
 		locs = [t for p in o.names[1:] for t in templates(p)]
-		looks = Look(o.px or 6, o.biome, 0)
+		looks, folders = Look(o.px or 6, o.biome, 0), len({t.rsplit('/', 1)[0] for t in locs})
 		cells = []
 		for t in locs:
 			b = {}
 			place(t, (0, 0, 0), 0, b)
+			b = dried(b) if o.dry else b
 			if b:
 				e = extent(b)
-				cells.append((draw(b, looks), f'{split(t)[1].rsplit("/", 1)[-1]} {e[0]}x{e[2]}x{e[1]}'))
+				cells.append((draw(b, looks), f'{split(t)[1].split("/")[-2] + " " if folders > 1 else ""}{split(t)[1].rsplit("/", 1)[-1]} {e[0]}x{e[2]}x{e[1]}'))
 		sheet(cells, f'{o.names[0].replace("_", " ")}: {len(cells)} pieces (width x depth x height)', OUT / f'{o.names[0]}_pieces.png', o.cols)
 	else:
 		for sid in o.names:
 			b, n = build(sid, o.seed, soil)
+			b = dried(b) if o.dry else b
 			e = extent(b)
 			g = ground(b, state_text(o.ground)) if o.ground else b
 			px = pixels(g, o.px)
