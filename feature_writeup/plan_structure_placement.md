@@ -148,6 +148,13 @@ Open decisions: [plan_structure_placement_decisions.md](plan_structure_placement
 | STP-134 | "pillager blockades should spawn in the middle of straights and the ships should spread out more than other pillager ship meta structures" | Section 5.6. The pattern of STP-127 stays (staggered, parallel, facing both ways); only distance and place change | 2027-01-01 | chat 2027-01-01 |
 | STP-135 | "soften the pillager north/south pull again" | 1.35 times as likely at the north and south border as in the middle (1.9 before) | 2027-01-01 | chat 2027-01-01 |
 | STP-136 | "increase the number of villager ships, decrease the number of pillager ships, the count of villager pillager and rafts should be about equal" | About 260 of each on seed 35 (331, 240 and 224 before); answers the totals left open in STP-122 | 2027-01-01 | chat 2027-01-01 |
+| STP-137 | "rafts need more variation in their placement, a grid pattern is visible now" | Rafts leave the ships' slots: starts anywhere at sea, 130 blocks apart or more, in busy and empty patches. The patches are an agent default, unconfirmed | 2027-01-01 | chat 2027-01-01 |
+| STP-138 | "forts spawning places other than islands and coasts isnt handled here, these will place in the same step (and be tuned in structure/dungeon tuning) but dont attract pillager ships to spawn in the closest oceans like coast/island forts do" | Coast and island forts get 1 to 3 pillager ships; inland forts get none and are off the ship maps. Coast: up to 300 blocks from the sea, agent default, unconfirmed | 2027-01-01 | chat 2027-01-01 |
+| STP-139 | "pillager and villager weights look good" | STP-135 and STP-136 settled | 2027-01-01 | chat 2027-01-01 |
+| STP-140 | "rafts only have a 200 block seperation from pillager ships and forts" | 200 for rafts; villager ships keep 500. Changes STP-130 | 2027-01-01 | chat 2027-01-01 |
+| STP-141 | "mark a note that the straights/choke points that blockades identify should spawn pillager camps around them more frequently, during surface structure work" | Later: `structure-rates-and-groups #26` | 2027-01-01 | chat 2027-01-01 |
+| STP-142 | "next up is the rest of the water structures and feautes. lay out everything left in the water and ill give them families and visualization rules, in the same style ast the s35 water visuals" | Section 5.7. Ends the pins of STP-78, STP-86 and STP-116 | 2027-01-01 | chat 2027-01-01 |
+| STP-143 | "dont generate any graphics yet, regenerate the ships graphics that changed when the rest of the ocean graphics are made" | The ship pictures still show the sixth round | 2027-01-01 | chat 2027-01-01 |
 
 ## 1. The trial
 
@@ -498,29 +505,31 @@ They only name the mod's templates and never copy them, and load only while Reva
 
 **Trial, sixth round** on the approved sea depth (CNT-141), seed 35 without straight coasts (CNT-142): [inhabited ships](seed_preview/ships_35_inhabited.png), [wrecks](seed_preview/ships_35_wrecks.png), [wrecks from close up](seed_preview/ships_35_wrecks_close.png),
 [driftwood](seed_preview/ships_35_driftwood.png), [the new places from close up](seed_preview/ships_35_places_close.png), [wood of the nearest coast](seed_preview/ships_35_wood.png), [counts](seed_preview/ships_35.csv).
+**The pictures are one step behind** (STP-143): rafts, coast forts and the volcano's crater changed afterwards; the numbers below are the new ones. They are drawn again with the other ocean pictures.
 Where no ruling names a number it is an agent default, unconfirmed; all of them stand at the top of `structures_src/ocean_ships.py`.
 
 **Inhabited ships** (STP-73 to STP-75, STP-85, STP-90 to STP-93, STP-129 to STP-136)
 
 | | Where | Seed 35 |
 |---|---|---:|
-| Pillager ships | 500 blocks or more from a shore; ten times as likely at 2,000 blocks as at a shore, 1.35 times at the north and south border as in the middle, four times from 5,400 blocks east or west on as at x = 0. A start in shallow water gets a second try in deep water | 68 starts, 19 of them fleets |
-| Villager ships | Near the shore, falling off to 1,200 blocks; 4.7 times as likely at x = 0 as at the east and west border. A start in deep water gets a second try in shallow water | 119 starts; left: 63 alone, 37 merchant convoys, 6 floating markets |
-| Villager rafts | 150 blocks or more from a shore, slowly rarer up to 3,000 blocks; none in frozen seas | 121 starts; left: 71 alone, 35 convoys |
+| Pillager ships | 500 blocks or more from a shore; ten times as likely at 2,000 blocks as at a shore, 1.35 times at the north and south border as in the middle, four times from 5,400 blocks east or west on as at x = 0. A start in shallow water gets a second try in deep water | 66 starts, 19 of them fleets |
+| Villager ships | Near the shore, falling off to 1,200 blocks; 4.7 times as likely at x = 0 as at the east and west border. A start in deep water gets a second try in shallow water | Left: 61 alone, 35 merchant convoys, 7 floating markets |
+| Villager rafts | Anywhere 150 blocks or more from a shore, 130 from each other, slowly rarer up to 3,000 blocks; busy and empty patches about 1,100 blocks wide; none in frozen seas (STP-137) | 124 starts; left: 85 alone, 31 convoys |
 | Raiding parties | Deep sea, 400 blocks or more from a shore, 700 from other pillagers, 2,500 from each other; 3 to 6 per world | 3 |
 | Blockades in straits | Shallow channels between two shores 130 to 1,000 blocks apart, the way around 2,500 blocks or more, 3 km² of water or more on both sides; three in ten, longest way around first, 2,500 blocks apart | 8 of 26 |
 | Blockades where channels fork | Three or more channels from 160 blocks wide meet in shallow water; half of them, at least one | 1 of 2 |
 | Blockades at river mouths | Rivers from 3,000 blocks; three in ten, at least one | 4 |
 | Pillagers off a coastal village | One in five villages, 240 to 420 blocks off the shore, three in four a fleet; none within 600 blocks of a blockade | 28 of 122 villages, 21 fleets |
 | Villager ships off a coastal village | Medium 1, large 2, town or fortified village 3; 60 to 160 blocks off the shore. The village touches the coast | At 27 villages |
-| Fort islands, castle islands | 1 to 3 pillager ships, 1 or 2 villager ships, 100 to 240 blocks off the shore | 4 forts, 3 castles |
-| Beside sky islands and sky villages | A merchant convoy 40 to 150 blocks from the edge, never below it | 4 and 6 |
-| Rafts on large lakes, on large rivers | 30 % per lake from 0.1 km², 10 % per river from 3,000 blocks, tunnels included | 3, 1 (underground) |
+| Fort islands, coast forts, castle islands | 1 to 3 pillager ships off a fort, 1 or 2 villager ships off a castle, 100 to 240 blocks off the shore. Coast: fort up to 300 blocks from the sea (STP-138) | 4 and 1 forts, 3 castles; 8 forts inland have none |
+| Beside sky islands and sky villages | A merchant convoy 40 to 150 blocks from the edge, never below it | 1 and 6 |
+| Rafts on large lakes, on large rivers | 30 % per lake from 0.1 km², 10 % per river from 3,000 blocks, tunnels included | 3, 2 |
 | Pillager boats in wilderness rivers | Up to 10, at least 1,500 blocks apart, river at sea level, not on a lake | 10 |
 
-- **All ships on the map:** pillagers 256, villagers 266, rafts 262. A ship village counts as one. The starts that give this (`SHIPS`) fit seed 35; in the game the three rates have to be set from a count over several seeds.
+- **All ships on the map:** pillagers 259, villagers 260, rafts 258. A ship village counts as one. The starts that give this (`SHIPS`) fit seed 35; in the game the three rates have to be set from a count over several seeds.
 - **Pillager-free zone** (STP-132): 1,500 blocks around spawn for ships, forts, villages under siege, outposts, camps and siege vehicles. Nearest on seed 35: a ship at 1,651 blocks, a fort at 2,984.
-- **Distance between villagers and pillagers** (STP-130): 500 blocks from ship to ship and from ship to fort. The villagers give way: 47 groups left out on seed 35, 16 of them the ships of a village with pillagers off its shore or nearby. Nearest pair left: 508 blocks.
+- **Distance between villagers and pillagers** (STP-130, STP-140): villager ships keep 500 blocks from pillager ships and forts, rafts 200. The villagers give way: 49 groups left out on seed 35, 16 of them the ships of a village with pillagers off its shore or nearby. Nearest pairs left: 509 and 226 blocks.
+- **No grid in the rafts** (STP-137): every raft start used to lie in the same 17 % of its 768-block cell, which drew the grid; now 15 % lie there, as chance has it. In the game: a set of their own with no separation and a low frequency, instead of a share of the ships' slots. Ships stay on the slots.
 - **Raiding party** (STP-131): 1 to 3 villager ships or rafts within 60 blocks, 1 to 3 pillager ships around them within 150, 1 or 2 mostly full wrecks on the sea floor below.
 - **Blockade** (STP-134): in the middle between the two shores. 2 to 5 ships about 105 blocks apart along the channel (fleets at sea from 44), staggered to both sides, all parallel, some facing the other way, 45 blocks or more off the land.
 - **Forts** (STP-129): 600 blocks or more from any village, and alone on their island. On seed 35 three of the four fort islands also held a village and land forts stood 100 to 400 blocks from one; now 601 blocks at the least, 746 in the middle, all 13 forts still find a place on each of the seeds 34 to 36.
@@ -586,9 +595,72 @@ Where no ruling names a number it is an agent default, unconfirmed; all of them 
 
 - **Ghost ships** (STP-100, STP-103): ships still afloat without mobs, with little and old loot. Copies of existing ships, made old by hand before any of them generates. Around mushroom and mirage islands, and rarely near the world border; 1 to 3 per world in all.
 - **Ships in and on the ice** (STP-109): frozen versions of rafts and other ships, for the frozen seas.
-- **Ruins round** (STP-116, STP-120): sea ruins, fossils, underwater meteorites, fortresses, monuments and ocean cabins; many ruins with magma in them around volcano biomes.
+- Not pinned any more: sea ruins, fossils, meteorites, fortresses, monuments and ocean cabins, section 5.7 (STP-142).
 
-Villages stand where today's settings put them. River width is not checked; the smallest pillager ship is 28 x 11 blocks. Sea ruins, fortresses and monuments are off the maps (STP-78, STP-86).
+Villages stand where today's settings put them. River width is not checked; the smallest pillager ship is 28 x 11 blocks. Sea ruins, fortresses and monuments are not on these maps.
+
+### 5.7 Everything else in the water (STP-142)
+
+What the pack puts in the water besides ships, wrecks and driftwood. No families and no map rules yet: STP-D32. Counts: seed 35 with the approved sea depth and today's rates, before terrain and overlaps cancel any.
+Sea of seed 35: 366 km², shallow / deep per climate: frozen 36 / 40, cold 27 / 30, normal 54 / 65, lukewarm 31 / 31, warm 23 / 29 km².
+
+**Structures**
+
+| Structure | Seed 35 | Nearest of its kind, middle value | Sea | Size in blocks (long x high x wide) | Notes |
+|---|---:|---:|---|---|---|
+| Small ruins, cold (vanilla) | 1,663 | 193 | frozen, cold, normal | 1 to 9 houses | |
+| Small ruins, warm (vanilla) | 1,258 | 152 | lukewarm, shallow warm | 1 to 9 houses | |
+| Small ruins, cold (Hopo) | 1,696 | 187 | frozen, cold, normal | 7 x 7 x 7 | 30 kinds |
+| Small ruins, warm (Hopo) | 1,162 | 160 | lukewarm, shallow warm | 9 x 7 x 8 | 30 kinds |
+| Sea ruins (Philip's) | 1,901 | 225 | all | 10 x 7 x 10, up to 18 | 11 kinds and a guardian statue |
+| Large ruins (Hopo) | 1,608 | 161 | deep, not warm | 53 x 24 x 57, up to 98 | copper, coral, food, materials, prismarine, stone |
+| Ocean fortress (Philip's) | 812 | 240 | deep, not warm | 55 x 21 x 43 | guardians and drowned |
+| Fossils (Hopo) | 1,690 | 165 | cold and lukewarm, shallow and deep; shallow normal | 12 x 4 x 12, up to 26 | 20 kinds |
+| Ocean monument (vanilla) | 68 | 1,075 | deep, not warm | 58 x 23 x 58 | guardians |
+| Ocean cabin (Subterrestrial) | 14,912 | 96 | all | 11 x 5 x 7 | always between y 24 and 44, whatever the floor: buried in shallow sea, can hang in the water in the deep |
+| Group: sunken ruin cluster | about 2,160 | | as its middle | | half of Hopo's large ruins, Philip's ruins and fortresses, with 2 or 3 small ruins |
+| Group: underwater meteorite | about 430 | | as its middle | | one in ten of the same, hit by a sky stone meteorite |
+| Group: struck monument | about 17 | | deep | | one in four monuments |
+
+About 2.5 times as many deep-sea structures as before the sea depth was changed: on average about 335 fortresses and 28 monuments per world with the old depth, those in groups included ([old counts](seed_preview/ocean_structures.csv), which list groups apart).
+
+**Features.** Tries per chunk from the worldgen files and the mods' code, as a number for seed 35 where they can be counted.
+
+| Feature | Seed 35 | Where |
+|---|---:|---|
+| Icebergs, white | 18,500 | frozen, shallow and deep: 1 chunk in 16 |
+| Icebergs, blue | 1,500 | the same: 1 in 200. Blue ice veins in the icebergs besides |
+| Icicles, ice crystals, frost | everywhere | on the ice of the frozen sea |
+| Coral reefs (trees, claws, mushrooms) | 11 km² | shallow warm sea, where the reef noise is above zero |
+| Sea pickles | 5,500 patches | shallow warm sea |
+| Kelp | forests by noise | cold, normal, lukewarm |
+| Seagrass | everywhere | all but frozen, most in warm seas; rivers |
+| Wild sea grapes | 11,100 | lukewarm, shallow warm: 1 in 30 |
+| Seashells | 2 patches per chunk | all seas but deep warm; beaches and rivers |
+| Sand, gravel and clay patches | 1 in 3, 1 in 5, 1 in 5 | sea floor, rivers |
+| Magma with bubble columns | common | flooded caves under the floor, not on the floor itself |
+| Prismarine geodes and large prismarine crystals | 20,400 tries | on the deep floor, not warm: 1 in 32 |
+| Amethyst and ore geodes | | under the floor; 1 in 10 may break through |
+| Prismarine coral (Upgrade Aquatic) | rare | caves that open to the sea |
+| Ancient corpses | 37,400 | sea floor: most in deep cold (1 chunk in 16), fewest in shallow warm (1 in 290); none in deep warm |
+
+**Rivers, lakes, shore**
+
+| | Seed 35 | Where |
+|---|---:|---|
+| Seagrass, sugar cane, pickerelweed, flowering rush, river trees, firefly bushes, rice by jungle, duck and goose nests | not counted | rivers; the clustered world has rivers and lakes as lines and areas, not as biomes yet |
+| Lakes and ponds | 0 | 3 km² of lakes, 29 ponds: nothing of their own besides the wreck debris and rafts of 5.6 |
+| Aquaculture farms, cod and mixed (Farmer's Structures) | 82 | land; 7 of them within 150 blocks of the sea |
+| Fisherman's houses, fish shop, fisher camp, beach aquaculture, sushi house | 14, 4; 7; 2; 0; 0 | land by the shore; the sushi house needs a river biome |
+| Beach village, beach outposts | 4, 10 | beaches; part of settlements and pillagers |
+| Beach plants, seashells, salt, moyai, turtles' beaches | not counted | beaches |
+
+**Asked for or noted, not built:** ruins with magma around volcano biomes (STP-120), Philip's frozen ocean monument (`structures/new #6`), ocean currents (`biomes #42`), springs with bubble columns (`biomes #38`), ghost ships and frozen ships (pinned, 5.6).
+
+**Found on the way**
+
+- **Deep warm sea is nearly empty** (29 km² on seed 35): `minecraft:deep_warm_ocean` is Terralith's and missing from the tag `#minecraft:is_ocean`, and it is missing from the structures' biome lists too. It gets wrecks, Philip's ruins and cabins, but no other ruins, fossils, fortresses, monuments, corpses or seashells, and hardly any sea animals.
+- Vanilla's and Hopo's small ruins do the same job in the same places: 5,779 in all, more than half of all sea ruins.
 
 ## 6. Accuracy
 
@@ -633,3 +705,4 @@ Seed choice (`performance-and-server #68`) can use `stats` from step 1 on: kinds
 - 2027-01-01: STP-122 to STP-127: fifth round; fleets as staggered clusters in straits, forks and river mouths, more of them far east and west, fewer wrecks on the ice, loot by size (section 5.6).
 - 2027-01-01: STP-128: wrecks get wood swaps; shares in section 5.6. The maps do not draw the wood of single pieces.
 - 2027-01-01: STP-129 to STP-136: sixth round on seed 35; forts away from villages, villagers away from pillagers, raiding parties, blockades in the middle of real straits, 1,500 blocks without pillagers around spawn, equal numbers of ships (section 5.6). Settlement points of seeds 34 to 36 redone.
+- 2027-01-01: STP-137 to STP-143: rafts off the grid, ships off coast forts, rafts 200 blocks from pillagers; everything else in the water laid out (section 5.7). No pictures. Open: STP-D32.

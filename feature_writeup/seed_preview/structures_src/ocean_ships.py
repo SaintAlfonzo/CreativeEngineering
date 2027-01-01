@@ -6,17 +6,19 @@ from collections import Counter
 from scipy.spatial import cKDTree
 from PIL import Image,ImageDraw,ImageFont
 ndi=D.ndi; F,HX,HZ=20,8000,20000; OUT='feature_writeup/seed_preview/'; KM=(F/1000)**2
-SHIPS=dict(pillager=57,villager=120,raft=126)                                             # starts at sea, set so that all pillager ships, villager ships and rafts of a world come out about equal (STP-136)
+SHIPS=dict(pillager=57,villager=112,raft=124)                                             # starts at sea (ships on the slots of their group, rafts anywhere), set so that all pillager ships, villager ships and rafts of a world come out about equal (STP-136)
 LEAST=dict(pillager=500,villager=0,raft=150)                                              # smallest distance from a shore
 WANT=dict(pillager='deep',villager='shallow',raft=None); AGAIN=320                        # a start in the other depth gets one more try, up to so many blocks away along each axis; where that misses too it stays
 LAND_END=5400                                                                             # mean distance of the outermost land from x = 0, nine worlds
 CHANCE=dict(pillager=lambda d,x,z:(.1+.9*min(d/2000,1))*(.85+.3*abs(z)/HZ)*(.4+1.2*min(abs(x)/LAND_END,1)),      # more far from shores, a little more far north and south (STP-135), more far east and west up to where land ends on average (STP-122)
 	villager=lambda d,x,z:(.04+.50*(1-min(d/1200,1)))*(.35+1.3*(1-abs(x)/HX)),            # more near shores and near x = 0
-	raft=lambda d,x,z:.35+.65*(1-min(d/3000,1)))                                          # slightly more near shores
+	raft=lambda d,x,z:.35+.65*(1-np.minimum(d/3000,1)))                                          # slightly more near shores
 GROUPS=dict(fleet=.35,convoy=.3,merchants=.4); OFF=dict(share=.2,fleet=.75,way=(240,420))  # share of the starts that become a group; villages with pillagers off the shore, share of fleets among them, blocks off the shore
 FROZEN=dict(shallow=.2,deep=.1)                                                            # share of the pieces in a frozen sea that lie on the ice (STP-126)
 SAFE=1500                                                                                 # no pillagers of any kind so close to spawn (STP-132)
-AVOID=500                                                                                 # villager ships and rafts keep so far from pillager ships and forts of any other group (STP-130)
+AVOID=dict(villager=500,raft=200)                                                         # villager ships and rafts keep so far from pillager ships and forts of any other group (STP-130, STP-140)
+RAFTS=dict(gap=130,patch=1100,uneven=.75)                                                 # raft starts are free of the ships' slots: smallest distance between two, and how large and how strong the busy and empty patches of sea are (STP-137)
+COASTAL=300                                                                               # a fort so close to the sea is a coast fort: pillager ships off its shore, as off an island fort; forts farther inland have none and are not on these maps (STP-138)
 RAID=dict(n=(3,6),villager=(1,3),pillager=(1,3),sunk=(1,2),apart=2500,reach=150)           # raiding parties in deep sea: per world; villager ships or rafts, pillager ships, whole wrecks on the floor; blocks between two, size (STP-131)
 BLOCK=dict(step=105,jitter=28,gap=85)                                                     # ships of a blockade along the channel: blocks between two, and at least; fleets at sea: from 44 (STP-134)
 FLEET=(2,5)                                                                               # ships in a fleet, more of them the deeper the sea (STP-106)
@@ -99,11 +101,12 @@ def job(no,K):
 	def fleet(rng,X,Z,sym):
 		n=FLEET[0]+rng.binomial(FLEET[1]-FLEET[0],min(max(at(x,X,Z)/2,0),1)*.9); big.append((round(float(at(x,X,Z)),2),int(n))); g=around(rng,(X,Z),int(n)-1,40,70+18*n,44,sym,[(sym,X,Z)]); m=len(g); g=around(rng,(X,Z),int(rng.integers(2,6)),16,100,18,'x',g); WR.append(('wreckage of a fleet',[piece(rng,'partial' if rng.random()<.5 else 'debris',a,c) for _,a,c in g[m:]],True)); return g[:m]
 	SL=[]; moved=Counter(); big=[]; icy=base=='frozen_ocean'
+	slots_=('pillager','villager')
 	for cx,cz in SM.slots(f['seed'],K['sets']['boats']['p']):
 		X,Z=cx*16+8,cz*16+8
 		if abs(X)>=HX-128 or abs(Z)>=HZ-128 or not at(s,X,Z): continue
 		o={}
-		for k in SHIPS:
+		for k in slots_:
 			a,c,m=X,Z,None
 			if WANT[k]:
 				m=deep if WANT[k]=='deep' else shal
@@ -112,17 +115,16 @@ def job(no,K):
 					u,v=X+rng.uniform(-AGAIN,AGAIN),Z+rng.uniform(-AGAIN,AGAIN)
 					if abs(u)<HX-128 and abs(v)<HZ-128 and at(m,u,v): a,c=u,v
 					m=(a,c)!=(X,Z)
-			d=at(shore,a,c); o[k]=(a,c,d,CHANCE[k](d,a,c) if d>=LEAST[k] and safe(a,c,k) and not (k=='raft' and at(icy,a,c)) else 0.,m)
+			d=at(shore,a,c); o[k]=(a,c,d,CHANCE[k](d,a,c) if d>=LEAST[k] and safe(a,c,k) else 0.,m)
 		SL.append(o)
-	up={k:n/sum(o[k][3] for o in SL) for k,n in SHIPS.items()}
+	up={k:SHIPS[k]/sum(o[k][3] for o in SL) for k in slots_}
 	for o in SL:
 		u=rng.random(); q=0.; k=None
-		for t in SHIPS:
+		for t in slots_:
 			q+=up[t]*o[t][3]
 			if u<q: k=t; break
 		if not k: continue
 		X,Z,d,_,m=o[k]; moved[k,{None:'right depth at once',True:'moved',False:'stayed'}[m]]+=1
-		if k=='raft': I.append(('raft convoy',around(rng,(X,Z),int(rng.integers(1,5)),10,44,12,'raft',[('raft',X,Z)]),True) if rng.random()<GROUPS['convoy'] else ('raft',[('raft',X,Z)],False)); dist[k].append(d); continue
 		i=ship(PILL if k=='pillager' else VILL,X,Z)
 		if not i: continue
 		dist[k].append(d); names[i]+=1; pos[k].append((X,Z))
@@ -130,6 +132,8 @@ def job(no,K):
 		elif 'village_ocean' in i: g=around(rng,(X,Z),int(rng.integers(1,3)),85,130,60,'villager',[('villager',X,Z)]); I.append(('floating market',around(rng,(X,Z),int(rng.integers(2,5)),60,110,20,'raft',g),True))
 		elif rng.random()<GROUPS['merchants']: I.append(('merchant convoy',merchants(rng,X,Z),True))
 		else: I.append((k,[(k,X,Z)],False))
+	rng=R(16); u=ndi.gaussian_filter(rng.normal(size=(H,W)),RAFTS['patch']/F/2.5); zs,xs=np.mgrid[:H,:W]; rate=CHANCE['raft'](shore,xs*F-HX,zs*F-HZ)*np.exp(RAFTS['uneven']*u/u.std())*(s&(shore>=LEAST['raft'])&~icy&(rim>=128)); RS=spots(rng,rate,SHIPS['raft'],RAFTS['gap'],Near(),'rafts')
+	for X,Z in RS: I.append(('raft convoy',around(rng,(X,Z),int(rng.integers(1,5)),10,44,12,'raft',[('raft',X,Z)]),True) if rng.random()<GROUPS['convoy'] else ('raft',[('raft',X,Z)],False)); dist['raft'].append(at(shore,X,Z))
 	rng=R(3); wat=np.argwhere(s&(shore>=OFF['way'][0])&(shore<=OFF['way'][1])&(rim>=200)); T=cKDTree(wat*F+(F/2-HZ,F/2-HX))
 	for r in SM.place(w,K,False,only=('settlements',)):
 		if at(s,r[3],r[4]): continue
@@ -159,10 +163,13 @@ def job(no,K):
 		size='town' if 'town' in r[1] or 'fortified' in a else 'large' if fp[a]>=125 else 'medium' if fp[a]>=60 else 'small'
 		if size=='small' or at(inland,r[3],r[4])>fp[a]/2+60: continue
 		g=off(rng,r[3],r[4],60,160,PORT[size],'villager'); ports[size]+=1; g and I.append(('ships off a village',g,len(g)>1))
+	inner=[]                                                                                # forts inland: only the distance counts here
 	for r in csv.DictReader(open(OUT+'structure_meta_points.csv')):
-		if int(r['seed'])==no and r['kind']=='fort' and 'island' not in r['note']: I.append(('fort',[('fort',int(r['x']),int(r['z']))],False))
-		if int(r['seed'])==no and r['kind'] in ('fort','castle') and 'island' in r['note']:
-			X,Z=int(r['x']),int(r['z']); k=r['kind']; I.append((k+' island',[(k,X,Z)],False)); g=off(rng,X,Z,100,240,int(rng.integers(1,4)) if k=='fort' else int(rng.integers(1,3)),'pillager' if k=='fort' else 'villager'); g and I.append(('ships off a '+k+' island',g,len(g)>1))
+		if int(r['seed'])!=no or r['kind'] not in ('fort','castle'): continue
+		X,Z=int(r['x']),int(r['z']); k=r['kind']; isle='island' in r['note']
+		if k=='castle' and not isle: continue
+		if k=='fort' and not isle and at(inland,X,Z)>COASTAL: inner.append((X,Z)); continue
+		I.append((k+(' island' if isle else ' at the coast'),[(k,X,Z)],False)); g=off(rng,X,Z,100,240,int(rng.integers(1,4)) if k=='fort' else int(rng.integers(1,3)),'pillager' if k=='fort' else 'villager'); g and I.append(('ships off a '+k+(' island' if isle else ' at the coast'),g,len(g)>1))
 	sky=z['sky']>0; SJ,sn=ndi.label(ndi.binary_dilation(sky,iterations=3)); SD=ndi.distance_transform_edt(~sky)*F; skies=[]
 	for k in range(1,sn+1):
 		if (sky&(SJ==k)).sum()<40: continue
@@ -230,7 +237,7 @@ def job(no,K):
 				if at(s,*P_): q_.append(piece(rng,'partial' if rng.random()<.35 else 'debris',*P_))
 		I.append(('blockade, '+what,g,True)); WR.append(('wrecks at a blockade, '+what,q_,True))
 	# ── raiding parties: villagers caught by pillagers in deep sea, whole wrecks below
-	rng=R(15); tk=Near(); [tk.add(a[1],a[2]) for g in I for a in g[1] if a[0] in ('pillager','off village','fort')]; gone=Counter(); want=int(rng.integers(RAID['n'][0],RAID['n'][1]+1)); open_=np.argwhere(deep&(rim>=500)&(shore>=400)); got=[]
+	rng=R(15); tk=Near(); [tk.add(*a) for a in inner]; [tk.add(a[1],a[2]) for g in I for a in g[1] if a[0] in ('pillager','off village','fort')]; gone=Counter(); want=int(rng.integers(RAID['n'][0],RAID['n'][1]+1)); open_=np.argwhere(deep&(rim>=500)&(shore>=400)); got=[]
 	for c in open_[rng.permutation(len(open_))[:4000]]:
 		if len(got)>=want: break
 		X,Z=c[1]*F+10-HX,c[0]*F+10-HZ
@@ -239,12 +246,12 @@ def job(no,K):
 		for q_,lo,hi,gap_,kind in ((n[0],0,60,40,None),(n[1],50,RAID['reach'],50,'pillager'),(n[2],20,120,30,('full','sunk'))):
 			for _ in range(q_): g=around(rng,(X,Z),1,lo,hi,gap_,kind or ('villager' if ice or rng.random()<.5 else 'raft'),g)
 		I.append(('raiding party',g,True)); WR.append(('whole wrecks at a raiding party',[a for a in g if a[0]==('full','sunk')],True))
-	foe=('pillager','off village','fort'); foes=[a[1:] for g in I for a in g[1] if a[0] in foe]; FT=cKDTree(foes); keep_=[]
+	foe=('pillager','off village','fort'); foes=[a[1:] for g in I for a in g[1] if a[0] in foe]+inner; FT=cKDTree(foes); keep_=[]
 	for g in I:                                                                            # the villagers give way
-		if not any(a[0] in foe for a in g[1]) and any(a[0] in ('villager','raft') and FT.query(a[1:])[0]<AVOID for a in g[1]): gone[g[0]]+=1
+		if not any(a[0] in foe for a in g[1]) and any(a[0] in ('villager','raft') and FT.query(a[1:])[0]<AVOID[a[0]] for a in g[1]): gone[g[0]]+=1
 		else: keep_.append(g)
-	I=keep_; n=Counter('pillager' if a[0]=='off village' else a[0] for g in I for a in g[1]); near_=[FT.query(a[1:])[0] for g in I if g[0]!='raiding party' for a in g[1] if a[0] in ('villager','raft')]
-	most=dict(ships={k:n[k] for k in SHIPS},parties=got,given_way=gone,nearest_foe=round(min(near_)),foe_to_spawn=round(min(np.hypot(*a) for a in foes)),outer=round(float(np.mean([abs(a[1])>HZ*2/3 for a in foes])),2),far_side=round(float(np.mean([abs(a[0])>=LAND_END for a in foes])),2))
+	I=keep_; n=Counter('pillager' if a[0]=='off village' else a[0] for g in I for a in g[1]); near_={k:round(min(FT.query(a[1:])[0] for g in I if g[0]!='raiding party' for a in g[1] if a[0]==k)) for k in AVOID}
+	most=dict(ships={k:n[k] for k in SHIPS},parties=got,given_way=gone,nearest_foe=near_,raft_starts=RS,forts_inland=len(inner),foe_to_spawn=round(min(np.hypot(*a) for a in foes)),outer=round(float(np.mean([abs(a[1])>HZ*2/3 for a in foes])),2),far_side=round(float(np.mean([abs(a[0])>=LAND_END for a in foes])),2))
 	# ── rivers and lakes: debris on the bed, wrecks at the mouths of the largest
 	rng=R(13); mouths=[]
 	for k in range(1,ln_+1):

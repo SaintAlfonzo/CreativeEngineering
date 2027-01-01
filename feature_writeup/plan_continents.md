@@ -151,6 +151,8 @@ Rows: `biomes #34` to `#36`. Open decisions: [plan_continents_decisions.md](plan
 | CNT-140 | "the oceans need to be tuned so thin seperation between continents results in little to no deep ocean, average seperation between continents results in strips of deep ocean between (1/3 shallow, 1/3 deep, 1/3 shallow), and far separation between continents should results in blobs of deep ocean that start a certain distance from shores. the border deep ocean tuning can be adjusted to spawn more deep ocean if needed" | Section 2.34. Replaces the pools of CNT-33 in the center; the deep edge stays | 2026-12-31 | chat 2026-12-31 |
 | CNT-141 | "sea depth trial is approved, the ~50 percent deep/shallow split is good" | Section 2.34 as drawn: thin under 700 blocks, far over 2,100 (answers CNT-D42) | 2027-01-01 | chat 2027-01-01 |
 | CNT-142 | "straight lines in the world gen, like on the volcano in seed 35, should be identified why they spawn and remove the" | Section 2.35 | 2027-01-01 | chat 2027-01-01 |
+| CNT-143 | "volcano crater shape gets skewed with the straight line fix, crators should be round or ovals until in game eval" | Nothing moves in craters and 40 blocks around; section 2.35 | 2027-01-01 | chat 2027-01-01 |
+| CNT-144 | "straight line fixes look good otherwise" | CNT-142 settled | 2027-01-01 | chat 2027-01-01 |
 
 ## 1. What makes the continents
 
@@ -1080,14 +1082,14 @@ The gap at a point is its way over water to the nearest continent plus the way t
 | Seeds 34, 35, 36 | Before | After |
 |---|---|---|
 | Shores running exactly north-south or east-west for 500 blocks or more | 7, 11, 17 | 1, 0, 0 |
-| The same for 300 blocks or more | 61, 68, 92 | 8, 14, 11 |
+| The same for 300 blocks or more | 61, 68, 92 | 8, 15, 11 |
 | Longest | 840, 1,260, 880 blocks | 620, 480, 480 |
-| Land | 47.1, 43.1, 43.5 % | 47.1, 42.8, 43.3 % |
+| Land | 47.1, 43.1, 43.5 % | 47.0, 42.8, 43.3 % |
 
 - Continents, rivers, ponds and the share of each climate band stay the same.
 - **Why not in the cuts themselves:** tried with short waves on every cut. The coasts came out as good, but climate lines and biomes are worked out from the coast, so they were dealt anew: temperate land 22 -> 30 %, the volcano on another island, two lands joined.
 - **In the game:** a shift of x and z in front of the land, climate and river fields, as Minecraft's own shift noise does. The strips need the cuts to meet without a gap. Row: `biomes #44`.
-- The crater of the volcano on seed 35 is lopsided now.
+- **Craters stay round** (CNT-143): the bend stops at the volcano's crater and at calderas and comes back over the next 280 blocks. All three volcano craters have the shape they were made with, 97 to 99 % a circle or oval. Two small calderas in the mountains, one each on seeds 35 and 36, were made lopsided and stay so. The picture above still shows the skewed crater.
 - Only the saved layers of seeds 34 to 36 are bent. Older pictures of these seeds, the topographic maps and `world_map.py --step` still show the world before this step, mostly less than 150 blocks off, 240 at most.
 
 ## 3. Changing it
@@ -1294,3 +1296,4 @@ Land and sea of an 80,000 x 80,000 map take 0.15 seconds outside the game, so st
 - 2026-12-31: CNT-140: sea depth by the gap between continents, trial on the saved layers (2.34). Row: `biomes #43`. Open: CNT-D40, CNT-D42.
 - 2027-01-01: CNT-141: sea depth of 2.34 approved. Next: `seafloor()` of the generator (`biomes #43`). Open: CNT-D40.
 - 2027-01-01: CNT-142: straight coasts explained and removed with a last step that bends the finished world; layers of seeds 34 to 36 replaced (2.35). Row: `biomes #44`. Open: CNT-D40.
+- 2027-01-01: CNT-143: craters keep their round shape in the bend; layers of seeds 34 to 36 replaced again (2.35).

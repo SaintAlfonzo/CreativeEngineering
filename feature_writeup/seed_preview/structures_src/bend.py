@@ -13,6 +13,11 @@ def shift(seed, H=2000, W=800):                  # how far north or south and ea
 	r = np.random.default_rng((abs(seed) * 5 + 44) % 2 ** 63); i, j = np.mgrid[:H, :W]; fade = np.clip(np.minimum(np.minimum(i, H - 1 - i), np.minimum(j, W - 1 - j)) * F / FADE, 0, 1)
 	def soft(c): a = ndi.zoom(r.normal(size=(H * F // c + 5, W * F // c + 5)), c / F, order=3)[:H, :W]; return np.clip(a / a.std(), -MOST, MOST)
 	return [sum(h * soft(c) for c, h in WAVES) * fade / F for _ in (0, 1)]
+CRATER = dict(biomes=('volcanic_crater', 'caldera'), still=40, back=280)      # craters keep their round shape (CNT-143): nothing moves in them and so many blocks around, all of it again so much farther out
+def field(z):                                    # the shift of one world: shift(seed), still at its craters
+	v = shift(int(z['seed'][0]), *z['sea'].shape); m = np.isin(z['biome'], [k for k, n in enumerate(z['names']) if str(n).split(':')[-1] in CRATER['biomes']])
+	if not m.any(): return v
+	t = np.clip((ndi.distance_transform_edt(~m) * F - CRATER['still']) / CRATER['back'], 0, 1); t = t * t * (3 - 2 * t); return [a * t for a in v]
 THIN = dict(half=3, long=160)                     # strips of land up to five cells wide that the cuts leave standing in the sea
 def trim(z):                                     # they turn into sea, unless they join two pieces of land; crumbs beside them too
 	land = ~z['sea']; core = ndi.distance_transform_edt(land) >= THIN['half']; core = ndi.distance_transform_edt(~core) <= THIN['half'] + 1; C, _ = ndi.label(core & land, np.ones((3, 3))); L, n = ndi.label(land & ~core, np.ones((3, 3))); gone = np.zeros(land.shape, bool); H, W = land.shape
@@ -23,7 +28,7 @@ def trim(z):                                     # they turn into sea, unless th
 	for k in ('biome', 'height'): z[k] = np.where(gone, z[k][i, j], z[k])
 	z['sea'] = z['sea'] | gone; return z
 def bend(z):
-	z = trim(z); v = shift(int(z['seed'][0]), *z['sea'].shape); H, W = z['sea'].shape; i, j = np.mgrid[:H, :W]; a, b = np.rint(i + v[0]).astype(int).clip(0, H - 1), np.rint(j + v[1]).astype(int).clip(0, W - 1); z = dict(z)
+	z = trim(z); v = field(z); H, W = z['sea'].shape; i, j = np.mgrid[:H, :W]; a, b = np.rint(i + v[0]).astype(int).clip(0, H - 1), np.rint(j + v[1]).astype(int).clip(0, W - 1); z = dict(z)
 	for k in ('biome', 'height', 'sea', 'lake', 'sky', 'zone'): z[k] = z[k][a, b]
 	for k in ('rivers', 'ridges', 'ponds'):      # points go the other way: where does the cell lie that looks here
 		q = (z[k][:, :2] + (HZ, HX)) / F - .5; p = q.copy()

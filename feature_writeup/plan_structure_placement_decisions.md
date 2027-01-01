@@ -6,7 +6,13 @@
 Answer by id in chat or after `Answer:`; "rec" takes the recommended option. An answered item becomes a ruling in the
 plan and leaves this file. When it is empty it stays, with a note saying so, for reuse by testing and fixes.
 
-Pinned (owner, 2026-12-31), until their family is tuned: D5, D14, D16, D21 to D24. Nothing new is open.
+Pinned (owner, 2026-12-31), until their family is tuned: D5, D14, D16, D21 to D24. New: D32.
+
+**STP-D32. Families and map rules for the rest of the water.** List with counts: plan section 5.7.
+
+For each line of the list: its family, its place and rate, and how it is drawn (symbol, color, which map, or not at all).
+
+Answer:
 
 **STP-D5. Village sizes for the dots.** The map knows where a village starts, not how many houses it gets; the game builds that from random pieces.
 
