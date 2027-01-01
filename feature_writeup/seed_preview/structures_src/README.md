@@ -14,4 +14,4 @@ Snapshot of the programs behind `../structures_trial_*.png` (2026-12-31), the st
 | `mushroom_islands.patch` | Change to `../continents_src/layout.py` (round nine) for two larger mushroom islands, also near the border; not applied until the owner has seen it (STP-D15) |
 | `ocean_count.py`, `ocean_report.py`, `ocean_maps.py` | Counts, distances, depth and coast of every sea structure with today's settings (`../ocean_structures.csv`, `../ocean_structures_34.png`); `ocean_sizes.json` holds 24 built sizes per structure |
 | `ocean_depth.py` | Trial of sea depth by the gap between continents (`../ocean_depth_trial.png`); knobs in `KN` |
-| `ocean_ships.py` | Trial of ships by distance from shore, river boats, boats off villages, graveyard islands (`../ship_trial.png`); chances in `P` and `V`. Needs the region files of `tools/structure_map.py regions` |
+| `ocean_ships.py` | Trial of ships by distance from shore, river boats, boats off villages, wrecks, graveyard islands (`../ship_trial.png`, `../ship_graveyards.png`, counts in `../ship_trial.csv`); chances in `P` and `V`. Needs the region files of `tools/structure_map.py regions` |

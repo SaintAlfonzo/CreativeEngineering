@@ -149,6 +149,7 @@ Rows: `biomes #34` to `#36`. Open decisions: [plan_continents_decisions.md](plan
 | CNT-138 | "drop fortified desert village and bandlands from savana" | Takes both out of all savanna biomes, savanna badlands too for the desert village. Changes CNT-137 (only the fortified village is left of the two) and STP-55 (badlands village rarer in savanna) | 2026-12-31 | chat 2026-12-31 |
 | CNT-139 | "village path surface is a worldgen item that needs to be solved, depends on climate and size" | Section 2.33, row `structure-rates-and-groups #17`; table of blocks: CNT-D40 | 2026-12-31 | chat 2026-12-31 |
 | CNT-140 | "the oceans need to be tuned so thin seperation between continents results in little to no deep ocean, average seperation between continents results in strips of deep ocean between (1/3 shallow, 1/3 deep, 1/3 shallow), and far separation between continents should results in blobs of deep ocean that start a certain distance from shores. the border deep ocean tuning can be adjusted to spawn more deep ocean if needed" | Section 2.34. Replaces the pools of CNT-33 in the center; the deep edge stays | 2026-12-31 | chat 2026-12-31 |
+| CNT-141 | "sea depth trial is approved, the ~50 percent deep/shallow split is good" | Section 2.34 as drawn: thin under 700 blocks, far over 2,100 (answers CNT-D42) | 2027-01-01 | chat 2027-01-01 |
 
 ## 1. What makes the continents
 
@@ -1047,7 +1048,7 @@ A trial on the maps, values in the rules file, `paths`: `surface` (blocks and th
 
 ### 2.34 Sea depth by the gap between continents (CNT-140)
 
-Trial on the saved layers, not in the generator yet: [today and trial, seeds 34 to 36](seed_preview/ocean_depth_trial.png).
+Approved as drawn (CNT-141); not in the generator yet: [today and trial, seeds 34 to 36](seed_preview/ocean_depth_trial.png).
 
 The gap at a point is its way over water to the nearest continent plus the way to the second nearest. Land from 2 km² on counts as a continent; smaller islands only have shallow water around them.
 
@@ -1060,7 +1061,7 @@ The gap at a point is its way over water to the nearest continent plus the way t
 - The three cases run into each other without a step, and the lines bend by about 10 %. Patches under 0.15 km² are left out.
 - Deep share of the sea: 19 % -> 54 %; away from the border (1,500 blocks) 11 % -> 38 %. CNT-27 wanted 45 to 50 % for normal worlds.
 - Most of the rise is along the outer coasts, where no continent lies opposite: the far rule makes them deep from 700 blocks on, up to the border. CNT-33 wanted them shallower; CNT-140 allows more.
-- The widths 700 and 2,100 are agent defaults: CNT-D42. Middle width of the gaps on seeds 34 to 36: 1,500 to 2,500 blocks.
+- The widths 700 and 2,100 are approved (CNT-141). Middle width of the gaps on seeds 34 to 36: 1,500 to 2,500 blocks.
 - To build: `seafloor()` in `bounds.py`, which also sets the floor height.
 
 ## 3. Changing it
@@ -1265,3 +1266,4 @@ Land and sea of an 80,000 x 80,000 map take 0.15 seconds outside the game, so st
 - 2026-12-31: CNT-134 to CNT-137: towns start between the chunk with the most settled land and the nearest water, more castles and forts, streets with bridges and a path budget (2.31, 2.32), more villages in savanna. Open: CNT-D40.
 - 2026-12-31: CNT-138, CNT-139: desert village and badlands village out of savanna, street surface by climate and size as a trial (2.33). Open: CNT-D40.
 - 2026-12-31: CNT-140: sea depth by the gap between continents, trial on the saved layers (2.34). Row: `biomes #43`. Open: CNT-D40, CNT-D42.
+- 2027-01-01: CNT-141: sea depth of 2.34 approved. Next: `seafloor()` of the generator (`biomes #43`). Open: CNT-D40.

@@ -90,6 +90,8 @@ Open decisions: [plan_structure_placement_decisions.md](plan_structure_placement
 | STP-76 | "certain islands should spawn as ship graveyards, which means many shipwrecks and debris spawn near it and the few hundred blocks around it" | Section 5.6; number of islands: STP-D27 | 2026-12-31 | chat 2026-12-31 |
 | STP-77 | "certain shipwreck and debris patches should be added in random areas, location tbd" | Places wait for the owner; not in the trial | 2026-12-31 | chat 2026-12-31 |
 | STP-78 | "ruins and fortresses are pinned for now, ships and the ocean depth is the focus" | No change to sea ruins, fortresses and monuments; sea depth: CNT-140 of [plan_continents.md](plan_continents.md) | 2026-12-31 | chat 2026-12-31 |
+| STP-79 | "graveyard islands should usually surround unique islands like volcanos, mirage isles, scarlet//emerald mountains, mushroom islands, etc." | Section 5.6; warped mesa counts as unique too (agent default, unconfirmed) | 2027-01-01 | chat 2027-01-01 |
+| STP-80 | "use biome color with a depth tint applied for the water color now, gray out the land"; "draw debris as small brown squares, wrecks as brown squares, pillagers as red squares, villager boats as green squares, villager rafts as small purple squares, pillager boats at coastal villages as orange squares, all coastal villages as yellow stars, other as pink squares. draw meta structures as the combination of their parts with a square outline around where they were placed" | Look of the sea maps, `structures_src/ocean_ships.py` | 2027-01-01 | chat 2027-01-01 |
 
 ## 1. The trial
 
@@ -438,17 +440,23 @@ One list mixes them all today.
 
 No new building or texture is needed for the first three rows. Frozen wrecks can use the same parts; the height of the ice is probably not known when a structure is placed, so they likely need code (not checked).
 
-**Trial** ([map](seed_preview/ship_trial.png), on the sea depth of CNT-140; all values are agent defaults, unconfirmed):
+**Trial** on the approved sea depth (CNT-141): [map of seeds 34 to 36](seed_preview/ship_trial.png), [graveyards from close up](seed_preview/ship_graveyards.png), [all counts](seed_preview/ship_trial.csv).
+The values are agent defaults, unconfirmed, unless a ruling is named.
 
 | Rule | Value | Seeds 34, 35, 36 |
 |---|---|---|
-| Pillager ships | Chance per slot 5 % at the shore, rising evenly to 50 % at 2,000 blocks | 113, 123, 126 |
-| Villager ships and rafts | 54 % at the shore, falling to 4 % at 1,200 blocks | 155, 184, 176 |
-| Pillager boats in wilderness rivers | Up to 14, at least 1,500 blocks apart, river at sea level | 14, 14, 11 |
-| Pillager boats off villages | One in five villages within 500 blocks of such water, 160 to 320 blocks off the shore | 21, 31, 18 |
-| Graveyard islands | 3, of 0.02 to 0.8 km², 500 blocks or more from a continent; 18 to 29 wrecks and debris within 350 blocks | 20, 23, 30 islands would do |
+| Pillager ships | Chance per slot 5 % at the shore, rising evenly to 50 % at 2,000 blocks; 35 % of those the pack groups today become a fleet, as today | 112, 118, 102 starts |
+| Villager ships and rafts | 54 % at the shore, falling to 4 % at 1,200 blocks; 30 % of the rafts become a convoy, as today | 160, 196, 191 starts |
+| Pillager boats in wilderness rivers | Up to 14, at least 1,500 blocks apart, river at sea level, not on a lake | 14, 14, 9 |
+| Pillager boats off villages | One in five coastal villages, 160 to 320 blocks off the shore | 22, 20, 26 of 111, 119, 116 villages |
+| Graveyard islands | 3 per world, 4,000 blocks apart: two on unique islands, the third on a unique or an ordinary one (even chance); 300 blocks or more from a continent | 8 of 9 are unique islands; 7, 8 and 7 would do |
+| Around a graveyard island | 18 to 29 wrecks and debris within 350 blocks of the shore, more around large islands; 60 % wrecks | 26 to 46 |
+| Wrecks, debris, flotillas, monuments | Today's grids with half the starts (STP-18); wrecks thin out from 600 blocks off a coast (STP-42) | 990 to 1,260 wrecks (graveyards included), 1,120 to 1,200 flotillas, 28 to 31 monuments |
 
-Villages stand where today's settings put them. River width is not checked; the smallest pillager ship is 28 x 11 blocks.
+- **Flotillas** (driftwood, one in four with a raft) are the most common thing on the map, about four times as many as the starts of ships and rafts of both crews at sea: STP-D30.
+- **Patches that exist today:** groups of 3 to 8 wrecks within 70 blocks (57 to 93 per world at half) and single wrecks with debris (170 to 209). They stand at random: STP-D31.
+- Sea ruins and ocean fortresses are left off the map (STP-78). Parts of a meta structure are rolled from its own settings; the exact spots in the game differ.
+- Villages stand where today's settings put them. River width is not checked; the smallest pillager ship is 28 x 11 blocks.
 
 ## 6. Accuracy
 
@@ -484,3 +492,4 @@ Seed choice (`performance-and-server #68`) can use `stats` from step 1 on: kinds
 - 2026-12-31: largest settlements placed on the map in the clustered world session (CNT-132, [plan_continents.md](plan_continents.md) 2.31; points: [structure_meta_points.csv](seed_preview/structure_meta_points.csv)). The map tool read an older version of worlds 34 to 36; it reads the approved layers now, numbers of 1.4 redone.
 - 2026-12-31: savanna opened to both fortified villages and the Mediterranean and Iberian villages (CNT-137 of [plan_continents.md](plan_continents.md)), their outposts with them as in STP-62; the wooded badlands tents had it already (STP-57). Per world, seeds 34 to 36: fortified village 1.6 -> 2.3, fortified desert village 2.2 -> 2.8, vanilla savanna village 7.7 -> 3.7. Castles widened by CNT-136 (`#13`).
 - 2026-12-31: all sea structures counted on twelve worlds; STP-71 to STP-78 taken in, ships on trial (section 5.6). Rows: `structure-rates-and-groups #18` to `#20`. No setting of the pack was changed.
+- 2027-01-01: STP-79, STP-80: graveyards on unique islands, sea maps with new colors and symbols, wrecks and meta structures on the ship trial (section 5.6). Open: STP-D27 to STP-D31.
