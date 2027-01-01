@@ -32,10 +32,11 @@ The cause is the `Connection: TE` header on every request. GitHub Pages reads a 
 **Description**
 
 ````markdown
-Name `keep-alive` next to `TE` in `Connection.TE_OFFER`:
+The fix is one line in `core/src/main/java/pl/skidam/automodpack_core/protocol/Connection.java`, naming `keep-alive` next to `TE`:
 
-```java
-private static final String TE_OFFER = "TE: " + WireCodec.offeredEncodings() + "\r\nConnection: keep-alive, TE\r\n";
+```diff
+-	private static final String TE_OFFER = "TE: " + WireCodec.offeredEncodings() + "\r\nConnection: TE\r\n";
++	private static final String TE_OFFER = "TE: " + WireCodec.offeredEncodings() + "\r\nConnection: keep-alive, TE\r\n";
 ```
 
 The header alone shows the difference:
