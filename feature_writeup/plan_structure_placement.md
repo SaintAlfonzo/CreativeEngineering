@@ -140,6 +140,14 @@ Open decisions: [plan_structure_placement_decisions.md](plan_structure_placement
 | STP-126 | "Fewer: 20% and 10%" | Share of the wreck pieces in frozen seas that lie on the ice, shallow and deep | 2027-01-01 | AskUserQuestion 2027-01-01 |
 | STP-127 | "soften blocking attempts, should just be a cluster at or in the mouth or rivers and forks. stagger position and keep all parallel but facing different directions." | Replaces the line across a strait of STP-97; section 5.6 | 2027-01-01 | AskUserQuestion 2027-01-01 |
 | STP-128 | "wrecks also get wood swaps, 75% on land or inland water, follows the villager ship swap rate otherwise" | Section 5.6, wood; closes STP-D32. Replaces the 50 % of STP-98 for wrecks, and "always" for debris in lakes and rivers (STP-111). Debris in the sea stays at the 50 % of STP-112 (agent reading, unconfirmed) | 2027-01-01 | chat 2027-01-01 |
+| STP-129 | "forts should spawn a minimum distance away from other villaers, and choose islands that arent occupied by villages" | 600 blocks from any village, town or castle; no village on a fort's island. The 600 is an agent default, unconfirmed. On the maps (`metas()` of `tools/structure_map.py`) | 2027-01-01 | chat 2027-01-01 |
+| STP-130 | "villager ships shoul avoid spawning near forts and pillager boats unless part of a metastructure" | Villager ships and rafts keep 500 blocks away, else they are left out (the 500 and the rafts are agent defaults, unconfirmed). Inside one group it does not apply | 2027-01-01 | chat 2027-01-01 |
+| STP-131 | "a raiding party metastructure, 1-3 villager ships/rafts and 1-3 pillager ships close together with 1-2 sunk whole ships should be a meta structure in deep oceans, 3-6 per world" | Section 5.6 | 2027-01-01 | chat 2027-01-01 |
+| STP-132 | "incrase the pillager free zone, which will apply to all pillager structures, should be increased to a 1500 block radius" | Ships, forts, sieges, outposts and pillager camps. Replaces the 500 blocks of STP-105 | 2027-01-01 | chat 2027-01-01 |
+| STP-133 | "straight lines in the world gen, like on the volcano in seed 35, should be identified why they spawn and remove the" | CNT-142 of [plan_continents.md](plan_continents.md), section 2.35 | 2027-01-01 | chat 2027-01-01 |
+| STP-134 | "pillager blockades should spawn in the middle of straights and the ships should spread out more than other pillager ship meta structures" | Section 5.6. The pattern of STP-127 stays (staggered, parallel, facing both ways); only distance and place change | 2027-01-01 | chat 2027-01-01 |
+| STP-135 | "soften the pillager north/south pull again" | 1.35 times as likely at the north and south border as in the middle (1.9 before) | 2027-01-01 | chat 2027-01-01 |
+| STP-136 | "increase the number of villager ships, decrease the number of pillager ships, the count of villager pillager and rafts should be about equal" | About 260 of each on seed 35 (331, 240 and 224 before); answers the totals left open in STP-122 | 2027-01-01 | chat 2027-01-01 |
 
 ## 1. The trial
 
@@ -488,33 +496,36 @@ They only name the mod's templates and never copy them, and load only while Reva
 - **Frozen:** on the ice sheet at sea level. Up in an iceberg needs code, because the height of the ice is not known when a structure is placed.
 - The mod's own beached wrecks go up to 15 blocks deep.
 
-**Trial, fifth round** on the approved sea depth (CNT-141), seed 35: [inhabited ships](seed_preview/ships_35_inhabited.png), [wrecks](seed_preview/ships_35_wrecks.png), [wrecks from close up](seed_preview/ships_35_wrecks_close.png),
+**Trial, sixth round** on the approved sea depth (CNT-141), seed 35 without straight coasts (CNT-142): [inhabited ships](seed_preview/ships_35_inhabited.png), [wrecks](seed_preview/ships_35_wrecks.png), [wrecks from close up](seed_preview/ships_35_wrecks_close.png),
 [driftwood](seed_preview/ships_35_driftwood.png), [the new places from close up](seed_preview/ships_35_places_close.png), [wood of the nearest coast](seed_preview/ships_35_wood.png), [counts](seed_preview/ships_35.csv).
 Where no ruling names a number it is an agent default, unconfirmed; all of them stand at the top of `structures_src/ocean_ships.py`.
 
-**Inhabited ships** (STP-73 to STP-75, STP-85, STP-90 to STP-93)
+**Inhabited ships** (STP-73 to STP-75, STP-85, STP-90 to STP-93, STP-129 to STP-136)
 
 | | Where | Seed 35 |
 |---|---|---:|
-| Pillager ships | 500 blocks or more from a shore and from spawn; ten times as likely at 2,000 blocks as at a shore, 1.9 times at the north and south border as in the middle, four times from 5,400 blocks east or west on as at x = 0 (STP-122). A start in shallow water gets a second try in deep water | 90 starts, 36 of them fleets |
-| Villager ships | Near the shore, falling off to 1,200 blocks; 4.7 times as likely at x = 0 as at the east and west border. A start in deep water gets a second try in shallow water | 79 starts, 26 merchant convoys and 6 floating markets |
-| Villager rafts | 150 blocks or more from a shore, slowly rarer up to 3,000 blocks; none in frozen seas | 93 starts, 31 of them convoys |
-| Pillagers off a coastal village | One in five villages, 240 to 420 blocks off the shore, three in four a fleet | 28 of 121 villages, 24 fleets |
-| Villager ships off a coastal village | Medium 1, large 2, town or fortified village 3; 60 to 160 blocks off the shore. The village touches the coast | 82 ships at 34 villages |
-| Fort islands, castle islands | 1 to 3 pillager ships, 1 or 2 villager ships, 100 to 240 blocks off the shore | 7 at 4 forts, 2 at 2 castles |
-| Beside sky islands and sky villages | A merchant convoy 40 to 150 blocks from the edge, never below it | 3 and 7 |
-| Pillager fleets in straits | Shallow, up to 1,000 blocks wide, the way around 2,500 blocks or more; half of them, at least one | 1 of 2 |
-| Pillager fleets where channels fork | Three or more channels from 160 blocks wide meet in shallow water; half of them, at least one | 2 of 4 |
-| Pillager fleets at river mouths | Rivers from 3,000 blocks; three in ten, at least one | 4 of 14 |
-| Rafts on large lakes, on large rivers | 30 % per lake from 0.1 km², 10 % per river from 3,000 blocks, tunnels included | 3, 3 (one underground) |
+| Pillager ships | 500 blocks or more from a shore; ten times as likely at 2,000 blocks as at a shore, 1.35 times at the north and south border as in the middle, four times from 5,400 blocks east or west on as at x = 0. A start in shallow water gets a second try in deep water | 68 starts, 19 of them fleets |
+| Villager ships | Near the shore, falling off to 1,200 blocks; 4.7 times as likely at x = 0 as at the east and west border. A start in deep water gets a second try in shallow water | 119 starts; left: 63 alone, 37 merchant convoys, 6 floating markets |
+| Villager rafts | 150 blocks or more from a shore, slowly rarer up to 3,000 blocks; none in frozen seas | 121 starts; left: 71 alone, 35 convoys |
+| Raiding parties | Deep sea, 400 blocks or more from a shore, 700 from other pillagers, 2,500 from each other; 3 to 6 per world | 3 |
+| Blockades in straits | Shallow channels between two shores 130 to 1,000 blocks apart, the way around 2,500 blocks or more, 3 km² of water or more on both sides; three in ten, longest way around first, 2,500 blocks apart | 8 of 26 |
+| Blockades where channels fork | Three or more channels from 160 blocks wide meet in shallow water; half of them, at least one | 1 of 2 |
+| Blockades at river mouths | Rivers from 3,000 blocks; three in ten, at least one | 4 |
+| Pillagers off a coastal village | One in five villages, 240 to 420 blocks off the shore, three in four a fleet; none within 600 blocks of a blockade | 28 of 122 villages, 21 fleets |
+| Villager ships off a coastal village | Medium 1, large 2, town or fortified village 3; 60 to 160 blocks off the shore. The village touches the coast | At 27 villages |
+| Fort islands, castle islands | 1 to 3 pillager ships, 1 or 2 villager ships, 100 to 240 blocks off the shore | 4 forts, 3 castles |
+| Beside sky islands and sky villages | A merchant convoy 40 to 150 blocks from the edge, never below it | 4 and 6 |
+| Rafts on large lakes, on large rivers | 30 % per lake from 0.1 km², 10 % per river from 3,000 blocks, tunnels included | 3, 1 (underground) |
 | Pillager boats in wilderness rivers | Up to 10, at least 1,500 blocks apart, river at sea level, not on a lake | 10 |
 
-- **Fleets in straits, forks and river mouths** (STP-127): a cluster, not a barrier. 2 to 5 ships about 45 blocks apart along the channel, staggered to both sides, all parallel, some facing the other way, 45 blocks or more off the land.
-- **All ships on the map:** pillagers 331 (209 in the third round), villagers 240 (138), rafts 224 (234). A ship village counts as one. The totals stay until they are judged (STP-122).
-- **Fleets:** 2.7 ships on average in shallow water, 4.5 in deep water.
-- **Spawn ring:** spawn is on land on seed 35 and the nearest pillager ship lies 1,553 blocks away, so the 500 blocks change nothing there.
-- **Second try:** once, up to 320 blocks away along each axis. Where that misses too, the ship stays where it was. 96 % of the pillager starts end up in deep water, 80 % of the villager starts in shallow water.
-- 51 % of the pillager starts lie in the northern and southern sixth of the world (66 % before), which hold 36 % of the sea. 63 % of the pillager ships lie 5,400 blocks or more east or west, with 44 % of the sea. 44 % of the villager starts lie in the middle third from east to west, with 27 % of the sea.
+- **All ships on the map:** pillagers 256, villagers 266, rafts 262. A ship village counts as one. The starts that give this (`SHIPS`) fit seed 35; in the game the three rates have to be set from a count over several seeds.
+- **Pillager-free zone** (STP-132): 1,500 blocks around spawn for ships, forts, villages under siege, outposts, camps and siege vehicles. Nearest on seed 35: a ship at 1,651 blocks, a fort at 2,984.
+- **Distance between villagers and pillagers** (STP-130): 500 blocks from ship to ship and from ship to fort. The villagers give way: 47 groups left out on seed 35, 16 of them the ships of a village with pillagers off its shore or nearby. Nearest pair left: 508 blocks.
+- **Raiding party** (STP-131): 1 to 3 villager ships or rafts within 60 blocks, 1 to 3 pillager ships around them within 150, 1 or 2 mostly full wrecks on the sea floor below.
+- **Blockade** (STP-134): in the middle between the two shores. 2 to 5 ships about 105 blocks apart along the channel (fleets at sea from 44), staggered to both sides, all parallel, some facing the other way, 45 blocks or more off the land.
+- **Forts** (STP-129): 600 blocks or more from any village, and alone on their island. On seed 35 three of the four fort islands also held a village and land forts stood 100 to 400 blocks from one; now 601 blocks at the least, 746 in the middle, all 13 forts still find a place on each of the seeds 34 to 36.
+- **North and south** (STP-135): 35 % of the pillager starts lie in the northern and southern sixth of the world (51 % before), which hold 36 % of the sea: no pull is left to see on seed 35.
+- **Second try:** once, up to 320 blocks away along each axis. Where that misses too, the ship stays where it was. 97 % of the pillager starts end up in deep water, 71 % of the villager starts in shallow water.
 - **Merchant convoy:** 2 or 3 villager ships with up to 2 rafts. **Floating market:** the Towns & Towers ship village with 1 or 2 ships and 2 to 4 rafts, in shallow water too (STP-101).
 - The [ship village](renders/structures/village_ocean.png) is 10 boats on 78 x 74 blocks and reaches 2 blocks under the surface block; [the whole market](renders/structures/floating_market_mock.png), put together for the picture. Its start pool is empty two times out of three, so only one start in three would build until that is changed. The maps do not count this.
 
@@ -544,17 +555,18 @@ Where no ruling names a number it is an agent default, unconfirmed; all of them 
 | | Shallow sea | Deep sea | On land |
 |---|---|---|---|
 | Debris | 22 per km² at the shore, thinning out to 3.5 | Blanket of 3.5 per km², uneven (0.15 to 2.3 times that) | 451 |
-| Partial | Most at about 280 blocks from the shore | Anywhere | 33 |
-| Mostly full | Most at about 560 blocks | Anywhere | 7 |
+| Partial | Most at about 280 blocks from the shore | Anywhere | 32 |
+| Mostly full | Most at about 560 blocks | Anywhere | 6 |
 
 - Near the border debris lies 14 per km² thick up to 600 blocks from it, and back to normal at 1,400.
-- Partial and mostly full wrecks at sea: 67 % in shallow water. Middle distance from the shore there: debris 161 blocks, partial 240, mostly full 382.
-- All pieces: 4,586 debris, 775 partial, 206 mostly full (82, 14 and 4 %), STP-94.
+- Partial and mostly full wrecks at sea: 67 % in shallow water. Middle distance from the shore there: debris 169 blocks, partial 244, mostly full 349.
+- All pieces: 4,551 debris, 754 partial, 208 mostly full (83, 14 and 4 %), STP-94.
 - Three in ten wrecks have 1 to 4 pieces of debris around them. In the frozen sea 20 % of the pieces in shallow and 10 % in deep water are frozen in (STP-126).
-- **Pillager fleets in straits, forks and river mouths** (STP-117): 4 to 7 pieces on each side along the channel, one in three a partial wreck, 90 to 330 blocks away.
+- **Blockades** (STP-117): 4 to 7 pieces on each side along the channel, one in three a partial wreck, 120 to 420 blocks away.
+- **Raiding parties** (STP-131): 1 or 2 mostly full wrecks, sunk, within 120 blocks.
 - **River mouths** (STP-113): rivers from 3,000 blocks; 7 to 13 pieces of debris and 1 to 3 partial wrecks, sunk, within 380 blocks. Of two sea ends the one nearer to spawn is the mouth (RIV-25).
 - **Lakes and rivers** (STP-111): debris on the bed, 6 per km² of lake and one per 5,000 blocks of river; 17 and 34 on seed 35.
-- **Deserts** (STP-119): 1 to 3 mostly full wrecks in sand deserts, 150 blocks or more from the sea and 2,500 from each other; 3 on seed 35.
+- **Deserts** (STP-119): 1 to 3 mostly full wrecks in sand deserts, 150 blocks or more from the sea and 2,500 from each other; 1 on seed 35.
 
 **Graveyards** (STP-76, STP-79, STP-82): 16 to 28 pieces spread over up to 550 blocks around a point 150 to 450 blocks off the shore.
 
@@ -563,11 +575,11 @@ Where no ruling names a number it is an agent default, unconfirmed; all of them 
 - **Coral reefs** grow in the shallow warm ocean where the game's own noise for corals is above zero; that noise is the same in every world. Worked out with it, seed 35 has 11 km² of reef.
 - **High cliffs:** white, basalt, frozen, granite and Yosemite cliffs, stony shore, glacial chasm. Ground within 100 blocks of the sea is mostly above y 90 there, against y 68 on beaches.
 
-**Driftwood** (STP-81): shallow sea only, 228 places where the first trial had 571 in the same water, 2.5 times fewer. One place is 1 to 4 logs; the logs exist, a structure that places so few does not.
+**Driftwood** (STP-81): shallow sea only, 230 places where the first trial had 575 in the same water, 2.5 times fewer. One place is 1 to 4 logs; the logs exist, a structure that places so few does not.
 
 - Ten times the rate off mangrove swamps and jungle in the lukewarm and the warm sea: 49 % of the driftwood on 9 % of the shallow water. None off sand, red sand and gravel deserts. The same low rate off all other land.
 - **Fans at river mouths** (STP-114, STP-115): 40 to 65 places up to 950 blocks out where the high rate holds, 9 to 15 places up to 380 blocks out at temperate rivers from 600 blocks; shallow water only. 3 and 7 on seed 35.
-- **Under sky islands** (STP-121): 32 places per km² below the island and 120 blocks around it; 99 on seed 35.
+- **Under sky islands** (STP-121): 32 places per km² below the island and 120 blocks around it; 104 on seed 35.
 - Flotillas: 6 per world, only in the tenth of that water farthest from the shore (500 to 630 blocks on seed 35).
 
 **Pinned**
@@ -620,3 +632,4 @@ Seed choice (`performance-and-server #68`) can use `stats` from step 1 on: kinds
 - 2027-01-01: STP-101 to STP-121: fourth round on seed 35; straits, village ships, fort and castle islands, sky islands, river mouths, deserts and the wood of the coast on the map (section 5.6).
 - 2027-01-01: STP-122 to STP-127: fifth round; fleets as staggered clusters in straits, forks and river mouths, more of them far east and west, fewer wrecks on the ice, loot by size (section 5.6).
 - 2027-01-01: STP-128: wrecks get wood swaps; shares in section 5.6. The maps do not draw the wood of single pieces.
+- 2027-01-01: STP-129 to STP-136: sixth round on seed 35; forts away from villages, villagers away from pillagers, raiding parties, blockades in the middle of real straits, 1,500 blocks without pillagers around spawn, equal numbers of ships (section 5.6). Settlement points of seeds 34 to 36 redone.

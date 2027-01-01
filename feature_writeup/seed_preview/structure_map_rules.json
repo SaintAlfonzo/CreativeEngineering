@@ -1,5 +1,5 @@
 {
-	"_readme": "Trial rules of tools/structure_map.py (plan_structure_placement.md). Only the maps read this file; the game does not. thin: share of today's starts a group keeps, all other rules included. zones: factor per group in settled regions, country and wilderness. grids: other spacing and separation per group. frequency: other chance per structure. even_out: how strongly kinds above the middle of their group get rarer (0 off, 1 fully level). same_kind_gap: blocks between two of one kind. depth: blocks from the coast a sea structure prefers. untouched: groups that keep today's settings (settlements: owner, 2026-12-31, not started yet). every_kind: a kind that is missing gets one place.",
+	"_readme": "Trial rules of tools/structure_map.py (plan_structure_placement.md). Only the maps read this file; the game does not. thin: share of today's starts a group keeps, all other rules included. zones: factor per group in settled regions, country and wilderness. grids: other spacing and separation per group. frequency: other chance per structure. even_out: how strongly kinds above the middle of their group get rarer (0 off, 1 fully level). same_kind_gap: blocks between two of one kind. depth: blocks from the coast a sea structure prefers. spawn_free: no pillagers this close to spawn; forts and sieges (metas) keep to it too. metas.fort.from_villages: blocks between a fort and any village or castle; a fort on an island also shares it with none. untouched: groups that keep today's settings (settlements: owner, 2026-12-31, not started yet). every_kind: a kind that is missing gets one place.",
 	"left_out": ["nether_ruins", "underground_dungeons", "underground_cabins"],
 	"border_margin": 128,
 	"every_kind": true,
@@ -11,6 +11,7 @@
 	"thin": {"ocean_ruins": 0.5, "ocean_dungeons": 0.5, "boats": 0.5, "flotsam": 0.5, "ruins": 0.5, "way_signs": 0.6, "deadwood": 0.5, "remote": 0.6, "entrance_dungeons": 0.5, "pillager_settlements": 0.7, "surface_dungeons": 0.8, "sky": 0.7},
 	"frequency": {},
 	"same_kind_gap": {"ruins": 400, "remote": 500, "boats": 900, "pillager_settlements": 500, "surface_dungeons": 500},
+	"spawn_free": {"blocks": 1500, "groups": ["pillager_settlements", "vehicles"]},
 	"depth": {"minecraft:monument": [400, 9999], "philipsruins:ocean_fortress": [400, 9999]},
 	"metas": {
 		"border_chunks": 16,
@@ -19,7 +20,7 @@
 		"fortified": {"chunks": 15, "least_km2": 0.5, "km2_each": 6.0, "most_per_area": 1, "cover": 0.7, "apart": 300},
 		"siege": {"chunks": 15, "reach": 80, "remote": 3, "from_settled": 500, "cover_settled": 0.5, "cover_remote": 0.75, "apart": 1200},
 		"founding": 1.0, "to_water": 0.5, "off_water": 1.0, "dry": 40, "island_km2": [0.02, 3.0], "deep": {"blocks": 300},
-		"fort": {"deep": 5, "island": 4, "remote": 2, "bastille": {"deep": 1, "island": 0, "remote": 1}, "same": 3, "rise": 16, "cover": 0.8, "apart": 900},
+		"fort": {"deep": 5, "island": 4, "remote": 2, "bastille": {"deep": 1, "island": 0, "remote": 1}, "same": 3, "rise": 16, "cover": 0.8, "apart": 900, "from_villages": 600},
 		"castle": {"island_km2": [0.004, 0.12], "small_islands": 2, "cover_island": 0.5, "deep": 3, "island": 1, "remote": 0, "rise": 20, "cover": 0.8, "apart": 1200}
 	},
 	"savanna": {"in": ["terralith:fortified_village", "towns_and_towers:exclusives/village_mediterranean", "towns_and_towers:exclusives/village_iberian", "towns_and_towers:village_wooded_badlands"], "out": {"terralith:fortified_desert_village": ["terralith:savanna_badlands"], "towns_and_towers:village_badlands": []}},

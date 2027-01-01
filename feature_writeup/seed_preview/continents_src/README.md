@@ -66,3 +66,5 @@ Not a maintained tool; they ran in a scratch folder, and the paths in `lib.py` n
 | `feat.py` | The feature mode trial (`../feature_mode_trial.png`) |
 
 `climate.py` and `seeds16.py` also need the jars of Tectonic and Terralith unpacked, and the biome colors of `../biome_colors.csv`.
+
+The last step of a world, the bend that takes away straight coasts (CNT-142), is `../structures_src/bend.py`; `../structures_src/export.py` runs it when it saves the layers.

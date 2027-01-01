@@ -376,6 +376,7 @@ def after(w, K, out, new, only):
 	P = {g: np.array([(o[3], o[4]) for o in out if o[0] == g] or [(1e9, 1e9)]) for g in ('settlements', 'remote')}
 	out = [o for o in out if not (o[0] in K['hostile'] and (np.abs(P['settlements'] - (o[3], o[4])).max(1).min() < 192 or np.abs(P['remote'] - (o[3], o[4])).max(1).min() < 64))]
 	if not new: return out
+	F = RULES['spawn_free']; out = [o for o in out if o[0] not in F['groups'] or math.hypot(o[3], o[4]) >= F['blocks']]      # STP-132
 	G = RULES['same_kind_gap']; keep = []; seen = defaultdict(list)
 	for o in sorted(out, key=lambda o: roll(w['seed'], o[3], o[4], 77)):      # a fixed random order, so it does not matter which chunk comes first
 		g = G.get(o[0], 0)
@@ -586,7 +587,8 @@ def metas(w, z_, K):
 				if kind == 'town' and area[a] >= 2 and not any(o[6] == a for o in out): settle_at(kind, meta, 'none', inside & found, share, .15 * even, q['chunks'], q['cover'], q['apart'], 'no town may stand on this land')      # shown, for the owner to decide (CNT-D39)
 				break
 	# 3. sieges: small villages, one in a settled area, the others in open country, each in another climate
-	q = R['siege']; small = K['small_villages']; weapon = np.logical_or.reduce([ok_in(i) for i in K['weapons']]); fit = np.logical_or.reduce([ok_in(i) for i in small]) & weapon; used = {o[6] for o in out}; h = half(q['chunks'])
+	zz, xx = np.ogrid[:H, :W_]; calm = np.hypot(zz * FINE + FINE // 2 - HZ, xx * FINE + FINE // 2 - HX) >= RULES['spawn_free']['blocks']      # no pillagers near spawn (STP-132)
+	q = R['siege']; small = K['small_villages']; weapon = np.logical_or.reduce([ok_in(i) for i in K['weapons']]); fit = np.logical_or.reduce([ok_in(i) for i in small]) & weapon & calm; used = {o[6] for o in out}; h = half(q['chunks'])
 	cover = blur((num > 0).astype(float), h); settle_at('siege', 'village_siege_ring or village_siege_camp', small, fit & found & (z_['own'] == 0) & ~np.isin(num, list(used)), (num > 0) * (1. + R['founding'] * found), .15 * even, q['chunks'], q['cover_settled'], q['apart'])
 	off = far(num > 0, q['from_settled'] // FINE + 1) * FINE >= q['from_settled']; country = land & ~wild & (num == 0) & ~w.lake & off; water = blur((r | w.lake | w.sea).astype(float), 8)
 	open_ = (land & ~wild & (num == 0) & ~w.lake).astype(float); cover = blur(open_, h); n = 0
@@ -598,6 +600,7 @@ def metas(w, z_, K):
 		nonlocal cover
 		cover = blur((ledge & (rise <= q['rise'])).astype(float), max(half(chunks), 1)); near = far(~land | w.lake, 5) >= 2; score = {'deep': high + .3 * cover, 'island': .5 * high + .4 * cover + 1, 'remote': .4 * even + .3 * np.minimum(water, .4) + .3 * cover}[where]
 		place_ = {'deep': deep, 'island': land & (A >= R['island_km2'][0]) & (A <= R['island_km2'][1]) & (z_['kind'] == 0) & off, 'remote': country}[where] & near; got = 0
+		if kind == 'fort': place_ = place_ & away & ~(lived & (where == 'island'))
 		for _ in range(count):
 			left = [f for f in who if sum(o[2] == f for o in out) < q['same']]
 			if not left or not put(kind, meta, left, place_ & np.logical_or.reduce([ok_in(i) for i in left]), score, chunks, q['cover'], q['apart'], {'deep': 'deep wilderness', 'island': 'island', 'remote': 'remote'}[where]): break
@@ -607,7 +610,8 @@ def metas(w, z_, K):
 	for _ in range(q['small_islands']):
 		if not put('castle', 'red_roof_castle', C, isle & ok_in(C), full + .6 * cover + .004 * (y - 62), 4, q['cover_island'], q['apart'], 'small island'): break
 	for where in ('deep', 'island', 'remote'): alone('castle', 'red_roof_castle', [C], 4, where, q[where], q | {'same': 99})
-	q = R['fort']
+	q = R['fort']; t_ = terrain(w.no); P = [(o[4], o[3]) for o in place(t_, K['today'], False, only=('settlements',)) + [(0, 0, 0, *o[3:5]) for o in out]]      # villages of today's grid, settlement metas, castles: forts keep away from them and off their islands (STP-129); far() is up to 9 % long
+	i, j = cell(np.array(P, float)); i, j = i[land[i, j]], j[land[i, j]]; homes = np.zeros(num.shape, bool); homes[i, j] = True; o = int(q['from_villages'] * 1.09); away = calm & (far(homes, o // FINE + 2) * FINE >= o); lived = np.isin(L, np.unique(L[i, j]))
 	for where in ('deep', 'island', 'remote'): alone('fort', 'pillager_stronghold_siege', ['takesapillage:bastille'], 8, where, q['bastille'][where], q); alone('fort', 'pillager_stronghold_siege', K['forts'], 4, where, q[where], q)
 	return out
 
@@ -694,9 +698,9 @@ def street_sheets(nos):
 
 GRAY_OVER = (158, 158, 160)
 def meta_pools():                                # anchors of the largest settlements
-	P = pack(); size = {r['structure']: int(r['reach']) for r in csv.DictReader(open(SEED / 'structure_footprints.csv'))}; T = P['tags']; V = [i for i in T['meta/villages'] if 'mushroom' not in i and 'swamp' not in i]
+	P = pack(); size = {r['structure']: int(r['reach']) for r in csv.DictReader(open(SEED / 'structure_footprints.csv'))}; T = P['tags']; V = [i for i in T['meta/villages'] if 'mushroom' not in i and 'swamp' not in i]; today = P | {'pools': dict(P['pools'])}
 	sav = {n for v in P['pools'].values() for n in v if GROUPS_.get(n.split(':')[1], ('',))[0] == 'Savanna'}; q = RULES['savanna']; P['pools'].update({i: {*P['pools'].get(i, ())} | sav for i in q['in']} | {i: {*P['pools'].get(i, ())} - sav - {*v} for i, v in q['out'].items()})      # CNT-137, CNT-138, until the pack has them
-	return dict(pools=P['pools'], towns=sorted(i for i in T['meta/fortified_towns'] if 'castle' not in i), small_villages=sorted((i for i in V if size.get(i, 80) <= RULES['metas']['siege']['reach']), key=lambda i: size.get(i, 80)), weapons=sorted(T['meta/siege_weapons']), forts=sorted(i for i in T['meta/pillager_strongholds'] if 'bastille' not in i and 'mushroom' not in i))
+	return dict(today=today, pools=P['pools'], towns=sorted(i for i in T['meta/fortified_towns'] if 'castle' not in i), small_villages=sorted((i for i in V if size.get(i, 80) <= RULES['metas']['siege']['reach']), key=lambda i: size.get(i, 80)), weapons=sorted(T['meta/siege_weapons']), forts=sorted(i for i in T['meta/pillager_strongholds'] if 'bastille' not in i and 'mushroom' not in i))
 
 def region_sheet(nos, trial, box=(-HX, -HZ, HX, HZ), bpp=14):
 	sys.path.insert(0, str(ROOT / 'tools')); import world_map as M

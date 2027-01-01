@@ -150,6 +150,7 @@ Rows: `biomes #34` to `#36`. Open decisions: [plan_continents_decisions.md](plan
 | CNT-139 | "village path surface is a worldgen item that needs to be solved, depends on climate and size" | Section 2.33, row `structure-rates-and-groups #17`; table of blocks: CNT-D40 | 2026-12-31 | chat 2026-12-31 |
 | CNT-140 | "the oceans need to be tuned so thin seperation between continents results in little to no deep ocean, average seperation between continents results in strips of deep ocean between (1/3 shallow, 1/3 deep, 1/3 shallow), and far separation between continents should results in blobs of deep ocean that start a certain distance from shores. the border deep ocean tuning can be adjusted to spawn more deep ocean if needed" | Section 2.34. Replaces the pools of CNT-33 in the center; the deep edge stays | 2026-12-31 | chat 2026-12-31 |
 | CNT-141 | "sea depth trial is approved, the ~50 percent deep/shallow split is good" | Section 2.34 as drawn: thin under 700 blocks, far over 2,100 (answers CNT-D42) | 2027-01-01 | chat 2027-01-01 |
+| CNT-142 | "straight lines in the world gen, like on the volcano in seed 35, should be identified why they spawn and remove the" | Section 2.35 | 2027-01-01 | chat 2027-01-01 |
 
 ## 1. What makes the continents
 
@@ -1064,6 +1065,31 @@ The gap at a point is its way over water to the nearest continent plus the way t
 - The widths 700 and 2,100 are approved (CNT-141). Middle width of the gaps on seeds 34 to 36: 1,500 to 2,500 blocks.
 - To build: `seafloor()` in `bounds.py`, which also sets the floor height.
 
+### 2.35 Straight coasts (CNT-142)
+
+[Seed 35 before and after](seed_preview/coast_bend_35.png).
+
+**Why they were there.** Not from Minecraft's land noise: 3 % of its coast is straight (stays within 12 blocks of a line for 400 blocks). Three of our own steps cut land away afterwards:
+
+- **Straits and breaks between continents** (`cracks()`, `rift()` in `bounds.py`). Their sides have no bends shorter than about 700 blocks, and they cut so steeply that the whole drop lies within one 50-block step. The coast then follows the cut and the 50-block grid instead of the land noise. The volcano's east shore was the side of such a strait, 600 blocks long. With these cuts 9 to 12 % of the coast is straight.
+- **The border limit** (`limit()`): a floor of 520 blocks that it often reaches, straight along x = 7,500.
+- **Strips of land left between two cuts**, two or three cells wide, drawn as dotted diagonal lines.
+
+**What is done.** One last step on the finished world (`structures_src/bend.py`): strips up to 100 blocks wide that join nothing turn into sea, then the whole map is bent in waves of 480 and 210 blocks by about 60 blocks. Coasts, heights, biomes, climate lines, rivers and ponds move together.
+
+| Seeds 34, 35, 36 | Before | After |
+|---|---|---|
+| Shores running exactly north-south or east-west for 500 blocks or more | 7, 11, 17 | 1, 0, 0 |
+| The same for 300 blocks or more | 61, 68, 92 | 8, 14, 11 |
+| Longest | 840, 1,260, 880 blocks | 620, 480, 480 |
+| Land | 47.1, 43.1, 43.5 % | 47.1, 42.8, 43.3 % |
+
+- Continents, rivers, ponds and the share of each climate band stay the same.
+- **Why not in the cuts themselves:** tried with short waves on every cut. The coasts came out as good, but climate lines and biomes are worked out from the coast, so they were dealt anew: temperate land 22 -> 30 %, the volcano on another island, two lands joined.
+- **In the game:** a shift of x and z in front of the land, climate and river fields, as Minecraft's own shift noise does. The strips need the cuts to meet without a gap. Row: `biomes #44`.
+- The crater of the volcano on seed 35 is lopsided now.
+- Only the saved layers of seeds 34 to 36 are bent. Older pictures of these seeds, the topographic maps and `world_map.py --step` still show the world before this step, mostly less than 150 blocks off, 240 at most.
+
 ## 3. Changing it
 
 In Creative Worldgen, as one step between Minecraft's continent function and Tectonic's curve, so that all users of the number (Tectonic, Terralith's arches and
@@ -1267,3 +1293,4 @@ Land and sea of an 80,000 x 80,000 map take 0.15 seconds outside the game, so st
 - 2026-12-31: CNT-138, CNT-139: desert village and badlands village out of savanna, street surface by climate and size as a trial (2.33). Open: CNT-D40.
 - 2026-12-31: CNT-140: sea depth by the gap between continents, trial on the saved layers (2.34). Row: `biomes #43`. Open: CNT-D40, CNT-D42.
 - 2027-01-01: CNT-141: sea depth of 2.34 approved. Next: `seafloor()` of the generator (`biomes #43`). Open: CNT-D40.
+- 2027-01-01: CNT-142: straight coasts explained and removed with a last step that bends the finished world; layers of seeds 34 to 36 replaced (2.35). Row: `biomes #44`. Open: CNT-D40.
