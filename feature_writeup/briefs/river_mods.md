@@ -74,6 +74,25 @@ Added 2026-12-31 for the choice of water drops and base. Dynamic Waters: its cod
 Nobody has: streams that leave a river for another one, underground rivers that follow a mountain range, or springs with magma and bubble columns. Tectonic's underground rivers follow
 its ridge noise, which is not where the ranges of the clustered world are.
 
+## 2b. Beds, banks and the land around
+
+Added 2027-01-01. Dynamic Waters: `shore/` and the valley functions of `HydrologyManager.java` [src]. Streams Reflowing: its page and changelogs [doc].
+
+| | Dynamic Waters | Streams Reflowing |
+|---|---|---|
+| Bands | Deep bed, bed (3 blocks), edge (1), shore (1 to 2.6, by noise), bank top (5 blocks, up to 4 high) | Rings: bed, waterline, bank, a second bank if wanted; they grow with the stream |
+| Mix | Weighted lists in patches of 4 to 6 blocks; "keep" leaves the land's own block (3 to 7 parts of about 9) | Several blocks per ring in patches, size can be set; ragged outer edge |
+| Chosen by | 8 kinds of land, and about 80 palette files for biomes and biome tags, 13 of them for Terralith; separate mixes for rapids, silt, shore, bars, flats | Biome or tag; changes where the stream is steep, fast, bending, near its mouth or long and flat |
+| Examples | Forest shore: podzol, coarse dirt, rooted dirt, grass. Grassland bed: 80 % gravel, 20 % clay. Lush: mud, moss, clay | Gravel bed and grassy bank; sand in deserts; rock in mountains; granite bed in jungle |
+| Bank shape | Flat strip (at least 4 blocks, or half the river's width, changing by half), a bank up to 3 high, then a slope of 0.15 that steepens slowly, up to 200 blocks out. Shifted by noise of 6 blocks, 1 block of roughness | Steep on the outside of bends, bars on the inside, slopes back to the land "instead of ending in a wall" |
+| Waterline | On wide rivers ragged: tufts of ground in the water and puddles in the bank | Shore band steps in and out; wider around large lakes |
+| Plants | By kind of land: share of blocks with plants, cane, water plants | Thin out with distance; the biome's own plants are run again near the water |
+
+**What Streams Reflowing changed after user feedback** [doc]: bank materials first reached too far and ended in a hard line; now at most a tenth of the stream's width, with only rare patches higher up. Walls where a bank met the valley, one-block pits and ridges, lone
+pillars and steps along chunk borders were each fixed later. Sand and gravel over caves drained the stream. Width, depth and style now change gradually along the way.
+
+**License:** the palette files and shore code of Dynamic Waters are MPL-2.0 and may be used with their notice. Streams Reflowing: ideas only.
+
 ## 3. Dynamic Waters 15.1.0
 
 Code paths are at commit `ce4263b`, under `src/main/java/com/AdamNew/dynamicwaters/`:

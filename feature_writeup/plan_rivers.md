@@ -125,6 +125,9 @@ Row: `biomes #35`. Open decisions: [plan_rivers_decisions.md](plan_rivers_decisi
 | RIV-114 | "do a smaller 1k by 1k pregen test on a different seed first for me to join the game and preview" | Seed 35 around x -2,080, z 1,650: lake at y 111, its elevated river, a sea level river | 2027-01-01 | AskUserQuestion 2027-01-01 |
 | RIV-115 | "raise the ground for the fix as well" | RIV-D11: the real generation raises the ground by 4.3 blocks, so that the game matches the maps; built with the continents (`biomes #34`). The preview worlds have it already | 2027-01-01 | chat 2027-01-01 |
 | RIV-116 | "update it with the smaller world and prepare it to generate the first version of seed 35" | Instance with the test world, and the whole west continent of seed 35, roll 1, before seed 34 roll 2 (RIV-109) | 2027-01-01 | chat 2027-01-01 |
+| RIV-117 | "river and stream beds and banks need better block palettes" | Section 9.1, draft | 2027-01-01 | chat 2027-01-01 |
+| RIV-118 | "rivers and lakes should blend with the terrain around them more, rounding out the river banks and smoothing out the greater area around the lakes" | Section 9.2, draft | 2027-01-01 | chat 2027-01-01 |
+| RIV-119 | "a stone pattern not blended with the hill is south of that lake"; "dont build anything yet" | Section 9.3; analysis only until RIV-D12 to RIV-D15 are answered | 2027-01-01 | chat 2027-01-01 |
 
 ## 1. The evaluation area
 
@@ -421,6 +424,40 @@ The game builds the world of a map in a stripped instance. Nothing of it ships; 
 - **Ground 4.3 blocks lower than on the maps.** Measured in a save of the pack (6,046 points, the same from y 64 to 160) and in a preview world. All continent and river maps show the ground too high by that much. The world files add it, so
   that the game shows the map. The real generation raises the ground by the same 4.3 (RIV-115).
 
+## 9. Beds, banks and shores (RIV-117 to RIV-119, draft, nothing built)
+
+Measured in the test world on seed 35 ([lake from above](seed_preview/preview_s35_lake111_shore.png), 5 pixels per block). How other mods do it: [river_mods.md](briefs/river_mods.md) 2b.
+
+| Seen | Measured | Cause |
+|---|---|---|
+| Plain beds and banks | Beds are 49 to 69 % dirt; 59 % of the first blocks beside the sea level river are grass, 87 % from the second on | Nothing of ours lays blocks: the land's own surface runs on under the water |
+| Banks look the same everywhere | Sea level river, middle heights over the water: 1 block at 3 to 6 blocks out, 2 at 6 to 12, 5 at 12 to 24, 9 at 24 to 48; the same on both sides of a bend by construction | One fixed slope, no flat strip, no noise, no difference between inside and outside of a bend |
+| Steep land around the lake | Ground 16 blocks over the water right at the shore (five other lakes on seeds 34 and 35: 3 to 5); south shore 16 up within 8 blocks | The water level follows the lowest tenth of the ground around it, and high lakes may stand on land with up to 30 blocks of difference. The basin is cut in, and the land around it is left as it was |
+| Straight shores | East and south shore run along x and z; Of 91 lakes, 11 have more than 35 % of their shore along x or z (even would be 22 %, this lake has 27 %) | The lowered land value is kept on a grid of 50 blocks. Kinks are 1.4 times as strong on its lines, and a lake of 80 blocks is less than two cells wide |
+| Gray patches with hard edges | Three bands: light gray terracotta, clay, cyan terracotta | Terralith's own surface of Temperate Highlands, one noise with three limits. In the pack today, wherever that biome is |
+| Stone stripes on slopes | Rows of stone and grass, also beside the lake | Terralith's rule for steep ground looks at two neighbors only, so on even slopes it flips from step to step |
+
+### 9.1 Blocks
+
+- **Bands by distance from the water's edge:** deep bed, shallow bed (last 3 blocks), waterline (1 block), shore (1 to 3, changing along the river), bank top (up to 5), then the land's own ground. Wider for wider rivers, never more than about a tenth of the
+  width.
+- **Patches, not single blocks:** each band has a weighted mix laid in patches of 4 to 6 blocks. Half or more of the shore mix is "keep the ground that is there", so that the bank frays into the land.
+- **By biome family** (forest, conifer, grassland, lush, cold, dry, desert, badlands, highland, beach), with own rows for single biomes. One CSV table.
+- **By what the water does:** gravel and cobblestone at drops and narrow places, sand and gravel on the inside of bends, clay, mud and silt in still stretches and lakes, bare rock where the bank is steep.
+- **Plants last:** grasses, ferns, cane and water plants, thinning out away from the water, from the biome's own list.
+
+### 9.2 Shape
+
+- **Rivers:** a flat strip one block over the water, half as wide as the river and changing by up to half; then a short bank up to 3 high; then a slope that starts at about 1 in 7 and slowly steepens until it meets the land. A noise shifts the whole profile by up
+  to 6 blocks. Outside of a bend: steep, little strip. Inside: wide, flat bar.
+- **Lakes, place:** the ground at the shore may stand at most about 6 blocks over the water in the middle case. Otherwise the level goes up, or the lake goes elsewhere.
+- **Lakes, shore:** lowered land value on a grid of 10 instead of 50 blocks for small lakes, and the shoreline rounded.
+- **Lakes, land around:** the same profile as for rivers, wider. The land is drawn toward it, fully at the shore and fading out to nothing at the distance of RIV-D13. Hills stay, walls become slopes. Large natural cliffs may stay on one side.
+
+### 9.3 Terralith's patches
+
+The bands and the stone stripes are not ours and show far from any water too. Borders of the bands get mixed in patches, and the rule for steep ground looks at the slope over several blocks. How far this reaches: RIV-D12.
+
 ## Order
 
 | Step | What | Who | Built | Run state | Blocker |
@@ -431,6 +468,7 @@ The game builds the world of a map in a stripped instance. Nothing of it ships; 
 | 4 | Trial in the preview: sea level rivers, high lakes and ponds (section 6), temperate | agent | 2026-12-31 | n/a | |
 | 5 | Trial on seed 34: real lakes, underground rivers with links, still rivers above sea level (6.0); then, when the still water stands, lakes, ponds, flowing rivers and streams; then seeds 35 and 36 | agent | in part | n/a | step 4 |
 | 5b | Preview worlds (section 8): a 1,000 x 1,000 test on seed 35, then its west continent, roll 1; seed 34 roll 2 later | agent, owner looks | 2027-01-01 | test world generated, checked and seen in a client; continent of seed 35 starts, generated by the owner | owner's look |
+| 5c | Beds, banks and shores (section 9), then the test world again | agent | no | not run | RIV-D12 to RIV-D15 |
 | 6 | Creative Streams: water blocks with current, then each part of section 7 | agent | no | not run | step 5; `biomes #34` |
 
 ## Running changes
@@ -455,3 +493,4 @@ The game builds the world of a map in a stripped instance. Nothing of it ships; 
 - 2027-01-01: RIV-104 to RIV-114: world files and the mod Creative Preview, for looking at the rivers in the game (section 8); maps found to be 4.3 blocks too high (RIV-D11).
 - 2027-01-01: test world on seed 35 finished, `tools/preview_instance.py`, file of seed 34 roll 2; holes in the outline of whole continents found in the client and fixed.
 - 2027-01-01: RIV-115 and RIV-116: the real generation raises the ground by 4.3 blocks; file of the west continent of seed 35; the owner's instance filled.
+- 2027-01-01: first notes of the owner on the test world (RIV-117 to RIV-119); causes measured, section 9 drafted, RIV-D12 to RIV-D15 opened.
