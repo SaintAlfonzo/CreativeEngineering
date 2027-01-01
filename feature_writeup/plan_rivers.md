@@ -69,6 +69,13 @@ Row: `biomes #35`. Open decisions: [plan_rivers_decisions.md](plan_rivers_decisi
 | RIV-58 | "the underground river part itself must be at least half the length of the southwestern most under river to spawn, and elevated still rivers can only attatch to already existing under rivvers" | Section 6.0: that river is 868 blocks long, so at least 434; replaces the 800 of RIV-52. Branches may still be short | 2026-12-31 | chat 2026-12-31 |
 | RIV-59 | "mark a note to investigate very slow wavelike currents in the ocean for anything not in motion toward spawn" | `biomes #42`. Read as: what does not move by itself drifts toward spawn | 2026-12-31 | chat 2026-12-31 |
 | RIV-60 | "give me a rough group of 10x10k seeds (6 seeds) to preview this generation with" | Section 6.0, seeds 34 to 36 and 47 to 49 | 2026-12-31 | chat 2026-12-31 |
+| RIV-61 | "all sea level lakes, large to medium, should spawn from the real terrain building instead of placed" | Section 6.0: the land value of the terrain is lowered there, nothing is placed | 2026-12-31 | chat 2026-12-31 |
+| RIV-62 | "id like rolls to look like the middle where a large and a small lake connect through sea level rivers with some frequency" | Section 6.0: a large lake without company gets a smaller one nearby in 65 % of cases, and lakes link to each other first | 2026-12-31 | chat 2026-12-31 |
+| RIV-63 | "elevated lakes, even slightly above sea level, are placed as features later" | Not drawn; replaces "a lake on a river's way is cut down to sea level" | 2026-12-31 | chat 2026-12-31 |
+| RIV-64 | "surface lakes should spawn before surface rivers, as surface rivers should route between surface lakes and seas" | Section 6.0, order of work | 2026-12-31 | chat 2026-12-31 |
+| RIV-65 | "placed lakes should look like the generated ones in shore and bed patterns" | For the elevated lakes, when they are built: same noise for shore and bed | 2026-12-31 | chat 2026-12-31 |
+| RIV-66 | "dont place ponds yet" | None placed; natural basins under 120 blocks wide are not drawn as water | 2026-12-31 | chat 2026-12-31 |
+| RIV-67 | "seed 48 has a river that curves around a bay and gets cutoff at the sharp curve, this river should have canceled earlier" | Section 6.0: a river that comes within 400 blocks of the sea ends there | 2026-12-31 | chat 2026-12-31 |
 
 ## 1. The evaluation area
 
@@ -157,7 +164,7 @@ Water never runs uphill: every arm that leaves a river has to end at the same he
 
 ## 6. Trial: sea level rivers, high lakes and ponds
 
-### 6.0 Seed 34: lakes, underground rivers, rivers above sea level (RIV-40 to RIV-60)
+### 6.0 Seed 34: lakes, underground rivers, rivers above sea level (RIV-40 to RIV-67)
 
 ![Six seeds, 10,000 x 10,000 each](seed_preview/topo_six_seeds.png)
 
@@ -165,15 +172,30 @@ Seed 34 up close, three rolls: [topo_34_still.png](seed_preview/topo_34_still.pn
 lakes and rivers above sea level, and the cliff with a waterfall of 73 blocks around x -3,290, z 2,210, [topo_34_cliff.png](seed_preview/topo_34_cliff.png).
 Six seeds: one roll each, height lines every 12 blocks, one point per 10 blocks, each section placed where the temperate band is largest (seed 34: around the known area). Seeds 47 to 49 use the worlds of the structure maps.
 
-Script: `continents_src/water_net.py`, prices in its `KN`.
+Scripts: `continents_src/lake_basins.py` (lakes), `sea_rivers.py` (rivers at sea level), `water_net.py` (the rest); numbers in their `KN`.
 
-- **Lakes.** Where the pack's own ground already goes below sea level inland, the lake is that basin with its real shore: the large lake in the south, about 1,060 blocks wide and down to about y 1. The cap of 600
-  does not touch these. The other lakes of the old design were only outlines on flat ground at y 78 to 83. They now grow along low ground from their middle and get a bed of up to 8 blocks.
-- **Height of a lake.** A placed lake stands at the height of its shore. Only when a sea level river runs into it is it cut down to sea level, with valley sides like the river's.
+- **Order:** lakes, then rivers at sea level, then underground rivers.
+- **Lakes at sea level** are terrain. The pack makes oceans where its land value falls below about -0.22 (inland median 0.13); where that happens inland, a lake with a natural shore and bed appears. To get more of them the
+  value is lowered at chosen spots to about -0.26, fading out over two to three radii, and the ground is worked out anew with the pack's own noises. Spots: 70 % of the lakes of the old design that lie on ground below y 90,
+  outside the ranges and 300 blocks or more from the sea; and a smaller one near a large lake that has no company (RIV-62). Up to 600 blocks wide, rarely up to 1,000. In the mod this is a term in the land value.
+
+  | Seed | Land (km²) | Lakes from 120 blocks wide: before | now |
+  |---|---:|---:|---:|
+  | 34 | 302 | 15 | 27 |
+  | 35 | 276 | 9 | 15 |
+  | 36 | 279 | 8 | 11 |
+  | 47 | 220 | 8 | 13 |
+  | 48 | 298 | 10 | 17 |
+  | 49 | 288 | 9 | 15 |
+
+- **Rivers at sea level:** each lake first looks for the cheapest way to another lake (half price) or the sea, at most 5,000 blocks and 40 % tunnel; every chain of lakes then reaches the sea where that is possible, a
+  large one often twice. Rivers from coast to coast fill up to one per 20 km² (a river of a lake counts in full from 1,500 blocks), at most half of it tunnel. Within 400 blocks of the sea a river ends there. Some lakes stay
+  without a river: no way cheap enough, or a landmass under 9 km².
+- **Two kinds of tunnel:** a sea level river passes under ground from y 95 on its way and comes out again; an underground river is a river of its own that follows a range below ground.
 - **Underground rivers** start where a range line comes within 240 blocks of the sea and follow the range. Up to 230 blocks to each side of the line cost the same, so they meander there, pulled toward sea level
   lakes and rivers nearby. They stay under ground of y 95 or higher (96 to 100 % of their length in the three rolls); mean distance from the line 90 to 195 blocks, largest 330. A river may end in a lake on the way.
 - **Links** leave underground rivers, sea level rivers and lakes near high ground. The first half of the tries looks only for lakes and rivers at sea level; links to the coast or between two tunnels are allowed up to
-  the same number. At least 60 % of a link lies under ground of y 95 or higher. The shorter, the likelier; at least 600 blocks between two links. Three rolls: 2, 2 and 0 links; 5.7 to 8.3 km underground in all.
+  the same number. At least 60 % of a link lies under ground of y 95 or higher. The shorter, the likelier; at least 600 blocks between two links.
   In each roll the range itself also opens into the large lake. An underground river that touches no other and is shorter than 434 blocks is dropped; branches may be short.
   Rivers are worked out per landmass, more tries on more than 20 km², so they are the same whatever section a map shows.
 - **Still rivers above sea level** (not drawn now; the trial still starts them from tunnels, to be replaced by RIV-56): in highland biomes, outside the ranges, where the ground differs by at most 28 blocks within 120; one
@@ -284,3 +306,4 @@ Mod id `creativestreams`. Each part is built on its own and has its own switch: 
 - 2026-12-31: RIV-45 to RIV-51: waterfalls wherever a river cannot go down smoothly, meandering underground rivers that mostly link lakes and rivers, map of sea level water only; RIV-D10 opened.
 - 2026-12-31: RIV-52 to RIV-54: short separate underground rivers dropped, still rivers on tall flat ground with climbing tunnels, maps with still water only; RIV-D10 answered.
 - 2026-12-31: RIV-55 to RIV-60: maps without elevated rivers, six seeds of 10,000 x 10,000, least length 434, rivers per landmass; tunnels drain still rivers downward; ocean currents noted.
+- 2026-12-31: RIV-61 to RIV-67: sea level lakes made by the terrain (`lake_basins.py`), lakes before rivers, rivers between lakes and seas, rivers end near a coast; both maps redrawn.

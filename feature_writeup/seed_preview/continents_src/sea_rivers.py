@@ -15,9 +15,9 @@ from PIL import Image, ImageDraw
 ROOT = Path(__file__).resolve().parents[3]; sys.path.insert(0, str(ROOT / 'tools')); import world_map as W
 SEA, TUNNEL, HIGH = 63, 95, 110
 C = 40                                           # blocks per cell of the search
-KN = dict(tunnel=7., highland=22., range=350, mouth=600., cut=7., coast=4., coast_reach=500, apart=1000, far=.45, wild=.5, to_lake=.35, tries=2, taste=.6, mass=9., widest=600, lakes_apart=900, ponds_apart=650, huge=.12, huge_widest=2000, frozen=2.)
+KN = dict(tunnel=7., highland=22., range=350, mouth=600., cut=7., coast=4., coast_reach=500, apart=1000, far=.45, wild=.5, link=.5, link_most=5000, link_tunnel=.4, second=.5, shore=10, tunnel_most=.5, attempts=6, tries=2, taste=.6, mass=9., widest=600, lakes_apart=900, ponds_apart=650, huge=.12, huge_widest=2000, frozen=2.)
 # price of a block of tunnel (flat low ground = 1) in mountains and in highland (high ground farther than `range` from a range line), of each tunnel mouth, cut depth that adds 1 (squared), factor and reach near the coast,
-# distance between rivers, least length (x the root of the area), strength of the random field, chance that a river ends in a lake, starts tried, strength of the random taste for coasts, least landmass (km2),
+# distance between rivers, least length (x the root of the area), strength of the random field, factor on the price of a link that ends in another lake instead of the sea, longest link of a lake (blocks), largest share of it in tunnels, chance of a second way to the sea for a large lake, cells from the sea at which a river ends there, largest share of a river in tunnels, attempts per missing river, starts tried, strength of the random taste for coasts, least landmass (km2),
 # widest high lake: a wider hollow is filled less high, until it falls into lakes of at most this width; least distance between high lakes and to a pond;
 # chance that a hollow wider than `widest` stays one huge lake, up to huge_widest; frozen land counts this many times less for the number of rivers
 N16 = [(a, b, 2.2361) for a, b in ((-2, -1), (-2, 1), (-1, -2), (-1, 2), (1, -2), (1, 2), (2, -1), (2, 1))]
@@ -74,18 +74,95 @@ def base(no, w=None):                                    # ground, coast and lak
 	mount = away(two(near) > 0, KN['range'] / C + 1) * C < KN['range']; cold = np.bincount(mass.ravel(), (two(w.zone == 0) > .5).ravel(), minlength=n + 1) * C * C / 1e6
 	return w, g, sea, low, mass, sorted(big, key=lambda k: -area[k]), area, mount, cold
 
+def inland(p, shore, first, last):               # a river that comes back to the sea ends there: its longest stretch away from the coast, with the cells up to the sea where it has a coast end
+	near = np.array([shore[v] <= KN['shore'] for v in p]); e = np.flatnonzero(np.diff(np.r_[1, near.astype(int), 1])); runs_ = [(e[k], e[k + 1]) for k in range(0, len(e) - 1, 2)]
+	if not runs_: return ([] if first and last else p), first, last      # never away from the coast
+	if not first: a, b = runs_[0] if runs_[0][0] <= 3 or not last else max(runs_, key=lambda v: v[1] - v[0])
+	elif not last: a, b = runs_[-1]
+	else: a, b = max(runs_, key=lambda v: v[1] - v[0])
+	def mouth(c, rest):                          # from cell c to the sea: the rest of the route if it goes there directly, else the shortest way
+		if len(rest) <= 2.2 * shore[c] + 4: return rest
+		o = []
+		while shore[c] > 1: c = min(((c[0] + x, c[1] + z) for x, z, _ in N8 if 0 <= c[0] + x < shore.shape[0] and 0 <= c[1] + z < shore.shape[1]), key=lambda v: shore[v]); o.append(c)
+		return o
+	return (mouth(p[a], p[:a][::-1])[::-1] if first else p[:a]) + p[a:b] + (mouth(p[b - 1], p[b:]) if last else p[b:]), first, last
+
+def lake_links(rng, m, g, sea, low, shore, under, price):      # lakes come first: every one gets a way to another lake or to the sea
+	L, n = label(m & low); size = np.bincount(L.ravel(), minlength=n + 1); ids = [int(k) for k in np.argsort(-size) if k and size[k] >= 6]; group = {k: k for k in ids}; out = []; taken = []; h, wd = g.shape; to_sea = {k: 0 for k in ids}; linked = {k: 0 for k in ids}; F = KN['link']
+	def search(ks, lakes, coast):                # the cheapest way out of these lakes
+		other = np.isin(L, [e for e in ids if e not in ks]); pr = price * np.where(away(other, 5) <= 4, 5, 1) if other.any() else price.copy()      # not along the shore of another lake
+		if taken: near = away(np.isin(np.arange(h * wd).reshape(h, wd), [a * wd + b for a, b in taken]), 10); pr = pr * np.where(near < 9, 6, 1)
+		P = pr.tolist(); start = [tuple(v) for v in np.argwhere(np.isin(L, ks)).tolist()]; D = {s: 0. for s in start}; far = dict.fromkeys(start, 0.); prev = {}; q = [(0., s) for s in start]; done = set(); best = None
+		while q:
+			d, c = heapq.heappop(q)
+			if c in done: continue
+			done.add(c)
+			if best and d * F > best[0]: break
+			j = int(L[c]); kind = None
+			if j and j not in ks and j in group:
+				if lakes and group[j] != group[ks[0]]: kind = ('lake', j, d * F)
+				else: continue
+			elif j not in ks and shore[c] <= 1:
+				if coast and far[c] * C > 300 and all(math.hypot(c[0] - a, c[1] - b) * C > 1500 for a, b in ends): kind = ('sea', 0, d)
+				else: continue
+			if kind:
+				if best is None or kind[2] < best[0]: best = (kind[2], c, kind[0], j)
+				continue
+			if far[c] * C > KN['link_most']: continue
+			for a, b, t in N8 + N16:
+				e = (c[0] + a, c[1] + b)
+				if not (0 <= e[0] < h and 0 <= e[1] < wd) or e in done or not m[e]: continue
+				x = d + P[e[0]][e[1]] * t + (KN['mouth'] / C if under[e] != under[c] else 0)
+				if x < D.get(e, 1e18): D[e] = x; far[e] = far[c] + t; prev[e] = c; heapq.heappush(q, (x, e))
+		if not best: return None
+		p = [best[1]]
+		while p[-1] in prev: p.append(prev[p[-1]])
+		return None if np.mean([under[v] for v in p]) > KN['link_tunnel'] else (p[::-1], best[2], best[3])
+	ends = []
+	def add(k, got):
+		p, kind, j = got; taken.extend(p[2:-2])
+		if kind == 'lake':
+			a, b = group[k], group[j]; linked[j] += 1
+			for e in group: group[e] = a if group[e] == b else group[e]
+		else: ends.append(p[-1]); to_sea[k] += 1
+		linked[k] += 1
+		for v, s in ((k, 1), (j, -1)):           # a little way into the lake, so that river and lake meet
+			if v: c = np.argwhere(L == v).mean(0); e = np.array(p[0 if s > 0 else -1]); w = c - e; x = tuple((e + w * min(1, 2 / max(np.hypot(*w), .1))).round().astype(int).tolist()); p = [x] + p if s > 0 else p + [x]
+		out.append((p, False, kind == 'sea'))
+	for k in ids:
+		if linked[k] and rng.random() > .3: continue
+		got = search([k], True, not linked[k])
+		if got: add(k, got)
+	for a in {group[k] for k in ids}:            # every chain of lakes reaches the sea, a large one often twice
+		K = [k for k in ids if group[k] == a and linked[k]]
+		if not K: continue
+		for _ in range(2):
+			n_ = sum(to_sea[k] for k in K)
+			if n_ >= 2 or n_ == 1 and (size[K[0]] * C * C < math.pi * 175 ** 2 or rng.random() > KN['second']): break
+			got = search(K, False, True)
+			if not got: break
+			add(int(L[got[0][0]]), got)
+	return out, ends
+
 def plan(q):
 	no, per, roll, (g, sea, low, mass, big, area, mount, cold), only = q; rng = np.random.default_rng([no, roll]); h, wd = g.shape; shore = away(sea, KN['coast_reach'] / C); under = (g >= TUNNEL) & ~low
-	price = np.where(under, np.where(mount, KN['tunnel'], KN['highland']), 1 + (np.maximum(g - SEA - 3, 0) / KN['cut']) ** 2); price = np.where(low, .15, price) * (1 + (KN['coast'] - 1) * (shore < KN['coast_reach'] / C)); price *= np.exp(KN['wild'] * (field(rng, g.shape, 30) * .8 + field(rng, g.shape, 9) * .7)); out = []; count = {}
+	price = np.where(under, np.where(mount, KN['tunnel'], KN['highland']), 1 + (np.maximum(g - SEA - 3, 0) / KN['cut']) ** 2); price = np.where(low, .15, price) * (1 + (KN['coast'] - 1) * (shore < KN['coast_reach'] / C)) * np.where(shore <= 4, 3, 1); price *= np.exp(KN['wild'] * (field(rng, g.shape, 30) * .8 + field(rng, g.shape, 9) * .7)); out = []; count = {}
+	def line(p, first, last):                    # cells -> points, one per 10 blocks; first, last: these ends lie on the coast
+		n0 = len(p); p, first, last = inland(p, shore, first, last)
+		if len(p) < 8 or first and last and (len(p) < .35 * n0 or len(p) < 30 or np.mean([under[v] for v in p]) > KN['tunnel_most']): return False
+		p = np.array(p, float); used[tuple(p.astype(int).T)] = True
+		t = np.pad(p, ((6, 6), (0, 0)), 'edge'); s = np.stack([np.convolve(t[:, v], np.hanning(15)[1:-1] / np.hanning(15)[1:-1].sum(), 'valid') for v in (0, 1)], 1); u = np.linspace(0, len(s) - 1, len(s) * 4); s = np.stack([np.interp(u, np.arange(len(s)), s[:, v]) for v in (0, 1)], 1)
+		i, j = np.clip(np.round(s).astype(int), 0, (h - 1, wd - 1)).T; d = runs(under[i, j] & ~low[i, j], 16); y = g[i, j]; s = s * C + C / 2 - (W.HZ, W.HX); out.append(reach(s, d, np.where(low[i, j], SEA, y), sea, first, last)); return True
 	for k in big:
 		if only is not None and k not in only: continue
-		rng = np.random.default_rng([no, roll, k]); m = mass == k; n = int((area[k] - cold[k] + cold[k] / KN['frozen']) / per + .5); count[k] = n; far = KN['far'] * math.sqrt(area[k]) * 1000 / C; used = np.zeros_like(m); ends = []; coast = np.argwhere(m & (shore <= 1)); lakes = np.argwhere(m & low & (shore > 20)); inner = m
-		for _ in range(n):
-			taste = np.exp(KN['taste'] * field(rng, g.shape, 45)); near = away(used, KN['apart'] / C) / (KN['apart'] / C) if used.any() else np.ones_like(g); P = (price * (1 + 4 * (1 - near))).tolist(); free = inner & ~(away(used, 9) < 8 if used.any() else used); best = None; lake_end = len(lakes) and rng.random() < KN['to_lake']
+		rng = np.random.default_rng([no, roll, k]); m = mass == k; n = int((area[k] - cold[k] + cold[k] / KN['frozen']) / per + .5); count[k] = n; far = KN['far'] * math.sqrt(area[k]) * 1000 / C; used = np.zeros_like(m); coast = np.argwhere(m & (shore <= 1)); inner = m
+		links, ends = lake_links(rng, m, g, sea, low, shore, under, price); made = sum(min(1, len(out[-1][0]) / 150) for e in links if line(*e)); made = int(made + .5)      # a river of a lake counts in full from 1,500 blocks
+		for _ in range(KN['attempts'] * max(n - made, 0)):
+			if made >= n: break
+			taste = np.exp(KN['taste'] * field(rng, g.shape, 45)); near = away(used, KN['apart'] / C) / (KN['apart'] / C) if used.any() else np.ones_like(g); P = (price * (1 + 4 * (1 - near))).tolist(); free = inner & ~(away(used, 9) < 8 if used.any() else used) & ~(away(low & m, 6) < 5); best = None
 			for _ in range(KN['tries']):
-				S = lakes if lake_end else coast
 				for _ in range(40):
-					s = tuple(int(v) for v in S[rng.integers(len(S))])
+					s = tuple(int(v) for v in coast[rng.integers(len(coast))])
 					if free[s] and all(math.hypot(s[0] - a, s[1] - b) * C > 1500 for a, b in ends): break
 				else: continue
 				D = {s: 0.}; prev = {}; hq = [(0., s)]; done = set(); top = None
@@ -107,20 +184,16 @@ def plan(q):
 					p = [top[1]]
 					while p[-1] in prev: p.append(prev[p[-1]])
 					best = (top[0], p)
-			if not best: continue
-			p = np.array(best[1], float); ends += [best[1][0]] + ([] if lake_end else [best[1][-1]]); used[tuple(p.astype(int).T)] = True
-			t = np.pad(p, ((6, 6), (0, 0)), 'edge'); s = np.stack([np.convolve(t[:, v], np.hanning(15)[1:-1] / np.hanning(15)[1:-1].sum(), 'valid') for v in (0, 1)], 1); u = np.linspace(0, len(s) - 1, len(s) * 4); s = np.stack([np.interp(u, np.arange(len(s)), s[:, v]) for v in (0, 1)], 1)
-			i, j = np.clip(np.round(s).astype(int), 0, (h - 1, wd - 1)).T; d = runs(under[i, j] & ~low[i, j], 16); y = g[i, j]; s = s * C + C / 2 - (W.HZ, W.HX)
-			out.append(reach(s, d, np.where(low[i, j], SEA, y), sea, lake_end))
+			if best and line(best[1], True, True): made += 1; ends += [best[1][0], best[1][-1]]
 	return per, roll, out, count
 
-def reach(s, d, y, sea, lake_end):               # the ends on the coast run on into the sea
+def reach(s, d, y, sea, first, last):            # the ends on the coast run on into the sea
 	S = np.argwhere(sea[1:-1, 1:-1]) + 1
-	for end in (0, -1):                          # the first point is the target, always a coast
-		if end and lake_end: continue
+	for end in (0, -1):
+		if not (last if end else first): continue
 		c = (s[end] + (W.HZ, W.HX)) / C - .5; q = S[np.argmin(((S - c) ** 2).sum(1))] * C + C / 2 - (W.HZ, W.HX); v = q - s[end]; n = np.linspace(.1, 1, 10)[:, None] * v * (1 + 40 / max(np.hypot(*v), 1)) + s[end]; a = np.zeros(10, bool); b = np.full(10, SEA)
 		s, d, y = (np.r_[s, n], np.r_[d, a], np.r_[y, b]) if end else (np.r_[n[::-1], s], np.r_[a, d], np.r_[b, y])
-	return s, d, y, bool(lake_end)
+	return s, d, y, not (first and last)
 
 def runs(d, least):                              # drop tunnels and gaps shorter than so many points (10 blocks each)
 	d = d.copy()
