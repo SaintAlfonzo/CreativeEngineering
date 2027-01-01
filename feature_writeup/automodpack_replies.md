@@ -1,6 +1,6 @@
 # Replies to the AutoModpack developer (drafts, 2026-12-31; the owner posts them)
 
-Rows: `releases #18`, `releases #20`. Order: the new issue first, since the replies to #604 and #607 name it (replace `#NEW`).
+Rows: `releases #18`, `releases #20`. No reply names another issue, and plain confirmations stay short (owner, 2026-12-31).
 
 ## 1. New issue
 
@@ -8,7 +8,7 @@ Title: `Connection: TE makes GitHub Pages close the connection after every answe
 
 > ### Bug description
 >
-> With a pack on GitHub Pages, a first install often fails on a few small files. It is not #604: that fix works. Every request carries
+> With a pack on GitHub Pages, a first install often fails on a few small files. Every request carries
 > `Connection: TE` (`Connection.TE_OFFER`). GitHub Pages reads a `Connection` header without `keep-alive` as "close", so it answers one
 > request and drops the connection with the rest of the pipeline on it. Each file then depends on retries, and some run out of them.
 >
@@ -48,7 +48,7 @@ Title: `Connection: TE makes GitHub Pages close the connection after every answe
 >
 > ### Versions
 >
-> Minecraft 1.19.2, Forge 43.3.9, ATLauncher, Ubuntu 22.04. AutoModpack 5.0.0-rc.12 with #607 (031b952). `main` still had the same
+> Minecraft 1.19.2, Forge 43.3.9, ATLauncher, Ubuntu 22.04. AutoModpack 5.0.0-rc.12, built from 031b952. `main` still had the same
 > line on 2026-12-31.
 >
 > ### Other information
@@ -63,7 +63,7 @@ Title: `Connection: TE makes GitHub Pages close the connection after every answe
 >
 > | | Runs that lost files | Retried takes per run | Lanes |
 > |---|---|---|---|
-> | rc.12 with #607 | 11 of 16 | 4 to 21 | 4 to 5 |
+> | 031b952 unchanged | 11 of 16 | 4 to 21 | 4 to 5 |
 > | with the change | 0 of 24 | 0 | 1 |
 >
 > The changed line has been tested in that harness, not in a game yet. In plain sockets, 6 requests on one connection got 1 answer with
@@ -73,59 +73,40 @@ Title: `Connection: TE makes GitHub Pages close the connection after every answe
 
 ## 2. Reply to #604 (gzip ranges, closed)
 
-> Confirmed fixed in a real client, thank you. Tested with rc.12 plus #607 (Forge 1.19.2) on GitHub Pages:
+> Confirmed fixed in rc.12 on my GitHub Pages site: one install and five updates in a real client, and all 44 files matched the published
+> ones. Ranged downloads work too. Thank you!
 >
-> - The client installed one signed version and updated through five more. No `ObjectSizeMismatchException` any more.
-> - After one update I compared all 44 pack files with the published ones: identical.
-> - Ranges work as well: an update rebuilt a 1.4 MiB jar from its installed version with 125 KiB over the wire.
->
-> First installs from GitHub Pages can still lose files for a different reason, the `Connection: TE` header. I opened #NEW for it, with a
-> one-line fix.
->
-> Disclosure: drafted with Claude (AI).
+> Drafted with Claude (AI).
 
 ## 3. Reply to #605 (links under GameMode, closed)
 
-Before posting: confirm that "Open folder" opened the folder. The logs cannot show it; delete that line if it was not tried.
-
-> You asked about the real GameMode: it works. Tested with rc.12 plus #607 on Ubuntu 22.04 (GNOME), started by ATLauncher through
-> `gamemoderun`, where nothing opened before:
+> Confirmed fixed with the real GameMode (Ubuntu 22.04, ATLauncher through `gamemoderun`): the links open, and all three files were
+> picked up from Downloads. Thank you!
 >
-> - The download pages opened from the manual download screen.
-> - "Open folder" opened the folder.
-> - All three CurseForge files were found in Downloads and verified within 30 seconds, and the update finished.
->
-> Disclosure: drafted with Claude (AI).
+> Drafted with Claude (AI).
 
 ## 4. Reply to #607 (version folders, pull request)
 
-> Tested against my setup, and it does everything I asked for in #606. Thank you for building it, and so quickly. It replaces my own
-> patch completely.
+> Tested 031b952 on 1.19.2 Forge, client and server, with a signed export on GitHub Pages and `advertised-documents-path`. It all works:
 >
-> Setup: 031b952 built for 1.19.2-forge, unchanged, on client and server. Signed static export on GitHub Pages, shared `/objects/`,
-> `advertised-documents-path = "/v/test-N"`, `modpack-host = false`.
+> - Updates from folder to folder, over 6 versions
+> - Switching the folder with `/automodpack config reload` while the server runs
+> - Going back a version and forward again
+> - Unattended rollback after an update that could not start
 >
-> | Tested in the game | Result |
-> |---|---|
-> | Join with a fresh client | Works, apart from #NEW, which is not caused by this PR |
-> | Update from one folder to the next, 6 published versions | The client followed the server each time |
-> | Change the folder, then `/automodpack config reload` | Joining clients got the new version while the old one still ran |
-> | Go back a version (`/v/test-9` to `/v/test-8`) and forward again | The client followed both ways, with nothing stale |
-> | Server update that cannot start, unattended rollback | The server returned to the previous folder by itself, and the client could join again |
+> Not tested: `advertised-path` and the `documents` option of `export-http`.
 >
-> Not tested: `advertised-path`, the `documents` option of `export-http` (my script lays out the folders), Windows, other Minecraft
-> versions.
+> Ready to merge from my side. Thank you for building it so quickly!
 >
-> From my side this is ready to merge. The only open point is #NEW, which affects every GitHub Pages host, with or without folders.
->
-> Disclosure: tested by me, results collected and drafted with Claude (AI).
+> Drafted with Claude (AI).
 
 ## 5. Reply to #606 (the request, open)
 
-> #607 covers this completely, including the unattended rollback that was the reason for the request. Test results are in the pull
-> request. This can be closed when it is merged.
+> The pull request covers this completely, including unattended rollback. Tested and working, thank you!
+>
+> Drafted with Claude (AI).
 
 ## After posting
 
-- The next AutoModpack release with both #607 and the fix for #NEW replaces our local build (R94). Then repeat a fresh import.
+- The next AutoModpack release with both #607 and the `Connection: TE` fix replaces our local build (R94). Then repeat a fresh import.
 - The thank-you message with the two smaller requests (`releases #20`) is separate: [plan_update_pipeline.md](plan_update_pipeline.md).
