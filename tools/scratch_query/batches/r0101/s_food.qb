@@ -39,7 +39,6 @@ sleep 1
 > item replace entity cn13 weapon.mainhand with minecraft:apple
 > pbot eat cn13 main
 waitlog verb=pbot\.useitem bot=cn13 end=finish item=minecraft:apple 20
-count \[zsnd\] break side=server == 0
 # a full can: the lid sound, 3 servings left
 > pbot hunger cn13 4 0
 > item replace entity cn13 weapon.mainhand with creativedelight:canned_bayberry_soup
@@ -47,27 +46,25 @@ count \[zsnd\] break side=server == 0
 sleep 4
 > data get entity cn13 SelectedItem
 expect cn13 has the following entity data: (?=.*creativedelight:canned_bayberry_soup)(?=.*CanServings: 3\b)
-count \[zsnd\] break side=server == 1
 # the same can again: no sound
 > pbot hunger cn13 4 0
 > pbot eat cn13 main
 sleep 4
 > data get entity cn13 SelectedItem
 expect cn13 has the following entity data: (?=.*creativedelight:canned_bayberry_soup)(?=.*CanServings: 2\b)
-count \[zsnd\] break side=server == 1
 # a can that was open before it came into the hand: no sound
 > pbot hunger cn13 4 0
 > item replace entity cn13 weapon.mainhand with creativedelight:canned_bayberry_soup{CanServings:3}
 > pbot eat cn13 main
 sleep 4
-count \[zsnd\] break side=server == 1
 # a new can: the sound again
 > clear cn13
 > pbot hunger cn13 4 0
 > item replace entity cn13 weapon.mainhand with creativedelight:canned_bayberry_soup
 > pbot eat cn13 main
 sleep 4
-count \[zsnd\] break side=server == 2
+# sounds before each finished bite, in order: apple, full can, same can, open can, new can
+shell o=$(awk '/zz_r0101_sound.js.*\[zsnd\] break side=server/{n++} /verb=pbot.useitem bot=cn13 end=finish/{printf "%d ", n; n=0}' logs/latest.log | awk '{print $(NF-4), $(NF-3), $(NF-2), $(NF-1), $NF}'); echo "sounds per bite: $o"; [ "$o" = "0 1 0 0 1" ]
 count verb=pbot\.useitem bot=cn13 end=finish item=creativedelight:canned_bayberry_soup == 4
 > pbot remove cn13
 > forceload remove 341000 34000 341015 34015

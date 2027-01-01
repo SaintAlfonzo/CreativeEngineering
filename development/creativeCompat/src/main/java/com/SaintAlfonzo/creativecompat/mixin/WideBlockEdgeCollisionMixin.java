@@ -14,12 +14,12 @@ import net.minecraft.world.level.block.state.BlockState;
 /**
  * The sloped corners of a train hull or boiler reach into the block diagonally next to it. Vanilla skips a block one
  * edge away from the moving box unless it is a moving piston, so those corners had no collision; this lets hulls and
- * boilers ({@link HullShapes.ReachesDiagonally}) through too. The only {@code is} call (m_60713_) in computeNext.
+ * boilers ({@link HullShapes.ReachesDiagonally}) through too. The only {@code is} call (m_60713_) in computeNext, which keeps its name (it overrides Guava's).
  */
 @Mixin(value = BlockCollisions.class, remap = false)
 public abstract class WideBlockEdgeCollisionMixin {
 
-	@Redirect(method = "m_186411_", remap = false, require = 0, at = @At(value = "INVOKE", remap = false,
+	@Redirect(method = "computeNext()Lnet/minecraft/world/phys/shapes/VoxelShape;", remap = false, require = 0, at = @At(value = "INVOKE", remap = false,
 			target = "Lnet/minecraft/world/level/block/state/BlockState;m_60713_(Lnet/minecraft/world/level/block/Block;)Z"))
 	private boolean creativecompat$edgeToo(BlockState state, Block movingPiston) {
 		return state.is(movingPiston) || state.getBlock() instanceof HullShapes.ReachesDiagonally;

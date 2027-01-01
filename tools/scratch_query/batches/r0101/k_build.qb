@@ -88,7 +88,7 @@ do {"wait": "chunks"}
 > cdevtest use 112112 120 6 held=minecraft:sunflower face=up hit=0.5,1.0,0.5 hand=main
 do {"wait": 20}
 > cdevtest be 112106 120 6
-expect verb=be .*id:"minecraft:poppy".*id:"minecraft:cornflower".*id:"minecraft:oxeye_daisy"
+expect verb=be .*id:\W{1,2}minecraft:poppy.*id:\W{1,2}minecraft:cornflower.*id:\W{1,2}minecraft:oxeye_daisy
 > cdevtest count 112100 120 0 112115 122 15 minecraft:sunflower
 expect verb=count block=minecraft:sunflower .*\bn=4\b
 do {"look": {"from": "112108.0 122.6 1.6", "at": "112108.0 120.6 6.5"}}

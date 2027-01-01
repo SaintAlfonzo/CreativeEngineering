@@ -212,7 +212,7 @@ expect verb=use main=empty off=empty state="?creativecompat:floral_planter
 > cdevtest use 340060 -60 34200 held=minecraft:dandelion face=north hit=0.5,0.8,0.0 hand=main
 > cdevtest use 340060 -60 34200 held=minecraft:azure_bluet face=north hit=0.85,0.8,0.0 hand=main
 > cdevtest be 340060 -60 34200
-expect verb=be .*Slot:0b,id:"minecraft:poppy".*Slot:1b,id:"minecraft:dandelion".*Slot:2b,id:"minecraft:azure_bluet"
+expect verb=be .*Slot:0b,id:\W{1,2}minecraft:poppy.*Slot:1b,id:\W{1,2}minecraft:dandelion.*Slot:2b,id:\W{1,2}minecraft:azure_bluet
 > cdevtest use 340060 -60 34200 held=minecraft:allium face=north hit=0.5,0.8,0.0 hand=main
 expect verb=use main=minecraft:allium\*1
 > cdevtest use 340060 -60 34200 held=minecraft:air face=north hit=0.5,0.8,0.0 hand=main
