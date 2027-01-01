@@ -1,0 +1,34 @@
+{
+  "variants": {
+    "extended=false,facing=north": {
+      "model": "creativecompat:block/floral_planter"
+    },
+    "extended=true,facing=north": {
+      "model": "creativecompat:block/floral_planter_extended"
+    },
+    "extended=false,facing=east": {
+      "model": "creativecompat:block/floral_planter",
+      "y": 90
+    },
+    "extended=true,facing=east": {
+      "model": "creativecompat:block/floral_planter_extended",
+      "y": 90
+    },
+    "extended=false,facing=south": {
+      "model": "creativecompat:block/floral_planter",
+      "y": 180
+    },
+    "extended=true,facing=south": {
+      "model": "creativecompat:block/floral_planter_extended",
+      "y": 180
+    },
+    "extended=false,facing=west": {
+      "model": "creativecompat:block/floral_planter",
+      "y": 270
+    },
+    "extended=true,facing=west": {
+      "model": "creativecompat:block/floral_planter_extended",
+      "y": 270
+    }
+  }
+}

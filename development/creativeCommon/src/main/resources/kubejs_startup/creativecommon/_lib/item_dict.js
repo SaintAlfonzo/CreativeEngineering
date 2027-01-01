@@ -12742,6 +12742,7 @@ i.large_pet_bed_white            = 'creativecompat:large_pet_bed_white';
 i.large_pet_bed_yellow           = 'creativecompat:large_pet_bed_yellow';
 i.hay_bed                        = 'creativecompat:hay_bed';
 i.cat_whisker                    = 'creativecompat:cat_whisker';  // Creative Compat cats/CatWhiskers
+i.floral_planter                 = 'creativecompat:floral_planter';  // Creative Compat compat/FloralPlanter
 
 // ===== cloudstorage  -  17 new  (21 items, 4 already mapped) =====
 i.angry_cloud_in_a_bottle = 'cloudstorage:angry_cloud_in_a_bottle';

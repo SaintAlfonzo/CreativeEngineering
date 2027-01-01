@@ -31,8 +31,12 @@ ServerEvents.recipes(e => {
 	// Beautify's hanging pot is the Rich Hanging Pot: its soil is Farmer's Delight rich soil, so the recipe takes one
 	// (feature_writeup/flower_pots.md 3.4). Was rope over a flower pot.
 	R.remove({ id: 'beautify:hanging_pot' }, e)
-	// Floral Enchantment's large pot is hidden (global.removedItems; flower_pots.md 3.2.9)
+	// Floral Enchantment's large pot is hidden (global.removedItems; flower_pots.md 3.2.9); the Floral Planter (Creative
+	// Compat) takes its place: Supplementaries' flower box shape with terracotta (potions/enchanting #7)
 	R.remove({ id: 'floralench:large_pot' }, e)
+	if (Item.exists(i.floral_planter)) {
+		R.shaped(Item.of(i.floral_planter, 2), ['TDT', 'TTT'], { T: i.terracotta, D: i.dirt }, e, 'floral_planter')
+	}
 	R.shaped(i.rich_hanging_pot, ['A', 'B', 'C'], { A: i.beautify_rope, B: i.flower_pot, C: i.rich_soil }, e)
 })
 

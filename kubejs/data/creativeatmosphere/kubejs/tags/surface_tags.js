@@ -536,7 +536,7 @@ ServerEvents.tags('block', e => {
 		'/^nethersdelight:[a-z_]*(furnace|smoker)$/', '/^vinery:(fermentation_barrel|wine_press)$/',
 		item.matrix_enchanter, item.monster_box, item.feeding_trough, 'quark:*_furnace',
 		item.capsid, item.gustmaker, item.transmutation_table, 'oldguns:*', 'blocky_siege:*',
-		'supplementaries:*', item.pet_drum, item.jeweler_workbench, 'wares:delivery_table',
+		'supplementaries:*', item.floral_planter, item.pet_drum, item.jeweler_workbench, 'wares:delivery_table',
 		item.lightroom, 'projectred_fabrication:*_table', 'creativelabels:*', 'cookingforblockheads:cooking_table',
 		'neapolitan:*milk*_cauldron', 'myrtrees:tree_tap', item.framing_saw,
 		// every door not in camouflage or another 1.00 tier (TODO blockrunner #20)

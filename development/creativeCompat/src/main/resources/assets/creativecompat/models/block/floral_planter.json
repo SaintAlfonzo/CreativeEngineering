@@ -1,0 +1,400 @@
+{
+  "parent": "minecraft:block/block",
+  "render_type": "minecraft:cutout",
+  "textures": {
+    "pot": "floralench:blocks/large_pot",
+    "soil": "minecraft:block/dirt",
+    "particle": "floralench:blocks/large_pot"
+  },
+  "elements": [
+    {
+      "name": "foot north",
+      "from": [
+        2,
+        0,
+        2
+      ],
+      "to": [
+        14,
+        8,
+        8
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            2,
+            8,
+            14,
+            16
+          ],
+          "texture": "#pot"
+        },
+        "east": {
+          "uv": [
+            8,
+            8,
+            14,
+            16
+          ],
+          "texture": "#pot"
+        },
+        "west": {
+          "uv": [
+            2,
+            8,
+            8,
+            16
+          ],
+          "texture": "#pot"
+        },
+        "down": {
+          "uv": [
+            2,
+            9,
+            14,
+            15
+          ],
+          "texture": "#pot",
+          "cullface": "down"
+        }
+      }
+    },
+    {
+      "name": "foot south",
+      "from": [
+        2,
+        0,
+        8
+      ],
+      "to": [
+        14,
+        8,
+        14
+      ],
+      "faces": {
+        "south": {
+          "uv": [
+            2,
+            8,
+            14,
+            16
+          ],
+          "texture": "#pot"
+        },
+        "east": {
+          "uv": [
+            2,
+            8,
+            8,
+            16
+          ],
+          "texture": "#pot"
+        },
+        "west": {
+          "uv": [
+            8,
+            8,
+            14,
+            16
+          ],
+          "texture": "#pot"
+        },
+        "down": {
+          "uv": [
+            2,
+            9,
+            14,
+            15
+          ],
+          "texture": "#pot",
+          "cullface": "down"
+        }
+      }
+    },
+    {
+      "name": "rim north",
+      "from": [
+        0,
+        8,
+        0
+      ],
+      "to": [
+        16,
+        16,
+        1
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            8,
+            16,
+            16
+          ],
+          "texture": "#pot",
+          "cullface": "north"
+        },
+        "south": {
+          "uv": [
+            0,
+            8,
+            16,
+            16
+          ],
+          "texture": "#pot"
+        },
+        "east": {
+          "uv": [
+            15,
+            8,
+            16,
+            16
+          ],
+          "texture": "#pot",
+          "cullface": "east"
+        },
+        "west": {
+          "uv": [
+            0,
+            8,
+            1,
+            16
+          ],
+          "texture": "#pot",
+          "cullface": "west"
+        },
+        "up": {
+          "uv": [
+            0,
+            8,
+            16,
+            9
+          ],
+          "texture": "#pot",
+          "cullface": "up"
+        },
+        "down": {
+          "uv": [
+            0,
+            15,
+            16,
+            16
+          ],
+          "texture": "#pot"
+        }
+      }
+    },
+    {
+      "name": "rim south",
+      "from": [
+        0,
+        8,
+        15
+      ],
+      "to": [
+        16,
+        16,
+        16
+      ],
+      "faces": {
+        "south": {
+          "uv": [
+            0,
+            8,
+            16,
+            16
+          ],
+          "texture": "#pot",
+          "cullface": "south"
+        },
+        "north": {
+          "uv": [
+            0,
+            8,
+            16,
+            16
+          ],
+          "texture": "#pot"
+        },
+        "east": {
+          "uv": [
+            0,
+            8,
+            1,
+            16
+          ],
+          "texture": "#pot",
+          "cullface": "east"
+        },
+        "west": {
+          "uv": [
+            15,
+            8,
+            16,
+            16
+          ],
+          "texture": "#pot",
+          "cullface": "west"
+        },
+        "up": {
+          "uv": [
+            0,
+            8,
+            16,
+            9
+          ],
+          "texture": "#pot",
+          "cullface": "up"
+        },
+        "down": {
+          "uv": [
+            0,
+            15,
+            16,
+            16
+          ],
+          "texture": "#pot"
+        }
+      }
+    },
+    {
+      "name": "rim west",
+      "from": [
+        0,
+        8,
+        1
+      ],
+      "to": [
+        1,
+        16,
+        15
+      ],
+      "faces": {
+        "west": {
+          "uv": [
+            1,
+            8,
+            15,
+            16
+          ],
+          "texture": "#pot",
+          "cullface": "west"
+        },
+        "east": {
+          "uv": [
+            1,
+            8,
+            15,
+            16
+          ],
+          "texture": "#pot"
+        },
+        "up": {
+          "uv": [
+            0,
+            1,
+            1,
+            15
+          ],
+          "texture": "#pot",
+          "cullface": "up"
+        },
+        "down": {
+          "uv": [
+            0,
+            1,
+            1,
+            15
+          ],
+          "texture": "#pot"
+        }
+      }
+    },
+    {
+      "name": "rim east",
+      "from": [
+        15,
+        8,
+        1
+      ],
+      "to": [
+        16,
+        16,
+        15
+      ],
+      "faces": {
+        "east": {
+          "uv": [
+            1,
+            8,
+            15,
+            16
+          ],
+          "texture": "#pot",
+          "cullface": "east"
+        },
+        "west": {
+          "uv": [
+            1,
+            8,
+            15,
+            16
+          ],
+          "texture": "#pot"
+        },
+        "up": {
+          "uv": [
+            0,
+            1,
+            1,
+            15
+          ],
+          "texture": "#pot",
+          "cullface": "up"
+        },
+        "down": {
+          "uv": [
+            0,
+            1,
+            1,
+            15
+          ],
+          "texture": "#pot"
+        }
+      }
+    },
+    {
+      "name": "soil",
+      "from": [
+        1,
+        8,
+        1
+      ],
+      "to": [
+        15,
+        14,
+        15
+      ],
+      "faces": {
+        "up": {
+          "uv": [
+            1,
+            1,
+            15,
+            15
+          ],
+          "texture": "#soil"
+        },
+        "down": {
+          "uv": [
+            1,
+            9,
+            15,
+            15
+          ],
+          "texture": "#pot"
+        }
+      }
+    }
+  ]
+}

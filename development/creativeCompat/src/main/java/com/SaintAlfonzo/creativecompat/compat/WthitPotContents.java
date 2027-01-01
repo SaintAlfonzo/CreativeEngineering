@@ -41,7 +41,7 @@ import xfacthd.framedblocks.common.blockentity.FramedFlowerPotBlockEntity;
 /**
  * WTHIT plugin: "Contains: Poppy" on every block that holds plants (feature_writeup/flower_pots.md 3.3): vanilla and
  * modded {@code potted_*} pots, the framed pot, Supplementaries' hanging pot and flower box, Another Furniture's
- * planter boxes, Beautify's hanging pot and botanist workbench, Floral Enchantment's large pots, Vinery's pot and box.
+ * planter boxes, Beautify's hanging pot and botanist workbench, Floral Enchantment's large pots, the Floral Planter, Vinery's pot and box.
  * Several plants in slot order; the same plant twice as "2 Poppy". A Twigs silt pot shows "Rooted Dirt: Yes / No"
  * instead (plants grow on it only when filled); planters show nothing (the plant is its own block above them). Also names a Beautify hanging pot standing on the ground "Rich Pot".
  *

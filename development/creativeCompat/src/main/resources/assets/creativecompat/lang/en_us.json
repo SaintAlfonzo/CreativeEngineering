@@ -190,6 +190,7 @@
   "block.creativecompat.large_pet_bed_red": "Large Red Pet Bed",
   "block.creativecompat.large_pet_bed_black": "Large Black Pet Bed",
   "block.creativecompat.hay_bed": "Hay Bed",
+  "block.creativecompat.floral_planter": "Floral Planter",
   "item.creativecompat.cat_whisker": "Cat Whisker",
   "gui.creativecompat.pet_card.owner": "Owner: %s",
   "gui.creativecompat.pet_card.health": "Health: %s / %s",

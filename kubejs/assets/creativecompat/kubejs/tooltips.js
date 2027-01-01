@@ -243,6 +243,9 @@ ItemEvents.tooltip(e => {
 		[i.flower_box, ['Can be placed on walls', col.norm]]
 	);
 	addTooltipPattern(e, '*:*_planter_box', ['Can be placed on walls', col.norm]);
+	if (global.has('supplementaries', 'floralench')) {
+		addTooltips(e, [i.floral_planter, ['Small flowers go inside, tall flowers grow on top', col.norm]]);
+	}
 	// Silt pots are soil for any plant once filled with rooted dirt (SiltPotSoilMixin)
 	addTooltipPattern(e, 'twigs:*silt_pot', ['Use Rooted Dirt on it to fill it; plants then grow on top', col.norm]);
 })

@@ -661,3 +661,5 @@ creativedelight:nether_sourdough_block,food,a dough block: like the other dough 
 delightful:nut_dough,food,a dough: floats and burns like the others (the name rule made it a nut)
 creativedelight:mushroom_stew_bottle,container,a glass bottle: sinks like the other bottled foods (the soup tag made it food)
 creativedelight:suspicious_stew_bottle,container,a glass bottle: sinks like the other bottled foods (the soup tag made it food)
+creativecompat:floral_planter,stone,terracotta like Supplementaries planter; newer than the dump
+upgrade_aquatic:mulberry_bread,food,a bread (the name rule reads mulberry)

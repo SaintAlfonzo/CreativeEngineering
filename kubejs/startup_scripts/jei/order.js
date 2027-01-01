@@ -737,7 +737,7 @@ global.jeiOrder.define({
 				{ id: 'lights', sort: ['list', 'facet:color', 'mod', 'creative'], from: ['*:{*_,}{candle,lantern,torch,lamp,candle_holder,candle_holder_*,brazier}', 'supplementaries:sconce*', 'suppsquared:gold_candle_holder*'],
 					except: ['projectred_*:*', 'create_dd:*', 'vintagedelight:*', 'redeco:*', 'another_furniture:*', 'fairylights:*', 'handcrafted:*', 'alexsabnormalities:*', '*:dead_bush', 'pneumaticcraft:*', 'beautify:*', 'dustrial_decor:*', 'immersiveengineering:*', 'engineersdecor:*', 'farmersdelight:*', 'create:*'],
 					list: [jeiI.torch, jeiI.soul_torch, jeiI.lantern, jeiI.soul_lantern, jeiI.end_rod, jeiI.candle] },
-				{ id: 'furnishing', sort: ['list', 'facet:color', 'mod', 'creative'], from: ['*:*_{bed,banner,bedroll,seat}', '*:{*_,}banner_pattern{,_*}', '*:bannerpattern_*', '*:{*_,}{item_frame,flower_pot,flower_box}', 'supplementaries:flag_*', '*:{*_,}{skull,head}', 'farmersdelight:*canvas_sign'],
+				{ id: 'furnishing', sort: ['list', 'facet:color', 'mod', 'creative'], from: ['*:*_{bed,banner,bedroll,seat}', '*:{*_,}banner_pattern{,_*}', '*:bannerpattern_*', '*:{*_,}{item_frame,flower_pot,flower_box}', jeiI.floral_planter, 'supplementaries:flag_*', '*:{*_,}{skull,head}', 'farmersdelight:*canvas_sign'],
 					except: ['handcrafted:*', 'redeco:*', 'decorative_blocks:*', 'interiors:*', 'framedblocks:*', 'everycomp:*', '*:armor_*', 'projectred_*:*', '*:*{brass,curving,sprinkler,crusher,smelting,vein,enchantable}*_head', 'engineersdecor:*', 'creativedelight:*'],
 					list: [
 						jeiI.painting, jeiI.item_frame, jeiI.glow_item_frame, jeiI.armor_stand, jeiI.white_banner,

@@ -6,6 +6,11 @@ ServerEvents.tags('block', e => {
 	var b = global.blocks
 	var i = global.item
 
+	// Floral Planter (compat/FloralPlanter, flower_pots.md 3.2.9): soil like Supplementaries' planters
+	if (global.has('supplementaries', 'floralench')) {
+		t.add(e, ['minecraft:mineable/pickaxe', 'supplementaries:planters', 'supplementaries:prevents_offset_above'], i.floral_planter)
+	}
+
 	// Monster box (mob_block_tweaks.md 2.9): mined like obsidian; a contraption must not carry the vault off.
 	t.mineable(e, 'pickaxe', 'diamond', b.monster_box, { exclusive: true })
 	t.add(e, b.t_create_non_movable, b.monster_box)

@@ -145,6 +145,10 @@ public class CreativeCompat {
 		// Two flower pots in one block, like candles (compat/DoublePot; flower_pots.md 3.4).
 		com.SaintAlfonzo.creativecompat.compat.DoublePot.register(modEventBus);
 		MinecraftForge.EVENT_BUS.register(com.SaintAlfonzo.creativecompat.compat.DoublePot.class);
+		// The Floral Planter: small flowers inside, tall ones on top (compat/FloralPlanter; flower_pots.md 3.2.9).
+		if (ModList.get().isLoaded("supplementaries") && ModList.get().isLoaded("floralench")) {
+			com.SaintAlfonzo.creativecompat.compat.FloralPlanter.register(modEventBus);
+		}
 		// Beautify botanist workbench as a flower pot (compat/BotanistPot, mixin/BotanistWorkbenchPotMixin; flower_pots.md).
 		if (ModList.get().isLoaded("beautify")) {
 			BotanistPot.register(modEventBus);
