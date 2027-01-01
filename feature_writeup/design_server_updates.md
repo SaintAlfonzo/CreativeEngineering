@@ -246,10 +246,10 @@ versions, whose only error is the missing `server.properties` of a new server's 
 | Test | Do | Passes when | Result |
 |---|---|---|---|
 | 1 New server | Run the setup script from `~/ce_publish_dummy/out/server_setup/` in a new folder, start `start.sh`, `/op` yourself | The server starts; `/serverpack status` in chat gets an answer | Passed 2026-12-30: installed `test-3`, `status` answered |
-| 2 Join | Import the new starter zip, join with the invite | The pack downloads; after the restart you are in the world | Passed 2026-12-30 with a fresh import; the 3 blocked files were already in `Downloads` |
+| 2 Join | Import the new starter zip, join with the invite | The pack downloads; after the restart you are in the world | Passed 2026-12-30 with a fresh import; the 3 blocked files were already in `Downloads`. Again 2026-12-31: the first try lost 3 files (below), the second passed, with the 3 blocked files fetched in the browser under GameMode |
 | 3 Update | After a new version is published: `/serverpack update now`, stay online | You are disconnected; joining is refused for about 2 minutes; then your game downloads the new version | Passed 2026-12-30 (`test-4`): joins refused until the check was over, about 2 minutes after the start |
 | 4 Rollback | After a broken version is published: `/serverpack update now` | The server comes back by itself on the version before, with the world, and says so in chat | Passed 2026-12-31 (`test-6`): back in on `test-5` 54 seconds after the stop |
-| 5 By itself | Set `update.check` and `restart.at` in `updater/settings.properties` a few minutes ahead, `serverpack restart now` | Warnings appear in chat; the update and the restart happen | Update passed 2026-12-31 (`test-5`): countdown from 00:00, stopped 00:10, checked 00:12. Scheduled restart: not run yet (set for 2026-12-31 18:00) |
+| 5 By itself | Set `update.check` and `restart.at` in `updater/settings.properties` a few minutes ahead, `serverpack restart now` | Warnings appear in chat; the update and the restart happen | Update passed 2026-12-31 (`test-5`): countdown from 00:00, stopped 00:10, checked 00:12. Scheduled restart passed 2026-12-31: warnings from 18:00, stopped 18:10, joined again 18:10:51 |
 | 6 Foreign key | Start the server as set up, run `/automodpack invite <address>`, put what it prints into Edit Server, join | The game shows "Server identity mismatch" and downloads nothing: the server made its own key, the pack is signed by ours | Not run |
 | 7 AutoModpack's own invite | Stop the server, copy `~/ce_publish_dummy/out/invite_test/signing-key` to `automodpack/credentials/signing-key`, start, run the command again, put the result into Edit Server, join | The command prints the same line as `publish_pack.py invite`; the pack syncs | Not run |
 | 8 Early download | After a new version is published: `/serverpack update 2`; at the 60-second line leave and rejoin | The game downloads the version while the old one still runs; you are turned away until the server is back | Passed: during the check 2026-12-30 (`test-4`), at the 60-second line 2026-12-31 (`test-7`) |
@@ -274,12 +274,11 @@ then sign code for every player.
   `test-9` (R97).
 
 - A second fresh import (2026-12-31) lost three small files and stopped: AutoModpack's requests make GitHub close the connection after
-  each answer. Open; cause, proof and report in [plan_update_pipeline.md](plan_update_pipeline.md), "Bug report".
+  each answer. Open; cause, proof and report in [automodpack_replies.md](automodpack_replies.md).
 
 **Not covered**
 
-- Tests 6 and 7, and the scheduled restart.
+- Tests 6 and 7.
 - A keybind or setting the player changed: whether an update leaves it alone (`releases #21`).
 - A broken version that also stops the players' games (`releases #23`).
-- The browser download links with the present AutoModpack jar, under GameMode (its fix #605); they passed on 2026-12-29 with an older jar.
 - More than one player, Windows, and the whole pack: all of this ran with the small test pack of 44 files.
