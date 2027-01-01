@@ -82,6 +82,14 @@ Open decisions: [plan_structure_placement_decisions.md](plan_structure_placement
 | STP-68 | "rustic outpost should spawn more frequently in flower biomes" | Every slot in flower biomes, half elsewhere (the half is an agent default, unconfirmed) | 2026-12-31 | chat 2026-12-31 |
 | STP-69 | "eugenes castle should spawn on small temperate islands and can deform them and smooth to place, the more the castle fills the footprint the better, encourage placing castle at high point of island and keeping high when deforming to place" | Not built: `structure-rates-and-groups #13` | 2026-12-31 | chat 2026-12-31 |
 | STP-70 | "mushroom villages and swamp villages are going to get their own settled land search before settlements are placed" | On the maps, before the other settled areas: up to 4 swamp and 3 mushroom areas per world. Closes STP-D26 | 2026-12-31 | chat 2026-12-31 |
+| STP-71 | "shipwrecks can be beached, frozen (elevated in iceberg ice or otherwise on top of ice sheets), sunk, or floating" | Four positions, section 5.6 | 2026-12-31 | chat 2026-12-31 |
+| STP-72 | "on top of this they are full (or near full), partial, and debris" | Three states, combined with every position, section 5.6 | 2026-12-31 | chat 2026-12-31 |
+| STP-73 | "pillager boats should spawn more frequently the further from shore an ocean point is, while villager boats should spawn more frequently close to shore" | Section 5.6. For pillager ships this replaces the distances of STP-42; ships by kind of coast stay as in STP-42 | 2026-12-31 | chat 2026-12-31 |
+| STP-74 | "a small portion of pillager boats will be placed in rivers in remote/wilderness land" | Section 5.6 | 2026-12-31 | chat 2026-12-31 |
+| STP-75 | "a small portion will spawn shortly off the shore of beach/coast villages" | Pillager boats, section 5.6 | 2026-12-31 | chat 2026-12-31 |
+| STP-76 | "certain islands should spawn as ship graveyards, which means many shipwrecks and debris spawn near it and the few hundred blocks around it" | Section 5.6; number of islands: STP-D27 | 2026-12-31 | chat 2026-12-31 |
+| STP-77 | "certain shipwreck and debris patches should be added in random areas, location tbd" | Places wait for the owner; not in the trial | 2026-12-31 | chat 2026-12-31 |
+| STP-78 | "ruins and fortresses are pinned for now, ships and the ocean depth is the focus" | No change to sea ruins, fortresses and monuments; sea depth: CNT-140 of [plan_continents.md](plan_continents.md) | 2026-12-31 | chat 2026-12-31 |
 
 ## 1. The trial
 
@@ -404,6 +412,44 @@ and swamp; graveyards off basalt cliffs, white cliffs and stony shores.
 
 Today ships are even over all seas (17 per 10 km²), and so are sea ruins and wrecks (351 to 396). Sky villages: about 125 per world, two thirds over the sea, 44 % of those within 500 blocks of a shore.
 
+### 5.6 Ships and wrecks (STP-71 to STP-78)
+
+Today's sea, twelve worlds: [every kind with count, distance, depth and coast](seed_preview/ocean_structures.csv), [map of seed 34](seed_preview/ocean_structures_34.png),
+[seed 35](seed_preview/ocean_structures_35.png). Against three censuses of the game: 0.73 ruins and wrecks per sea slot simulated, 0.72 built; ships 1.01 and 1.12 (34 ships).
+
+**Who sails what** (read from the templates):
+
+| Crew | Ships |
+|---|---|
+| Pillagers | T&T pillager ship, Blocky Siege's ship, longship, warship, and one in four Unwrecked Ships |
+| Villagers | T&T ship village, trading ship, three rafts, and three in four Unwrecked Ships (merchant, privateer) |
+
+Unwrecked Ships pick their crew inside the ship, so they have to be split in two before the distance rule can treat them apart.
+
+**Wrecks: what exists.** Revamped Shipwrecks builds a wreck from a front, a middle and a back in eight wood pairs and six ways of lying. Each part comes from nearly whole to scattered: sunk, damaged, degraded, destroyed, debris.
+One list mixes them all today.
+
+| | Full | Partial | Debris |
+|---|---|---|---|
+| Sunk | own list from `sunk` and `damaged` parts | from `degraded` and `destroyed` | from `debris`, chunks and loose debris |
+| Beached | the same, with its beach positions | the same | the same |
+| Floating | the same parts at the water surface; nothing like it today | the same | exists: T&T wreckage |
+| Frozen | nothing exists | nothing | nothing |
+
+No new building or texture is needed for the first three rows. Frozen wrecks can use the same parts; the height of the ice is probably not known when a structure is placed, so they likely need code (not checked).
+
+**Trial** ([map](seed_preview/ship_trial.png), on the sea depth of CNT-140; all values are agent defaults, unconfirmed):
+
+| Rule | Value | Seeds 34, 35, 36 |
+|---|---|---|
+| Pillager ships | Chance per slot 5 % at the shore, rising evenly to 50 % at 2,000 blocks | 113, 123, 126 |
+| Villager ships and rafts | 54 % at the shore, falling to 4 % at 1,200 blocks | 155, 184, 176 |
+| Pillager boats in wilderness rivers | Up to 14, at least 1,500 blocks apart, river at sea level | 14, 14, 11 |
+| Pillager boats off villages | One in five villages within 500 blocks of such water, 160 to 320 blocks off the shore | 21, 31, 18 |
+| Graveyard islands | 3, of 0.02 to 0.8 km², 500 blocks or more from a continent; 18 to 29 wrecks and debris within 350 blocks | 20, 23, 30 islands would do |
+
+Villages stand where today's settings put them. River width is not checked; the smallest pillager ship is 28 x 11 blocks.
+
 ## 6. Accuracy
 
 Order of gain: overlap and rank between groups with typical sizes; cave biomes; exact sizes; earth fill last, as a measured share per structure.
@@ -437,3 +483,4 @@ Seed choice (`performance-and-server #68`) can use `stats` from step 1 on: kinds
 - 2026-12-31: region map with types and founding areas (CNT-129 to CNT-131). Swamp and mushroom areas are settled and wilderness at once; the trial rates count them as settled.
 - 2026-12-31: largest settlements placed on the map in the clustered world session (CNT-132, [plan_continents.md](plan_continents.md) 2.31; points: [structure_meta_points.csv](seed_preview/structure_meta_points.csv)). The map tool read an older version of worlds 34 to 36; it reads the approved layers now, numbers of 1.4 redone.
 - 2026-12-31: savanna opened to both fortified villages and the Mediterranean and Iberian villages (CNT-137 of [plan_continents.md](plan_continents.md)), their outposts with them as in STP-62; the wooded badlands tents had it already (STP-57). Per world, seeds 34 to 36: fortified village 1.6 -> 2.3, fortified desert village 2.2 -> 2.8, vanilla savanna village 7.7 -> 3.7. Castles widened by CNT-136 (`#13`).
+- 2026-12-31: all sea structures counted on twelve worlds; STP-71 to STP-78 taken in, ships on trial (section 5.6). Rows: `structure-rates-and-groups #18` to `#20`. No setting of the pack was changed.

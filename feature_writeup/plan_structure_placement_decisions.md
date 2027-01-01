@@ -6,7 +6,7 @@
 Answer by id in chat or after `Answer:`; "rec" takes the recommended option. An answered item becomes a ruling in the
 plan and leaves this file. When it is empty it stays, with a note saying so, for reuse by testing and fixes.
 
-Pinned (owner, 2026-12-31), until their family is tuned: D5, D14, D16, D21 to D24. Nothing new is open.
+Pinned (owner, 2026-12-31), until their family is tuned: D5, D14, D16, D21 to D24. New: D27 to D29.
 
 **STP-D5. Village sizes for the dots.** The map knows where a village starts, not how many houses it gets; the game builds that from random pieces.
 
@@ -58,5 +58,29 @@ Answer:
 
 - a) (rec) Wilderness, ships and sea, ruins, houses and camps, sky, pillagers, dungeons, then settled regions, settlements, way signs. You approve each one on the six seeds before the next.
 - b) All families at once, then corrections.
+
+Answer:
+
+**STP-D27. Graveyard islands per world.** 20 to 30 small islands per world would do ([map, black dots](seed_preview/ship_trial.png)).
+
+- a) (rec) 3 per world, at least 4,000 blocks apart.
+- b) 1 per world, as a landmark.
+- c) 6 per world.
+
+Answer:
+
+**STP-D28. Ships in total.** About 625 per world today. Table: plan section 5.6.
+
+- a) (rec) As on the [trial map](seed_preview/ship_trial.png): about 300 at sea, plus 29 to 45 pillager boats in rivers and off villages.
+- b) About 150 at sea.
+- c) As many as today.
+
+Answer:
+
+**STP-D29. Share of the wreck states.**
+
+- a) (rec) Full 15 %, partial 45 %, debris 40 %: a whole wreck is a find.
+- b) A third each.
+- c) Full 40 %, partial 40 %, debris 20 %.
 
 Answer:

@@ -17,3 +17,11 @@ Answered: CNT-D1 to CNT-D39 (rulings CNT-9 to CNT-139). CNT-D41 (badlands villag
 Name any cell of the picture that should have other blocks; desert and red desert are the least convincing.
 
 Answer:
+
+**CNT-D42. Where thin, average and far begin.** [Today and trial](seed_preview/ocean_depth_trial.png); table in plan section 2.34.
+
+- (a) Thin under 700 blocks, far over 2,100: 54 % of the sea is deep. **rec**
+- (b) Thin under 1,000, far over 3,000: fewer strips, blobs start 1,000 blocks off the shore, less deep sea.
+- (c) As (a), but with less deep sea along the outer coasts.
+
+Answer:
