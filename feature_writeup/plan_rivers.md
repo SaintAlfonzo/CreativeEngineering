@@ -106,6 +106,12 @@ Row: `biomes #35`. Open decisions: [plan_rivers_decisions.md](plan_rivers_decisi
 | RIV-95 | Dialog: source ponds "Medium" | About 1 per 10 km² near sea level, rising to 1 per 2 km² at y 100 | 2027-01-01 | chat 2027-01-01 |
 | RIV-96 | "more lakes higher up when possible, but softer gain and a decreasing chance after the tree line" | Section 6.0: extra lakes between y 85 and 100; the fall above the tree line comes with the mountain work | 2027-01-01 | chat 2027-01-01 |
 | RIV-97 | Dialog: a stream that forks to two ponds "Counts as one" | The limit of 3 counts streams that leave the shore of a lake | 2027-01-01 | chat 2027-01-01 |
+| RIV-98 | "im forgetting elevated rivers, these should come from elevated lakes, and flow flat horizontally for as long as possible with short sharp flows" | Section 6.0, elevated rivers: replaces the evenly spread fall of the first layer (RIV-79 to RIV-81) | 2027-01-01 | chat 2027-01-01 |
+| RIV-99 | "oceans shouldnt be skipped for streams" | The sea counts as an end of a stream, and brings back source ponds whose only lower water is the sea. To be built when streams are taken up again (RIV-101) | 2027-01-01 | chat 2027-01-01 |
+| RIV-100 | "streams and forks look good, in game check is needed for next tuning steps on distance and separation" | Section 7, in-game checks | 2027-01-01 | chat 2027-01-01 |
+| RIV-101 | "next id like ponds and streams pinned for now" | Their rules stay as they are; not drawn in this round (`tools/topo_map.py --ponds` turns them on) | 2027-01-01 | chat 2027-01-01 |
+| RIV-102 | "lakes/elevated rivers to be generated up to full the tree line with the defined rules" | Section 6.0: lakes up to y 156 (RIV-96), rivers out of them, tunnels down into underground rivers that are there already (RIV-54, RIV-57, RIV-58) | 2027-01-01 | chat 2027-01-01 |
+| RIV-103 | "current speed, which will differ by depth and distance to the bank, is pinned for later after generation is complete" | Section 7, water table | 2027-01-01 | chat 2027-01-01 |
 
 ## 1. The evaluation area
 
@@ -194,7 +200,7 @@ Water never runs uphill: every arm that leaves a river has to end at the same he
 
 ## 6. Trial: sea level rivers, high lakes and ponds
 
-### 6.0 Seed 34: lakes, underground rivers, rivers above sea level, ponds and streams (RIV-40 to RIV-97)
+### 6.0 Seed 34: lakes, underground rivers, elevated rivers, ponds and streams (RIV-40 to RIV-103)
 
 ![Six seeds, 10,000 x 10,000 each](seed_preview/topo_six_seeds.png)
 
@@ -202,9 +208,12 @@ Seed 34 up close, three rolls: [topo_34_still.png](seed_preview/topo_34_still.pn
 lakes and rivers above sea level, and the cliff with a waterfall of 73 blocks around x -3,290, z 2,210, [topo_34_cliff.png](seed_preview/topo_34_cliff.png).
 Six seeds: one roll each, height lines every 12 blocks, one point per 10 blocks, each section placed where the temperate band is largest (seed 34: around the known area). Seeds 47 to 49 use the worlds of the structure maps.
 
+Ponds and streams are parked (RIV-101): their rules below stay as they are, the maps show them only with `--ponds`. Water is worked out on the land before the coast step of `structures_src/bend.py` (CNT-142), which then bends land and water
+together; `tools/topo_map.py` reads that land for seeds 34 to 36 from commit `dfeccb435`.
+
 Scripts: `continents_src/lake_basins.py` (lakes), `sea_rivers.py` (rivers at sea level), `water_net.py` (the rest); numbers in their `KN`.
 
-- **Order (RIV-69, RIV-77):** 1. lakes, as part of the terrain; 2. rivers of the lakes; 3. continent rivers; 4. underground rivers along the ranges; 5. links between those and lakes, surface rivers and near coasts; 6. lakes a little above sea level; 7. flowing rivers out of those; 8. ponds below those lakes, each with a stream; 9. source ponds; 10. their streams and the single streams, lowest start first (RIV-83, RIV-87, RIV-93).
+- **Order (RIV-69, RIV-77):** 1. lakes, as part of the terrain; 2. rivers of the lakes; 3. continent rivers; 4. underground rivers along the ranges; 5. links between those and lakes, surface rivers and near coasts; 6. lakes a little above sea level; 7. elevated rivers out of those; 8. ponds below those lakes, each with a stream; 9. source ponds; 10. their streams and the single streams, lowest start first (RIV-83, RIV-87, RIV-93).
 - **Lakes at sea level** are terrain. The pack makes oceans where its land value falls below about -0.22 (inland median 0.13); where that happens inland, a lake with a natural shore and bed appears. To get more of them the
   value is lowered at chosen spots to about -0.26, fading out over two to three radii, and the ground is worked out anew with the pack's own noises. Spots: 70 % of the lakes of the old design that lie on ground below y 90,
   outside the ranges and 300 blocks or more from the sea; and a smaller one near a large lake that has no company (RIV-62). Up to 600 blocks wide, rarely up to 1,000. In the mod this is a term in the land value.
@@ -249,20 +258,25 @@ Scripts: `continents_src/lake_basins.py` (lakes), `sea_rivers.py` (rivers at sea
   Of the 44 links now, 31 end at a cliff, 11 at a lake or river, 1 at a plain coast, 1 at another tunnel. Only one of these 42 range rivers has a single end at its range (seed 47, RIV-73).
 - **Lakes a little above sea level** (RIV-63 to RIV-65, RIV-77; first version, `continents_src/high_lakes.py`) are placed last, as features:
   - Where: flat ground of y 65 to 96 (at most 9 blocks between the lowest and highest tenth around the lake), away from ranges, 350 blocks or more from the sea, 260 from a river or tunnel, 700 from another lake.
-  - How many: about one per 12 km² of land; 130 to 560 blocks wide asked for. On the landmasses of the six maps 91 lakes with the extra ones below, 75 to 660 wide, water at y 64 to 100, 11 of them at 85 or higher.
-  - Extra lakes higher up (RIV-96, RIV-94): on ground of y 86 to 104, at 40 % of the usual rate at y 85, rising slowly to the usual rate at the tree line (y 156); up to 12 blocks of difference around them, water at y 100 at most.
+  - How many: about one per 12 km² of land; 130 to 560 blocks wide asked for. On the landmasses of the six maps 111 lakes with the extra ones below: 61 below y 80, 30 at y 80 to 99, 20 at y 100 to 149.
+  - Extra lakes up to the tree line (RIV-96, RIV-94, RIV-102): on ground of y 86 to 160, water at y 156 at most, at 40 % of the usual rate at y 85, rising slowly to the usual rate at the tree line. What the ground has to offer
+    gets looser with height: up to 12 blocks of difference around the lake at y 100, 30 at y 156; 350 blocks from a range line at y 100, 120 from y 120; widest asked for 560 at y 100, 260 at y 156. The 20 lakes from y 100 up
+    are 89 to 480 wide, 180 in the middle case. Above the tree line the chance falls again (later).
   - Shape: the ground is worked out as if a sea level lake were there, with the same noises, and that basin is lifted to the height of the spot. Shore and bed are therefore those of a terrain lake. On seed 34 the middle
     depth is 5 to 9 blocks, like sea level lakes of that size (6 to 9).
   - Water level: 1 block under the lowest tenth of the ground around it, then lower until the shore closes, so no dams are needed. In the mod small gaps in the shore (up to 1 % of it on seed 34) have to be filled by a block or two.
-- **Flowing rivers, first layer** (RIV-79 to RIV-81, `continents_src/flowing.py`): out of the lakes a little above sea level, lowest lake first, at most one each.
+- **Elevated rivers** (RIV-79 to RIV-81, RIV-98, RIV-102, `continents_src/flowing.py`): out of the lakes above sea level, lowest lake first, at most one each. Level for as long as possible, then a short, steep drop to the next
+  level stretch. The water never rises.
   - First check, very cheap: at most 600 blocks long and 75,000 blocks dug, to the sea, a river or any lower lake, whichever costs least.
-  - Second check, when the first finds nothing: at most 2,400 blocks long and 260,000 dug, only to a river or any lower lake. Lower lakes and flowing rivers above sea level count (RIV-94), water under ground does not. Never through
-    the sea, a higher lake or another flowing river; staying near another flowing river costs up to five times as much. Over a tunnel only while the water stands at y 74 or higher.
-  - Price: the way itself, more toward the north than the south (RIV-15), plus the blocks dug. Blocks dug = bed 2 deep and 8 to 16 wide (by the size of the lake) and banks that rise 1 in 2.
-  - The water never rises. It may cut up to 6 blocks deeper than needed, so that the fall is spread as evenly as the ground allows (RIV-24); what stays steep is where the ground drops, mostly at the valley of the other river.
-  - Six maps, roll 1, 91 lakes: 66 rivers, 25 lakes stay closed. 35 from the first check (26 to the sea, 9 to a river at sea level; 130 to 570 blocks long), 31 from the second (15 to a river and 8 to a lake at sea level,
-    7 to a lower lake above it, 1 to another flowing river; 390 to 2,120 long). Steepest 10 blocks of a river: 1 in 7 and 1 in 16 in the middle case, 1 in 4 and 2 in 5 in nine of ten, one of them steeper than 1 in 1.
-  - Not in this layer: level stretches as still rivers (RIV-56), side arms, lakes in mountains.
+  - Second check, when the first finds nothing: at most 2,400 blocks long and 260,000 dug, from y 80 up 25 blocks longer and 3,000 more dug per block of height; only to a river or any lower lake. Lower lakes and elevated rivers
+    count (RIV-94). Never through the sea, a higher lake or another elevated river; staying near another one costs up to five times as much. Over a tunnel only while the water stands at y 74 or higher.
+  - Third check, from water at y 90 up: a tunnel down at 45 degrees into an underground river that is there already (RIV-54, RIV-57, RIV-58), with at least 5 blocks of rock above it.
+  - Price: the way itself, more toward the north than the south (RIV-15), plus the blocks dug. Blocks dug = bed 2 deep and 8 to 16 wide (by the size of the lake) and banks that rise 1 in 2. The way never needs a cut of more than 18.
+  - Level stretches: a drop falls up to 6 blocks per 10 of way, and each one saved may cost 8,000 more blocks dug. For that the water may lie up to 12 blocks deeper than the ground asks for. Drops under 3 blocks are avoided.
+  - Six maps, roll 1, 111 lakes: 93 rivers, 18 lakes stay closed (4 of the 20 from y 100 up). 51 from the first check (38 to the sea, 12 to a river at sea level, 1 to another elevated river), 41 from the second (21 to a river and 11 to
+    a lake at sea level, 8 to a lower lake above it, 1 to another elevated river), 1 drains into an underground river.
+  - In the middle case a river is 550 long, 90 % of it level, with 2 drops and a longest level stretch of 370; the largest are 2,230 long, 10 drops and 1,530 level. Deepest cut 7 in the middle case, 20 at most.
+  - Not in this layer: side arms, lakes above the tree line, current.
 - **Ponds** (RIV-85, RIV-90, `continents_src/ponds.py`): every lake above sea level looks for 1, 2 or 3 places (30, 40, 30 %), 120 to 650 blocks from its shore, with water at least 2 blocks below its own, 110 from other water, 260 from
   another pond and 90 from a stream that is already planned, where a stream can get to. A place no stream reaches gets no pond.
   - First the hollows the ground already has, at least 1.5 deep. Water as high as the shore allows, lower where it would be wider than 130 blocks.
@@ -284,14 +298,14 @@ Scripts: `continents_src/lake_basins.py` (lakes), `sea_rivers.py` (rivers at sea
     6 that split off a pond stream. 237 end in a pond, 90 in a river and 26 in a lake at sea level, 48 in another stream, 33 in a flowing river, 13 in a higher lake. In the middle case a stream to a pond of a lake is 410
     long and falls 2, one out of a source pond 400 long and falls 10 (up to 2,300 and 32). Ponds spread out, so few need a fork.
   - Not in this layer: arms that split off and rejoin on purpose, streams out of sea level water (it cannot fall), springs, water above y 100 and in mountains.
-- **Still rivers above sea level** (not drawn now; the trial still starts them from tunnels, to be replaced by RIV-56): in highland biomes, outside the ranges, where the ground differs by at most 28 blocks within 120; one
+- **Still rivers above sea level** (older trial, not drawn; replaced by the elevated rivers above, RIV-98): in highland biomes, outside the ranges, where the ground differs by at most 28 blocks within 120; one
   height from end to end, cut up to about 17 deep. Both ends drain into underground rivers that are there already (RIV-58), straight down at 45 degrees. Room for them on seed 34: one of 370 blocks in the area, whose
   highland is hilly; 12 or 13 on the large land in the north, 330 to 1,570 blocks long, y 104 to 141 (counted before RIV-58).
-- **Rivers above sea level** (older trial, not drawn now; for lakes in mountains, to be redone with the rules of the flowing rivers): one leaves every lake above sea level. It never rises, cuts at most 24 deep, and prefers south. On all of seed 34 about 50 per roll: 20 reach water at sea level, 18 the sea, 13
+- **Rivers above sea level** (older trial, not drawn; replaced by the elevated rivers above): one leaves every lake above sea level. It never rises, cuts at most 24 deep, and prefers south. On all of seed 34 about 50 per roll: 20 reach water at sea level, 18 the sea, 13
   another river or lake. 11 or 12 of those 18 or 19 reach the coast at y 73 or higher and fall; the highest starts at about y 138.
 - **Waterfalls:** a flowing river goes down at most 1 block in 8, as plain water does. Where the ground is steeper, the bed is cut up to 10 blocks deep to keep that slope; what is still steeper, and at least 3 blocks high,
   is a waterfall. The same rule decides at the coast (RIV-44). In the area itself every river gets down smoothly; the cliff river drops 8 blocks over 50 below its lake and 73 over 90 at the cliff.
-- Missing: streams, side arms, ponds with an outlet.
+- Missing: streams into the sea (RIV-99), side arms, lakes and water above the tree line, springs.
 
 ### 6.1 Three areas, three rolls each (RIV-34 to RIV-38)
 
@@ -352,8 +366,8 @@ Mod id `creativestreams`. Each part is built on its own and has its own switch: 
 - **Holding water in:** a bank one block above the water near every drop, a raised bank on the downhill side of a slope, new sources only where water is closed in on all four sides, a pool under each fall.
 - **Waterfalls** are steep stretches of the same flowing water, step over step like a very steep stream, wherever a flowing river cannot go down smoothly (RIV-45). Later: sheer and overhanging falls (`biomes #40`).
 - **Underground rivers, later** (after elevated static rivers, `biomes #41`): into a higher lake, level if possible, otherwise turning up near the end into its bed with the end of the tunnel flooded.
-- **Still rivers above sea level** begin where a flowing river from a higher lake reaches tall flat ground and levels out (RIV-56).
-- **Downward tunnels:** in highland biomes such a still river may drain into an underground river that is there already, straight down at 45 degrees (RIV-54, RIV-58). The water flows down, and the current of the still
+- **Elevated rivers** come out of elevated lakes: still, level stretches as long as the ground allows, joined by short, steep drops of flowing water (RIV-56, RIV-98).
+- **Downward tunnels:** such a river may drain into an underground river that is there already, straight down at 45 degrees (RIV-54, RIV-58). The water flows down, and the current of the still
   river runs toward the tunnel (RIV-57).
 
 - **In survival** nobody can place river or stream water: picking it up gives plain water. **In creative** two tools, the river builder and the stream builder, change a body of water when they attack it: a stick
@@ -370,7 +384,8 @@ Mod id `creativestreams`. Each part is built on its own and has its own switch: 
 - **Water wheels:** Create 0.5.1.i reads the flow direction of the water around a wheel, not its strength (checked in the jar), so the speed needs a change of ours. Immersive Engineering's wheel: not looked at yet.
 - **Fishing:** the current carries the bobber, a faster current means more bites, and the fish trail follows the bobber. Stardew Fishing holds the bobber still during its minigame: to be checked together.
 
-**To check in the game** (first build with water in it): whether nearly level streams look right (a typical one falls 2 blocks in 300, RIV-91), pond size and stream length (RIV-92).
+**To check in the game** (first build with water in it): whether nearly level streams look right (a typical one falls 2 blocks in 300, RIV-91), pond size and stream length (RIV-92), distance between streams and ponds (RIV-100).
+**Later, when generation is complete:** the speed of the current differs by depth and by distance to the bank (RIV-103).
 
 ## Order
 
@@ -401,3 +416,4 @@ Mod id `creativestreams`. Each part is built on its own and has its own switch: 
 - 2027-01-01: RIV-79 to RIV-81: first layer of flowing rivers (`flowing.py`), drawn as an outline with arrowheads; both maps redrawn.
 - 2027-01-01: RIV-82 to RIV-88: ponds below the lakes (`ponds.py`) and the first layer of streams (`streams.py`), both in green; both maps redrawn.
 - 2027-01-01: RIV-89 to RIV-97: lakes up to y 100 and more of them higher up, rivers into lower lakes, ponds and streams that spread out or fork, source ponds; both maps redrawn.
+- 2027-01-01: RIV-98 to RIV-103: lakes up to the tree line, elevated rivers with level stretches and short drops, tunnels down into underground rivers; ponds and streams parked; both maps redrawn.

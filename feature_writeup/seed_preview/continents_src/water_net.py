@@ -261,7 +261,7 @@ def raised(w, roll, g, sea, low, mass, only, R, U):      # lakes a little above 
 		finally: t.unlink()
 	z = np.load(f); return [(z['d' + k[1:]], z['m' + k[1:]], z[k]) for k in z.files if k[0] == 'v']
 
-def flowing(w, roll, real, R, U, P, high_, land):      # the rivers out of those lakes (flowing.py), on the saved ground with the valleys and lakes of the steps before
+def flowing(w, roll, real, R, U, P, high_, land, ponds):      # the rivers out of those lakes (flowing.py), on the saved ground with the valleys and lakes of the steps before
 	y = w.y.astype(float).copy(); river = np.zeros(y.shape, bool); tunnel = river.copy(); put = lambda m, p: m.__setitem__(tuple(np.floor((p + (W.HZ, W.HX)) / Q).astype(int).clip(0, np.array(y.shape) - 1).T), True); high = []
 	for p, down, half in [(p, down, np.interp(np.minimum(np.arange(len(p)), np.arange(len(p))[::-1]) * 10, (0, 500, 2500), (22, 17, 13))) for p, down, _, _ in R] + [(p, np.zeros(len(p), bool), np.full(len(p), 11.)) for p, k in P if k == 'open']:
 		d, _ = stamp(y.shape, Q, -W.HX, -W.HZ, p, half, down); y = np.where(w.sea, y, dug(y, d, 62, .35)); put(river, p[~down]); put(tunnel, p[down])
@@ -270,7 +270,7 @@ def flowing(w, roll, real, R, U, P, high_, land):      # the rivers out of those
 	for d, m, (zl, xl, lv) in high_:
 		four = lambda a: a.reshape(len(a) // 4, 4, -1, 4).mean((1, 3)); i, j = int((zl + W.HZ) // Q), int((xl + W.HX) // Q); k = len(d) // 4; a, b = max(i, 0), max(j, 0); at_ = (slice(a, i + k), slice(b, j + k)); d, m = four(d)[a - i:, b - j:], four(m.astype(float))[a - i:, b - j:] >= .5; n, o = y[at_].shape; d, m = d[:n, :o], m[:n, :o]
 		y[at_] = np.minimum(y[at_], y[at_] + d + lv - 62); high.append((np.argwhere(m) + (a, b), int(lv), 2 * math.sqrt(m.sum() * Q * Q / math.pi)))
-	lake, river, under = real & ~w.sea, river & ~real & ~w.sea, away(tunnel, 2) <= 1; flow = FL.rivers(w, roll, y, w.sea, lake, river, under, high); return flow, *small(w, roll, y, lake, river, under, high, flow, high_, land)
+	lake, river, under = real & ~w.sea, river & ~real & ~w.sea, away(tunnel, 2) <= 1; ways = [tuple((v + (W.HZ, W.HX)) / Q - .5) for p, k in P if k != 'open' for v in p]; flow = FL.rivers(w, roll, y, w.sea, lake, river, under, high, ways); return (flow, *small(w, roll, y, lake, river, under, high, flow, high_, land)) if ponds else (flow, [], [], 0)
 
 def ground(w, roll, E, high_):                   # the fine ground around these places (kept in tools/.world_map) -> the ponds that hold water
 	if not len(E): return []
@@ -306,7 +306,7 @@ def small(w, roll, y, lake, river, under, high, flow, high_, land):      # ponds
 	brooks, gone = ST.streams(w, roll, n, [(1000 + k, c, lv) for k, (c, lv, _) in enumerate(high)], [(2000 + k, e) for k, e in enumerate(flow) if e['check']], ponds, springs); keep = {e[0] for e in ponds + springs} - gone
 	return [m for first, made in ((3000, A), (4000, B)) for k, m in enumerate(made) if first + k in keep], brooks, (len(A), drawn, len(E), len(B))
 
-def trial(w, box, per, roll, static=False):                    # everything in one area -> ground with beds, covers of the waters (fine grid), lines, falls, numbers
+def trial(w, box, per, roll, static=False, small_=False):                    # everything in one area -> ground with beds, covers of the waters (fine grid), lines, falls, numbers
 	y, s, x0, z0 = w.fine; y = y.copy(); real, placed, g20 = lakes(w, roll); placed = [] if static else placed; two = lambda a: a.reshape(a.shape[0] // 2, 2, a.shape[1] // 2, 2).mean((1, 3)); old = w.lake; w.lake = real; B = S.base(w.no, w)[1:]; w.lake = old; g, sea, low, mass, big, area, mount, cold = B
 	i, j = [np.clip(np.array(v) // C, 0, None).astype(int) for v in ((box[1] + W.HZ, box[3] + W.HZ), (box[0] + W.HX, box[2] + W.HX))]; only = {k for k in np.unique(mass[i[0]:i[1], j[0]:j[1]]).tolist() if k in big}
 	R, how = (lambda q: (q[2], q[3]['how']))(S.plan((w.no, per, roll, B, only))); open_ = np.zeros_like(w.sea)
@@ -337,7 +337,8 @@ def trial(w, box, per, roll, static=False):                    # everything in o
 	pink = np.zeros((h, wd), np.float32)
 	for p, kind in P:
 		if kind == 'open': d, _ = stamp((h, wd), s, x0, z0, p, np.full(len(p), 11.), None); y = dug(y, d, 62, .5, 50); y = np.where(d < 0, np.minimum(y, 59), y); pink = np.maximum(pink, np.clip(.5 - d / s, 0, 1))
-	flow, pools, brooks, asked = flowing(w, roll, real, R, U_all, open_parts(U_all, g), high_, np.kron(np.isin(mass, list(only)), np.ones((2, 2))) > 0)
+	flow, pools, brooks, asked = flowing(w, roll, real, R, U_all, open_parts(U_all, g), high_, np.kron(np.isin(mass, list(only)), np.ones((2, 2))) > 0, small_)
+	climbs = climbs + [np.array([e['points'][-1], (e['down'] + .5) * Q - (W.HZ, W.HX)]) for e in flow if e['check'] == 3]
 	for d, m, (zl, xl, lv) in high_:                 # the ground as if the basin were at sea level, lifted to the height of this lake
 		i = np.floor((z0 + (np.arange(h) + .5) * s - zl) / HL.STEP).astype(int); j = np.floor((x0 + (np.arange(wd) + .5) * s - xl) / HL.STEP).astype(int); I = np.flatnonzero((i >= 0) & (i < len(d))); J = np.flatnonzero((j >= 0) & (j < len(d)))
 		if not len(I) or not len(J): continue

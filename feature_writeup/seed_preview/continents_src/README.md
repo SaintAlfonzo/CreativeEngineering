@@ -46,8 +46,8 @@ Not a maintained tool; they ran in a scratch folder, and the paths in `lib.py` n
 | `sea_rivers.py` | Trial of Creative Streams: sea level rivers by number and roll, high lakes and ponds (`../sea_rivers_34_count.png`), also used by `tools/topo_map.py --water trial` (`../topo_*_rolls.png`); prices in `KN` |
 | `lake_basins.py` | Sea level lakes made by the terrain: lowers the land value at chosen spots and works out the ground anew; `tools/topo_map.py --water trial` runs it and keeps the result in `tools/.world_map` |
 | `water_net.py` | Lakes with real basins, underground rivers and links, (`../topo_six_seeds.png`, `../topo_34_still.png`), still rivers on highlands, flowing rivers with waterfalls (`../topo_34_water.png`, `../topo_34_cliff.png`), on top of `sea_rivers.py` |
-| `high_lakes.py` | Lakes a little above sea level on flat ground: basins of `lake_basins.py` lifted to the height of the spot; used by `water_net.py` |
-| `flowing.py` | Flowing rivers out of those lakes: two checks with a budget of length and blocks dug, and the height of the water along the way; used by `water_net.py` |
+| `high_lakes.py` | Lakes above sea level up to the tree line, on fairly flat ground: basins of `lake_basins.py` lifted to the height of the spot; used by `water_net.py` |
+| `flowing.py` | Elevated rivers out of those lakes: three checks with a budget of length and blocks dug, level stretches with short drops, tunnels down into underground rivers; used by `water_net.py` |
 | `ponds.py` | Ponds near the lakes above sea level: hollows of the ground first, else a dent in flat ground; used by `water_net.py` |
 | `streams.py` | Streams from those lakes to their ponds, then single streams as shortcuts to lower water; used by `water_net.py` |
 | `detail.py` | Finer ground of one section for `tools/world_map.py --step` |
