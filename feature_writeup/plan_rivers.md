@@ -112,6 +112,17 @@ Row: `biomes #35`. Open decisions: [plan_rivers_decisions.md](plan_rivers_decisi
 | RIV-101 | "next id like ponds and streams pinned for now" | Their rules stay as they are; not drawn in this round (`tools/topo_map.py --ponds` turns them on) | 2027-01-01 | chat 2027-01-01 |
 | RIV-102 | "lakes/elevated rivers to be generated up to full the tree line with the defined rules" | Section 6.0: lakes up to y 156 (RIV-96), rivers out of them, tunnels down into underground rivers that are there already (RIV-54, RIV-57, RIV-58) | 2027-01-01 | chat 2027-01-01 |
 | RIV-103 | "current speed, which will differ by depth and distance to the bank, is pinned for later after generation is complete" | Section 7, water table | 2027-01-01 | chat 2027-01-01 |
+| RIV-104 | "id like to do in game checks of the new generation before going any further", "in a stripped down instance so everything touched can be loaded to evaluate" | Section 8: preview worlds | 2027-01-01 | chat 2027-01-01 |
+| RIV-105 | "ponds and streams come after this river eval" | Confirms RIV-101 | 2027-01-01 | chat 2027-01-01 |
+| RIV-106 | "closed lake rate is ok, if lake rate is increased then closed rate should be increased" | 18 of 111 lakes without a river stay; the share grows with the number of lakes | 2027-01-01 | chat 2027-01-01 |
+| RIV-107 | "underground river draining isnt implemented yet and will be built after the current eval and before ponds/streams are evaled" | The tunnels down of section 6.0 are left out of the preview worlds | 2027-01-01 | chat 2027-01-01 |
+| RIV-108 | "allow it to only generate (and stop any generation after) up to a certain point of a seed": "Continent outline" | One continent and 256 blocks of sea around it; outside it nothing is ever generated | 2027-01-01 | chat, AskUserQuestion 2027-01-01 |
+| RIV-109 | "Roll 2" | Seed 34, the whole evaluation continent; started by the owner ("i do later") | 2027-01-01 | AskUserQuestion 2027-01-01 |
+| RIV-110 | "Trees and plants", "Caves and ravines" | No structures, no creatures | 2027-01-01 | AskUserQuestion 2027-01-01 |
+| RIV-111 | "Vanilla flowing water, frozen" | Level stretches are still water, drops are sloped flowing water that stays as laid | 2027-01-01 | AskUserQuestion 2027-01-01 |
+| RIV-112 | "Own small mod" | Creative Preview (`creativepreview`), needs only Tectonic and Terralith; replaces Creative Devtools as the place of `performance-and-server #69` | 2027-01-01 | AskUserQuestion 2027-01-01 |
+| RIV-113 | "dh and xaeros, plus flying in spectator at high speeds" | Mods of the instance; `/cpreview speed` | 2027-01-01 | AskUserQuestion 2027-01-01 |
+| RIV-114 | "do a smaller 1k by 1k pregen test on a different seed first for me to join the game and preview" | Seed 35 around x -2,080, z 1,650: lake at y 111, its elevated river, a sea level river | 2027-01-01 | AskUserQuestion 2027-01-01 |
 
 ## 1. The evaluation area
 
@@ -387,6 +398,27 @@ Mod id `creativestreams`. Each part is built on its own and has its own switch: 
 **To check in the game** (first build with water in it): whether nearly level streams look right (a typical one falls 2 blocks in 300, RIV-91), pond size and stream length (RIV-92), distance between streams and ponds (RIV-100).
 **Later, when generation is complete:** the speed of the current differs by depth and by distance to the bank (RIV-103).
 
+## 8. Preview worlds in the game (RIV-104 to RIV-114)
+
+The game builds the world of a map in a stripped instance. Nothing of it ships; the finished generation is step 6.
+
+- **World file:** `continents_src/world_export.py` writes one seed and roll as a file: the land, range and erosion values the map was drawn with, the biomes, the outline, the basins of the lakes above sea level, and every river as a line
+  with its water height and width. Adding a seed or a roll is one more file and a restart.
+- **Creative Preview** (`development/creativePreview`, never in `mods/`): each file in `creativepreview/` of the instance is a dimension of that name with its own seed. The pack's formulas run with the file's values in the places of the three
+  noises, so ground, cliffs and caves are the game's own. Then lakes and rivers are cut in, before grass and sand are laid.
+  - Around river and lake water three blocks of rock stay closed, also where a cave would cut in. Tunnels are arches, 12 blocks high at most over the water.
+  - Cave biomes, ores, dungeons, springs and lava lakes are left out. The game rules stop creatures, weather, daylight and random growth, so that the laid water stays still.
+  - Commands: `/cpreview go <world>`, `speed <1 to 40>`, `pregen <world>`, `status`, `stop`, `list`. Several worlds are generated one after another; a stopped run goes on where it was.
+- **Check:** `continents_src/world_check.py` reads the finished world and compares ground, water heights and open places with the file.
+- **Instance:** `tools/preview_instance.py GAME_DIR` fills an empty instance (Minecraft 1.19.2, Forge 43.3.9) with seven mods, the pack's configs, the world files and the generated save. Distant Horizons only shows chunks that exist there.
+  The player arrives as a spectator in the first world that has ground. Run it again after a rebuild or a new world file; the save stays.
+- **First world, 2027-01-01** (`s35_r1_lake111`, 1,232 x 1,024 blocks, seed 35): [from above](seed_preview/preview_s35_lake111_above.png), [in the game](seed_preview/preview_s35_lake111_game.png). Half of the ground is within 0.7 blocks of the
+  map, all lake and river water stands at its height. At steep slopes nine of ten points are within 10 blocks.
+- **Time and space, measured:** 41 to 46 chunks a second on a server, 32 to 37 in the client with the game open. Seed 34 roll 2 has 85,388 chunks: about 40 minutes in the client, 1.3 GB. The west continent of seed 35 is about a third to two
+  thirds larger: about an hour.
+- **Ground 4.3 blocks lower than on the maps.** Measured in a save of the pack (6,046 points, the same from y 64 to 160) and in a preview world. All continent and river maps show the ground too high by that much. The world files add it, so
+  that the game shows the map. Open for the real generation: RIV-D11.
+
 ## Order
 
 | Step | What | Who | Built | Run state | Blocker |
@@ -396,6 +428,7 @@ Mod id `creativestreams`. Each part is built on its own and has its own switch: 
 | 3 | First questions; the look of the map; design of Creative Streams | owner | 2026-12-31 | n/a | |
 | 4 | Trial in the preview: sea level rivers, high lakes and ponds (section 6), temperate | agent | 2026-12-31 | n/a | |
 | 5 | Trial on seed 34: real lakes, underground rivers with links, still rivers above sea level (6.0); then, when the still water stands, lakes, ponds, flowing rivers and streams; then seeds 35 and 36 | agent | in part | n/a | step 4 |
+| 5b | Preview worlds (section 8): a 1,000 x 1,000 test on seed 35, then seed 34 roll 2 | agent, owner looks | 2027-01-01 | test world generated, checked and seen in a client; seed 34 roll 2 starts, generated by the owner | owner's instance and look |
 | 6 | Creative Streams: water blocks with current, then each part of section 7 | agent | no | not run | step 5; `biomes #34` |
 
 ## Running changes
@@ -417,3 +450,5 @@ Mod id `creativestreams`. Each part is built on its own and has its own switch: 
 - 2027-01-01: RIV-82 to RIV-88: ponds below the lakes (`ponds.py`) and the first layer of streams (`streams.py`), both in green; both maps redrawn.
 - 2027-01-01: RIV-89 to RIV-97: lakes up to y 100 and more of them higher up, rivers into lower lakes, ponds and streams that spread out or fork, source ponds; both maps redrawn.
 - 2027-01-01: RIV-98 to RIV-103: lakes up to the tree line, elevated rivers with level stretches and short drops, tunnels down into underground rivers; ponds and streams parked; both maps redrawn.
+- 2027-01-01: RIV-104 to RIV-114: world files and the mod Creative Preview, for looking at the rivers in the game (section 8); maps found to be 4.3 blocks too high (RIV-D11).
+- 2027-01-01: test world on seed 35 finished, `tools/preview_instance.py`, file of seed 34 roll 2; holes in the outline of whole continents found in the client and fixed.

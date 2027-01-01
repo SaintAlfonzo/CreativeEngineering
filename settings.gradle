@@ -116,3 +116,8 @@ project(':creativePaths').projectDir = file('development/creativePaths')
 // Create copycats, mod id creativeframes; its own jar.
 include 'creativeFrames'
 project(':creativeFrames').projectDir = file('development/creativeFrames')
+
+// Creative Preview (feature_writeup/plan_rivers.md section 8, performance-and-server #69): the preview world tool for a stripped
+// instance, mod id creativepreview; never installed into mods/.
+include 'creativePreview'
+project(':creativePreview').projectDir = file('development/creativePreview')

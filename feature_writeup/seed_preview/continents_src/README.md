@@ -51,6 +51,8 @@ Not a maintained tool; they ran in a scratch folder, and the paths in `lib.py` n
 | `ponds.py` | Ponds near the lakes above sea level: hollows of the ground first, else a dent in flat ground; used by `water_net.py` |
 | `streams.py` | Streams from those lakes to their ponds, then single streams as shortcuts to lower water; used by `water_net.py` |
 | `detail.py` | Finer ground of one section for `tools/world_map.py --step` |
+| `world_export.py` | World file of one seed and roll for the mod Creative Preview (`plan_rivers.md` section 8): `world_export.py 34 --roll 2 --land -3400 -3000 --name s34_r2 --out DIR`; `--box X0 X1 Z0 Z1` for a section |
+| `world_check.py` | Compares a finished preview world with its file: ground, water heights, open places; `--png` draws it from above |
 | `biomecolors.py`, `mkcolors.py` | Color, kind and land share of every biome; from them `../map_colors.csv` and the soft colors in `../map_kinds.csv` |
 | `skytry.py` | Skylands by distance from spawn, old rule against new, many draws (needs the old `layout.py` as `layout_r9.py`) |
 | `refworld.py` | Compact copy of a finished world for other tools (`../reference_seed_*.npz`) |

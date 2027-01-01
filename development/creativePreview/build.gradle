@@ -1,0 +1,11 @@
+// creativePreview: Creative Preview (mod id creativepreview), the preview world tool (performance-and-server #69,
+// feature_writeup/plan_rivers.md section 8). Shared Forge setup comes from build-logic/src/main/groovy/ce.forge-mod.gradle.
+// It is for the stripped preview instance only, so installToMods refuses.
+// Build: ./gradlew :creativePreview:build --offline
+plugins {
+	id 'ce.forge-mod-refmap'
+}
+
+tasks.named('installToMods').configure {
+	doFirst { throw new GradleException('Creative Preview never goes into the pack; copy the jar to the preview instance by hand') }
+}

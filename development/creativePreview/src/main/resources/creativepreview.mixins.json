@@ -1,0 +1,17 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "com.SaintAlfonzo.creativepreview.mixin",
+  "compatibilityLevel": "JAVA_17",
+  "refmap": "creativepreview.refmap.json",
+  "mixins": [
+    "HolderHolderMixin",
+    "PlacedFeatureMixin",
+    "ServerLevelSeedMixin",
+    "SplineCoordinateMixin",
+    "SurfaceContextMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

@@ -118,6 +118,10 @@ options; the last series runs on the real server before it opens.
 
 ## 4. Picking a seed
 
+2027-01-01: the first part is built as its own mod, Creative Preview (owner, RIV-112; [plan_rivers.md](plan_rivers.md) section 8). Each dimension has its own
+seed and its own generator object, runs without Blueprint and Chunky, and generates only up to a given outline. The text below is the older
+draft with Creative Devtools; still open from it: copies of the finished overworld with all mods of the pack.
+
 Found: in 1.19.2 all dimensions share the world's seed, but the terrain, structure and decoration code asks the dimension for it
 (`ServerLevel.getSeed`). So one small hook gives named dimensions their own seed. One mod needs a second one: Blueprint wraps each
 dimension's biome source at server start and gives it the world's seed (`ModdedBiomeSlicesManager`). Chunky starts a task per dimension at
