@@ -143,14 +143,17 @@ No cheese, no drink, no fluid, no placeable feast block.
 | Cooked Inky Cap | 6 / 0.6 | (Weak Stomach) |
 | Truffle | 6 / 0.6 | |
 | Truffle Slice | 2 / 0.2 | |
-| Inky Caps Salad | 8 / 0.75 | Luck 0:30 (Weak Stomach) |
-| Creamy Morel Soup | 10 / 0.7 | Comfort 0:30 |
-| Truffle Ice Cream | 7 / 0.5 | Haste 0:10 |
-| Inky Cap Scrambled Eggs | 10 / 0.9 | Nourishment 3:00 (Weak Stomach) |
-| Truffle Pasta, Stuffed Morels, Steak With Mushrooms | 12 / 0.8 | Nourishment 3:00 |
-| Mutton Chops with Truffle, Rabbit with Morels, Pork Marsala With Mushrooms | 14 / 0.75 | Nourishment 5:00 |
+| Inky Caps Salad | 8 / 0.75 | Luck 0:30, Comfort 2:00 (Weak Stomach) |
+| Creamy Morel Soup | 6 / 0.7 | Comfort 4:00 |
+| Truffle Ice Cream | 7 / 0.5 | Haste 0:10, Comfort 1:00 |
+| Inky Cap Scrambled Eggs | 10 / 0.9 | Comfort 4:00 (Weak Stomach) |
+| Truffle Pasta | 15 / 0.8 | Nourishment 4:00 |
+| Stuffed Morels | 12 / 0.8 | Comfort 4:00 |
+| Steak With Mushrooms | 12 / 0.8 | Nourishment 4:00 |
+| Mutton Chops with Truffle | 14 / 0.75 | Comfort 4:00 |
+| Rabbit with Morels, Pork Marsala With Mushrooms | 14 / 0.75 | Nourishment 4:00 |
 
-The raw inky cap and morel are not food. The pack tunes against its type bands, not these numbers (§4 step 7).
+Values as the pack serves them, read in game 2027-01-01 (FGD-44). The raw inky cap and morel are not food. The pack tunes against its type bands, not these numbers (§4 step 7).
 
 ### 2.6 Recipes (34 files)
 

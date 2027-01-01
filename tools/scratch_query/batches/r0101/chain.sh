@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # SPDX-License-Identifier: GPL-3.0-only
 # Boots of run r0101 one after the other (scratch_run_2027-01-01.md):  chain.sh SCRATCH BOOT[:RES[:ID,ID,...]] ...
-#   S:RES:IDS        server, new superflat world: every s_*.qb section 1 (S_FILES="s_ui s_food" limits the files)
+#   S:RES:IDS        server, new superflat world: the files of S_FILES; only the first one's server properties apply, so s_ui (animals, villagers on) comes first
 #   K:RES:IDS        client, full pack, capture world: the files of K_FILES (default "k_ui k_build k_food"; of k_ui section 1), IDS only when given
 #   D:RES:IDS        client with Distant Horizons: k_ui.qb section 2
 #   P:RES:IDS        client joined to its own superflat server: p_ui.qb
@@ -19,11 +19,11 @@ for spec in "$@"; do
 	[ "$(df -B1G --output=avail / | tail -1)" -lt 8 ] && { echo "under 8 GB free before $b"; exit 1; }
 	python3 tools/scratch_query/runner.py phase "r0101 boot $b" > /dev/null; echo "== $b $(date +%H:%M)"
 	case $b in
-	S) O=$S/srv_s; rm -rf "${O:?}"; a=(); for f in ${S_FILES:-s_food s_ui s_build}; do a+=("$f:1"); done
+	S) O=$S/srv_s; rm -rf "${O:?}"; a=(); for f in ${S_FILES:-s_ui s_food s_build}; do a+=("$f:1"); done
 		bash $B/boot.sh prep "$O" r0101s "${a[@]}" > "$res/prep.out" 2>&1 || { tail -3 "$res/prep.out"; exit 1; }
 		echo "$O/srv/logs/latest.log" > $W
 		if bash $B/boot.sh up "$O" | tail -2; then
-			for f in ${S_FILES:-s_food s_ui s_build}; do $Q run "$O" "$B/$f.qb" "$res" "${sel[@]}" > "$res/$f.out" 2>&1 < /dev/null; show "$res/$f.out"; done
+			for f in ${S_FILES:-s_ui s_food s_build}; do $Q run "$O" "$B/$f.qb" "$res" "${sel[@]}" > "$res/$f.out" 2>&1 < /dev/null; show "$res/$f.out"; done
 		fi
 		: > $W; bash $B/boot.sh down "$O" | tail -2; mkdir -p "$res/logs"; cp "$O"/srv/logs/*.log "$res/logs/" 2>/dev/null; rm -rf "${O:?}" ;;
 	K | D) echo "$GAME/logs/latest.log" > $W; rm -f "$GAME/config/creativecommon/loading_tips_seen.csv"  # LTP-73: a player who was nowhere yet

@@ -312,7 +312,7 @@ Scratch server entries: SQ-POT-01 to SQ-POT-05 in `scratch_queue.md` (removed 20
   (fern green); empty hand on each half takes that plant back; a third flower pot places beside the block instead;
   sneaking with a pot places it against the pot as before; WTHIT says "Flower Pots" and "Contains: Poppy, Dandelion";
   break it -> 2 flower pots and both plants drop; F3+T keeps both plants drawn.
-- [ ] **POT-21 Floral Planter, server half:** (3.2.9) recipe makes 2; each third takes its own flower; a taken place takes
+- [x] **POT-21 Floral Planter, server half:** (3.2.9, PASS r0101 2027-01-01) recipe makes 2; each third takes its own flower; a taken place takes
   none; an empty hand gets one back; a rose bush grows on top as both halves; breaking drops planter and plants.
 - [ ] **CQ-POT-16 Floral Planter, look:** (3.2.9) empty, three flowers inside, a sunflower on top, both; WTHIT line,
   tooltip and JEI icon.
