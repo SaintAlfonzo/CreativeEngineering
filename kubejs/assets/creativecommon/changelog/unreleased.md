@@ -250,6 +250,7 @@
 - **New:** JEI pages for Fuel, Ammo, Upgrades, Underground Fluids and Block Dyeing with the Paint Arrow.
 - **New:** JEI pages for hoes and shovels, special soils, cauldrons, kegs and sinks, and picking fruit.
 - **New:** The recipe choice button is also in the Crafting Blueprint, the lab furnace and the electrical furnace.
+- **New:** A click on the Kettle's fluid bar, or JEI's recipe keys over it, open the recipe of that drink.
 - **Fixed:** JEI lists the Dragon Egg and the Slice of Blueberry Pie [missing].
 
 ## Campfires <!-- icon: minecraft:campfire -->

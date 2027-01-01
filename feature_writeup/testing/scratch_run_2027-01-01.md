@@ -13,11 +13,12 @@ boots.
 | B2 | `s_build.qb` `s_food.qb` `s_ui.qb` | server, new superflat, installed jars of 04:05 | POT-21, HUL-01, HUL-02, SQ-CN-13, LTP-48, LTP-51, LTP-78, GR-55, FGD-44, PLU-11, PLU-12, PB-26 |
 | B3 | the four rows left of B2 | server, Creative Compat of 04:16 with the corrected corner mixin, villagers on | LTP-51, POT-21, HUL-01, SQ-CN-13 |
 | K1 | `k_ui.qb` (section 1) `k_build.qb` `k_food.qb` | client, full pack, capture world | all rows of the three files |
-
 | K2 | the same files, `k_food.qb` section 2 too | client, Creative Compat of 04:51 (tooltips) | the 21 rows that failed in K1, the 11 rows of section 2 |
 | K3 | `k_diag.qb` `k_ui.qb` `k_food.qb` section 2 | client, Creative Delight of 05:11 (Kettle bar) | the 8 rows that failed in K2, four rows with new pictures, one diagnosis |
 | D1 | `k_ui.qb` section 2 | client with Distant Horizons | CMP-98, CQ-PNE-10, CQ-PNE-11 |
 | P1 | `p_ui.qb` | client joined to its own server | LTP-77, DY-43, CMP-130 |
+| K4 | `k_ui.qb` `k_food.qb` section 2 | client, Creative Delight of 05:44 (Dioxide) | JO-28, JC-40, CQ-FDI-13, CQ-MJ-30 |
+| D2 | `k_ui.qb` section 2 | client with Distant Horizons | CMP-98, CQ-PNE-11 |
 
 ## 2. Verdicts
 
@@ -53,3 +54,10 @@ boots.
   ground the row holds.
 - Looks settled from text: GT-322 (gear effects have no HUD icon by design), CQ-CMP-88 (the line above the hotbar read from the client), DY-42 (an unlit
   tinted campfire has plain logs).
+- 2027-01-01 05:17 to 05:28: boot K3. CMP-128 and BR-114 PASS; JC-39, GR-61 and four rows with retaken pictures are looks. Product fault: two Dioxide
+  brews still showed in JEI (JC-40); hidden (190fbf023).
+- BF-FIX: JO-28 counted two books the pack shows only at their highest level as gaps (`jei-coverage #48`); CQ-FDI-13 turned one page instead of two;
+  CQ-MJ-30 held the use key until the placed jar came back into the hand.
+- 2027-01-01 05:28 to 05:35: boot D1 with Distant Horizons. CQ-PNE-10 PASS. BF-FIX CMP-98: the probe read the fog color off the render thread.
+  BF-FIX CQ-PNE-11: it counted crash files older than the boot; its 20 reads were good.
+- 2027-01-01 05:35 to 05:44: boot P1, client on its own server. LTP-77 and DY-43 PASS, CMP-130 is a look.
