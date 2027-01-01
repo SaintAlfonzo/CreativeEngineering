@@ -11,18 +11,19 @@ Status: OFF = disabled in `structure_groups.json`, BLOCKED = another mod stops i
 | Structure | Group | Status | T1 | T2 | T3 | Blocks |
 |---|---|---|---:|---:|---:|---|
 | `minecraft:ruined_portal` | standalone | OFF | 1860 |  | 1 | netherrack 1860, magma_block 1 |
-| `philipsruins:underground_structures` | standalone |  | 204 | 399 | 17 | polished_basalt 363, soul_soil 110, soul_sand 94, basalt 36, soul_lantern 17 |
+| `philipsruins:underground_structures` | underground_cabins |  | 204 | 399 | 17 | polished_basalt 363, soul_soil 110, soul_sand 94, basalt 36, soul_lantern 17 |
 | `minecraft:ancient_city` | standalone |  | 173 | 705 | 301 | polished_basalt 705, soul_sand 173, soul_fire 173, soul_lantern 128 |
 | `betterdungeons:zombie_dungeon` | entrance_dungeons |  | 97 |  | 2 | soul_sand 97, warped_stairs 1, soul_lantern 1 |
-| `underground_bunkers:underground_bunker` | standalone |  | 60 | 29 | 24 | soul_sand 30, nether_wart 30, basalt 22, nether_brick_wall 14, magma_block 10, polished_basalt 7 |
-| `betterjungletemples:jungle_temple` | surface_dungeons |  | 34 |  | 150 | magma_block 143, netherrack 34, soul_wall_torch 7 |
-| `terralith:underground/frosted_dungeon` | standalone |  | 32 | 233 | 48 | polished_basalt 233, soul_soil 32, soul_fire 28, soul_lantern 20 |
+| `underground_bunkers:underground_bunker` | underground_dungeons |  | 60 | 29 | 24 | soul_sand 30, nether_wart 30, basalt 22, nether_brick_wall 14, magma_block 10, polished_basalt 7 |
+| `betterjungletemples:jungle_temple` | jungle_temples |  | 34 |  | 150 | magma_block 143, netherrack 34, soul_wall_torch 7 |
+| `terralith:underground/frosted_dungeon` | underground_dungeons |  | 32 | 233 | 48 | polished_basalt 233, soul_soil 32, soul_fire 28, soul_lantern 20 |
 | `terralith:fortified_desert_village` | settlements |  | 8 |  | 36 | crimson_trapdoor 36, netherrack 8 |
-| `philipsruins:ancient_crypt` | standalone |  | 6 |  |  | soul_sand 6 |
-| `philipsruins:sculk_dungeon` | standalone |  | 4 | 36 | 4 | polished_basalt 17, basalt 10, polished_blackstone_brick_wall 8, soul_soil 4, soul_fire 4, blackstone 1 |
+| `philipsruins:ancient_crypt` | underground_dungeons |  | 6 |  |  | soul_sand 6 |
+| `philipsruins:sculk_dungeon` | underground_dungeons |  | 4 | 36 | 4 | polished_basalt 17, basalt 10, polished_blackstone_brick_wall 8, soul_soil 4, soul_fire 4, blackstone 1 |
 | `philipsruins:level_two_ruins_pool` | ruins |  | 3 | 34 |  | polished_basalt 34, soul_sand 2, soul_soil 1 |
 | `eugene:red_roof_castle` | settlements |  | 3 |  |  | netherrack 3 |
 | `simply_houses:taiga_woodcutter` | remote |  | 1 |  | 3 | nether_wart_block 2, netherrack 1, soul_lantern 1 |
+| `towns_and_towers:exclusives/pillager_outpost_rustic` | pillager_settlements |  | 1 |  |  | netherrack 1 |
 | `animal_barn:barn` | remote |  |  | 822 |  | polished_blackstone_stairs 410, polished_blackstone_slab 248, polished_blackstone 158, polished_blackstone_pressure_plate 6 |
 | `terralith:fortified_village` | settlements |  |  | 480 | 13 | basalt 480, soul_campfire 6, magma_block 4, potted_crimson_fungus 2, soul_lantern 1 |
 | `simply_houses:plains_mansion` | remote |  |  | 315 | 1 | polished_basalt 171, basalt 144, soul_lantern 1 |
@@ -48,7 +49,7 @@ Status: OFF = disabled in `structure_groups.json`, BLOCKED = another mod stops i
 | `simply_houses:taiga_house` | remote |  |  |  | 13 | soul_lantern 7, magma_block 2, crimson_roots 1, crimson_fungus 1, warped_fungus 1, nether_sprouts 1 |
 | `simply_houses:taiga_inn` | remote |  |  |  | 9 | soul_lantern 9 |
 | `skyvillages:skyvillage` | sky |  |  |  | 8 | glowstone 8 |
-| `terralith:underground/giant_bee_hive` | standalone |  |  |  | 7 | shroomlight 7 |
+| `terralith:underground/giant_bee_hive` | underground_cabins |  |  |  | 7 | shroomlight 7 |
 | `hopo:underwater_ruins` | ocean_ruins |  |  |  | 5 | magma_block 5 |
 | `eugene:witch_wagon` | vehicles |  |  |  | 4 | soul_lantern 4 |
 | `gothic_church:church` | remote |  |  |  | 4 | glowstone 4 |
@@ -59,12 +60,12 @@ Status: OFF = disabled in `structure_groups.json`, BLOCKED = another mod stops i
 | `simply_houses:forest_fort` | remote |  |  |  | 3 | soul_lantern 2, soul_campfire 1 |
 | `betterwitchhuts:witch_hut` | witch_huts |  |  |  | 2 | crimson_trapdoor 2 |
 | `minecraft:village_plains` | settlements |  |  |  | 2 | potted_crimson_fungus 1, magma_block 1 |
-| `philipsruins:bone_dungeon` | standalone |  |  |  | 2 | soul_lantern 2 |
+| `philipsruins:bone_dungeon` | underground_dungeons |  |  |  | 2 | soul_lantern 2 |
 | `towns_and_towers:pillager_outpost_jungle` | pillager_settlements |  |  |  | 2 | crimson_button 2 |
 | `towns_and_towers:pillager_outpost_snowy_slopes` | pillager_settlements |  |  |  | 2 | soul_lantern 2 |
 | `towns_and_towers:village_swamp` | settlements |  |  |  | 2 | soul_lantern 1, magma_block 1 |
 | `villager_forge:villager_forge` | remote |  |  |  | 2 | magma_block 2 |
-| `betterdungeons:skeleton_dungeon` | standalone |  |  |  | 1 | soul_campfire 1 |
+| `betterdungeons:skeleton_dungeon` | underground_dungeons |  |  |  | 1 | soul_campfire 1 |
 | `farmers_structures:cooks` | remote |  |  |  | 1 | magma_block 1 |
 | `illager_siege_weapons:catapult` | vehicles |  |  |  | 1 | magma_block 1 |
 | `illager_siege_weapons:trebuchet` | vehicles |  |  |  | 1 | magma_block 1 |
@@ -76,14 +77,14 @@ Status: OFF = disabled in `structure_groups.json`, BLOCKED = another mod stops i
 | `towns_and_towers:pillager_outpost_snowy_plains` | pillager_settlements |  |  |  | 1 | potted_crimson_roots 1 |
 | `towns_and_towers:village_old_growth_taiga` | settlements |  |  |  | 1 | magma_block 1 |
 
-65 structures, 64 live; tier 1 in 12, tier 2 in 25, tier 3 only in 33.
+66 structures, 65 live; tier 1 in 13, tier 2 in 25, tier 3 only in 33.
 
 ## By block
 
 | Block | Tier | Live structures | Total blocks |
 |---|---:|---:|---:|
 | `minecraft:soul_sand` | 1 | 6 | 402 |
-| `minecraft:netherrack` | 1 | 4 | 46 |
+| `minecraft:netherrack` | 1 | 5 | 47 |
 | `minecraft:soul_soil` | 1 | 4 | 147 |
 | `minecraft:nether_wart` | 1 | 1 | 30 |
 | `minecraft:polished_basalt` | 2 | 10 | 1650 |
@@ -220,6 +221,10 @@ Status: OFF = disabled in `structure_groups.json`, BLOCKED = another mod stops i
 ### `simply_houses:taiga_woodcutter`
 
 - `simply_houses:taiga_woodcutter/taiga_woodcutter`: nether_wart_block 2, netherrack 1, soul_lantern 1
+
+### `towns_and_towers:exclusives/pillager_outpost_rustic`
+
+- `kaisyn:outpost/forts/exclusives/rustic/base_plate`: netherrack 1
 
 ### `animal_barn:barn`
 

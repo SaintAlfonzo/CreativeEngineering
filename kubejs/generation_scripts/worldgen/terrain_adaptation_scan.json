@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-25",
+ "generated": "2027-01-01",
  "thresholds": {
   "strong": [
    0.3,
@@ -3078,7 +3078,9 @@
    "state": null,
    "tags": [
     "template_trim",
-    "terrain_adaptation/soft"
+    "terrain_adaptation/soft",
+    "terrain_adaptation/sunk_start",
+    "wet_ground/sunk"
    ],
    "templates": 1,
    "matching": 0,
@@ -3094,7 +3096,7 @@
    "missing": [],
    "jigsaw": true,
    "verdict": "tagged",
-   "why": "already in template_trim, terrain_adaptation/soft"
+   "why": "already in template_trim, terrain_adaptation/soft, terrain_adaptation/sunk_start, wet_ground/sunk"
   },
   {
    "id": "mysticrift_pillagers_towers_aris:oak_wood_pillager_tower",
@@ -8554,7 +8556,7 @@
    "adaptation": "beard_thin",
    "yung": false,
    "env": "surface",
-   "state": null,
+   "state": "off",
    "tags": [],
    "templates": 4,
    "matching": 0,
@@ -8570,7 +8572,7 @@
    "missing": [],
    "jigsaw": true,
    "verdict": "compact",
-   "why": "1% unbuilt"
+   "why": "1% unbuilt; disabled in structure_groups"
   },
   {
    "id": "towns_and_towers:exclusives/pillager_outpost_iberian",
@@ -8746,7 +8748,7 @@
    "adaptation": "beard_thin",
    "yung": false,
    "env": "surface",
-   "state": null,
+   "state": "off",
    "tags": [],
    "templates": 15,
    "matching": 6,
@@ -8762,7 +8764,7 @@
    "missing": [],
    "jigsaw": true,
    "verdict": "settlement",
-   "why": "settlement (15 pieces, 6 terrain-matching)"
+   "why": "settlement (15 pieces, 6 terrain-matching); disabled in structure_groups"
   },
   {
    "id": "towns_and_towers:exclusives/village_iberian",
@@ -9503,14 +9505,16 @@
   {
    "id": "towns_and_towers:pillager_outpost_swamp",
    "type": "minecraft:jigsaw",
-   "origin": "Towns-and-Towers-v.1.10-_FORGE-1.19.2_.jar",
+   "origin": "kubejs/data",
    "adaptation": "beard_thin",
    "yung": false,
    "env": "surface",
    "state": null,
    "tags": [
     "template_trim",
-    "terrain_adaptation/soft"
+    "terrain_adaptation/soft",
+    "terrain_adaptation/sunk_start",
+    "wet_ground/sunk"
    ],
    "templates": 4,
    "matching": 0,
@@ -9526,7 +9530,7 @@
    "missing": [],
    "jigsaw": true,
    "verdict": "tagged",
-   "why": "already in template_trim, terrain_adaptation/soft"
+   "why": "already in template_trim, terrain_adaptation/soft, terrain_adaptation/sunk_start, wet_ground/sunk"
   },
   {
    "id": "towns_and_towers:pillager_outpost_taiga",
@@ -9996,7 +10000,9 @@
    "yung": false,
    "env": "surface",
    "state": null,
-   "tags": [],
+   "tags": [
+    "wet_ground/paths"
+   ],
    "templates": 36,
    "matching": 5,
    "box": 2147,
@@ -10012,8 +10018,8 @@
     "minecraft:empty"
    ],
    "jigsaw": true,
-   "verdict": "settlement",
-   "why": "settlement (36 pieces, 5 terrain-matching)"
+   "verdict": "tagged",
+   "why": "already in wet_ground/paths"
   },
   {
    "id": "towns_and_towers:village_wooded_badlands",
@@ -10672,7 +10678,9 @@
    "yung": true,
    "env": "fixed height",
    "state": null,
-   "tags": [],
+   "tags": [
+    "template_trim/air"
+   ],
    "templates": 27,
    "matching": 0,
    "box": 2131,
@@ -10686,8 +10694,8 @@
    "worst": "villagesandpillages:village_witch/road/crossroad/crossroad_four_way",
    "missing": [],
    "jigsaw": true,
-   "verdict": "skip-env",
-   "why": "fixed height: its air and ground are part of the design"
+   "verdict": "tagged",
+   "why": "already in template_trim/air"
   },
   {
    "id": "watchtower_building:abandoned_watchtower",

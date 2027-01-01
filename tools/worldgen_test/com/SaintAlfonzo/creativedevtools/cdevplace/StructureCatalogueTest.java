@@ -235,7 +235,7 @@ public class StructureCatalogueTest {
 		eq(p.count(p.mapped(), Kind.PIECE) - sky, 1292L, "snapshot village pieces");
 		eq(sky, 36L, "snapshot sky village pieces");
 		eq(p.count(p.mapped(), Kind.WHOLE), 279, "snapshot whole structures (278 + T&T ocean village, which has no village/ pieces)");
-		eq(p.count(p.unmapped(), Kind.WHOLE), 44, "snapshot unmapped");
+		eq(p.count(p.unmapped(), Kind.WHOLE), 56, "snapshot unmapped (12 of them the wreck structures)");
 		eq(p.markers().size(), 133, "snapshot biome markers skipped");
 		eq(p.entityPieces().size(), 46, "snapshot entity pieces skipped");
 		eq(p.noPieces(), List.of("towns_and_towers:village_ocean"), "snapshot villages with no pieces");
@@ -244,7 +244,7 @@ public class StructureCatalogueTest {
 		eq(streets.size(), 13, "snapshot street columns (one per biome family)");
 		eq(streets.stream().mapToInt(c -> c.items().size()).max().orElse(0), 71, "snapshot longest street column (Plains family)");
 		long dry = p.columns().stream().flatMap(c -> c.items().stream()).filter(CatalogueRules.Entry::dry).count();
-		eq(dry, 35L, "snapshot dried structures (the map's 33, the T&T ocean village, Terralith's sunken tower)");
+		eq(dry, 47L, "snapshot dried structures (the map's 33, the T&T ocean village, Terralith's sunken tower, 12 wrecks)");
 		eq(p.mapped().get(0).path().get(0), "Village", "snapshot Village first");
 	}
 

@@ -42,7 +42,6 @@ Rate is the placed feature's attempts per chunk; nested features keep their own 
 | `volcanic_caverns:basalt_spike` | Java | basalt (T2) | 2 to 8 per chunk | Y bottom+2 to bottom+28 | cave/deep_caves 18.765%, lush_caves 12.011%, deep_ocean 8.5%, deep_cold_ocean 6.645%, deep_lukewarm_ocean 6.305%, ocean 5.135%, cave/andesite_caves 4.966%, deep_dark 4.657% (+137 more) | large dripstone-shaped spikes; Volcanic Caverns 1.2.2 (VCPlacedFeatures / VCConfiguredFeatures) |
 | `yungsextras:desert/obelisks/desert_obelisk_rare` | YungsExtras | blackstone (T2), blackstone_stairs (T2), gilded_blackstone (T2), polished_blackstone (T2), polished_blackstone_brick_stairs (T2), polished_blackstone_bricks (T2) | 1 in 3000 chunks | surface | lush_desert 1.355%, desert_canyon 0.57%, desert 0.315%, desert_spires 0.205%, desert_oasis 0.16%, sandstone_valley 0.095% | via `yungsextras:desert/obelisks/desert_obelisk_rare (template yungsextras:desert/obelisk/obelisk_rare)` |
 | `terralith:cave/frostfire/frostfire_ceiling` | Terralith | soul_lantern (T3) | 12 per chunk | Y bottom to 30 | cave/frostfire_caves 0.844% | scans for a ceiling/floor |
-| `terralith:cave/frostfire/frostfire_patch` | Terralith | soul_fire (T3) | 17 per chunk | Y bottom to 30 | cave/frostfire_caves 0.844% | scans for a ceiling/floor |
 | `terralith:cave/thermal/surface/ceiling` | Terralith | magma_block (T3) | 512 per chunk | Y -64 to 192 | cave/thermal_caves 1.144% | scans for a ceiling/floor |
 | `terralith:cave/thermal/surface/ceiling_low` | Terralith | magma_block (T3) | 512 per chunk | Y -64 to 192 | cave/thermal_caves 1.144% | scans for a ceiling/floor |
 | `terralith:yellowstone/magma` | Terralith | magma_block (T3) | 2.5 per chunk | surface (feature finds it) | yellowstone 4.275%, caldera 0.305% |  |
@@ -68,7 +67,6 @@ Features an Overworld biome gets that have no json. Each mod's worldgen classes 
 | `moyai` | 2 | - | clean |
 | `mysticaloaktree` | 1 | - | clean |
 | `neapolitan` | 6 | - | clean |
-| `rare-ice` | 1 | - | clean |
 | `sky_structures` | 9 | - | clean |
 | `upgrade_aquatic` | 7 | PrismarineCoralFeature.class: magma_block; UAWorldCarvers$UAConfiguredWorldCarvers.class: warped_button; UnderwaterCanyonWorldCarver.class: magma_block | PrismarineCoralFeature only looks for magma/obsidian below (UnderwaterCanyonWorldCarver: CODE_ADDED) |
 
@@ -79,19 +77,20 @@ What `nether_block_swaps.json` leaves in each live Overworld structure, plus the
 | Structure | Group | T1 | T2 | T3 | Blocks left | Swapped in | Shared |
 |---|---|---:|---:|---:|---|---|---|
 | `minecraft:ancient_city` | standalone | 173 | 705 | 128 | polished_basalt 705, soul_sand 173, soul_lantern 128 | - | - |
-| `philipsruins:sculk_dungeon` | standalone | 4 | 36 |  | polished_basalt 17, basalt 10, polished_blackstone_brick_wall 8, soul_soil 4, blackstone 1 | - | - |
+| `philipsruins:sculk_dungeon` | underground_dungeons | 4 | 36 |  | polished_basalt 17, basalt 10, polished_blackstone_brick_wall 8, soul_soil 4, blackstone 1 | - | - |
+| `towns_and_towers:exclusives/pillager_outpost_rustic` | pillager_settlements | 1 |  |  | netherrack 1 | - | - |
 | `animal_barn:barn` | remote |  | 822 |  | polished_blackstone_stairs 410, polished_blackstone_slab 248, polished_blackstone 158, polished_blackstone_pressure_plate 6 | - | - |
-| `philipsruins:underground_structures` | standalone |  | 603 |  | polished_basalt 363, basalt 240 | basalt 204 | - |
+| `philipsruins:underground_structures` | underground_cabins |  | 603 |  | polished_basalt 363, basalt 240 | basalt 204 | - |
 | `terralith:fortified_village` | settlements |  | 480 | 4 | basalt 480, magma_block 4 | - | - |
 | `simply_houses:plains_mansion` | remote |  | 315 |  | polished_basalt 171, basalt 144 | - | - |
 | `towns_and_towers:exclusives/pillager_outpost_swedish` | pillager_settlements |  | 312 |  | polished_blackstone_bricks 141, polished_blackstone_brick_stairs 41, polished_blackstone_brick_slab 40, polished_blackstone_brick_wall 36, cracked_polished_blackstone_bricks 30, polished_blackstone 24 | - | - |
-| `terralith:underground/frosted_dungeon` | standalone |  | 233 |  | polished_basalt 233 | - | - |
+| `terralith:underground/frosted_dungeon` | underground_dungeons |  | 233 |  | polished_basalt 233 | - | - |
 | `minecraft:pillager_outpost` | pillager_settlements |  | 174 |  | polished_blackstone_button 96, polished_blackstone_wall 54, polished_blackstone 24 | - | - |
 | `simply_houses:taiga_forge` | remote |  | 168 | 4 | basalt 74, polished_basalt 71, blackstone 8, polished_blackstone_brick_slab 5, magma_block 4, polished_blackstone_brick_wall 3, blackstone_slab 3, gilded_blackstone 2, polished_blackstone_brick_stairs 2 | - | - |
 | `betterstrongholds:stronghold` | standalone |  | 154 |  | polished_blackstone_slab 64, polished_blackstone_stairs 48, polished_blackstone 31, crying_obsidian 10, chiseled_polished_blackstone 1 | - | - |
 | `betterdeserttemples:desert_temple` | desert_temples |  | 130 | 48 | magma_block 48, polished_blackstone 44, blackstone_wall 32, polished_blackstone_stairs 29, blackstone 10, blackstone_slab 8, gilded_blackstone 4, polished_blackstone_button 3 | - | - |
 | `simply_houses:plains_house` | remote |  | 97 |  | basalt 50, polished_basalt 47 | - | - |
-| `underground_bunkers:underground_bunker` | standalone |  | 59 | 10 | basalt 52, magma_block 10, polished_basalt 7 | basalt 30 | - |
+| `underground_bunkers:underground_bunker` | underground_dungeons |  | 59 | 10 | basalt 52, magma_block 10, polished_basalt 7 | basalt 30 | - |
 | `philipsruins:level_two_ruins_pool` | ruins |  | 37 |  | polished_basalt 34, basalt 3 | basalt 3 | - |
 | `terralith:spire` | surface_dungeons |  | 30 |  | blackstone 26, polished_blackstone_brick_wall 4 | - | - |
 | `towns_and_towers:pillager_outpost_ocean` | boats |  | 20 |  | basalt 20 | - | - |
@@ -99,17 +98,17 @@ What `nether_block_swaps.json` leaves in each live Overworld structure, plus the
 | `villager_gold_washing_facility:villager_gold_washing_facility` | remote |  | 10 |  | blackstone_stairs 6, polished_blackstone_slab 4 | - | - |
 | `mysticrift_pillagers_towers_aris:jungle_pillager_tower` | pillager_settlements |  | 9 |  | crying_obsidian 9 | - | - |
 | `oldvillagerstatue:old_villager_statue` | ruins |  | 8 |  | crying_obsidian 8 | - | - |
-| `philipsruins:ancient_crypt` | standalone |  | 6 |  | basalt 6 | basalt 6 | - |
+| `philipsruins:ancient_crypt` | underground_dungeons |  | 6 |  | basalt 6 | basalt 6 | - |
 | `desert_village_temple:village_temple` | remote |  | 4 | 3 | blackstone_slab 4, magma_block 3 | - | - |
 | `antiquetradingship:antique_trading_ship` | boats |  | 2 |  | polished_blackstone_button 2 | - | - |
 | `towns_and_towers:village_forest` | settlements |  | 2 |  | blackstone 2 | - | - |
-| `betterjungletemples:jungle_temple` | surface_dungeons |  |  | 177 | magma_block 177 | magma_block 34 | - |
+| `betterjungletemples:jungle_temple` | jungle_temples |  |  | 177 | magma_block 177 | magma_block 34 | - |
 | `terralith:fortified_desert_village` | settlements |  |  | 8 | magma_block 8 | magma_block 8 | - |
 | `hopo:underwater_ruins` | ocean_ruins |  |  | 5 | magma_block 5 | - | - |
 | `eugene:red_roof_castle` | settlements |  |  | 3 | magma_block 3 | magma_block 3 | - |
 | `minecraft:village_savanna` | settlements |  |  | 2 | magma_block 2 | - | - |
 | `minecraft:village_taiga` | settlements |  |  | 2 | magma_block 2 | - | - |
-| `philipsruins:bone_dungeon` | standalone |  |  | 2 | soul_lantern 2 | - | - |
+| `philipsruins:bone_dungeon` | underground_dungeons |  |  | 2 | soul_lantern 2 | - | - |
 | `simply_houses:taiga_house` | remote |  |  | 2 | magma_block 2 | - | - |
 | `villager_forge:villager_forge` | remote |  |  | 2 | magma_block 2 | - | - |
 | `farmers_structures:cooks` | remote |  |  | 1 | magma_block 1 | - | - |
@@ -125,7 +124,7 @@ Not live (off or blocked): `minecraft:ruined_portal`.
 
 ## 4. Structure processors
 
-150 processor lists read (jars, kubejs/data wins). Nether blocks a processor puts out (input and location predicates skipped): it can place them where the template has none. The lists are not tied to a dimension here; check which structures use a hit.
+152 processor lists read (jars, kubejs/data wins). Nether blocks a processor puts out (input and location predicates skipped): it can place them where the template has none. The lists are not tied to a dimension here; check which structures use a hit.
 
 | Processor list | Source | Nether blocks out (processor type) |
 |---|---|---|

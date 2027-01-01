@@ -1,6 +1,6 @@
 # Terrain adaptation scan: structures that could use the soft beard or template trim
 
-Generated 2026-12-25 by `python3 tools/terrain_adaptation_scan.py` (re-run after adding or updating structure mods). What the tags do: [structure_tuning.md 3.15](structure_tuning.md). Data: `kubejs/generation_scripts/worldgen/terrain_adaptation_scan.json`.
+Generated 2027-01-01 by `python3 tools/terrain_adaptation_scan.py` (re-run after adding or updating structure mods). What the tags do: [structure_tuning.md 3.15](structure_tuning.md). Data: `kubejs/generation_scripts/worldgen/terrain_adaptation_scan.json`.
 
 **How it reads a structure.** It follows the start pool and every jigsaw link (up to the structure's `size`) to the templates the structure can place, and measures each rigid template (terrain-matching street pieces are left out, they follow the ground anyway) the way `TemplateTrim` does:
 - **Box cols**: template width x depth, summed over the templates; **Built**: columns with a built block.
@@ -20,11 +20,11 @@ Generated 2026-12-25 by `python3 tools/terrain_adaptation_scan.py` (re-run after
 |---|---|
 | Strong candidates | 1 |
 | Mild candidates | 4 |
-| Settlements (review) | 27 |
+| Settlements (review) | 26 |
 | Compact surface structures (nothing to gain) | 16 |
-| Already tagged | 121 |
+| Already tagged | 123 |
 | Ships, rafts and sky structures (earth_fill/exempt) | 32 |
-| Not surface (buried, seabed, sky, underground, Nether, End, mostly water) | 195 |
+| Not surface (buried, seabed, sky, underground, Nether, End, mostly water) | 194 |
 | Terrain-matching only (already follow the ground) | 6 |
 | Built in code (no templates) | 6 |
 | Templates not found | 3 |
@@ -69,9 +69,8 @@ Villages and other jigsaw settlements with terrain-matching streets. Their house
 | `towns_and_towers:village_birch_forest` | beard_thin | 41 | 2287 | 1823 | 124 | 340 | 7,023 | 20% | review: soft + trim for the houses changes the whole village |
 | `towns_and_towers:village_snowy_taiga` | beard_thin | 39 | 1426 | 964 | 129 | 333 | 3,502 | 32% | review: soft + trim for the houses changes the whole village |
 | `towns_and_towers:village_flower_forest` | beard_thin | 58 | 3185 | 2757 | 175 | 253 | 2,568 | 13% | review: soft + trim for the houses changes the whole village |
-| `towns_and_towers:village_swamp` | beard_thin | 36 | 2147 | 1797 | 63 | 287 | 4,010 | 16% | review: soft + trim for the houses changes the whole village |
 | `towns_and_towers:village_mushroom_fields` | beard_thin | 36 | 819 | 522 | 56 | 237 | 2,234 | 36% | review: soft + trim for the houses changes the whole village |
-| `towns_and_towers:exclusives/village_classic` | beard_thin | 15 | 927 | 660 | 30 | 237 | 1,739 | 29% | review: soft + trim for the houses changes the whole village |
+| `towns_and_towers:exclusives/village_classic` | beard_thin | 15 | 927 | 660 | 30 | 237 | 1,739 | 29% | review: soft + trim for the houses changes the whole village (off) |
 | `towns_and_towers:village_sunflower_plains` | beard_thin | 28 | 781 | 516 | 101 | 164 | 4,718 | 34% | review: soft + trim for the houses changes the whole village |
 | `towns_and_towers:exclusives/village_mediterranean` | beard_thin | 39 | 1717 | 1476 | 12 | 229 | 3,593 | 14% | review: soft + trim for the houses changes the whole village |
 | `towns_and_towers:exclusives/village_nilotic` | beard_thin | 12 | 604 | 365 | 0 | 239 | 1,393 | 40% | review: soft + trim for the houses changes the whole village |
@@ -134,10 +133,12 @@ In `worldgen/terrain_adaptation.js` now, with their numbers for reference.
 | `farmers_structures:cooks` | beard_thin | 33 | 4741 | 2267 | 844 | 399 | 2,515 | 52% | already in template_trim, terrain_adaptation/soft |
 | `philipsruins:level_three_ruins` | beard_thin | 11 | 3801 | 3000 | 801 | 0 | 9,688 | 21% | already in template_trim, terrain_adaptation/soft |
 | `towns_and_towers:exclusives/pillager_outpost_rustic` | beard_thin | 4 | 1227 | 600 | 168 | 459 | 12,913 | 51% | already in template_trim, terrain_adaptation/soft |
+| `villagesandpillages:village_witch` | yung custom (carves true, beards false, kernel 24) | 27 | 2131 | 1524 | 0 | 607 | 4,725 | 28% | already in template_trim/air |
 | `towns_and_towers:pillager_outpost_desert` | beard_thin | 4 | 1053 | 514 | 311 | 228 | 9,305 | 51% | already in template_trim, terrain_adaptation/soft |
 | `towns_and_towers:pillager_outpost_old_growth_taiga` | beard_thin | 4 | 1228 | 708 | 317 | 203 | 8,467 | 42% | already in template_trim, terrain_adaptation/soft |
 | `simply_houses:forest_fort` | beard_thin | 2 | 1276 | 617 | 356 | 35 | 395 | 52% | already in template_trim, terrain_adaptation/soft |
 | `towns_and_towers:pillager_outpost_grove` | beard_thin | 4 | 641 | 279 | 271 | 91 | 5,783 | 56% | already in template_trim, terrain_adaptation/soft |
+| `towns_and_towers:village_swamp` | beard_thin | 36 | 2147 | 1797 | 63 | 287 | 4,010 | 16% | already in wet_ground/paths |
 | `towns_and_towers:pillager_outpost_jungle` | beard_thin | 5 | 965 | 628 | 78 | 259 | 9,877 | 35% | already in template_trim, terrain_adaptation/soft |
 | `towns_and_towers:exclusives/pillager_outpost_oriental` | beard_thin | 14 | 742 | 429 | 184 | 129 | 13,003 | 42% | already in template_trim, terrain_adaptation/soft |
 | `towns_and_towers:pillager_outpost_sunflower_plains` | beard_thin | 4 | 732 | 431 | 85 | 216 | 10,341 | 41% | already in template_trim, terrain_adaptation/soft |
@@ -150,7 +151,7 @@ In `worldgen/terrain_adaptation.js` now, with their numbers for reference.
 | `hobbit_house_:hobbit_house` | beard_thin | 1 | 468 | 240 | 228 | 0 | 3,091 | 49% | already in template_trim, terrain_adaptation/soft |
 | `towns_and_towers:pillager_outpost_snowy_plains` | beard_thin | 5 | 533 | 329 | 49 | 155 | 7,547 | 38% | already in template_trim, terrain_adaptation/soft |
 | `villager_butcher_house:butcher_house` | beard_thin | 1 | 528 | 332 | 196 | 0 | 3,235 | 37% | already in template_trim, terrain_adaptation/soft |
-| `towns_and_towers:pillager_outpost_swamp` | beard_thin | 4 | 364 | 174 | 62 | 128 | 6,258 | 52% | already in template_trim, terrain_adaptation/soft |
+| `towns_and_towers:pillager_outpost_swamp` | beard_thin | 4 | 364 | 174 | 62 | 128 | 6,258 | 52% | already in template_trim, terrain_adaptation/soft, terrain_adaptation/sunk_start, wet_ground/sunk |
 | `subterrestrial:jungle_cabin` | beard_thin | 12 | 1486 | 1300 | 0 | 186 | 930 | 12% | already in seabed_clearance |
 | `towns_and_towers:exclusives/pillager_outpost_mediterranean` | beard_thin | 5 | 541 | 362 | 121 | 58 | 1,121 | 33% | already in template_trim, terrain_adaptation/soft |
 | `towns_and_towers:pillager_outpost_wooded_badlands` | beard_thin | 7 | 435 | 260 | 0 | 175 | 1,100 | 40% | already in template_trim, terrain_adaptation/soft |
@@ -202,7 +203,7 @@ In `worldgen/terrain_adaptation.js` now, with their numbers for reference.
 | `mysticrift_pillagers_towers_aris:oak_wood_pillager_tower` | beard_thin | 1 | 225 | 165 | 60 | 0 | 1,220 | 27% | already in template_trim, terrain_adaptation/soft |
 | `smallhorsestable:horse_stable` | beard_thin | 1 | 144 | 84 | 60 | 0 | 578 | 42% | already in template_trim, terrain_adaptation/soft |
 | `mysticrift_pillagers_towers_aris:jungle_pillager_tower` | beard_thin | 1 | 225 | 168 | 57 | 0 | 1,157 | 25% | already in template_trim, terrain_adaptation/soft |
-| `mysticrift_pillagers_towers_aris:mangrove_pillager_tower` | beard_thin | 1 | 225 | 168 | 57 | 0 | 1,145 | 25% | already in template_trim, terrain_adaptation/soft |
+| `mysticrift_pillagers_towers_aris:mangrove_pillager_tower` | beard_thin | 1 | 225 | 168 | 57 | 0 | 1,145 | 25% | already in template_trim, terrain_adaptation/soft, terrain_adaptation/sunk_start, wet_ground/sunk |
 | `mysticrift_pillagers_towers_aris:desert_pillager_tower` | beard_thin | 1 | 225 | 169 | 56 | 0 | 1,172 | 25% | already in template_trim, terrain_adaptation/soft |
 | `towns_and_towers:pillager_outpost_badlands` | beard_thin | 4 | 263 | 207 | 0 | 56 | 1,218 | 21% | already in template_trim, terrain_adaptation/soft |
 | `beautify:botanist_house_desert` | beard_thin | 1 | 132 | 80 | 0 | 52 | 259 | 39% | already in template_trim, terrain_adaptation/soft |
@@ -259,7 +260,7 @@ Built edge to edge; neither tag would change much.
 | `towns_and_towers:pillager_outpost_birch_forest` | beard_thin | 4 | 444 | 409 | 9 | 26 | 981 | 8% | 8% unbuilt |
 | `eugene:witch_wagon` | beard_thin | 1 | 91 | 79 | 12 | 0 | 120 | 13% | 13% unbuilt |
 | `creativeworldgen:waystone_ruin_part` | beard_thin | 1 | 30 | 25 | 0 | 5 | 24 | 17% | 17% unbuilt |
-| `towns_and_towers:exclusives/pillager_outpost_classic` | beard_thin | 4 | 532 | 529 | 0 | 3 | 0 | 1% | 1% unbuilt |
+| `towns_and_towers:exclusives/pillager_outpost_classic` | beard_thin | 4 | 532 | 529 | 0 | 3 | 0 | 1% | 1% unbuilt; disabled in structure_groups |
 | `towns_and_towers:exclusives/pillager_outpost_tudor` | beard_thin | 4 | 228 | 225 | 0 | 3 | 0 | 1% | 1% unbuilt |
 | `towns_and_towers:pillager_outpost_flower_forest` | beard_thin | 4 | 172 | 169 | 0 | 3 | 0 | 2% | 2% unbuilt |
 | `betterwitchhuts:witch_circle` | none | 3 | 83 | 61 | 0 | 2 | 0 | 26% | 26% unbuilt |
@@ -281,7 +282,6 @@ Their air carves rooms, their water belongs, or they float on purpose: trim woul
 | `minecraft:bastion_remnant` | none | 163 | 26095 | 17749 | 0 | 5896 | 21,529 | 32% | nether: its air and ground are part of the design |
 | `philipsruins:ancient_ruins` | beard_thin | 46 | 3729 | 2634 | 1078 | 1 | 1 | 29% | seabed: its air and ground are part of the design |
 | `mes:phantom_citadel` | none | 1 | 1406 | 539 | 0 | 867 | 30,345 | 62% | end: its air and ground are part of the design |
-| `villagesandpillages:village_witch` | yung custom (carves true, beards false, kernel 24) | 27 | 2131 | 1524 | 0 | 607 | 4,725 | 28% | fixed height: its air and ground are part of the design |
 | `betterdeserttemples:desert_temple` | none | 195 | 28698 | 27699 | 0 | 579 | 6,604 | 4% | buried: its air and ground are part of the design |
 | `philipsruins:start_nether_ruin` | beard_thin | 5 | 1803 | 1291 | 512 | 0 | 5,736 | 28% | buried: its air and ground are part of the design |
 | `mes:enderkeep_courtyard` | beard_thin | 1 | 1548 | 1049 | 0 | 499 | 9,980 | 32% | end: its air and ground are part of the design |

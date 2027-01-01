@@ -133,8 +133,8 @@
   "unverified": false
  },
  {
-  "class": "com.SaintAlfonzo.creativecompat.shrapnel.ShrapnelEntity",
-  "jar": "creativecompat-1.0.0.jar",
+  "class": "com.SaintAlfonzo.creativeatmosphere.shrapnel.ShrapnelEntity",
+  "jar": "creativeatmosphere-1.0.0.jar",
   "ids": [
    "creativeatmosphere:shrapnel"
   ],
@@ -148,7 +148,7 @@
    "net.minecraft.world.entity.projectile.Projectile",
    "net.minecraft.world.entity.Entity"
   ],
-  "unverified": true
+  "unverified": false
  },
  {
   "class": "com.SaintAlfonzo.creativedelight.hearth.entity.ManureProjectile",
@@ -166,7 +166,7 @@
    "net.minecraft.world.entity.projectile.Projectile",
    "net.minecraft.world.entity.Entity"
   ],
-  "unverified": true
+  "unverified": false
  },
  {
   "class": "com.SaintAlfonzo.creativedelight.hearth.entity.ThrownCleaver",
@@ -219,6 +219,22 @@
    "net.minecraft.world.entity.projectile.Projectile",
    "net.minecraft.world.entity.Entity",
    "net.minecraftforge.common.capabilities.CapabilityProvider"
+  ],
+  "unverified": false
+ },
+ {
+  "class": "com.SaintAlfonzo.frostbittenbackport.entity.IceBall",
+  "jar": "frostbittenbackport-1.0.0.jar",
+  "ids": [
+   "frostbittenbackport:ice_ball"
+  ],
+  "default": "break",
+  "tag": [],
+  "chain": [
+   "net.minecraft.world.entity.projectile.ThrowableItemProjectile",
+   "net.minecraft.world.entity.projectile.ThrowableProjectile",
+   "net.minecraft.world.entity.projectile.Projectile",
+   "net.minecraft.world.entity.Entity"
   ],
   "unverified": false
  },
@@ -324,6 +340,86 @@
   ],
   "chain": [
    "net.minecraft.world.entity.projectile.FishingHook",
+   "net.minecraft.world.entity.projectile.Projectile",
+   "net.minecraft.world.entity.Entity",
+   "net.minecraftforge.common.capabilities.CapabilityProvider"
+  ],
+  "unverified": false
+ },
+ {
+  "class": "com.github.elenterius.biomancy.entity.projectile.AcidBlobProjectile",
+  "jar": "biomancy-forge-1.19.2-2.3.2.0.jar",
+  "ids": [
+   "biomancy:acid_blob_projectile"
+  ],
+  "default": "slow",
+  "tag": [],
+  "chain": [
+   "com.github.elenterius.biomancy.entity.projectile.CorrosiveAcidProjectile",
+   "com.github.elenterius.biomancy.entity.projectile.BaseProjectile",
+   "net.minecraft.world.entity.projectile.Projectile",
+   "net.minecraft.world.entity.Entity"
+  ],
+  "unverified": false
+ },
+ {
+  "class": "com.github.elenterius.biomancy.entity.projectile.BloomberryProjectile",
+  "jar": "biomancy-forge-1.19.2-2.3.2.0.jar",
+  "ids": [
+   "biomancy:bloomberry_projectile"
+  ],
+  "default": "slow",
+  "tag": [],
+  "chain": [
+   "com.github.elenterius.biomancy.entity.projectile.BaseProjectile",
+   "net.minecraft.world.entity.projectile.Projectile",
+   "net.minecraft.world.entity.Entity",
+   "net.minecraftforge.common.capabilities.CapabilityProvider"
+  ],
+  "unverified": false
+ },
+ {
+  "class": "com.github.elenterius.biomancy.entity.projectile.CorrosiveAcidProjectile",
+  "jar": "biomancy-forge-1.19.2-2.3.2.0.jar",
+  "ids": [
+   "biomancy:corrosive_acid_projectile"
+  ],
+  "default": "slow",
+  "tag": [],
+  "chain": [
+   "com.github.elenterius.biomancy.entity.projectile.BaseProjectile",
+   "net.minecraft.world.entity.projectile.Projectile",
+   "net.minecraft.world.entity.Entity",
+   "net.minecraftforge.common.capabilities.CapabilityProvider"
+  ],
+  "unverified": false
+ },
+ {
+  "class": "com.github.elenterius.biomancy.entity.projectile.ToothProjectile",
+  "jar": "biomancy-forge-1.19.2-2.3.2.0.jar",
+  "ids": [
+   "biomancy:tooth_projectile"
+  ],
+  "default": "slow",
+  "tag": [],
+  "chain": [
+   "com.github.elenterius.biomancy.entity.projectile.BaseProjectile",
+   "net.minecraft.world.entity.projectile.Projectile",
+   "net.minecraft.world.entity.Entity",
+   "net.minecraftforge.common.capabilities.CapabilityProvider"
+  ],
+  "unverified": false
+ },
+ {
+  "class": "com.github.elenterius.biomancy.entity.projectile.WitherProjectile",
+  "jar": "biomancy-forge-1.19.2-2.3.2.0.jar",
+  "ids": [
+   "biomancy:wither_projectile"
+  ],
+  "default": "slow",
+  "tag": [],
+  "chain": [
+   "com.github.elenterius.biomancy.entity.projectile.BaseProjectile",
    "net.minecraft.world.entity.projectile.Projectile",
    "net.minecraft.world.entity.Entity",
    "net.minecraftforge.common.capabilities.CapabilityProvider"
@@ -1815,12 +1911,15 @@
  },
  {
   "class": "org.patryk3211.powergrid.equipment.zapper.ZapProjectileEntity",
-  "jar": "backportedPowerGrid-0.6.2-ce-19.2-18.jar",
+  "jar": "backportedPowerGrid-0.6.2-ce-19.2-20.jar",
   "ids": [
    "powergrid:zap_projectile"
   ],
   "default": "slow",
-  "tag": [],
+  "tag": [
+   "exempt",
+   "exempt(all)"
+  ],
   "chain": [
    "net.minecraft.world.entity.projectile.Projectile",
    "net.minecraft.world.entity.Entity",

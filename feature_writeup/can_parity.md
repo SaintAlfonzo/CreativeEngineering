@@ -380,12 +380,12 @@ is left out of the recipe. The other eight bread cans are removed and old ones t
 | x | Adzuki Bun `neapolitan:adzuki_bun` | Canned Adzuki Bun | 6 | - | x | / | x | x | x | 5 / 4 | 30 / 24 | 40 / 32 | 133% / 133% | 100% / 100% |
 | x | Banana Bread `neapolitan:banana_bread` | Canned Bread | 6 | - | x | / | x | x | x | 5 / 6 | 30 / 36 | 40 / 48 | 133% / 133% | 100% / 100% |
 | x | Bread `minecraft:bread` | Canned Bread | 6 | - | x | x | x | x | none | 5 / 6 | 30 / 36 | 40 / 48 | 133% / 133% | 100% / 100% |
-| x | Cornbread `corn_delight:cornbread` | Canned Bread | 6 | - | x | / | x | x | none | 4 / 4 | 24 / 24 | 32 / 32 | 133% / 133% | 100% / 100% |
-| x | Honey Bread `buzzier_bees:honey_bread` | Canned Bread | 6 | - | x | / | x | x | none | 6 / 9.6 | 36 / 57.6 | 48 / 76.8 | 133% / 133% | 100% / 100% |
-| x | Nether Sourdough Loaf `creativedelight:nether_sourdough_loaf` (baked from Nether Wart Sourdough) | Canned Bread | 6 | - | x | / | x | x | none | - | - | - | - | - |
-| x | Sourdough Bread `pneumaticcraft:sourdough_bread` | Canned Bread | 6 | - | x | / | x | x | none | 7 / 14 | 42 / 84 | 56 / 112 | 133% / 133% | 100% / 100% |
-| x | Cauliflower Bread `veggiesdelight:cauliflower_bread` | Canned Bread | 6 | - | x | / | x | x | none | 6 / 7.2 | 36 / 43.2 | 48 / 57.6 | 133% / 133% | 100% / 100% |
-| x | Garlic Bread `veggiesdelight:garlic_bread` | Canned Bread | 6 | - | x | / | x | x | none | 5 / 4 | 30 / 24 | 40 / 32 | 133% / 133% | 100% / 100% |
+| x | Cornbread `corn_delight:cornbread` | Canned Bread | 6 | - | x | / | x | x | none | 4 / 4 | 30 / 36 | 40 / 48 | 133% / 133% | 100% / 100% |
+| x | Honey Bread `buzzier_bees:honey_bread` | Canned Bread | 6 | - | x | / | x | x | none | 6 / 9.6 | 30 / 36 | 40 / 48 | 133% / 133% | 100% / 100% |
+| x | Nether Sourdough Loaf `creativedelight:nether_sourdough_loaf` (baked from Nether Wart Sourdough) | Canned Bread | 6 | - | x | / | x | x | none | 4 / 1.6 | 30 / 36 | 40 / 48 | 133% / 133% | 100% / 100% |
+| x | Sourdough Bread `pneumaticcraft:sourdough_bread` | Canned Bread | 6 | - | x | / | x | x | none | 7 / 14 | 30 / 36 | 40 / 48 | 133% / 133% | 100% / 100% |
+| x | Cauliflower Bread `veggiesdelight:cauliflower_bread` | Canned Bread | 6 | - | x | / | x | x | none | 6 / 7.2 | 30 / 36 | 40 / 48 | 133% / 133% | 100% / 100% |
+| x | Garlic Bread `veggiesdelight:garlic_bread` | Canned Bread | 6 | - | x | / | x | x | none | 5 / 4 | 30 / 36 | 40 / 48 | 133% / 133% | 100% / 100% |
 | x | Mhadjeb `veggiesdelight:mhadjeb` | Canned Mhadjeb | 6 | - | x | / | x | x | none | 12 / 19.2 | 72 / 115.2 | 96 / 153.6 | - | - |
 | / | Bread Slice `moredelight:bread_slice` (not canned, removed 2026-10-13) | n/a | n/a | - | n/a | n/a | n/a | n/a | n/a | n/a | n/a | n/a | n/a | n/a |
 | / | Toast `moredelight:toast` (not canned, removed 2026-10-13) | n/a | n/a | - | n/a | n/a | n/a | n/a | n/a | n/a | n/a | n/a | n/a | n/a |
@@ -421,40 +421,40 @@ Soup x1.25 meals, 8 servings, effects 0.75x. Additive: salt or bone broth (3 sou
 
 | Want | Item | Can | Input (basic / +additive) | Alt input (sliced) | Impl | Texture | Recipe | Food audit | Effects | Food h/s | Craft sum h/s | Canned h/s | In -> out | Out vs target |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| x | Acacia Blossom Soup `alexsdelight:acacia_blossom_soup` | Canned Acacia Blossom Soup | 6 / 3+1 | - | x | / | x | x | x | 12 / 19.2 | 72 / 115.2 | 120 / 192 | 167% / 167% | 100% / 100% |
-| x | Adzuki Stew `neapolitan:adzuki_stew` | Canned Adzuki Stew | 6 / 3+1 | - | x | / | x | x | x | 8 / 9.6 | 48 / 57.6 | 80 / 96 | 167% / 167% | 100% / 100% |
-| x | Baked Cod Stew `farmersdelight:baked_cod_stew` | Canned Baked Cod Stew | 6 / 3+1 | - | x | / | x | x | x | 14 / 21 | 84 / 126 | 144 / 210 | 171% / 167% | 103% / 100% |
-| x | Beef Stew `farmersdelight:beef_stew` | Canned Beef Stew | 6 / 3+1 | - | x | / | x | x | x | 12 / 19.2 | 72 / 115.2 | 120 / 192 | 167% / 167% | 100% / 100% |
+| x | Acacia Blossom Soup `alexsdelight:acacia_blossom_soup` | Canned Acacia Blossom Soup | 6 / 3+1 | - | x | / | x | x | x | 6 / 9.6 | 36 / 57.6 | 64 / 96 | 178% / 167% | 107% / 100% |
+| x | Adzuki Stew `neapolitan:adzuki_stew` | Canned Adzuki Stew | 6 / 3+1 | - | x | / | x | x | x | 6 / 7.2 | 36 / 43.2 | 64 / 71.9 | 178% / 167% | 107% / 100% |
+| x | Baked Cod Stew `farmersdelight:baked_cod_stew` | Canned Baked Cod Stew | 6 / 3+1 | - | x | / | x | x | x | 7 / 10.5 | 42 / 63 | 72 / 105 | 171% / 167% | 103% / 100% |
+| x | Beef Stew `farmersdelight:beef_stew` | Canned Beef Stew | 6 / 3+1 | - | x | / | x | x | x | 8 / 12.8 | 48 / 76.8 | 80 / 128 | 167% / 167% | 100% / 100% |
 | x | Beetroot Soup `minecraft:beetroot_soup` | Canned Beetroot Soup | 6 / 3+1 | - | x | / | x | x | none | 6 / 7.2 | 36 / 43.2 | 64 / 71.9 | 178% / 167% | 107% / 100% |
-| x | Bell Pepper Soup `rusticdelight:bell_pepper_soup` | Canned Bell Pepper Soup | 6 / 3+1 | - | x | / | x | x | x | 6 / 7.2 | 36 / 43.2 | 64 / 71.9 | 178% / 167% | 107% / 100% |
-| x | Blazing Chili `farmersrespite:blazing_chili` | Canned Blazing Chili | 6 / 3+1 | - | x | / | x | x | x | 10 / 8 | 60 / 48 | 104 / 80.1 | 173% / 167% | 104% / 100% |
-| x | Bone Broth `farmersdelight:bone_broth` | Canned Bone Broth | 6 / 3+1 | - | x | / | x | x | x | 8 / 11.2 | 48 / 67.2 | 80 / 112 | 167% / 167% | 100% / 100% |
+| x | Bell Pepper Soup `rusticdelight:bell_pepper_soup` | Canned Bell Pepper Soup | 6 / 3+1 | - | x | / | x | x | x | 7 / 8.4 | 42 / 50.4 | 72 / 84 | 171% / 167% | 103% / 100% |
+| x | Blazing Chili `farmersrespite:blazing_chili` | Canned Blazing Chili | 6 / 3+1 | - | x | / | x | x | x | 7 / 5.6 | 42 / 33.6 | 72 / 56 | 171% / 167% | 103% / 100% |
+| x | Bone Broth `farmersdelight:bone_broth` | Canned Bone Broth | 6 / 3+1 | - | x | / | x | x | x | 6 / 8.4 | 36 / 50.4 | 64 / 84 | 178% / 167% | 107% / 100% |
 | x | Carrot Soup `moredelight:carrot_soup` | Canned Carrot Soup | 6 / 3+1 | - | x | / | x | x | x | 12 / 19.2 | 72 / 115.2 | 120 / 192 | 167% / 167% | 100% / 100% |
-| x | Chicken Soup `farmersdelight:chicken_soup` | Canned Chicken Soup | 6 / 3+1 | - | x | / | x | x | x | 14 / 21 | 84 / 126 | 144 / 210 | 171% / 167% | 103% / 100% |
-| x | Chorus Stew `endersdelight:chorus_stew` | Canned Chorus Stew | 6 / 3+1 | - | x | / | x | x | x | 4 / 4 | 24 / 24 | 40 / 40 | 167% / 167% | 100% / 100% |
-| x | Corn Soup `corn_delight:corn_soup` | Canned Corn Soup | 6 / 3+1 | - | x | / | x | x | x | 10 / 18 | 60 / 108 | 104 / 179.9 | 173% / 167% | 104% / 100% |
-| x | Creamy Onion Soup `brewinandchewin:creamy_onion_soup` | Canned Creamy Onion Soup | 6 / 3+1 | - | x | / | x | x | x | 12 / 19.2 | 72 / 115.2 | 120 / 192 | 167% / 167% | 100% / 100% |
-| x | Endermite Stew `endersdelight:endermite_stew` | Canned Endermite Stew | 6 / 3+1 | - | x | / | x | x | x | 4 / 3.2 | 24 / 19.2 | 40 / 32 | 167% / 167% | 100% / 100% |
-| x | Fig Chicken Stew `fruitsdelight:fig_chicken_stew` | Canned Fig Chicken Stew | 6 / 3+1 | - | x | / | x | x | x | 12 / 19.2 | 72 / 115.2 | 120 / 192 | 167% / 167% | 100% / 100% |
+| x | Chicken Soup `farmersdelight:chicken_soup` | Canned Chicken Soup | 6 / 3+1 | - | x | / | x | x | x | 10 / 15 | 60 / 90 | 104 / 150 | 173% / 167% | 104% / 100% |
+| x | Chorus Stew `endersdelight:chorus_stew` | Canned Chorus Stew | 6 / 3+1 | - | x | / | x | x | x | 6 / 6 | 36 / 36 | 64 / 60 | 178% / 167% | 107% / 100% |
+| x | Corn Soup `corn_delight:corn_soup` | Canned Corn Soup | 6 / 3+1 | - | x | / | x | x | x | 11 / 19.8 | 66 / 118.8 | 112 / 198 | 170% / 167% | 102% / 100% |
+| x | Creamy Onion Soup `brewinandchewin:creamy_onion_soup` | Canned Creamy Onion Soup | 6 / 3+1 | - | x | / | x | x | x | 14 / 22.4 | 84 / 134.4 | 144 / 224.1 | 171% / 167% | 103% / 100% |
+| x | Endermite Stew `endersdelight:endermite_stew` | Canned Endermite Stew | 6 / 3+1 | - | x | / | x | x | x | 6 / 4.8 | 36 / 28.8 | 64 / 48 | 178% / 167% | 107% / 100% |
+| x | Fig Chicken Stew `fruitsdelight:fig_chicken_stew` | Canned Fig Chicken Stew | 6 / 3+1 | - | x | / | x | x | x | 11 / 17.6 | 66 / 105.6 | 112 / 176.1 | 170% / 167% | 102% / 100% |
 | x | Fish Stew `farmersdelight:fish_stew` | Canned Fish Stew | 6 / 3+1 | - | x | / | x | x | x | 12 / 19.2 | 72 / 115.2 | 120 / 192 | 167% / 167% | 100% / 100% |
-| x | Kangaroo Stew `alexsdelight:kangaroo_stew` | Canned Kangaroo Stew | 6 / 3+1 | - | x | / | x | x | x | 10 / 16 | 60 / 96 | 104 / 160 | 173% / 167% | 104% / 100% |
-| x | Miso with Bamboo Sprouts `quarkdelight:miso_with_bamboo_sprouts` | Canned Miso with Bamboo Sprouts | 6 / 3+1 | - | x | / | x | x | none | 10 / 14 | 60 / 84 | 104 / 140 | 173% / 167% | 104% / 100% |
+| x | Kangaroo Stew `alexsdelight:kangaroo_stew` | Canned Kangaroo Stew | 6 / 3+1 | - | x | / | x | x | x | 14 / 22.4 | 84 / 134.4 | 144 / 224.1 | 171% / 167% | 103% / 100% |
+| x | Miso with Bamboo Sprouts `quarkdelight:miso_with_bamboo_sprouts` | Canned Miso with Bamboo Sprouts | 6 / 3+1 | - | x | / | x | x | none | 8 / 11.2 | 48 / 67.2 | 80 / 112 | 167% / 167% | 100% / 100% |
 | x | Mushroom Stew `minecraft:mushroom_stew` | Canned Mushroom Stew | 6 / 3+1 | - | x | x | x | x | none | 6 / 7.2 | 36 / 43.2 | 64 / 71.9 | 178% / 167% | 107% / 100% |
 | x | Noodle Soup `farmersdelight:noodle_soup` | Canned Noodle Soup | 6 / 3+1 | - | x | / | x | x | x | 14 / 21 | 84 / 126 | 144 / 210 | 171% / 167% | 103% / 100% |
-| x | Pumpkin Soup `farmersdelight:pumpkin_soup` | Canned Pumpkin Soup | 6 / 3+1 | - | x | / | x | x | x | 14 / 21 | 84 / 126 | 144 / 210 | 171% / 167% | 103% / 100% |
-| x | Rabbit Stew `minecraft:rabbit_stew` | Canned Rabbit Stew | 6 / 3+1 | - | x | x | x | x | none | 10 / 12 | 60 / 72 | 104 / 120 | 173% / 167% | 104% / 100% |
-| x | Sinigang `delightful:sinigang` | Canned Sinigang | 6 / 3+1 | - | x | / | x | x | x | 12 / 16.8 | 72 / 100.8 | 120 / 168 | 167% / 167% | 100% / 100% |
-| x | Sopa De Macaco `alexsmobs:sopa_de_macaco` | Canned Sopa De Macaco | 6 / 3+1 | - | x | / | x | x | none | 5 / 4 | 30 / 24 | 48 / 40 | 160% / 167% | 96% / 100% |
-| x | Strider Moss Stew `nethersdelight:strider_moss_stew` | Canned Strider Moss Stew | 6 / 3+1 | - | x | / | x | x | x | 8 / 9.6 | 48 / 57.6 | 80 / 96 | 167% / 167% | 100% / 100% |
-| x | Vegetable Soup `farmersdelight:vegetable_soup` | Canned Vegetable Soup | 6 / 3+1 | - | x | / | x | x | x | 12 / 19.2 | 72 / 115.2 | 120 / 192 | 167% / 167% | 100% / 100% |
-| x | Broccoli Soup `veggiesdelight:broccoli_soup` | Canned Broccoli Soup | 6 / 3+1 | - | x | / | x | x | x | 13 / 18.2 | 78 / 109.2 | 104 / 140 | 133% / 128% | 80% / 77% |
-| x | Cacciatore `veggiesdelight:cacciatore` | Canned Cacciatore | 6 / 3+1 | - | x | / | x | x | x | 14 / 21 | 84 / 126 | 144 / 210 | 171% / 167% | 103% / 100% |
-| x | Cauliflower Soup `veggiesdelight:cauliflower_soup` | Canned Cauliflower Soup | 6 / 3+1 | - | x | / | x | x | x | 10 / 14 | 60 / 84 | 104 / 140 | 173% / 167% | 104% / 100% |
-| x | Garlic Chicken Stew `veggiesdelight:garlic_chicken_stew` | Canned Garlic Chicken Stew | 6 / 3+1 | - | x | / | x | x | x | 12 / 19.2 | 72 / 115.2 | 120 / 192 | 167% / 167% | 100% / 100% |
-| x | Ghostly Chili `vintagedelight:ghostly_chili` (configured; waits on /dumpfood with Vintage loaded) | Canned Ghostly Chili | - | - | - | - | - | x | - | 12 / 19.2 | 72 / 115.2 | 120 / 192 | 167% / 167% | 100% / 100% |
-| x | Oatmeal `vintagedelight:oatmeal` (configured; waits on /dumpfood with Vintage loaded) | Canned Oatmeal | - | - | - | - | - | x | - | 8 / 12 | 48 / 72 | 80 / 120 | 167% / 167% | 100% / 100% |
-| x | Pickle Soup `vintagedelight:pickle_soup` (configured; waits on /dumpfood with Vintage loaded) | Canned Pickle Soup | - | - | - | - | - | x | - | 13 / 22.1 | 78 / 132.6 | 128 / 220.9 | 164% / 167% | 98% / 100% |
-| x | Turnip Beef Stew `veggiesdelight:turnip_beef_stew` | Canned Turnip Beef Stew | 6 / 3+1 | - | x | / | x | x | x | 14 / 21 | 84 / 126 | 144 / 210 | 171% / 167% | 103% / 100% |
+| x | Pumpkin Soup `farmersdelight:pumpkin_soup` | Canned Pumpkin Soup | 6 / 3+1 | - | x | / | x | x | x | 13 / 19.5 | 78 / 117 | 128 / 195.1 | 164% / 167% | 98% / 100% |
+| x | Rabbit Stew `minecraft:rabbit_stew` | Canned Rabbit Stew | 6 / 3+1 | - | x | x | x | x | none | 11 / 13.2 | 66 / 79.2 | 112 / 131.9 | 170% / 167% | 102% / 100% |
+| x | Sinigang `delightful:sinigang` | Canned Sinigang | 6 / 3+1 | - | x | / | x | x | x | 14 / 19.6 | 84 / 117.6 | 144 / 196.1 | 171% / 167% | 103% / 100% |
+| x | Sopa De Macaco `alexsmobs:sopa_de_macaco` | Canned Sopa De Macaco | 6 / 3+1 | - | x | / | x | x | none | 6 / 4.8 | 36 / 28.8 | 64 / 48 | 178% / 167% | 107% / 100% |
+| x | Strider Moss Stew `nethersdelight:strider_moss_stew` | Canned Strider Moss Stew | 6 / 3+1 | - | x | / | x | x | x | 6 / 7.2 | 36 / 43.2 | 64 / 71.9 | 178% / 167% | 107% / 100% |
+| x | Vegetable Soup `farmersdelight:vegetable_soup` | Canned Vegetable Soup | 6 / 3+1 | - | x | / | x | x | x | 11 / 17.6 | 66 / 105.6 | 112 / 176.1 | 170% / 167% | 102% / 100% |
+| x | Broccoli Soup `veggiesdelight:broccoli_soup` | Canned Broccoli Soup | 6 / 3+1 | - | x | / | x | x | x | 12 / 16.8 | 72 / 100.8 | 120 / 168 | 167% / 167% | 100% / 100% |
+| x | Cacciatore `veggiesdelight:cacciatore` | Canned Cacciatore | 6 / 3+1 | - | x | / | x | x | x | 8 / 12 | 48 / 72 | 80 / 120 | 167% / 167% | 100% / 100% |
+| x | Cauliflower Soup `veggiesdelight:cauliflower_soup` | Canned Cauliflower Soup | 6 / 3+1 | - | x | / | x | x | x | 14 / 19.6 | 84 / 117.6 | 144 / 196.1 | 171% / 167% | 103% / 100% |
+| x | Garlic Chicken Stew `veggiesdelight:garlic_chicken_stew` | Canned Garlic Chicken Stew | 6 / 3+1 | - | x | / | x | x | x | 14 / 22.4 | 84 / 134.4 | 144 / 224.1 | 171% / 167% | 103% / 100% |
+| x | Ghostly Chili `vintagedelight:ghostly_chili` (configured; waits on /dumpfood with Vintage loaded) | Canned Ghostly Chili | - | - | - | - | - | x | - | 14 / 22.4 | 84 / 134.4 | 144 / 224.1 | 171% / 167% | 103% / 100% |
+| x | Oatmeal `vintagedelight:oatmeal` (configured; waits on /dumpfood with Vintage loaded) | Canned Oatmeal | - | - | - | - | - | x | - | 12 / 18 | 72 / 108 | 120 / 180 | 167% / 167% | 100% / 100% |
+| x | Pickle Soup `vintagedelight:pickle_soup` (configured; waits on /dumpfood with Vintage loaded) | Canned Pickle Soup | - | - | - | - | - | x | - | 14 / 23.8 | 84 / 142.8 | 144 / 237.9 | 171% / 167% | 103% / 100% |
+| x | Turnip Beef Stew `veggiesdelight:turnip_beef_stew` | Canned Turnip Beef Stew | 6 / 3+1 | - | x | / | x | x | x | 10 / 15 | 60 / 90 | 104 / 150 | 173% / 167% | 104% / 100% |
 | / | Cavern Explorer Stew `quarkdelight:cavern_explorer_stew` (plan: all soups but cave explorer) | n/a | n/a | - | n/a | n/a | n/a | n/a | n/a | n/a | n/a | n/a | n/a | n/a |
 | / | Chorus Stew `endersdelight:chorus_stew_wood` (wooden soup, removed) | n/a | n/a | - | n/a | n/a | n/a | n/a | n/a | n/a | n/a | n/a | n/a | n/a |
 | / | Endermite Stew `endersdelight:endermite_stew_wood` (wooden soup, removed) | n/a | n/a | - | n/a | n/a | n/a | n/a | n/a | n/a | n/a | n/a | n/a | n/a |
@@ -480,11 +480,11 @@ Pasta, duck noodles -> Pasta with Duck).
 | x | Vegetable Noodles `farmersdelight:vegetable_noodles` | Canned Vegetable Pasta | 2 | - | x | / | x | x | x | 14 / 21 | 28 / 42 | 44 / 63 | 157% / 150% | 105% / 100% |
 | x | Cornbread Stuffing `corn_delight:cornbread_stuffing` | Canned Cornbread Stuffing | 2 | - | x | / | x | x | x | 12 / 24 | 24 / 48 | 36 / 72 | 150% / 150% | 100% / 100% |
 | x | Creamed Corn `corn_delight:creamed_corn` | Canned Creamed Corn | 2 | - | x | / | x | x | x | 7 / 7 | 14 / 14 | 20 / 21 | 143% / 150% | 95% / 100% |
-| x | Creamy Pasta with Chicken Cuts `moredelight:creamy_pasta_with_chicken_cuts` | Canned Creamy Pasta with Chicken | 2 | - | x | / | x | x | x | 15 / 24 | 30 / 48 | 36 / 57.6 | 120% / 120% | 80% / 80% |
-| x | Creamy Pasta with Ham `moredelight:creamy_pasta_with_ham` | Canned Creamy Pasta with Ham | 2 | - | x | / | x | x | x | 15 / 24 | 30 / 48 | 36 / 57.6 | 120% / 120% | 80% / 80% |
+| x | Creamy Pasta with Chicken Cuts `moredelight:creamy_pasta_with_chicken_cuts` | Canned Creamy Pasta with Chicken | 2 | - | x | / | x | x | x | 15 / 24 | 30 / 48 | 44 / 72 | 147% / 150% | 98% / 100% |
+| x | Creamy Pasta with Ham `moredelight:creamy_pasta_with_ham` | Canned Creamy Pasta with Ham | 2 | - | x | / | x | x | x | 15 / 24 | 30 / 48 | 44 / 72 | 147% / 150% | 98% / 100% |
 | x | Cheese Pasta `vintagedelight:cheese_pasta` (configured; waits on /dumpfood with Vintage loaded) | Canned Cheese Pasta | - | - | - | - | - | x | - | 9 / 13.5 | 18 / 27 | 28 / 40.5 | 156% / 150% | 104% / 100% |
 | x | Pad Thai `vintagedelight:pad_thai` (configured; waits on /dumpfood with Vintage loaded) | Canned Pad Thai | - | - | - | - | - | x | - | 12 / 18 | 24 / 36 | 36 / 54 | 150% / 150% | 100% / 100% |
-| x | Pasta With Broccoli `veggiesdelight:pasta_with_broccoli` | Canned Pasta with Broccoli | 2 | - | x | / | x | x | x | 15 / 24 | 30 / 48 | 36 / 57.6 | 120% / 120% | 80% / 80% |
+| x | Pasta With Broccoli `veggiesdelight:pasta_with_broccoli` | Canned Pasta with Broccoli | 2 | - | x | / | x | x | x | 15 / 24 | 30 / 48 | 44 / 72 | 147% / 150% | 98% / 100% |
 | x | Potato Noodles `veggiesdelight:potato_noodles` | Canned Potato Noodles | 2 | - | x | / | x | x | x | 12 / 19.2 | 24 / 38.4 | 36 / 57.6 | 150% / 150% | 100% / 100% |
 | / | Adzuki Curry `neapolitan:adzuki_curry` | Canned Adzuki Curry | n/a | - | - | - | - | - | - | - | - | - | n/a | n/a |
 | / | Bacon and Eggs `farmersdelight:bacon_and_eggs` | Canned Bacon and Eggs | n/a | - | - | - | - | - | - | - | - | - | n/a | n/a |
@@ -618,7 +618,7 @@ can. Canned Rice Roll Medley and Canned Rice Roll Royale were removed (ids in Cr
 | / | Plate of Stuffed Hoglin Roast `nethersdelight:plate_of_stuffed_hoglin_roast` (shares Canned Hoglin Feast) | Canned Hoglin Feast | n/a | - | n/a | n/a | n/a | n/a | n/a | n/a | n/a | n/a | n/a | n/a |
 | / | Plate of Stuffed Hoglin Snout `nethersdelight:plate_of_stuffed_hoglin_snout` (shares Canned Hoglin Feast) | Canned Hoglin Feast | n/a | - | n/a | n/a | n/a | n/a | n/a | n/a | n/a | n/a | n/a | n/a |
 | x | Plate of Honey Glazed Ham `farmersdelight:honey_glazed_ham` | Canned Honey Glazed Ham | 1 (placed feast block) | - | x | / | x | x | x | 14 / 21 | 56 / 84 | 84 / 126 | 150% / 150% | 100% / 100% |
-| x | Nachos `corn_delight:nachos_bowl` | Canned Nachos | 1 (placed feast block) | - | x | / | x | x | x | 13 / 26 | 52 / 104 | 72 / 144 | 138% / 138% | 92% / 92% |
+| x | Nachos `corn_delight:nachos_bowl` | Canned Nachos | 1 (placed feast block) | - | x | / | x | x | x | 13 / 26 | 52 / 104 | 78 / 156 | 150% / 150% | 100% / 100% |
 | x | Bowl of Pineapple Fried Rice `fruitsdelight:bowl_of_pineapple_fried_rice` | Canned Pineapple Fried Rice | 1 (placed feast block) | - | x | / | x | x | x | 14 / 22.4 | 56 / 89.6 | 84 / 134.4 | 150% / 150% | 100% / 100% |
 | x | Plate of Roast Chicken `farmersdelight:roast_chicken` | Canned Roast Chicken | 1 (placed feast block) | - | x | / | x | x | x | 14 / 21 | 56 / 84 | 84 / 126 | 150% / 150% | 100% / 100% |
 | x | Plate of Shepherd's Pie `farmersdelight:shepherds_pie` | Canned Shepherd's Pie | 1 (placed feast block) | - | x | / | x | x | x | 14 / 21 | 56 / 84 | 84 / 126 | 150% / 150% | 100% / 100% |
@@ -633,8 +633,8 @@ milk buckets (any milk, iron or wooden, since 2026-11-21), 1 hunger, always edib
 | Want | Item | Can | Input (basic / +additive) | Alt input (sliced) | Impl | Texture | Recipe | Food audit | Effects | Food h/s | Craft sum h/s | Canned h/s | In -> out | Out vs target |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | x | Honey Bottle `minecraft:honey_bottle` | Canned Honey | 4 | - | x | x | x | x | none | 6 / 1.2 | 24 / 4.8 | 24 / 4.8 | 100% / 100% | 100% / 100% |
-| x | Bayberry Juice `fruitsdelight:bayberry_soup` | Canned Bayberry Juice (`canned_bayberry_soup`, a soup can before 1.4.0) | 4 | - | x | / | x | x | Leaf Piercing 10 s | 1 / 0.4 | 4 / 1.6 | 4 / 0 | - | - |
-| x | Milk Bucket `minecraft:milk_bucket` | Canned Powdered Milk | 4 | - | x | / | x | x | none | n/a | n/a | 4 / 0.8 | - | - |
+| x | Bayberry Juice `fruitsdelight:bayberry_soup` | Canned Bayberry Juice (`canned_bayberry_soup`, a soup can before 1.4.0) | 4 | - | x | / | x | x | Leaf Piercing 10 s | 0 / 0 | 0 / 0 | 4 / 0 | - / - | - / - |
+| x | Milk Bucket `minecraft:milk_bucket` | Canned Powdered Milk | 4 | - | x | / | x | x | none | n/a | n/a | 4 / 0.8 | n/a | n/a |
 | / | Adzuki Milkshake `neapolitan:adzuki_milkshake` | Canned Adzuki Milkshake | n/a | - | - | - | - | - | - | - | - | - | n/a | n/a |
 | / | Apple Cider `farmersdelight:apple_cider` | Canned Apple Cider | n/a | - | - | - | - | - | - | - | - | - | n/a | n/a |
 | / | Apple Cider `farmersrespite:long_apple_cider` | Canned Apple Cider | n/a | - | - | - | - | - | - | - | - | - | n/a | n/a |
@@ -785,9 +785,9 @@ Golden x0.25 meals, 10 servings, effects 0.25x, 2 golden + honey bottle.
 | x | Enchanted Golden Honey Bottle `goldenfood:enchanted_golden_honey_bottle` | Canned Enchanted Golden Honey Bottle | None / 2+1 | - | x | / | x | x | x | 20 / 4 | 46 / 9.2 | 20 / 320 | - | - |
 | x | Enchanted Golden Melon Slice `goldenfood:enchanted_golden_melon_slice` | Canned Enchanted Golden Melon Slice | None / 2+1 | - | x | / | x | x | x | 8 / 4.8 | 22 / 10.8 | 20 / 12 | 91% / 111% | 100% / 100% |
 | x | Enchanted Golden Milk Bucket `goldenfood:enchanted_golden_milk_bucket` | Canned Enchanted Golden Milk Bucket | None / 2+1 | - | x | / | x | x | x | 8 / 128 | 22 / 257.2 | 20 / 320 | - | - |
-| x | Enchanted Golden Moss Clump `immersive_weathering:enchanted_golden_moss_clump` | Canned Enchanted Golden Moss Clump | None / 2+1 | - | x | / | x | x | x | 6 / 9.6 | 18 / 20.4 | 20 / 24 | 111% / 118% | 133% / 100% |
+| x | Enchanted Golden Moss Clump `immersive_weathering:enchanted_golden_moss_clump` | Canned Enchanted Golden Moss Clump | None / 2+1 | - | x | / | x | x | x | 4 / 1.6 | 14 / 4.4 | 10 / 4 | 71% / 91% | 100% / 100% |
 | x | Enchanted Golden Mushroom Stew `goldenfood:enchanted_golden_mushroom_stew` | Canned Enchanted Golden Mushroom Stew | None / 2+1 | - | x | / | x | x | x | 20 / 24 | 46 / 49.2 | 20 / 320 | - | - |
-| x | Enchanted Golden Pumpkin Pie `goldenfood:enchanted_golden_pumpkin_pie` | Canned Enchanted Golden Pumpkin Pie | None / 2+1 | - | x | / | x | x | x | 20 / 12 | 46 / 25.2 | 20 / 320 | 43% / 1270% | 40% / 1067% |
+| x | Enchanted Golden Pumpkin Pie `goldenfood:enchanted_golden_pumpkin_pie` | Canned Enchanted Golden Pumpkin Pie | None / 2+1 | - | x | / | x | x | x | 20 / 12 | 46 / 25.2 | 50 / 30 | 109% / 119% | 100% / 100% |
 | x | Enchanted Golden Rabbit Stew `goldenfood:enchanted_golden_rabbit_stew` | Canned Enchanted Golden Rabbit Stew | None / 2+1 | - | x | / | x | x | x | 20 / 24 | 46 / 49.2 | 20 / 320 | - | - |
 | x | Enchanted Golden Sweet Berries `goldenfood:enchanted_golden_sweet_berries` | Canned Enchanted Golden Sweet Berries | None / 2+1 | - | x | / | x | x | x | 8 / 1.6 | 22 / 4.4 | 20 / 4 | 91% / 91% | 100% / 100% |
 | x | Golden Apple `minecraft:golden_apple` | Canned Golden Apple | None / 2+1 | - | x | / | x | x | x | 8 / 4.8 | 22 / 10.8 | 20 / 12 | 91% / 111% | 100% / 100% |
@@ -808,11 +808,11 @@ Golden x0.25 meals, 10 servings, effects 0.25x, 2 golden + honey bottle.
 | x | Golden Dried Kelp `goldenfood:golden_dried_kelp` | Canned Golden Dried Kelp | None / 2+1 | - | x | / | x | x | x | 2 / 1.2 | 10 / 3.6 | 10 / 3 | 100% / 83% | 200% / 100% |
 | x | Golden Glow Berries `goldenfood:golden_glow_berries` | Canned Golden Glow Berries | None / 2+1 | - | x | / | x | x | x | 4 / 0.8 | 14 / 2.8 | 10 / 2 | 71% / 71% | 100% / 100% |
 | x | Golden Honey Bottle `goldenfood:golden_honey_bottle` | Canned Golden Honey Bottle | None / 2+1 | - | x | / | x | x | x | 12 / 2.4 | 30 / 6 | 10 / 24 | - | - |
-| x | Golden Melon Slice `goldenfood:golden_melon_slice` | Canned Golden Melon Slice | None / 2+1 | - | x | / | x | x | x | 4 / 2.4 | 14 / 6 | 10 / 6 | 71% / 100% | 100% / 100% |
+| x | Golden Melon Slice `goldenfood:golden_melon_slice` | Canned Golden Melon Slice | None / 2+1 | - | x | / | x | x | x | 4 / 9.6 | n/a | 10 / 24 | n/a | 100% / 100% |
 | x | Golden Milk Bucket `goldenfood:golden_milk_bucket` | Canned Golden Milk Bucket | None / 2+1 | - | x | / | x | x | x | 4 / 9.6 | 14 / 20.4 | 10 / 24 | - | - |
-| x | Golden Moss Clump `immersive_weathering:golden_moss_clump` | Canned Golden Moss Clump | None / 2+1 | - | x | / | x | x | x | 4 / 4.8 | 14 / 10.8 | 10 / 12 | 71% / 111% | 100% / 100% |
+| x | Golden Moss Clump `immersive_weathering:golden_moss_clump` | Canned Golden Moss Clump | None / 2+1 | - | x | / | x | x | x | 2 / 0.8 | 10 / 2.8 | 10 / 2 | 100% / 71% | 200% / 100% |
 | x | Golden Mushroom Stew `goldenfood:golden_mushroom_stew` | Canned Golden Mushroom Stew | None / 2+1 | - | x | / | x | x | x | 12 / 14.4 | 30 / 30 | 10 / 24 | - | - |
-| x | Golden Pumpkin Pie `goldenfood:golden_pumpkin_pie` | Canned Golden Pumpkin Pie | None / 2+1 | - | x | / | x | x | x | 16 / 9.6 | 38 / 20.4 | 10 / 24 | 26% / 118% | 25% / 100% |
+| x | Golden Pumpkin Pie `goldenfood:golden_pumpkin_pie` | Canned Golden Pumpkin Pie | None / 2+1 | - | x | / | x | x | x | 16 / 9.6 | 38 / 20.4 | 40 / 24 | 105% / 118% | 100% / 100% |
 | x | Golden Rabbit Stew `goldenfood:golden_rabbit_stew` | Canned Golden Rabbit Stew | None / 2+1 | - | x | / | x | x | x | 20 / 24 | 46 / 49.2 | 10 / 24 | - | - |
 | x | Golden Sweet Berries `goldenfood:golden_sweet_berries` | Canned Golden Sweet Berries | None / 2+1 | - | x | / | x | x | x | 4 / 0.8 | 14 / 2.8 | 10 / 2 | 71% / 71% | 100% / 100% |
 
@@ -865,7 +865,7 @@ Added 2026-10-20 from [3](#outside): cooked eggs and the Brewin cheese wedges. A
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | x* | Flaxen Cheese Wedge `brewinandchewin:flaxen_cheese_wedge` | Canned Flaxen Cheese | 4 (Cooking Pot) | - | x | / | x | x | none | 4 / 8 | 16 / 32 | 20 / 40 | 125% / 125% | 100% / 100% |
 | x* | Scarlet Cheese Wedge `brewinandchewin:scarlet_cheese_wedge` | Canned Scarlet Cheese | 4 (Cooking Pot) | - | x | / | x | x | none | 4 / 8 | 16 / 32 | 20 / 40 | 125% / 125% | 100% / 100% |
-| x | Cheese Slice `vintagedelight:cheese_slice` (configured; waits on /dumpfood with Vintage loaded) | Canned Cheese Slices | - | - | - | - | - | x | - | 4 / 6.4 | 16 / 25.6 | 20 / 32 | 125% / 125% | 100% / 100% |
+| x | Cheese Slice `vintagedelight:cheese_slice` (configured; waits on /dumpfood with Vintage loaded) | Canned Cheese Slices | - | - | - | - | - | x | - | 4 / 6.4 | 16 / 25.6 | 20 / 32 | - | - |
 | / | Boiled Emu Egg `alexsmobs:boiled_emu_egg` | Canned Boiled Emu Egg | - | - | - | - | - | - | none | - | - | - | n/a | n/a |
 | / | Fried Egg `farmersdelight:fried_egg` | Canned Fried Egg | - | - | - | - | - | - | none | - | - | - | n/a | n/a |
 | / | Fried Egg `incubation:fried_egg` | Canned Fried Egg | - | - | - | - | - | - | none | - | - | - | n/a | n/a |
@@ -1359,24 +1359,24 @@ Generated by `tools/can_audit.py` from can_types.json (what is built) and the fo
 | raw_veggie | 20 | h 83 to 167%, s 83 to 250% | h 111 to 333%, s 167 to 375% | h 100%, s 100% |
 | raw_fruit | 34 | h 83 to 188%, s 94 to 1000% | h 125 to 250%, s 125 to 1499% | h 100 to 140%, s 100 to 167% |
 | raw_meat | 6 | h 100 to 133%, s 125 to 250% | h 133 to 167%, s 167 to 333% | h 40 to 100%, s 33 to 100% |
-| raw_fish | 12 | h 100 to 200%, s 83 to 500% | h 133 to 267%, s 111 to 667% | h 100%, s 100% |
+| raw_fish | 14 | h 100 to 267%, s 83 to 500% | h 133 to 267%, s 83 to 667% | h 100%, s 100% |
 | hazard | 5 | h 100 to 200%, s 75 to 500% | n/a | h 40 to 100%, s 33 to 100% |
 | special | 2 | h 125%, s 125% | h 188%, s 188% | h 100%, s 100% |
 | cookies | 13 | h 125%, s 125% | h 167%, s 167% | h 100%, s 100% |
 | cooked_veggie | 26 | h 133%, s 133% | h 160%, s 160% | h 100%, s 100% |
 | cooked_meat | 16 | h 120%, s 120% | h 150%, s 150% | h 100%, s 100% |
-| soup | 50 | h 133 to 178%, s 128 to 167% | h 267 to 356%, s 256 to 334% | h 80 to 107%, s 77 to 100% |
-| golden | 46 | h 26 to 115%, s 71 to 1270% | n/a | h 25 to 200%, s 100 to 1067% |
-| bread | 12 | h 133%, s 133% | h 155%, s 246% | h 100%, s 100% |
-| meal | 23 | h 120 to 160%, s 120 to 150% | n/a | h 80 to 107%, s 80 to 100% |
-| pie | 14 | h 100%, s 100% | n/a | h 100%, s 100% |
-| feast | 29 | h 55 to 600%, s 55 to 600% | n/a | h 92 to 100%, s 92 to 100% |
-| drink | 2 | h 100%, s 100% | n/a | h 100%, s 100% |
-| dairy | 3 | h 125%, s 125% | n/a | h 100%, s 100% |
+| soup | 49 | h 163 to 178%, s 167% | h 326 to 356%, s 333 to 334% | h 98 to 107%, s 100% |
+| golden | 46 | h 71 to 115%, s 71 to 123% | n/a | h 100 to 200%, s 100% |
+| bread | 3 | h 133%, s 133% | n/a | h 100%, s 100% |
+| meal | 23 | h 143 to 160%, s 150% | n/a | h 95 to 107%, s 100% |
+| pie | 16 | h 100%, s 100% | n/a | h 100%, s 100% |
+| feast | 28 | h 55 to 600%, s 55 to 600% | n/a | h 100%, s 100% |
+| drink | 3 | h 100%, s 100% | n/a | h 100%, s 100% |
+| dairy | 5 | h 125%, s 125% | n/a | h 100%, s 100% |
 | preserve | 2 | h 100%, s 100% | n/a | h 100%, s 100% |
 | dessert | 1 | h 167%, s 167% | h 333%, s 333% | h 100%, s 100% |
 | cake | 1 | h 114%, s 101% | h 200%, s 176% | h 114%, s 101% |
-| salad | 16 | h 160 to 178%, s 167% | h 192 to 213%, s 200% | h 96 to 107%, s 100% |
+| salad | 17 | h 160 to 178%, s 167% | h 192 to 213%, s 200% | h 96 to 107%, s 100% |
 
 **raw_veggie**
 
@@ -1469,6 +1469,8 @@ Generated by `tools/can_audit.py` from can_types.json (what is built) and the fo
 | canned_raw_pike | 4 pike/pike_slice | 12 / 7.2 | 16 / 8 | 133% / 111% | 9 / 5.4 | 178% / 148% | 16 / 8 | 100% / 100% |
 | canned_raw_salmon | 8 salmon/salmon_slice | 16 / 3.2 | 16 / 8 | 100% / 250% | 12 / 2.4 | 133% / 333% | 16 / 8 | 100% / 100% |
 | canned_tropical_fish | 8 tropical_fish | 8 / 1.6 | 16 / 8 | 200% / 500% | 6 / 1.2 | 267% / 667% | 16 / 8 | 100% / 100% |
+| canned_caviar | 2 caviar | 6 / 9.6 | 16 / 8 | 267% / 83% | 6 / 9.6 | 267% / 83% | 16 / 8 | 100% / 100% |
+| canned_shrimp | 4 shrimp/shrimp_slices | 16 / 3.2 | 16 / 8 | 100% / 250% | 12 / 2.4 | 133% / 333% | 16 / 8 | 100% / 100% |
 
 **hazard**
 
@@ -1561,66 +1563,67 @@ Generated by `tools/can_audit.py` from can_types.json (what is built) and the fo
 
 | Can | Basic recipe | Input | Output | In -> out | Additive input | In -> out (additive) | Target | Out vs target |
 |---|---|---|---|---|---|---|---|---|
-| canned_rabbit_stew | 6 rabbit_stew | 60 / 72 | 104 / 120 | 173% / 167% | 30 / 36 | 347% / 333% | 100 / 120 | 104% / 100% |
+| canned_rabbit_stew | 6 rabbit_stew | 66 / 79.2 | 112 / 131.9 | 170% / 167% | 33 / 39.6 | 339% / 333% | 110 / 132 | 102% / 100% |
 | canned_mushrooms | 6 mushroom_stew | 36 / 43.2 | 64 / 71.9 | 178% / 167% | 18 / 21.6 | 356% / 333% | 60 / 72 | 107% / 100% |
 | canned_ratatouille | 6 ratatouille | 60 / 72 | 104 / 120 | 173% / 167% | 30 / 36 | 347% / 333% | 100 / 120 | 104% / 100% |
-| canned_bat_soup | 6 bat_soup | 42 / 37.8 | 72 / 63.1 | 171% / 167% | 21 / 18.9 | 343% / 334% | 70 / 63 | 103% / 100% |
-| canned_cave_soup | 6 cave_soup | 60 / 48 | 104 / 80.1 | 173% / 167% | 30 / 24 | 347% / 334% | 100 / 80 | 104% / 100% |
-| canned_insect_stew | 6 insect_stew | 48 / 43.2 | 80 / 72 | 167% / 167% | 24 / 21.6 | 333% / 333% | 80 / 72 | 100% / 100% |
+| canned_bat_soup | 6 bat_soup | 36 / 32.4 | 64 / 54 | 178% / 167% | 18 / 16.2 | 356% / 333% | 60 / 54 | 107% / 100% |
+| canned_cave_soup | 6 cave_soup | 36 / 28.8 | 64 / 48 | 178% / 167% | 18 / 14.4 | 356% / 333% | 60 / 48 | 107% / 100% |
+| canned_insect_stew | 6 insect_stew | 84 / 75.6 | 144 / 126.1 | 171% / 167% | 42 / 37.8 | 343% / 334% | 140 / 126 | 103% / 100% |
 | canned_beetroot_soup | no recipe | n/a | 64 / 71.9 | n/a | - | - | 60 / 72 | 107% / 100% |
 | canned_suspicious_stew | no recipe | n/a | 64 / 71.9 | n/a | - | - | 60 / 72 | 107% / 100% |
-| canned_acacia_blossom_soup | 6 acacia_blossom_soup | 72 / 115.2 | 120 / 192 | 167% / 167% | 36 / 57.6 | 333% / 333% | 120 / 192 | 100% / 100% |
-| canned_adzuki_stew | 6 adzuki_stew | 48 / 57.6 | 80 / 96 | 167% / 167% | 24 / 28.8 | 333% / 333% | 80 / 96 | 100% / 100% |
-| canned_amberveil_stew | 6 amberveil_stew | 24 / 24 | 40 / 40 | 167% / 167% | 12 / 12 | 333% / 333% | 40 / 40 | 100% / 100% |
-| canned_baked_cod_stew | 6 baked_cod_stew | 84 / 126 | 144 / 210 | 171% / 167% | 42 / 63 | 343% / 333% | 140 / 210 | 103% / 100% |
-| canned_beef_stew | 6 beef_stew | 72 / 115.2 | 120 / 192 | 167% / 167% | 36 / 57.6 | 333% / 333% | 120 / 192 | 100% / 100% |
+| canned_acacia_blossom_soup | 6 acacia_blossom_soup | 36 / 57.6 | 64 / 96 | 178% / 167% | 18 / 28.8 | 356% / 333% | 60 / 96 | 107% / 100% |
+| canned_adzuki_stew | 6 adzuki_stew | 36 / 43.2 | 64 / 71.9 | 178% / 167% | 18 / 21.6 | 356% / 333% | 60 / 72 | 107% / 100% |
+| canned_amberveil_stew | 6 amberveil_stew | 36 / 36 | 64 / 60 | 178% / 167% | 18 / 18 | 356% / 334% | 60 / 60 | 107% / 100% |
+| canned_baked_cod_stew | 6 baked_cod_stew | 42 / 63 | 72 / 105 | 171% / 167% | 21 / 31.5 | 343% / 333% | 70 / 105 | 103% / 100% |
+| canned_beef_stew | 6 beef_stew | 48 / 76.8 | 80 / 128 | 167% / 167% | 24 / 38.4 | 333% / 333% | 80 / 128 | 100% / 100% |
 | canned_ce_beetroot_soup | 6 beetroot_soup | 36 / 43.2 | 64 / 71.9 | 178% / 167% | 18 / 21.6 | 356% / 333% | 60 / 72 | 107% / 100% |
-| canned_bell_pepper_soup | 6 bell_pepper_soup | 36 / 43.2 | 64 / 71.9 | 178% / 167% | 18 / 21.6 | 356% / 333% | 60 / 72 | 107% / 100% |
-| canned_blazing_chili | 6 blazing_chili | 60 / 48 | 104 / 80.1 | 173% / 167% | 30 / 24 | 347% / 334% | 100 / 80 | 104% / 100% |
-| canned_bone_broth | 6 bone_broth | 48 / 67.2 | 80 / 112 | 167% / 167% | 24 / 33.6 | 333% / 333% | 80 / 112 | 100% / 100% |
-| canned_broccoli_soup | 6 broccoli_soup | 78 / 109.2 | 104 / 140 | 133% / 128% | 39 / 54.6 | 267% / 256% | 130 / 182 | 80% / 77% |
-| canned_cacciatore | 6 cacciatore | 84 / 126 | 144 / 210 | 171% / 167% | 42 / 63 | 343% / 333% | 140 / 210 | 103% / 100% |
-| canned_cactus_chili | 6 cactus_chili | 60 / 84 | 104 / 140 | 173% / 167% | 30 / 42 | 347% / 333% | 100 / 140 | 104% / 100% |
-| canned_cactus_soup | 6 cactus_soup | 72 / 86.4 | 120 / 144 | 167% / 167% | 36 / 43.2 | 333% / 333% | 120 / 144 | 100% / 100% |
-| canned_calamari_soup | 6 calamari_soup | 60 / 96 | 104 / 160 | 173% / 167% | 30 / 48 | 347% / 333% | 100 / 160 | 104% / 100% |
+| canned_bell_pepper_soup | 6 bell_pepper_soup | 42 / 50.4 | 72 / 84 | 171% / 167% | 21 / 25.2 | 343% / 333% | 70 / 84 | 103% / 100% |
+| canned_blazing_chili | 6 blazing_chili | 42 / 33.6 | 72 / 56 | 171% / 167% | 21 / 16.8 | 343% / 333% | 70 / 56 | 103% / 100% |
+| canned_bone_broth | 6 bone_broth | 36 / 50.4 | 64 / 84 | 178% / 167% | 18 / 25.2 | 356% / 333% | 60 / 84 | 107% / 100% |
+| canned_broccoli_soup | 6 broccoli_soup | 72 / 100.8 | 120 / 168 | 167% / 167% | 36 / 50.4 | 333% / 333% | 120 / 168 | 100% / 100% |
+| canned_cacciatore | 6 cacciatore | 48 / 72 | 80 / 120 | 167% / 167% | 24 / 36 | 333% / 333% | 80 / 120 | 100% / 100% |
+| canned_cactus_chili | 6 cactus_chili | 84 / 117.6 | 144 / 196.1 | 171% / 167% | 42 / 58.8 | 343% / 334% | 140 / 196 | 103% / 100% |
+| canned_cactus_soup | 6 cactus_soup | 54 / 64.8 | 88 / 108.1 | 163% / 167% | 27 / 32.4 | 326% / 334% | 90 / 108 | 98% / 100% |
+| canned_calamari_soup | 6 calamari_soup | 72 / 115.2 | 120 / 192 | 167% / 167% | 36 / 57.6 | 333% / 333% | 120 / 192 | 100% / 100% |
 | canned_carrot_soup | 6 carrot_soup | 72 / 115.2 | 120 / 192 | 167% / 167% | 36 / 57.6 | 333% / 333% | 120 / 192 | 100% / 100% |
-| canned_cauliflower_soup | 6 cauliflower_soup | 60 / 84 | 104 / 140 | 173% / 167% | 30 / 42 | 347% / 333% | 100 / 140 | 104% / 100% |
-| canned_chicken_soup | 6 chicken_soup | 84 / 126 | 144 / 210 | 171% / 167% | 42 / 63 | 343% / 333% | 140 / 210 | 103% / 100% |
-| canned_chorus_stew | 6 chorus_stew | 24 / 24 | 40 / 40 | 167% / 167% | 12 / 12 | 333% / 333% | 40 / 40 | 100% / 100% |
-| canned_corn_soup | 6 corn_soup | 60 / 108 | 104 / 179.9 | 173% / 167% | 30 / 54 | 347% / 333% | 100 / 180 | 104% / 100% |
-| canned_creamy_morel_soup | 6 creamy_morel_soup | 60 / 84 | 104 / 140 | 173% / 167% | 30 / 42 | 347% / 333% | 100 / 140 | 104% / 100% |
-| canned_creamy_onion_soup | 6 creamy_onion_soup | 72 / 115.2 | 120 / 192 | 167% / 167% | 36 / 57.6 | 333% / 333% | 120 / 192 | 100% / 100% |
-| canned_endermite_stew | 6 endermite_stew | 24 / 19.2 | 40 / 32 | 167% / 167% | 12 / 9.6 | 333% / 333% | 40 / 32 | 100% / 100% |
-| canned_fig_chicken_stew | 6 fig_chicken_stew | 72 / 115.2 | 120 / 192 | 167% / 167% | 36 / 57.6 | 333% / 333% | 120 / 192 | 100% / 100% |
+| canned_cauliflower_soup | 6 cauliflower_soup | 84 / 117.6 | 144 / 196.1 | 171% / 167% | 42 / 58.8 | 343% / 334% | 140 / 196 | 103% / 100% |
+| canned_chicken_soup | 6 chicken_soup | 60 / 90 | 104 / 150 | 173% / 167% | 30 / 45 | 347% / 333% | 100 / 150 | 104% / 100% |
+| canned_chorus_stew | 6 chorus_stew | 36 / 36 | 64 / 60 | 178% / 167% | 18 / 18 | 356% / 334% | 60 / 60 | 107% / 100% |
+| canned_corn_soup | 6 corn_soup | 66 / 118.8 | 112 / 198 | 170% / 167% | 33 / 59.4 | 339% / 333% | 110 / 198 | 102% / 100% |
+| canned_creamy_morel_soup | 6 creamy_morel_soup | 36 / 50.4 | 64 / 84 | 178% / 167% | 18 / 25.2 | 356% / 333% | 60 / 84 | 107% / 100% |
+| canned_creamy_onion_soup | 6 creamy_onion_soup | 84 / 134.4 | 144 / 224.1 | 171% / 167% | 42 / 67.2 | 343% / 333% | 140 / 224 | 103% / 100% |
+| canned_endermite_stew | 6 endermite_stew | 36 / 28.8 | 64 / 48 | 178% / 167% | 18 / 14.4 | 356% / 333% | 60 / 48 | 107% / 100% |
+| canned_fig_chicken_stew | 6 fig_chicken_stew | 66 / 105.6 | 112 / 176.1 | 170% / 167% | 33 / 52.8 | 339% / 333% | 110 / 176 | 102% / 100% |
 | canned_fish_stew | 6 fish_stew | 72 / 115.2 | 120 / 192 | 167% / 167% | 36 / 57.6 | 333% / 333% | 120 / 192 | 100% / 100% |
-| canned_garlic_chicken_stew | 6 garlic_chicken_stew | 72 / 115.2 | 120 / 192 | 167% / 167% | 36 / 57.6 | 333% / 333% | 120 / 192 | 100% / 100% |
-| canned_ghostly_chili | 6 ghostly_chili | 72 / 115.2 | 120 / 192 | 167% / 167% | 36 / 57.6 | 333% / 333% | 120 / 192 | 100% / 100% |
-| canned_kangaroo_stew | 6 kangaroo_stew | 60 / 96 | 104 / 160 | 173% / 167% | 30 / 48 | 347% / 333% | 100 / 160 | 104% / 100% |
-| canned_miso_with_bamboo_sprouts | 6 miso_with_bamboo_sprouts | 60 / 84 | 104 / 140 | 173% / 167% | 30 / 42 | 347% / 333% | 100 / 140 | 104% / 100% |
+| canned_garlic_chicken_stew | 6 garlic_chicken_stew | 84 / 134.4 | 144 / 224.1 | 171% / 167% | 42 / 67.2 | 343% / 333% | 140 / 224 | 103% / 100% |
+| canned_ghostly_chili | 6 ghostly_chili | 84 / 134.4 | 144 / 224.1 | 171% / 167% | 42 / 67.2 | 343% / 333% | 140 / 224 | 103% / 100% |
+| canned_kangaroo_stew | 6 kangaroo_stew | 84 / 134.4 | 144 / 224.1 | 171% / 167% | 42 / 67.2 | 343% / 333% | 140 / 224 | 103% / 100% |
+| canned_miso_with_bamboo_sprouts | 6 miso_with_bamboo_sprouts | 48 / 67.2 | 80 / 112 | 167% / 167% | 24 / 33.6 | 333% / 333% | 80 / 112 | 100% / 100% |
 | canned_noodle_soup | 6 noodle_soup | 84 / 126 | 144 / 210 | 171% / 167% | 42 / 63 | 343% / 333% | 140 / 210 | 103% / 100% |
-| canned_oatmeal | 6 oatmeal | 48 / 72 | 80 / 120 | 167% / 167% | 24 / 36 | 333% / 333% | 80 / 120 | 100% / 100% |
-| canned_pickle_soup | 6 pickle_soup | 78 / 132.6 | 128 / 220.9 | 164% / 167% | 39 / 66.3 | 328% / 333% | 130 / 221 | 98% / 100% |
-| canned_potato_soup | 6 potato_soup | 60 / 72 | 104 / 120 | 173% / 167% | 30 / 36 | 347% / 333% | 100 / 120 | 104% / 100% |
-| canned_pufferfish_broth | 6 pufferfish_broth | 48 / 67.2 | 80 / 112 | 167% / 167% | 24 / 33.6 | 333% / 333% | 80 / 112 | 100% / 100% |
-| canned_pumpkin_soup | 6 pumpkin_soup | 84 / 126 | 144 / 210 | 171% / 167% | 42 / 63 | 343% / 333% | 140 / 210 | 103% / 100% |
-| canned_red_soup | 6 red_soup | 60 / 72 | 104 / 120 | 173% / 167% | 30 / 36 | 347% / 333% | 100 / 120 | 104% / 100% |
-| canned_sinigang | 6 sinigang | 72 / 100.8 | 120 / 168 | 167% / 167% | 36 / 50.4 | 333% / 333% | 120 / 168 | 100% / 100% |
-| canned_sopa_de_macaco | 6 sopa_de_macaco | 30 / 24 | 48 / 40 | 160% / 167% | 15 / 12 | 320% / 334% | 50 / 40 | 96% / 100% |
-| canned_strider_moss_stew | 6 strider_moss_stew | 48 / 57.6 | 80 / 96 | 167% / 167% | 24 / 28.8 | 333% / 333% | 80 / 96 | 100% / 100% |
-| canned_tomato_egg_soup | 6 tomato_egg_soup | 60 / 72 | 104 / 120 | 173% / 167% | 30 / 36 | 347% / 333% | 100 / 120 | 104% / 100% |
-| canned_turnip_beef_stew | 6 turnip_beef_stew | 84 / 126 | 144 / 210 | 171% / 167% | 42 / 63 | 343% / 333% | 140 / 210 | 103% / 100% |
-| canned_vegetable_soup | 6 vegetable_soup | 72 / 115.2 | 120 / 192 | 167% / 167% | 36 / 57.6 | 333% / 333% | 120 / 192 | 100% / 100% |
+| canned_oatmeal | 6 oatmeal | 72 / 108 | 120 / 180 | 167% / 167% | 36 / 54 | 333% / 333% | 120 / 180 | 100% / 100% |
+| canned_pickle_soup | 6 pickle_soup | 84 / 142.8 | 144 / 237.9 | 171% / 167% | 42 / 71.4 | 343% / 333% | 140 / 238 | 103% / 100% |
+| canned_potato_soup | 6 potato_soup | 54 / 64.8 | 88 / 108.1 | 163% / 167% | 27 / 32.4 | 326% / 334% | 90 / 108 | 98% / 100% |
+| canned_pufferfish_broth | 6 pufferfish_broth | 84 / 117.6 | 144 / 196.1 | 171% / 167% | 42 / 58.8 | 343% / 334% | 140 / 196 | 103% / 100% |
+| canned_pumpkin_soup | 6 pumpkin_soup | 78 / 117 | 128 / 195.1 | 164% / 167% | 39 / 58.5 | 328% / 333% | 130 / 195 | 98% / 100% |
+| canned_red_soup | 6 red_soup | 48 / 57.6 | 80 / 96 | 167% / 167% | 24 / 28.8 | 333% / 333% | 80 / 96 | 100% / 100% |
+| canned_sinigang | 6 sinigang | 84 / 117.6 | 144 / 196.1 | 171% / 167% | 42 / 58.8 | 343% / 334% | 140 / 196 | 103% / 100% |
+| canned_sopa_de_macaco | 6 sopa_de_macaco | 36 / 28.8 | 64 / 48 | 178% / 167% | 18 / 14.4 | 356% / 333% | 60 / 48 | 107% / 100% |
+| canned_strider_moss_stew | 6 strider_moss_stew | 36 / 43.2 | 64 / 71.9 | 178% / 167% | 18 / 21.6 | 356% / 333% | 60 / 72 | 107% / 100% |
+| canned_tomato_egg_soup | 6 tomato_egg_soup | 36 / 43.2 | 64 / 71.9 | 178% / 167% | 18 / 21.6 | 356% / 333% | 60 / 72 | 107% / 100% |
+| canned_turnip_beef_stew | 6 turnip_beef_stew | 60 / 90 | 104 / 150 | 173% / 167% | 30 / 45 | 347% / 333% | 100 / 150 | 104% / 100% |
+| canned_vegetable_soup | 6 vegetable_soup | 66 / 105.6 | 112 / 176.1 | 170% / 167% | 33 / 52.8 | 339% / 333% | 110 / 176 | 102% / 100% |
 
 **golden**
 
 | Can | Basic recipe | Input | Output | In -> out | Additive input | In -> out (additive) | Target | Out vs target |
 |---|---|---|---|---|---|---|---|---|
-| canned_golden_nutritional_bar | 2 golden_nutritional_bar + 1 honey_bottle | 26 / 33.2 | 30 / 40 | 115% / 121% | - | - | 25 / 40 | 120% / 100% |
+| canned_golden_nutritional_bar | 2 golden_nutritional_bar + 1 honey_bottle | 46 / 45.2 | 50 / 55 | 109% / 122% | - | - | 50 / 55 | 100% / 100% |
 | canned_pumpkin_pie | no recipe | n/a | 20 / 18 | n/a | - | - | 15 / 18 | 133% / 100% |
 | canned_golden_carrot | no recipe | n/a | 20 / 18 | n/a | - | - | 15 / 18 | 133% / 100% |
+| canned_golden_melon_slice | no recipe | n/a | 10 / 24 | n/a | - | - | 10 / 24 | 100% / 100% |
 | canned_golden_apples | no recipe | n/a | 20 / 12 | n/a | - | - | 20 / 12 | 100% / 100% |
 | canned_enchanted_apples | no recipe | n/a | 40 / 24 | n/a | - | - | 40 / 24 | 100% / 100% |
-| canned_glistering_melon_slice | 2 glistering_melon_slice + 1 honey_bottle | 14 / 20.4 | 10 / 24 | 71% / 118% | - | - | 10 / 24 | 100% / 100% |
+| canned_glistering_melon_slice | 2 glistering_melon_slice + 1 honey_bottle | 14 / 6 | 10 / 6 | 71% / 100% | - | - | 10 / 6 | 100% / 100% |
 | canned_golden_apple | 2 golden_apple + 1 honey_bottle | 22 / 10.8 | 20 / 12 | 91% / 111% | - | - | 20 / 12 | 100% / 100% |
 | canned_golden_baked_potato | 2 golden_baked_potato + 1 honey_bottle | 26 / 25.2 | 30 / 30 | 115% / 119% | - | - | 25 / 30 | 120% / 100% |
 | canned_golden_beetroot | 2 golden_beetroot + 1 honey_bottle | 10 / 6 | 10 / 6 | 100% / 100% | - | - | 5 / 6 | 200% / 100% |
@@ -1637,9 +1640,8 @@ Generated by `tools/can_audit.py` from can_types.json (what is built) and the fo
 | canned_golden_cookie | 2 golden_cookie + 1 honey_bottle | 14 / 6 | 10 / 6 | 71% / 100% | - | - | 10 / 6 | 100% / 100% |
 | canned_golden_dried_kelp | 2 golden_dried_kelp + 1 honey_bottle | 10 / 3.6 | 10 / 3 | 100% / 83% | - | - | 5 / 3 | 200% / 100% |
 | canned_golden_glow_berries | 2 golden_glow_berries + 1 honey_bottle | 14 / 2.8 | 10 / 2 | 71% / 71% | - | - | 10 / 2 | 100% / 100% |
-| canned_golden_melon_slice | 2 golden_melon_slice + 1 honey_bottle | 14 / 6 | 10 / 6 | 71% / 100% | - | - | 10 / 6 | 100% / 100% |
-| canned_golden_moss_clump | 2 golden_moss_clump + 1 honey_bottle | 14 / 10.8 | 10 / 12 | 71% / 111% | - | - | 10 / 12 | 100% / 100% |
-| canned_golden_pumpkin_pie | 2 golden_pumpkin_pie + 1 honey_bottle | 38 / 20.4 | 10 / 24 | 26% / 118% | - | - | 40 / 24 | 25% / 100% |
+| canned_golden_moss_clump | 2 golden_moss_clump + 1 honey_bottle | 10 / 2.8 | 10 / 2 | 100% / 71% | - | - | 5 / 2 | 200% / 100% |
+| canned_golden_pumpkin_pie | 2 golden_pumpkin_pie + 1 honey_bottle | 38 / 20.4 | 40 / 24 | 105% / 118% | - | - | 40 / 24 | 100% / 100% |
 | canned_golden_sweet_berries | 2 golden_sweet_berries + 1 honey_bottle | 14 / 2.8 | 10 / 2 | 71% / 71% | - | - | 10 / 2 | 100% / 100% |
 | canned_enchanted_golden_apple | 2 enchanted_golden_apple + 1 honey_bottle | 38 / 20.4 | 40 / 24 | 105% / 118% | - | - | 40 / 24 | 100% / 100% |
 | canned_enchanted_golden_baked_potato | 2 enchanted_golden_baked_potato + 1 honey_bottle | 46 / 49.2 | 50 / 60 | 109% / 122% | - | - | 50 / 60 | 100% / 100% |
@@ -1658,15 +1660,15 @@ Generated by `tools/can_audit.py` from can_types.json (what is built) and the fo
 | canned_enchanted_golden_dried_kelp | 2 enchanted_golden_dried_kelp + 1 honey_bottle | 14 / 6 | 10 / 6 | 71% / 100% | - | - | 10 / 6 | 100% / 100% |
 | canned_enchanted_golden_glow_berries | 2 enchanted_golden_glow_berries + 1 honey_bottle | 22 / 4.4 | 20 / 4 | 91% / 91% | - | - | 20 / 4 | 100% / 100% |
 | canned_enchanted_golden_melon_slice | 2 enchanted_golden_melon_slice + 1 honey_bottle | 22 / 10.8 | 20 / 12 | 91% / 111% | - | - | 20 / 12 | 100% / 100% |
-| canned_enchanted_golden_moss_clump | 2 enchanted_golden_moss_clump + 1 honey_bottle | 18 / 20.4 | 20 / 24 | 111% / 118% | - | - | 15 / 24 | 133% / 100% |
-| canned_enchanted_golden_pumpkin_pie | 2 enchanted_golden_pumpkin_pie + 1 honey_bottle | 46 / 25.2 | 20 / 320 | 43% / 1270% | - | - | 50 / 30 | 40% / 1067% |
+| canned_enchanted_golden_moss_clump | 2 enchanted_golden_moss_clump + 1 honey_bottle | 14 / 4.4 | 10 / 4 | 71% / 91% | - | - | 10 / 4 | 100% / 100% |
+| canned_enchanted_golden_pumpkin_pie | 2 enchanted_golden_pumpkin_pie + 1 honey_bottle | 46 / 25.2 | 50 / 30 | 109% / 119% | - | - | 50 / 30 | 100% / 100% |
 | canned_enchanted_golden_sweet_berries | 2 enchanted_golden_sweet_berries + 1 honey_bottle | 22 / 4.4 | 20 / 4 | 91% / 91% | - | - | 20 / 4 | 100% / 100% |
 
 **bread**
 
 | Can | Basic recipe | Input | Output | In -> out | Additive input | In -> out (additive) | Target | Out vs target |
 |---|---|---|---|---|---|---|---|---|
-| canned_bread | 6 minecraft_bread | 30 / 36 | 40 / 48 | 133% / 133% | - | - | 40 / 48 | 100% / 100% |
+| canned_bread | 6 minecraft_bread/banana_bread/cantaloupe_bread/cauliflower_bread/cornbread/garlic_bread/honey_bread/nether_sourdough_loaf/sourdough_bread | 30 / 36 | 40 / 48 | 133% / 133% | - | - | 40 / 48 | 100% / 100% |
 | canned_sweet_roll | 6 sweet_roll | 36 / 57.6 | 48 / 76.8 | 133% / 133% | - | - | 48 / 76.8 | 100% / 100% |
 | canned_adzuki_bun | 6 adzuki_bun | 30 / 24 | 40 / 32 | 133% / 133% | - | - | 40 / 32 | 100% / 100% |
 
@@ -1685,16 +1687,16 @@ Generated by `tools/can_audit.py` from can_types.json (what is built) and the fo
 | canned_pearl_pasta | 2 pearl_pasta | 8 / 6.4 | 12 / 9.6 | 150% / 150% | - | - | 12 / 9.6 | 100% / 100% |
 | canned_squid_ink_pasta | 2 squid_ink_pasta | 28 / 42 | 44 / 63 | 157% / 150% | - | - | 42 / 63 | 105% / 100% |
 | canned_vegetable_pasta | 2 vegetable_noodles | 28 / 42 | 44 / 63 | 157% / 150% | - | - | 42 / 63 | 105% / 100% |
-| canned_creamy_chicken_pasta | 2 creamy_pasta_with_chicken_cuts | 30 / 48 | 36 / 57.6 | 120% / 120% | - | - | 45 / 72 | 80% / 80% |
-| canned_creamy_ham_pasta | 2 creamy_pasta_with_ham | 30 / 48 | 36 / 57.6 | 120% / 120% | - | - | 45 / 72 | 80% / 80% |
+| canned_creamy_chicken_pasta | 2 creamy_pasta_with_chicken_cuts | 30 / 48 | 44 / 72 | 147% / 150% | - | - | 45 / 72 | 98% / 100% |
+| canned_creamy_ham_pasta | 2 creamy_pasta_with_ham | 30 / 48 | 44 / 72 | 147% / 150% | - | - | 45 / 72 | 98% / 100% |
 | canned_cornbread_stuffing | 2 cornbread_stuffing | 24 / 48 | 36 / 72 | 150% / 150% | - | - | 36 / 72 | 100% / 100% |
 | canned_creamed_corn | 2 creamed_corn | 14 / 14 | 20 / 21 | 143% / 150% | - | - | 21 / 21 | 95% / 100% |
 | canned_dumplings | 2 dumplings | 16 / 25.6 | 24 / 38.4 | 150% / 150% | - | - | 24 / 38.4 | 100% / 100% |
-| canned_pasta_with_broccoli | 2 pasta_with_broccoli | 30 / 48 | 36 / 57.6 | 120% / 120% | - | - | 45 / 72 | 80% / 80% |
+| canned_pasta_with_broccoli | 2 pasta_with_broccoli | 30 / 48 | 44 / 72 | 147% / 150% | - | - | 45 / 72 | 98% / 100% |
 | canned_potato_noodles | 2 potato_noodles | 24 / 38.4 | 36 / 57.6 | 150% / 150% | - | - | 36 / 57.6 | 100% / 100% |
 | canned_cheese_pasta | 2 cheese_pasta | 18 / 27 | 28 / 40.5 | 156% / 150% | - | - | 27 / 40.5 | 104% / 100% |
 | canned_pad_thai | 2 pad_thai | 24 / 36 | 36 / 54 | 150% / 150% | - | - | 36 / 54 | 100% / 100% |
-| canned_truffle_pasta | 2 truffle_pasta | 30 / 48 | 36 / 57.6 | 120% / 120% | - | - | 45 / 72 | 80% / 80% |
+| canned_truffle_pasta | 2 truffle_pasta | 30 / 48 | 44 / 72 | 147% / 150% | - | - | 45 / 72 | 98% / 100% |
 | canned_mashed_potatoes | 2 mashed_potatoes | 24 / 38.4 | 36 / 57.6 | 150% / 150% | - | - | 36 / 57.6 | 100% / 100% |
 | canned_mashed_sweet_potatoes | 2 veggiesdelight_mashed_potatoes | 20 / 28 | 32 / 42 | 160% / 150% | - | - | 30 / 42 | 107% / 100% |
 
@@ -1703,6 +1705,8 @@ Generated by `tools/can_audit.py` from can_types.json (what is built) and the fo
 | Can | Basic recipe | Input | Output | In -> out | Additive input | In -> out (additive) | Target | Out vs target |
 |---|---|---|---|---|---|---|---|---|
 | canned_apple_pie_filling | 4 apple_pie_slice | 12 / 7.2 | 12 / 7.2 | 100% / 100% | - | - | 12 / 7.2 | 100% / 100% |
+| canned_blueberry_pie_filling | 4 blueberry_pie_slice | 12 / 7.2 | 12 / 7.2 | 100% / 100% | - | - | 12 / 7.2 | 100% / 100% |
+| canned_cherry_pie_filling | 4 cherry_pie_slice | 12 / 7.2 | 12 / 7.2 | 100% / 100% | - | - | 12 / 7.2 | 100% / 100% |
 | canned_chocolate_pie_filling | 4 chocolate_pie_slice | 12 / 7.2 | 12 / 7.2 | 100% / 100% | - | - | 12 / 7.2 | 100% / 100% |
 | canned_chorus_pie_filling | 4 chorus_pie_slice | 12 / 7.2 | 12 / 7.2 | 100% / 100% | - | - | 12 / 7.2 | 100% / 100% |
 | canned_mulberry_pie_filling | 4 mulberry_pie_slice | 12 / 7.2 | 12 / 7.2 | 100% / 100% | - | - | 12 / 7.2 | 100% / 100% |
@@ -1724,7 +1728,7 @@ Generated by `tools/can_audit.py` from can_types.json (what is built) and the fo
 | canned_caramel_popcorn | 1 popcorn_box | 20 / 24 | 30 / 36 | 150% / 150% | - | - | 30 / 36 | 100% / 100% |
 | canned_hoglin_feast | 1 stuffed_hoglin | 110 / 165 | 60 / 90 | 55% / 55% | - | - | 60 / 90 | 100% / 100% |
 | canned_honey_glazed_ham | 1 honey_glazed_ham_block | 56 / 84 | 84 / 126 | 150% / 150% | - | - | 84 / 126 | 100% / 100% |
-| canned_nachos | 1 nachos_block | 52 / 104 | 72 / 144 | 138% / 138% | - | - | 78 / 156 | 92% / 92% |
+| canned_nachos | 1 nachos_block | 52 / 104 | 78 / 156 | 150% / 150% | - | - | 78 / 156 | 100% / 100% |
 | canned_pineapple_fried_rice | 1 pineapple_fried_rice | 56 / 89.6 | 84 / 134.4 | 150% / 150% | - | - | 84 / 134.4 | 100% / 100% |
 | canned_roast_chicken | 1 roast_chicken_block | 56 / 84 | 84 / 126 | 150% / 150% | - | - | 84 / 126 | 100% / 100% |
 | canned_shepherds_pie | 1 shepherds_pie_block | 56 / 84 | 84 / 126 | 150% / 150% | - | - | 84 / 126 | 100% / 100% |
@@ -1748,15 +1752,15 @@ Generated by `tools/can_audit.py` from can_types.json (what is built) and the fo
 | canned_bell_pepper_medley | 1 bell_pepper_medley | 30 / 42 | 60 / 84 | 200% / 200% | - | - | 60 / 84 | 100% / 100% |
 | canned_pale_bell_pepper_medley | 1 pale_bell_pepper_medley | 30 / 42 | 60 / 84 | 200% / 200% | - | - | 60 / 84 | 100% / 100% |
 | canned_dark_bell_pepper_medley | 1 dark_bell_pepper_medley | 30 / 42 | 60 / 84 | 200% / 200% | - | - | 60 / 84 | 100% / 100% |
-| canned_lasagna | 1 lasagna_pan | 60 / 90 | 84 / 126 | 140% / 140% | - | - | 90 / 135 | 93% / 93% |
-| canned_stuffed_bell_peppers | 1 stuffed_bellpeppers_block | 24 / 31.2 | 48 / 62.4 | 200% / 200% | - | - | 48 / 62.4 | 100% / 100% |
+| canned_lasagna | 1 lasagna_pan | 60 / 90 | 90 / 135 | 150% / 150% | - | - | 90 / 135 | 100% / 100% |
 
 **drink**
 
 | Can | Basic recipe | Input | Output | In -> out | Additive input | In -> out (additive) | Target | Out vs target |
 |---|---|---|---|---|---|---|---|---|
 | canned_honey_bottles | 4 honey_bottle | 24 / 4.8 | 24 / 4.8 | 100% / 100% | - | - | 24 / 4.8 | 100% / 100% |
-| canned_powdered_milk | 4 minecraft_milk_bucket | n/a | 4 / 0.8 | n/a | - | - | n/a | n/a |
+| canned_powdered_milk | 4 t_milk_buckets | n/a | 4 / 0.8 | n/a | - | - | n/a | n/a |
+| canned_bayberry_soup | 4 bayberry_soup | 0 / 0 | 4 / 0 | - / - | - | - | 0 / 0 | - / - |
 
 **dairy**
 
@@ -1764,7 +1768,9 @@ Generated by `tools/can_audit.py` from can_types.json (what is built) and the fo
 |---|---|---|---|---|---|---|---|---|
 | canned_flaxen_cheese | 4 flaxen_cheese_wedge | 16 / 32 | 20 / 40 | 125% / 125% | - | - | 20 / 40 | 100% / 100% |
 | canned_scarlet_cheese | 4 scarlet_cheese_wedge | 16 / 32 | 20 / 40 | 125% / 125% | - | - | 20 / 40 | 100% / 100% |
-| canned_cheese_slice | 4 cheese_slice | 16 / 25.6 | 20 / 32 | 125% / 125% | - | - | 20 / 32 | 100% / 100% |
+| canned_red_mushroom_cheese | 4 red_mushroom_cheese_wedge | 16 / 32 | 20 / 40 | 125% / 125% | - | - | 20 / 40 | 100% / 100% |
+| canned_warped_cheese | 4 warped_cheese_wedge | 16 / 32 | 20 / 40 | 125% / 125% | - | - | 20 / 40 | 100% / 100% |
+| canned_cheese_slice | 4 goat_cheese_slice | 16 / 25.6 | 20 / 32 | 125% / 125% | - | - | 20 / 32 | 100% / 100% |
 
 **preserve**
 
@@ -1798,6 +1804,7 @@ Generated by `tools/can_audit.py` from can_types.json (what is built) and the fo
 | canned_field_salad | 6 field_salad | 60 / 72 | 104 / 120 | 173% / 167% | 50 / 60 | 208% / 200% | 100 / 120 | 104% / 100% |
 | canned_fruit_salad | 6 fruit_salad | 36 / 43.2 | 64 / 71.9 | 178% / 167% | 30 / 36 | 213% / 200% | 60 / 72 | 107% / 100% |
 | canned_gleaming_salad | 6 gleaming_salad | 84 / 126 | 144 / 210 | 171% / 167% | 70 / 105 | 206% / 200% | 140 / 210 | 103% / 100% |
+| canned_hops_salad | 6 hops_salad | 36 / 43.2 | 64 / 71.9 | 178% / 167% | 30 / 36 | 213% / 200% | 60 / 72 | 107% / 100% |
 | canned_inky_caps_salad | 6 inky_caps_salad | 48 / 72 | 80 / 120 | 167% / 167% | 40 / 60 | 200% / 200% | 80 / 120 | 100% / 100% |
 | canned_lush_moss_salad | 6 lush_moss_salad | 48 / 48 | 80 / 80 | 167% / 167% | 40 / 40 | 200% / 200% | 80 / 80 | 100% / 100% |
 | canned_mango_salad | 6 mango_salad | 48 / 57.6 | 80 / 96 | 167% / 167% | 40 / 48 | 200% / 200% | 80 / 96 | 100% / 100% |
