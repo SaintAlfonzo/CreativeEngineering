@@ -793,6 +793,7 @@
   {"id": "createaddition:rolling_mill", "required": false},
   {"id": "createappliedkinetics:energy_provider", "required": false},
   {"id": "createappliedkinetics:me_proxy", "required": false},
+  {"id": "creativecompat:floral_planter", "required": false},
   {"id": "creativedelight:mortar_and_pestle", "required": false},
   {"id": "creativedelight:oven", "required": false},
   {"id": "davebuildingmod:biohazard_block", "required": false},

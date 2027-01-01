@@ -982,6 +982,7 @@
   {"id": "minecraft:cookie", "required": false},
   {"id": "minecraft:dried_kelp", "required": false},
   {"id": "minecraft:enchanted_golden_apple", "required": false},
+  {"id": "minecraft:fermented_spider_eye", "required": false},
   {"id": "minecraft:glistering_melon_slice", "required": false},
   {"id": "minecraft:golden_apple", "required": false},
   {"id": "minecraft:golden_carrot", "required": false},
