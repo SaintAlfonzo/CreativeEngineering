@@ -1,0 +1,192 @@
+# SPDX-License-Identifier: GPL-3.0-only
+# Run r0101 (plan_1.4.0_run.md, 2027-01-01): server rows of the build group. New superflat world (group A, ground y -61, players stand at -60).
+# /zr01 = tools/scratch_query/r0101_probe.js, copied in by qrun.
+
+@@section 1
+@@title 1.4.0 run: Faraday armor against every electric source, firefly bush ticks
+@@family server/player/gear
+@@feature armor_effects mob_spawns
+@@phase server
+@@date 2027-01-01
+@@reviewed 2027-01-01
+@@prep difficulty=normal spawn-monsters=false spawn-animals=false spawn-npcs=false
+@@jars creativecommon creativecompat creativeequipment creativedevtools
+@@sources feature_writeup/plan_1.4.0_run.md
+
+## AE-37 | Full Faraday armor takes no damage from any electric source; three pieces do; a cactus still hurts
+@group A
+@commands bot fa wears all four Faraday pieces, bot pa three (no boots); one hit of 6 from each of the 13 ids of the damage tag `creativecommon:electric`, from Immersive Engineering's own Tesla Coil sources (low and high power) and from a cactus
+@pass fa: took=0 for every electric source and more than 0 from the cactus; pa: more than 0 for every electric source
+@fails Shocked.onAttack, IeFaradaySetMixin, data/creativecommon/damage_tags/electric.json, the tag creativecommon:faraday_armor
+@from potions/effects #7
+@code development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/effect development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/mixin/IeFaradaySetMixin.java
+pace 0.3
+> gamerule doMobSpawning false
+> forceload add 340000 34000 340031 34015
+sleep 2
+> fill 340000 -61 34000 340031 -61 34015 minecraft:stone
+> pbot spawn fa 340004.5 -60 34004.5 minecraft:overworld survival
+> pbot spawn pa 340020.5 -60 34004.5 minecraft:overworld survival
+sleep 5
+> clear fa
+> clear pa
+> effect clear fa
+> effect clear pa
+> pbot vulnerable fa on
+> pbot vulnerable pa on
+> pbot inv fa set 36 immersiveengineering:armor_faraday_feet 1
+> pbot inv fa set 37 immersiveengineering:armor_faraday_legs 1
+> pbot inv fa set 38 immersiveengineering:armor_faraday_chest 1
+> pbot inv fa set 39 immersiveengineering:armor_faraday_head 1
+> pbot inv pa set 37 immersiveengineering:armor_faraday_legs 1
+> pbot inv pa set 38 immersiveengineering:armor_faraday_chest 1
+> pbot inv pa set 39 immersiveengineering:armor_faraday_head 1
+sleep 2
+> zr01 shock fa ieTesla 6
+> zr01 shock pa ieTesla 6
+sleep 0.6
+expect shock fa ieTesla took=0$
+expect shock pa ieTesla took=(?!0$)\d+(\.\d+)?$
+> zr01 shock fa ieTeslaPrimary 6
+> zr01 shock pa ieTeslaPrimary 6
+sleep 0.6
+expect shock fa ieTeslaPrimary took=0$
+expect shock pa ieTeslaPrimary took=(?!0$)\d+(\.\d+)?$
+> zr01 shock fa ieWireShock 6
+> zr01 shock pa ieWireShock 6
+sleep 0.6
+expect shock fa ieWireShock took=0$
+expect shock pa ieWireShock took=(?!0$)\d+(\.\d+)?$
+> zr01 shock fa ieRazorShock 6
+> zr01 shock pa ieRazorShock 6
+sleep 0.6
+expect shock fa ieRazorShock took=0$
+expect shock pa ieRazorShock took=(?!0$)\d+(\.\d+)?$
+> zr01 shock fa tesla_coil 6
+> zr01 shock pa tesla_coil 6
+sleep 0.6
+expect shock fa tesla_coil took=0$
+expect shock pa tesla_coil took=(?!0$)\d+(\.\d+)?$
+> zr01 shock fa securitycraft.electricity 6
+> zr01 shock pa securitycraft.electricity 6
+sleep 0.6
+expect shock fa securitycraft\.electricity took=0$
+expect shock pa securitycraft\.electricity took=(?!0$)\d+(\.\d+)?$
+> zr01 shock fa securitycraft.taser 6
+> zr01 shock pa securitycraft.taser 6
+sleep 0.6
+expect shock fa securitycraft\.taser took=0$
+expect shock pa securitycraft\.taser took=(?!0$)\d+(\.\d+)?$
+> zr01 shock fa lightningBolt 6
+> zr01 shock pa lightningBolt 6
+sleep 0.6
+expect shock fa lightningBolt took=0$
+expect shock pa lightningBolt took=(?!0$)\d+(\.\d+)?$
+> zr01 shock fa electrocution 6
+> zr01 shock pa electrocution 6
+sleep 0.6
+expect shock fa electrocution took=0$
+expect shock pa electrocution took=(?!0$)\d+(\.\d+)?$
+> zr01 shock fa live_wire_cutting 6
+> zr01 shock pa live_wire_cutting 6
+sleep 0.6
+expect shock fa live_wire_cutting took=0$
+expect shock pa live_wire_cutting took=(?!0$)\d+(\.\d+)?$
+> zr01 shock fa zap 6
+> zr01 shock pa zap 6
+sleep 0.6
+expect shock fa zap took=0$
+expect shock pa zap took=(?!0$)\d+(\.\d+)?$
+> zr01 shock fa creativecommon.line_shock 6
+> zr01 shock pa creativecommon.line_shock 6
+sleep 0.6
+expect shock fa creativecommon\.line_shock took=0$
+expect shock pa creativecommon\.line_shock took=(?!0$)\d+(\.\d+)?$
+> zr01 shock fa creativeengineering.electrocuted 6
+> zr01 shock pa creativeengineering.electrocuted 6
+sleep 0.6
+expect shock fa creativeengineering\.electrocuted took=0$
+expect shock pa creativeengineering\.electrocuted took=(?!0$)\d+(\.\d+)?$
+> zr01 shock fa ietesla_low 6
+> zr01 shock pa ietesla_low 6
+sleep 0.6
+expect shock fa ietesla_low took=0$
+expect shock pa ietesla_low took=(?!0$)\d+(\.\d+)?$
+> zr01 shock fa ietesla_high 6
+> zr01 shock pa ietesla_high 6
+sleep 0.6
+expect shock fa ietesla_high took=0$
+expect shock pa ietesla_high took=(?!0$)\d+(\.\d+)?$
+> zr01 shock fa cactus 6
+sleep 0.6
+expect shock fa cactus took=(?!0$)\d+(\.\d+)?$
+> pbot remove fa
+> pbot remove pa
+> forceload remove 340000 34000 340031 34015
+reject \[zr01\] error|Unknown or incomplete command|Incorrect argument for command|Unknown item
+
+## MS-42 | Firefly bush: no tick by day, one every tick at night, and what 256 of them cost
+@group A
+@family server/blocks/mobs
+@commands a bush at noon and at midnight: is a block tick scheduled; a random tick at night starts one that was placed by day; then 400 ticks with a bot beside 256 bushes against 256 poppies, at midnight
+@pass scheduled=false at noon, true at midnight after a random tick, false again at noon; 256 bushes cost at most 1 ms per tick more than 256 poppies (TODO mobs/spawns #6: not more than 1 ms)
+@fails fireflybush-1.19.2.jar FireflyBushUpdateTickProcedure (reschedules itself every tick and sends a particle packet each time)
+@from mobs/spawns #6, CQ-WGE-18
+pace 0.3
+> gamerule doMobSpawning false
+> gamerule doDaylightCycle false
+> gamerule randomTickSpeed 0
+> forceload add 340000 34032 340047 34079
+sleep 2
+> fill 340000 -61 34032 340047 -61 34079 minecraft:grass_block
+> time set noon
+sleep 1
+> setblock 340008 -60 34040 fireflybushport:firefly_bush
+sleep 1
+> zr01 pending 340008 -60 34040
+expect pending 340008 -60 34040 block=block\.fireflybushport\.firefly_bush day=true scheduled=false
+> time set midnight
+sleep 1
+> cdevtest randomtick 340008 -60 34040 340008 -60 34040 1
+sleep 2
+> zr01 pending 340008 -60 34040
+expect pending 340008 -60 34040 block=block\.fireflybushport\.firefly_bush day=false scheduled=true
+> time set noon
+sleep 2
+> zr01 pending 340008 -60 34040
+count pending 340008 -60 34040 block=block\.fireflybushport\.firefly_bush day=true scheduled=false == 2
+> setblock 340008 -60 34040 minecraft:air
+> time set midnight
+> pbot spawn fb 340024.5 -60 34056.5 minecraft:overworld creative
+sleep 8
+> fill 340016 -60 34048 340031 -60 34063 minecraft:poppy
+sleep 2
+> cdevtest count 340016 -60 34048 340031 -60 34063 minecraft:poppy
+> say MS42 poppy
+> cdevtest tickwarp 1200
+waitlog verb=tickwarp end=done ticks=1200 120
+> say MS42 poppy
+> cdevtest tickwarp 1200
+waitlog verb=tickwarp end=done ticks=1200 120
+> fill 340016 -60 34048 340031 -60 34063 minecraft:air
+> fill 340016 -60 34048 340031 -60 34063 fireflybushport:firefly_bush
+sleep 2
+> cdevtest count 340016 -60 34048 340031 -60 34063 fireflybushport:firefly_bush
+> zr01 pending 340020 -60 34052
+expect pending 340020 -60 34052 block=block\.fireflybushport\.firefly_bush day=false scheduled=true
+> say MS42 bush
+> cdevtest tickwarp 1200
+waitlog verb=tickwarp end=done ticks=1200 120
+> say MS42 bush
+> cdevtest tickwarp 1200
+waitlog verb=tickwarp end=done ticks=1200 120
+sleep 1
+shell python3 "$INST/tools/scratch_query/batches/r0101/ms42.py" logs/latest.log
+> fill 340016 -60 34048 340031 -60 34063 minecraft:air
+> pbot remove fb
+> gamerule randomTickSpeed 3
+> gamerule doDaylightCycle true
+> forceload remove 340000 34032 340047 34079
+expect verb=count block=minecraft:poppy .*\bn=2[45]\d\b
+expect verb=count block=fireflybushport:firefly_bush .*\bn=2[45]\d\b
+reject \[zr01\] error|Unknown or incomplete command|Incorrect argument for command|Unknown block type

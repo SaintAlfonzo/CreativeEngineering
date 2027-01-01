@@ -31,6 +31,10 @@ rows (`releases #9`, `#12`, `interface #43`, `electrified-blocks #6`, publishing
 | U1 | "build a plan and prompt for Recorded passes cover the open tier, never ticked, Has a test that never ran, failed or faulted , Open server or client tier with no runnable test , Can build or check unattended (7)" | The four groups above | 2027-01-01 | owner, chat |
 | U2 | "marks will come later before 1.4.0 is complete" | The marks rows are left out of this run and stay in 1.4.0 | 2027-01-01 | owner, chat |
 | U3 | "allow the agent to run scratch servers and clients" | Throwaway servers and clients without asking | 2027-01-01 | owner, chat |
+| U4 | `decor-and-framed-blocks #9`: which blocks | Create Deco train hulls and Design n' Decor boilers (normal and large), per metal; Steam 'n' Rails and Dave's Building boilers keep their own recipes | 2027-01-01 | AskUserQuestion |
+| U5 | `decor-and-framed-blocks #9`: which recipe | 4 ingots -> 2 hulls is the one recipe; the stonecutter converts hull, boiler and large boiler 1:1; the metal block -> large boiler recipe is removed | 2027-01-01 | AskUserQuestion |
+| U6 | `mobs/spawns #6`: "move to 1.4.1+" | Catching fireflies in a jar is its own row, `mob-spawns #3`, for 1.4.1+; the bush check stays here | 2027-01-01 | AskUserQuestion |
+| U7 | Disk space | The r1228b test servers and the step 5b work files of two closed sessions may be deleted; the continent map cache too if it can be rebuilt | 2027-01-01 | AskUserQuestion |
 
 ## Build rows
 
@@ -103,3 +107,9 @@ installs that testing needs, without asking. Never run on my saves.
 ## Running changes
 
 - 2027-01-01: plan written. Nothing built or run.
+- 2027-01-01 03:25: run r0101 started. The other four sessions hold nothing. Of the five `tick` rows only `jei/jei-ordering #2` is covered
+  by its passes (JO-25, JO-16); `creative-compat-publish #35`, `jei-ordering #15`, `jei-coverage #34` and `pack/server #38` move to `write`
+  because their passes did not read the change itself.
+- 2027-01-01 03:25: deleted 6.1 GB: the two folders of U7 (list: `perf/cleanup/2027-01-01_owner_approved.txt`) and 2.2 GB of old servers and
+  caches by `qclean.py --all` (`perf/cleanup/2027-01-01_0322_all.csv`). The stopped runs r1226 and r1226c lost the boot data of 41 rows
+  (on their rerun lists).

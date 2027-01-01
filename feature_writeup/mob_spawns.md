@@ -331,6 +331,8 @@ has cow (More Mooblooms' set switches Buzzier Bees' removal off).
 - [ ] **MS-21 wetland ducks:** swamp and beach -> ducks/geese spawn on land and water, as on rivers
 - [ ] **MS-22 no shiba:** meadow / peaks -> no shibas spawn; JEI shows the Shiba module's items hidden or absent (Quark module off)
 - [ ] **MS-23 switch off:** CEConfig `mobSpawns = false`, rejoin -> log says off; `#minecraft:animals_spawnable_on` is grass_block only (`/execute if block` on podzol fails)
+- [x] **MS-42 firefly bush ticks:** (r0101, 2027-01-01 PASS) a bush has no scheduled tick by day and one every tick at night; 256 bushes cost
+  at most 1 ms per tick more than 256 poppies (measured 0.32 ms). The particles themselves are a look: CQ-WGE-18.
 
 ## 8. History
 

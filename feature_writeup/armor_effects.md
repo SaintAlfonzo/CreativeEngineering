@@ -330,6 +330,7 @@ Drafted rows, linted and dry-run only; none has run. Boot groups, setup and rigs
 
 - [ ] **AE-35:** ([c_gameplay.qb](todo/build_1_4_0/tests_draft/c_gameplay.qb)) Worn armor effects run 40 s, are renewed near 11 s left and outlast the armor. Action: a bot puts on full diamond armor; its Speed is read at 3 s, 15 s and every second from 24 to 36 s; the boots come off; read again 45 s later; gold armor the same way once. Expected: Speed I starts near 800 ticks, runs down (350 to 620 left at 15 s), never drops below 200 and is back above 600 after the renewal; without the boots it runs out by itself within 41 s; gold gives Luck.
 - [ ] **AE-36:** ([c_gameplay.qb](todo/build_1_4_0/tests_draft/c_gameplay.qb)) Echo armor and dragon horse armor follow the same rule. Action: a bot in the four echo pieces; a horse summoned in dragon horse armor, its effects read after 8 s. Expected: the bot has Night Vision I and Phantom Bane I near 800 ticks and no Resistance or Strength; the horse has Regeneration II, Health Boost II and Resistance II between 700 and 900 ticks.
+- [x] **AE-37:** (r0101, 2027-01-01 PASS) The full Faraday set takes no damage from any electric source (the 13 ids of the damage tag `creativecommon:electric` and Immersive Engineering's own Tesla Coil hits at low and high power), and a cactus still hurts it; with one piece missing every one of them hurts. Rules: [electrified_blocks.md](electrified_blocks.md).
 
 ## 8. History
 
