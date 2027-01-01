@@ -258,7 +258,7 @@ versions, whose only error is the missing `server.properties` of a new server's 
 | 11 Rollback by hand | After an update, place a few blocks, then `/serverpack rollback now` | The server runs the version before, with its world: the blocks are gone | Passed 2026-12-31 (`test-9` to `test-8`) |
 | 12 World restore | After test 11: `/serverpack world list`, then `/serverpack world restore <name> now` | The blocks are back, the version stays | Passed 2026-12-31 on `test-8`; an unknown name was refused; `update now` to `test-9` afterwards worked |
 | 13 New launcher | After an update that brings one: `/serverpack stop`, then start `start.sh` | The new launcher runs | Passed 2026-12-31: `world restore <name> now` needs the launcher of `test-8` |
-| 14 Fresh import with the header fix | Import `starter/CreativeEngineering2-starter-keepalive.zip` from the site as a new instance, move the three browser files out of Downloads, join with the invite | All 44 files arrive in one join: the 41 automatic ones without an error, then the browser screen for three; the log says "0 retried" | Not run |
+| 14 Fresh import with the header fix | Import `starter/CreativeEngineering2-starter-keepalive.zip` from the site as a new instance, move the three browser files out of Downloads, join with the invite | All 44 files arrive in one join: the 41 automatic ones without an error, then the browser screen for three; the log says "0 retried" | Passed 2026-12-31 21:30: 41 files in 1.3 s, 0 retried, 1 connection; the three browser files through "Open all" and "Open folder"; joined after the restart |
 
 Test 4: the agent publishes with `--broken` (a mod no server starts with; players' games do), only once the version before it
 runs, since the server always takes the newest.
@@ -273,9 +273,11 @@ then sign code for every player.
 - `rollback` and `world restore` took no time in chat: fixed in `test-8`.
 - The site kept three versions, so `test-8` removed `test-5` while a rollback from `test-7` still led to it. Every version stays since
   `test-9` (R97).
-
 - Two fresh imports (2026-12-31, 17:46 and 20:39) lost three and four files and stopped: AutoModpack's requests make GitHub close the
-  connection after each answer. Fixed in the players' jar (R98), test 14 open; cause, proof and report in [automodpack_replies.md](automodpack_replies.md).
+  connection after each answer. Fixed in the players' jar (R98), test 14 passed; cause, proof and report in [automodpack_replies.md](automodpack_replies.md).
+- AutoModpack calls a data folder set to `automodpack/data` "leftovers from an older AutoModpack" and says deleting it is safe, though
+  it is the folder in use: `StorageLeftovers` only knows a data folder that is the `automodpack` folder itself. Only test clients with
+  `-Dautomodpack.data.root=automodpack/data` see it. Same on `main` on 2026-12-31; not reported yet.
 
 **Not covered**
 

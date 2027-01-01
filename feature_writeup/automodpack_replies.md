@@ -55,7 +55,13 @@ Results with the jar's own `DownloadClient` against my live site:
 | now | 11 of 16 | 4 to 21 | 4 to 5 |
 | with the change | 0 of 24 | 0 | 1 |
 
-I tested the change in that harness, not in a game yet.
+In the game, a fresh install of the same pack with the change got everything in one join. The browser screen opened for the other three files, and the client joined the server after the restart:
+
+```
+[download] mods/ElytraBombing-Forge-1.19.2-1.0.0.jar transfer summary: 17 takes (0 retried), 2.9 MiB over 1 lane
+Waiting for manual browser download of 3 CurseForge opt-out file(s)
+Prepared update changes: 44 changed, 0 removed
+```
 ````
 
 **Other information**
@@ -63,9 +69,9 @@ I tested the change in that harness, not in a game yet.
 ````markdown
 This is really a bug report with a one-line fix.
 
-AutoModpack 5.0.0-rc.12, built from 031b952; `main` had the same line on 2026-12-31. Minecraft 1.19.2, Forge 43.3.9, ATLauncher, Ubuntu 22.04.
+AutoModpack 5.0.0-rc.12, built from 031b952, with and without this line changed; `main` had the same line on 2026-12-31. Minecraft 1.19.2, Forge 43.3.9, ATLauncher, Ubuntu 22.04.
 
-Investigated and drafted with Claude (AI). First seen in a real client.
+Investigated and drafted with Claude (AI). The failure and the fix were both seen in a real client.
 ````
 
 ## 2. Reply to #604 (gzip ranges, closed)
@@ -105,7 +111,7 @@ Investigated and drafted with Claude (AI). First seen in a real client.
 
 ## After posting
 
-- Sections 2 to 5 were posted by the owner on 2026-12-31; section 1 waits for test 14 of
-  [design_server_updates.md](design_server_updates.md) (R98); then its line "not in a game yet" changes.
+- Sections 2 to 5 were posted by the owner on 2026-12-31; section 1 is ready to post: test 14 of
+  [design_server_updates.md](design_server_updates.md) (R98) passed on 2026-12-31.
 - The next AutoModpack release with both #607 and the `Connection: TE` fix replaces our local build (R94). Then repeat a fresh import.
 - The thank-you message with the two smaller requests (`releases #20`) is separate: [plan_update_pipeline.md](plan_update_pipeline.md).
