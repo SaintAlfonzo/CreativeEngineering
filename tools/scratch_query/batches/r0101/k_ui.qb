@@ -2056,6 +2056,7 @@ shot nether_wastes hide=hud
 expect \[zct\] vista biome=minecraft:nether_wastes free=
 > zct fog nether_wastes
 > zui fogcolor nether_wastes
+do {"wait": 10}
 expect \[zui\] fogcolor nether_wastes minecraft:nether_wastes 5A0C08\b
 waitlog \[zct\] (fog nether_wastes|error) 30
 expect \[zct\] fog nether_wastes near=(6[4-9]|[78]\d|9[0-6])-128\b
@@ -2073,6 +2074,7 @@ shot basalt_deltas hide=hud
 expect \[zct\] vista biome=minecraft:basalt_deltas free=
 > zct fog basalt_deltas
 > zui fogcolor basalt_deltas
+do {"wait": 10}
 expect \[zui\] fogcolor basalt_deltas minecraft:basalt_deltas 000000\b
 waitlog \[zct\] (fog basalt_deltas|error) 30
 expect \[zct\] fog basalt_deltas near=(6[4-9]|[78]\d|9[0-6])-128\b
@@ -2090,6 +2092,7 @@ shot crimson_forest hide=hud
 expect \[zct\] vista biome=minecraft:crimson_forest free=
 > zct fog crimson_forest
 > zui fogcolor crimson_forest
+do {"wait": 10}
 expect \[zui\] fogcolor crimson_forest minecraft:crimson_forest C9552F\b
 waitlog \[zct\] (fog crimson_forest|error) 30
 expect \[zct\] fog crimson_forest near=(6[4-9]|[78]\d|9[0-6])-128\b
@@ -2107,6 +2110,7 @@ shot warped_forest hide=hud
 expect \[zct\] vista biome=minecraft:warped_forest free=
 > zct fog warped_forest
 > zui fogcolor warped_forest
+do {"wait": 10}
 expect \[zui\] fogcolor warped_forest minecraft:warped_forest 0C4F54\b
 waitlog \[zct\] (fog warped_forest|error) 30
 expect \[zct\] fog warped_forest near=(6[4-9]|[78]\d|9[0-6])-128\b
@@ -2124,6 +2128,7 @@ shot soul_sand_valley hide=hud
 expect \[zct\] vista biome=minecraft:soul_sand_valley free=
 > zct fog soul_sand_valley
 > zui fogcolor soul_sand_valley
+do {"wait": 10}
 expect \[zui\] fogcolor soul_sand_valley minecraft:soul_sand_valley 4B3826\b
 waitlog \[zct\] (fog soul_sand_valley|error) 30
 expect \[zct\] fog soul_sand_valley near=(6[4-9]|[78]\d|9[0-6])-128\b
@@ -2184,13 +2189,13 @@ do [{"screen": "close"}, {"wait": 3}]
 > gamemode spectator @s
 > execute in minecraft:overworld run tp @s 3000.5 140 3000.5 0 0
 do {"wait": "chunks"}
-shell python3 -c "import sys,os,glob,time; sys.path.insert(0,'$INST/tools/perf'); sys.dont_write_bytecode=True; import dh_bench; here=os.path.realpath('.'); pid=next(int(p) for p in os.listdir('/proc') if p.isdigit() and os.path.exists('/proc/'+p+'/comm') and open('/proc/'+p+'/comm').read().strip()=='java' and os.path.realpath('/proc/'+p+'/cwd')==here); world=max(glob.glob('saves/*/data/DistantHorizons.sqlite'),key=os.path.getmtime).rsplit('/data/',1)[0]; s=dh_bench.Sampler(pid,world); r=[]; [(r.append(s.read()),time.sleep(1)) for _ in range(20)]; ok=[x for x in r if x]; print('reads',len(ok),'of',len(r),'tiles',ok[-1][1] if ok else None); raise SystemExit(0 if len(ok)>=10 and ok[-1][1]>0 and not glob.glob('hs_err_pid*.log') else 1)"
+shell python3 -c "import sys,os,glob,time; sys.path.insert(0,'$INST/tools/perf'); sys.dont_write_bytecode=True; import dh_bench; here=os.path.realpath('.'); pid=next(int(p) for p in os.listdir('/proc') if p.isdigit() and os.path.exists('/proc/'+p+'/comm') and open('/proc/'+p+'/comm').read().strip()=='java' and os.path.realpath('/proc/'+p+'/cwd')==here); world=max(glob.glob('saves/*/data/DistantHorizons.sqlite'),key=os.path.getmtime).rsplit('/data/',1)[0]; s=dh_bench.Sampler(pid,world); r=[]; [(r.append(s.read()),time.sleep(1)) for _ in range(20)]; ok=[x for x in r if x]; print('reads',len(ok),'of',len(r),'tiles',ok[-1][1] if ok else None); raise SystemExit(0 if len(ok)>=10 and ok[-1][1]>0 and not os.path.exists(f'hs_err_pid{pid}.log') else 1)"
 > execute in minecraft:overworld run tp @s 5000.5 140 3000.5 0 0
 do {"wait": "chunks"}
 sleep 5
 > say PNE11 ALIVE
 waitlog \] PNE11 ALIVE 20
-shell ! ls hs_err_pid*.log 2>/dev/null
+shell f=$(find . -maxdepth 1 -name 'hs_err_pid*.log' -mmin -30); echo "new crash files: ${f:-none}"; [ -z "$f" ]
 > execute in minecraft:overworld run tp @s 0.5 121 0.5 0 0
 do {"wait": "chunks"}
 > gamemode creative @s

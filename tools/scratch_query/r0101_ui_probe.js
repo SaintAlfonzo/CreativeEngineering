@@ -126,8 +126,15 @@
 				out('fovshare ' + ((kept[a[2]] - kept[a[1]]) / whole).toFixed(3)); return
 			}
 			case 'fogcolor': {
-				var held = mc.level.getBiome(mc.player.blockPosition()), hex = ('000000' + Number(held.value().getFogColor()).toString(16)).slice(-6).toUpperCase()
-				out('fogcolor ' + a[1] + ' ' + held.unwrapKey().get().location() + ' ' + hex); return
+				// BiomeFog answers on the render thread only
+				var label = a[1]
+				mc.execute(() => {
+					try {
+						var held = mc.level.getBiome(mc.player.blockPosition()), hex = ('000000' + Number(held.value().getFogColor()).toString(16)).slice(-6).toUpperCase()
+						out('fogcolor ' + label + ' ' + held.unwrapKey().get().location() + ' ' + hex)
+					} catch (err) { out('error fogcolor ' + label + ': ' + err) }
+				})
+				return
 			}
 			case 'books': books(); return
 			case 'panel': {
