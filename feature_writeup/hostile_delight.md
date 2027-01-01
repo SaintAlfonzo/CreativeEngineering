@@ -635,6 +635,7 @@ Rows of scratch run r1231 ([run doc](testing/scratch_run_2026-12-31.md): boots a
 
 - [ ] **HTD-52:** ([k_client.qb](../tools/scratch_query/batches/r1231/k_client.qb)) Every food names its effects: Hostile Delight's four, the Golden Apple, Rotten Flesh with its chance; Suspicious Stew names none. Expected: Blazing Sauce Fire Immunity (the pack's name of Fire Resistance); Blazing Cookie Strength; Glowing Apple Glowing and Haste; Spiked Tartare Water Breathing and Regeneration; Golden Apple Regeneration, Speed and Nourishment; Rotten Flesh Hunger with 80%; no effect on a Suspicious Stew, with or without one in its data.
 - [ ] **HTD-53:** ([k_client.qb](../tools/scratch_query/batches/r1231/k_client.qb)) No food has an effect line twice, and none lacks one: all 985 foods with effects read. Expected: no doubled line; no effect without a line. Below that the script lists other lines that name an effect of the food, to read once: a mod's own line in another wording would be there.
+- [ ] **HTD-51:** ([k_ui.qb](../tools/scratch_query/batches/r0101/k_ui.qb)) Hostile Delight tooltips: the effects of the food, none of the mod's own lines. Expected: each food with a food effect shows it (Blazing Sauce: Fire Immunity, as the pack names that effect, Blazing Cookie: Strength III, Spiked Tartare: Water Breathing, Glowing Apple: Haste IV); Ender Cream: Gives 55 experience. (TODO `largecontent/mod-additions #43`)
 
 ## 9. History
 

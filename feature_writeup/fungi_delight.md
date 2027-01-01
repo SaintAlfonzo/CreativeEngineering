@@ -608,6 +608,7 @@ Rows of scratch run r1231 ([run doc](testing/scratch_run_2026-12-31.md): boots a
 
 - [ ] **FGD-42:** ([w_world.qb](../tools/scratch_query/batches/r1231/w_world.qb)) Mushroom colony rates in the jar: caves 1 in 40 chunks for red and brown, 1 in 5 for inky and morel; lush caves 1 in 8 and 1 in 60; cave carrots as before. Expected: every line ok: 8 colony files and 4 cave carrot files.
 - [ ] **FGD-43:** ([w_world.qb](../tools/scratch_query/batches/r1231/w_world.qb)) Mushroom colonies and cave carrots counted in 12,996 new chunks, against what the rates give in this terrain. Expected: the count is there: 12,000 chunks or more. Lush caves: red or brown and inky or morel inside the printed range, red and brown ahead; cave carrots inside theirs and in 0.70 to 1.60 % of the stone floors. The cave colonies are only reported, for the owner's question on stone floors (their light rule stays).
+- [ ] **CQ-FGD-PLAY:** ([k_ui.qb](../tools/scratch_query/batches/r0101/k_ui.qb)) Fungi Delight by hand: two dishes, shears and a bowl on its cows, truffle dirt with and without Silk Touch. Expected: Comfort; Luck and Comfort; a plain cow and five inky caps; a mushroom stew; truffles without Silk Touch, the block with it. (TODO `ports/fungiport #2`)
 
 ## 9. History
 

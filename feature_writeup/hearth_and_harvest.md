@@ -1195,6 +1195,7 @@ Rows of scratch run r1229 ([README](../tools/scratch_query/batches/r1229/README.
 - [x] **HNH-108:** ([b_server.qb](../tools/scratch_query/batches/r1229/b_server.qb)) Dispensers refill a Salt Lick from all six sides with Rock Salt and Rock Salt Blocks; a full lick leaves the block in the dispenser. Expected: 2 layers at each and one item spent; the full lick keeps 3 layers and its dispenser both blocks, nothing thrown out. *2026-12-29 scratch server PASSED (r1229).*
 - [x] **HNH-109:** ([w_world.qb](../tools/scratch_query/batches/r1229/w_world.qb)) A Salt Lick melts no ice, packed ice or snow in a cold biome; a Salt Block at the same place does. Expected: all four blocks around the lick are left; ice beside the Salt Block is gone. *2026-12-30 r1229: PASS*
 - [ ] **HNH-110:** ([k_client.qb](../tools/scratch_query/batches/r1229/k_client.qb)) Looks: the six watering cans, in frames and in the hand. Expected: LOOK: six different cans.
+- [ ] **CQ-WCT-09:** ([k_food.qb](../tools/scratch_query/batches/r0101/k_food.qb)) Six watering cans: capacity and area per tier; each tier its own texture. Expected: Water Level 0 of 8, 12, 16, 20, 32, 64 and an area of 1, 2, 3, 4, 5, 7; LOOK: six different colors. (TODO `farming/crops #33`)
 
 ## 9. History
 

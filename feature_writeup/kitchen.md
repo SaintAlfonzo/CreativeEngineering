@@ -553,6 +553,10 @@ Drafted rows, linted and dry-run only; none has run. Boot groups, setup and rigs
 - [ ] **KT-39:** ([f_client.qb](todo/build_1_4_0/tests_draft/f_client.qb)) Looks: cherry and blossom kitchen blocks, five new basins, Chalky and Cyan Cheese. Action: all of them set in rows on one platform, three shots; the client log searched for missing models and textures. Expected: no missing model or texture for the new ids; LOOK: right wood on each, cheeses tell apart.
 - [ ] **KT-40:** ([n_step7bcd.qb](../tools/scratch_query/batches/r1228b/n_step7bcd.qb)) Wood kitchen blocks: recipes of the boards, basins, trays, composters, the cherry ladder and bookshelf in every further wood.
 - [ ] **KT-41:** ([n_step7bcd.qb](../tools/scratch_query/batches/r1228b/n_step7bcd.qb)) Wood kitchen blocks in the world: each stands and drops itself (the bookshelf 3 books, itself with Silk Touch); a mob climbs the cherry ladder.
+- [ ] **CQ-KT-42:** ([k_food.qb](../tools/scratch_query/batches/r0101/k_food.qb)) Kitchen blocks of nine more woods: names and JEI pages; no Livingwood or Rubberwood racks. Expected: every wood has its Cutting Board, Ingredients Basin, Tray, racks, basket and composter with a recipe page; no Livingwood or Rubberwood rack. (TODO `wood-recipes #4`, `wood-recipes #8`)
+- [ ] **CQ-KT-43:** ([k_food.qb](../tools/scratch_query/batches/r0101/k_food.qb)) Looks: the kitchen blocks of nine woods stand in their own wood. Expected: every block stands; no missing model or texture for them; LOOK: each column in its own wood. (TODO `wood-recipes #4`, `wood-recipes #8`)
+- [ ] **CQ-KT-44:** ([k_food.qb](../tools/scratch_query/batches/r0101/k_food.qb)) Look: Blossom is lighter than Cherry. Expected: LOOK: the two woods tell apart at once. (TODO `wood-recipes #7`)
+- [ ] **KT-46:** ([k_ui.qb](../tools/scratch_query/batches/r0101/k_ui.qb)) A cutting board of every wood: nine new ones with name, recipe and their own wood. Expected: nine names, nine crafting tabs, no missing blockstate; LOOK: the boards. (TODO `blocks/framed-and-decor #14`)
 
 ## 8. History
 

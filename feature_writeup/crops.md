@@ -1991,6 +1991,7 @@ Rows of scratch run r1229 ([README](../tools/scratch_query/batches/r1229/README.
 
 - [x] **CR-131:** ([w_biomes.qb](../tools/scratch_query/batches/r1229/w_biomes.qb)) Mint ponds in Forested Highlands and Huge Inky Caps in Dark Forest: at least 4 of 1681 chunks each. Expected: mint in 4 or more chunks (about 17 expected), inky cap blocks in 4 or more (20 to 34 expected). *2026-12-30 r1229: PASS, mint 16.7 and Huge Inky Cap 13.1 per 1000 chunks*
 - [x] **CR-132:** ([w_world.qb](../tools/scratch_query/batches/r1229/w_world.qb)) Wild crops in 12,700 generated chunks: every crop with enough tries stands somewhere, against the rates of plan_food_farming.md 4.22. Expected: no BAD line: each crop with 5 or more expected tries was found. *2026-12-30 r1229: PASS, 0 BAD; low: rice, morel, inky cap and the mushroom colonies (run notes)*
+- [ ] **CQ-CD-52:** ([k_food.qb](../tools/scratch_query/batches/r0101/k_food.qb)) Corn Husk Bundle turns with the face it is placed on. Expected: axis y, x and z; LOOK: the husks run along each axis. (TODO `farming/crops #50`)
 
 ## 8. History
 

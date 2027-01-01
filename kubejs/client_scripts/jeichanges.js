@@ -29,7 +29,7 @@ JEIEvents.hideItems(e => {
 // ============================================================
 // Book of Tips (tooltips #29): its book.json makes no book item of its own, so Creative Compat without the pack's pages
 // lists no empty book
-// Dragon egg: no creative tab in 1.19.2, so JEI leaves it out (jei-coverage #34; owner, 2026-11-22: list every obtainable item)
+// Dragon egg: no creative tab in 1.19.2, so JEI leaves it out (jei-coverage #34)
 // Blueberry pie slice: Delightful gives it a tab only next to the mod the pie comes from there (baking/baked-goods #14)
 JEIEvents.addItems(e => {
 	e.add(global.item.dragon_egg);

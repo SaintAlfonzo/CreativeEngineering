@@ -667,6 +667,7 @@ Rows of scratch run r1229 ([README](../tools/scratch_query/batches/r1229/README.
 - [x] **SWP-38:** ([o_old_after.qb](../tools/scratch_query/batches/r1229/o_old_after.qb)) Old world, after: azalea and driftwood shelves, displays, stands and traders are oak and still stocked; the old bread and its can are the merged ones. Expected: oak at every place with the same kind and color; counts 5, 3, 2, 7, 4, 1, 3 kept as shelf, yellow display, book trader, Bread with Jam, Canned Bread, juice, diamonds; eight traders with goods, no old id in the trader file; the can has 3 servings after the bite. *2026-12-30 scratch server PASSED (r1229).*
 - [x] **SWP-39:** ([o_old_before.qb](../tools/scratch_query/batches/r1229/o_old_before.qb)) Old world, before: the eight bread cans in a chest, one opened, one in an item frame. Expected: every old can stands with its count; the opened one has 2 servings. *2026-12-30 scratch server PASSED (r1229).*
 - [x] **SWP-40:** ([o_old_after.qb](../tools/scratch_query/batches/r1229/o_old_after.qb)) Old world, after: all eight bread cans are Canned Bread, the opened one keeps its servings. Expected: eight stacks of 1 to 8 Canned Bread, the opened can with 2 servings, Canned Bread in the frame. *2026-12-30 scratch server PASSED (r1229).*
+- [ ] **CQ-MG-71:** ([k_food.qb](../tools/scratch_query/batches/r0101/k_food.qb)) Gone from JEI: Loaded Hamburger, the Miner's Delight Takoyaki, Glow Ink Pasta and Moss, and the Dreams & Desires barks. Expected: the Loaded Burger, Oceanic Delight's Takoyaki, Hostile Delight's Glowing Ink Pasta and Oak Bark are found; the merged and removed ones are not, and the three Miner's items open no recipe page. (TODO `dish-merges #1`, `mod-integration #254`, `engineering/dreams-and-desires #9`)
 
 ## 5. Planned merges (scratchpad 2026-10-27)
 
@@ -717,7 +718,7 @@ the chef's hat (Wardrobe / Simple Hats hat removed) confirmed working in game 20
 
 - Pancakes: recolour the individual pancake items to the Supplementaries pancake shape (one color per pancake
   type, put on the Supplementaries pancake item). Rename Supplementaries' pancake to Stackable Pancake (BUILT
-  2026-10-30, `namechanges.js`, unreleased). Cooking pot:
+  2026-10-30, `namechanges.js`; named Pancake since 1.2.00). Cooking pot:
   3 batter + 2 sugar + 1 egg -> 4 stackable pancakes (check food values against the craft cost). Syrup can go on
   stackable pancakes. Related: Rustic pancake rework (`creativedelight/members #15`), pancake food type
   (`dishes/meals #12`).

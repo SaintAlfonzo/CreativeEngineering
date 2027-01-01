@@ -702,3 +702,4 @@ A node's `from` is a list of globs, turned into one pattern per node at load (`j
 Rows of scratch run r1231 ([run doc](testing/scratch_run_2026-12-31.md): boots and setup). Each line names its batch.
 
 - [ ] **JO-27:** ([k_client.qb](../tools/scratch_query/batches/r1231/k_client.qb)) The Milk fluid stands right after the Milk Bucket in JEI. Expected: the second entry of the food section is the fluid minecraft:milk, after the Milk Bucket.
+- [ ] **JO-28:** ([k_ui.qb](../tools/scratch_query/batches/r0101/k_ui.qb)) JEI lists enchanted books by enchantment, each from its lowest to its highest level. Expected: every enchantment stands in one run, its levels go up from the lowest to the highest without one missing; LOOK: the page. (TODO `jei-ordering #15`)

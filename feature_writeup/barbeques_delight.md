@@ -846,6 +846,7 @@ Drafted rows, linted and dry-run only; none has run. Boot groups, setup and rigs
 
 - [ ] **BBQ-55:** ([f_food.qb](todo/build_1_4_0/tests_draft/f_food.qb)) The Grill cooks raw beef and cod to Grilled food, burns what stays, refuses a potato. Action: four lit grills: beef, cod, beef, potato; two flipped by sneak with an empty hand after 52 ticks, taken off after 52 more; the third stays past 200 ticks. Expected: cooked beef and cooked cod, each with only the Grilled flavor; the unflipped beef is barbequesdelight:burnt_skewer; the potato never enters.
 - [ ] **BBQ-56:** ([f_client.qb](todo/build_1_4_0/tests_draft/f_client.qb)) JEI: Grilling pages list raw meat and fish; Burnt Food. Action: the Grilling tab from the uses of raw beef, its first two pages, a JEI search for the burnt item by new and old name. Expected: raw beef has a Grilling page; "burnt food" finds the item and "burnt skewer" does not; LOOK: the pages read well.
+- [ ] **CQ-BBQ-57:** ([k_food.qb](../tools/scratch_query/batches/r0101/k_food.qb)) Look: the seven barbeque flavors have their own overlay on seasoned food. Expected: each tooltip names its flavor; LOOK: seven overlays that differ from the plain skewer and from each other. (TODO `food/seasoning #20`)
 
 ## 9. History
 

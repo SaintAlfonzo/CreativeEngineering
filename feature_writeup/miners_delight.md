@@ -419,6 +419,7 @@ Drafted rows, linted and dry-run only; none has run. Boot groups, setup and rigs
 [draft READMEs](todo/build_1_4_0/tests_draft/README.md) of steps 1 to 6. Each line names its draft batch, which holds the setup.
 
 - [ ] **MND-61:** ([b_world.qb](todo/build_1_4_0/tests_draft/b_world.qb)) Wild cave carrots: lush moss holds about as many per open floor as other caves. Action: Chunky radius 400 around 1700 1500 and radius 250 around the nearest lush caves; `cave_floors.py carrots`, its two rates compared. Expected: carrots on lush moss and elsewhere; the lush rate is 0.4 to 3 times the other one (it was more than 4 times); on lush moss at most 2.5 % (5.2 % before, about 1.1 % expected: 6 tries a chunk in place of 60).
+- [ ] **CQ-MND-01:** ([k_ui.qb](../tools/scratch_query/batches/r0101/k_ui.qb)) Miner's Delight: names, the cure of the Nutritional Bar, effects, the redrawn art. Expected: text: names; the bar takes the poison away and gives Comfort, the cookie does not, the golden bar gives Regeneration and Speed; LOOK: the art. (TODO `largecontent/mod-additions #7`)
 
 ## 9. History
 

@@ -143,6 +143,7 @@ and make food eaten out of a lunchbox register as the food.
 Rows of scratch run r1229 ([README](../tools/scratch_query/batches/r1229/README.md): boots and setup). Each line names its batch.
 
 - [ ] **FDI-11:** ([k_client.qb](../tools/scratch_query/batches/r1229/k_client.qb)) Food Dictionary after eating a removed food: it counts and lists 2 of 3, the saved record keeps 3. Expected: the record says 3; LOOK: 2 foods tasted and no Kippers.
+- [ ] **CQ-FDI-13:** ([k_food.qb](../tools/scratch_query/batches/r0101/k_food.qb)) Food Dictionary: the Custom sort can be picked and is saved. Expected: eatenSort goes from NEWEST_UNLOCK to CUSTOM, which the button skips while the list is empty, and back to NEWEST_UNLOCK; LOOK: the page with the custom icon. (TODO `food-tuning #15`)
 
 ## History
 

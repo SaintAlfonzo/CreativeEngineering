@@ -430,6 +430,8 @@ Player updates (`releases #5`), on a throwaway instance or a copy, never by edit
 - [ ] **CQ-PLU-09 settings, fresh install:** answers file gone and jump back on Space; join, "Restore the saved settings",
   "Later" -> the restore question, then "Restart the game".
 - [ ] **CQ-PLU-10 settings, third start:** jump is on J in `options.txt`; no settings question within 10 s.
+- [ ] **PLU-11:** ([s_ui.qb](../tools/scratch_query/batches/r0101/s_ui.qb)) Signed updates: the offline test signs, refuses, backs up, pushes to a local repository and builds the site. Expected: the script ends with its number of passed checks, 60 or more, and no FAIL. (TODO `releases #11`)
+- [ ] **PLU-12:** ([s_ui.qb](../tools/scratch_query/batches/r0101/s_ui.qb)) Starter zip: the six files of a MultiMC pack, the same bytes at every build, no launch command. Expected: reproducible, only the six files, license notice, no launch commands. (TODO `releases #10`)
 
 ## 8. History
 

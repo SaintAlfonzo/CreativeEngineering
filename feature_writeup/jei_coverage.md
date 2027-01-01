@@ -778,6 +778,9 @@ Rows of scratch run r1229 ([README](../tools/scratch_query/batches/r1229/README.
 
 - [x] **JC-36:** ([p_pair.qb](../tools/scratch_query/batches/r1229/p_pair.qb)) The Creative Generator is in JEI in creative and for operators, not in survival. Expected: listed, listed, not listed. *2026-12-30 scratch server PASSED (r1229).*
 - [ ] **JC-37:** ([k_client.qb](../tools/scratch_query/batches/r1229/k_client.qb)) JEI: Salt Dust melting rows, Salt Lick note, Shrimp Fried Rice, Bread with Jam, no Mulberry Bread, the huge mushroom blocks. Expected: the old Mulberry Bread is not listed; LOOK: as the look lines say.
+- [ ] **JC-41:** ([k_ui.qb](../tools/scratch_query/batches/r0101/k_ui.qb)) The dragon egg is in the JEI list. Expected: the search finds minecraft:dragon_egg, its tooltip reads Dragon Egg; the made-up name finds nothing. (TODO `jei-coverage #34`)
+- [ ] **JC-39:** ([k_ui.qb](../tools/scratch_query/batches/r0101/k_ui.qb)) Kettle: a click on the fluid bar, or the recipe key over it, opens the recipe of that drink. Expected: both ways open the same recipe tabs as the item; beside the bar nothing opens. (TODO `jei/jei-coverage #31`)
+- [ ] **JC-40:** ([k_ui.qb](../tools/scratch_query/batches/r0101/k_ui.qb)) No brewing recipe of Dioxide in JEI. Expected: Swiftness has recipes, Dioxide none. (TODO `jei/jei-coverage #32`)
 
 ## 8. History
 

@@ -236,6 +236,8 @@ recipes)` with N > 0.
 - [x] **PB-24 Dispenser owner:** place a new dispenser, load a Harming potion bucket (II), power it with a pig in front
   (not undead: Harming heals them): the pig dies and drops XP, and `/scoreboard objectives add k minecraft.killed:minecraft.pig`
   then a second kill shows 1 for you. An old dispenser, or the placer logged out: no XP, no credit. *2026-12-04 scratch server PASSED (r1204, SQ-W4G-05).*
+- [ ] **PB-25:** ([k_ui.qb](../tools/scratch_query/batches/r0101/k_ui.qb)) Potion buckets: the liquid in the color of its potion, in the list and in the hand. Expected: three names; LOOK: layers. (TODO `texture-tooling #15`)
+- [ ] **PB-26:** ([s_ui.qb](../tools/scratch_query/batches/r0101/s_ui.qb)) Potion bucket layers: each body is the KubeJS bucket, each liquid the KubeJS fluid in the colors of the Create potion. Expected: three bodies and three liquids equal pixel by pixel; the recolored liquid differs from the plain one. (TODO `texture-tooling #15`)
 
 ## 8. History
 
