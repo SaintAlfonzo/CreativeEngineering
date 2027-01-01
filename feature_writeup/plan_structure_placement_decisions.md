@@ -6,7 +6,7 @@
 Answer by id in chat or after `Answer:`; "rec" takes the recommended option. An answered item becomes a ruling in the
 plan and leaves this file. When it is empty it stays, with a note saying so, for reuse by testing and fixes.
 
-Pinned (owner, 2026-12-31), until their family is tuned: D5, D14, D16, D21 to D24. New: D29.
+Pinned (owner, 2026-12-31), until their family is tuned: D5, D14, D16, D21 to D24. Nothing new is open.
 
 **STP-D5. Village sizes for the dots.** The map knows where a village starts, not how many houses it gets; the game builds that from random pieces.
 
@@ -58,13 +58,5 @@ Answer:
 
 - a) (rec) Wilderness, ships and sea, ruins, houses and camps, sky, pillagers, dungeons, then settled regions, settlements, way signs. You approve each one on the six seeds before the next.
 - b) All families at once, then corrections.
-
-Answer:
-
-**STP-D29. Wreck mix and amount.** Seed 35 has 3,626 pieces of debris, 677 partial and 203 mostly full wrecks (80, 15 and 5 %): [map](seed_preview/ships_35_wrecks.png), [close up](seed_preview/ships_35_wrecks_close.png).
-
-- a) (rec) Half of the debris, the wrecks as drawn: about 67, 25 and 8 %.
-- b) As drawn.
-- c) Your own numbers for debris, partial and mostly full.
 
 Answer:

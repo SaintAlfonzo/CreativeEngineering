@@ -100,6 +100,12 @@ Open decisions: [plan_structure_placement_decisions.md](plan_structure_placement
 | STP-86 | "make raft squares normal sized, drop ocean monuments from the vis, split wrecks vs inhabitedin the vis, only use seed 35" | Look of the sea maps: one map each for inhabited ships, wrecks and driftwood | 2027-01-01 | chat 2027-01-01 |
 | STP-87 | "draw a pink outline of the coral reefs and a red shading on the edge of cliff coasts on the wrecks map" | Same; render the three sizes as debris, partial and mostly full; sunk round, frozen a pentagon, beached a square on the land it lies on | 2027-01-01 | chat 2027-01-01 |
 | STP-88 | "wreck mix will be further tuned after visials" | STP-D29 waits for the maps | 2027-01-01 | chat 2027-01-01 |
+| STP-89 | "driftwood looks good" | Driftwood of section 5.6 stays as drawn | 2027-01-01 | chat 2027-01-01 |
+| STP-90 | "increase raft rate by 1.5x, add a minimum distance from the coast, and soften their shallow ocean prefference" | Section 5.6, inhabited ships; rafts have a rule of their own | 2027-01-01 | chat 2027-01-01 |
+| STP-91 | "villager ships need metastructures and should spawn in higher frequencies toward east-west 0, and should reattempt placement into shallow ocean once after placed in a deep oecan" | Section 5.6: merchant convoy and floating market are new; more near x = 0 | 2027-01-01 | chat 2027-01-01 |
+| STP-92 | "pillager boats should incrase their minumum distance from shores, spawn more frequently at large north-south distances, attempt to re-place in a deep ocean once after placement in a shallow ocean" | Section 5.6: 500 blocks, more toward the north and south border | 2027-01-01 | chat 2027-01-01 |
+| STP-93 | "pillager ships at coast villages should prefer pillager metastructures and get a good deal of them on the map" | Section 5.6: three in four are fleets, about a third of all fleets on the map | 2027-01-01 | chat 2027-01-01 |
+| STP-94 | "more debris should end up on beaches and coasts but wrecks are otherwise ready for an in game look" | Section 5.6; answers STP-D29: the mix stays as drawn, debris at the coast up | 2027-01-01 | chat 2027-01-01 |
 
 ## 1. The trial
 
@@ -448,29 +454,35 @@ One list mixes them all today.
 
 No new building or texture is needed for the first three rows. Frozen wrecks can use the same parts; the height of the ice is probably not known when a structure is placed, so they likely need code (not checked).
 
-**Trial, second round** on the approved sea depth (CNT-141), seed 35: [inhabited ships](seed_preview/ships_35_inhabited.png), [wrecks](seed_preview/ships_35_wrecks.png), [wrecks from close up](seed_preview/ships_35_wrecks_close.png),
+**Trial, third round** on the approved sea depth (CNT-141), seed 35: [inhabited ships](seed_preview/ships_35_inhabited.png), [wrecks](seed_preview/ships_35_wrecks.png), [wrecks from close up](seed_preview/ships_35_wrecks_close.png),
 [driftwood](seed_preview/ships_35_driftwood.png), [counts](seed_preview/ships_35.csv). Where no ruling names a number it is an agent default, unconfirmed; all of them stand at the top of `structures_src/ocean_ships.py`.
 
-**Inhabited ships** (STP-73 to STP-75, STP-85)
+**Inhabited ships** (STP-73 to STP-75, STP-85, STP-90 to STP-93)
 
-| Rule | Value | Seed 35 |
+| | Where | Seed 35 |
 |---|---|---:|
-| Pillager ships | Chance per slot 4 % at the shore, rising evenly to 37 % at 2,000 blocks; 35 % of those the pack groups today become a fleet | 90 starts, 25 of them fleets |
-| Villager ships and rafts | 40 % at the shore, falling to 3 % at 1,200 blocks; 30 % of the rafts become a convoy | 149 starts, 21 of them convoys |
+| Pillager ships | 500 blocks or more from a shore; ten times as likely at 2,000 blocks as at a shore, 4.7 times at the north and south border as in the middle. A start in shallow water gets a second try in deep water | 90 starts, 35 of them fleets |
+| Villager ships | Near the shore, falling off to 1,200 blocks; 4.7 times as likely at x = 0 as at the east and west border. A start in deep water gets a second try in shallow water | 88 starts, 35 of them groups |
+| Villager rafts | 150 blocks or more from a shore, slowly rarer up to 3,000 blocks | 107 starts, 32 of them convoys |
+| Pillagers off a coastal village | One in five villages, 240 to 420 blocks off the shore, three in four a fleet | 27 of 121 villages, 19 fleets |
 | Pillager boats in wilderness rivers | Up to 10, at least 1,500 blocks apart, river at sea level, not on a lake | 10 |
-| Pillager boats off villages | 15 % of the coastal villages, 160 to 320 blocks off the shore | 17 of 119 |
+
+- **Second try:** once, up to 320 blocks away along each axis. Where that misses too, the ship stays where it was. 94 % of the pillager ships end up in deep water, 81 % of the villager ships in shallow water.
+- 58 % of the pillager ships lie in the northern and southern sixth of the world, which hold 36 % of the sea. 51 % of the villager ships lie in the middle third from east to west, with 27 % of the sea.
+- **New groups for villagers** (agent proposal, unconfirmed): merchant convoy, 2 or 3 villager ships with up to 2 rafts (two in five starts); floating market, the Towns & Towers ship village with 1 or 2 ships and 2 to 4 rafts.
+- The ship village may only stand in deep ocean biomes today. Villager ships now keep to shallow water, so seed 35 gets just 2 of them.
 
 **Wrecks** (STP-71, STP-72, STP-83, STP-84)
 
 | | Shallow sea | Deep sea | On land |
 |---|---|---|---|
-| Debris | 14 per km² at the shore, thinning out to a quarter of that | Blanket of 3.5 per km², uneven (0.15 to 2.3 times that) | 131 |
+| Debris | 22 per km² at the shore, thinning out to 3.5 | Blanket of 3.5 per km², uneven (0.15 to 2.3 times that) | 451 |
 | Partial | Most at about 280 blocks from the shore | Anywhere | 33 |
 | Mostly full | Most at about 560 blocks | Anywhere | 7 |
 
-- Near the border debris is as thick as at the shore up to 600 blocks from it, and back to normal at 1,400.
-- Partial and mostly full wrecks at sea: 67 % in shallow water. Middle distance from the shore there: debris 184 blocks, partial 240, mostly full 382.
-- All pieces: 3,626 debris, 677 partial, 203 mostly full (80, 15 and 5 %): STP-D29.
+- Near the border debris lies 14 per km² thick up to 600 blocks from it, and back to normal at 1,400.
+- Partial and mostly full wrecks at sea: 67 % in shallow water. Middle distance from the shore there: debris 161 blocks, partial 240, mostly full 382.
+- All pieces: 4,299 debris, 724 partial, 203 mostly full (82, 14 and 4 %), STP-94.
 - Three in ten wrecks have 1 to 4 pieces of debris around them. In the frozen sea 45 % of the pieces in shallow and 20 % in deep water are frozen in.
 
 **Graveyards** (STP-76, STP-79, STP-82): 16 to 28 pieces spread over up to 550 blocks around a point 150 to 450 blocks off the shore.
@@ -523,3 +535,4 @@ Seed choice (`performance-and-server #68`) can use `stats` from step 1 on: kinds
 - 2026-12-31: all sea structures counted on twelve worlds; STP-71 to STP-78 taken in, ships on trial (section 5.6). Rows: `structure-rates-and-groups #18` to `#20`. No setting of the pack was changed.
 - 2027-01-01: STP-79, STP-80: graveyards on unique islands, sea maps with new colors and symbols, wrecks and meta structures on the ship trial (section 5.6). Open: STP-D27 to STP-D31.
 - 2027-01-01: STP-81 to STP-88: second round of the ship trial on seed 35, three maps (section 5.6). Open: STP-D29.
+- 2027-01-01: STP-89 to STP-94: third round on seed 35; driftwood and wrecks settled on the map, ships with groups for villagers (section 5.6).
