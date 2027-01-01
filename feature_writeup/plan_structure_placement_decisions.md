@@ -6,7 +6,7 @@
 Answer by id in chat or after `Answer:`; "rec" takes the recommended option. An answered item becomes a ruling in the
 plan and leaves this file. When it is empty it stays, with a note saying so, for reuse by testing and fixes.
 
-Pinned (owner, 2026-12-31), until their family is tuned: D5, D14, D16, D21 to D24. Nothing new is open.
+Pinned (owner, 2026-12-31), until their family is tuned: D5, D14, D16, D21 to D24. New: D32.
 
 **STP-D5. Village sizes for the dots.** The map knows where a village starts, not how many houses it gets; the game builds that from random pieces.
 
@@ -58,5 +58,12 @@ Answer:
 
 - a) (rec) Wilderness, ships and sea, ruins, houses and camps, sky, pillagers, dungeons, then settled regions, settlements, way signs. You approve each one on the six seeds before the next.
 - b) All families at once, then corrections.
+
+Answer:
+
+**STP-D32. Wrecks off acacia and mangrove coasts.** Wrecks exist in oak, spruce, birch, jungle and dark oak; about 19 % of the sea on seed 35 is nearest to an [acacia or mangrove coast](seed_preview/ships_35_wood.png). STP-123 names the trading ship, the ship village and the rafts for wood swaps, not the wrecks.
+
+- a) (rec) Swap the wood while the game places the wreck, as for the ships; no mod file is copied.
+- b) The nearest wood that exists: oak wrecks off acacia coasts, jungle wrecks off mangrove coasts.
 
 Answer:
