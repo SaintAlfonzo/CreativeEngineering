@@ -8,8 +8,9 @@
 // Pack scripts that name a literal gold item are edited where they are (components, redstone, process); script-added
 // recipes are not reached by the swap below, so their gold-only cases (gilded blackstone, gold bars, crushed and dust
 // gold blocks) keep the literal block on purpose (audit: plan_bugfix_r1118.md section 4, B8).
-// Stonecutting a gold block into a gold shape (Create Deco gold sheet metal, Design Decor gold boiler and cylinder)
-// makes gold itself, so those outputs are gold-only too.
+// Stonecutting a gold block into a gold shape (Create Deco gold sheet metal) makes gold itself, so that output is
+// gold-only too. So is the gold train hull: rose gold ingots in the same ring make the rose gold hull, and the gold
+// boilers are cut from the gold hull only (train_hulls.js).
 ServerEvents.recipes(e => {
 	var i = global.item
 	var R = global.NCH.forPack('creativeengineering')
@@ -17,7 +18,7 @@ ServerEvents.recipes(e => {
 	var goldOnly = []
 	var forms = ['ore', 'ds_ore', 'raw', 'raw_block', 'crushed', 'crushed_block', 'dust', 'dust_block', 'nugget', 'ingot',
 		'block', 'plate', 'plate_block', 'rod', 'wire', 'wire_coil', 'coil_block']
-	var keys = ['gold_bars', 'ornate_gold_bars', 'gold_sheet_metal', 'gold_boiler', 'gold_boiler_large']
+	var keys = ['gold_bars', 'ornate_gold_bars', 'gold_sheet_metal', 'gold_hull']
 	forms.forEach(f => { keys.push(f + '_gold'); keys.push(f + '_rose_gold') })
 	keys.forEach(key => {
 		var id = i[key]

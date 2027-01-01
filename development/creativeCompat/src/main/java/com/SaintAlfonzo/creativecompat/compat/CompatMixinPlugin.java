@@ -62,6 +62,11 @@ public class CompatMixinPlugin extends GatedMixinPlugin {
 			Map.entry("BotanyPotDimensionMixin", List.of("botanypots")),
 			Map.entry("FramedFlowerPotUnframedMixin", List.of("framedblocks")),
 			Map.entry("SiltPotSoilMixin", List.of("twigs")),
+			// train hulls and boilers: hitboxes as wide as the model (compat/HullShapes, decor-and-framed-blocks #8)
+			Map.entry("TrainHullShapeMixin", List.of("createdeco")),
+			Map.entry("DecorBoilerShapeMixin", List.of("design_decor")),
+			Map.entry("LargeBoilerStructureShapeMixin", List.of("design_decor")),
+			Map.entry("WideBlockEdgeCollisionMixin", List.of("createdeco", "design_decor")),
 			// Shocked: wire push, full Faraday set (Common effect/Shocked; plan_shocked_electrified.md)
 			Map.entry("IeWirePushMixin", List.of("immersiveengineering")),
 			Map.entry("IeWireBurnMixin", List.of("immersiveengineering")),
