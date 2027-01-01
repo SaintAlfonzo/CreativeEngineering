@@ -23,7 +23,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent)); import world_map as W
 STYLE = W.SEED / 'topo_style.json'
 VANILLA = (150, 60, 170)
 HIGH_LAKE, TUNNEL, OPEN, FLOW, ABOVE, FALL, CLIMB = (30, 84, 180), (126, 40, 140), (214, 60, 130), (20, 70, 170), (0, 140, 130), (240, 120, 20), (250, 180, 0)
-POOL, STREAM = (46, 158, 84), (14, 116, 52)
+POOL, STREAM, SPRING = (46, 158, 84), (14, 116, 52), (150, 196, 30)
 
 def look(name, extra):
 	S = json.loads(STYLE.read_text()); o = S[name]; o = {**look(o['from'], ()), **o} if 'from' in o else dict(o)
@@ -156,8 +156,8 @@ def panel(w, water, o, box, step, mark, made=None):
 			return W.drawn(f, fn)
 		tunnels = []; px = lambda p: np.array([(z, x) for x, z in f.at(p)])
 		for p, down, _, _ in R_: e = np.flatnonzero(np.diff(np.r_[0, down.astype(int), 0])); tunnels += [px(p[max(a - 1, 0):b + 1]) for a, b in zip(e[::2], e[1::2])]
-		soft = {k: np.clip((f.fit(W.blur(v), step, w.fine[2], w.fine[3]) - .5) * (4 if k in ('blue', 'dark') else 3) + .5, 0, 1) for k, v in wet_.items()}; lake = np.maximum(np.maximum(soft['blue'], soft['dark']), soft['pool']); soft['river'] *= (1 - lake) * land; soft['pink'] *= (1 - lake) * land * (1 - soft['river']); soft['teal'] *= (1 - lake) * land * (1 - soft['river']); parts = []
-		for k, col in (('river', W.RIVER), ('pink', OPEN), ('teal', ABOVE), ('blue', W.LAKE), ('dark', HIGH_LAKE), ('pool', POOL)): m = soft[k]; parts += [(W.line_of(m, .5, 2.2 * u) * (m > .02) * .6 * land, W.CASE), (m, col)]
+		soft = {k: np.clip((f.fit(W.blur(v), step, w.fine[2], w.fine[3]) - .5) * (4 if k in ('blue', 'dark') else 3) + .5, 0, 1) for k, v in wet_.items()}; lake = np.maximum(np.maximum(soft['blue'], soft['dark']), np.maximum(soft['pool'], soft['spring'])); soft['river'] *= (1 - lake) * land; soft['pink'] *= (1 - lake) * land * (1 - soft['river']); soft['teal'] *= (1 - lake) * land * (1 - soft['river']); parts = []
+		for k, col in (('river', W.RIVER), ('pink', OPEN), ('teal', ABOVE), ('blue', W.LAKE), ('dark', HIGH_LAKE), ('pool', POOL), ('spring', SPRING)): m = soft[k]; parts += [(W.line_of(m, .5, 2.2 * u) * (m > .02) * .6 * land, W.CASE), (m, col)]
 		parts += [(a * lake * .55, (16, 40, 96)) for a in lines(y, land, {**o, 'crowd': False, 'contour_width': .9, 'index_strength': 0}, u, f.bpp)[:1]]      # the bed of the lakes
 		c = over(c, W.ink(parts, f)); dry = (1 - lake) * (1 - soft['river']) * (1 - soft['pink']) * land; body, edge_, marks = falling(f, u, brooks, 3.2 if f.bpp < 3 else 2.8); body_, edge2, marks2 = falling(f, u, flow); c = over(c, W.ink([(body * .9 * dry, (252, 252, 250)), (edge_ * dry, STREAM), (marks * dry, STREAM), (body_ * .9 * dry, (252, 252, 250)), (edge2 * dry, FLOW), (marks2 * dry, FLOW)], f))
 		c = over(c, W.mountains(w)); parts = []; parts += [(dots(1.2 * u) * .7, W.CASE), (dots(0), W.POND)]
@@ -190,7 +190,7 @@ def lake_world(no, box, px, step, roll):           # the world with the lakes of
 		if not f.exists(): subprocess.run([sys.executable, str(src), *map(str, arg)], check=True, cwd=W.ROOT)
 	old = W.layers; W.layers = lambda *_: a; w = W.World(no, W.Frame(box, px), None); W.layers = old; w.made = a; w.fine = (np.load(g)['height'].astype(np.float32), step, b[0], b[1]); return w
 
-KIND = (0, 'lake', 'river', 'high lake', 'flowing river', 'pond', 'stream')
+KIND = (0, 'lake', 'river', 'high lake', 'flowing river', 'pond', 'stream', 'source')
 def trials(no, box, px, step, per, rolls, static=False):      # several rolls at the same time
 	with Pool(min(3, len(rolls))) as p: return dict(zip(rolls, p.starmap(trial, [(no, box, px, step, per, r, static) for r in rolls])))
 
@@ -200,11 +200,15 @@ def trial(no, box, px, step, per, roll, static=False):      # one roll: its worl
 def other(no, x, z, q, roll):                    # one panel of one seed
 	h = q.size / 2; box = (x - h, z - h, x + h, z + h); w, made = trial(no, box, q.size / q.px, q.step, q.per, roll, q.static) if q.water == ['trial'] else (W.World(no, W.Frame(box, q.size / q.px), q.step), None); return f'Seed {no}', panel(w, q.water[0], look(q.look[0], q.set), box, q.step, None, made), box
 
+def few(im):                                     # 256 colors for a small file; the 24 most common ones stay exactly as they are
+	c = np.asarray(im).reshape(-1, 3).astype(np.uint32); n = np.bincount(c[:, 0] << 16 | c[:, 1] << 8 | c[:, 2], minlength=1 << 24); top = np.argsort(n)[::-1][:24]; keep = [int(v) >> s & 255 for v in top for s in (16, 8, 0)]
+	p = Image.new('P', (1, 1)); p.putpalette(keep + im.quantize(232, method=1, dither=0).getpalette()[:696]); return im.quantize(palette=p, dither=0)
+
 def legend(water, o, static=False, bpp=1):
 	L = [(f'Height every {o["contour"]} blocks, ' + ('local peaks dark' if o.get('crowd') else f'dark every {o["index"]}'), W.rgb(o['contour_color']), 1), ('Sea level lake' if 'trial' in water else 'Lake', W.LAKE, 0)]
 	if o['cliff_strength']: L.append(('Cliff', W.rgb(o['cliff_color']), 2))
 	if o['tint'] == 'steep': L += [(t, W.rgb(o['steep'][k][1]), 0) for t, k in (('Flat', 0), ('1 up in 5', 2), ('2 in 5', 3), ('7 in 10', 4), ('Steeper than 1 in 1', 5))]
-	if 'trial' in water: L += [('Sea level river in its valley', W.RIVER, 0), ('River under ground', TUNNEL, 3), ('Underground river without a roof', OPEN, 0), ('Lake above sea level, height of its water', HIGH_LAKE, 0), (f'River flowing down, a mark every {drop(bpp)} blocks of fall'.replace('every 1 blocks', 'every block'), FLOW, 5), ('Pond' + (', height of its water' if bpp < 3 else ''), POOL, 0), ('Stream flowing down, same marks', STREAM, 6)] + [('Tunnel down at 45 degrees', CLIMB, 0), ('Rivers above sea level, still and flowing', ABOVE, 0), ('Waterfall', FALL, 0), ('High pond', W.POND, 0)][:0 if static else None]
+	if 'trial' in water: L += [('Sea level river in its valley', W.RIVER, 0), ('River under ground', TUNNEL, 3), ('Underground river without a roof', OPEN, 0), ('Lake above sea level, height of its water', HIGH_LAKE, 0), (f'River flowing down, a mark every {drop(bpp)} blocks of fall'.replace('every 1 blocks', 'every block'), FLOW, 5), ('Pond' + (', height of its water' if bpp < 3 else ''), POOL, 0), ('Source pond', SPRING, 0), ('Stream flowing down, same marks', STREAM, 6)] + [('Tunnel down at 45 degrees', CLIMB, 0), ('Rivers above sea level, still and flowing', ABOVE, 0), ('Waterfall', FALL, 0), ('High pond', W.POND, 0)][:0 if static else None]
 	elif set(water) - {'none'}: L.append(('River, dashed underground', W.RIVER, 3))
 	if 'routes' in water: L.append(('Pond at the end of a river', W.POND, 0))
 	if 'noise' in water: L += [("Line of plain Minecraft's noise", VANILLA, 4)]
@@ -246,5 +250,5 @@ def main():
 		for v in range(math.ceil(box[0] / e) * e, int(box[2]) + 1, e): p = x + (v - box[0]) / f.bpp; s = f'{v:,}'; n = T(14).getlength(s); d.line((p, top + f.h, p, top + f.h + 6 * u), fill=W.INK2); d.text((min(max(p - n / 2, x), x + f.w - n), top + f.h + 9 * u), s, font=T(14), fill=W.INK2)
 		if i == 0 or q.also:
 			for v in range(math.ceil(box[1] / e) * e, int(box[3]) + 1, e): p = top + (v - box[1]) / f.bpp; s = f'{v:,}'; n = T(14).getlength(s); k = Image.new('RGB', (int(n) + 2, round(20 * u)), (252, 252, 250)); ImageDraw.Draw(k).text((0, 0), s, font=T(14), fill=W.INK2); k = k.rotate(90, expand=True); d.line((x - 6 * u, p, x, p), fill=W.INK2); out.paste(k, (round(x - 30 * u), round(min(max(p - k.height / 2, top), top + f.h - k.height))))
-	p = Path(q.out) if q.out else W.CACHE / 'topo.png'; (out.quantize(256, method=1, dither=0) if look(q.look[0], q.set).get('crowd') else out.point(lambda v: v & 252 if v < 252 else v)).save(p, compress_level=9); print(p, out.size, f'{p.stat().st_size / 1e6:.1f} MB')
+	p = Path(q.out) if q.out else W.CACHE / 'topo.png'; (few(out) if look(q.look[0], q.set).get('crowd') else out.point(lambda v: v & 252 if v < 252 else v)).save(p, compress_level=9); print(p, out.size, f'{p.stat().st_size / 1e6:.1f} MB')
 if __name__ == '__main__': main()
