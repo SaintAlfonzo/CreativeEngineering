@@ -1,0 +1,16 @@
+generator,file,what would change,effect in game,recommended
+stack_size_rules,kubejs/generation_scripts/stacks/stack_sizes.json,Fermented Spider Eye added (edible since 1.4.0),it stacks by the food rule instead of 64,take over
+food_diversity,development/creativeDelight/src/main/resources/solraspberrypie/diversity/creativedelight.json,Fermented Spider Eye gets 1.0909 like the Spider Eye,diversity value in the diet,take over (Creative Delight rebuild)
+sol_drink_blacklist,defaultconfigs/solapplepie-server.toml and the copy in configs_edited,Dragon Brew added,it no longer counts as a food for the diet like the other alcohols,take over
+rabbit_trap_catches,development/creativeDelight/src/main/resources/data/farmingforblockheads/rabbit_trap/biomes.json,chicken in Terralith Skylands; duck in Mountain Steppe,two more catches,take over (Creative Delight rebuild)
+nether_swaps,kubejs/generation_scripts/worldgen/nether_block_swaps.json,one netherrack block of the rustic pillager outpost becomes magma,new chunks only,take over
+name_audit,kubejs/generation_scripts/names/name_fixes.json,fixes for names that are right at the source now leave the list; two Incomplete Sandwich names and one Placed Cherry Pie change place,names of a few hidden or unfinished items,take over and look at the three names
+display_delight_names,kubejs/assets/displaydelight/lang/en_us.json,placed dishes named by the old item names (Placed Chicken Soup for Placed Chicken Stew),about 19 placed dishes get names that no longer match their item,do not take over; the generator does not know the renamed soups
+loot_config,kubejs/data/creativeloot/kubejs/loot/loot_config.json and loot_index.json,Carrot Crate and Rice Bag of the corn maze join the list; Rare Ice's chest leaves it,none until a number is edited,take over
+soil_compat,kubejs/data/minecraft/worldgen/configured_feature/patch_melon.json,mud leaves the blocks melons grow on,melons no longer generate on mud,do not take over; mud was added by hand on 2026-12-27
+soup_soft_fluids,development/creativeDelight/src/main/resources/data/creativedelight/moonlight/soft_fluids,11 soups turn gray,wrong colors in jars,do not take over; the generator no longer finds the textures of the merged mods
+item_physics_audit,kubejs/generation_scripts/physics/item_physics_families.json,Floral Planter listed as fireproof,none,take over
+jei_world,kubejs/assets/creativecommon/jei_world/soaping/generated.json,the same entries in another order,none,leave
+effect_descriptions,kubejs/assets/creativeengineering/lang/en_us.json,order of two lines,none,leave
+mortar_catalog,kubejs/data/creativedelight/kubejs/*/mortar_catalog.js,one header line sits two lines lower,none,leave
+texture_audit,feature_writeup/unused_textures/all_unused.tsv,920 more unused textures listed,none (report),leave; not checked

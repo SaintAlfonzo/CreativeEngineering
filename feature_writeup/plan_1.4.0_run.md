@@ -57,7 +57,7 @@ rows (`releases #9`, `#12`, `interface #43`, `electrified-blocks #6`, publishing
 | 4 Server runs | Run and write groups, cheapest first | runner | done 2027-01-01 04:21: 13 rows, all PASS (B1 to B3) |
 | 5 Client runs | Same; client and pair runs | runner | done 2027-01-01 06:03: 72 tests in 7 boots, 35 PASS, 37 pass their checks and wait for a look |
 | 6 Fix and rerun | Product and test faults fixed, rerun until no FAIL is left | `general-purpose`, runner | done 2027-01-01 06:03: no FAIL left, 6 product faults fixed ([scratch_run_2027-01-01.md](testing/scratch_run_2027-01-01.md) section 3) |
-| 7 Close | Verdicts on the rows, writeups, test lists, changelog bullet, `user_checks.md`, one picture list of looks, `check_all.py` and `--docs` | `doc-pass`, runner | running: rows, test lists and picture list written; dumps (`pack/release #5`) started 06:04 |
+| 7 Close | Verdicts on the rows, writeups, test lists, changelog bullet, `user_checks.md`, one picture list of looks, `check_all.py` and `--docs` | `doc-pass`, runner | done 2027-01-01: rows, test lists, picture list, dumps, reports; full checks pass |
 
 ## Snapshot of the testing rows
 
@@ -122,3 +122,6 @@ installs that testing needs, without asking. Never run on my saves.
   recipe keys over the Kettle's bar (and the hull corners in step 4). Creative Compat (45c19fed6) and Creative Delight (866f79529) installed again.
 - 2027-01-01 06:10: client step done. Two Dioxide brews left in JEI were the last product fault (190fbf023). Ten rows are Complete; the other passed rows
   still have a look or a play test open. Looks: `testing/user_checks.md`, "1.4.0 run r0101".
+- 2027-01-01 06:30: dumps from a normal world, 28 of 28, installed; 20 reports refreshed from them. Eight lists the game reads could be taken over, RN-D11.
+- 2027-01-01 07:05: all 147 checks pass (three failed first, all from the new dumps: the Food Dictionary order, the report of a removed mod, and two
+  structure counts that lacked the 12 wrecks of another session). RUNNER.md released. Left for the owner: RN-D1 to RN-D11 and the looks.

@@ -21,6 +21,9 @@ Used 2026-10-02 for the 1.0.4 mods (record of the run: feature_writeup/plans_arc
   (memory `item-dict-mechanics`); new crops into crops.md ([crops-harvest-writeup](crops-harvest-writeup.md)); update each writeup's status + history.
 - /dumpfood can run on a scratch server when the client is closed (memory `scratch-server-verify`); the same boot proves the
   edited scripts load (`[food types]`, `[compost]`, `[loot-tuning]` log lines).
+- `tools/dump_client.sh RUN --install` boots the flat capture world unless told otherwise. For dumps that stay installed copy a normal test world:
+  `--world dump_normal --world-src "$PWD/perf/runs/r1218c/world_b"`. On a flat world `dumpclimatecaves` fails, and the spawn, structure and rabbit
+  trap reports lose their dimensions. `--world NAME` without `--world-src` deletes the capture game's world of that name and makes a flat one.
 - Gotcha: `pgrep -f <pattern>` in a wait loop matches its own bash command line; use `pgrep -x java`.
 
 **Why:** the user asked to keep every tuning function and writeup current with the latest mods after dumps.

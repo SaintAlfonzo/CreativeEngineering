@@ -73,4 +73,10 @@ Looks with their pictures: [user_checks.md](user_checks.md), "1.4.0 run r0101".
 - 2027-01-01 05:35 to 05:44: boot P1, client on its own server. LTP-77 and DY-43 PASS, CMP-130 is a look.
 - 2027-01-01 05:53 to 05:57: boot K4. JC-40 PASS; JO-28, CQ-FDI-13 and CQ-MJ-30 pass their checks, looks open.
 - 2027-01-01 05:57 to 06:03: boot D2. CQ-PNE-11 PASS, CMP-98 passes its checks, look open. No client row fails any more.
-- 2027-01-01 06:04: dump client started (`perf/runs/r0101dump`).
+- 2027-01-01 06:04 to 06:30: dumps. The first two boots ran on a flat world (27 of 28; `--world r1225end` without `--world-src` replaced that
+  throwaway world by a flat one, its dumps are kept in `perf/runs/r1225end`). The third, on a copy of `perf/runs/r1218c/world_b`: 28 of 28, 766
+  files, installed in `kubejs/exported` and as baseline `pack-2027-01-01` (`perf/runs/r0101dump3`).
+- 2027-01-01 06:31 to 06:48: all 71 generators on these dumps, each alone in a throwaway checkout: none crashes. 20 reports refreshed; the lists the
+  game reads are unchanged, their differences are in [generator_lists.csv](../audits/2027-01-01/generator_lists.csv) (RN-D11).
+- 2027-01-01 06:50 to 07:05: `check_all.py --full`: 147 run, 3 failures, fixed (Food Dictionary order rewritten, report of Rare Ice gone, expected
+  counts of the structure catalog raised by the 12 wreck structures); rerun of the three passes. Run closed.
