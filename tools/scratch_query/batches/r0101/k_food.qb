@@ -1,0 +1,1253 @@
+# SPDX-License-Identifier: GPL-3.0-only
+# Run r0101 (plan_1.4.0_run.md, group write, 2027-01-01): client rows of the food and recipe half. One shared launch, full pack, void capture world
+# (platforms at y 119, x 111000 to 111400). Tooltip lines, JEI searches and JEI tabs are text checks; no driver verb reads the slots of a JEI recipe
+# page, so the slots come from `/cdevtest rdetail` in the same client. CQ-CN-13 ends with a /reload, so it comes last. No row has run.
+
+@@section 1
+@@title 1.4.0 run: dishes, ingredients and hidden items in JEI and tooltips
+@@family client/jei/food
+@@feature food_families item_merges
+@@phase client
+@@date 2027-01-01
+@@reviewed 2027-01-01
+@@jars creativedelight creativecommon creativecompat creativedevtools
+@@sources feature_writeup/plan_1.4.0_run.md feature_writeup/todo/build_1_4_0/step2b_results.md
+@@code development/creativeDelight/src/main kubejs/data/creativedelight/kubejs
+
+## CQ-FF-24 | Five new muffins: names, effects, an Oven page each, and cornmeal in place of flour
+@group client
+@client true
+@commands tooltip lines of the five muffins; their JEI recipe pages; the uses of cornmeal; one recipe read
+@pass each muffin has its name, an Oven tab and an assembly tab; Orange Cranberry gives Regeneration and Shrinking, Lemon Poppy Haste and Refreshing; cornmeal has Oven uses and stands beside wheat flour
+@fails new_foods.js, baking.js (creativedelight); the tag creativedelight:flour_or_cornmeal
+@from baking/baked-goods #2
+do [{"screen": "close"}, {"wait": 3}]
+do {"wait": "jei"}
+do {"tooltip_text": "creativedelight:orange_cranberry_muffin", "expect": "0: *Orange Cranberry Muffin *$"}
+do {"tooltip_text": "creativedelight:lemon_poppy_muffin", "expect": "0: *Lemon Poppy Muffin *$"}
+do {"tooltip_text": "creativedelight:carrot_muffin", "expect": "0: *Carrot Muffin *$"}
+do {"tooltip_text": "creativedelight:zucchini_muffin", "expect": "0: *Zucchini Muffin *$"}
+do {"tooltip_text": "creativedelight:pumpkin_muffin", "expect": "0: *Pumpkin Muffin *$"}
+do {"tooltip_text": "creativedelight:orange_cranberry_muffin", "expect": ": *Regeneration \\(\\d+:\\d\\d\\)"}
+do {"tooltip_text": "creativedelight:orange_cranberry_muffin", "expect": ": *Shrinking \\(\\d+:\\d\\d\\)"}
+do {"tooltip_text": "creativedelight:lemon_poppy_muffin", "expect": ": *Haste \\(\\d+:\\d\\d\\)"}
+do {"tooltip_text": "creativedelight:lemon_poppy_muffin", "expect": ": *Refreshing \\(\\d+:\\d\\d\\)"}
+do [{"screen": "jei_recipes:creativedelight:orange_cranberry_muffin"}, {"wait": 3}, {"jei_tab": "creativedelight:baking", "expect": "creativedelight:baking page 1/\\d+"}]
+do [{"screen": "jei_recipes:creativedelight:lemon_poppy_muffin"}, {"wait": 3}, {"jei_tab": "creativedelight:baking", "expect": "creativedelight:baking page 1/\\d+"}]
+do [{"screen": "jei_recipes:creativedelight:carrot_muffin"}, {"wait": 3}, {"jei_tab": "creativedelight:baking", "expect": "creativedelight:baking page 1/\\d+"}]
+do [{"screen": "jei_recipes:creativedelight:zucchini_muffin"}, {"wait": 3}, {"jei_tab": "creativedelight:baking", "expect": "creativedelight:baking page 1/\\d+"}]
+do [{"screen": "jei_recipes:creativedelight:pumpkin_muffin"}, {"wait": 3}, {"jei_tab": "creativedelight:baking", "expect": "creativedelight:baking page 1/\\d+"}]
+do [{"screen": "jei_recipes:creativedelight:lemon_poppy_muffin"}, {"wait": 3}, {"jei_tab": "create:sequenced_assembly", "expect": "create:sequenced_assembly page 1/\\d+"}]
+do [{"screen": "jei_uses:creativedelight:cornmeal"}, {"wait": 3}, {"jei_tab": "creativedelight:baking", "expect": "creativedelight:baking page 1/\\d+"}]
+> cdevtest rdetail creativedelight:baking/orange_cranberry_muffin
+expect id=creativedelight:baking/orange_cranberry_muffin .*result=creativedelight:orange_cranberry_muffin\*4 ingredients=\S*(create:wheat_flour/creativedelight:cornmeal|creativedelight:cornmeal/create:wheat_flour)
+do [{"screen": "close"}, {"wait": 3}]
+reject (\[cdevtest\] .*(done=0|error=|placed=false)|Unknown (item|block|block type|entity|or incomplete command)|Incorrect argument for command|That position is not loaded|No player was found)
+
+## CQ-RC-222 | Bread block: crustless by knife, slab by hand and Stonecutter, nub in the Stonecutter
+@group client
+@client true
+@commands JEI recipe tabs of the three results
+@pass the Crustless Bread Block has a Cutting Board tab, the slab a crafting and a Stonecutter tab, the nub a Stonecutter tab
+@fails bread block recipes in kubejs/data/creativedelight/kubejs
+@from baking/baked-goods #10
+do [{"screen": "close"}, {"wait": 3}]
+do {"wait": "jei"}
+do [{"screen": "jei_recipes:architects_palette:crustless_bread_block"}, {"wait": 3}, {"jei_tab": "farmersdelight:cutting", "expect": "farmersdelight:cutting page 1/\\d+"}]
+do [{"screen": "jei_recipes:architects_palette:bread_slab"}, {"wait": 3}, {"jei_tab": "minecraft:crafting", "expect": "minecraft:crafting page 1/\\d+"}]
+do [{"screen": "jei_recipes:architects_palette:bread_slab"}, {"wait": 3}, {"jei_tab": "minecraft:stonecutting", "expect": "minecraft:stonecutting page 1/\\d+"}]
+do [{"screen": "jei_recipes:architects_palette:bread_nub"}, {"wait": 3}, {"jei_tab": "minecraft:stonecutting", "expect": "minecraft:stonecutting page 1/\\d+"}]
+> cdevtest rdetail creativedelight:farmersdelightcutting/crustless_bread_block
+expect result=architects_palette:crustless_bread_block\*1 ingredients=architects_palette:bread_block
+do [{"screen": "close"}, {"wait": 3}]
+reject (\[cdevtest\] .*(done=0|error=|placed=false)|Unknown (item|block|block type|entity|or incomplete command)|Incorrect argument for command|That position is not loaded|No player was found)
+
+## CQ-RC-223 | Cherry Pie and Blueberry Pie have Oven, crafting and Cutting Board pages; the pie slices and sacks without a fruit are gone
+@group client
+@client true
+@commands names, JEI tabs and searches; controls first
+@pass both pies and their slices are in JEI with their recipes; no Crimson Berry, Nightshade Berry, Gloomgourd or Source Berry Pie slice, no Crimson or Nightshade Berry Sack
+@fails baking.js PIES; kubejs_startup/delightful/pie_items.js (removedItems). A control with 0 hits: the search itself (rig)
+@from baking/baked-goods #13; baking/baked-goods #14
+do [{"screen": "close"}, {"wait": 3}]
+do {"wait": "jei"}
+do {"tooltip_text": "create_central_kitchen:cherry_pie", "expect": "0: *Cherry Pie *$"}
+do {"tooltip_text": "create_central_kitchen:cherry_pie_slice", "expect": "0: *Slice of Cherry Pie *$"}
+do {"tooltip_text": "delightful:blueberry_pie", "expect": "0: *Blueberry Pie *$"}
+do {"tooltip_text": "delightful:blueberry_pie_slice", "expect": "0: *Slice of Blueberry Pie *$"}
+do {"jei_search": "slice of cherry pie", "expect": "create_central_kitchen:cherry_pie_slice"}
+do {"jei_search": "slice of blueberry pie", "expect": "delightful:blueberry_pie_slice"}
+do [{"screen": "jei_recipes:create_central_kitchen:cherry_pie"}, {"wait": 3}, {"jei_tab": "creativedelight:baking", "expect": "creativedelight:baking page 1/\\d+"}]
+do [{"screen": "jei_recipes:create_central_kitchen:cherry_pie"}, {"wait": 3}, {"jei_tab": "minecraft:crafting", "expect": "minecraft:crafting page 1/\\d+"}]
+do [{"screen": "jei_recipes:create_central_kitchen:cherry_pie_slice"}, {"wait": 3}, {"jei_tab": "farmersdelight:cutting", "expect": "farmersdelight:cutting page 1/\\d+"}]
+do [{"screen": "jei_recipes:delightful:blueberry_pie"}, {"wait": 3}, {"jei_tab": "creativedelight:baking", "expect": "creativedelight:baking page 1/\\d+"}]
+do [{"screen": "jei_recipes:delightful:blueberry_pie"}, {"wait": 3}, {"jei_tab": "minecraft:crafting", "expect": "minecraft:crafting page 1/\\d+"}]
+do [{"screen": "jei_recipes:delightful:blueberry_pie_slice"}, {"wait": 3}, {"jei_tab": "farmersdelight:cutting", "expect": "farmersdelight:cutting page 1/\\d+"}]
+do [{"screen": "jei_uses:vinery:cherry"}, {"wait": 3}, {"jei_tab": "creativedelight:baking", "expect": "creativedelight:baking page 1/\\d+"}]
+do [{"screen": "jei_uses:fruitsdelight:blueberry"}, {"wait": 3}, {"jei_tab": "creativedelight:baking", "expect": "creativedelight:baking page 1/\\d+"}]
+do {"jei_search": "crimson berry pie", "expect": "\" n 0 "}
+do {"jei_search": "nightshade berry", "expect": "\" n 0 "}
+do {"jei_search": "gloomgourd pie", "expect": "\" n 0 "}
+do {"jei_search": "source berry pie", "expect": "\" n 0 "}
+do {"jei_search": "crimson berry sack", "expect": "\" n 0 "}
+do [{"screen": "close"}, {"wait": 3}]
+reject (Unknown (item|block|block type|entity|or incomplete command)|Incorrect argument for command|That position is not loaded|No player was found)
+
+## CQ-MG-71 | Gone from JEI: Loaded Hamburger, the Miner's Delight Takoyaki, Glow Ink Pasta and Moss, and the Dreams & Desires barks
+@group client
+@client true
+@commands JEI searches, each with a control; recipe pages of the three Miner's items
+@pass the Loaded Burger, Oceanic Delight's Takoyaki, Hostile Delight's Glowing Ink Pasta and Oak Bark are found; the merged and removed ones are not, and the three Miner's items open no recipe page
+@fails cd_transition_items.js, item_merges.js; miners_items.js; the create_dd bark removal. A control with 0 hits: the search itself (rig)
+@odds Rubberwood Bark of Immersive Weathering is another mod's item and stays; kubejs:incomplete_loaded_hamburger still exists, a hit on it is not this row: it is a leftover without a recipe
+@from dish-merges #1; mod-integration #254; engineering/dreams-and-desires #9
+@code development/creativeDelight/src/main kubejs/startup_scripts
+do [{"screen": "close"}, {"wait": 3}]
+do {"wait": "jei"}
+do {"tooltip_text": "vintagedelight:deluxe_burger", "expect": "0: *Loaded Burger *$"}
+do {"jei_search": "loaded burger", "expect": "vintagedelight:deluxe_burger", "reject": "moredelight:loaded_hamburger"}
+do {"screen": "jei_none:moredelight:loaded_hamburger"}
+do {"jei_search": "takoyaki", "expect": "oceanic_delight:takoyaki", "reject": "miners_delight:"}
+do {"jei_search": "glow ink pasta", "expect": "hostiledelight:glowpasta", "reject": "miners_delight:"}
+do {"jei_search": "@miner patty", "expect": "miners_delight:vegan_patty"}
+do {"jei_search": "@miner moss", "expect": "\" n 0 "}
+do {"jei_search": "@miner takoyaki", "expect": "\" n 0 "}
+do {"screen": "jei_none:miners_delight:takoyaki"}
+do {"screen": "jei_none:miners_delight:glow_ink_pasta"}
+do {"screen": "jei_none:miners_delight:moss"}
+do {"jei_search": "oak bark", "expect": "immersive_weathering:"}
+do {"jei_search": "smoked bark", "expect": "\" n 0 "}
+do {"jei_search": "spirit bark", "expect": "\" n 0 "}
+do {"jei_search": "rose bark", "expect": "\" n 0 "}
+do {"jei_search": "rubber bark", "expect": "immersive_weathering:myrtrees/rubberwood_bark", "reject": "create_dd:"}
+do [{"screen": "close"}, {"wait": 3}]
+reject (Unknown (item|block|block type|entity|or incomplete command)|Incorrect argument for command|That position is not loaded|No player was found)
+
+## CQ-RC-224 | Every burger takes any patty; the Cave Carrot cuts to one kind of patty
+@group client
+@client true
+@commands JEI uses of the four patties, tofu and the Baked Cave Carrot; the Loaded Burger, cutting and wrap recipes read
+@pass the four patties have crafting uses and the burger lists them in one slot; the Baked Cave Carrot gives Cave Carrot Patties and nothing else on the Cutting Board; the insect wrap takes an arthropod
+@fails sandwiches.js and the tag creativedelight:patty; miners_delight/recipes.js
+@from dish-merges #1; dishes/meals #14; mod-integration #254
+do [{"screen": "close"}, {"wait": 3}]
+do {"wait": "jei"}
+do {"tooltip_text": "miners_delight:vegan_patty", "expect": "0: *Cave Carrot Patty *$"}
+do {"tooltip_text": "veggiesdelight:cooked_vegetarian_patty", "expect": "0: *Cooked Veggie Patty *$"}
+do [{"screen": "jei_uses:alexsdelight:bison_patty"}, {"wait": 3}, {"jei_tab": "minecraft:crafting", "expect": "minecraft:crafting page 1/\\d+"}]
+do [{"screen": "jei_uses:farmersdelight:beef_patty"}, {"wait": 3}, {"jei_tab": "minecraft:crafting", "expect": "minecraft:crafting page 1/\\d+"}]
+do [{"screen": "jei_uses:miners_delight:vegan_patty"}, {"wait": 3}, {"jei_tab": "minecraft:crafting", "expect": "minecraft:crafting page 1/\\d+"}]
+do [{"screen": "jei_uses:veggiesdelight:cooked_vegetarian_patty"}, {"wait": 3}, {"jei_tab": "minecraft:crafting", "expect": "minecraft:crafting page 1/\\d+"}]
+do [{"screen": "jei_uses:creativedelight:tofu"}, {"wait": 3}, {"jei_tab": "minecraft:crafting", "expect": "minecraft:crafting page 1/\\d+"}]
+do [{"screen": "jei_uses:miners_delight:baked_cave_carrot"}, {"wait": 3}, {"jei_tab": "farmersdelight:cutting", "expect": "farmersdelight:cutting page 1/\\d+"}]
+> cdevtest tag item creativedelight:patty
+expect tag=creativedelight:patty n=4 ids=alexsdelight:bison_patty,farmersdelight:beef_patty,miners_delight:vegan_patty,veggiesdelight:cooked_vegetarian_patty$
+> cdevtest rdetail creativedelight:shaped/deluxe_burger_manual_only
+expect id=creativedelight:shaped/deluxe_burger_manual_only .*result=vintagedelight:deluxe_burger\*1 ingredients=\S*([a-z_]+:[a-z_]+_patty/){3}\+1
+> cdevtest rdetail miners_delight:cutting/vegan_patty
+expect serializer=farmersdelight:cutting result=miners_delight:vegan_patty\*2 ingredients=miners_delight:baked_cave_carrot
+> cdevtest rdetail creativedelight:shaped/insect_wrap_manual_only
+expect result=miners_delight:insect_wrap\*1 ingredients=\S*miners_delight:arthropod
+do [{"screen": "close"}, {"wait": 3}]
+reject (\[cdevtest\] .*(done=0|error=|placed=false)|Unknown (item|block|block type|entity|or incomplete command)|Incorrect argument for command|That position is not loaded|No player was found)
+
+## CQ-RC-225 | A honeycomb sweetens: 2 sugar in the mixer, honey toast, and a place in the Oven and the Cooking Pot
+@group client
+@client true
+@commands JEI uses of the honeycomb; three recipes read
+@pass the honeycomb has mixing, Oven, Cooking Pot and crafting tabs; one gives 2 sugar; the Toast with Honey takes a honey bottle or a honeycomb
+@fails the tag creativedelight:sweeteners, moredelight/recipes.js, the sugar_from_honeycomb recipe
+@from dishes/ingredients #22
+do [{"screen": "close"}, {"wait": 3}]
+do {"wait": "jei"}
+do [{"screen": "jei_uses:minecraft:honeycomb"}, {"wait": 3}, {"jei_tab": "create:mixing", "expect": "create:mixing page 1/\\d+"}]
+do [{"screen": "jei_uses:minecraft:honeycomb"}, {"wait": 3}, {"jei_tab": "creativedelight:baking", "expect": "creativedelight:baking page 1/\\d+"}]
+do [{"screen": "jei_uses:minecraft:honeycomb"}, {"wait": 3}, {"jei_tab": "farmersdelight:cooking", "expect": "farmersdelight:cooking page 1/\\d+"}]
+do [{"screen": "jei_uses:minecraft:honeycomb"}, {"wait": 3}, {"jei_tab": "minecraft:crafting", "expect": "minecraft:crafting page 1/\\d+"}]
+> cdevtest rdetail creativedelight:createmixing/sugar_from_honeycomb
+expect serializer=create:mixing result=minecraft:sugar\*2 ingredients=minecraft:honeycomb
+> cdevtest rdetail moredelight:toast_with_honey
+expect result=moredelight:toast_with_honey\*1 ingredients=\S*minecraft:honey_bottle/minecraft:honeycomb
+> cdevtest tagsof minecraft:honeycomb
+expect id=minecraft:honeycomb item_tags=\S*creativedelight:sweeteners(,|\s|$)
+do [{"screen": "close"}, {"wait": 3}]
+reject (\[cdevtest\] .*(done=0|error=|placed=false)|Unknown (item|block|block type|entity|or incomplete command)|Incorrect argument for command|That position is not loaded|No player was found)
+
+## CQ-RC-226 | Opened meal slots in JEI: salad foraging, omelet vegetables, root vegetables, pickled onion and garlic
+@group client
+@client true
+@commands JEI uses of items only the opened slots accept; the recipes read
+@pass glow lichen and omelette have a crafting tab, the ghost pepper, beetroot and turnip a Cooking Pot tab, pickled onion and pickled garlic a crafting tab; each recipe lists the item in its slot
+@fails meal_slots.js, meal_tags.js, sandwiches.js and the salad recipes
+@odds rdetail prints three items of a slot and +N for the rest, so the tags are read in full
+@from dishes/meals #15; dishes/meals #21; dishes/meals #24; dishes/meals #29
+do [{"screen": "close"}, {"wait": 3}]
+do {"wait": "jei"}
+do [{"screen": "jei_uses:minecraft:glow_lichen"}, {"wait": 3}, {"jei_tab": "minecraft:crafting", "expect": "minecraft:crafting page 1/\\d+"}]
+do [{"screen": "jei_recipes:delightful:field_salad"}, {"wait": 3}, {"jei_tab": "minecraft:crafting", "expect": "minecraft:crafting page 1/\\d+"}]
+do [{"screen": "jei_uses:moredelight:omelette"}, {"wait": 3}, {"jei_tab": "minecraft:crafting", "expect": "minecraft:crafting page 1/\\d+"}]
+do [{"screen": "jei_uses:vintagedelight:ghost_pepper"}, {"wait": 3}, {"jei_tab": "farmersdelight:cooking", "expect": "farmersdelight:cooking page 1/\\d+"}]
+do [{"screen": "jei_uses:minecraft:beetroot"}, {"wait": 3}, {"jei_tab": "farmersdelight:cooking", "expect": "farmersdelight:cooking page 1/\\d+"}]
+do [{"screen": "jei_uses:veggiesdelight:turnip"}, {"wait": 3}, {"jei_tab": "farmersdelight:cooking", "expect": "farmersdelight:cooking page 1/\\d+"}]
+do [{"screen": "jei_uses:vintagedelight:pickled_onion"}, {"wait": 3}, {"jei_tab": "minecraft:crafting", "expect": "minecraft:crafting page 1/\\d+"}]
+do [{"screen": "jei_uses:creativedelight:pickled_garlic"}, {"wait": 3}, {"jei_tab": "minecraft:crafting", "expect": "minecraft:crafting page 1/\\d+"}]
+> cdevtest tag item creativedelight:foraged
+expect tag=creativedelight:foraged n=\d+ ids=\S*minecraft:glow_lichen
+> cdevtest tag item creativedelight:field_salad/nut
+expect tag=creativedelight:field_salad/nut n=\d+ ids=\S*delightful:acorn
+> cdevtest tag item creativedelight:root_vegetables
+expect tag=creativedelight:root_vegetables n=\d+ ids=(?=\S*minecraft:beetroot)(?=\S*minecraft:carrot)(?=\S*minecraft:potato)(?=\S*veggiesdelight:sweet_potato)(?=\S*veggiesdelight:turnip)\S+
+> cdevtest tag item creativedelight:onion_any
+expect tag=creativedelight:onion_any n=\d+ ids=farmersdelight:onion,vintagedelight:pickled_onion$
+> cdevtest tag item creativedelight:garlic_any
+expect tag=creativedelight:garlic_any n=\d+ ids=creativedelight:pickled_garlic,veggiesdelight:garlic,veggiesdelight:garlic_clove$
+> cdevtest uses minecraft:glow_lichen
+expect verb=uses .*creativedelight:shapeless/field_salad_manual_only
+> cdevtest uses vintagedelight:ghost_pepper
+expect verb=uses .*brewinandchewin:cooking/vegetable_omelet
+expect verb=uses .*creativedelight:shapeless/vegetable_omelet_from_omelette_manual_only
+> cdevtest uses minecraft:beetroot
+expect verb=uses .*creativedelight:farmersdelightcooking/fried_rice
+expect verb=uses .*creativedelight:farmersdelightcooking/hearty_lunch
+> cdevtest uses vintagedelight:pickled_onion
+expect verb=uses .*creativedelight:shapeless/cucumber_salad_manual_only
+expect verb=uses .*creativedelight:shaped/hamburger_manual_only
+> cdevtest uses creativedelight:pickled_garlic
+expect verb=uses .*creativedelight:shapeless/potato_salad_manual_only
+do [{"screen": "close"}, {"wait": 3}]
+reject (\[cdevtest\] .*(done=0|error=|placed=false)|Unknown (item|block|block type|entity|or incomplete command)|Incorrect argument for command|That position is not loaded|No player was found)
+
+## CQ-RC-227 | Steak and Broccoli by hand with mashed or baked sides; caviar in the rolls, the salad and its can
+@group client
+@client true
+@commands JEI uses of both mashed potatoes, frogspawn and caviar; the recipes read
+@pass both mashed potatoes and caviar have a crafting tab; Steak and Broccoli has the two hand recipes; the Tobiko Roll takes frogspawn or caviar and gives 3; Canned Caviar is in JEI
+@fails veggiesdelight and oceanic_delight recipe scripts, canning.js
+@from dishes/meals #35; dishes/ocean #6
+do [{"screen": "close"}, {"wait": 3}]
+do {"wait": "jei"}
+do [{"screen": "jei_uses:moredelight:mashed_potatoes"}, {"wait": 3}, {"jei_tab": "minecraft:crafting", "expect": "minecraft:crafting page 1/\\d+"}]
+do [{"screen": "jei_uses:veggiesdelight:mashed_potatoes"}, {"wait": 3}, {"jei_tab": "minecraft:crafting", "expect": "minecraft:crafting page 1/\\d+"}]
+do [{"screen": "jei_recipes:veggiesdelight:steak_and_broccoli"}, {"wait": 3}, {"jei_tab": "minecraft:crafting", "expect": "minecraft:crafting page 1/\\d+"}]
+do {"tooltip_text": "oceanic_delight:salmon_eggs", "expect": "0: *Caviar *$"}
+do {"tooltip_text": "creativedelight:canned_caviar", "expect": "0: *Canned Caviar *$"}
+do [{"screen": "jei_uses:oceanic_delight:salmon_eggs"}, {"wait": 3}, {"jei_tab": "minecraft:crafting", "expect": "minecraft:crafting page 1/\\d+"}]
+do [{"screen": "jei_uses:minecraft:frogspawn"}, {"wait": 3}, {"jei_tab": "minecraft:crafting", "expect": "minecraft:crafting page 1/\\d+"}]
+do [{"screen": "jei_recipes:creativedelight:canned_caviar"}, {"wait": 3}, {"jei_tab": "minecraft:crafting", "expect": "minecraft:crafting page 1/\\d+"}]
+> cdevtest rdetail creativedelight:shapeless/steak_and_broccoli_cooked_manual_only
+expect result=veggiesdelight:steak_and_broccoli\*1 ingredients=\S*farmersdelight:cooked_rice/moredelight:mashed_potatoes/veggiesdelight:mashed_potatoes
+> cdevtest rdetail creativedelight:shapeless/steak_and_broccoli_baked_cooked_manual_only
+expect result=veggiesdelight:steak_and_broccoli\*1 ingredients=\S*minecraft:bowl
+> cdevtest rdetail creativedelight:shapeless/tobiko_roll
+expect result=roll_delight:tobiko_roll\*3 ingredients=\S*minecraft:frogspawn/oceanic_delight:salmon_eggs
+> cdevtest uses oceanic_delight:salmon_eggs
+expect verb=uses .*creativedelight:shapeless/salmon_roll
+expect verb=uses .*creativedelight:shapeless/shrimp_roll
+expect verb=uses .*oceanic_delight:sea_pickle_roll
+expect verb=uses .*oceanic_delight:sea_salad
+do [{"screen": "close"}, {"wait": 3}]
+reject (\[cdevtest\] .*(done=0|error=|placed=false)|Unknown (item|block|block type|entity|or incomplete command)|Incorrect argument for command|That position is not loaded|No player was found)
+
+## CQ-RC-228 | Pickle, Enzymes and Century Egg in JEI; Squid and Pickles takes the pickled vegetables
+@group client
+@client true
+@commands names, JEI tabs; the tag and two recipes read
+@pass the Pickle comes from the Pickling Jar with cucumber or zucchini; Enzymes are ground and only feed the jar; the Pickled Egg's jar page is the Century Egg; raw sea pickle is not a pickled vegetable
+@fails the pickling recipes, enzymes.js, the tag creativedelight:pickled_veg
+@from dishes/pickles-and-ferments #2; dishes/pickles-and-ferments #5; dishes/pickles-and-ferments #9
+do [{"screen": "close"}, {"wait": 3}]
+do {"wait": "jei"}
+do {"tooltip_text": "vintagedelight:pickle", "expect": "0: *Pickle *$"}
+do {"tooltip_text": "creativedelight:enzymes", "expect": "0: *Enzymes *$"}
+do [{"screen": "jei_recipes:vintagedelight:pickle"}, {"wait": 3}, {"jei_tab": "vintagedelight:fermenting", "expect": "vintagedelight:fermenting page 1/\\d+"}]
+do [{"screen": "jei_uses:veggiesdelight:zucchini"}, {"wait": 3}, {"jei_tab": "vintagedelight:fermenting", "expect": "vintagedelight:fermenting page 1/\\d+"}]
+do [{"screen": "jei_recipes:creativedelight:enzymes"}, {"wait": 3}, {"jei_tab": "create:milling", "expect": "create:milling page 1/\\d+"}]
+do [{"screen": "jei_recipes:creativedelight:enzymes"}, {"wait": 3}, {"jei_tab": "create:crushing", "expect": "create:crushing page 1/\\d+"}]
+do [{"screen": "jei_uses:creativedelight:enzymes"}, {"wait": 3}, {"jei_tab": "vintagedelight:fermenting", "expect": "vintagedelight:fermenting page 1/\\d+"}]
+do [{"screen": "jei_recipes:vintagedelight:century_egg"}, {"wait": 3}, {"jei_tab": "vintagedelight:fermenting", "expect": "vintagedelight:fermenting page 1/\\d+"}]
+do [{"screen": "jei_uses:vintagedelight:pickled_egg"}, {"wait": 3}, {"jei_tab": "vintagedelight:fermenting", "expect": "vintagedelight:fermenting page 1/\\d+"}]
+do [{"screen": "jei_uses:creativedelight:pickled_sea_pickle"}, {"wait": 3}, {"jei_tab": "minecraft:crafting", "expect": "minecraft:crafting page 1/\\d+"}]
+> cdevtest rdetail creativedelight:pickling/pickle_from_fermenting
+expect result=vintagedelight:pickle\*5 ingredients=vintagedelight:cucumber/veggiesdelight:zucchini,.*,vintagedelight:salt_dust
+> cdevtest rdetail creativedelight:pickling/century_egg_from_fermenting
+expect result=vintagedelight:century_egg\*1 ingredients=vintagedelight:pickled_egg,minecraft:coal
+> cdevtest tag item creativedelight:pickled_veg
+expect tag=creativedelight:pickled_veg n=6 ids=(?=\S*creativedelight:pickled_sea_pickle)(?=\S*vintagedelight:pickle(,|$))(?!\S*minecraft:sea_pickle)\S+$
+> cdevtest uses creativedelight:pickled_sea_pickle
+expect verb=uses .*creativedelight:shapeless/squid_and_pickles
+do [{"screen": "close"}, {"wait": 3}]
+reject (\[cdevtest\] .*(done=0|error=|placed=false)|Unknown (item|block|block type|entity|or incomplete command)|Incorrect argument for command|That position is not loaded|No player was found)
+
+## CQ-FO-106 | Pancake: its name, two tooltip lines, the pot recipe; Rustic's single pancake is gone
+@group client
+@client true
+@family client/tooltips/food
+@commands tooltip lines, a search for the old name, JEI tabs, the pot recipe read
+@pass the item is called Pancake, says what covers it and that 8 stack; the pot makes 4 from 3 batter; nothing is called Stackable Pancake
+@fails supplementaries/client.js, names; the pancake recipes
+@from merges/baking #1; dishes/meals #37
+@code kubejs/assets/creativedelight/kubejs/supplementaries/client.js kubejs/data/creativedelight/kubejs
+do [{"screen": "close"}, {"wait": 3}]
+do {"wait": "jei"}
+do {"tooltip_text": "supplementaries:pancake", "expect": "0: *Pancake *$"}
+do {"tooltip_text": "supplementaries:pancake", "expect": "Can be covered in honey, syrup, chocolate or sweet berries"}
+do {"tooltip_text": "supplementaries:pancake", "expect": "Stackable: place up to 8 on top of each other"}
+do {"jei_search": "@supplementaries pancake", "expect": "first supplementaries:pancake"}
+do {"jei_search": "@rustic pancake", "expect": "rusticdelight:pancakes", "reject": "rusticdelight:pancake(,|\\s|$)"}
+do {"jei_search": "stackable pancake", "expect": "\" n 0 "}
+do [{"screen": "jei_recipes:supplementaries:pancake"}, {"wait": 3}, {"jei_tab": "farmersdelight:cooking", "expect": "farmersdelight:cooking page 1/\\d+"}]
+do [{"screen": "jei_recipes:supplementaries:pancake"}, {"wait": 3}, {"jei_tab": "create:mixing", "expect": "create:mixing page 1/\\d+"}]
+do [{"screen": "jei_recipes:supplementaries:pancake"}, {"wait": 3}, {"jei_tab": "minecraft:crafting", "expect": "minecraft:crafting page 1/\\d+"}]
+> cdevtest rdetail creativedelight:farmersdelightcooking/pancakes_from_batter
+expect serializer=farmersdelight:cooking result=supplementaries:pancake\*4 ingredients=rusticdelight:batter,rusticdelight:batter,rusticdelight:batter
+do [{"screen": "close"}, {"wait": 3}]
+reject (\[cdevtest\] .*(done=0|error=|placed=false)|Unknown (item|block|block type|entity|or incomplete command)|Incorrect argument for command|That position is not loaded|No player was found)
+
+## CQ-FO-107 | Kettle pages for Creamy Corn Drink and Cloud Latte
+@group client
+@client true
+@commands names, JEI Kettle tabs by result and by ingredient; both recipes read
+@pass both drinks have a Kettle tab; corn and bottled cloud each have one; Prickly Pear Juice is not in JEI
+@fails the farmersrespite brewing recipes (NCH.frBrewing)
+@from food/drinks #7
+do [{"screen": "close"}, {"wait": 3}]
+do {"wait": "jei"}
+do {"tooltip_text": "corn_delight:creamy_corn_drink", "expect": "0: *Creamy Corn Drink *$"}
+do {"tooltip_text": "quarkdelight:cloud_latte", "expect": "0: *Cloud Latte *$"}
+do [{"screen": "jei_recipes:corn_delight:creamy_corn_drink"}, {"wait": 3}, {"jei_tab": "farmersrespite:brewing", "expect": "farmersrespite:brewing page 1/\\d+"}]
+do [{"screen": "jei_recipes:quarkdelight:cloud_latte"}, {"wait": 3}, {"jei_tab": "farmersrespite:brewing", "expect": "farmersrespite:brewing page 1/\\d+"}]
+do [{"screen": "jei_uses:corn_delight:corn"}, {"wait": 3}, {"jei_tab": "farmersrespite:brewing", "expect": "farmersrespite:brewing page 1/\\d+"}]
+do [{"screen": "jei_uses:quark:bottled_cloud"}, {"wait": 3}, {"jei_tab": "farmersrespite:brewing", "expect": "farmersrespite:brewing page 1/\\d+"}]
+> cdevtest rdetail creativedelight:farmersrespitebrewing/creamy_corn_drink
+expect result=corn_delight:creamy_corn_drink\*1 ingredients=corn_delight:corn,
+> cdevtest rdetail creativedelight:farmersrespitebrewing/cloud_latte
+expect result=quarkdelight:cloud_latte\*1 ingredients=quark:bottled_cloud,minecraft:cocoa_beans
+do {"jei_search": "prickly pear juice", "expect": "\" n 0 "}
+do [{"screen": "close"}, {"wait": 3}]
+reject (\[cdevtest\] .*(done=0|error=|placed=false)|Unknown (item|block|block type|entity|or incomplete command)|Incorrect argument for command|That position is not loaded|No player was found)
+
+## CQ-FO-108 | The 18 skewers are skewers; corn dogs are plain handheld food
+@group client
+@client true
+@commands the skewer tag and the tags of two items, read in the client
+@pass n=18 with the Barbecue Stick and the Nether Skewer; the corn dog is handheld and no skewer
+@fails barbequesdelight/food_types.js, tools/food_catalog.py
+@odds the type shows nowhere on the screen: a tag read, no look
+@from dishes/meals #13
+@code kubejs/data/creativedelight/kubejs/barbequesdelight/food_types.js
+do [{"screen": "close"}, {"wait": 3}]
+do {"wait": "jei"}
+> cdevtest tag item creativedelight:food_type/handheld/skewer
+expect tag=creativedelight:food_type/handheld/skewer n=18 ids=(?=\S*farmersdelight:barbecue_stick)(?=\S*nethersdelight:nether_skewer)(?!\S*corn_dog)\S+$
+> cdevtest tagsof farmersdelight:barbecue_stick
+expect id=farmersdelight:barbecue_stick item_tags=\S*creativedelight:food_type/handheld/skewer
+> cdevtest tagsof corn_delight:corn_dog
+expect id=corn_delight:corn_dog item_tags=(?!\S*food_type/handheld/skewer)\S*creativedelight:food_type/handheld
+do [{"screen": "close"}, {"wait": 3}]
+reject (\[cdevtest\] .*(done=0|error=|placed=false)|Unknown (item|block|block type|entity|or incomplete command)|Incorrect argument for command|That position is not loaded|No player was found)
+
+## CQ-VTD-92 | Magic Peanut has a trader page in JEI; the Explorer's Compass has no recipe and says creative only
+@group client
+@client true
+@feature vintage_delight
+@commands JEI tabs and tooltip lines
+@pass the Magic Peanut opens the villager trade tab; the compass opens no recipe page and its tooltip says so
+@fails vintagedelight/trades.js and the trade list JER reads; creativecompat/kubejs/tooltips.js
+@odds the price (48 emeralds) and the 3 uses are not on a line a verb reads: VTD-89. No tab: JER may list no wandering trader offer that MoreJS adds; then look at the trade list, not the offer
+@from ports/vintageport #6; recipes/progression #1
+@code kubejs/data/creativedelight/kubejs/vintagedelight kubejs/assets/creativecompat/kubejs/tooltips.js
+do [{"screen": "close"}, {"wait": 3}]
+do {"wait": "jei"}
+do {"tooltip_text": "vintagedelight:magic_peanut", "expect": "0: *Magic Peanut *$"}
+do [{"screen": "jei_recipes:vintagedelight:magic_peanut"}, {"wait": 3}, {"jei_tab": "jeresources:villager", "expect": "jeresources:villager page 1/\\d+"}]
+do {"tooltip_text": "explorerscompass:explorerscompass", "expect": "Points to any structure!"}
+do {"tooltip_text": "explorerscompass:explorerscompass", "expect": "Creative only"}
+do {"screen": "jei_none:explorerscompass:explorerscompass"}
+do [{"screen": "close"}, {"wait": 3}]
+reject (Unknown (item|block|block type|entity|or incomplete command)|Incorrect argument for command|That position is not loaded|No player was found)
+
+## CQ-RW-38 | Wooden Water Bucket in the water bucket recipes, driftwood by washing, cherry in the sawmill
+@group client
+@client true
+@family client/jei/tech
+@feature recipes_wood
+@commands JEI uses and recipes; two recipes read
+@pass the Wooden Water Bucket has a crafting tab; driftwood planks have a washing tab; cherry planks have a sawmill recipe
+@fails creativeengineering/kubejs/wood (driftwood.js, wood_types.js); the wooden bucket list
+@from recipes/wood #5
+@code kubejs/data/creativeengineering/kubejs/wood
+do [{"screen": "close"}, {"wait": 3}]
+do {"wait": "jei"}
+do {"tooltip_text": "creativedelight:wooden_water_bucket", "expect": "0: *Wooden Water Bucket *$"}
+do [{"screen": "jei_uses:creativedelight:wooden_water_bucket"}, {"wait": 3}, {"jei_tab": "minecraft:crafting", "expect": "minecraft:crafting page 1/\\d+"}]
+> cdevtest uses creativedelight:wooden_water_bucket
+expect verb=uses .*farmersdelight:cooking_pot
+> cdevtest makes vinery:cherry_planks
+expect verb=makes id=\S+ result=vinery:cherry_planks\*6 serializer=immersiveengineering:sawmill
+do [{"screen": "jei_recipes:upgrade_aquatic:driftwood_planks"}, {"wait": 3}, {"jei_tab": "create:fan_washing", "expect": "create:fan_washing page 1/\\d+"}]
+> cdevtest rdetail creativeengineering:createsplashing/driftwood_planks
+expect serializer=create:splashing result=upgrade_aquatic:driftwood_planks\*1
+do [{"screen": "close"}, {"wait": 3}]
+reject (\[cdevtest\] .*(done=0|error=|placed=false)|Unknown (item|block|block type|entity|or incomplete command)|Incorrect argument for command|That position is not loaded|No player was found)
+
+## CQ-KT-42 | Kitchen blocks of nine more woods: names and JEI pages; no Livingwood or Rubberwood racks
+@group client
+@client true
+@family client/jei/food
+@feature creative_delight barbeques_delight
+@commands tooltip names, JEI recipe tabs of boards, basins and trays, racks, baskets and composters per wood; two searches
+@pass every wood has its Cutting Board, Ingredients Basin, Tray, racks, basket and composter with a recipe page; no Livingwood or Rubberwood rack
+@fails cutting_boards.js, barbequesdelight/recipes.js, composters.js; the kitchen block registration
+@from wood-recipes #4; wood-recipes #8
+do [{"screen": "close"}, {"wait": 3}]
+do {"wait": "jei"}
+do {"tooltip_text": "farmersdelight:ancient_cutting_board", "expect": "0: *Ancient Cutting Board *$"}
+do {"tooltip_text": "barbequesdelight:ancient_basin", "expect": "0: *Ancient Ingredients Basin *$"}
+do {"tooltip_text": "barbequesdelight:ancient_tray", "expect": "0: *Ancient Tray *$"}
+do {"tooltip_text": "farmersdelight:azalea_cutting_board", "expect": "0: *Azalea Cutting Board *$"}
+do {"tooltip_text": "barbequesdelight:azalea_basin", "expect": "0: *Azalea Ingredients Basin *$"}
+do {"tooltip_text": "barbequesdelight:azalea_tray", "expect": "0: *Azalea Tray *$"}
+do {"tooltip_text": "farmersdelight:blossom_cutting_board", "expect": "0: *Blossom Cutting Board *$"}
+do {"tooltip_text": "barbequesdelight:blossom_basin", "expect": "0: *Blossom Ingredients Basin *$"}
+do {"tooltip_text": "barbequesdelight:blossom_tray", "expect": "0: *Blossom Tray *$"}
+do {"tooltip_text": "farmersdelight:twisted_cutting_board", "expect": "0: *Twisted Cutting Board *$"}
+do {"tooltip_text": "barbequesdelight:twisted_basin", "expect": "0: *Twisted Ingredients Basin *$"}
+do {"tooltip_text": "barbequesdelight:twisted_tray", "expect": "0: *Twisted Tray *$"}
+do {"tooltip_text": "farmersdelight:cherry_cutting_board", "expect": "0: *Cherry Cutting Board *$"}
+do {"tooltip_text": "barbequesdelight:cherry_basin", "expect": "0: *Cherry Ingredients Basin *$"}
+do {"tooltip_text": "barbequesdelight:cherry_tray", "expect": "0: *Cherry Tray *$"}
+do {"tooltip_text": "farmersdelight:bamboo_cutting_board", "expect": "0: *Bamboo Cutting Board *$"}
+do {"tooltip_text": "barbequesdelight:bamboo_basin", "expect": "0: *Bamboo Ingredients Basin *$"}
+do {"tooltip_text": "barbequesdelight:bamboo_tray", "expect": "0: *Bamboo Tray *$"}
+do {"tooltip_text": "farmersdelight:driftwood_cutting_board", "expect": "0: *Driftwood Cutting Board *$"}
+do {"tooltip_text": "barbequesdelight:driftwood_basin", "expect": "0: *Driftwood Ingredients Basin *$"}
+do {"tooltip_text": "barbequesdelight:driftwood_tray", "expect": "0: *Driftwood Tray *$"}
+do {"tooltip_text": "farmersdelight:dreamwood_cutting_board", "expect": "0: *Dreamwood Cutting Board *$"}
+do {"tooltip_text": "barbequesdelight:dreamwood_basin", "expect": "0: *Dreamwood Ingredients Basin *$"}
+do {"tooltip_text": "barbequesdelight:dreamwood_tray", "expect": "0: *Dreamwood Tray *$"}
+do {"tooltip_text": "farmersdelight:treated_wood_cutting_board", "expect": "0: *Treated Wood Cutting Board *$"}
+do {"tooltip_text": "barbequesdelight:treated_wood_basin", "expect": "0: *Treated Wood Ingredients Basin *$"}
+do {"tooltip_text": "barbequesdelight:treated_wood_tray", "expect": "0: *Treated Wood Tray *$"}
+do [{"screen": "jei_recipes:farmersdelight:ancient_cutting_board"}, {"wait": 3}, {"jei_tab": "minecraft:crafting", "expect": "minecraft:crafting page 1/\\d+"}]
+do [{"screen": "jei_recipes:barbequesdelight:ancient_basin"}, {"wait": 3}, {"jei_tab": "minecraft:stonecutting", "expect": "minecraft:stonecutting page 1/\\d+"}]
+do [{"screen": "jei_recipes:barbequesdelight:ancient_tray"}, {"wait": 3}, {"jei_tab": "minecraft:stonecutting", "expect": "minecraft:stonecutting page 1/\\d+"}]
+do [{"screen": "jei_recipes:farmersdelight:azalea_cutting_board"}, {"wait": 3}, {"jei_tab": "minecraft:crafting", "expect": "minecraft:crafting page 1/\\d+"}]
+do [{"screen": "jei_recipes:barbequesdelight:azalea_basin"}, {"wait": 3}, {"jei_tab": "minecraft:stonecutting", "expect": "minecraft:stonecutting page 1/\\d+"}]
+do [{"screen": "jei_recipes:barbequesdelight:azalea_tray"}, {"wait": 3}, {"jei_tab": "minecraft:stonecutting", "expect": "minecraft:stonecutting page 1/\\d+"}]
+do [{"screen": "jei_recipes:farmersdelight:blossom_cutting_board"}, {"wait": 3}, {"jei_tab": "minecraft:crafting", "expect": "minecraft:crafting page 1/\\d+"}]
+do [{"screen": "jei_recipes:barbequesdelight:blossom_basin"}, {"wait": 3}, {"jei_tab": "minecraft:stonecutting", "expect": "minecraft:stonecutting page 1/\\d+"}]
+do [{"screen": "jei_recipes:barbequesdelight:blossom_tray"}, {"wait": 3}, {"jei_tab": "minecraft:stonecutting", "expect": "minecraft:stonecutting page 1/\\d+"}]
+do [{"screen": "jei_recipes:farmersdelight:twisted_cutting_board"}, {"wait": 3}, {"jei_tab": "minecraft:crafting", "expect": "minecraft:crafting page 1/\\d+"}]
+do [{"screen": "jei_recipes:barbequesdelight:twisted_basin"}, {"wait": 3}, {"jei_tab": "minecraft:stonecutting", "expect": "minecraft:stonecutting page 1/\\d+"}]
+do [{"screen": "jei_recipes:barbequesdelight:twisted_tray"}, {"wait": 3}, {"jei_tab": "minecraft:stonecutting", "expect": "minecraft:stonecutting page 1/\\d+"}]
+do [{"screen": "jei_recipes:farmersdelight:cherry_cutting_board"}, {"wait": 3}, {"jei_tab": "minecraft:crafting", "expect": "minecraft:crafting page 1/\\d+"}]
+do [{"screen": "jei_recipes:barbequesdelight:cherry_basin"}, {"wait": 3}, {"jei_tab": "minecraft:stonecutting", "expect": "minecraft:stonecutting page 1/\\d+"}]
+do [{"screen": "jei_recipes:barbequesdelight:cherry_tray"}, {"wait": 3}, {"jei_tab": "minecraft:stonecutting", "expect": "minecraft:stonecutting page 1/\\d+"}]
+do [{"screen": "jei_recipes:farmersdelight:bamboo_cutting_board"}, {"wait": 3}, {"jei_tab": "minecraft:crafting", "expect": "minecraft:crafting page 1/\\d+"}]
+do [{"screen": "jei_recipes:barbequesdelight:bamboo_basin"}, {"wait": 3}, {"jei_tab": "minecraft:stonecutting", "expect": "minecraft:stonecutting page 1/\\d+"}]
+do [{"screen": "jei_recipes:barbequesdelight:bamboo_tray"}, {"wait": 3}, {"jei_tab": "minecraft:stonecutting", "expect": "minecraft:stonecutting page 1/\\d+"}]
+do [{"screen": "jei_recipes:farmersdelight:driftwood_cutting_board"}, {"wait": 3}, {"jei_tab": "minecraft:crafting", "expect": "minecraft:crafting page 1/\\d+"}]
+do [{"screen": "jei_recipes:barbequesdelight:driftwood_basin"}, {"wait": 3}, {"jei_tab": "minecraft:stonecutting", "expect": "minecraft:stonecutting page 1/\\d+"}]
+do [{"screen": "jei_recipes:barbequesdelight:driftwood_tray"}, {"wait": 3}, {"jei_tab": "minecraft:stonecutting", "expect": "minecraft:stonecutting page 1/\\d+"}]
+do [{"screen": "jei_recipes:farmersdelight:dreamwood_cutting_board"}, {"wait": 3}, {"jei_tab": "minecraft:crafting", "expect": "minecraft:crafting page 1/\\d+"}]
+do [{"screen": "jei_recipes:barbequesdelight:dreamwood_basin"}, {"wait": 3}, {"jei_tab": "minecraft:stonecutting", "expect": "minecraft:stonecutting page 1/\\d+"}]
+do [{"screen": "jei_recipes:barbequesdelight:dreamwood_tray"}, {"wait": 3}, {"jei_tab": "minecraft:stonecutting", "expect": "minecraft:stonecutting page 1/\\d+"}]
+do [{"screen": "jei_recipes:farmersdelight:treated_wood_cutting_board"}, {"wait": 3}, {"jei_tab": "minecraft:crafting", "expect": "minecraft:crafting page 1/\\d+"}]
+do [{"screen": "jei_recipes:barbequesdelight:treated_wood_basin"}, {"wait": 3}, {"jei_tab": "minecraft:stonecutting", "expect": "minecraft:stonecutting page 1/\\d+"}]
+do [{"screen": "jei_recipes:barbequesdelight:treated_wood_tray"}, {"wait": 3}, {"jei_tab": "minecraft:stonecutting", "expect": "minecraft:stonecutting page 1/\\d+"}]
+do [{"screen": "jei_recipes:creativedelight:blossom_spice_rack"}, {"wait": 3}, {"jei_tab": "minecraft:crafting", "expect": "minecraft:crafting page 1/\\d+"}]
+do [{"screen": "jei_recipes:creativedelight:cherry_spice_rack"}, {"wait": 3}, {"jei_tab": "minecraft:crafting", "expect": "minecraft:crafting page 1/\\d+"}]
+do [{"screen": "jei_recipes:creativedelight:treated_wood_spice_rack"}, {"wait": 3}, {"jei_tab": "minecraft:crafting", "expect": "minecraft:crafting page 1/\\d+"}]
+do [{"screen": "jei_recipes:creativedelight:blossom_tool_rack"}, {"wait": 3}, {"jei_tab": "minecraft:crafting", "expect": "minecraft:crafting page 1/\\d+"}]
+do [{"screen": "jei_recipes:creativedelight:cherry_tool_rack"}, {"wait": 3}, {"jei_tab": "minecraft:crafting", "expect": "minecraft:crafting page 1/\\d+"}]
+do [{"screen": "jei_recipes:creativedelight:treated_wood_tool_rack"}, {"wait": 3}, {"jei_tab": "minecraft:crafting", "expect": "minecraft:crafting page 1/\\d+"}]
+do [{"screen": "jei_recipes:creativedelight:blossom_fruit_basket"}, {"wait": 3}, {"jei_tab": "minecraft:crafting", "expect": "minecraft:crafting page 1/\\d+"}]
+do [{"screen": "jei_recipes:creativedelight:cherry_fruit_basket"}, {"wait": 3}, {"jei_tab": "minecraft:crafting", "expect": "minecraft:crafting page 1/\\d+"}]
+do [{"screen": "jei_recipes:creativedelight:treated_wood_fruit_basket"}, {"wait": 3}, {"jei_tab": "minecraft:crafting", "expect": "minecraft:crafting page 1/\\d+"}]
+do [{"screen": "jei_recipes:creativedelight:blossom_composter"}, {"wait": 3}, {"jei_tab": "minecraft:crafting", "expect": "minecraft:crafting page 1/\\d+"}]
+do [{"screen": "jei_recipes:creativedelight:cherry_composter"}, {"wait": 3}, {"jei_tab": "minecraft:crafting", "expect": "minecraft:crafting page 1/\\d+"}]
+do [{"screen": "jei_recipes:creativedelight:treated_wood_composter"}, {"wait": 3}, {"jei_tab": "minecraft:crafting", "expect": "minecraft:crafting page 1/\\d+"}]
+do {"jei_search": "cherry spice rack", "expect": "creativedelight:cherry_spice_rack"}
+do {"jei_search": "livingwood spice rack", "expect": "\" n 0 "}
+do {"jei_search": "rubberwood spice rack", "expect": "\" n 0 "}
+do {"jei_search": "livingwood tool rack", "expect": "\" n 0 "}
+do [{"screen": "close"}, {"wait": 3}]
+reject (Unknown (item|block|block type|entity|or incomplete command)|Incorrect argument for command|That position is not loaded|No player was found)
+
+## CQ-WCT-09 | Six watering cans: capacity and area per tier; each tier its own texture
+@group client
+@client true
+@family client/tooltips/food
+@feature hearth_and_harvest
+@commands tooltip lines of the six cans; the six items side by side in the hotbar, shot
+@pass Water Level 0 of 8, 12, 16, 20, 32, 64 and an area of 1, 2, 3, 4, 5, 7; LOOK: six different colors
+@fails WateringCanTier, WateringCanItem.appendHoverText; the six item models
+@from farming/crops #33
+@code development/creativeDelight/members/hearth/src/main
+do [{"screen": "close"}, {"wait": 3}]
+do {"macro": "clean_shot"}
+do {"wait": "jei"}
+do {"tooltip_text": "hearthandharvest:watering_can", "expect": "0: *Copper Watering Can *$"}
+do {"tooltip_text": "hearthandharvest:watering_can", "expect": "Water Level: 0 / 8\\b"}
+do {"tooltip_text": "hearthandharvest:watering_can", "expect": "Area: 1x1\\b"}
+do {"tooltip_text": "hearthandharvest:iron_watering_can", "expect": "0: *Iron Watering Can *$"}
+do {"tooltip_text": "hearthandharvest:iron_watering_can", "expect": "Water Level: 0 / 12\\b"}
+do {"tooltip_text": "hearthandharvest:iron_watering_can", "expect": "Area: 2x2\\b"}
+do {"tooltip_text": "hearthandharvest:golden_watering_can", "expect": "0: *Golden Watering Can *$"}
+do {"tooltip_text": "hearthandharvest:golden_watering_can", "expect": "Water Level: 0 / 16\\b"}
+do {"tooltip_text": "hearthandharvest:golden_watering_can", "expect": "Area: 3x3\\b"}
+do {"tooltip_text": "hearthandharvest:diamond_watering_can", "expect": "0: *Diamond Watering Can *$"}
+do {"tooltip_text": "hearthandharvest:diamond_watering_can", "expect": "Water Level: 0 / 20\\b"}
+do {"tooltip_text": "hearthandharvest:diamond_watering_can", "expect": "Area: 4x4\\b"}
+do {"tooltip_text": "hearthandharvest:netherite_watering_can", "expect": "0: *Netherite Watering Can *$"}
+do {"tooltip_text": "hearthandharvest:netherite_watering_can", "expect": "Water Level: 0 / 32\\b"}
+do {"tooltip_text": "hearthandharvest:netherite_watering_can", "expect": "Area: 5x5\\b"}
+do {"tooltip_text": "hearthandharvest:dragon_watering_can", "expect": "0: *Dragon Watering Can *$"}
+do {"tooltip_text": "hearthandharvest:dragon_watering_can", "expect": "Water Level: 0 / 64\\b"}
+do {"tooltip_text": "hearthandharvest:dragon_watering_can", "expect": "Area: 7x7\\b"}
+> item replace entity @s hotbar.0 with hearthandharvest:watering_can
+> item replace entity @s hotbar.1 with hearthandharvest:iron_watering_can
+> item replace entity @s hotbar.2 with hearthandharvest:golden_watering_can
+> item replace entity @s hotbar.3 with hearthandharvest:diamond_watering_can
+> item replace entity @s hotbar.4 with hearthandharvest:netherite_watering_can
+> item replace entity @s hotbar.5 with hearthandharvest:dragon_watering_can
+do [{"screen": "inventory"}, {"wait": 10}]
+shot cans_hotbar
+look cans_hotbar: six watering cans in the hotbar row, each in the color of its tier (copper, iron, gold, diamond, netherite, dragon), none the same and no purple and black square
+do [{"screen": "close"}, {"wait": 3}]
+> clear @s
+do {"macro": "clean_shot_end"}
+reject (Unknown (item|block|block type|entity|or incomplete command)|Incorrect argument for command|That position is not loaded|No player was found)
+
+## CQ-FO-109 | Fermented Spider Eye: no poison on the tooltip, eaten with no effect
+@group client
+@client true
+@family client/tooltips/food
+@commands tooltips of the eye and, as the control, the plain Spider Eye; a hungry player eats one
+@pass the Spider Eye line says Poison, the fermented one has none; hunger rises and the effect list is empty
+@fails minecraft/food.js
+@from ingredients #45
+@code development/creativeDelight/src/main kubejs/assets/creativedelight/kubejs
+do [{"screen": "close"}, {"wait": 3}]
+do {"macro": "clean_shot"}
+do {"wait": "jei"}
+do {"tooltip_text": "minecraft:spider_eye", "expect": "Poison"}
+do {"tooltip_text": "minecraft:fermented_spider_eye", "expect": "0: *Fermented Spider Eye *$", "reject": "Poison"}
+> gamemode survival @s
+> effect give @s minecraft:hunger 20 60 true
+do {"wait": 200}
+> effect clear @s
+> item replace entity @s weapon.offhand with minecraft:air
+> item replace entity @s hotbar.4 with minecraft:fermented_spider_eye 2
+do [{"slot": 4}, {"wait": 5}, {"held": true, "expect": "main minecraft:fermented_spider_eye x2"}, {"eat": true}, {"wait": 10}, {"held": true, "expect": "main minecraft:fermented_spider_eye x1"}, {"effects": true, "expect": "^none"}]
+> clear @s
+> gamemode creative @s
+do {"macro": "clean_shot_end"}
+do [{"screen": "close"}, {"wait": 3}]
+reject (Unknown (item|block|block type|entity|or incomplete command)|Incorrect argument for command|That position is not loaded|No player was found)
+
+@@section 2
+@@title 1.4.0 run: placed food, jars, kitchen woods, the Food Dictionary
+@@family client/world/food
+@@feature creative_delight mixed_jars
+@@phase client
+@@date 2027-01-01
+@@reviewed 2027-01-01
+@@jars creativedelight creativecommon creativecompat creativedevtools
+@@sources feature_writeup/plan_1.4.0_run.md feature_writeup/mixed_jars.md feature_writeup/plan_wood_kitchen.md
+@@code development/creativeDelight/src/main development/creativeDelight/members
+
+## CQ-RC-229 | Placed pies and the Honey Cake: a knife takes a slice as an item; the other slices have a Cutting Board page
+@group client
+@client true
+@commands JEI Cutting Board tab of five slices; Cherry, Blueberry and Truffle Pie and a Honey Cake placed, one knife click each by the player
+@pass every slice has a Cutting Board tab; each placed one goes from bites=0 to 1 and gives one slice of its own; LOOK: a slice is missing from each
+@fails the placed pie blocks; placed_food_slices.json; the slice tags
+@from cakes-and-pies #3; baking/baked-goods #13; baking/baked-goods #14
+do [{"screen": "close"}, {"wait": 3}]
+do {"macro": "clean_shot"}
+do {"wait": "jei"}
+> gamerule randomTickSpeed 0
+> gamerule fallDamage false
+> forceload add 111000 0 111015 15
+do {"wait": 20}
+> fill 111000 120 0 111015 127 15 minecraft:air
+> fill 111000 119 0 111015 119 15 minecraft:grass_block
+> tp @s 111008.5 120 1.5 0 0
+do {"wait": "chunks"}
+> clear @s
+> gamemode survival @s
+do {"wait": 20}
+do [{"screen": "jei_recipes:farmersdelight:apple_pie_slice"}, {"wait": 3}, {"jei_tab": "farmersdelight:cutting", "expect": "farmersdelight:cutting page 1/\\d+"}]
+do [{"screen": "jei_recipes:farmersdelight:cake_slice"}, {"wait": 3}, {"jei_tab": "farmersdelight:cutting", "expect": "farmersdelight:cutting page 1/\\d+"}]
+do [{"screen": "jei_recipes:brewinandchewin:pizza_slice"}, {"wait": 3}, {"jei_tab": "farmersdelight:cutting", "expect": "farmersdelight:cutting page 1/\\d+"}]
+do [{"screen": "jei_recipes:brewinandchewin:quiche_slice"}, {"wait": 3}, {"jei_tab": "farmersdelight:cutting", "expect": "farmersdelight:cutting page 1/\\d+"}]
+do [{"screen": "jei_recipes:veggiesdelight:beetroot_brownie"}, {"wait": 3}, {"jei_tab": "farmersdelight:cutting", "expect": "farmersdelight:cutting page 1/\\d+"}]
+do [{"screen": "close"}, {"wait": 3}]
+> cdevtest use 111003 119 5 held=create_central_kitchen:cherry_pie face=up stand=111003,120,3
+> cdevtest state 111003 120 5
+expect pos=111003,120,5 state="[a-z_]+:cherry_pie\[bites=0
+> cdevtest use 111006 119 5 held=delightful:blueberry_pie face=up stand=111006,120,3
+> cdevtest state 111006 120 5
+expect pos=111006,120,5 state="[a-z_]+:blueberry_pie\[bites=0
+> cdevtest use 111009 119 5 held=create_central_kitchen:truffle_pie face=up stand=111009,120,3
+> cdevtest state 111009 120 5
+expect pos=111009,120,5 state="[a-z_]+:truffle_pie\[bites=0
+> cdevtest use 111012 119 5 held=createaddition:honey_cake face=up stand=111012,120,3
+> cdevtest state 111012 120 5
+expect pos=111012,120,5 state="[a-z_]+:honey_cake\[bites=0
+> clear @s
+> item replace entity @s hotbar.0 with farmersdelight:iron_knife
+do {"look": {"from": "111003.5 121.65 3.5", "at": "111003.5 120.2 5.5"}}
+do {"wait": 20}
+do [{"slot": 0}, {"wait": 5}, {"target": true, "expect": "cherry_pie"}, {"use": "block"}, {"wait": 10}]
+> cdevtest state 111003 120 5
+expect pos=111003,120,5 state="[a-z_]+:cherry_pie\[bites=1
+do {"wait": 10}
+> execute if entity @s[nbt={Inventory:[{id:"create_central_kitchen:cherry_pie_slice"}]}] run say CQRC229 cherry_pie
+> execute if entity @e[type=item,distance=..8,nbt={Item:{id:"create_central_kitchen:cherry_pie_slice"}}] run say CQRC229 cherry_pie
+expect \] CQRC229 cherry_pie$
+> kill @e[type=item,distance=..8]
+> clear @s
+> item replace entity @s hotbar.0 with farmersdelight:iron_knife
+do {"look": {"from": "111006.5 121.65 3.5", "at": "111006.5 120.2 5.5"}}
+do {"wait": 20}
+do [{"slot": 0}, {"wait": 5}, {"target": true, "expect": "blueberry_pie"}, {"use": "block"}, {"wait": 10}]
+> cdevtest state 111006 120 5
+expect pos=111006,120,5 state="[a-z_]+:blueberry_pie\[bites=1
+do {"wait": 10}
+> execute if entity @s[nbt={Inventory:[{id:"delightful:blueberry_pie_slice"}]}] run say CQRC229 blueberry_pie
+> execute if entity @e[type=item,distance=..8,nbt={Item:{id:"delightful:blueberry_pie_slice"}}] run say CQRC229 blueberry_pie
+expect \] CQRC229 blueberry_pie$
+> kill @e[type=item,distance=..8]
+> clear @s
+> item replace entity @s hotbar.0 with farmersdelight:iron_knife
+do {"look": {"from": "111009.5 121.65 3.5", "at": "111009.5 120.2 5.5"}}
+do {"wait": 20}
+do [{"slot": 0}, {"wait": 5}, {"target": true, "expect": "truffle_pie"}, {"use": "block"}, {"wait": 10}]
+> cdevtest state 111009 120 5
+expect pos=111009,120,5 state="[a-z_]+:truffle_pie\[bites=1
+do {"wait": 10}
+> execute if entity @s[nbt={Inventory:[{id:"create_central_kitchen:truffle_pie_slice"}]}] run say CQRC229 truffle_pie
+> execute if entity @e[type=item,distance=..8,nbt={Item:{id:"create_central_kitchen:truffle_pie_slice"}}] run say CQRC229 truffle_pie
+expect \] CQRC229 truffle_pie$
+> kill @e[type=item,distance=..8]
+> clear @s
+> item replace entity @s hotbar.0 with farmersdelight:iron_knife
+do {"look": {"from": "111012.5 121.65 3.5", "at": "111012.5 120.2 5.5"}}
+do {"wait": 20}
+do [{"slot": 0}, {"wait": 5}, {"target": true, "expect": "honey_cake"}, {"use": "block"}, {"wait": 10}]
+> cdevtest state 111012 120 5
+expect pos=111012,120,5 state="[a-z_]+:honey_cake\[bites=1
+do {"wait": 10}
+> execute if entity @s[nbt={Inventory:[{id:"create_central_kitchen:honey_cake_slice"}]}] run say CQRC229 honey_cake
+> execute if entity @e[type=item,distance=..8,nbt={Item:{id:"create_central_kitchen:honey_cake_slice"}}] run say CQRC229 honey_cake
+expect \] CQRC229 honey_cake$
+> kill @e[type=item,distance=..8]
+do {"look": {"from": "111008.5 123 1.5", "at": "111008.5 120 5.5"}}
+do {"wait": 20}
+shot pies hide=hand,crosshair
+look pies: Cherry Pie, Blueberry Pie, Truffle Pie and Honey Cake in a row, one slice missing from each, no purple and black model
+> fill 111000 119 0 111015 127 15 minecraft:air
+> forceload remove 111000 0 111015 15
+> gamerule randomTickSpeed 3
+> clear @s
+> gamemode creative @s
+do {"macro": "clean_shot_end"}
+do [{"screen": "close"}, {"wait": 3}]
+reject (\[cdevtest\] .*(done=0|error=|placed=false)|Unknown (item|block|block type|entity|or incomplete command)|Incorrect argument for command|That position is not loaded|No player was found)
+
+## CQ-FO-110 | Pancakes stack and take syrup in the world
+@group client
+@client true
+@feature item_merges
+@commands a Pancake placed and stacked to 3 by the player, syrup clicked on a second stack
+@pass pancakes=3; the other stack gets topping=syrup and keeps its count; LOOK: both stacks
+@fails supplementaries:pancake_syrup tag; the Supplementaries pancake block
+@from merges/baking #1; dishes/meals #37
+do [{"screen": "close"}, {"wait": 3}]
+do {"macro": "clean_shot"}
+do {"wait": "jei"}
+> gamerule randomTickSpeed 0
+> gamerule fallDamage false
+> forceload add 111100 0 111115 15
+do {"wait": 20}
+> fill 111100 120 0 111115 127 15 minecraft:air
+> fill 111100 119 0 111115 119 15 minecraft:grass_block
+> tp @s 111108.5 120 1.5 0 0
+do {"wait": "chunks"}
+> clear @s
+> gamemode survival @s
+do {"wait": 20}
+> setblock 111105 120 5 supplementaries:pancake[pancakes=1,topping=none]
+> setblock 111109 120 5 supplementaries:pancake[pancakes=2,topping=none]
+> item replace entity @s hotbar.0 with supplementaries:pancake 4
+> item replace entity @s hotbar.1 with rusticdelight:syrup 2
+do {"look": {"from": "111105.5 121.65 3.5", "at": "111105.5 120.05 5.5"}}
+do {"wait": 20}
+do [{"slot": 0}, {"wait": 5}, {"target": true, "expect": "block supplementaries:pancake"}, {"use": "block"}, {"wait": 10}, {"use": "block"}, {"wait": 10}]
+> cdevtest state 111105 120 5
+expect pos=111105,120,5 state="supplementaries:pancake\[(?=[^\]]*pancakes=3)(?=[^\]]*topping=none)
+do {"look": {"from": "111109.5 121.65 3.5", "at": "111109.5 120.1 5.5"}}
+do {"wait": 20}
+do [{"slot": 1}, {"wait": 5}, {"target": true, "expect": "block supplementaries:pancake"}, {"use": "block"}, {"wait": 10}]
+> cdevtest state 111109 120 5
+expect pos=111109,120,5 state="supplementaries:pancake\[(?=[^\]]*pancakes=2)(?=[^\]]*topping=syrup)
+do {"look": {"from": "111107.5 121.8 2.5", "at": "111107.5 120.1 5.5"}}
+do {"wait": 20}
+shot pancakes hide=hand,crosshair
+look pancakes: a stack of three plain pancakes and a stack of two with syrup on top
+> fill 111100 119 0 111115 127 15 minecraft:air
+> forceload remove 111100 0 111115 15
+> gamerule randomTickSpeed 3
+> clear @s
+> gamemode creative @s
+do {"macro": "clean_shot_end"}
+do [{"screen": "close"}, {"wait": 3}]
+reject (\[cdevtest\] .*(done=0|error=|placed=false)|Unknown (item|block|block type|entity|or incomplete command)|Incorrect argument for command|That position is not loaded|No player was found)
+
+## CQ-CD-52 | Corn Husk Bundle turns with the face it is placed on
+@group client
+@client true
+@family client/world/farming
+@feature corn_delight hearth_and_harvest
+@commands one placed on the ground, one on a west face, one on a north face
+@pass axis y, x and z; LOOK: the husks run along each axis
+@fails HHBlocks corn_husk_bundle, its blockstate and models
+@from farming/crops #50
+@code development/creativeDelight/members
+do [{"screen": "close"}, {"wait": 3}]
+do {"macro": "clean_shot"}
+do {"wait": "jei"}
+> gamerule randomTickSpeed 0
+> gamerule fallDamage false
+> forceload add 111130 0 111145 15
+do {"wait": 20}
+> fill 111130 120 0 111145 127 15 minecraft:air
+> fill 111130 119 0 111145 119 15 minecraft:grass_block
+> tp @s 111138.5 120 1.5 0 0
+do {"wait": "chunks"}
+> clear @s
+> gamemode survival @s
+do {"wait": 20}
+> setblock 111137 120 6 minecraft:smooth_stone
+> setblock 111141 120 7 minecraft:smooth_stone
+> cdevtest use 111133 119 5 held=hearthandharvest:corn_husk_bundle face=up stand=111133,120,3
+> cdevtest use 111137 120 6 held=hearthandharvest:corn_husk_bundle face=west stand=111134,120,6
+> cdevtest use 111141 120 7 held=hearthandharvest:corn_husk_bundle face=north stand=111141,120,4
+> cdevtest state 111133 120 5
+expect pos=111133,120,5 state="hearthandharvest:corn_husk_bundle\[axis=y\]"
+> cdevtest state 111136 120 6
+expect pos=111136,120,6 state="hearthandharvest:corn_husk_bundle\[axis=x\]"
+> cdevtest state 111141 120 6
+expect pos=111141,120,6 state="hearthandharvest:corn_husk_bundle\[axis=z\]"
+do {"look": {"from": "111137.5 123 1.5", "at": "111137.5 120.3 6.5"}}
+do {"wait": 20}
+shot husk_bundles hide=hand,crosshair
+look husk_bundles: three bundles, one standing, one lying left to right, one lying away from the camera; the tied ends sit at the ends of each
+> fill 111130 119 0 111145 127 15 minecraft:air
+> forceload remove 111130 0 111145 15
+> gamerule randomTickSpeed 3
+> clear @s
+> gamemode creative @s
+do {"macro": "clean_shot_end"}
+do [{"screen": "close"}, {"wait": 3}]
+reject (\[cdevtest\] .*(done=0|error=|placed=false)|Unknown (item|block|block type|entity|or incomplete command)|Incorrect argument for command|That position is not loaded|No player was found)
+
+## CQ-MJ-29 | New jar contents: dusts, gems, fuels and sweets in JEI, in the tooltip and as a picture
+@group client
+@client true
+@feature mixed_jars
+@commands JEI jar tab of six contents; the tooltip of two filled jars; five jars filled by clicks
+@pass each content has the Jar Storage tab; a jar item lists Redstone Dust x6, and Diamond and Emerald on a line each; the redstone jar gives light 4; LOOK: dust as a level, gems, coal and sweets as layers
+@fails JarMixing, JarDustRenderer, SupplementariesJarItemTooltipMixin; jar_tags.js; jei_world/jar_storage
+@from items/jars #2
+@code development/creativeCompat/src/main kubejs/assets/creativecommon/jei_world/jar_storage
+do [{"screen": "close"}, {"wait": 3}]
+do {"macro": "clean_shot"}
+do {"wait": "jei"}
+> gamerule randomTickSpeed 0
+> gamerule fallDamage false
+> forceload add 111160 0 111175 15
+do {"wait": 20}
+> fill 111160 120 0 111175 127 15 minecraft:air
+> fill 111160 119 0 111175 119 15 minecraft:grass_block
+> tp @s 111168.5 120 1.5 0 0
+do {"wait": "chunks"}
+> clear @s
+> gamemode survival @s
+do {"wait": 20}
+do [{"screen": "jei_uses:minecraft:redstone"}, {"wait": 3}, {"jei_tab": "creativecompat:world/jar_storage", "expect": "creativecompat:world/jar_storage page 1/\\d+"}]
+do [{"screen": "jei_uses:minecraft:glowstone_dust"}, {"wait": 3}, {"jei_tab": "creativecompat:world/jar_storage", "expect": "creativecompat:world/jar_storage page 1/\\d+"}]
+do [{"screen": "jei_uses:minecraft:gunpowder"}, {"wait": 3}, {"jei_tab": "creativecompat:world/jar_storage", "expect": "creativecompat:world/jar_storage page 1/\\d+"}]
+do [{"screen": "jei_uses:minecraft:diamond"}, {"wait": 3}, {"jei_tab": "creativecompat:world/jar_storage", "expect": "creativecompat:world/jar_storage page 1/\\d+"}]
+do [{"screen": "jei_uses:minecraft:charcoal"}, {"wait": 3}, {"jei_tab": "creativecompat:world/jar_storage", "expect": "creativecompat:world/jar_storage page 1/\\d+"}]
+do [{"screen": "jei_uses:cloudstorage:cotton_candy"}, {"wait": 3}, {"jei_tab": "creativecompat:world/jar_storage", "expect": "creativecompat:world/jar_storage page 1/\\d+"}]
+do [{"screen": "close"}, {"wait": 3}]
+do {"tooltip_text": "supplementaries:jar", "nbt": "{BlockEntityTag:{Items:[{Slot:0b,id:\"minecraft:redstone\",Count:3b},{Slot:1b,id:\"minecraft:redstone\",Count:3b}]}}", "expect": "Redstone Dust x ?6\\b"}
+do {"tooltip_text": "supplementaries:jar", "nbt": "{BlockEntityTag:{Items:[{Slot:0b,id:\"minecraft:diamond\",Count:1b},{Slot:1b,id:\"minecraft:emerald\",Count:1b},{Slot:2b,id:\"minecraft:diamond\",Count:1b}]}}", "expect": "Diamond x ?2\\b"}
+do {"tooltip_text": "supplementaries:jar", "nbt": "{BlockEntityTag:{Items:[{Slot:0b,id:\"minecraft:diamond\",Count:1b},{Slot:1b,id:\"minecraft:emerald\",Count:1b},{Slot:2b,id:\"minecraft:diamond\",Count:1b}]}}", "expect": "Emerald( x ?1)?\\b"}
+> setblock 111163 120 5 supplementaries:jar
+> setblock 111165 120 5 supplementaries:jar
+> setblock 111167 120 5 supplementaries:jar
+> setblock 111169 120 5 supplementaries:jar
+> setblock 111171 120 5 supplementaries:jar
+> setblock 111173 120 5 supplementaries:jar
+repeat 18
+> cdevtest use 111163 120 5 held=minecraft:redstone face=up
+end
+repeat 18
+> cdevtest use 111165 120 5 held=minecraft:glowstone_dust face=up
+end
+repeat 18
+> cdevtest use 111167 120 5 held=minecraft:gunpowder face=up
+end
+> cdevtest use 111169 120 5 held=minecraft:diamond face=up
+> cdevtest use 111169 120 5 held=minecraft:emerald face=up
+> cdevtest use 111169 120 5 held=minecraft:diamond face=up
+> cdevtest use 111169 120 5 held=minecraft:emerald face=up
+> cdevtest use 111169 120 5 held=minecraft:diamond face=up
+> cdevtest use 111169 120 5 held=minecraft:emerald face=up
+> cdevtest use 111171 120 5 held=minecraft:coal face=up
+> cdevtest use 111171 120 5 held=minecraft:charcoal face=up
+> cdevtest use 111171 120 5 held=minecraft:coal face=up
+> cdevtest use 111171 120 5 held=minecraft:charcoal face=up
+> cdevtest use 111171 120 5 held=minecraft:coal face=up
+> cdevtest use 111171 120 5 held=minecraft:charcoal face=up
+> cdevtest use 111173 120 5 held=supplementaries:candy face=up
+> cdevtest use 111173 120 5 held=create_confectionery:marshmallow face=up
+> cdevtest use 111173 120 5 held=create:bar_of_chocolate face=up
+> cdevtest use 111173 120 5 held=cloudstorage:cotton_candy face=up
+> cdevtest inv 111163 120 5
+expect verb=inv via=\S+ slots=12 filled=6\b
+> cdevtest inv 111169 120 5
+expect verb=inv via=\S+ slots=12 filled=6\b
+> cdevtest inv 111171 120 5
+expect verb=inv via=\S+ slots=12 filled=6\b
+> cdevtest inv 111173 120 5
+expect verb=inv via=\S+ slots=12 filled=4\b
+> cdevtest state 111163 120 5
+expect pos=111163,120,5 .*light_block=4\b
+do {"look": {"from": "111168.5 121.65 1.5", "at": "111168.5 120.4 5.5"}}
+do {"wait": 20}
+shot jars hide=hand,crosshair
+look jars: six jars side by side: red, yellow and dark gray dust up to half height as a level, then diamonds with emeralds, coal with charcoal, four sweets, each layer its own item
+> fill 111160 119 0 111175 127 15 minecraft:air
+> forceload remove 111160 0 111175 15
+> gamerule randomTickSpeed 3
+> clear @s
+> gamemode creative @s
+do {"macro": "clean_shot_end"}
+do [{"screen": "close"}, {"wait": 3}]
+reject (\[cdevtest\] .*(done=0|error=|placed=false)|Unknown (item|block|block type|entity|or incomplete command)|Incorrect argument for command|That position is not loaded|No player was found)
+
+## CQ-MJ-30 | Fruits Delight jam goes down as a jar when sneaking; four kinds share a block and all come back
+@group client
+@client true
+@feature vintage_delight mixed_jars
+@commands the player sneaks and places a Peach Jelly, then clicks an apple jelly, an Apple Sauce and an empty jar on it; the block is broken
+@pass the jam becomes a jam jar block and, with the second kind, a mixed block of 2, 3 and 4 jars; breaking it drops four items, one of each kind; LOOK: four different jars
+@fails FdJamJars, MixedMasonJarBlock
+@odds the same block on the server: MJ-26 and MJ-28; a broken client prediction shows here only
+@from items/jars #11; items/jars #14
+@code development/creativeDelight/members/vintage
+do [{"screen": "close"}, {"wait": 3}]
+do {"macro": "clean_shot"}
+do {"wait": "jei"}
+> gamerule randomTickSpeed 0
+> gamerule fallDamage false
+> forceload add 111190 0 111205 15
+do {"wait": 20}
+> fill 111190 120 0 111205 127 15 minecraft:air
+> fill 111190 119 0 111205 119 15 minecraft:grass_block
+> tp @s 111198.5 120 1.5 0 0
+do {"wait": "chunks"}
+> clear @s
+> gamemode survival @s
+do {"wait": 20}
+> item replace entity @s hotbar.0 with fruitsdelight:peach_jelly 1
+> item replace entity @s hotbar.1 with fruitsdelight:apple_jelly 2
+> item replace entity @s hotbar.2 with vintagedelight:apple_sauce_jar 2
+> item replace entity @s hotbar.3 with vintagedelight:empty_mason_jar 2
+do {"look": {"from": "111198.5 121.65 3.5", "at": "111198.5 119.9 5.5"}}
+do {"wait": 20}
+do [{"fly": false}, {"slot": 0}, {"wait": 5}, {"held": true, "expect": "main fruitsdelight:peach_jelly x1"}, {"walk": 16, "keys": "sneak use", "after": 5}, {"wait": 10}]
+> cdevtest state 111198 120 5
+expect pos=111198,120,5 state="vintagedelight:fd_peach_jam_jar\[[^\]]*jars=1
+do {"look": {"from": "111198.5 121.65 3.5", "at": "111198.5 120.2 5.5"}}
+do {"wait": 20}
+do [{"slot": 1}, {"wait": 5}, {"use": "block"}, {"wait": 10}, {"held": true, "expect": "main fruitsdelight:apple_jelly x1"}]
+> cdevtest state 111198 120 5
+expect pos=111198,120,5 state="vintagedelight:mixed_mason_jars\[[^\]]*jars=2
+do {"look": {"from": "111198.5 121.65 3.5", "at": "111198.5 120.2 5.5"}}
+do {"wait": 20}
+do [{"slot": 2}, {"wait": 5}, {"use": "block"}, {"wait": 10}, {"held": true, "expect": "main vintagedelight:apple_sauce_jar x1"}]
+> cdevtest state 111198 120 5
+expect pos=111198,120,5 state="vintagedelight:mixed_mason_jars\[[^\]]*jars=3
+do {"look": {"from": "111198.5 121.65 3.5", "at": "111198.5 120.2 5.5"}}
+do {"wait": 20}
+do [{"slot": 3}, {"wait": 5}, {"use": "block"}, {"wait": 10}, {"held": true, "expect": "main vintagedelight:empty_mason_jar x1"}]
+> cdevtest state 111198 120 5
+expect pos=111198,120,5 state="vintagedelight:mixed_mason_jars\[[^\]]*jars=4
+do {"look": {"from": "111198.5 121.65 3.2", "at": "111198.5 120.3 5.5"}}
+do {"wait": 20}
+shot four_jars hide=hand,crosshair
+look four_jars: four jars in one block: a peach jelly, an apple jelly, a sauce and an empty one
+> clear @s
+> kill @e[type=item,distance=..40]
+> setblock 111198 120 5 minecraft:air destroy
+do {"wait": 5}
+> execute if entity @e[type=item,distance=..40,nbt={Item:{id:"fruitsdelight:peach_jelly",Count:1b}}] run say CQMJ30 fruitsdelight:peach_jelly
+expect \] CQMJ30 fruitsdelight:peach_jelly$
+> execute if entity @e[type=item,distance=..40,nbt={Item:{id:"fruitsdelight:apple_jelly",Count:1b}}] run say CQMJ30 fruitsdelight:apple_jelly
+expect \] CQMJ30 fruitsdelight:apple_jelly$
+> execute if entity @e[type=item,distance=..40,nbt={Item:{id:"vintagedelight:apple_sauce_jar",Count:1b}}] run say CQMJ30 vintagedelight:apple_sauce_jar
+expect \] CQMJ30 vintagedelight:apple_sauce_jar$
+> execute if entity @e[type=item,distance=..40,nbt={Item:{id:"vintagedelight:empty_mason_jar",Count:1b}}] run say CQMJ30 vintagedelight:empty_mason_jar
+expect \] CQMJ30 vintagedelight:empty_mason_jar$
+> fill 111190 119 0 111205 127 15 minecraft:air
+> forceload remove 111190 0 111205 15
+> gamerule randomTickSpeed 3
+> clear @s
+> gamemode creative @s
+do {"macro": "clean_shot_end"}
+do [{"screen": "close"}, {"wait": 3}]
+reject (\[cdevtest\] .*(done=0|error=|placed=false)|Unknown (item|block|block type|entity|or incomplete command)|Incorrect argument for command|That position is not loaded|No player was found)
+
+## CQ-KT-43 | Looks: the kitchen blocks of nine woods stand in their own wood
+@group client
+@client true
+@feature creative_delight barbeques_delight
+@commands board, basin, tray, composter, basket and both racks of each wood in rows; the client log searched for missing models
+@pass every block stands; no missing model or texture for them; LOOK: each column in its own wood
+@fails blockstates and models of the kitchen blocks; the run-time wood art (compat/art)
+@from wood-recipes #4; wood-recipes #8
+do [{"screen": "close"}, {"wait": 3}]
+do {"macro": "clean_shot"}
+do {"wait": "jei"}
+> gamerule randomTickSpeed 0
+> gamerule fallDamage false
+> forceload add 111220 0 111235 15
+do {"wait": 20}
+> fill 111220 120 0 111235 127 15 minecraft:air
+> fill 111220 119 0 111235 119 15 minecraft:smooth_stone
+> tp @s 111228.5 120 1.5 0 0
+do {"wait": "chunks"}
+> clear @s
+> gamemode survival @s
+do {"wait": 20}
+> fill 111222 120 9 111230 124 9 minecraft:smooth_stone
+> setblock 111222 123 8 creativedelight:blossom_spice_rack[facing=north]
+> setblock 111222 122 8 creativedelight:blossom_tool_rack[facing=north]
+> setblock 111222 120 8 creativedelight:blossom_composter
+> setblock 111222 120 7 creativedelight:blossom_fruit_basket
+> setblock 111222 120 6 barbequesdelight:blossom_basin
+> setblock 111222 120 5 barbequesdelight:blossom_tray
+> setblock 111222 120 4 farmersdelight:blossom_cutting_board
+> setblock 111223 123 8 creativedelight:cherry_spice_rack[facing=north]
+> setblock 111223 122 8 creativedelight:cherry_tool_rack[facing=north]
+> setblock 111223 120 8 creativedelight:cherry_composter
+> setblock 111223 120 7 creativedelight:cherry_fruit_basket
+> setblock 111223 120 6 barbequesdelight:cherry_basin
+> setblock 111223 120 5 barbequesdelight:cherry_tray
+> setblock 111223 120 4 farmersdelight:cherry_cutting_board
+> setblock 111224 123 8 creativedelight:ancient_spice_rack[facing=north]
+> setblock 111224 122 8 creativedelight:ancient_tool_rack[facing=north]
+> setblock 111224 120 8 creativedelight:ancient_composter
+> setblock 111224 120 7 creativedelight:ancient_fruit_basket
+> setblock 111224 120 6 barbequesdelight:ancient_basin
+> setblock 111224 120 5 barbequesdelight:ancient_tray
+> setblock 111224 120 4 farmersdelight:ancient_cutting_board
+> setblock 111225 123 8 creativedelight:azalea_spice_rack[facing=north]
+> setblock 111225 122 8 creativedelight:azalea_tool_rack[facing=north]
+> setblock 111225 120 8 creativedelight:azalea_composter
+> setblock 111225 120 7 creativedelight:azalea_fruit_basket
+> setblock 111225 120 6 barbequesdelight:azalea_basin
+> setblock 111225 120 5 barbequesdelight:azalea_tray
+> setblock 111225 120 4 farmersdelight:azalea_cutting_board
+> setblock 111226 123 8 creativedelight:twisted_spice_rack[facing=north]
+> setblock 111226 122 8 creativedelight:twisted_tool_rack[facing=north]
+> setblock 111226 120 8 creativedelight:twisted_composter
+> setblock 111226 120 7 creativedelight:twisted_fruit_basket
+> setblock 111226 120 6 barbequesdelight:twisted_basin
+> setblock 111226 120 5 barbequesdelight:twisted_tray
+> setblock 111226 120 4 farmersdelight:twisted_cutting_board
+> setblock 111227 123 8 creativedelight:bamboo_spice_rack[facing=north]
+> setblock 111227 122 8 creativedelight:bamboo_tool_rack[facing=north]
+> setblock 111227 120 8 creativedelight:bamboo_composter
+> setblock 111227 120 7 creativedelight:bamboo_fruit_basket
+> setblock 111227 120 6 barbequesdelight:bamboo_basin
+> setblock 111227 120 5 barbequesdelight:bamboo_tray
+> setblock 111227 120 4 farmersdelight:bamboo_cutting_board
+> setblock 111228 123 8 creativedelight:driftwood_spice_rack[facing=north]
+> setblock 111228 122 8 creativedelight:driftwood_tool_rack[facing=north]
+> setblock 111228 120 8 creativedelight:driftwood_composter
+> setblock 111228 120 7 creativedelight:driftwood_fruit_basket
+> setblock 111228 120 6 barbequesdelight:driftwood_basin
+> setblock 111228 120 5 barbequesdelight:driftwood_tray
+> setblock 111228 120 4 farmersdelight:driftwood_cutting_board
+> setblock 111229 123 8 creativedelight:dreamwood_spice_rack[facing=north]
+> setblock 111229 122 8 creativedelight:dreamwood_tool_rack[facing=north]
+> setblock 111229 120 8 creativedelight:dreamwood_composter
+> setblock 111229 120 7 creativedelight:dreamwood_fruit_basket
+> setblock 111229 120 6 barbequesdelight:dreamwood_basin
+> setblock 111229 120 5 barbequesdelight:dreamwood_tray
+> setblock 111229 120 4 farmersdelight:dreamwood_cutting_board
+> setblock 111230 123 8 creativedelight:treated_wood_spice_rack[facing=north]
+> setblock 111230 122 8 creativedelight:treated_wood_tool_rack[facing=north]
+> setblock 111230 120 8 creativedelight:treated_wood_composter
+> setblock 111230 120 7 creativedelight:treated_wood_fruit_basket
+> setblock 111230 120 6 barbequesdelight:treated_wood_basin
+> setblock 111230 120 5 barbequesdelight:treated_wood_tray
+> setblock 111230 120 4 farmersdelight:treated_wood_cutting_board
+> execute if block 111222 123 8 creativedelight:blossom_spice_rack run say CQKT43 creativedelight:blossom_spice_rack
+expect \] CQKT43 creativedelight:blossom_spice_rack$
+> execute if block 111222 120 5 barbequesdelight:blossom_tray run say CQKT43 barbequesdelight:blossom_tray
+expect \] CQKT43 barbequesdelight:blossom_tray$
+> execute if block 111222 120 4 farmersdelight:blossom_cutting_board run say CQKT43 farmersdelight:blossom_cutting_board
+expect \] CQKT43 farmersdelight:blossom_cutting_board$
+> execute if block 111223 123 8 creativedelight:cherry_spice_rack run say CQKT43 creativedelight:cherry_spice_rack
+expect \] CQKT43 creativedelight:cherry_spice_rack$
+> execute if block 111223 120 5 barbequesdelight:cherry_tray run say CQKT43 barbequesdelight:cherry_tray
+expect \] CQKT43 barbequesdelight:cherry_tray$
+> execute if block 111223 120 4 farmersdelight:cherry_cutting_board run say CQKT43 farmersdelight:cherry_cutting_board
+expect \] CQKT43 farmersdelight:cherry_cutting_board$
+> execute if block 111224 123 8 creativedelight:ancient_spice_rack run say CQKT43 creativedelight:ancient_spice_rack
+expect \] CQKT43 creativedelight:ancient_spice_rack$
+> execute if block 111224 120 5 barbequesdelight:ancient_tray run say CQKT43 barbequesdelight:ancient_tray
+expect \] CQKT43 barbequesdelight:ancient_tray$
+> execute if block 111224 120 4 farmersdelight:ancient_cutting_board run say CQKT43 farmersdelight:ancient_cutting_board
+expect \] CQKT43 farmersdelight:ancient_cutting_board$
+> execute if block 111225 123 8 creativedelight:azalea_spice_rack run say CQKT43 creativedelight:azalea_spice_rack
+expect \] CQKT43 creativedelight:azalea_spice_rack$
+> execute if block 111225 120 5 barbequesdelight:azalea_tray run say CQKT43 barbequesdelight:azalea_tray
+expect \] CQKT43 barbequesdelight:azalea_tray$
+> execute if block 111225 120 4 farmersdelight:azalea_cutting_board run say CQKT43 farmersdelight:azalea_cutting_board
+expect \] CQKT43 farmersdelight:azalea_cutting_board$
+> execute if block 111226 123 8 creativedelight:twisted_spice_rack run say CQKT43 creativedelight:twisted_spice_rack
+expect \] CQKT43 creativedelight:twisted_spice_rack$
+> execute if block 111226 120 5 barbequesdelight:twisted_tray run say CQKT43 barbequesdelight:twisted_tray
+expect \] CQKT43 barbequesdelight:twisted_tray$
+> execute if block 111226 120 4 farmersdelight:twisted_cutting_board run say CQKT43 farmersdelight:twisted_cutting_board
+expect \] CQKT43 farmersdelight:twisted_cutting_board$
+> execute if block 111227 123 8 creativedelight:bamboo_spice_rack run say CQKT43 creativedelight:bamboo_spice_rack
+expect \] CQKT43 creativedelight:bamboo_spice_rack$
+> execute if block 111227 120 5 barbequesdelight:bamboo_tray run say CQKT43 barbequesdelight:bamboo_tray
+expect \] CQKT43 barbequesdelight:bamboo_tray$
+> execute if block 111227 120 4 farmersdelight:bamboo_cutting_board run say CQKT43 farmersdelight:bamboo_cutting_board
+expect \] CQKT43 farmersdelight:bamboo_cutting_board$
+> execute if block 111228 123 8 creativedelight:driftwood_spice_rack run say CQKT43 creativedelight:driftwood_spice_rack
+expect \] CQKT43 creativedelight:driftwood_spice_rack$
+> execute if block 111228 120 5 barbequesdelight:driftwood_tray run say CQKT43 barbequesdelight:driftwood_tray
+expect \] CQKT43 barbequesdelight:driftwood_tray$
+> execute if block 111228 120 4 farmersdelight:driftwood_cutting_board run say CQKT43 farmersdelight:driftwood_cutting_board
+expect \] CQKT43 farmersdelight:driftwood_cutting_board$
+> execute if block 111229 123 8 creativedelight:dreamwood_spice_rack run say CQKT43 creativedelight:dreamwood_spice_rack
+expect \] CQKT43 creativedelight:dreamwood_spice_rack$
+> execute if block 111229 120 5 barbequesdelight:dreamwood_tray run say CQKT43 barbequesdelight:dreamwood_tray
+expect \] CQKT43 barbequesdelight:dreamwood_tray$
+> execute if block 111229 120 4 farmersdelight:dreamwood_cutting_board run say CQKT43 farmersdelight:dreamwood_cutting_board
+expect \] CQKT43 farmersdelight:dreamwood_cutting_board$
+> execute if block 111230 123 8 creativedelight:treated_wood_spice_rack run say CQKT43 creativedelight:treated_wood_spice_rack
+expect \] CQKT43 creativedelight:treated_wood_spice_rack$
+> execute if block 111230 120 5 barbequesdelight:treated_wood_tray run say CQKT43 barbequesdelight:treated_wood_tray
+expect \] CQKT43 barbequesdelight:treated_wood_tray$
+> execute if block 111230 120 4 farmersdelight:treated_wood_cutting_board run say CQKT43 farmersdelight:treated_wood_cutting_board
+expect \] CQKT43 farmersdelight:treated_wood_cutting_board$
+do {"look": {"from": "111224.5 123.5 0.5", "at": "111224.5 121 6.5"}}
+do {"wait": 20}
+shot woods_left hide=hand,crosshair
+do {"look": {"from": "111228.5 123.5 0.5", "at": "111228.5 121 6.5"}}
+do {"wait": 20}
+shot woods_right hide=hand,crosshair
+shell ! grep -iE "(missing|unable to load|could not).*(texture|model|blockstate)" logs/latest.log | grep -E "(ancient|azalea|blossom|twisted|cherry|bamboo|driftwood|dreamwood|treated_wood)_(cutting_board|basin|tray|composter|fruit_basket|spice_rack|tool_rack)" | head -5 | grep .
+look woods_left, woods_right: nine columns from Blossom, Cherry, Ancient, Azalea, Twisted, Bamboo, Driftwood, Dreamwood to Treated Wood; each column one wood color on all seven blocks, no purple and black
+> fill 111220 119 0 111235 127 15 minecraft:air
+> forceload remove 111220 0 111235 15
+> gamerule randomTickSpeed 3
+> clear @s
+> gamemode creative @s
+do {"macro": "clean_shot_end"}
+do [{"screen": "close"}, {"wait": 3}]
+reject (\[cdevtest\] .*(done=0|error=|placed=false)|Unknown (item|block|block type|entity|or incomplete command)|Incorrect argument for command|That position is not loaded|No player was found)
+
+## CQ-KT-44 | Look: Blossom is lighter than Cherry
+@group client
+@client true
+@feature creative_delight
+@commands planks, log, stairs and slab of both woods side by side
+@pass LOOK: the two woods tell apart at once
+@fails WoodRules.blossom, WoodArt
+@from wood-recipes #7
+@code development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/compat/art
+do [{"screen": "close"}, {"wait": 3}]
+do {"macro": "clean_shot"}
+do {"wait": "jei"}
+> gamerule randomTickSpeed 0
+> gamerule fallDamage false
+> forceload add 111250 0 111265 15
+do {"wait": 20}
+> fill 111250 120 0 111265 127 15 minecraft:air
+> fill 111250 119 0 111265 119 15 minecraft:grass_block
+> tp @s 111258.5 120 1.5 0 0
+do {"wait": "chunks"}
+> clear @s
+> gamemode survival @s
+do {"wait": 20}
+> fill 111253 120 6 111256 122 6 quark:blossom_planks
+> fill 111259 120 6 111262 122 6 vinery:cherry_planks
+> execute if block 111253 120 6 quark:blossom_planks if block 111259 120 6 vinery:cherry_planks run say CQKT44 stands
+expect \] CQKT44 stands$
+do {"look": {"from": "111258.5 121.65 1.5", "at": "111258.5 121.3 6.5"}}
+do {"wait": 20}
+shot blossom_cherry hide=hand,crosshair
+look blossom_cherry: left Blossom, right Cherry; Blossom is paler and lighter, approved as P3 pale 1 in plan_wood_kitchen.md R22
+> fill 111250 119 0 111265 127 15 minecraft:air
+> forceload remove 111250 0 111265 15
+> gamerule randomTickSpeed 3
+> clear @s
+> gamemode creative @s
+do {"macro": "clean_shot_end"}
+do [{"screen": "close"}, {"wait": 3}]
+reject (\[cdevtest\] .*(done=0|error=|placed=false)|Unknown (item|block|block type|entity|or incomplete command)|Incorrect argument for command|That position is not loaded|No player was found)
+
+## CQ-FDI-13 | Food Dictionary: the Custom sort can be picked and is saved
+@group client
+@client true
+@family client/screens/food
+@feature food_dictionary
+@commands two foods eaten; the book opened, the sort button clicked five times on the eaten page; the client config read; a sixth click
+@pass eatenSort goes from NEWEST_UNLOCK to CUSTOM, which the button skips while the list is empty, and back to NEWEST_UNLOCK; LOOK: the page with the custom icon
+@fails FoodDictionarySort, CarrotBookScreenMixin; [foodDictionary] customOrder in solraspberrypie-client.toml
+@odds the order itself is the generator check: python3 tools/gen_food_dict_order.py --check
+@from food-tuning #15
+@code development/solRaspberryPie/src/main/java tools/gen_food_dict_order.py
+do [{"screen": "close"}, {"wait": 3}]
+do {"macro": "clean_shot"}
+do {"wait": "jei"}
+shell grep -q 'customOrder = \["' config/solraspberrypie-client.toml && grep -q 'eatenSort = "NEWEST_UNLOCK"' config/solraspberrypie-client.toml
+> gamemode survival @s
+> foodlist clear
+> effect give @s minecraft:hunger 20 60 true
+do {"wait": 200}
+> effect clear @s
+> item replace entity @s weapon.offhand with minecraft:air
+> item replace entity @s hotbar.4 with minecraft:apple
+do [{"slot": 4}, {"wait": 5}, {"eat": true}, {"wait": 10}]
+> item replace entity @s weapon.offhand with minecraft:air
+> item replace entity @s hotbar.4 with minecraft:bread
+do [{"slot": 4}, {"wait": 5}, {"eat": true}, {"wait": 10}]
+> item replace entity @s hotbar.4 with solcarrot:food_book
+do [{"slot": 4}, {"wait": 5}, {"use": "item"}, {"wait": "screen:FoodBookScreen"}, {"wait": 10}, {"click_widget": {"class": "PageFlipButton", "n": 1}}, {"wait": 10}, {"widgets": true, "expect": "^2 Button "}]
+do [{"click_widget": 2}, {"wait": 5}, {"click_widget": 2}, {"wait": 5}, {"click_widget": 2}, {"wait": 5}, {"click_widget": 2}, {"wait": 5}, {"click_widget": 2}, {"wait": 5}]
+shell grep -q 'eatenSort = "CUSTOM"' config/solraspberrypie-client.toml
+shot custom_sort
+do [{"click_widget": 2}, {"wait": 5}]
+shell grep -q 'eatenSort = "NEWEST_UNLOCK"' config/solraspberrypie-client.toml
+do [{"screen": "close"}, {"wait": 3}]
+look custom_sort: the eaten page lists Apple and Bread and the sort button shows the custom icon
+> clear @s
+> gamemode creative @s
+do {"macro": "clean_shot_end"}
+reject (Unknown (item|block|block type|entity|or incomplete command)|Incorrect argument for command|That position is not loaded|No player was found)
+
+## CQ-BBQ-57 | Look: the seven barbeque flavors have their own overlay on seasoned food
+@group client
+@client true
+@family client/screens/food
+@feature barbeques_delight
+@commands one grilled skewer per flavor in the hotbar with a plain one; the flavor line of each tooltip read
+@pass each tooltip names its flavor; LOOK: seven overlays that differ from the plain skewer and from each other
+@fails FlavoredItemModel, models/item/seasoned of barbequesdelight
+@from food/seasoning #20
+@code development/creativeDelight/members/barbeques/src/main/resources/assets/barbequesdelight
+do [{"screen": "close"}, {"wait": 3}]
+do {"macro": "clean_shot"}
+do {"wait": "jei"}
+> item replace entity @s hotbar.0 with barbequesdelight:grilled_beef_skewer
+> item replace entity @s hotbar.1 with barbequesdelight:grilled_beef_skewer{Flavors:["barbequesdelight:cumin"]}
+do {"tooltip_text": "barbequesdelight:grilled_beef_skewer", "nbt": "{Flavors:[\"barbequesdelight:cumin\"]}", "expect": "[1-9]\\d*: .*Cumin"}
+> item replace entity @s hotbar.2 with barbequesdelight:grilled_beef_skewer{Flavors:["barbequesdelight:pepper"]}
+do {"tooltip_text": "barbequesdelight:grilled_beef_skewer", "nbt": "{Flavors:[\"barbequesdelight:pepper\"]}", "expect": "[1-9]\\d*: .*Pepper"}
+> item replace entity @s hotbar.3 with barbequesdelight:grilled_beef_skewer{Flavors:["barbequesdelight:chili"]}
+do {"tooltip_text": "barbequesdelight:grilled_beef_skewer", "nbt": "{Flavors:[\"barbequesdelight:chili\"]}", "expect": "[1-9]\\d*: .*Chili"}
+> item replace entity @s hotbar.4 with barbequesdelight:grilled_beef_skewer{Flavors:["barbequesdelight:honey_mustard"]}
+do {"tooltip_text": "barbequesdelight:grilled_beef_skewer", "nbt": "{Flavors:[\"barbequesdelight:honey_mustard\"]}", "expect": "[1-9]\\d*: .*Honey Mustard"}
+> item replace entity @s hotbar.5 with barbequesdelight:grilled_beef_skewer{Flavors:["barbequesdelight:buffalo"]}
+do {"tooltip_text": "barbequesdelight:grilled_beef_skewer", "nbt": "{Flavors:[\"barbequesdelight:buffalo\"]}", "expect": "[1-9]\\d*: .*Buffalo"}
+> item replace entity @s hotbar.6 with barbequesdelight:grilled_beef_skewer{Flavors:["barbequesdelight:barbeque"]}
+do {"tooltip_text": "barbequesdelight:grilled_beef_skewer", "nbt": "{Flavors:[\"barbequesdelight:barbeque\"]}", "expect": "[1-9]\\d*: .*Barbe"}
+> item replace entity @s hotbar.7 with barbequesdelight:grilled_beef_skewer{Flavors:["barbequesdelight:grilled"]}
+do {"tooltip_text": "barbequesdelight:grilled_beef_skewer", "nbt": "{Flavors:[\"barbequesdelight:grilled\"]}", "expect": "[1-9]\\d*: .*Grilled"}
+do [{"screen": "inventory"}, {"wait": 10}]
+shot seasoned
+look seasoned: eight beef skewers in the hotbar row, the first plain, the others each with its own overlay (cumin, pepper, chili, honey mustard, buffalo, barbeque, grilled); none plain, none the same
+do [{"screen": "close"}, {"wait": 3}]
+> clear @s
+do {"macro": "clean_shot_end"}
+reject (Unknown (item|block|block type|entity|or incomplete command)|Incorrect argument for command|That position is not loaded|No player was found)
+
+## CQ-RPI-134 | Look: Liquid Diet Log beside the Diet Log
+@group client
+@client true
+@family client/screens/food
+@feature raspberry_pie
+@commands names of both books; both in the hotbar, shot
+@pass the two names; LOOK: the same book in two color sets
+@fails models/item/liquid_diet_log.json and its texture
+@from food/types-and-tuning #35
+@code development/solRaspberryPie/src/main/resources/assets/solraspberrypie
+do [{"screen": "close"}, {"wait": 3}]
+do {"macro": "clean_shot"}
+do {"wait": "jei"}
+do {"tooltip_text": "solraspberrypie:liquid_diet_log", "expect": "0: *Liquid Diet Log *$"}
+do {"tooltip_text": "solapplepie:food_book", "expect": "0: *Diet Log *$"}
+> item replace entity @s hotbar.3 with solapplepie:food_book
+> item replace entity @s hotbar.5 with solraspberrypie:liquid_diet_log
+do [{"screen": "inventory"}, {"wait": 10}]
+shot diet_logs
+look diet_logs: two books in the hotbar row, the right one the Liquid Diet Log in its own colors, no purple and black square
+do [{"screen": "close"}, {"wait": 3}]
+> clear @s
+do {"macro": "clean_shot_end"}
+reject (Unknown (item|block|block type|entity|or incomplete command)|Incorrect argument for command|That position is not loaded|No player was found)
+
+## CQ-CN-13 | Opening a can plays the lid sound once, for the player who opens it
+@group client
+@client true
+@family client/world/food
+@feature cans
+@commands a server script that logs every item.break sound event of the client world is added, /reload; a hungry player eats two servings of one can
+@pass one client-side sound for the first serving, none for the second
+@fails CanServings.finishServing (playSound when no open can is there); no sound line at all with the can eaten: the probe (rig)
+@odds a /reload in a client costs about 430 MB of heap: last row. If the game folder links kubejs instead of copying it, the shell step refuses
+@from canning #27
+@code development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/food/CanServings.java
+do [{"screen": "close"}, {"wait": 3}]
+do {"macro": "clean_shot"}
+do {"wait": "jei"}
+shell test ! -L kubejs && test ! -L kubejs/server_scripts && printf "%s\n" '/* SPDX-License-Identifier: GPL-3.0-only. Scratch-only probe of run r0101: logs item.break sounds and their side */ (() => { const $ZF = Java.loadClass("net.minecraftforge.common.MinecraftForge"), $ZP = Java.loadClass("net.minecraftforge.eventbus.api.EventPriority"), $ZS = Java.loadClass("net.minecraftforge.event.PlayLevelSoundEvent$AtPosition"), $ZL = Java.loadClass("net.minecraft.server.level.ServerLevel"); $ZF.EVENT_BUS.addListener($ZP.LOW, false, $ZS, e => { var s = e.getSound(); if (s != null && String(s.getLocation()) == "minecraft:entity.item.break") console.info("[zsnd] break side=" + (e.getLevel() instanceof $ZL ? "server" : "client") + " volume=" + e.getOriginalVolume()) }); console.info("[zsnd] ready") })()' > kubejs/server_scripts/zz_r0101_sound.js
+do [{"cmd": "reload", "allow_fail": true}, {"wait": 300}, {"wait": "jei"}]
+waitlog \[zsnd\] ready 120
+> gamemode survival @s
+> effect give @s minecraft:hunger 20 60 true
+do {"wait": 250}
+> effect clear @s
+> item replace entity @s weapon.offhand with minecraft:air
+> item replace entity @s hotbar.4 with creativedelight:canned_bayberry_soup
+do [{"slot": 4}, {"wait": 5}, {"eat": true}, {"wait": 15}, {"held": true, "expect": "main creativedelight:canned_bayberry_soup x1"}]
+> data get entity @s SelectedItem
+expect CanServings: 3\b
+count \[zsnd\] break side=client == 1
+do [{"slot": 4}, {"wait": 5}, {"eat": true}, {"wait": 15}]
+> data get entity @s SelectedItem
+expect CanServings: 2\b
+count \[zsnd\] break side=client == 1
+shell rm -f kubejs/server_scripts/zz_r0101_sound.js
+> effect clear @s
+> clear @s
+> gamemode creative @s
+do {"macro": "clean_shot_end"}
+do [{"screen": "close"}, {"wait": 3}]
+reject \[zsnd\] error
+reject (Unknown (item|block|block type|entity|or incomplete command)|Incorrect argument for command|That position is not loaded|No player was found)

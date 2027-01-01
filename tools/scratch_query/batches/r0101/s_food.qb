@@ -1,0 +1,74 @@
+# SPDX-License-Identifier: GPL-3.0-only
+# Run r0101 (plan_1.4.0_run.md, group write, 2027-01-01): server rows of the food and recipe half. Only canning #27 still has its server tier open.
+# The prep line writes a small listener into the server's own kubejs/server_scripts: it logs "[zsnd] break side=..." for each item.break sound event.
+
+@@section 1
+@@title 1.4.0 run: the can opening sound
+@@family server/player/food
+@@feature cans
+@@phase server
+@@date 2027-01-01
+@@reviewed 2027-01-01
+@@prep difficulty=normal spawn-monsters=false spawn-animals=false spawn-npcs=false
+@@prep run printf "%s\n" '/* SPDX-License-Identifier: GPL-3.0-only. Scratch-only probe of run r0101: logs item.break sounds and their side */ (() => { const $ZF = Java.loadClass("net.minecraftforge.common.MinecraftForge"), $ZP = Java.loadClass("net.minecraftforge.eventbus.api.EventPriority"), $ZS = Java.loadClass("net.minecraftforge.event.PlayLevelSoundEvent$AtPosition"), $ZL = Java.loadClass("net.minecraft.server.level.ServerLevel"); $ZF.EVENT_BUS.addListener($ZP.LOW, false, $ZS, e => { var s = e.getSound(); if (s != null && String(s.getLocation()) == "minecraft:entity.item.break") console.info("[zsnd] break side=" + (e.getLevel() instanceof $ZL ? "server" : "client") + " volume=" + e.getOriginalVolume()) }); console.info("[zsnd] ready") })()' > kubejs/server_scripts/zz_r0101_sound.js
+@@jars creativedelight creativecommon creativedevtools
+@@sources feature_writeup/plan_1.4.0_run.md feature_writeup/plan_food_farming.md
+@@code development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/food
+
+## SQ-CN-13 | The first serving of a full can plays the lid sound once, the other servings none; a second can plays it again
+@group A
+@commands a bot at 4 hunger eats two servings of one Canned Bayberry Juice, one serving of a can that is already open, one of a new can, and an apple
+@pass one item.break sound for the first serving of each full can (2 in all), none for the second serving, the open can or the apple; 3, then 2 servings left
+@fails CanServings.finishServing (open < 0). No [zsnd] ready line: the prep listener did not load (rig)
+@odds the server event only proves the code runs once; that the eater hears it is CQ-CN-13
+@from canning #27
+@code development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/food/CanServings.java
+pace 0.4
+bootexpect \[zsnd\] ready
+> gamerule doMobSpawning false
+> forceload add 341000 34000 341015 34015
+sleep 3
+> pbot spawn cn13 341008.5 -60 34008.5 minecraft:overworld survival
+waitlog \[starter-kit\] .* kit given to cn13 30
+sleep 1
+> clear cn13
+> effect clear cn13
+> pbot pickup cn13 off
+# a control: food that is no can makes no lid sound
+> pbot hunger cn13 4 0
+> item replace entity cn13 weapon.mainhand with minecraft:apple
+> pbot eat cn13 main
+waitlog verb=pbot\.useitem bot=cn13 end=finish item=minecraft:apple 20
+count \[zsnd\] break side=server == 0
+# a full can: the lid sound, 3 servings left
+> pbot hunger cn13 4 0
+> item replace entity cn13 weapon.mainhand with creativedelight:canned_bayberry_soup
+> pbot eat cn13 main
+sleep 4
+> data get entity cn13 SelectedItem
+expect cn13 has the following entity data: (?=.*creativedelight:canned_bayberry_soup)(?=.*CanServings: 3\b)
+count \[zsnd\] break side=server == 1
+# the same can again: no sound
+> pbot hunger cn13 4 0
+> pbot eat cn13 main
+sleep 4
+> data get entity cn13 SelectedItem
+expect cn13 has the following entity data: (?=.*creativedelight:canned_bayberry_soup)(?=.*CanServings: 2\b)
+count \[zsnd\] break side=server == 1
+# a can that was open before it came into the hand: no sound
+> pbot hunger cn13 4 0
+> item replace entity cn13 weapon.mainhand with creativedelight:canned_bayberry_soup{CanServings:3}
+> pbot eat cn13 main
+sleep 4
+count \[zsnd\] break side=server == 1
+# a new can: the sound again
+> clear cn13
+> pbot hunger cn13 4 0
+> item replace entity cn13 weapon.mainhand with creativedelight:canned_bayberry_soup
+> pbot eat cn13 main
+sleep 4
+count \[zsnd\] break side=server == 2
+count verb=pbot\.useitem bot=cn13 end=finish item=creativedelight:canned_bayberry_soup == 4
+> pbot remove cn13
+> forceload remove 341000 34000 341015 34015
+reject (\[zsnd\] error|Unknown (item|block|block type|entity|or incomplete command)|Incorrect argument for command|That position is not loaded|No player was found|no such bot|no such item)

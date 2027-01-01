@@ -1,0 +1,58 @@
+todo_id,tier,test_id,kind,what_it_proves,left_open
+baking/baked-goods #2,C,CQ-FF-24,check,"names, four effect lines, Oven and assembly pages of the five muffins, cornmeal accepted beside wheat flour",no verb reads the slots of the JEI page: they come from rdetail / uses in the same client
+baking/baked-goods #10,C,CQ-RC-222,check,"Cutting Board, crafting and Stonecutter pages of the crustless block, slab and nub",none
+baking/baked-goods #13,C,CQ-RC-223,check,"Cherry Pie and slice: names, Oven, crafting and Cutting Board pages",none
+baking/baked-goods #13,C,CQ-RC-229,check,a knife takes a Cherry slice from the placed pie,none
+baking/baked-goods #13,C,CQ-RC-229,look,the placed Cherry Pie draws with a slice missing,picture only
+baking/baked-goods #14,C,CQ-RC-223,check,Blueberry Pie and slice in JEI; four fruitless slices and two sacks are not,none
+baking/baked-goods #14,C,CQ-RC-229,check,a knife takes a Blueberry slice from the placed pie,none
+baking/baked-goods #14,C,CQ-RC-229,look,the placed Blueberry Pie draws with a slice missing,picture only
+cakes-and-pies #3,C,CQ-RC-229,check,"Cutting Board page of a pie, cake, pizza, quiche and brownie slice; a knife takes a slice from three pies and the Honey Cake","placed pizza, quiche, brownie tray and the other cakes are not clicked"
+merges/baking #1,C,CQ-FO-106,check,"the name Pancake, both tooltip lines, the pot page with 4 from 3 batter",no verb reads the slots of the JEI page: they come from rdetail / uses in the same client
+merges/baking #1,C,CQ-FO-110,check,pancakes stack and take syrup by the player's own clicks,none
+merges/baking #1,C,CQ-FO-110,look,the syrup stack,the recolored plates of the other pancakes were accepted by the owner 2026-11-02
+dish-merges #1,C,CQ-MG-71,check,"Loaded Burger found, Loaded Hamburger not in JEI and without a recipe page",none
+dish-merges #1,C,CQ-RC-224,check,the Loaded Burger recipe takes any patty,no verb reads the slots of the JEI page: they come from rdetail / uses in the same client
+dishes/ingredients #22,C,CQ-RC-225,check,"honeycomb pages in mixer, Oven, pot and crafting; 2 sugar per comb; honey toast takes a comb",no verb reads the slots of the JEI page: they come from rdetail / uses in the same client
+dishes/meals #13,C,CQ-FO-108,check,"18 skewers in the type, corn dogs outside it","the type shows nowhere on the screen: a tag read, the client adds little over SQ-FO-101"
+dishes/meals #14,C,CQ-RC-224,check,"four patties in one burger slot, each with crafting uses",no verb reads the slots of the JEI page: they come from rdetail / uses in the same client
+dishes/meals #15,C,CQ-RC-226,check,field salad takes glow lichen; foraged and nut tags,no verb reads the slots of the JEI page: they come from rdetail / uses in the same client
+dishes/meals #21,C,CQ-RC-226,check,beetroot and turnip open pot pages; fried rice and hearty lunch take beetroot; root vegetable tag,"two of the opened meals are read, the others by the server rows; no verb reads the slots of the JEI page: they come from rdetail / uses in the same client"
+dishes/meals #24,C,CQ-RC-226,check,the omelet takes the ghost pepper in pot and grid,no verb reads the slots of the JEI page: they come from rdetail / uses in the same client
+dishes/meals #29,C,CQ-RC-226,check,"pickled onion and pickled garlic in the salad and burger recipes, both tags exact",no verb reads the slots of the JEI page: they come from rdetail / uses in the same client
+dishes/meals #35,C,CQ-RC-227,check,two hand recipes; both mashed potatoes have a crafting page,no verb reads the slots of the JEI page: they come from rdetail / uses in the same client
+dishes/meals #37,C,CQ-FO-106,check,"pot, mixer and crafting pages of the Pancake",no verb reads the slots of the JEI page: they come from rdetail / uses in the same client
+dishes/meals #37,C,CQ-FO-110,check,the crafted pancakes stack and take syrup,none
+dishes/ocean #6,C,CQ-RC-227,check,"caviar in the rolls, the sea salad and its can; Tobiko Roll gives 3",no verb reads the slots of the JEI page: they come from rdetail / uses in the same client
+dishes/pickles-and-ferments #2,C,CQ-RC-228,check,Pickle page with cucumber or zucchini; pickled vegetable tag without raw sea pickle,no verb reads the slots of the JEI page: they come from rdetail / uses in the same client
+dishes/pickles-and-ferments #5,C,CQ-RC-228,check,Enzymes are milled and crushed and feed only the jar,no verb reads the slots of the JEI page: they come from rdetail / uses in the same client
+dishes/pickles-and-ferments #9,C,CQ-RC-228,check,the one use of a Pickled Egg is the Century Egg page,no verb reads the slots of the JEI page: they come from rdetail / uses in the same client
+ingredients #45,C,CQ-FO-109,check,no Poison line (control: Spider Eye has one); eaten with no effect,the 2 hunger points: FO-95
+food/drinks #7,C,CQ-FO-107,check,Kettle pages of both drinks by result and by ingredient; Prickly Pear Juice hidden,no verb reads the slots of the JEI page: they come from rdetail / uses in the same client
+farming/crops #33,C,CQ-WCT-09,check,capacity and area line of all six tiers,none
+farming/crops #33,C,CQ-WCT-09,look,"six textures, one per tier",picture only
+farming/crops #50,C,CQ-CD-52,check,"axis y, x and z by the face clicked",none
+farming/crops #50,C,CQ-CD-52,look,the model turns with the axis,picture only
+food-tuning #15,C,CQ-FDI-13,check,the button reaches Custom and saves it,the order itself: tools/gen_food_dict_order.py --check (ran clean 2027-01-01)
+food-tuning #15,C,CQ-FDI-13,look,the eaten page in the custom order,two foods only
+food/seasoning #20,C,CQ-BBQ-57,look,"seven overlays differ; the flavor lines are a text control, not the change",picture only
+food/types-and-tuning #35,C,CQ-RPI-134,look,the book texture beside the Diet Log; the two names are a control,picture only
+items/jars #2,C,CQ-MJ-29,check,Jar Storage page of six contents; one tooltip line per kind; light 4; fill counts,none
+items/jars #2,C,CQ-MJ-29,look,"dust drawn as a level, gems, fuels and sweets as layers",picture only
+items/jars #11,C,CQ-MJ-30,check,"four kinds in one block by the player's clicks, one of each back",none
+items/jars #11,C,CQ-MJ-30,look,four different jars,"also MJ-27 (open, owner)"
+items/jars #14,C,CQ-MJ-30,check,a Fruits Delight jam sneak-placed is a jam jar block and takes other kinds,none
+canning #27,S,SQ-CN-13,check,"one lid sound per full can, none for later servings",that the eater hears it: CQ-CN-13
+canning #27,C,CQ-CN-13,check,"the eater's own client plays it once, then not again",the event before the sound engine; how it sounds needs an ear
+mod-integration #254,C,CQ-MG-71,check,"Takoyaki, Glow Ink Pasta and Moss of Miner's Delight gone from JEI; the kept ones found",none
+mod-integration #254,C,CQ-RC-224,check,the Baked Cave Carrot cuts to Cave Carrot Patties only; the insect wrap takes an arthropod,no verb reads the slots of the JEI page: they come from rdetail / uses in the same client
+ports/vintageport #6,C,CQ-VTD-92,check,the Magic Peanut has a villager trade page in JEI,price and 3 uses are not on a line: VTD-89
+recipes/progression #1,C,CQ-VTD-92,check,tooltip says creative only; no recipe page,none
+recipes/wood #5,C,CQ-RW-38,check,"Wooden Water Bucket uses, driftwood washing page, cherry sawmill recipe","the 76 washing forms and 34 cut recipes: RW-35, RW-36"
+wood-recipes #4,C,CQ-KT-42,check,"names and recipe pages of boards, basins and trays in nine woods",none
+wood-recipes #4,C,CQ-KT-43,look,the blocks in their own wood; the log check finds no missing model,picture only
+wood-recipes #7,C,CQ-KT-44,look,Blossom beside Cherry,a color judgment: picture only
+wood-recipes #8,C,CQ-KT-42,check,"racks, baskets and composters of Blossom, Cherry and Treated Wood have crafting pages; no Livingwood or Rubberwood racks",the other six woods' racks by CQ-KT-43 only
+wood-recipes #8,C,CQ-KT-43,check,"boards, trays and spice racks of nine woods stand; no missing model or texture in the log",none
+wood-recipes #8,C,CQ-KT-43,look,"the textures match their wood, Cherry built at run time",picture only
+engineering/dreams-and-desires #9,C,CQ-MG-71,check,"no Smoked, Spirit or Rose Bark, no create_dd Rubber Bark; Oak Bark found",none
