@@ -5,6 +5,22 @@ Exposure **1.9.19** and its addons **Exposure: Expanded 1.0.1**, **Exposure Pola
 (`exposureextras`, this pack's own additions), in one jar: `exposureBackport-<mod_version>.jar`. The base mod's
 display name is **Exposure (Backport & Extras)** (`mod_name`).
 
+## Requirements
+
+Required: Forge 43 on Minecraft 1.19.2. No other mod is required. Optional: Create 0.5.1 or newer. The camera bag
+screen (Extras) draws its panel and slots with textures from Spice of Life: Apple Pie Edition, which is not declared as
+a dependency.
+
+## AI disclosure
+
+This mod is built with AI. Claude (Anthropic), run through Claude Code, writes most of the code, data and
+documentation under the author's direction; the author sets the design, makes the decisions and tests in game.
+No texture is recorded as AI-generated: they are the upstream authors' art or human-made art. The source of two camera
+bag textures of Extras (`camera_bag_dyable`, `camera_bag_outline_leather`) is not recorded yet
+([texture sources](../../feature_writeup/texture_sources.md)).
+
+## Status
+
 Status (written 2026-10-01; the pack has used the jar since 1.0.3, now at `-04`, see [exposure.md](../../feature_writeup/exposure.md) for the current state and tests):
 - **Base mod (`exposure`) ported:** all of Exposure 1.9.19 compiles for 1.19.2. The dev client reaches the main menu.
   The reobfuscated jar boots a dedicated server both alone and with the pack's server mods, and the camera stand and

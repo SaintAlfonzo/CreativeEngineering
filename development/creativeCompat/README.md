@@ -11,7 +11,15 @@ section of `creativecompat-common.toml` (all on by default).
 
 ## Requirements
 
-Required: Creative Common (and through it KubeJS, Rhino and Architectury). Every other mod is optional.
+Required: Forge 43 and Creative Common 1.3.0 or newer (and through it KubeJS, Rhino and Architectury). Every other mod is
+optional.
+
+## AI disclosure
+
+This mod is built with AI. Claude (Anthropic), run through Claude Code, writes most of the code, data and
+documentation under the author's direction; the author sets the design, makes the decisions and tests in game.
+Textures are not AI-generated: they are human-made art or recolors of it
+([texture sources](../../feature_writeup/texture_sources.md)).
 
 ## Build
 

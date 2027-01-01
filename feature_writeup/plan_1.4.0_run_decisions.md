@@ -16,3 +16,13 @@ empty it stays, with a note saying so, for reuse by testing and fixes.
 | RN-D4 | `mod-integration #9` | Courier Spawn Point final recipe (the temporary one stays until then) |
 
 Answer:
+
+## Found during the run
+
+| Id | Row | Question | Evidence | What was done meanwhile |
+|---|---|---|---|---|
+| RN-D5 | `publish-readiness #5` | Was Creative Common 1.1.0 ever uploaded to CurseForge? | [release_ledger.csv](release_ledger.csv) says unknown; the 1.3.0 changelog starts from there | nothing changed |
+| RN-D6 | `publish-readiness #5` | Who made the two Exposure Extras camera bag textures, `camera_bag_dyable` and `camera_bag_outline_leather`? | no recorded source ([texture_sources.md](texture_sources.md)) | the README of the Exposure backport says their source is not recorded, instead of "not AI-generated" |
+| RN-D7 | `creativecommon/publish #3` | May the row be closed? | Its Create: Gravity code was replaced by Creative Atmosphere's own gravity ([creative_engineering.md](creative_engineering.md) 7.4) | left in Testing |
+
+Answer:

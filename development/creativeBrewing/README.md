@@ -11,11 +11,19 @@ Brewing, alcohol and potions in one jar, made for the Creative Engineering pack:
 
 ## Requirements
 
-Required: Creative Common, Creative Compat, Creative Atmosphere, Creative Delight, Creative Loot and MoreJS. Other
-integrations are optional.
+Required: Forge 43 and Creative Common 1.3.0, Creative Compat 1.0.0, Creative Atmosphere 1.0.0, Creative Delight 1.1.0,
+Creative Loot 1.0.0 and MoreJS 0.3.0, or newer, with what those require (see
+[Creative Delight](../creativeDelight/README.md)). Other integrations are optional.
 
 Vinery's art and data are read from the original Vinery jars, which are not redistributed here. They go in the game's
 `upstream/` folder.
+
+## AI disclosure
+
+This mod is built with AI. Claude (Anthropic), run through Claude Code, writes most of the code, data and
+documentation under the author's direction; the author sets the design, makes the decisions and tests in game.
+Textures are not AI-generated: they are upstream authors' art or recolors and combinations of human-made art
+([texture sources](../../feature_writeup/texture_sources.md)).
 
 ## Build
 

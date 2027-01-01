@@ -3,7 +3,7 @@
 
 Minecraft 1.19.2, Forge 43.
 
-The shared core of the Creative mods; every Creative jar requires it.
+The shared core of the Creative mods; every jar with a Creative name requires it.
 
 - **Content:** Magic Resistance, Wither Immunity and Brain Freeze effects, and potions of 12 vanilla effects.
 - **Library:** config framework, KubeJS scripts loaded from mod jars (recipe, tag, compost, trade and JEI helpers),
@@ -14,7 +14,15 @@ The shared core of the Creative mods; every Creative jar requires it.
 
 ## Requirements
 
-Required: KubeJS (with Rhino and Architectury). Everything else it touches is optional and applies only when installed.
+Required: Forge 43 and KubeJS 1902.6.2-build.73 or newer (below 1902.7), with its own requirements Rhino and
+Architectury. Everything else it touches is optional and applies only when installed.
+
+## AI disclosure
+
+This mod is built with AI. Claude (Anthropic), run through Claude Code, writes most of the code, data and
+documentation under the author's direction; the author sets the design, makes the decisions and tests in game.
+Textures are not AI-generated: they are human-made art (vanilla and other mods') or recolors of it
+([texture sources](../../feature_writeup/texture_sources.md)).
 
 ## Build
 

@@ -388,3 +388,38 @@ Read-only check of the findings the row covers. Nothing but this section was cha
 | PR-RE-15 `creativeCommon/working/` | Closed: the 3 files and the folder are removed (recoverable from history) | none |
 | PR-RE-16 generated lists | `pack/MODLIST.md` names Common 1.3.0; no tracked `features.csv` remains | none |
 
+
+## 14. Recheck of records and docs (2027-01-01, `publish-readiness #5`)
+
+Checked against the repo, the installed jars' notice files and the staged upload jars. No network: upload state is what
+[release_ledger.csv](release_ledger.csv) records.
+
+| Finding | Now | Left to do |
+|---|---|---|
+| PR-RE-10 upload records | Closed. The ledger has Common 1.1.0, 1.2.0, 1.3.0, Compat 1.0.0 and Raspberry Pie 1.0.0 (1.3.0 and both 1.0.0 published 2026-12-01) | Whether Common 1.1.0 was uploaded is still recorded as unknown |
+| PR-RE-11 mod metadata | All 52 `mods.toml` files under `development/` (members included) have `displayURL` on every mod and an `issueTrackerURL`. Common, Compat, Delight and Raspberry Pie set `logoFile` | Five descriptions are wrong or unfit (table below) |
+| PR-RE-12 pages and READMEs | Common, Compat and Raspberry Pie have a project page (each with an AI disclosure) and a first changelog. The READMEs of Common, Compat, Delight, Brewing, Raspberry Pie and the Exposure backport state requirements from their `mods.toml` and carry the AI disclosure (owner, 2026-12-28) | Delight and Brewing have no project page: their wave is pinned (`publish-readiness #7`) |
+| PR-RE-13 stale rows | Status and install history moved from `details` to `log` on `licence/compat #1` to `#3` and `creativecommon/publish #3`; `creativecommon/publish #2` details reworded. Raspberry Pie has its publish family | `creativecommon/publish #2`, `#3` and `licence/compat #1` to `#3` stay in Testing until their tests run. The low-gravity code of `#3` was replaced by Creative Atmosphere's own rules. Delight has no publish family |
+| PR-RE-14 uploaded jar identity | Closed: the three staged wave 1 jars and the archived Common 1.2.0 still match the ledger sha1 | Release time: Common 1.3.0 and Raspberry Pie 1.0.0 have been rebuilt since publication under the published version numbers, so the next upload needs a new version |
+| PR-RE-15 `creativeCommon/working/` | Closed: the folder is gone | none |
+| PR-RE-16 generated lists | Closed: `pack/MODLIST.md` names Common 1.3.0; no `status/features.csv` is tracked | none |
+
+Descriptions to change (`mod_description` in each mod's `gradle.properties`, which `mods.toml` reads):
+
+| Mod folder | Problem | Change |
+|---|---|---|
+| `creativeCommon` | Says melting is in Creative Compat; it is in Creative Atmosphere | Move "Melting" to a Creative Atmosphere clause |
+| `creativeBrewing` | "Needs" leaves out Creative Loot and MoreJS, both mandatory | Add both |
+| `creativeDelight` | "Needs" leaves out Creative Loot, KubeJS Create, KubeJS Delight and LootJS, all mandatory | Add them |
+| `creativeLoot` | "Needs" leaves out LootJS, mandatory | Add it |
+| `backportedPowerGrid` | "in progress (see port_phase)" points players at a build property | Drop the bracket |
+
+Found while checking (the first is fixed, the rest are open):
+
+- The root [README.md](../README.md) donor-jar table named per-mod folders; replaced with the current output of
+  `tools/donor_jars_md.py` (one `upstream/` folder). This one was changed.
+- The Exposure backport's README "Status" section is the 2026-10-01 state (not tested, shipped in pack 1.0.3).
+- The camera bag screen of Exposure Extras draws with `solapplepie` textures; `mods.toml` declares no such dependency.
+- Texture sentence of the disclosures: [sources.csv](texture_sources/sources.csv) and the ledger list no AI-drawn or
+  AI-transformed texture in the six mods. Some rows are still `confirm` (origin or tool not recorded), among them the two
+  Exposure Extras camera bag textures (`camera_bag_dyable`, `camera_bag_outline_leather`, origin unknown).

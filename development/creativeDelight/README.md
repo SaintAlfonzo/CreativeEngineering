@@ -8,11 +8,23 @@ namespace; their sources are in [members/](members/). Made for the Creative Engi
 
 ## Requirements
 
-Required: Creative Common, Creative Compat, Creative Atmosphere, Creative Loot, Farmer's Delight, KubeJS Create,
-KubeJS Delight and LootJS. Integrations with other food and cooking mods are optional.
+Required: Forge 43 and:
+
+- Creative Common 1.3.0, Creative Compat 1.0.0, Creative Atmosphere 1.0.0 and Creative Loot 1.0.0, or newer
+- KubeJS Create 1902.2.4 or newer (which needs Create), KubeJS Delight 1.1.2 or newer, LootJS 2.9.1 or newer
+
+Farmer's Delight 1.2.4 is nested in this jar; do not install it separately. Integrations with other food and cooking
+mods are optional.
 
 Some members read art or data from the original author's jar, which is not redistributed here. Those jars go in the
 game's `upstream/` folder; at startup the game fetches what it can and names the ones it cannot.
+
+## AI disclosure
+
+This mod is built with AI. Claude (Anthropic), run through Claude Code, writes most of the code, data and
+documentation under the author's direction; the author sets the design, makes the decisions and tests in game.
+Textures are not AI-generated: they are upstream authors' art, human drawings, or recolors and combinations of
+human-made art ([texture sources](../../feature_writeup/texture_sources.md)).
 
 ## Build
 
