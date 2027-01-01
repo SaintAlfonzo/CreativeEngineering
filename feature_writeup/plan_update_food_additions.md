@@ -43,6 +43,8 @@ number and order the owner sets.
 - Burger and patty merges (`merges/dishes #10`, `#13`) and the Cheeseburger values (`food-tuning #93`): proposal in
   [burger_table.md](todo/leftovers_1_4_0/burger_table.md) (owner, 2026-12-30: "pin these to food additions").
 - Jello, jam, ice and the other slippery blocks are reviewed together: `blockrunner #46` (owner, 2026-12-30).
+- `mod-integration #12`, rabbit trap catches (owner, 2027-01-01): moved here from 1.4.1+. The newest dumps suggest two more catches, see
+  [generator_lists.csv](audits/2027-01-01/generator_lists.csv).
 
 ## Order
 

@@ -125,3 +125,5 @@ installs that testing needs, without asking. Never run on my saves.
 - 2027-01-01 06:30: dumps from a normal world, 28 of 28, installed; 20 reports refreshed from them. Eight lists the game reads could be taken over, RN-D11.
 - 2027-01-01 07:05: all 147 checks pass (three failed first, all from the new dumps: the Food Dictionary order, the report of a removed mod, and two
   structure counts that lacked the 12 wrecks of another session). RUNNER.md released. Left for the owner: RN-D1 to RN-D11 and the looks.
+- 2027-01-01: the owner answered RN-D5 to RN-D9 and RN-D11; the work goes on in [plan_1.4.0_followup.md](plan_1.4.0_followup.md).
+  Correction to 03:25: the 41 rows of r1226 and r1226c had already run again in r1226b to r1226i, so none needs a rerun.
