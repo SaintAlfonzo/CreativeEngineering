@@ -233,7 +233,7 @@ do {"tooltip_text": "oceanic_delight:salmon_eggs", "expect": "0: *Caviar *$"}
 do {"tooltip_text": "creativedelight:canned_caviar", "expect": "0: *Canned Caviar *$"}
 do [{"screen": "jei_uses:oceanic_delight:salmon_eggs"}, {"wait": 3}, {"jei_tab": "minecraft:crafting", "expect": "minecraft:crafting page 1/\\d+"}]
 do [{"screen": "jei_uses:minecraft:frogspawn"}, {"wait": 3}, {"jei_tab": "minecraft:crafting", "expect": "minecraft:crafting page 1/\\d+"}]
-do [{"screen": "jei_recipes:creativedelight:canned_caviar"}, {"wait": 3}, {"jei_tab": "minecraft:crafting", "expect": "minecraft:crafting page 1/\\d+"}]
+do [{"screen": "jei_recipes:creativedelight:canned_caviar"}, {"wait": 3}, {"jei_tab": "creativedelight:canning", "expect": "creativedelight:canning page 1/\\d+"}]
 > cdevtest rdetail creativedelight:shapeless/steak_and_broccoli_cooked_manual_only
 expect result=veggiesdelight:steak_and_broccoli\*1 ingredients=\S*farmersdelight:cooked_rice/moredelight:mashed_potatoes/veggiesdelight:mashed_potatoes
 > cdevtest rdetail creativedelight:shapeless/steak_and_broccoli_baked_cooked_manual_only
@@ -351,7 +351,7 @@ reject (\[cdevtest\] .*(done=0|error=|placed=false)|Unknown (item|block|block ty
 @client true
 @feature vintage_delight
 @commands JEI tabs and tooltip lines
-@pass the Magic Peanut opens the villager trade tab; the compass opens no recipe page and its tooltip says so
+@pass the Magic Peanut opens the villager trade tab; no page that opens for the compass makes it (no crafting, smithing or assembly tab) and its tooltip says creative only
 @fails vintagedelight/trades.js and the trade list JER reads; creativecompat/kubejs/tooltips.js
 @odds the price (48 emeralds) and the 3 uses are not on a line a verb reads: VTD-89. No tab: JER may list no wandering trader offer that MoreJS adds; then look at the trade list, not the offer
 @from ports/vintageport #6; recipes/progression #1
@@ -362,7 +362,7 @@ do {"tooltip_text": "vintagedelight:magic_peanut", "expect": "0: *Magic Peanut *
 do [{"screen": "jei_recipes:vintagedelight:magic_peanut"}, {"wait": 3}, {"jei_tab": "jeresources:villager", "expect": "jeresources:villager page 1/\\d+"}]
 do {"tooltip_text": "explorerscompass:explorerscompass", "expect": "Points to any structure!"}
 do {"tooltip_text": "explorerscompass:explorerscompass", "expect": "Creative only"}
-do {"screen": "jei_none:explorerscompass:explorerscompass"}
+do [{"screen": "jei_recipes:explorerscompass:explorerscompass"}, {"wait": 3}, {"jei_tab": true, "expect": "tabs (?!\\S*(crafting|shape|assembly|smithing))\\S+"}]
 do [{"screen": "close"}, {"wait": 3}]
 reject (Unknown (item|block|block type|entity|or incomplete command)|Incorrect argument for command|That position is not loaded|No player was found)
 
@@ -533,6 +533,13 @@ do {"macro": "clean_shot"}
 do {"wait": "jei"}
 do {"tooltip_text": "minecraft:spider_eye", "expect": "Poison"}
 do {"tooltip_text": "minecraft:fermented_spider_eye", "expect": "0: *Fermented Spider Eye *$", "reject": "Poison"}
+# a floor first: the player hangs in the air after the rows before, and died of the fall here in boot k1
+> forceload add 112992 0 113007 15
+do {"wait": 20}
+> tp @s 113000.5 121 4.5 0 0
+do {"wait": 60}
+> fill 112999 120 3 113001 120 6 minecraft:stone
+> tp @s 113000.5 121 4.5 0 0
 > gamemode survival @s
 > effect give @s minecraft:hunger 20 60 true
 do {"wait": 200}
@@ -542,6 +549,8 @@ do {"wait": 200}
 do [{"slot": 4}, {"wait": 5}, {"held": true, "expect": "main minecraft:fermented_spider_eye x2"}, {"eat": true}, {"wait": 10}, {"held": true, "expect": "main minecraft:fermented_spider_eye x1"}, {"effects": true, "expect": "^none"}]
 > clear @s
 > gamemode creative @s
+> fill 112999 120 3 113001 120 6 minecraft:air
+> forceload remove 112992 0 113007 15
 do {"macro": "clean_shot_end"}
 do [{"screen": "close"}, {"wait": 3}]
 reject (Unknown (item|block|block type|entity|or incomplete command)|Incorrect argument for command|That position is not loaded|No player was found)
@@ -1126,6 +1135,12 @@ do [{"screen": "close"}, {"wait": 3}]
 do {"macro": "clean_shot"}
 do {"wait": "jei"}
 shell grep -q 'customOrder = \["' config/solraspberrypie-client.toml && grep -q 'eatenSort = "NEWEST_UNLOCK"' config/solraspberrypie-client.toml
+> forceload add 112992 0 113007 15
+do {"wait": 20}
+> tp @s 113000.5 121 4.5 0 0
+do {"wait": 60}
+> fill 112999 120 3 113001 120 6 minecraft:stone
+> tp @s 113000.5 121 4.5 0 0
 > gamemode survival @s
 > foodlist clear
 > effect give @s minecraft:hunger 20 60 true
@@ -1148,6 +1163,8 @@ do [{"screen": "close"}, {"wait": 3}]
 look custom_sort: the eaten page lists Apple and Bread and the sort button shows the custom icon
 > clear @s
 > gamemode creative @s
+> fill 112999 120 3 113001 120 6 minecraft:air
+> forceload remove 112992 0 113007 15
 do {"macro": "clean_shot_end"}
 reject (Unknown (item|block|block type|entity|or incomplete command)|Incorrect argument for command|That position is not loaded|No player was found)
 
@@ -1229,6 +1246,12 @@ do {"wait": "jei"}
 shell test ! -L kubejs && test ! -L kubejs/server_scripts && printf "%s\n" '/* SPDX-License-Identifier: GPL-3.0-only. Scratch-only probe of run r0101: logs item.break sounds and their side */ (() => { const $ZF = Java.loadClass("net.minecraftforge.common.MinecraftForge"), $ZP = Java.loadClass("net.minecraftforge.eventbus.api.EventPriority"), $ZS = Java.loadClass("net.minecraftforge.event.PlayLevelSoundEvent$AtPosition"), $ZL = Java.loadClass("net.minecraft.server.level.ServerLevel"); $ZF.EVENT_BUS.addListener($ZP.LOW, false, $ZS, e => { var s = e.getSound(); if (s != null && String(s.getLocation()) == "minecraft:entity.item.break") console.info("[zsnd] break side=" + (e.getLevel() instanceof $ZL ? "server" : "client") + " volume=" + e.getOriginalVolume()) }); console.info("[zsnd] ready") })()' > kubejs/server_scripts/zz_r0101_sound.js
 do [{"cmd": "reload", "allow_fail": true}, {"wait": 300}, {"wait": "jei"}]
 waitlog \[zsnd\] ready 120
+> forceload add 112992 0 113007 15
+do {"wait": 20}
+> tp @s 113000.5 121 4.5 0 0
+do {"wait": 60}
+> fill 112999 120 3 113001 120 6 minecraft:stone
+> tp @s 113000.5 121 4.5 0 0
 > gamemode survival @s
 > effect give @s minecraft:hunger 20 60 true
 do {"wait": 250}
@@ -1247,6 +1270,8 @@ shell rm -f kubejs/server_scripts/zz_r0101_sound.js
 > effect clear @s
 > clear @s
 > gamemode creative @s
+> fill 112999 120 3 113001 120 6 minecraft:air
+> forceload remove 112992 0 113007 15
 do {"macro": "clean_shot_end"}
 do [{"screen": "close"}, {"wait": 3}]
 reject \[zsnd\] error

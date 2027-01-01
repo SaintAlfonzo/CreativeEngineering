@@ -91,6 +91,7 @@
 ## Flowers <!-- icon: minecraft:poppy -->
 
 - **Fixed:** Bone meal on a grown flower bush no longer drops a copy of the bush [dropped one each time]; loose flowers still drop a copy.
+- **New:** Floral Planter, a terracotta box for 3 small flowers inside and a tall flower or other plant on top; 5 Terracotta and 1 Dirt make 2. Floral Enchantment's large pots have no recipe and are hidden.
 
 ## TNT <!-- icon: minecraft:tnt -->
 
@@ -249,6 +250,7 @@
 - **New:** JEI pages for Fuel, Ammo, Upgrades, Underground Fluids and Block Dyeing with the Paint Arrow.
 - **New:** JEI pages for hoes and shovels, special soils, cauldrons, kegs and sinks, and picking fruit.
 - **New:** The recipe choice button is also in the Crafting Blueprint, the lab furnace and the electrical furnace.
+- **Fixed:** JEI lists the Dragon Egg and the Slice of Blueberry Pie [missing].
 
 ## Campfires <!-- icon: minecraft:campfire -->
 
@@ -598,6 +600,9 @@
 - **Changed:** Backpacks, saddles and leather horse armor take hardened leather; cart wheels have recipes and blueprints.
 - **Changed:** A campfire on a fuel block (coal, charcoal, hay, thatch, coke and more) stays lit in rain and sends signal smoke.
 - **New:** Stomping Basins press more in heavy armor; grapevine pots become Stomping Basins.
+- **Changed:** 4 ingots make 2 train hulls, the only crafting recipe; the stonecutter turns hull, boiler and large boiler into each other [boilers were cut from the metal block].
+- **Changed:** Outlines and collision of train hulls and boilers follow their round shape [one block].
+- **Fixed:** Sacks and safes show their tooltips again [hidden].
 
 ## Interface and Servers <!-- icon: minecraft:compass -->
 

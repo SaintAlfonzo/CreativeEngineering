@@ -2,7 +2,7 @@
 # SPDX-License-Identifier: GPL-3.0-only
 # Boots of run r0101 one after the other (scratch_run_2027-01-01.md):  chain.sh SCRATCH BOOT[:RES[:ID,ID,...]] ...
 #   S:RES:IDS        server, new superflat world: the files of S_FILES; only the first one's server properties apply, so s_ui (animals, villagers on) comes first
-#   K:RES:IDS        client, full pack, capture world: the files of K_FILES (default "k_ui k_build k_food"; of k_ui section 1), IDS only when given
+#   K:RES:IDS        client, full pack, capture world: the files of K_FILES (default "k_ui k_build k_food k_food/2": section 1, or the one after the slash), IDS only when given
 #   D:RES:IDS        client with Distant Horizons: k_ui.qb section 2
 #   P:RES:IDS        client joined to its own superflat server: p_ui.qb
 # Ends at a boot that leaves a game up or with under 8 GB free. One line per row; full output in perf/runs/r0101/RES.
@@ -29,9 +29,10 @@ for spec in "$@"; do
 	K | D) echo "$GAME/logs/latest.log" > $W; rm -f "$GAME/config/creativecommon/loading_tips_seen.csv"  # LTP-73: a player who was nowhere yet
 		opt=(--file "$PWD/tools/scratch_query/r0101_ui_probe.js=kubejs/server_scripts/zz_r0101_ui_probe.js"); T=$PWD/feature_writeup/todo/build_1_4_0/tests_draft
 		if [ $b = D ]; then files=k_ui; sec=2; opt+=(--dh --file "$T/tweaks_probe.js=kubejs/server_scripts/zz_tweaks_probe.js")
-		else files=${K_FILES:-k_ui k_build k_food}; sec=1; opt+=(--file "$T/g_rp_ladder.json=defaultconfigs/solraspberrypie/ladder.json"); fi
+		else files=${K_FILES:-k_ui k_build k_food k_food/2}; sec=1; opt+=(--file "$T/g_rp_ladder.json=defaultconfigs/solraspberrypie/ladder.json"); fi
 		if $C serve --game "$GAME" --xmx 6G --option renderDistance=12 "${opt[@]}" ${K_SERVE:-} > "$res/serve.out" 2>&1; then
-			for f in $files; do $Q client "$GAME" "$B/$f.qb" "$res" --section $sec "${sel[@]}" > "$res/$f.out" 2>&1 < /dev/null; show "$res/$f.out"; done
+			for g in $files; do f=${g%/*}; s=$sec; [ "$g" != "$f" ] && s=${g#*/}
+				$Q client "$GAME" "$B/$f.qb" "$res" --section $s "${sel[@]}" > "$res/$f$s.out" 2>&1 < /dev/null; show "$res/$f$s.out"; done
 		else echo "serve failed"; tail -3 "$res/serve.out"; fi
 		: > $W; $C stop --game "$GAME" > /dev/null 2>&1; mkdir -p "$res/logs"; cp "$GAME/logs/latest.log" "$res/logs/" ;;
 	P) O=$S/srv_p; rm -rf "${O:?}"; bash tools/scratch_query/prep_srv.sh "$O" r0101p A > "$res/prep.out" 2>&1

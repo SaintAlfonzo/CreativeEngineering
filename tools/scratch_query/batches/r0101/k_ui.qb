@@ -252,6 +252,7 @@ do [{"screen": "close"}, {"wait": 5}]
 > cdevtest player @s
 do {"held": true, "expect": "main empty", "reject": "matchmakers_ring"}
 > kill @e[type=!minecraft:player,x=101232,y=118,z=0,dx=32,dy=12,dz=16]
+> gamemode creative @s
 > clear @s
 > fill 101232 119 0 101263 127 15 minecraft:air
 > forceload remove 101232 0 101263 15

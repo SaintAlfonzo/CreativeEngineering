@@ -5,7 +5,7 @@ raspberry-pie-publish #40,C,CQ-RPI-129,check,"number, columns and rows of the ic
 raspberry-pie-publish #42,C,CQ-RPI-130,check,"each effect names its source: permanent buff, this slot, slot 2, slot 3",
 raspberry-pie-publish #44,C,CQ-RPI-130,check,one hearts line and one line per stat with the sum in both panels,
 raspberry-pie-publish #45,C,CQ-RPI-130,look,"a second and third column, a last ""+7"" cell, hover text","layout only: shots drop_panel, change_panel, change_rest"
-raspberry-pie-publish #48,C,CQ-RPI-131,check,the sort button goes through seven orders and is saved apart from the eaten order,the order of the foods on the page is the look
+raspberry-pie-publish #48,C,CQ-RPI-131,check,the sort button goes through eight orders and is saved apart from the eaten order,the order of the foods on the page is the look
 raspberry-pie-publish #50,C,CQ-RPI-132,check,"counts, tasted order, 8 and 6 columns, page changes",GUI scale 4 needs a second launch
 raspberry-pie-publish #51,C,CQ-RPI-133,check,"on the inventory tab the widget answers click and Shift+T, on Combat it does not",that the effect list leaves out or shows the two effects is the look
 dairy-fats-and-batter #10,C,CQ-FO-63,look,"body and flame recolor, unlit and lit, standing and hanging","the same row checks the lit state, tools used and water as text; the light level is not read"
