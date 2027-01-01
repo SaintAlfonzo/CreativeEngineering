@@ -142,7 +142,7 @@ def job(no,K):
 	rng=R(6); wk=Near(); [wk.add(a[1],a[2]) for g in WR for a in g[1]]; big=[a for g in WR for a in g[1] if a[0][0]!='debris' and a[0][1]!='beached']; gs=sum(bool(at(shal,a[1],a[2])) for a in big); tot=sum(LONE.values()); ns=min(tot,max(0,round(SHALLOW*(tot+len(big))-gs)))
 	hump=lambda mid,width,floor:np.exp(-(np.log((shore+20)/mid)/width)**2/2)+floor; wt=dict(partial=hump(280,.65,.08),full=hump(560,.45,.04)); inner=rim>=40; share=dict(partial=.79,full=.21)      # of the shallow ones
 	for k in ('full','partial'):
-		a=round(ns*share[k]); 
+		a=round(ns*share[k]);
 		for m,n_ in ((shal,a),(deep,max(0,LONE[k]-a))):
 			for X,Z in spots(rng,np.where(m&inner,wt[k] if m is shal else 1.,0),n_,90,wk,k):
 				g=[piece(rng,k,X,Z)]; meta=rng.random()<.3

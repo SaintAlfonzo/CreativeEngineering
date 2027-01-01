@@ -1,0 +1,8 @@
+{
+  "pack": {
+    "description": "Creative Worldgen: wrecks by size and position, put together from Revamped Shipwrecks (added only with Revamped Shipwrecks)",
+    "pack_format": 10,
+    "forge:resource_pack_format": 9,
+    "forge:data_pack_format": 10
+  }
+}

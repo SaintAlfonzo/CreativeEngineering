@@ -16,7 +16,7 @@ from collections import defaultdict
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-OUT = ROOT / 'development/creativeWorldgen/src/main/resources/data/creativeworldgen'
+OUT = ROOT / 'development/creativeWorldgen/src/main/resources/packs/revamped_shipwrecks/data/creativeworldgen'      # loaded only with the mod
 MOD, NS = 'revamped_shipwrecks', 'creativeworldgen'
 LIE = dict(rightsideup=4, upsidedown=2, onleftside=2, onrightside=2, upward=1, downward=1)      # how often a wreck lies which way
 FLAT = ('rightsideup', 'upsidedown', 'onleftside', 'onrightside')                                # upright bows and sterns only on the sea floor
@@ -32,7 +32,7 @@ WHERE = dict(
 	floating=('WORLD_SURFACE_WG', '#minecraft:is_ocean', 2, (0, 0), (-1, -1)),
 	frozen=('WORLD_SURFACE_WG', ['minecraft:frozen_ocean', 'minecraft:deep_frozen_ocean'], 2, (3, 3), (0, 0)))      # on the ice sheet (sea level); up in icebergs needs code
 
-# On the beach: share of the wrecks that are buried, and how much of their height stands out (owner, 2027-01-01); the others lie 2 to 4 blocks deep
+# On the beach: share of the wrecks that are buried, and how much of their height stands out (STP-95); the others lie 2 to 4 blocks deep
 BURIED, OUTSIDE = .7, (.10, .17)          # the least that stands out: the game picks one of several connectors, the others show 1 or 2 blocks more
 AIR = ('minecraft:air', 'minecraft:structure_void', 'minecraft:jigsaw', 'minecraft:water')
 

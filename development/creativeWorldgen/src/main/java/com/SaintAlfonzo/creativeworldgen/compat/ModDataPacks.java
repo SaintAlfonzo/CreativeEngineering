@@ -28,6 +28,7 @@ import java.util.stream.Stream;
  * miners_delight (cave carrots), vintagedelight (wild ghost peppers).
  * packs/villagesandpillages/: the witch village without its terrain carving (structures/terrain #8). A pack, not this jar's own
  * data/: the packs are above every mod's data, the order between two mods' data is the load order.
+ * packs/revamped_shipwrecks/: wrecks by size and position, written by tools/gen_wrecks.py (structure-rates-and-groups #18).
  * packs/immersive_weathering/: frost patches on bare stone in frozen biomes (temperature #148).
  * packs/immersive_weathering+upgrade_aquatic/: Immersive Weathering coral growth for Upgrade Aquatic corals.
  * packs/frostbittenbackport+immersive_weathering/: 26.4 (thin) icicle clusters beside Immersive Weathering's in icy

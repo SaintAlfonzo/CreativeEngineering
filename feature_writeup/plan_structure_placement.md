@@ -452,7 +452,7 @@ Unwrecked Ships pick their crew inside the ship, so they have to be split in two
 One list mixes them all today.
 
 **Structures built from it** (`tools/gen_wrecks.py` writes them into Creative Worldgen): `creativeworldgen:wreck/<position>_<size>`, twelve in all. Positions `sunk`, `beached`, `floating`, `frozen`; sizes `debris`, `partial`, `full`.
-They only name the mod's templates and never copy them. They are in no structure set, so nothing generates by itself yet; `/place structure` shows them.
+They only name the mod's templates and never copy them, and load only while Revamped Shipwrecks is installed (`packs/revamped_shipwrecks/`). They are in no structure set, so nothing generates by itself yet; `/place structure` shows them.
 
 - **Mostly full:** a whole or damaged middle, with the bow and stern the mod gives it. **Partial:** a broken middle, or only a bow or stern. **Debris:** hull chunks, broken middles and loose planks.
 - **Beached** (STP-95): seven in ten are buried. The depth follows from the height of each template, so a low hull shows 1 to 3 blocks and one with a mast more of the mast. Of 4,000 put together outside the game for each size, the buried ones show 22 to 25 % in the middle; 2 to 4 % of the partial and mostly full ones are under the sand completely. The others lie 2 to 4 blocks deep.

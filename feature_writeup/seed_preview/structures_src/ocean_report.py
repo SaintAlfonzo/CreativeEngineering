@@ -9,14 +9,14 @@ grp={i:n for n,s in K['sets'].items() for i,_ in s['mem']}
 cnt=defaultdict(list)
 for r in R:
 	for k,ro in enumerate(r['rolls']):
-		c=Counter((o[0],o[1]) for o in ro) if k==0 else Counter(); 
-		if k: 
+		c=Counter((o[0],o[1]) for o in ro) if k==0 else Counter();
+		if k:
 			for (g,a,b),v in ro.items(): c[(g,a)]+=v
 		cnt[r['no']].append(c)
 area=lambda r,ids: sum(v for b,v in r['all_area'].items() if b in ids)
 rows=[]; keys=sorted({k for L in cnt.values() for c in L for k in c if k[0]!='sky'})
 for g,i in keys:
-	S=K['sets'][g]; fit=set(K['pools'].get(i,())); 
+	S=K['sets'][g]; fit=set(K['pools'].get(i,()));
 	if i in S['skip']: fit&=set().union(*(K['pools'][a] for a,l in S['conv'].items() if any(m[0]==i for m in l)))
 	now=[cnt[r['no']][0][(g,i)] for r in R]; allv=np.array([c[(g,i)] for r in R for c in cnt[r['no']]]); A=[area(r,fit) for r in R]
 	same=[];anyd=[];dep=[];sh=[];ld=[];ex=[]
@@ -39,7 +39,7 @@ for r,o in zip(R,first):
 	for g in {a[0] for a in o}:
 		P=np.array([(a[3],a[4]) for a in o if a[0]==g],float); gd[g].append((len(P),len(P)/r['sea']*10,*np.percentile(cKDTree(P).query(P,k=2)[0][:,1],(1,50,99))))
 for g,v in gd.items(): print(g,np.round(np.mean(v,0),1),'range',min(x[0] for x in v),max(x[0] for x in v))
-print('\n-- per seed'); 
+print('\n-- per seed');
 for r,o in zip(R,first): c=Counter(a[0] for a in o); print(r['no'],'sea',round(r['sea']),'deep %.0f%%'%(100*sum(v for b,v in r['area'].items() if 'deep' in b)/r['sea']),dict(c),{k:round(v,2) for k,v in r['shore'].items()})
 print('\n-- floor by biome 5/50/95'); print({b.split(':')[1]:np.round(np.mean([r['floor'][b] for r in R if b in r['floor']],0)).tolist() for b in sorted({b for r in R for b in r['floor']})}); print({b.split(':')[1]:round(np.mean([r['area'].get(b,0) for r in R]),1) for b in R[0]['area']})
 print('\n-- density of each group per 10 km2 by biome'); B=sorted({b for r in R for b in r['area'] if sum(q['area'].get(b,0) for q in R)>5}); print('group',*[b.split(':')[1].replace('_ocean','') for b in B],sep='\t')
