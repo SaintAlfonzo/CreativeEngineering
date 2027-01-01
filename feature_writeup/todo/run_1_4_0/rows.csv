@@ -1,0 +1,91 @@
+id,group,server_ids,client_ids
+creative-compat-publish #35,tick,SQ-CMP-44=pass,CQ-RPI-94=pass
+jei-coverage #34,tick,,JC-36=pass
+jei-ordering #15,tick,,JO-25=pass
+jei/jei-ordering #2,tick,JO-16=pass,JO-25=pass
+pack/server #38,tick,,CQ-PNE-01=pass
+creative-compat-publish #49,run,,CQ-CMP-98=batch-fault
+creative-compat-publish #66,run,,CMP-107=batch-fault
+raspberry-pie-publish #40,run,,CQ-RPI-129=owner CQ-RPI-40=never! CQ-RPS-17=owner
+raspberry-pie-publish #42,run,,CQ-RPI-130=owner CQ-RPI-42=never!
+raspberry-pie-publish #44,run,,CQ-RPI-130=owner CQ-RPI-44=never!
+raspberry-pie-publish #45,run,,CQ-RPI-130=owner CQ-RPI-45=never!
+raspberry-pie-publish #48,run,,CQ-RPI-131=owner CQ-RPI-48=never!
+raspberry-pie-publish #50,run,,CQ-RPI-132=owner CQ-RPI-50=never!
+raspberry-pie-publish #51,run,,CQ-RPI-133=owner CQ-RPI-51=never! CQ-RPS-17=owner
+dairy-fats-and-batter #10,run,,CQ-FO-63=never!
+food/seasoning #3,run,FO-81=pass SQ-FF-30=pass SQ-FF-31=pass SQ-FF-32=pass SQ-FO-12=pass SQ-FO-13=pass SQ-FO-14=pass SQ-FO-15=pass SQ-SNF-02=pass,CQ-FF-06=never! CQ-FO-62=look!
+interface #46,run,LTP-19=pass LTP-20=pass LTP-21=pass LTP-22=pass LTP-23=pass LTP-24=pass LTP-25=pass LTP-26=pass LTP-27=pass LTP-28=pass LTP-29=batch-fault LTP-30=pass LTP-31=pass LTP-32=pass LTP-33=pass LTP-34=pass LTP-35=pass LTP-36=pass LTP-37=pass LTP-38=pass LTP-39=pass LTP-40=pass LTP-41=pass LTP-42=pass LTP-43=pass LTP-44=pass LTP-45=pass LTP-46=pass LTP-47=pass LTP-48=inconclusive LTP-49=pass LTP-50=pass LTP-51=fail LTP-52=pass LTP-53=pass LTP-54=pass LTP-55=pass LTP-56=pass LTP-57=pass LTP-58=pass LTP-59=pass,LTP-60=owner LTP-61=owner LTP-62=owner LTP-69=pass LTP-70=batch-fault
+ui/effects #10,run,,CQ-CMP-100=owner CQ-DUMP-06=never!
+largecontent/mod-additions #7,run,MND-61=pass SQ-MDP-01=pass SQ-MDP-02=never! SQ-MDP-06=pass SQ-MDP-14=pass SQ-MDP-17=pass SQ-VDF-09=pass,CQ-MND-01=never! CQ-MND-03=pass!
+largecontent/mod-additions #43,run,,HTD-51=fail
+ports/fungiport #2,run,FGD-41=pass SQ-FGD-12=pass SQ-FGD-12m=pass SQ-FGD-15c=pass SQ-INV-09=never!,CQ-FGD-DUMP=never! CQ-FGD-PLAY=never!
+baking/baked-goods #2,write,SQ-FF-23=pass SQ-FF-26=pass SQ-INV-07=pass SQ-VDF-04=pass,
+baking/baked-goods #10,write,SQ-RC-210=pass,
+baking/baked-goods #13,write,SQ-RC-211=pass SQ-RC-220=pass,
+baking/baked-goods #14,write,SQ-RC-211=pass SQ-RC-220=pass,
+cakes-and-pies #3,write,RC-202=pass SQ-RC-211=pass,
+merges/baking #1,write,SQ-RC-212=pass,
+creative-compat-publish #48,write,SQ-CMP-94=pass,
+creative-compat-publish #67,write,DY-28=pass,
+dish-merges #1,write,MG-69=pass RC-193=pass RC-194=pass,
+dishes/ingredients #22,write,MG-69=pass RC-196=pass,
+dishes/meals #13,write,SQ-FO-101=pass,
+dishes/meals #14,write,RC-194=pass,
+dishes/meals #15,write,RC-196=pass VD-55=pass,
+dishes/meals #21,write,RC-196=pass VD-55=pass,
+dishes/meals #24,write,RC-196=pass,
+dishes/meals #29,write,RC-196=pass VD-55=pass,
+dishes/meals #35,write,SQ-RC-213=pass,
+dishes/meals #37,write,SQ-RC-212=pass,
+dishes/ocean #6,write,VD-55=pass,
+dishes/pickles-and-ferments #2,write,SQ-RC-213=pass SQ-RC-214=pass,
+dishes/pickles-and-ferments #5,write,VTD-88=pass VTD-90=pass,
+dishes/pickles-and-ferments #9,write,SQ-RC-214=pass VTD-35=pass,
+ingredients #45,write,FO-95=pass,
+food/drinks #7,write,RC-197=pass,
+farming/crops #33,write,SQ-WCT-01=pass SQ-WCT-08=pass,
+farming/crops #50,write,SQ-CD-51=pass,
+food-tuning #15,write,,
+food/seasoning #20,write,,
+food/types-and-tuning #35,write,,
+gear-tuning #12,write,,
+gear/tuning #16,write,SQ-PSU-02=pass,
+interface #33,write,,
+interface #45,write,,
+interface #47,write,,
+interface #48,write,,
+jei/jei-coverage #31,write,,
+jei/jei-coverage #32,write,,
+tooltips #26,write,,CQ-GR-59=look
+ui/loadingtips #2,write,LTP-19=pass LTP-20=pass,
+blocks/dyeing #1,write,SQ-DY-01=pass SQ-DY-03=batch-fault SQ-W3G-08U=never!,
+blocks/framed-and-decor #14,write,KT-40=pass,
+items/jars #2,write,MJ-22=pass MJ-23=pass MJ-24=pass MJ-25=pass,
+items/jars #11,write,,
+items/jars #14,write,,
+canning #27,write,,
+gameplay/blockrunner #5,write,BR-113=pass BR-28=pass,
+gameplay/misc #9,write,GR-56=pass,
+misc-gameplay #5,write,SQ-CMP-81=pass SQ-CMP-82=pass SQ-CMP-83=pass SQ-CMP-84=pass SQ-CMP-85=pass,
+largecontent/mod-additions #42,write,SQ-CMP-87=pass,
+mod-integration #254,write,VD-55=pass,
+ports/vintageport #6,write,VTD-89=pass,
+potions/effects #6,write,GT-314=pass,
+recipes/progression #1,write,SQ-RC-216=pass,
+recipes/wood #5,write,RW-35=pass RW-36=pass,
+wood-recipes #4,write,KT-40=pass,
+wood-recipes #7,write,,
+wood-recipes #8,write,KT-40=pass,
+engineering/dreams-and-desires #9,write,SQ-RC-216=pass,
+performance-and-server #67,write,,
+releases #10,write,,
+releases #11,write,,
+texture-tooling #15,write,,
+potions/enchanting #7,build,,
+decor-and-framed-blocks #8,build,,
+decor-and-framed-blocks #9,build,,
+potions/effects #7,build,,
+mobs/spawns #6,build,,
+pack/release #5,build,,
+publish-readiness #5,build,,
