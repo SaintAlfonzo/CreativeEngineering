@@ -33,7 +33,7 @@ CLIENT_READ = ('update-selected-modpack-on-launch=true self-updater=false sync-a
 
 AMP_NOTICE = '''AutoModpack {version}, by Skidam
   https://modrinth.com/mod/automodpack
-  Source: https://github.com/Skidamek/AutoModpack/tree/v{version}
+  Source: {source}
   File: mods/{file}, {state}
   License: LGPL-3.0-or-later; the text is in the file, under META-INF/licenses/automodpack
 
@@ -72,7 +72,7 @@ def build(home, out):
 	with open(icon, 'rb') as f:
 		icon_bytes = f.read()
 	with open(os.path.join(amp.HERE, 'resource_pack_notices.txt'), 'rb') as f:   # the card holds Engineers GUIs art
-		notices = AMP_NOTICE.format(version=conf['automodpack']['version'], file=name, state=state).encode() + f.read()
+		notices = AMP_NOTICE.format(version=conf['automodpack']['version'], source=conf['automodpack']['source'], file=name, state=state).encode() + f.read()
 	with open(jar, 'rb') as f:
 		jar_bytes = f.read()
 	with tempfile.TemporaryDirectory() as tmp:   # the jar itself reads the presets, so a renamed key is caught here

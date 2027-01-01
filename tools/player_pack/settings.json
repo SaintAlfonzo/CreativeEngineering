@@ -6,7 +6,18 @@
   "file": "automodpack-5.0.0-rc.12-pr607.jar",
   "url": null,
   "local": "jar_archive/automodpack/automodpack-5.0.0-rc.12-pr607.jar",
-  "sha256": "90374bc25d866bb402e84194b062b3fa1bddb9bb8141d0fb1f02657399f16dbb"
+  "source": "https://github.com/Skidamek/AutoModpack/tree/031b9525bebb87db5a7ef72dfcc46a6ab1bd4ccf",
+  "sha256": "90374bc25d866bb402e84194b062b3fa1bddb9bb8141d0fb1f02657399f16dbb",
+  "client_fix": {
+   "_note": "Players only: one changed line, so GitHub Pages keeps its connections open and a first install loses no files. An official release replaces it once it holds the change (plan_update_pipeline.md R94).",
+   "file": "automodpack-5.0.0-rc.12-pr607-ce1.jar",
+   "patch": "tools/player_pack/automodpack_client_fix.patch",
+   "source_url": "https://raw.githubusercontent.com/Skidamek/AutoModpack/031b9525bebb87db5a7ef72dfcc46a6ab1bd4ccf/",
+   "sources": {
+    "core/src/main/java/pl/skidam/automodpack_core/protocol/Connection.java": "f507c21d1ae9c42979f3957919e353da6a93f5818d26706c7df399af9ee234a9"
+   },
+   "sha256": "23b434adb00a13e7a09d039973e959aa060c1b3efe9a0888ee9aa8104206ab5a"
+  }
  },
  "site": {
   "url": "https://saintalfonzo.github.io",

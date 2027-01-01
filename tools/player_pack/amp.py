@@ -82,9 +82,59 @@ def amp_jar(home):
 	return pinned(home, pin['file'], pin['url'], pin['sha256'])
 
 
+FIX_NOTICE = '''This is a modified copy of AutoModpack {version} by Skidam, {source}
+Changed for Creative Engineering 2: {names}
+The full changed source and the patch are in this folder. Everything else is unchanged from {file} (sha256 {sha256}).
+License of the changed files: LGPL-3.0-or-later, as the original (META-INF/licenses/automodpack/LICENSE.txt).
+'''
+
+
 def client_jar(home):
-	"""The jar players get: the same as publishing and the server."""
-	return amp_jar(home)
+	"""The jar players get: the pinned one, or with settings "client_fix" that jar with the patched classes rebuilt from source."""
+	pin = settings()['automodpack']
+	fix = pin.get('client_fix')
+	official = amp_jar(home)
+	if not fix:
+		return official
+	patch = os.path.join(ROOT, fix['patch'])
+	path = os.path.join(home, 'cache', fix['file'])
+	with tempfile.TemporaryDirectory(prefix='ce-amp-') as tmp:
+		for name, sha256 in fix['sources'].items():
+			source = pinned(home, f'{pin["version"]}-{os.path.basename(name)}', fix['source_url'] + name, sha256)
+			os.makedirs(os.path.dirname(os.path.join(tmp, name)), exist_ok=True)
+			shutil.copyfile(source, os.path.join(tmp, name))
+		changed = [os.path.join(tmp, name) for name in fix['sources']]
+		for call in (['patch', '--silent', '--fuzz=0', '--strip=1', '--directory', tmp, '--input', patch],
+					 ['javac', '--release', '17', '-proc:none', '-nowarn', '-g:lines,source', '-cp', classpath(home),
+					  '-d', os.path.join(tmp, 'classes'), *changed]):
+			done = subprocess.run(call, text=True, stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
+			if done.returncode:
+				raise Stop(f'{call[0]} failed on the AutoModpack client fix:\n{done.stdout}')
+		classes = {}
+		for d, _, names in os.walk(os.path.join(tmp, 'classes')):
+			for n in names:
+				with open(os.path.join(d, n), 'rb') as f:
+					classes[os.path.relpath(os.path.join(d, n), os.path.join(tmp, 'classes')).replace(os.sep, '/')] = f.read()
+		added = {'NOTICE.txt': FIX_NOTICE.format(**pin, names=', '.join(fix['sources'])).encode()}
+		for p in (*changed, patch):
+			with open(p, 'rb') as f:
+				added[os.path.basename(p)] = f.read()
+		with zipfile.ZipFile(official) as old, zipfile.ZipFile(path + '.part', 'w') as new:
+			stems = tuple(name.split('/java/')[1][:-len('.java')] for name in fix['sources'])
+			was = {n for n in old.namelist() if n.endswith('.class') and n[:-len('.class')].split('$')[0] in stems}
+			if was != set(classes):
+				raise Stop(f'the rebuilt classes are not the official ones: {sorted(was ^ set(classes))}')
+			for info in old.infolist():
+				new.writestr(info, classes.get(info.filename, None) or old.read(info))
+			for name, data in added.items():
+				info = zipfile.ZipInfo('META-INF/ce-modified/' + name, (1980, 1, 1, 0, 0, 0))
+				info.external_attr, info.compress_type = 0o644 << 16, zipfile.ZIP_DEFLATED
+				new.writestr(info, data)
+	have = file_hash(path + '.part', 'sha256')
+	if have != fix['sha256']:
+		raise Stop(f'the patched client jar has sha256 {have}, settings.json pins {fix["sha256"]}: check the change, then update the pin')
+	os.replace(path + '.part', path)
+	return path
 
 
 def classpath(home):

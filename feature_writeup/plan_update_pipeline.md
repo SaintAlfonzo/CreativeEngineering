@@ -549,6 +549,7 @@ Replies to #604 to #607 and the new bug report (`Connection: TE`): [automodpack_
 | R95 | "id like 1 to be implemented, id also like 2 implemented. the server updating chat line should encourage players to leave the game near shutdown and rejoin ... or to wait until the server restarts" | Joiners are told the new version from the last minute of the countdown and while it is checked, then refused until it has passed (changes R71). Last chance line: "server updating in 60 seconds, leave and rejoin now to predownload update" | 2026-12-30 | chat 2026-12-30 |
 | R96 | "id like the next update built and test to cover updating every value ive layed out as updatable including keybinds and configs, as well as the early downloading" | One test update changes every updatable kind of value (brings keybinds back into testing, R62) | 2026-12-30 | chat 2026-12-30 |
 | R97 | "keep every old version of the pack on the git site" | Replaces R81: publishing removes nothing from the site; at 950 MB it stops and the owner decides | 2026-12-31 | chat 2026-12-31 |
+| R98 | "id like to test the fix in game before i report it as a solution, update so i can test a fresh import from start to end" | Players' starter zip carries the #607 build with one changed line (`client_fix` in `tools/player_pack/settings.json`); server and published pack keep the unchanged build | 2026-12-31 | chat 2026-12-31 |
 
 ## Order
 
@@ -575,6 +576,8 @@ Replies to #604 to #607 and the new bug report (`Connection: TE`): [automodpack_
   connection after each answer ([report](automodpack_replies.md)). Reproduced outside the game; a one-line change fixes it. Joining again gets the rest.
 - 2026-12-31: rollback by hand, world restore and the update after it passed in the game (`v/test-8`, `v/test-9`); scheduled restart under way.
   Results per test: [design_server_updates.md](design_server_updates.md) section 8.
+- 2026-12-31: client fix for the closed GitHub connections (R98): `starter/CreativeEngineering2-starter-keepalive.zip` on the site. Live
+  download test: 0 files lost in 8 runs with it, 11 lost in 4 runs without. Game test: design_server_updates.md test 14.
 - 2026-12-31: the site keeps every version (R97). Before, `v/test-8` had removed `v/test-5` while a server on `v/test-7` could still
   roll back to it.
 - 2026-12-31: `rollback` and `world restore <name>` take `now` or minutes like the other timed commands (owner: "all serverpack

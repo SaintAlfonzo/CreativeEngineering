@@ -1,0 +1,11 @@
+--- a/core/src/main/java/pl/skidam/automodpack_core/protocol/Connection.java
++++ b/core/src/main/java/pl/skidam/automodpack_core/protocol/Connection.java
+@@ -45,7 +45,7 @@
+ 	private static final byte[] CRLF = {'\r', '\n'};
+ 	// RFC 9110 §10.1.4: every request offers TE, because a transfer coding is undone by the next hop and so compresses
+ 	// ranges too. TE is a connection option the sender must name in Connection.
+-	private static final String TE_OFFER = "TE: " + WireCodec.offeredEncodings() + "\r\nConnection: TE\r\n";
++	private static final String TE_OFFER = "TE: " + WireCodec.offeredEncodings() + "\r\nConnection: keep-alive, TE\r\n";
+ 	// A whole body may also be coded in content, which is all a static host or a front that drops TE can do.
+ 	private static final String WHOLE_OFFER = TE_OFFER + "Accept-Encoding: " + WireCodec.acceptEncoding(false) + "\r\n";
+ 	private static final String RANGE_OFFER = TE_OFFER + "Accept-Encoding: " + WireCodec.acceptEncoding(true) + "\r\n";

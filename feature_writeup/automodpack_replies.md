@@ -105,6 +105,7 @@ Investigated and drafted with Claude (AI). First seen in a real client.
 
 ## After posting
 
-- Sections 2 to 5 were posted by the owner on 2026-12-31; section 1 is not posted yet (checked 2026-12-31 20:45).
+- Sections 2 to 5 were posted by the owner on 2026-12-31; section 1 waits for test 14 of
+  [design_server_updates.md](design_server_updates.md) (R98); then its line "not in a game yet" changes.
 - The next AutoModpack release with both #607 and the `Connection: TE` fix replaces our local build (R94). Then repeat a fresh import.
 - The thank-you message with the two smaller requests (`releases #20`) is separate: [plan_update_pipeline.md](plan_update_pipeline.md).
