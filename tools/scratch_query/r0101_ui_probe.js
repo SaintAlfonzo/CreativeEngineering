@@ -57,8 +57,8 @@
 		var runs = [], n = 0
 		for (var k = 0; k < found.size(); k++) {
 			var st = found.get(k)
-			if (idOf(st) != 'minecraft:enchanted_book' || st.getTag() == null) continue
-			var on = st.getTag().getList('StoredEnchantments', 10)
+			if (idOf(st) != 'minecraft:enchanted_book' || st.nbt == null) continue
+			var on = st.nbt.getList('StoredEnchantments', 10)
 			if (on.size() != 1) continue
 			n++
 			var id = String(on.getCompound(0).getString('id')), lvl = on.getCompound(0).getShort('lvl')
@@ -158,7 +158,7 @@
 			case 'brews': {
 				var all = recipes(Java.loadClass('mezz.jei.api.constants.RecipeTypes').BREWING), swift = 0, diox = 0
 				for (var b = 0; b < all.size(); b++) {
-					var tag = all.get(b).getPotionOutput().getTag(), pot = tag == null ? '' : String(tag.getString('Potion'))
+					var tag = all.get(b).getPotionOutput().nbt, pot = tag == null ? '' : String(tag.getString('Potion'))
 					if (pot == 'minecraft:swiftness') swift++
 					if (pot.indexOf('dioxid') >= 0) diox++
 				}
@@ -171,7 +171,10 @@
 					for (var j = 0; j < on.size(); j++) { var g = on.get(j).getIngredient(); if (String(g).indexOf(a[1].split(':')[1]) >= 0 && g.getItem && idOf(g) == a[1]) hit = true }
 					if (!hit) continue
 					var said = list(pagesOf.get(i).getDescription())
-					for (var d = 0; d < said.size(); d++) out('info ' + a[1] + ' ' + (++nth) + ': ' + said.get(d).getString())
+					// JEI wraps the text into lines of its page: join them again
+					var whole = []
+					for (var d = 0; d < said.size(); d++) whole.push(String(said.get(d).getString()))
+					out('info ' + a[1] + ' ' + (++nth) + ': ' + whole.join(' '))
 				}
 				out('info ' + a[1] + ' lines=' + nth); return
 			}

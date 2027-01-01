@@ -50,9 +50,9 @@ four mixins of Creative Compat (`TrainHullShapeMixin`, `DecorBoilerShapeMixin`, 
 Offline: `bash tools/test_hull_shapes.sh` (shape against the model's corners). Batches:
 [s_build.qb](../tools/scratch_query/batches/r0101/s_build.qb), [k_build.qb](../tools/scratch_query/batches/r0101/k_build.qb).
 
-- [x] **HUL-01** (server, PASS r0101 2027-01-01) no room inside the model beside and diagonally next to a hull, boiler and large boiler; room
+- [x] **HUL-01:** (server, PASS r0101 2027-01-01) no room inside the model beside and diagonally next to a hull, boiler and large boiler; room
   past the slope, the side and the end; a torch stays on a hull's side.
-- [x] **HUL-02** (server, PASS r0101 2027-01-01) 46 conversions one for one; the ring recipe is the only crafting recipe; no metal comes back.
+- [x] **HUL-02:** (server, PASS r0101 2027-01-01) 46 conversions one for one; the ring recipe is the only crafting recipe; no metal comes back.
 - [ ] **CQ-HUL-01** (client, look) the outline follows the round model.
-- [ ] **HUL-03** (play) walk around and along a hull and a large boiler, and stand on top of each: no catching on the
+- [ ] **HUL-03:** (play) walk around and along a hull and a large boiler, and stand on top of each: no catching on the
   steps, no standing in the air.
