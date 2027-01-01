@@ -22,7 +22,7 @@ from PIL import Image, ImageDraw
 sys.path.insert(0, str(Path(__file__).resolve().parent)); import world_map as W
 STYLE = W.SEED / 'topo_style.json'
 VANILLA = (150, 60, 170)
-HIGH_LAKE, TUNNEL, UNDER, ABOVE, FALL, CLIMB = (30, 84, 180), (126, 40, 140), (214, 60, 130), (0, 140, 130), (240, 120, 20), (250, 180, 0)
+HIGH_LAKE, TUNNEL, ABOVE, FALL, CLIMB = (30, 84, 180), (126, 40, 140), (0, 140, 130), (240, 120, 20), (250, 180, 0)
 
 def look(name, extra):
 	S = json.loads(STYLE.read_text()); o = S[name]; o = {**look(o['from'], ()), **o} if 'from' in o else dict(o)
@@ -142,7 +142,7 @@ def panel(w, water, o, box, step, mark, made=None):
 		for k, col in (('river', W.RIVER), ('teal', ABOVE), ('blue', W.LAKE), ('dark', HIGH_LAKE)): m = soft[k]; parts += [(W.line_of(m, .5, 2.2 * u) * (m > .02) * .6 * land, W.CASE), (m, col)]
 		parts += [(a * lake * .55, (16, 40, 96)) for a in lines(y, land, {**o, 'crowd': False, 'contour_width': .9, 'index_strength': 0}, u, f.bpp)[:1]]      # the bed of the lakes
 		c = over(c, W.ink(parts, f)); c = over(c, W.mountains(w)); parts = []; dash = (20 * u, 12 * u); parts += [(dots(1.2 * u) * .7, W.CASE), (dots(0), W.POND)]
-		for L, col, wd in ((tunnels, TUNNEL, 4), ([px(p) for p, _ in under_ if len(p) > 1], UNDER, 3.4)): parts += [(stroke(f, L, (wd + 2) * u, dash) * .8, (255, 255, 255)), (stroke(f, L, wd * u, dash), col)]
+		for L, col, wd in ((tunnels, TUNNEL, 4), ([px(p) for p, _ in under_ if len(p) > 1], TUNNEL, 4)): parts += [(stroke(f, L, (wd + 2) * u, dash) * .8, (255, 255, 255)), (stroke(f, L, wd * u, dash), col)]
 		c = over(c, W.ink(parts + [(stroke(f, [px(p) for p in climbs], 9 * u), (255, 255, 255)), (stroke(f, [px(p) for p in climbs], 6 * u), CLIMB), (stroke(f, [px(p) for p, _, _ in falls], 6 * u), FALL), (drops(2 * u), (255, 255, 255)), (drops(0), FALL)], f)); w.fine = fine; w.__dict__.pop('land_', None)
 	elif water != 'none': c = over(c, W.mountains(w))
 	im = Image.fromarray(np.clip(c, 0, 255).astype(np.uint8)); d = ImageDraw.Draw(im, 'RGBA')
@@ -178,7 +178,7 @@ def legend(water, o, static=False):
 	L = [(f'Height every {o["contour"]} blocks, ' + ('local peaks dark' if o.get('crowd') else f'dark every {o["index"]}'), W.rgb(o['contour_color']), 1), ('Sea level lake' if 'trial' in water else 'Lake', W.LAKE, 0)]
 	if o['cliff_strength']: L.append(('Cliff', W.rgb(o['cliff_color']), 2))
 	if o['tint'] == 'steep': L += [(t, W.rgb(o['steep'][k][1]), 0) for t, k in (('Flat', 0), ('1 up in 5', 2), ('2 in 5', 3), ('7 in 10', 4), ('Steeper than 1 in 1', 5))]
-	if 'trial' in water: L += [('Sea level river in its valley', W.RIVER, 0), ('Sea level river passing under high ground', TUNNEL, 4), ('Underground river, along a range', UNDER, 4)] + [('Tunnel down at 45 degrees', CLIMB, 0), ('Rivers above sea level, still and flowing', ABOVE, 0), ('Lake above sea level', HIGH_LAKE, 0), ('Waterfall', FALL, 0), ('High pond', W.POND, 0)][:0 if static else None]
+	if 'trial' in water: L += [('Sea level river in its valley', W.RIVER, 0), ('River under ground', TUNNEL, 4)] + [('Tunnel down at 45 degrees', CLIMB, 0), ('Rivers above sea level, still and flowing', ABOVE, 0), ('Lake above sea level', HIGH_LAKE, 0), ('Waterfall', FALL, 0), ('High pond', W.POND, 0)][:0 if static else None]
 	elif set(water) - {'none'}: L.append(('River, dashed underground', W.RIVER, 3))
 	if 'routes' in water: L.append(('Pond at the end of a river', W.POND, 0))
 	if 'noise' in water: L += [("Line of plain Minecraft's noise", VANILLA, 4)]
