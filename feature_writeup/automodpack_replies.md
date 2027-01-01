@@ -13,16 +13,18 @@ Keep connections to GitHub Pages open: send "Connection: keep-alive, TE"
 **Motivation**
 
 ````markdown
-With a pack on GitHub Pages, a first install often loses a few small files and stops. In my last one, 38 of 44 files arrived:
+With a pack on GitHub Pages, a first install often loses a few files and stops. It happened in both of my last two, with a different set of files each time, up to 1.5 MB in size. All of them were on the site and intact. From the latest, where 37 of 44 files arrived:
 
 ```
+Permanently failed to download mods/roomForTwo-0.2.0-ce-19.2-01.jar (REMOTE_SOURCE)
+Permanently failed to download resourcepacks/Create Tweaks Compats.zip (REMOTE_SOURCE)
+Permanently failed to download mods/creativecommon-1.3.0.jar (REMOTE_SOURCE)
 Permanently failed to download options.txt (REMOTE_SOURCE)
-Permanently failed to download config/curios-client.toml (REMOTE_SOURCE)
-Permanently failed to download kubejs/client_scripts/pipeline_test.js (REMOTE_SOURCE)
+[download] resourcepacks/Engineers_GUIs_1.18.2_v.01.0.zip transfer summary: 57 takes (34 retried), 2.5 MiB over 5 lanes
 java.io.IOException: One or more selected modpack objects could not be acquired
 ```
 
-The three files that need the browser were never offered, because the manual download screen does not open when another file is lost. Joining again fetched the rest.
+The other three files need the browser, but the manual download screen never opened, because it does not open when any other file is lost. After the first failure, joining again fetched the rest.
 
 The cause is the `Connection: TE` header on every request. GitHub Pages reads a `Connection` header without `keep-alive` as "close": it answers one request and drops the connection with the rest of the pipeline on it. Each file then depends on retries, and some run out of them.
 ````
@@ -102,5 +104,6 @@ Investigated and drafted with Claude (AI). First seen in a real client.
 
 ## After posting
 
+- Sections 2 to 5 were posted by the owner on 2026-12-31; section 1 is not posted yet (checked 2026-12-31 20:45).
 - The next AutoModpack release with both #607 and the `Connection: TE` fix replaces our local build (R94). Then repeat a fresh import.
 - The thank-you message with the two smaller requests (`releases #20`) is separate: [plan_update_pipeline.md](plan_update_pipeline.md).
