@@ -10,6 +10,7 @@ boots.
 | Boot | Files | What it is | Rows |
 |---|---|---|---|
 | B1 | `s_build.qb` | server, new superflat, installed jars only (`NOSWAP=1`), while the code writer still builds | AE-37, MS-42 |
+| B2 | `s_build.qb` `s_food.qb` `s_ui.qb` | server, new superflat, installed jars of 04:05 | POT-21, HUL-01, HUL-02, SQ-CN-13, LTP-48, LTP-51, LTP-78, GR-55, FGD-44, PLU-11, PLU-12, PB-26 |
 
 ## 2. Verdicts
 

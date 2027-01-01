@@ -154,11 +154,11 @@ Owner rulings R3 to R7, R20, R24.
   no sugar or cheese.
   Raw fish takes none, like raw meat. Test FO-94.
 - **Cream and Onion** (R29): removed again (owner, 2026-11-23: not a popcorn flavor); dill also stays out.
-- **Popcorn boxes** (R30): `creativedelight:<variant>_popcorn_box` for plain popcorn and five popcorn flavors (cheese, onion, garlic, ghost pepper, void pepper) (CD
+- **Popcorn boxes** (R30): `creativedelight:<variant>_popcorn_box` for plain popcorn and four popcorn flavors (cheese, onion, garlic, void pepper; the ghost pepper box is hidden without a recipe since 2026-12-31) (CD
   `food/popcorn/PopcornBoxes`, `PopcornBoxBlock`, a Farmer's Delight `FeastBlock`; with Corn Delight only). Corn
   Delight's popcorn box models and texture, 4 servings of popcorn carrying the flavor, taken by hand; the empty box
   gives a paper. Crafted from 4 popcorn with the flavor (partial NBT) + paper; item keys in Common's item_dict. Tests
-  SQ-FF-31, CQ-FF-06.
+  SQ-FF-31, FF-37.
 - **Sugar on bakes** (R31, owner 2026-11-23): sugar alone, not ghost pepper, also goes on every cookie, scone and misc
   baked good: the `cookie` and `baked/misc` families minus their cans, plus the Creative Delight plain donut, oatmeal
   raisin cookie and seven fruit scones until the next food_families run files them. Test SQ-FF-32.

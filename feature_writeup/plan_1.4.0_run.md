@@ -51,10 +51,10 @@ rows (`releases #9`, `#12`, `interface #43`, `electrified-blocks #6`, publishing
 
 | Step | Work | Who | State |
 |---|---|---|---|
-| 1 Select | Rebuild the groups with `tools/scratch_query/qopen.py OUT.csv --versions 1.4.0`; check each tick row's passes are current and cover the row (a stale or partial pass moves the row to run or write); mark each write row server, client with a text or count check, or look only | `scratch-judge`, then `doc-pass` for ticks | not started |
-| 2 Build | The build rows, data and scripts before Java; each jar built once where possible | `general-purpose`, one code writer at a time | not started |
-| 3 Write tests | Batch rows for the write group and the build rows; `qrun.py lint`, `qrun.py dry`, `qprescreen.py`, `qrehearse.py` | `general-purpose` | not started |
-| 4 Server runs | Run and write groups, cheapest first | runner | not started |
+| 1 Select | Rebuild the groups with `tools/scratch_query/qopen.py OUT.csv --versions 1.4.0`; check each tick row's passes are current and cover the row (a stale or partial pass moves the row to run or write); mark each write row server, client with a text or count check, or look only | `scratch-judge`, then `doc-pass` for ticks | done 2027-01-01: 1 of 5 tick rows ticked, 4 moved to write |
+| 2 Build | The build rows, data and scripts before Java; each jar built once where possible | `general-purpose`, one code writer at a time | done 2027-01-01: planter, hull shapes, hull recipes, five descriptions; 8 jars installed 04:05 |
+| 3 Write tests | Batch rows for the write group and the build rows; `qrun.py lint`, `qrun.py dry`, `qprescreen.py`, `qrehearse.py` | `general-purpose` | done 2027-01-01: batches in `tools/scratch_query/batches/r0101/` |
+| 4 Server runs | Run and write groups, cheapest first | runner | running: B1 passed, B2 started 04:06 |
 | 5 Client runs | Same; client and pair runs | runner | not started |
 | 6 Fix and rerun | Product and test faults fixed, rerun until no FAIL is left | `general-purpose`, runner | not started |
 | 7 Close | Verdicts on the rows, writeups, test lists, changelog bullet, `user_checks.md`, one picture list of looks, `check_all.py` and `--docs` | `doc-pass`, runner | not started |
@@ -113,3 +113,8 @@ installs that testing needs, without asking. Never run on my saves.
 - 2027-01-01 03:25: deleted 6.1 GB: the two folders of U7 (list: `perf/cleanup/2027-01-01_owner_approved.txt`) and 2.2 GB of old servers and
   caches by `qclean.py --all` (`perf/cleanup/2027-01-01_0322_all.csv`). The stopped runs r1226 and r1226c lost the boot data of 41 rows
   (on their rerun lists).
+- 2027-01-01 04:05: the build rows are in: Floral Planter, hull and boiler hitboxes, one hull recipe with stonecutter conversions. Eight jars
+  rebuilt from clean commits and installed: Common, Compat, Atmosphere, Engineering, Loot, Delight, Brewing, Power Grid. Compat also
+  carries an earlier commit of another session (cb1f88487, stored End terrain), and Engineering the commits since 2026-12-28.
+- 2027-01-01 03:54: a capture client was started by mistake (`run_captures.py serve` ignores `--help`) and stopped at 03:58. It touched the
+  capture world only; nothing from it counts.

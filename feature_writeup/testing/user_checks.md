@@ -568,7 +568,7 @@ Each wants your eyes; the readings are the orchestrator's from the pictures ([ru
 ## Meal Rules and Feasts (dishes_and_ingredients)
 
 - **RC-49** Tame a mantis shrimp, give it rice, stand it by a furnace: the stack turns into shrimp fried rice; the tooltip line and the JEI page show. | [dishes_meals.md](../briefs/dishes_meals.md)
-- **CQ-FF-06** Place a Cheese Popcorn Box and take its four servings -> it looks like Corn Delight's popcorn box and shrinks per serving (the items are scratch SQ-FF-31). | [seasonings.md](../seasonings.md)
+- **FF-37** Place a Cheese Popcorn Box and take its four servings -> it looks like Corn Delight's popcorn box and shrinks per serving (the items are scratch SQ-FF-31). | [seasonings.md](../seasonings.md)
 
 ## Pizza, Pasta and Pancakes (dishes_and_ingredients)
 

@@ -24,5 +24,6 @@ Answer:
 | RN-D5 | `publish-readiness #5` | Was Creative Common 1.1.0 ever uploaded to CurseForge? | [release_ledger.csv](release_ledger.csv) says unknown; the 1.3.0 changelog starts from there | nothing changed |
 | RN-D6 | `publish-readiness #5` | Who made the two Exposure Extras camera bag textures, `camera_bag_dyable` and `camera_bag_outline_leather`? | no recorded source ([texture_sources.md](texture_sources.md)) | the README of the Exposure backport says their source is not recorded, instead of "not AI-generated" |
 | RN-D7 | `creativecommon/publish #3` | May the row be closed? | Its Create: Gravity code was replaced by Creative Atmosphere's own gravity ([creative_engineering.md](creative_engineering.md) 7.4) | left in Testing |
+| RN-D8 | `decor-and-framed-blocks #9` | Is it right that the metal block -> 4 boilers stonecutting is gone too, for the 7 metals with a hull? | U5 names only block -> large boiler for removal, but also calls 4 ingots -> 2 hulls the one recipe ([train_hulls.md](train_hulls.md) section 2) | both block recipes removed; restoring the 7 is one line in the script |
 
 Answer:

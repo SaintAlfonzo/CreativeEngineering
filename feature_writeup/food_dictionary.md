@@ -38,7 +38,7 @@ fixed key (its own name lookup) and stores eaten foods without order.
   (complexity; was `HARDEST`), `CUSTOM` (since 2026-11-20, plan_diet_books_r2.md A8). A config still on a removed value
   resets to the default.
 - **Custom order:** `[foodDictionary] customOrder`, item ids listed first in their order, the rest after (uneaten
-  order; mod and name when that is `CUSTOM` too). The pack ships it filled with 1631 foods in JEI's order
+  order; mod and name when that is `CUSTOM` too). The pack ships it filled with 1621 foods in JEI's order
   (`food-tuning #15`; [tools/gen_food_dict_order.py](../tools/gen_food_dict_order.py): the food section first, then edible
   items of other sections, no removed or merged items; rerun after a new food dump). Empty (the mod's default) =
   `CUSTOM` hidden: the button skips it and a config on it sorts as the uneaten order.
