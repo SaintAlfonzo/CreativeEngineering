@@ -1,0 +1,114 @@
+{
+	"name": "creativeworldgen:wreck/full_beach",
+	"fallback": "minecraft:empty",
+	"elements": [
+		{
+			"weight": 14,
+			"element": {
+				"element_type": "minecraft:single_pool_element",
+				"location": "creativeworldgen:wreck/full_long_sea_beach_0",
+				"projection": "rigid",
+				"processors": "minecraft:empty"
+			}
+		},
+		{
+			"weight": 14,
+			"element": {
+				"element_type": "minecraft:single_pool_element",
+				"location": "creativeworldgen:wreck/full_long_sea_beach_2",
+				"projection": "rigid",
+				"processors": "minecraft:empty"
+			}
+		},
+		{
+			"weight": 14,
+			"element": {
+				"element_type": "minecraft:single_pool_element",
+				"location": "creativeworldgen:wreck/full_long_sea_beach_3",
+				"projection": "rigid",
+				"processors": "minecraft:empty"
+			}
+		},
+		{
+			"weight": 14,
+			"element": {
+				"element_type": "minecraft:single_pool_element",
+				"location": "creativeworldgen:wreck/full_long_sea_beach_4",
+				"projection": "rigid",
+				"processors": "minecraft:empty"
+			}
+		},
+		{
+			"weight": 14,
+			"element": {
+				"element_type": "minecraft:single_pool_element",
+				"location": "creativeworldgen:wreck/full_long_sea_beach_7",
+				"projection": "rigid",
+				"processors": "minecraft:empty"
+			}
+		},
+		{
+			"weight": 28,
+			"element": {
+				"element_type": "minecraft:single_pool_element",
+				"location": "creativeworldgen:wreck/full_long_sea_beach_8",
+				"projection": "rigid",
+				"processors": "minecraft:empty"
+			}
+		},
+		{
+			"weight": 14,
+			"element": {
+				"element_type": "minecraft:single_pool_element",
+				"location": "creativeworldgen:wreck/full_long_sea_beach_9",
+				"projection": "rigid",
+				"processors": "minecraft:empty"
+			}
+		},
+		{
+			"weight": 85,
+			"element": {
+				"element_type": "minecraft:single_pool_element",
+				"location": "creativeworldgen:wreck/full_long_sea_beach_10",
+				"projection": "rigid",
+				"processors": "minecraft:empty"
+			}
+		},
+		{
+			"weight": 120,
+			"element": {
+				"element_type": "minecraft:single_pool_element",
+				"location": "creativeworldgen:wreck/full_long_sea_beach_11",
+				"projection": "rigid",
+				"processors": "minecraft:empty"
+			}
+		},
+		{
+			"weight": 35,
+			"element": {
+				"element_type": "minecraft:single_pool_element",
+				"location": "creativeworldgen:wreck/full_long_sea_beach_12",
+				"projection": "rigid",
+				"processors": "minecraft:empty"
+			}
+		},
+		{
+			"weight": 61,
+			"element": {
+				"element_type": "minecraft:single_pool_element",
+				"location": "creativeworldgen:wreck/full_long_sea_beach_15",
+				"projection": "rigid",
+				"processors": "minecraft:empty"
+			}
+		},
+		{
+			"weight": 91,
+			"element": {
+				"element_type": "minecraft:single_pool_element",
+				"location": "creativeworldgen:wreck/full_long_sea_beach_16",
+				"projection": "rigid",
+				"processors": "minecraft:empty"
+			}
+		}
+	]
+}

@@ -224,6 +224,10 @@ the ice cave tests in [frostbitten_backport.md](frostbitten_backport.md).
 - SQ-CWG-06 FAIL 2026-12-01 (r1130w2): `/place structure creativeworldgen:meta/meteorite_desert_pyramid` on located desert answered 'Failed to place structure', cause unproven (meta log off) (TODO `structures/metas #12`)
 - r1103 boot fix (runner, 2026-11-03): `kubejs/data/creativeworldgen/kubejs/loot/README.md` renamed `readme.md`; KubeJS refused the upper-case file name and stopped startup. Also found: the jar ships older `loot_config.json` / `loot_index.json` than `kubejs/data`, so rebuild creativeworldgen before a release.
 
+- [ ] **CWG-18 Wrecks by size and position:** (owner; `structure-rates-and-groups #18`, [plan](plan_structure_placement.md) section 5.6) stand at the place, then
+  `/place structure creativeworldgen:wreck/<position>_<size>`, size `debris`, `partial` or `full`, a few times each. `beached_` on a wide beach -> most are buried, only the top 10 to 25 % stands out, some lie almost free;
+  `sunk_` in the sea -> sits in the sea floor; `floating_` -> swims 3 to 5 blocks deep (debris 1 or 2), nothing hangs in the air; `frozen_` on the ice of a frozen ocean -> lies on the ice. In each position the three sizes look clearly apart.
+
 Scratch SQ-CWG-01 to -10 (`scratch_queue.md` (removed 2026-12-01)). In game (client rows pinned until wave 8+,
 7.8): CWG-01 More Mooblooms and baby squid render with models; CWG-02 `/cwglocate` and a map trade from a cartographer.
 

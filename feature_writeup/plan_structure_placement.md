@@ -106,6 +106,12 @@ Open decisions: [plan_structure_placement_decisions.md](plan_structure_placement
 | STP-92 | "pillager boats should incrase their minumum distance from shores, spawn more frequently at large north-south distances, attempt to re-place in a deep ocean once after placement in a shallow ocean" | Section 5.6: 500 blocks, more toward the north and south border | 2027-01-01 | chat 2027-01-01 |
 | STP-93 | "pillager ships at coast villages should prefer pillager metastructures and get a good deal of them on the map" | Section 5.6: three in four are fleets, about a third of all fleets on the map | 2027-01-01 | chat 2027-01-01 |
 | STP-94 | "more debris should end up on beaches and coasts but wrecks are otherwise ready for an in game look" | Section 5.6; answers STP-D29: the mix stays as drawn, debris at the coast up | 2027-01-01 | chat 2027-01-01 |
+| STP-95 | "many wrecks, debris partial and full, should be buried when on the beach, with the top 10-25% sticking out" | Section 5.6, structures; "many" is seven in ten (agent default, unconfirmed) | 2027-01-01 | chat 2027-01-01 |
+| STP-96 | "villager/merchant metastructures should sometimes spawn just next to sky island and sky villages" | Section 5.6, next round; noted, not built | 2027-01-01 | chat 2027-01-01 |
+| STP-97 | "pillager metastructures should have a chance to spawn in important (narrow but connecting through to other water bodies) corridors/intersections of shallow oceans, positioned to block a large amount of space in the river (with softened coast closeness, still a minumum distance to prevent ships from touching land)" | Section 5.6, next round; an exception to STP-92; noted, not built | 2027-01-01 | chat 2027-01-01 |
+| STP-98 | "shipwrecks should follow the wood of their closest coast ~50% of the time and be random otherwise, debris is 25% closest coast and 75% random" | Section 5.6, next round; noted, not built | 2027-01-01 | chat 2027-01-01 |
+| STP-99 | "pillager ships shouldnt have wood variations, but villager ships do, and about 2 thirds of ships should match their coast wood" | Section 5.6, next round; the two thirds read as villager ships, since pillager ships have one wood; noted, not built | 2027-01-01 | chat 2027-01-01 |
+| STP-100 | "ghost ships should be a new wreck variation, which are still floating ships with no mobs and different (little, old) loot, these should be copied from existing ships and given manual tweaks to make old before making spawn in world. ghost ships spawn around mushroom and mirage islands, and near the world border rarely (1-3 per world), pin this with the other custom structure work" | Pinned: `structure-rates-and-groups #22`, with `update-plans #3` | 2027-01-01 | chat 2027-01-01 |
 
 ## 1. The trial
 
@@ -445,14 +451,14 @@ Unwrecked Ships pick their crew inside the ship, so they have to be split in two
 **Wrecks: what exists.** Revamped Shipwrecks builds a wreck from a front, a middle and a back in eight wood pairs and six ways of lying. Each part comes from nearly whole to scattered: sunk, damaged, degraded, destroyed, debris.
 One list mixes them all today.
 
-| | Full | Partial | Debris |
-|---|---|---|---|
-| Sunk | own list from `sunk` and `damaged` parts | from `degraded` and `destroyed` | from `debris`, chunks and loose debris |
-| Beached | the same, with its beach positions | the same | the same |
-| Floating | the same parts at the water surface; nothing like it today | the same | exists: T&T wreckage |
-| Frozen | nothing exists | nothing | nothing |
+**Structures built from it** (`tools/gen_wrecks.py` writes them into Creative Worldgen): `creativeworldgen:wreck/<position>_<size>`, twelve in all. Positions `sunk`, `beached`, `floating`, `frozen`; sizes `debris`, `partial`, `full`.
+They only name the mod's templates and never copy them. They are in no structure set, so nothing generates by itself yet; `/place structure` shows them.
 
-No new building or texture is needed for the first three rows. Frozen wrecks can use the same parts; the height of the ice is probably not known when a structure is placed, so they likely need code (not checked).
+- **Mostly full:** a whole or damaged middle, with the bow and stern the mod gives it. **Partial:** a broken middle, or only a bow or stern. **Debris:** hull chunks, broken middles and loose planks.
+- **Beached** (STP-95): seven in ten are buried. The depth follows from the height of each template, so a low hull shows 1 to 3 blocks and one with a mast more of the mast. Of 4,000 put together outside the game for each size, the buried ones show 22 to 25 % in the middle; 2 to 4 % of the partial and mostly full ones are under the sand completely. The others lie 2 to 4 blocks deep.
+- **Sunk:** up to 3 blocks in the sea floor. **Floating:** 3 to 5 blocks under water, debris 1 or 2.
+- **Frozen:** on the ice sheet at sea level. Up in an iceberg needs code, because the height of the ice is not known when a structure is placed.
+- The mod's own beached wrecks go up to 15 blocks deep.
 
 **Trial, third round** on the approved sea depth (CNT-141), seed 35: [inhabited ships](seed_preview/ships_35_inhabited.png), [wrecks](seed_preview/ships_35_wrecks.png), [wrecks from close up](seed_preview/ships_35_wrecks_close.png),
 [driftwood](seed_preview/ships_35_driftwood.png), [counts](seed_preview/ships_35.csv). Where no ruling names a number it is an agent default, unconfirmed; all of them stand at the top of `structures_src/ocean_ships.py`.
@@ -497,6 +503,22 @@ No new building or texture is needed for the first three rows. Frozen wrecks can
 - Ten times the rate off mangrove swamps and jungle in the lukewarm and the warm sea: 49 % of the driftwood on 9 % of the shallow water. None off sand, red sand and gravel deserts. The same low rate off all other land.
 - Flotillas: 6 per world, only in the tenth of that water farthest from the shore (500 to 630 blocks on seed 35).
 
+**Next round** (owner, 2027-01-01; noted, nothing built)
+
+- **Sky islands and sky villages** (STP-96): now and then a villager group right next to one.
+- **Straits** (STP-97): a chance of a pillager fleet in a narrow shallow passage that connects two larger waters, or where several meet, lying across it so that it blocks much of the width. Closer to the shore than the 500 blocks of other pillager ships, but never touching land.
+- **Wood** (STP-98, STP-99): the share that takes the wood of the nearest coast; the rest is random.
+
+| | Wood of the nearest coast |
+|---|---|
+| Partial and mostly full wrecks | about 50 % |
+| Debris | 25 % |
+| Villager ships | about two thirds |
+| Pillager ships | one wood, no variation |
+
+- To check first: which wood each coast biome stands for, and which villager ships exist in more than one wood. The wrecks have eight wood pairs.
+- **Ghost ships** (STP-100) are pinned: ships still afloat without mobs, with little and old loot. Copies of existing ships, made old by hand before any of them generates. Around mushroom and mirage islands, and rarely near the world border (1 to 3 per world).
+
 Villages stand where today's settings put them. River width is not checked; the smallest pillager ship is 28 x 11 blocks. Sea ruins, fortresses and monuments are off the maps (STP-78, STP-86).
 
 ## 6. Accuracy
@@ -536,3 +558,5 @@ Seed choice (`performance-and-server #68`) can use `stats` from step 1 on: kinds
 - 2027-01-01: STP-79, STP-80: graveyards on unique islands, sea maps with new colors and symbols, wrecks and meta structures on the ship trial (section 5.6). Open: STP-D27 to STP-D31.
 - 2027-01-01: STP-81 to STP-88: second round of the ship trial on seed 35, three maps (section 5.6). Open: STP-D29.
 - 2027-01-01: STP-89 to STP-94: third round on seed 35; driftwood and wrecks settled on the map, ships with groups for villagers (section 5.6).
+- 2027-01-01: STP-95; twelve wreck structures by size and position built, not in any structure set (section 5.6).
+- 2027-01-01: STP-96 to STP-100 noted for the next round (sky villages, straits, wood by coast, ghost ships); nothing built.

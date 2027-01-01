@@ -1,0 +1,438 @@
+{
+	"name": "creativeworldgen:wreck/debris_alternative_backend",
+	"fallback": "minecraft:empty",
+	"elements": [
+		{
+			"weight": 60,
+			"element": {
+				"element_type": "minecraft:single_pool_element",
+				"location": "revamped_shipwrecks:shipwreck/dark_oak_jungle/alternatives/loose_debris/backend_chunk_1",
+				"projection": "rigid",
+				"processors": "revamped_shipwrecks:remove_if_buried"
+			}
+		},
+		{
+			"weight": 60,
+			"element": {
+				"element_type": "minecraft:single_pool_element",
+				"location": "revamped_shipwrecks:shipwreck/dark_oak_jungle/alternatives/loose_debris/backend_chunk_2",
+				"projection": "rigid",
+				"processors": "revamped_shipwrecks:remove_if_buried"
+			}
+		},
+		{
+			"weight": 60,
+			"element": {
+				"element_type": "minecraft:single_pool_element",
+				"location": "revamped_shipwrecks:shipwreck/dark_oak_jungle/alternatives/loose_debris/backend_chunk_3",
+				"projection": "rigid",
+				"processors": "revamped_shipwrecks:exclusively_above"
+			}
+		},
+		{
+			"weight": 60,
+			"element": {
+				"element_type": "minecraft:single_pool_element",
+				"location": "revamped_shipwrecks:shipwreck/dark_oak_jungle/alternatives/loose_debris/backend_chunk_4",
+				"projection": "rigid",
+				"processors": "revamped_shipwrecks:exclusively_above"
+			}
+		},
+		{
+			"weight": 60,
+			"element": {
+				"element_type": "minecraft:single_pool_element",
+				"location": "revamped_shipwrecks:shipwreck/dark_oak_jungle/alternatives/loose_debris/backend_chunk_5",
+				"projection": "rigid",
+				"processors": "revamped_shipwrecks:exclusively_above"
+			}
+		},
+		{
+			"weight": 60,
+			"element": {
+				"element_type": "minecraft:single_pool_element",
+				"location": "revamped_shipwrecks:shipwreck/dark_oak_jungle/alternatives/loose_debris/backend_chunk_6",
+				"projection": "rigid",
+				"processors": "revamped_shipwrecks:remove_if_buried"
+			}
+		},
+		{
+			"weight": 60,
+			"element": {
+				"element_type": "minecraft:single_pool_element",
+				"location": "revamped_shipwrecks:shipwreck/dark_oak_spruce/alternatives/loose_debris/backend_chunk_1",
+				"projection": "rigid",
+				"processors": "revamped_shipwrecks:remove_if_buried"
+			}
+		},
+		{
+			"weight": 60,
+			"element": {
+				"element_type": "minecraft:single_pool_element",
+				"location": "revamped_shipwrecks:shipwreck/dark_oak_spruce/alternatives/loose_debris/backend_chunk_2",
+				"projection": "rigid",
+				"processors": "revamped_shipwrecks:remove_if_buried"
+			}
+		},
+		{
+			"weight": 60,
+			"element": {
+				"element_type": "minecraft:single_pool_element",
+				"location": "revamped_shipwrecks:shipwreck/dark_oak_spruce/alternatives/loose_debris/backend_chunk_3",
+				"projection": "rigid",
+				"processors": "revamped_shipwrecks:exclusively_above"
+			}
+		},
+		{
+			"weight": 60,
+			"element": {
+				"element_type": "minecraft:single_pool_element",
+				"location": "revamped_shipwrecks:shipwreck/dark_oak_spruce/alternatives/loose_debris/backend_chunk_4",
+				"projection": "rigid",
+				"processors": "revamped_shipwrecks:exclusively_above"
+			}
+		},
+		{
+			"weight": 60,
+			"element": {
+				"element_type": "minecraft:single_pool_element",
+				"location": "revamped_shipwrecks:shipwreck/dark_oak_spruce/alternatives/loose_debris/backend_chunk_5",
+				"projection": "rigid",
+				"processors": "revamped_shipwrecks:exclusively_above"
+			}
+		},
+		{
+			"weight": 60,
+			"element": {
+				"element_type": "minecraft:single_pool_element",
+				"location": "revamped_shipwrecks:shipwreck/dark_oak_spruce/alternatives/loose_debris/backend_chunk_6",
+				"projection": "rigid",
+				"processors": "revamped_shipwrecks:remove_if_buried"
+			}
+		},
+		{
+			"weight": 60,
+			"element": {
+				"element_type": "minecraft:single_pool_element",
+				"location": "revamped_shipwrecks:shipwreck/jungle_spruce/alternatives/loose_debris/backend_chunk_1",
+				"projection": "rigid",
+				"processors": "revamped_shipwrecks:remove_if_buried"
+			}
+		},
+		{
+			"weight": 60,
+			"element": {
+				"element_type": "minecraft:single_pool_element",
+				"location": "revamped_shipwrecks:shipwreck/jungle_spruce/alternatives/loose_debris/backend_chunk_2",
+				"projection": "rigid",
+				"processors": "revamped_shipwrecks:remove_if_buried"
+			}
+		},
+		{
+			"weight": 60,
+			"element": {
+				"element_type": "minecraft:single_pool_element",
+				"location": "revamped_shipwrecks:shipwreck/jungle_spruce/alternatives/loose_debris/backend_chunk_3",
+				"projection": "rigid",
+				"processors": "revamped_shipwrecks:exclusively_above"
+			}
+		},
+		{
+			"weight": 60,
+			"element": {
+				"element_type": "minecraft:single_pool_element",
+				"location": "revamped_shipwrecks:shipwreck/jungle_spruce/alternatives/loose_debris/backend_chunk_4",
+				"projection": "rigid",
+				"processors": "revamped_shipwrecks:exclusively_above"
+			}
+		},
+		{
+			"weight": 60,
+			"element": {
+				"element_type": "minecraft:single_pool_element",
+				"location": "revamped_shipwrecks:shipwreck/jungle_spruce/alternatives/loose_debris/backend_chunk_5",
+				"projection": "rigid",
+				"processors": "revamped_shipwrecks:exclusively_above"
+			}
+		},
+		{
+			"weight": 60,
+			"element": {
+				"element_type": "minecraft:single_pool_element",
+				"location": "revamped_shipwrecks:shipwreck/jungle_spruce/alternatives/loose_debris/backend_chunk_6",
+				"projection": "rigid",
+				"processors": "revamped_shipwrecks:remove_if_buried"
+			}
+		},
+		{
+			"weight": 60,
+			"element": {
+				"element_type": "minecraft:single_pool_element",
+				"location": "revamped_shipwrecks:shipwreck/oak_birch/alternatives/loose_debris/backend_chunk_1",
+				"projection": "rigid",
+				"processors": "revamped_shipwrecks:remove_if_buried"
+			}
+		},
+		{
+			"weight": 60,
+			"element": {
+				"element_type": "minecraft:single_pool_element",
+				"location": "revamped_shipwrecks:shipwreck/oak_birch/alternatives/loose_debris/backend_chunk_2",
+				"projection": "rigid",
+				"processors": "revamped_shipwrecks:remove_if_buried"
+			}
+		},
+		{
+			"weight": 60,
+			"element": {
+				"element_type": "minecraft:single_pool_element",
+				"location": "revamped_shipwrecks:shipwreck/oak_birch/alternatives/loose_debris/backend_chunk_3",
+				"projection": "rigid",
+				"processors": "revamped_shipwrecks:exclusively_above"
+			}
+		},
+		{
+			"weight": 60,
+			"element": {
+				"element_type": "minecraft:single_pool_element",
+				"location": "revamped_shipwrecks:shipwreck/oak_birch/alternatives/loose_debris/backend_chunk_4",
+				"projection": "rigid",
+				"processors": "revamped_shipwrecks:exclusively_above"
+			}
+		},
+		{
+			"weight": 60,
+			"element": {
+				"element_type": "minecraft:single_pool_element",
+				"location": "revamped_shipwrecks:shipwreck/oak_birch/alternatives/loose_debris/backend_chunk_5",
+				"projection": "rigid",
+				"processors": "revamped_shipwrecks:exclusively_above"
+			}
+		},
+		{
+			"weight": 60,
+			"element": {
+				"element_type": "minecraft:single_pool_element",
+				"location": "revamped_shipwrecks:shipwreck/oak_birch/alternatives/loose_debris/backend_chunk_6",
+				"projection": "rigid",
+				"processors": "revamped_shipwrecks:remove_if_buried"
+			}
+		},
+		{
+			"weight": 60,
+			"element": {
+				"element_type": "minecraft:single_pool_element",
+				"location": "revamped_shipwrecks:shipwreck/oak_spruce/alternatives/loose_debris/backend_chunk_1",
+				"projection": "rigid",
+				"processors": "revamped_shipwrecks:remove_if_buried"
+			}
+		},
+		{
+			"weight": 60,
+			"element": {
+				"element_type": "minecraft:single_pool_element",
+				"location": "revamped_shipwrecks:shipwreck/oak_spruce/alternatives/loose_debris/backend_chunk_2",
+				"projection": "rigid",
+				"processors": "revamped_shipwrecks:remove_if_buried"
+			}
+		},
+		{
+			"weight": 60,
+			"element": {
+				"element_type": "minecraft:single_pool_element",
+				"location": "revamped_shipwrecks:shipwreck/oak_spruce/alternatives/loose_debris/backend_chunk_3",
+				"projection": "rigid",
+				"processors": "revamped_shipwrecks:exclusively_above"
+			}
+		},
+		{
+			"weight": 60,
+			"element": {
+				"element_type": "minecraft:single_pool_element",
+				"location": "revamped_shipwrecks:shipwreck/oak_spruce/alternatives/loose_debris/backend_chunk_4",
+				"projection": "rigid",
+				"processors": "revamped_shipwrecks:exclusively_above"
+			}
+		},
+		{
+			"weight": 60,
+			"element": {
+				"element_type": "minecraft:single_pool_element",
+				"location": "revamped_shipwrecks:shipwreck/oak_spruce/alternatives/loose_debris/backend_chunk_5",
+				"projection": "rigid",
+				"processors": "revamped_shipwrecks:exclusively_above"
+			}
+		},
+		{
+			"weight": 60,
+			"element": {
+				"element_type": "minecraft:single_pool_element",
+				"location": "revamped_shipwrecks:shipwreck/oak_spruce/alternatives/loose_debris/backend_chunk_6",
+				"projection": "rigid",
+				"processors": "revamped_shipwrecks:remove_if_buried"
+			}
+		},
+		{
+			"weight": 60,
+			"element": {
+				"element_type": "minecraft:single_pool_element",
+				"location": "revamped_shipwrecks:shipwreck/spruce_dark_oak/alternatives/loose_debris/backend_chunk_1",
+				"projection": "rigid",
+				"processors": "revamped_shipwrecks:remove_if_buried"
+			}
+		},
+		{
+			"weight": 60,
+			"element": {
+				"element_type": "minecraft:single_pool_element",
+				"location": "revamped_shipwrecks:shipwreck/spruce_dark_oak/alternatives/loose_debris/backend_chunk_2",
+				"projection": "rigid",
+				"processors": "revamped_shipwrecks:remove_if_buried"
+			}
+		},
+		{
+			"weight": 60,
+			"element": {
+				"element_type": "minecraft:single_pool_element",
+				"location": "revamped_shipwrecks:shipwreck/spruce_dark_oak/alternatives/loose_debris/backend_chunk_3",
+				"projection": "rigid",
+				"processors": "revamped_shipwrecks:exclusively_above"
+			}
+		},
+		{
+			"weight": 60,
+			"element": {
+				"element_type": "minecraft:single_pool_element",
+				"location": "revamped_shipwrecks:shipwreck/spruce_dark_oak/alternatives/loose_debris/backend_chunk_4",
+				"projection": "rigid",
+				"processors": "revamped_shipwrecks:exclusively_above"
+			}
+		},
+		{
+			"weight": 60,
+			"element": {
+				"element_type": "minecraft:single_pool_element",
+				"location": "revamped_shipwrecks:shipwreck/spruce_dark_oak/alternatives/loose_debris/backend_chunk_5",
+				"projection": "rigid",
+				"processors": "revamped_shipwrecks:exclusively_above"
+			}
+		},
+		{
+			"weight": 60,
+			"element": {
+				"element_type": "minecraft:single_pool_element",
+				"location": "revamped_shipwrecks:shipwreck/spruce_dark_oak/alternatives/loose_debris/backend_chunk_6",
+				"projection": "rigid",
+				"processors": "revamped_shipwrecks:remove_if_buried"
+			}
+		},
+		{
+			"weight": 60,
+			"element": {
+				"element_type": "minecraft:single_pool_element",
+				"location": "revamped_shipwrecks:shipwreck/spruce_jungle/alternatives/loose_debris/backend_chunk_1",
+				"projection": "rigid",
+				"processors": "revamped_shipwrecks:remove_if_buried"
+			}
+		},
+		{
+			"weight": 60,
+			"element": {
+				"element_type": "minecraft:single_pool_element",
+				"location": "revamped_shipwrecks:shipwreck/spruce_jungle/alternatives/loose_debris/backend_chunk_2",
+				"projection": "rigid",
+				"processors": "revamped_shipwrecks:remove_if_buried"
+			}
+		},
+		{
+			"weight": 60,
+			"element": {
+				"element_type": "minecraft:single_pool_element",
+				"location": "revamped_shipwrecks:shipwreck/spruce_jungle/alternatives/loose_debris/backend_chunk_3",
+				"projection": "rigid",
+				"processors": "revamped_shipwrecks:exclusively_above"
+			}
+		},
+		{
+			"weight": 60,
+			"element": {
+				"element_type": "minecraft:single_pool_element",
+				"location": "revamped_shipwrecks:shipwreck/spruce_jungle/alternatives/loose_debris/backend_chunk_4",
+				"projection": "rigid",
+				"processors": "revamped_shipwrecks:exclusively_above"
+			}
+		},
+		{
+			"weight": 60,
+			"element": {
+				"element_type": "minecraft:single_pool_element",
+				"location": "revamped_shipwrecks:shipwreck/spruce_jungle/alternatives/loose_debris/backend_chunk_5",
+				"projection": "rigid",
+				"processors": "revamped_shipwrecks:exclusively_above"
+			}
+		},
+		{
+			"weight": 60,
+			"element": {
+				"element_type": "minecraft:single_pool_element",
+				"location": "revamped_shipwrecks:shipwreck/spruce_jungle/alternatives/loose_debris/backend_chunk_6",
+				"projection": "rigid",
+				"processors": "revamped_shipwrecks:remove_if_buried"
+			}
+		},
+		{
+			"weight": 60,
+			"element": {
+				"element_type": "minecraft:single_pool_element",
+				"location": "revamped_shipwrecks:shipwreck/spruce_oak/alternatives/loose_debris/backend_chunk_1",
+				"projection": "rigid",
+				"processors": "revamped_shipwrecks:remove_if_buried"
+			}
+		},
+		{
+			"weight": 60,
+			"element": {
+				"element_type": "minecraft:single_pool_element",
+				"location": "revamped_shipwrecks:shipwreck/spruce_oak/alternatives/loose_debris/backend_chunk_2",
+				"projection": "rigid",
+				"processors": "revamped_shipwrecks:remove_if_buried"
+			}
+		},
+		{
+			"weight": 60,
+			"element": {
+				"element_type": "minecraft:single_pool_element",
+				"location": "revamped_shipwrecks:shipwreck/spruce_oak/alternatives/loose_debris/backend_chunk_3",
+				"projection": "rigid",
+				"processors": "revamped_shipwrecks:exclusively_above"
+			}
+		},
+		{
+			"weight": 60,
+			"element": {
+				"element_type": "minecraft:single_pool_element",
+				"location": "revamped_shipwrecks:shipwreck/spruce_oak/alternatives/loose_debris/backend_chunk_4",
+				"projection": "rigid",
+				"processors": "revamped_shipwrecks:exclusively_above"
+			}
+		},
+		{
+			"weight": 60,
+			"element": {
+				"element_type": "minecraft:single_pool_element",
+				"location": "revamped_shipwrecks:shipwreck/spruce_oak/alternatives/loose_debris/backend_chunk_5",
+				"projection": "rigid",
+				"processors": "revamped_shipwrecks:exclusively_above"
+			}
+		},
+		{
+			"weight": 60,
+			"element": {
+				"element_type": "minecraft:single_pool_element",
+				"location": "revamped_shipwrecks:shipwreck/spruce_oak/alternatives/loose_debris/backend_chunk_6",
+				"projection": "rigid",
+				"processors": "revamped_shipwrecks:remove_if_buried"
+			}
+		}
+	]
+}

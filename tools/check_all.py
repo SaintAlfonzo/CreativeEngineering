@@ -191,6 +191,8 @@ LINTS = {
 				  'development/creativeCommon/src/main/resources/resourcepacks/']
 				 + sorted({str(p.relative_to(ROOT)) for p in ROOT.glob('development/*/src/main/resources/assets/*/loading_tips')}),
 				 1, False),
+	'wrecks': (['python3', 'tools/gen_wrecks.py', '--check'],
+		['tools/gen_wrecks.py', 'development/creativeWorldgen/src/main/resources/data/creativeworldgen/'], 1, False),
 	'unclean_blocks': (['python3', 'tools/gen_unclean_blocks.py', '--check'],
 					   ['tools/gen_unclean_blocks.py', 'kubejs/exported/display_names.json',
 						'development/creativeCompat/src/main/resources/data/creativecompat/dyeing/'], 1, False),

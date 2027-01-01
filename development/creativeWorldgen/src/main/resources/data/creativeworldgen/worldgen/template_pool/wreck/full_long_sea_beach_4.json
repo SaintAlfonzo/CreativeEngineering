@@ -1,0 +1,78 @@
+{
+	"name": "creativeworldgen:wreck/full_long_sea_beach_4",
+	"fallback": "minecraft:empty",
+	"elements": [
+		{
+			"weight": 60,
+			"element": {
+				"element_type": "minecraft:single_pool_element",
+				"location": "revamped_shipwrecks:shipwreck/dark_oak_jungle/orientation/rightsideup/combo/front_midsection_combo_1",
+				"projection": "rigid",
+				"processors": "revamped_shipwrecks:remove_if_buried"
+			}
+		},
+		{
+			"weight": 60,
+			"element": {
+				"element_type": "minecraft:single_pool_element",
+				"location": "revamped_shipwrecks:shipwreck/dark_oak_spruce/orientation/rightsideup/combo/front_midsection_combo_1",
+				"projection": "rigid",
+				"processors": "revamped_shipwrecks:remove_if_buried"
+			}
+		},
+		{
+			"weight": 60,
+			"element": {
+				"element_type": "minecraft:single_pool_element",
+				"location": "revamped_shipwrecks:shipwreck/jungle_spruce/orientation/rightsideup/combo/front_midsection_combo_1",
+				"projection": "rigid",
+				"processors": "revamped_shipwrecks:remove_if_buried"
+			}
+		},
+		{
+			"weight": 60,
+			"element": {
+				"element_type": "minecraft:single_pool_element",
+				"location": "revamped_shipwrecks:shipwreck/oak_birch/orientation/rightsideup/combo/front_midsection_combo_1",
+				"projection": "rigid",
+				"processors": "revamped_shipwrecks:remove_if_buried"
+			}
+		},
+		{
+			"weight": 60,
+			"element": {
+				"element_type": "minecraft:single_pool_element",
+				"location": "revamped_shipwrecks:shipwreck/oak_spruce/orientation/rightsideup/combo/front_midsection_combo_1",
+				"projection": "rigid",
+				"processors": "revamped_shipwrecks:remove_if_buried"
+			}
+		},
+		{
+			"weight": 60,
+			"element": {
+				"element_type": "minecraft:single_pool_element",
+				"location": "revamped_shipwrecks:shipwreck/spruce_dark_oak/orientation/rightsideup/combo/front_midsection_combo_1",
+				"projection": "rigid",
+				"processors": "revamped_shipwrecks:remove_if_buried"
+			}
+		},
+		{
+			"weight": 60,
+			"element": {
+				"element_type": "minecraft:single_pool_element",
+				"location": "revamped_shipwrecks:shipwreck/spruce_jungle/orientation/rightsideup/combo/front_midsection_combo_1",
+				"projection": "rigid",
+				"processors": "revamped_shipwrecks:remove_if_buried"
+			}
+		},
+		{
+			"weight": 60,
+			"element": {
+				"element_type": "minecraft:single_pool_element",
+				"location": "revamped_shipwrecks:shipwreck/spruce_oak/orientation/rightsideup/combo/front_midsection_combo_1",
+				"projection": "rigid",
+				"processors": "revamped_shipwrecks:remove_if_buried"
+			}
+		}
+	]
+}
