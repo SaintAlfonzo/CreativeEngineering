@@ -133,7 +133,7 @@ def panel(w, water, o, box, step, mark, made=None):
 			return W.drawn(f, fn)
 		def drops(more):                             # a wedge at every waterfall
 			def fn(d, q):
-				for p, _, _ in falls: (x, z), = f.at([p], q); r = (9 * u + more) * q; d.polygon((x - r, z - r * .8, x + r, z - r * .8, x, z + r), fill=255)
+				for p, n, _ in falls: (x, z), = f.at([p[len(p) // 2]], q); r = (min(5 + n / 5, 10) * u + more) * q; d.polygon((x - r, z - r * .8, x + r, z - r * .8, x, z + r), fill=255)
 			return W.drawn(f, fn)
 		tunnels = []; px = lambda p: np.array([(z, x) for x, z in f.at(p)])
 		for p, down, _, _ in R_: e = np.flatnonzero(np.diff(np.r_[0, down.astype(int), 0])); tunnels += [px(p[max(a - 1, 0):b + 1]) for a, b in zip(e[::2], e[1::2])]
@@ -142,7 +142,7 @@ def panel(w, water, o, box, step, mark, made=None):
 		parts += [(a * lake * .55, (16, 40, 96)) for a in lines(y, land, {**o, 'crowd': False, 'contour_width': .9, 'index_strength': 0}, u, f.bpp)[:1]]      # the bed of the lakes
 		c = over(c, W.ink(parts, f)); c = over(c, W.mountains(w)); parts = []; dash = (20 * u, 12 * u); parts += [(dots(1.2 * u) * .7, W.CASE), (dots(0), W.POND)]
 		for L, col, wd in ((tunnels, TUNNEL, 4), ([px(p) for p, _ in under_], UNDER, 3.4)): parts += [(stroke(f, L, (wd + 2) * u, dash) * .8, (255, 255, 255)), (stroke(f, L, wd * u, dash), col)]
-		c = over(c, W.ink(parts + [(drops(2 * u), (255, 255, 255)), (drops(0), FALL)], f)); w.fine = fine; w.__dict__.pop('land_', None)
+		c = over(c, W.ink(parts + [(stroke(f, [px(p) for p, _, _ in falls], 6 * u), FALL), (drops(2 * u), (255, 255, 255)), (drops(0), FALL)], f)); w.fine = fine; w.__dict__.pop('land_', None)
 	elif water != 'none': c = over(c, W.mountains(w))
 	im = Image.fromarray(np.clip(c, 0, 255).astype(np.uint8)); d = ImageDraw.Draw(im, 'RGBA')
 	if o['grid']:
@@ -158,18 +158,18 @@ def panel(w, water, o, box, step, mark, made=None):
 	if mark: (a, b), (e, g) = f.at([(mark[1] - mark[2] / 2, mark[0] - mark[2] / 2), (mark[1] + mark[2] / 2, mark[0] + mark[2] / 2)]); d.rectangle((a, b, e, g), outline=(255, 255, 255), width=round(6 * u)); d.rectangle((a + 1.5 * u, b + 1.5 * u, e - 1.5 * u, g - 1.5 * u), outline=(200, 30, 40), width=round(3 * u))
 	return im
 
-def trials(w, box, per, rolls):                  # several rolls at the same time
+def trials(w, box, per, rolls, sea_only=False):                  # several rolls at the same time
 	from multiprocessing import Pool
-	with Pool(min(3, len(rolls))) as p: return dict(zip(rolls, p.starmap(trial, [(w, box, per, r) for r in rolls])))
+	with Pool(min(3, len(rolls))) as p: return dict(zip(rolls, p.starmap(trial, [(w, box, per, r, sea_only) for r in rolls])))
 
-def trial(w, box, per, roll):                    # the waters of continents_src/water_net.py, with their beds cut into the ground
-	sys.path.insert(0, str(W.SEED / 'continents_src')); import water_net; r = water_net.trial(w, box, per, roll); print(f'roll {roll}:', r[-1], flush=True); return r
+def trial(w, box, per, roll, sea_only=False):                    # the waters of continents_src/water_net.py, with their beds cut into the ground
+	sys.path.insert(0, str(W.SEED / 'continents_src')); import water_net; r = water_net.trial(w, box, per, roll, sea_only); print(f'roll {roll}:', r[-1], flush=True); return r
 
-def legend(water, o):
+def legend(water, o, sea_only=False):
 	L = [(f'Height every {o["contour"]} blocks, ' + ('local peaks dark' if o.get('crowd') else f'dark every {o["index"]}'), W.rgb(o['contour_color']), 1), ('Sea level lake' if 'trial' in water else 'Lake', W.LAKE, 0)]
 	if o['cliff_strength']: L.append(('Cliff', W.rgb(o['cliff_color']), 2))
 	if o['tint'] == 'steep': L += [(t, W.rgb(o['steep'][k][1]), 0) for t, k in (('Flat', 0), ('1 up in 5', 2), ('2 in 5', 3), ('7 in 10', 4), ('Steeper than 1 in 1', 5))]
-	if 'trial' in water: L += [('Sea level river in its valley', W.RIVER, 0), ('the same in a tunnel', TUNNEL, 4), ('Underground river', UNDER, 4), ('Lake above sea level', HIGH_LAKE, 0), ('River above sea level', ABOVE, 0), ('Waterfall', FALL, 0), ('High pond', W.POND, 0)]
+	if 'trial' in water: L += [('Sea level river in its valley', W.RIVER, 0), ('the same in a tunnel', TUNNEL, 4), ('Underground river', UNDER, 4)] + [('Lake above sea level', HIGH_LAKE, 0), ('River above sea level', ABOVE, 0), ('Waterfall', FALL, 0), ('High pond', W.POND, 0)][:0 if sea_only else None]
 	elif set(water) - {'none'}: L.append(('River, dashed underground', W.RIVER, 3))
 	if 'routes' in water: L.append(('Pond at the end of a river', W.POND, 0))
 	if 'noise' in water: L += [("Line of plain Minecraft's noise", VANILLA, 4)]
@@ -179,14 +179,14 @@ def legend(water, o):
 TITLES = {'none': 'Ground', 'noise': 'Rivers by noise (the vanilla rule, as the pack generates today)', 'routes': 'Current design: routes, lakes, ponds', 'trial': 'Trial of Creative Streams'}
 def main():
 	a = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter); A = a.add_argument
-	A('seed', type=int); A('--at', nargs=2, type=int, required=True, metavar=('X', 'Z')); A('--size', type=int, default=4000); A('--step', type=int, default=5, help='blocks; the noises change every 4'); A('--water', nargs='+', choices=tuple(TITLES), default=['none']); A('--look', nargs='+', default=['lines']); A('--set', nargs='+', default=[]); A('--px', type=int, default=1400, help='pixels per panel'); A('--mark', nargs=3, type=int, metavar=('X', 'Z', 'SIZE')); A('--title'); A('--out'); A('--rolls', nargs='+', type=int, default=[1], help='trial: one panel per roll'); A('--per', type=float, default=20, help='trial: square kilometers of land per river')
+	A('seed', type=int); A('--at', nargs=2, type=int, required=True, metavar=('X', 'Z')); A('--size', type=int, default=4000); A('--step', type=int, default=5, help='blocks; the noises change every 4'); A('--water', nargs='+', choices=tuple(TITLES), default=['none']); A('--look', nargs='+', default=['lines']); A('--set', nargs='+', default=[]); A('--px', type=int, default=1400, help='pixels per panel'); A('--mark', nargs=3, type=int, metavar=('X', 'Z', 'SIZE')); A('--title'); A('--out'); A('--rolls', nargs='+', type=int, default=[1], help='trial: one panel per roll'); A('--sea-only', action='store_true', help='trial: only water at sea level'); A('--per', type=float, default=20, help='trial: square kilometers of land per river')
 	q = a.parse_args(); W.CACHE.mkdir(exist_ok=True); h = q.size / 2; box = (q.at[0] - h, q.at[1] - h, q.at[0] + h, q.at[1] + h); f = W.Frame(box, q.size / q.px); w = W.World(q.seed, f, q.step); P = []
 	for k in q.look:
 		o = look(k, q.set)
-		if q.water == ['trial']: M = trials(w, box, q.per, q.rolls); P += [(f'Roll {n}', panel(w, 'trial', o, box, q.step, q.mark, M[n])) for n in q.rolls]; continue
+		if q.water == ['trial']: M = trials(w, box, q.per, q.rolls, q.sea_only); P += [(f'Roll {n}', panel(w, 'trial', o, box, q.step, q.mark, M[n])) for n in q.rolls]; continue
 		for v in q.water: P.append((TITLES[v] if len(q.look) == 1 else f'Look: {k}', panel(w, v, o, box, q.step, q.mark)))
 	u = q.px / 1150; g = round(64 * u); gap = round(34 * u); T = lambda s, b=False: W.font(round(s * u), b); wd = 2 * g + len(P) * f.w + (len(P) - 1) * gap; X = g; rows = [[]]
-	for t, c, k in legend(q.water, look(next((k for k in q.look if look(k, ())['tint'] == 'cover'), q.look[0]), q.set)):
+	for t, c, k in legend(q.water, look(next((k for k in q.look if look(k, ())['tint'] == 'cover'), q.look[0]), q.set), q.sea_only):
 		n = T(17).getlength(t) + 62 * u
 		if X + n > wd - g and rows[-1]: rows.append([]); X = g
 		rows[-1].append((X, t, c, k)); X += n

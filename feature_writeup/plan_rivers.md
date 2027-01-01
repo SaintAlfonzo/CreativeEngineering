@@ -53,6 +53,13 @@ Row: `biomes #35`. Open decisions: [plan_rivers_decisions.md](plan_rivers_decisi
 | RIV-42 | "underground rivers should have a lower cost to split off, even lower if it is a shorter connection between a lake/ocean/surface river/other_underground_river_or_close_enough_to_loop" | Section 6.0 | 2026-12-31 | chat 2026-12-31 |
 | RIV-43 | "redo the lakes to match closer to reach generation, and update top with the real impact of the basins" | Section 6.0. Read as: lakes like the real generation, and their basins cut into the topographic map | 2026-12-31 | chat 2026-12-31 |
 | RIV-44 | "rivers that route out to the ocean at cliffs (and running as surface rivers up to it) can be placed as waterfalls if the height is too high to cut down" | Section 6.0: a river above sea level that reaches the coast at y 73 or higher falls into the sea; below that it is cut down | 2026-12-31 | chat 2026-12-31 |
+| RIV-45 | "waterfalls should generate whenever a river flowing cant flow downward smoothly, and are very steep water blocks rolling over each other like a steep stream" | Sections 6.0 and 7: everywhere along a flowing river, not only at the coast | 2026-12-31 | chat 2026-12-31 |
+| RIV-46 | "with a note to add shear and overhand waterfalls later" | Later: `biomes #40`. Read as: sheer and overhanging | 2026-12-31 | chat 2026-12-31 |
+| RIV-47 | "underground rivers should mostly connect to surface level lakes and rivers" | Section 6.0: links to the coast or between tunnels never outnumber those to lakes and rivers | 2026-12-31 | chat 2026-12-31 |
+| RIV-48 | "mark a note to add underground rivers that start at sea level and connect to lakes straight at their level if possible or turn up near the end to connect to the bed of the lake (and flood the end of the river tunnel)" | Later, after elevated static rivers: `biomes #41` | 2026-12-31 | chat 2026-12-31 |
+| RIV-49 | "underground rivers should sometimes surface and run at a 45 degree angle upward straight and surfacing as a sea level river to connect to other sea level rivers or lake edges directly. these wait on elevated static rivers" | Later: `biomes #41`; depth of such a tunnel: RIV-D10 | 2026-12-31 | chat 2026-12-31 |
+| RIV-50 | "the visualizations should include anything but sea level water now" | Read as "should not include anything but": main map with sea level water only (`--sea-only`). The map with all waters is kept beside it until the owner confirms | 2026-12-31 | chat 2026-12-31 |
+| RIV-51 | "underground rivers should be allowed to meander a decent amount near the ridgeline, especially if to connect to another body through a different method, as long as the vertical seperation is still mountainous/highlands" | Section 6.0 | 2026-12-31 | chat 2026-12-31 |
 
 ## 1. The evaluation area
 
@@ -141,20 +148,25 @@ Water never runs uphill: every arm that leaves a river has to end at the same he
 
 ## 6. Trial: sea level rivers, high lakes and ponds
 
-### 6.0 Seed 34: lakes, underground rivers, rivers above sea level (RIV-40 to RIV-44)
+### 6.0 Seed 34: lakes, underground rivers, rivers above sea level (RIV-40 to RIV-51)
 
-![Three rolls](seed_preview/topo_34_water.png)
+![Water at sea level, three rolls](seed_preview/topo_34_sea_level.png)
 
-Cliff with a fall of about 51 blocks, at x -3,256, z 2,199: [topo_34_cliff.png](seed_preview/topo_34_cliff.png). Script: `continents_src/water_net.py`, prices in its `KN`.
+With lakes and rivers above sea level: [topo_34_water.png](seed_preview/topo_34_water.png). Cliff with a waterfall of 73 blocks, around x -3,290, z 2,210: [topo_34_cliff.png](seed_preview/topo_34_cliff.png).
+Script: `continents_src/water_net.py`, prices in its `KN`.
 
 - **Lakes.** Where the pack's own ground already goes below sea level inland, the lake is that basin with its real shore: the large lake in the south, about 1,060 blocks wide and down to about y 1. The cap of 600
   does not touch these. The other lakes of the old design were only outlines on flat ground at y 78 to 83. They now grow along low ground from their middle and get a bed of up to 8 blocks.
 - **Height of a lake.** A placed lake stands at the height of its shore. Only when a sea level river runs into it is it cut down to sea level, with valley sides like the river's.
-- **Underground rivers** start where a range line comes within 240 blocks of the sea and follow it. Price per block: 3 on the range line, 8 at 350 blocks from it, 14 in highland, 25 under ground below y 95.
-- **Links** leave underground rivers, sea level rivers and lakes near high ground, and end in the sea, a lake, a river, another underground river, or their own network when that closes a loop. The shorter, the
-  likelier: 95 % up to about 500 blocks, 38 % at 2,000. At least 600 blocks between two links. Three rolls: 3 or 4 links each, most of them 300 to 1,000 blocks long; 7 to 8 km underground in all.
+- **Underground rivers** start where a range line comes within 240 blocks of the sea and follow the range. Up to 230 blocks to each side of the line cost the same, so they meander there, pulled toward sea level
+  lakes and rivers nearby. They stay under ground of y 95 or higher (96 to 100 % of their length in the three rolls); mean distance from the line 90 to 195 blocks, largest 330. A river may end in a lake on the way.
+- **Links** leave underground rivers, sea level rivers and lakes near high ground. The first half of the tries looks only for lakes and rivers at sea level; links to the coast or between two tunnels are allowed up to
+  the same number. At least 60 % of a link lies under ground of y 95 or higher. The shorter, the likelier; at least 600 blocks between two links. Three rolls: 2, 3 and 0 links; 5.7 to 8.4 km underground in all.
+  In each roll the range itself also opens into the large lake.
 - **Rivers above sea level:** one leaves every lake above sea level. It never rises, cuts at most 24 deep, and prefers south. On all of seed 34 about 50 per roll: 20 reach water at sea level, 18 the sea, 13
   another river or lake. 11 or 12 of those 18 or 19 reach the coast at y 73 or higher and fall; the highest starts at about y 138.
+- **Waterfalls:** a flowing river goes down at most 1 block in 8, as plain water does. Where the ground is steeper, the bed is cut up to 10 blocks deep to keep that slope; what is still steeper, and at least 3 blocks high,
+  is a waterfall. The same rule decides at the coast (RIV-44). In the area itself every river gets down smoothly; the cliff river drops 8 blocks over 50 below its lake and 73 over 90 at the cliff.
 - Missing: streams, side arms, still rivers above sea level, ponds with an outlet.
 
 ### 6.1 Three areas, three rolls each (RIV-34 to RIV-38)
@@ -214,6 +226,9 @@ Mod id `creativestreams`. Each part is built on its own and has its own switch: 
 - **Water blocks:** river water and stream water, blocks of the mod. Proposal: the block is ours, but it reports Minecraft's own water as its fluid, so mods that ask for the fluid see plain water, and a
   bucket or pump takes plain water. To be proven first, with Create, Immersive Engineering and PneumaticCraft pumps.
 - **Holding water in:** a bank one block above the water near every drop, a raised bank on the downhill side of a slope, new sources only where water is closed in on all four sides, a pool under each fall.
+- **Waterfalls** are steep stretches of the same flowing water, step over step like a very steep stream, wherever a flowing river cannot go down smoothly (RIV-45). Later: sheer and overhanging falls (`biomes #40`).
+- **Underground rivers, later** (after elevated static rivers, `biomes #41`): into a higher lake, level if possible, otherwise turning up near the end into its bed with the end of the tunnel flooded; and up to the surface
+  in a straight 45 degree climb, going on as a sea level river to the next river or lake edge.
 
 - **In survival** nobody can place river or stream water: picking it up gives plain water. **In creative** two tools, the river builder and the stream builder, change a body of water when they attack it: a stick
   recolored blue and one recolored green, with the enchantment glint. Texture: the vanilla stick through `palette_swap.py`; the owner picks the palettes. Exact effect: RIV-D9.
@@ -248,3 +263,4 @@ Mod id `creativestreams`. Each part is built on its own and has its own switch: 
 - 2026-12-31: RIV-19 to RIV-33: a mod of its own, Creative Streams (section 7); first trial of sea level rivers, high lakes and ponds, nine maps (section 6); RIV-D8 opened.
 - 2026-12-31: RIV-34 to RIV-39: highland tunnels dearer, one river per 20 km2 (frozen 40), rare huge lakes, builder tools; three areas with three rolls each (section 6.1).
 - 2026-12-31: RIV-40 to RIV-44: lakes with real basins, underground rivers along the ranges with links, rivers above sea level with falls at cliffs, on seed 34 (section 6.0).
+- 2026-12-31: RIV-45 to RIV-51: waterfalls wherever a river cannot go down smoothly, meandering underground rivers that mostly link lakes and rivers, map of sea level water only; RIV-D10 opened.

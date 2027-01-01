@@ -44,7 +44,7 @@ Not a maintained tool; they ran in a scratch folder, and the paths in `lib.py` n
 | `quick.py` | Rough look at many seeds in 16 flat colors, without rivers (`../quick_seeds_39_46.png`) |
 | `noise_rivers.py` | Ground with the river beds of the ridge noise, that noise and plain Minecraft's, for `tools/topo_map.py --water noise` |
 | `sea_rivers.py` | Trial of Creative Streams: sea level rivers by number and roll, high lakes and ponds (`../sea_rivers_34_count.png`), also used by `tools/topo_map.py --water trial` (`../topo_*_rolls.png`); prices in `KN` |
-| `water_net.py` | Lakes with real basins, underground rivers and links, rivers above sea level with falls (`../topo_34_water.png`, `../topo_34_cliff.png`), on top of `sea_rivers.py` |
+| `water_net.py` | Lakes with real basins, underground rivers and links, rivers above sea level with waterfalls (`../topo_34_sea_level.png`, `../topo_34_water.png`, `../topo_34_cliff.png`), on top of `sea_rivers.py` |
 | `detail.py` | Finer ground of one section for `tools/world_map.py --step` |
 | `biomecolors.py`, `mkcolors.py` | Color, kind and land share of every biome; from them `../map_colors.csv` and the soft colors in `../map_kinds.csv` |
 | `skytry.py` | Skylands by distance from spawn, old rule against new, many draws (needs the old `layout.py` as `layout_r9.py`) |
