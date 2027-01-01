@@ -6,7 +6,7 @@
 Answer by id in chat or after `Answer:`; "rec" takes the recommended option. An answered item becomes a ruling in the
 plan and leaves this file. When it is empty it stays, with a note saying so, for reuse by testing and fixes.
 
-Pinned (owner, 2026-12-31), until their family is tuned: D5, D14, D16, D21 to D24. New: D27 to D31.
+Pinned (owner, 2026-12-31), until their family is tuned: D5, D14, D16, D21 to D24. New: D29.
 
 **STP-D5. Village sizes for the dots.** The map knows where a village starts, not how many houses it gets; the game builds that from random pieces.
 
@@ -61,42 +61,10 @@ Answer:
 
 Answer:
 
-**STP-D27. Graveyard islands per world.** Each world has 7 or 8 unique islands that would do ([close up](seed_preview/ship_graveyards.png)).
+**STP-D29. Wreck mix and amount.** Seed 35 has 3,626 pieces of debris, 677 partial and 203 mostly full wrecks (80, 15 and 5 %): [map](seed_preview/ships_35_wrecks.png), [close up](seed_preview/ships_35_wrecks_close.png).
 
-- a) (rec) 3 per world, at least 4,000 blocks apart.
-- b) 1 per world, as a landmark.
-- c) Every unique island.
-
-Answer:
-
-**STP-D28. Ships in total.** About 625 per world today. Table: plan section 5.6.
-
-- a) (rec) As on the [trial map](seed_preview/ship_trial.png): about 270 to 310 starts at sea, plus 34 to 36 pillager boats in rivers and off villages.
-- b) About 150 at sea.
-- c) As many as today.
-
-Answer:
-
-**STP-D29. Share of the wreck states.**
-
-- a) (rec) Full 15 %, partial 45 %, debris 40 %: a whole wreck is a find.
-- b) A third each.
-- c) Full 40 %, partial 40 %, debris 20 %.
-
-Answer:
-
-**STP-D30. Driftwood flotillas.** 1,120 to 1,200 per world with half of today's starts, against 270 to 310 ships and rafts at sea ([map](seed_preview/ship_trial.png)).
-
-- a) (rec) A quarter of what is drawn, about 300.
+- a) (rec) Half of the debris, the wrecks as drawn: about 67, 25 and 8 %.
 - b) As drawn.
-- c) A quarter, and mostly within 600 blocks of a coast like the wrecks.
-
-Answer:
-
-**STP-D31. Patches of wrecks and debris.** Groups of 3 to 8 wrecks exist already and stand at random, 57 to 93 per world as drawn.
-
-- a) (rec) These are the patches; their places stay random.
-- b) Fewer of them, in places you name.
-- c) Both: these, and patches in places you name.
+- c) Your own numbers for debris, partial and mostly full.
 
 Answer:

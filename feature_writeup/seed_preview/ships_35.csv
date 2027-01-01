@@ -1,0 +1,29 @@
+map,kind,count
+inhabited,coastal village,119
+inhabited,convoy,21
+inhabited,fleet,25
+inhabited,off village,17
+inhabited,pillager,65
+inhabited,raft,51
+inhabited,river,10
+inhabited,villager,77
+wrecks,beached,165
+wrecks,debris,2878
+wrecks,graveyard,14
+wrecks,wreck,408
+wrecks,wreck with debris,192
+wrecks,wreckage of a fleet,25
+driftwood,driftwood,222
+driftwood,flotilla,6
+wreck pieces,"debris, sunk",2486
+wreck pieces,"debris, floating",762
+wreck pieces,"debris, frozen",247
+wreck pieces,"debris, beached",131
+wreck pieces,"partial, sunk",524
+wreck pieces,"partial, floating",65
+wreck pieces,"partial, frozen",55
+wreck pieces,"partial, beached",33
+wreck pieces,"full, sunk",174
+wreck pieces,"full, floating",15
+wreck pieces,"full, frozen",7
+wreck pieces,"full, beached",7

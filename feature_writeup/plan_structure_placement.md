@@ -92,6 +92,14 @@ Open decisions: [plan_structure_placement_decisions.md](plan_structure_placement
 | STP-78 | "ruins and fortresses are pinned for now, ships and the ocean depth is the focus" | No change to sea ruins, fortresses and monuments; sea depth: CNT-140 of [plan_continents.md](plan_continents.md) | 2026-12-31 | chat 2026-12-31 |
 | STP-79 | "graveyard islands should usually surround unique islands like volcanos, mirage isles, scarlet//emerald mountains, mushroom islands, etc." | Section 5.6; warped mesa counts as unique too (agent default, unconfirmed) | 2027-01-01 | chat 2027-01-01 |
 | STP-80 | "use biome color with a depth tint applied for the water color now, gray out the land"; "draw debris as small brown squares, wrecks as brown squares, pillagers as red squares, villager boats as green squares, villager rafts as small purple squares, pillager boats at coastal villages as orange squares, all coastal villages as yellow stars, other as pink squares. draw meta structures as the combination of their parts with a square outline around where they were placed" | Look of the sea maps, `structures_src/ocean_ships.py` | 2027-01-01 | chat 2027-01-01 |
+| STP-81 | "keep drift wood in shallow oceans, reduce driftwood rate significantly (2-3x thinge in the shallows, none in deep), warm oceans near mangrove swamps and jungle biomes have a large portion of the driftwood in a world, no driftwood should spawn in coasts off of deserts, low rate of driftwood in savannahs temperate cold and frozen, driftwood floatillas are very rare and found farthest from coast of driftwood" | Section 5.6, driftwood (answers STP-D30) | 2027-01-01 | chat 2027-01-01 |
+| STP-82 | "ship graveyards should spawn over a wider area, and 1-3 should spawn around some special islands according to their size. other ship graveyards are rare, concentrated in coral reefs and coasts off of the high cliff biomes" | Section 5.6, graveyards (answers STP-D27, STP-D31). Replaces the random wreck groups of today | 2027-01-01 | chat 2027-01-01 |
+| STP-83 | "2/3 or shipwrecks should spawn in shallow oceans, and wreck size should be roughly tuned so debris spawns closer to shore and on shores and larger pieces spawn further out the larger they are, with decent variation so farther from coast still has a spreading of debris and mostly full pieces can still spawn on shores (rare)" | Section 5.6, wrecks; the two thirds count partial and mostly full wrecks at sea (agent reading, unconfirmed) | 2027-01-01 | chat 2027-01-01 |
+| STP-84 | "deep oceans can have wrecks, but they tend to have a semicommon mild variation of a blanket of debris sunk to the bottom, with infrequent larger wrecks sprinkled about. debris should become a thicker blanket when near the world boarder, similar to coast frequency" | Section 5.6, wrecks | 2027-01-01 | chat 2027-01-01 |
+| STP-85 | "reduce total ships to 0.75x" | Three quarters of the first trial, river and village boats included (answers STP-D28) | 2027-01-01 | chat 2027-01-01 |
+| STP-86 | "make raft squares normal sized, drop ocean monuments from the vis, split wrecks vs inhabitedin the vis, only use seed 35" | Look of the sea maps: one map each for inhabited ships, wrecks and driftwood | 2027-01-01 | chat 2027-01-01 |
+| STP-87 | "draw a pink outline of the coral reefs and a red shading on the edge of cliff coasts on the wrecks map" | Same; render the three sizes as debris, partial and mostly full; sunk round, frozen a pentagon, beached a square on the land it lies on | 2027-01-01 | chat 2027-01-01 |
+| STP-88 | "wreck mix will be further tuned after visials" | STP-D29 waits for the maps | 2027-01-01 | chat 2027-01-01 |
 
 ## 1. The trial
 
@@ -440,23 +448,44 @@ One list mixes them all today.
 
 No new building or texture is needed for the first three rows. Frozen wrecks can use the same parts; the height of the ice is probably not known when a structure is placed, so they likely need code (not checked).
 
-**Trial** on the approved sea depth (CNT-141): [map of seeds 34 to 36](seed_preview/ship_trial.png), [graveyards from close up](seed_preview/ship_graveyards.png), [all counts](seed_preview/ship_trial.csv).
-The values are agent defaults, unconfirmed, unless a ruling is named.
+**Trial, second round** on the approved sea depth (CNT-141), seed 35: [inhabited ships](seed_preview/ships_35_inhabited.png), [wrecks](seed_preview/ships_35_wrecks.png), [wrecks from close up](seed_preview/ships_35_wrecks_close.png),
+[driftwood](seed_preview/ships_35_driftwood.png), [counts](seed_preview/ships_35.csv). Where no ruling names a number it is an agent default, unconfirmed; all of them stand at the top of `structures_src/ocean_ships.py`.
 
-| Rule | Value | Seeds 34, 35, 36 |
-|---|---|---|
-| Pillager ships | Chance per slot 5 % at the shore, rising evenly to 50 % at 2,000 blocks; 35 % of those the pack groups today become a fleet, as today | 112, 118, 102 starts |
-| Villager ships and rafts | 54 % at the shore, falling to 4 % at 1,200 blocks; 30 % of the rafts become a convoy, as today | 160, 196, 191 starts |
-| Pillager boats in wilderness rivers | Up to 14, at least 1,500 blocks apart, river at sea level, not on a lake | 14, 14, 9 |
-| Pillager boats off villages | One in five coastal villages, 160 to 320 blocks off the shore | 22, 20, 26 of 111, 119, 116 villages |
-| Graveyard islands | 3 per world, 4,000 blocks apart: two on unique islands, the third on a unique or an ordinary one (even chance); 300 blocks or more from a continent | 8 of 9 are unique islands; 7, 8 and 7 would do |
-| Around a graveyard island | 18 to 29 wrecks and debris within 350 blocks of the shore, more around large islands; 60 % wrecks | 26 to 46 |
-| Wrecks, debris, flotillas, monuments | Today's grids with half the starts (STP-18); wrecks thin out from 600 blocks off a coast (STP-42) | 990 to 1,260 wrecks (graveyards included), 1,120 to 1,200 flotillas, 28 to 31 monuments |
+**Inhabited ships** (STP-73 to STP-75, STP-85)
 
-- **Flotillas** (driftwood, one in four with a raft) are the most common thing on the map, about four times as many as the starts of ships and rafts of both crews at sea: STP-D30.
-- **Patches that exist today:** groups of 3 to 8 wrecks within 70 blocks (57 to 93 per world at half) and single wrecks with debris (170 to 209). They stand at random: STP-D31.
-- Sea ruins and ocean fortresses are left off the map (STP-78). Parts of a meta structure are rolled from its own settings; the exact spots in the game differ.
-- Villages stand where today's settings put them. River width is not checked; the smallest pillager ship is 28 x 11 blocks.
+| Rule | Value | Seed 35 |
+|---|---|---:|
+| Pillager ships | Chance per slot 4 % at the shore, rising evenly to 37 % at 2,000 blocks; 35 % of those the pack groups today become a fleet | 90 starts, 25 of them fleets |
+| Villager ships and rafts | 40 % at the shore, falling to 3 % at 1,200 blocks; 30 % of the rafts become a convoy | 149 starts, 21 of them convoys |
+| Pillager boats in wilderness rivers | Up to 10, at least 1,500 blocks apart, river at sea level, not on a lake | 10 |
+| Pillager boats off villages | 15 % of the coastal villages, 160 to 320 blocks off the shore | 17 of 119 |
+
+**Wrecks** (STP-71, STP-72, STP-83, STP-84)
+
+| | Shallow sea | Deep sea | On land |
+|---|---|---|---|
+| Debris | 14 per km² at the shore, thinning out to a quarter of that | Blanket of 3.5 per km², uneven (0.15 to 2.3 times that) | 131 |
+| Partial | Most at about 280 blocks from the shore | Anywhere | 33 |
+| Mostly full | Most at about 560 blocks | Anywhere | 7 |
+
+- Near the border debris is as thick as at the shore up to 600 blocks from it, and back to normal at 1,400.
+- Partial and mostly full wrecks at sea: 67 % in shallow water. Middle distance from the shore there: debris 184 blocks, partial 240, mostly full 382.
+- All pieces: 3,626 debris, 677 partial, 203 mostly full (80, 15 and 5 %): STP-D29.
+- Three in ten wrecks have 1 to 4 pieces of debris around them. In the frozen sea 45 % of the pieces in shallow and 20 % in deep water are frozen in.
+
+**Graveyards** (STP-76, STP-79, STP-82): 16 to 28 pieces spread over up to 550 blocks around a point 150 to 450 blocks off the shore.
+
+- Unique islands: three in five have any. 1 graveyard under 0.35 km², 2 under 0.8, 3 above. Seed 35: 9 graveyards around 5 of 8 islands.
+- Elsewhere: 5 per world, in turn on coral reefs and off high cliffs, 1,800 blocks apart.
+- **Coral reefs** grow in the shallow warm ocean where the game's own noise for corals is above zero; that noise is the same in every world. Worked out with it, seed 35 has 11 km² of reef.
+- **High cliffs:** white, basalt, frozen, granite and Yosemite cliffs, stony shore, glacial chasm. Ground within 100 blocks of the sea is mostly above y 90 there, against y 68 on beaches.
+
+**Driftwood** (STP-81): shallow sea only, 228 places where the first trial had 571 in the same water, 2.5 times fewer. One place is 1 to 4 logs; the logs exist, a structure that places so few does not.
+
+- Ten times the rate off mangrove swamps and jungle in the lukewarm and the warm sea: 49 % of the driftwood on 9 % of the shallow water. None off sand, red sand and gravel deserts. The same low rate off all other land.
+- Flotillas: 6 per world, only in the tenth of that water farthest from the shore (500 to 630 blocks on seed 35).
+
+Villages stand where today's settings put them. River width is not checked; the smallest pillager ship is 28 x 11 blocks. Sea ruins, fortresses and monuments are off the maps (STP-78, STP-86).
 
 ## 6. Accuracy
 
@@ -493,3 +522,4 @@ Seed choice (`performance-and-server #68`) can use `stats` from step 1 on: kinds
 - 2026-12-31: savanna opened to both fortified villages and the Mediterranean and Iberian villages (CNT-137 of [plan_continents.md](plan_continents.md)), their outposts with them as in STP-62; the wooded badlands tents had it already (STP-57). Per world, seeds 34 to 36: fortified village 1.6 -> 2.3, fortified desert village 2.2 -> 2.8, vanilla savanna village 7.7 -> 3.7. Castles widened by CNT-136 (`#13`).
 - 2026-12-31: all sea structures counted on twelve worlds; STP-71 to STP-78 taken in, ships on trial (section 5.6). Rows: `structure-rates-and-groups #18` to `#20`. No setting of the pack was changed.
 - 2027-01-01: STP-79, STP-80: graveyards on unique islands, sea maps with new colors and symbols, wrecks and meta structures on the ship trial (section 5.6). Open: STP-D27 to STP-D31.
+- 2027-01-01: STP-81 to STP-88: second round of the ship trial on seed 35, three maps (section 5.6). Open: STP-D29.
