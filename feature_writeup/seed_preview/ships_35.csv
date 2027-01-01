@@ -1,32 +1,52 @@
 map,kind,count
+inhabited,blocked strait,2
+inhabited,castle island,2
 inhabited,coastal village,121
-inhabited,floating market,2
-inhabited,merchant convoy,33
-inhabited,pillager,55
-inhabited,pillager fleet,35
-inhabited,pillager fleet off a village,19
-inhabited,pillager ship off a village,8
-inhabited,raft,75
+inhabited,floating market,6
+inhabited,fort island,4
+inhabited,merchant convoy,23
+inhabited,merchants beside a sky island,3
+inhabited,merchants beside a sky village,7
+inhabited,pillager,64
+inhabited,pillager fleet,33
+inhabited,pillager fleet off a village,24
+inhabited,pillager ship off a village,4
+inhabited,raft,74
 inhabited,raft convoy,32
+inhabited,raft on a lake,3
+inhabited,"raft on a river, open",2
+inhabited,"raft on a river, underground",1
 inhabited,river,10
-inhabited,villager,53
+inhabited,ships off a castle island,2
+inhabited,ships off a fort island,4
+inhabited,ships off a village,34
+inhabited,sky village,7
+inhabited,villager,43
 wrecks,beached,485
-wrecks,debris,3231
+wrecks,buried in the desert,3
+wrecks,debris,3180
+wrecks,debris in a lake,17
+wrecks,debris in a river,34
 wrecks,graveyard,14
-wrecks,wreck,426
-wrecks,wreck with debris,174
-wrecks,wreckage of a fleet,54
+wrecks,wreck,417
+wrecks,wreck with debris,183
+wrecks,wreckage of a fleet,57
+wrecks,wrecks at a blocked strait,2
+wrecks,wrecks at a river mouth,14
 driftwood,driftwood,222
 driftwood,flotilla,6
-wreck pieces,"debris, sunk",2715
-wreck pieces,"debris, floating",850
-wreck pieces,"debris, frozen",283
+driftwood,small fan at a river mouth,7
+driftwood,under a sky island,7
+driftwood,wide fan at a river mouth,3
+wreck pieces,"debris, sunk",2872
+wreck pieces,"debris, floating",857
+wreck pieces,"debris, frozen",289
 wreck pieces,"debris, beached",451
-wreck pieces,"partial, sunk",574
-wreck pieces,"partial, floating",67
-wreck pieces,"partial, frozen",50
+wreck pieces,"partial, sunk",604
+wreck pieces,"partial, floating",72
+wreck pieces,"partial, frozen",63
 wreck pieces,"partial, beached",33
-wreck pieces,"full, sunk",177
-wreck pieces,"full, floating",13
-wreck pieces,"full, frozen",6
-wreck pieces,"full, beached",7
+wreck pieces,"full, sunk",171
+wreck pieces,"full, floating",17
+wreck pieces,"full, frozen",8
+wreck pieces,"full, beached",10
