@@ -3512,7 +3512,7 @@ Needs the Creative Common and Creative Delight jars from this change installed a
 Rows of scratch run r1231 ([run doc](testing/scratch_run_2026-12-31.md): boots and setup). Each line names its batch.
 
 - [ ] **FF-36:** ([a_server.qb](../tools/scratch_query/batches/r1231/a_server.qb)) (rewrite of CQ-FF-04) Both sliced potatoes are used by dishes, and no recipe shows a barrier. Expected: nothing takes the barrier; both slices are taken by dishes together with other potatoes (shared 1 or more).
-- [ ] **CQ-FF-24:** ([k_food.qb](../tools/scratch_query/batches/r0101/k_food.qb)) Five new muffins: names, effects, an Oven page each, and cornmeal in place of flour. Expected: each muffin has its name, an Oven tab and an assembly tab; Orange Cranberry gives Regeneration and Shrinking, Lemon Poppy Haste and Refreshing; cornmeal has Oven uses and stands beside wheat flour. (TODO `baking/baked-goods #2`)
+- [x] **CQ-FF-24:** ([k_food.qb](../tools/scratch_query/batches/r0101/k_food.qb)) Five new muffins: names, effects, an Oven page each, and cornmeal in place of flour. Expected: each muffin has its name, an Oven tab and an assembly tab; Orange Cranberry gives Regeneration and Shrinking, Lemon Poppy Haste and Refreshing; cornmeal has Oven uses and stands beside wheat flour. (TODO `baking/baked-goods #2`) *2027-01-01 scratch client PASSED (r0101, CQ-FF-24).*
 
 ## 8. History
 

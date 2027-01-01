@@ -55,9 +55,9 @@ rows (`releases #9`, `#12`, `interface #43`, `electrified-blocks #6`, publishing
 | 2 Build | The build rows, data and scripts before Java; each jar built once where possible | `general-purpose`, one code writer at a time | done 2027-01-01: planter, hull shapes, hull recipes, five descriptions; 8 jars installed 04:05 |
 | 3 Write tests | Batch rows for the write group and the build rows; `qrun.py lint`, `qrun.py dry`, `qprescreen.py`, `qrehearse.py` | `general-purpose` | done 2027-01-01: batches in `tools/scratch_query/batches/r0101/` |
 | 4 Server runs | Run and write groups, cheapest first | runner | done 2027-01-01 04:21: 13 rows, all PASS (B1 to B3) |
-| 5 Client runs | Same; client and pair runs | runner | running: K1, K2 done, K3, D1, P1 started 05:17 |
-| 6 Fix and rerun | Product and test faults fixed, rerun until no FAIL is left | `general-purpose`, runner | running with step 5: 5 product faults fixed so far ([scratch_run_2027-01-01.md](testing/scratch_run_2027-01-01.md) section 3) |
-| 7 Close | Verdicts on the rows, writeups, test lists, changelog bullet, `user_checks.md`, one picture list of looks, `check_all.py` and `--docs` | `doc-pass`, runner | not started |
+| 5 Client runs | Same; client and pair runs | runner | done 2027-01-01 06:03: 72 tests in 7 boots, 35 PASS, 37 pass their checks and wait for a look |
+| 6 Fix and rerun | Product and test faults fixed, rerun until no FAIL is left | `general-purpose`, runner | done 2027-01-01 06:03: no FAIL left, 6 product faults fixed ([scratch_run_2027-01-01.md](testing/scratch_run_2027-01-01.md) section 3) |
+| 7 Close | Verdicts on the rows, writeups, test lists, changelog bullet, `user_checks.md`, one picture list of looks, `check_all.py` and `--docs` | `doc-pass`, runner | running: rows, test lists and picture list written; dumps (`pack/release #5`) started 06:04 |
 
 ## Snapshot of the testing rows
 
@@ -120,3 +120,5 @@ installs that testing needs, without asking. Never run on my saves.
   capture world only; nothing from it counts.
 - 2027-01-01 05:11: product faults found by the client boots and fixed: sack and safe tooltips, Dragon Egg and Slice of Blueberry Pie missing from JEI,
   recipe keys over the Kettle's bar (and the hull corners in step 4). Creative Compat (45c19fed6) and Creative Delight (866f79529) installed again.
+- 2027-01-01 06:10: client step done. Two Dioxide brews left in JEI were the last product fault (190fbf023). Ten rows are Complete; the other passed rows
+  still have a look or a play test open. Looks: `testing/user_checks.md`, "1.4.0 run r0101".

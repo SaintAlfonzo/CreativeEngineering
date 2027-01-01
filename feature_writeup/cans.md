@@ -184,7 +184,7 @@ Golem: R4-07 ([plan_1.0.4.md](plans_archive/plan_1.0.4.md)). Repack: CN-07 to CN
   recipe.
 - [ ] **CN-09 Golem upstream behaviour:** a golem still breaks mushrooms, plays its hurt sound, drops on death and reacts
   to lightning as before (the decompiled class keeps the upstream code).
-- [ ] **CQ-CN-13:** ([k_food.qb](../tools/scratch_query/batches/r0101/k_food.qb)) Opening a can plays the lid sound once, for the player who opens it. Expected: one client-side sound for the first serving, none for the second. (TODO `canning #27`)
+- [x] **CQ-CN-13:** ([k_food.qb](../tools/scratch_query/batches/r0101/k_food.qb)) Opening a can plays the lid sound once, for the player who opens it. Expected: one client-side sound for the first serving, none for the second. (TODO `canning #27`) *2027-01-01 scratch client PASSED (r0101, CQ-CN-13).*
 - [ ] **SQ-CN-13:** ([s_food.qb](../tools/scratch_query/batches/r0101/s_food.qb)) The first serving of a full can plays the lid sound once, the other servings none; a second can plays it again. Expected: one item.break sound for the first serving of each full can (2 in all), none for the second serving, the open can or the apple; 3, then 2 servings left. (TODO `canning #27`)
 
 ## 8. History

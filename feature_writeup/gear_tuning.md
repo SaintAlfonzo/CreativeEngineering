@@ -464,7 +464,7 @@ Rows of scratch run r1229 ([README](../tools/scratch_query/batches/r1229/README.
 - [ ] **GT-322:** ([k_ui.qb](../tools/scratch_query/batches/r0101/k_ui.qb)) Dragon pickaxe in the hand: Haste II, none while sneaking, none with a stick. Expected: Haste amplifier 1 while standing, none the other times. (TODO `potions/effects #6`)
 - [ ] **GR-61:** ([k_ui.qb](../tools/scratch_query/batches/r0101/k_ui.qb)) Grindstone: tooltip, JEI page and loading tips explain the click repair. Expected: every text is there with its numbers: a third for free, two thirds with the ingot; LOOK: the page. (TODO `tooltips #26`)
 - [ ] **GT-320:** ([k_ui.qb](../tools/scratch_query/batches/r0101/k_ui.qb)) Armor trims on copper, echo and felsic armor draw their pattern, not the whole suit in one color. Expected: text: each chestplate says Coast Armor Trim, an untrimmed one does not; LOOK: the pattern on all four. (TODO `gear-tuning #12`)
-- [ ] **GT-321:** ([k_ui.qb](../tools/scratch_query/batches/r0101/k_ui.qb)) Only standard armor can be trimmed: JEI shows the trim page for the 38 listed pieces, not for the two steel sets. Expected: the tab is there for iron, copper, felsic and dragon, missing for Immersive Engineering steel and compressed iron; the tag holds 38 items. (TODO `gear/tuning #16`)
+- [x] **GT-321:** ([k_ui.qb](../tools/scratch_query/batches/r0101/k_ui.qb)) Only standard armor can be trimmed: JEI shows the trim page for the 38 listed pieces, not for the two steel sets. Expected: the tab is there for iron, copper, felsic and dragon, missing for Immersive Engineering steel and compressed iron; the tag holds 38 items. (TODO `gear/tuning #16`) *2027-01-01 scratch client PASSED (r0101, GT-321).*
 
 ## 8. History
 

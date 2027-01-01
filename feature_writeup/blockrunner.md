@@ -1041,7 +1041,7 @@ Drafted rows, linted and dry-run only; none has run. Boot groups, setup and rigs
 
 - [ ] **CQ-BR-111** ([h_client.qb](todo/build_1_4_0/tests_draft/h_client.qb)): Leaf cross: leaves fill the pile the player stands in, in its own leaf and height, not the pile beside it; off switch. Action: pairs of equal piles of Oak, Cherry and Azalea leaves at 2, 5 and 8 layers; the player stands in the left one of each, seen in first person looking down and in third person from behind; then `leafCross` off. Expected: LOOK: as the look lines say.
 - [ ] **CQ-BR-112** ([h_client.qb](todo/build_1_4_0/tests_draft/h_client.qb)): Fruit tree leaf piles show plain leaves: no flowers, no fruit. Action: the 13 Fruits Delight leaf piles in a row, 2 layers in front, 8 layers behind, in two halves. Expected: LOOK: every pile shows its plain leaf.
-- [ ] **BR-114:** ([k_ui.qb](../tools/scratch_query/batches/r0101/k_ui.qb)) Painted Asphalt: its name, its own speed tooltip gone from Asphalt Concrete, the same walking speed on both. Expected: Black Painted Asphalt; no "walking speed" line; the modifier is 0.05 on both; the two distances within 5 % of each other and more than 20 % above stone. (TODO `gameplay/blockrunner #5`)
+- [x] **BR-114:** ([k_ui.qb](../tools/scratch_query/batches/r0101/k_ui.qb)) Painted Asphalt: its name, its own speed tooltip gone from Asphalt Concrete, the same walking speed on both. Expected: Black Painted Asphalt; no "walking speed" line; the modifier is 0.05 on both; the two distances within 5 % of each other and more than 20 % above stone. (TODO `gameplay/blockrunner #5`) *2027-01-01 scratch client PASSED (r0101, BR-114).*
 
 ## 8. History
 

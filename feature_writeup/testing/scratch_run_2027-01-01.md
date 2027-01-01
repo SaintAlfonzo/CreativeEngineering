@@ -34,6 +34,16 @@ boots.
 | LTP-48, LTP-78, GR-55, FGD-44 | PASS | B2, every check matched |
 | PLU-11, PLU-12, PB-26 | PASS | B2, offline checks; no real key, no network |
 
+Client and pair rows, newest boot of each (every check and its value: `perf/runs/r0101/<boot>_res/verdicts/`):
+
+| Result | Rows |
+|---|---|
+| PASS (35) | BR-114 (K3), CMP-128 (K3), CQ-CMP-88 (K1), CQ-CN-13 (K2), CQ-FF-24 (K1), CQ-FO-106 (K1), CQ-FO-107 (K1), CQ-FO-108 (K1), CQ-FO-109 (K2), CQ-KT-42 (K1), CQ-MG-71 (K1), CQ-PNE-01 (K1), CQ-PNE-10 (D1), CQ-PNE-11 (D2), CQ-RC-222 (K1), CQ-RC-223 (K2), CQ-RC-224 (K1), CQ-RC-225 (K1), CQ-RC-226 (K1), CQ-RC-227 (K2), CQ-RC-228 (K1), CQ-RW-38 (K1), CQ-VTD-92 (K2), DY-42 (K1), DY-43 (P1), GT-321 (K1), GT-322 (K1), HTD-51 (K1), JC-40 (K4), JC-41 (K2), LTP-72 (K2), LTP-73 (K1), LTP-74 (K2), LTP-75 (K1), LTP-77 (P1) |
+| checks PASS, look open (37) | CMP-129 (K1), CMP-130 (P1), CMP-98 (D2), CQ-BBQ-57 (K2), CQ-CD-52 (K2), CQ-CMP-100 (K2), CQ-CMP-91 (K2), CQ-FDI-13 (K4), CQ-FGD-PLAY (K1), CQ-FO-110 (K2), CQ-FO-63 (K3), CQ-GR-58 (K1), CQ-HUL-01 (K1), CQ-KT-43 (K2), CQ-KT-44 (K2), CQ-MJ-29 (K2), CQ-MJ-30 (K4), CQ-MND-01 (K1), CQ-POT-16 (K1), CQ-RC-229 (K2), CQ-RPI-129 (K2), CQ-RPI-130 (K2), CQ-RPI-131 (K2), CQ-RPI-132 (K2), CQ-RPI-133 (K2), CQ-RPI-134 (K2), CQ-WCT-09 (K1), CQ-WGE-18 (K1), FF-37 (K3), GR-61 (K3), GT-320 (K1), JC-39 (K3), JO-28 (K4), KT-46 (K1), LTP-70 (K2), LTP-76 (K3), PB-25 (K3) |
+| FAIL (0) | none |
+
+Looks with their pictures: [user_checks.md](user_checks.md), "1.4.0 run r0101".
+
 ## 3. Run notes
 
 - 2027-01-01 03:25: `perf/` cleaned (`perf/cleanup/2027-01-01_0322_all.csv`), 14 GB free. RUNNER.md claimed by this session.
@@ -61,3 +71,6 @@ boots.
 - 2027-01-01 05:28 to 05:35: boot D1 with Distant Horizons. CQ-PNE-10 PASS. BF-FIX CMP-98: the probe read the fog color off the render thread.
   BF-FIX CQ-PNE-11: it counted crash files older than the boot; its 20 reads were good.
 - 2027-01-01 05:35 to 05:44: boot P1, client on its own server. LTP-77 and DY-43 PASS, CMP-130 is a look.
+- 2027-01-01 05:53 to 05:57: boot K4. JC-40 PASS; JO-28, CQ-FDI-13 and CQ-MJ-30 pass their checks, looks open.
+- 2027-01-01 05:57 to 06:03: boot D2. CQ-PNE-11 PASS, CMP-98 passes its checks, look open. No client row fails any more.
+- 2027-01-01 06:04: dump client started (`perf/runs/r0101dump`).
