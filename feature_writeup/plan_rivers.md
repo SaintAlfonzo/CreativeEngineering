@@ -79,6 +79,14 @@ Row: `biomes #35`. Open decisions: [plan_rivers_decisions.md](plan_rivers_decisi
 | RIV-68 | "underground vs part covered river is important for generation, but not for the decision making now. make all underground rivers purple in visuals" | One color and one legend entry, `tools/topo_map.py` | 2026-12-31 | chat 2026-12-31 |
 | RIV-69 | "surface lakes placed during world gen, surface lakes draw rivers to the ocean in lowest cost path, low cost continent rivers are drawn connecting to lakes and existing rivers (only a start point far from lakes is given, a low cost path must find a valid endpoint, which are coasts beyond a min distance, exisitng lakes and rivers, cutting through mountains is a last case resort but can be done at high cost), underground rivers are drawn as very low cost paths starting at coast-mountain edges and weaving through mountain ranges to another mountain-coast or underground river endpoint, then links between underground rivers and uncovered rivers/lakes/near_coasts are drawn" | The order of section 6.0. The start of a continent river is read as a point on the coast | 2026-12-31 | chat 2026-12-31 |
 | RIV-70 | "some lakes should not get rivers, these must be passed in the lake-to-ocean draw and missed by chance by other river draws" | Section 6.0: 30 % of the lakes, 10 % of those from 350 blocks wide | 2026-12-31 | chat 2026-12-31 |
+| RIV-71 | "the SW underground river in roll 2 attatches to a river and the lake it connects to, underground river links should prefer coast cliffs (not mountains), then rivers+lakes, while also prioritizing points far from each other distance wise and network wise (not connected to 2 objects that are already linked closely)" | Section 6.0, links | 2026-12-31 | chat 2026-12-31 |
+| RIV-72 | "the purple underground river should be a full line instead of dotted and turn pink when it breaks through into an uncovered river in future renders" | `tools/topo_map.py`; the pink parts have a valley cut into the ground | 2026-12-31 | chat 2026-12-31 |
+| RIV-73 | "ranges that only meet the sea at 1 point can still get underground rivers as long as the rivers can split a low distance cost path off the mountain range and into a sea or lake (short uncovered river sections are allowed to connect to lakes and coasts)" | Section 6.0, underground rivers | 2026-12-31 | chat 2026-12-31 |
+| RIV-74 | "a minimum mountain range length is required before it can have an underground river" | 1,500 blocks of range lines that hang together | 2026-12-31 | chat 2026-12-31 |
+| RIV-75 | "continent rivers do start at coasts. slightly increase the number of continent rivers" | One river per 16 km² instead of 20 | 2026-12-31 | chat 2026-12-31 |
+| RIV-76 | "lower the rate of mountain underground rivers" | A chance of 40 % per place where a range meets the sea | 2026-12-31 | chat 2026-12-31 |
+| RIV-77 | "elevated lakes on plains/flats/shortly above sealevel are next aftter this is complete" | Order, step 5 | 2026-12-31 | chat 2026-12-31 |
+| RIV-78 | "roll 1 shouldnt have a double underground tunnel, these long tunnels should have minimum seperation between each other if they dont merge" | 600 blocks, except where two tunnels join | 2026-12-31 | chat 2026-12-31 |
 
 ## 1. The evaluation area
 
@@ -167,7 +175,7 @@ Water never runs uphill: every arm that leaves a river has to end at the same he
 
 ## 6. Trial: sea level rivers, high lakes and ponds
 
-### 6.0 Seed 34: lakes, underground rivers, rivers above sea level (RIV-40 to RIV-70)
+### 6.0 Seed 34: lakes, underground rivers, rivers above sea level (RIV-40 to RIV-78)
 
 ![Six seeds, 10,000 x 10,000 each](seed_preview/topo_six_seeds.png)
 
@@ -193,17 +201,33 @@ Scripts: `continents_src/lake_basins.py` (lakes), `sea_rivers.py` (rivers at sea
 
 - **Rivers of the lakes:** the cheapest way to the sea or to another lake (half price, for RIV-62), at most 5,000 blocks and 40 % tunnel; every chain of lakes then reaches the sea where that is possible, a large one often
   twice. 30 % of the lakes are passed over (10 % from 350 blocks wide): this draw neither starts nor ends there, but a later river may still find them.
-- **Continent rivers** fill up to one per 20 km² (a river of a lake counts in full from 1,500 blocks). Start: a point on the coast, at least 1,500 blocks from every lake and 1,000 from every river. End: the cheapest of a
+- **Continent rivers** fill up to one per 16 km² (RIV-75; a river of a lake counts in full from 1,500 blocks). Start: a point on the coast, at least 1,500 blocks from every lake and 1,000 from every river. End: the cheapest of a
   lake or river at least 1,200 blocks away, or a coast farther than 45 % of the landmass's width. They never cross a river or a lake. Price per block of tunnel: 12 in mountains, 22 in highland, flat low ground 1; at most half
   tunnel. Within 400 blocks of the sea a river ends there.
 - **Two kinds of tunnel:** a sea level river passes under ground from y 95 on its way and comes out again; an underground river is a river of its own that follows a range below ground.
-- **Underground rivers** start where a range line comes within 240 blocks of the sea and follow the range. Up to 230 blocks to each side of the line cost the same, so they meander there, pulled toward sea level
-  lakes and rivers nearby. They stay under ground of y 95 or higher (96 to 100 % of their length in the three rolls); mean distance from the line 90 to 195 blocks, largest 330. They end where a range meets the sea again, or at
-  another underground river, never in a lake or surface river: that is left to the links. A range without such an end gets none.
-- **Links** leave underground rivers, sea level rivers and lakes near high ground. The first half of the tries looks only for lakes and rivers at sea level; links to the coast or between two tunnels are allowed up to
-  the same number. At least 60 % of a link lies under ground of y 95 or higher. The shorter, the likelier; at least 600 blocks between two links.
-  An underground river that touches no other and is shorter than 434 blocks is dropped; branches may be short.
-  Rivers are worked out per landmass, more tries on more than 20 km², so they are the same whatever section a map shows.
+- **Underground rivers** start where a range line comes within 240 blocks of the sea, with a chance of 40 % per such place, and only where the range lines that hang together are at least 1,500 blocks long. They follow the range:
+  up to 230 blocks to each side of the line cost the same, so they meander there, pulled toward sea level lakes and rivers nearby. They end where a range meets the sea again, or at another underground river.
+- **Ranges with one end at the sea (RIV-73):** the river follows the range for at least 1,500 blocks (35 % of a long range), then leaves it by the cheapest way to a lake, a cliff, another coast or a river. At most 1,500 blocks lie
+  off the range, and at least half of it under mountains.
+- **Links** leave underground rivers, sea level rivers and lakes near high ground. Ends by price: a cliff at the coast outside the mountains (ground of y 90 or higher within 120 blocks of the shore) 1; a lake or river 1.2; a plain
+  coast or a link between two tunnels 3.5. Once there are more than twice as many cliffs as lakes and rivers, a cliff costs 2.5. The price is divided by the distance between the end and the water the link leaves, so far ends win.
+  - Two places that the water joins already within 3,500 blocks get no link (RIV-71), nor does a coast within 1,800 blocks of a mouth of the same water.
+  - No detours: at most 1.7 times the shortest way between the two waters, plus 400 blocks. At least 900 blocks between the ends of two links; at most one link per 14 km².
+- **Distance between tunnels (RIV-78):** 600 blocks; a tunnel comes closer only to join or leave another one.
+- **Without a roof:** at most 600 blocks of a link or of a river off its range may lie under ground below y 95. Where the ground is below y 78 the river lies open in a valley of its own (pink on the maps).
+- An underground river that touches no other and is shorter than 434 blocks is dropped; branches may be short. Rivers are worked out per landmass, more tries on more than 20 km², so they are the same whatever section a map shows.
+
+  Roll 1, landmasses the sections touch: number of rivers before this round -> now.
+
+  | Seed | Sea level rivers | Along ranges | Links |
+  |---|---:|---:|---:|
+  | 35 | 6 -> 8 | 15 -> 10 | 15 -> 5 |
+  | 36 | 13 -> 15 | 14 -> 6 | 21 -> 8 |
+  | 47 | 10 -> 10 | 20 -> 5 | 16 -> 7 |
+  | 48 | 12 -> 15 | 23 -> 14 | 25 -> 15 |
+  | 49 | 13 -> 16 | 20 -> 7 | 12 -> 9 |
+
+  Of the 44 links now, 31 end at a cliff, 11 at a lake or river, 1 at a plain coast, 1 at another tunnel. Only one of these 42 range rivers has a single end at its range (seed 47, RIV-73).
 - **Still rivers above sea level** (not drawn now; the trial still starts them from tunnels, to be replaced by RIV-56): in highland biomes, outside the ranges, where the ground differs by at most 28 blocks within 120; one
   height from end to end, cut up to about 17 deep. Both ends drain into underground rivers that are there already (RIV-58), straight down at 45 degrees. Room for them on seed 34: one of 370 blocks in the area, whose
   highland is hilly; 12 or 13 on the large land in the north, 330 to 1,570 blocks long, y 104 to 141 (counted before RIV-58).
@@ -314,3 +338,4 @@ Mod id `creativestreams`. Each part is built on its own and has its own switch: 
 - 2026-12-31: RIV-55 to RIV-60: maps without elevated rivers, six seeds of 10,000 x 10,000, least length 434, rivers per landmass; tunnels drain still rivers downward; ocean currents noted.
 - 2026-12-31: RIV-61 to RIV-67: sea level lakes made by the terrain (`lake_basins.py`), lakes before rivers, rivers between lakes and seas, rivers end near a coast; both maps redrawn.
 - 2026-12-31: RIV-68 to RIV-70: order and ends of the river draws, lakes passed over by chance, one color for everything under ground; both maps redrawn.
+- 2026-12-31: RIV-71 to RIV-78: links between places that are far apart by water, cliffs first, 600 blocks between tunnels, ranges with one end at the sea, fewer range rivers, more continent rivers, open parts in pink; both maps redrawn.

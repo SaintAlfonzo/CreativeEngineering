@@ -7,7 +7,7 @@ Topographic map of one section of a clustered world, for the river work (feature
   python3 tools/topo_map.py 34 --at -2000 -3400 --water noise routes     rivers today and planned, with the ranges, side by side
   python3 tools/topo_map.py 34 --at -2200 -3000 --size 1000 --step 4 --look height cover lines        a small part in several looks
 
-  python3 tools/topo_map.py 34 --at -2000 -3400 --water trial --rolls 1 2 3 --per 20      trial rivers of Creative Streams, valleys cut into the ground
+  python3 tools/topo_map.py 34 --at -2000 -3400 --water trial --rolls 1 2 3 --per 16      trial rivers of Creative Streams, valleys cut into the ground
 
 --water: none (lakes only) | noise (where the ridge noise puts rivers: today's pack, its ground with the beds, and the line of
 plain Minecraft's noise) | routes (the design of plan_continents.md section 7). Ranges are drawn with both.
@@ -22,7 +22,7 @@ from PIL import Image, ImageDraw
 sys.path.insert(0, str(Path(__file__).resolve().parent)); import world_map as W
 STYLE = W.SEED / 'topo_style.json'
 VANILLA = (150, 60, 170)
-HIGH_LAKE, TUNNEL, ABOVE, FALL, CLIMB = (30, 84, 180), (126, 40, 140), (0, 140, 130), (240, 120, 20), (250, 180, 0)
+HIGH_LAKE, TUNNEL, OPEN, ABOVE, FALL, CLIMB = (30, 84, 180), (126, 40, 140), (214, 60, 130), (0, 140, 130), (240, 120, 20), (250, 180, 0)
 
 def look(name, extra):
 	S = json.loads(STYLE.read_text()); o = S[name]; o = {**look(o['from'], ()), **o} if 'from' in o else dict(o)
@@ -138,11 +138,11 @@ def panel(w, water, o, box, step, mark, made=None):
 			return W.drawn(f, fn)
 		tunnels = []; px = lambda p: np.array([(z, x) for x, z in f.at(p)])
 		for p, down, _, _ in R_: e = np.flatnonzero(np.diff(np.r_[0, down.astype(int), 0])); tunnels += [px(p[max(a - 1, 0):b + 1]) for a, b in zip(e[::2], e[1::2])]
-		soft = {k: np.clip((f.fit(W.blur(v), step, w.fine[2], w.fine[3]) - .5) * (4 if k in ('blue', 'dark') else 3) + .5, 0, 1) for k, v in wet_.items()}; lake = np.maximum(soft['blue'], soft['dark']); soft['river'] *= (1 - lake) * land; soft['teal'] *= (1 - lake) * land * (1 - soft['river']); parts = []
-		for k, col in (('river', W.RIVER), ('teal', ABOVE), ('blue', W.LAKE), ('dark', HIGH_LAKE)): m = soft[k]; parts += [(W.line_of(m, .5, 2.2 * u) * (m > .02) * .6 * land, W.CASE), (m, col)]
+		soft = {k: np.clip((f.fit(W.blur(v), step, w.fine[2], w.fine[3]) - .5) * (4 if k in ('blue', 'dark') else 3) + .5, 0, 1) for k, v in wet_.items()}; lake = np.maximum(soft['blue'], soft['dark']); soft['river'] *= (1 - lake) * land; soft['pink'] *= (1 - lake) * land * (1 - soft['river']); soft['teal'] *= (1 - lake) * land * (1 - soft['river']); parts = []
+		for k, col in (('river', W.RIVER), ('pink', OPEN), ('teal', ABOVE), ('blue', W.LAKE), ('dark', HIGH_LAKE)): m = soft[k]; parts += [(W.line_of(m, .5, 2.2 * u) * (m > .02) * .6 * land, W.CASE), (m, col)]
 		parts += [(a * lake * .55, (16, 40, 96)) for a in lines(y, land, {**o, 'crowd': False, 'contour_width': .9, 'index_strength': 0}, u, f.bpp)[:1]]      # the bed of the lakes
-		c = over(c, W.ink(parts, f)); c = over(c, W.mountains(w)); parts = []; dash = (20 * u, 12 * u); parts += [(dots(1.2 * u) * .7, W.CASE), (dots(0), W.POND)]
-		for L, col, wd in ((tunnels, TUNNEL, 4), ([px(p) for p, _ in under_ if len(p) > 1], TUNNEL, 4)): parts += [(stroke(f, L, (wd + 2) * u, dash) * .8, (255, 255, 255)), (stroke(f, L, wd * u, dash), col)]
+		c = over(c, W.ink(parts, f)); c = over(c, W.mountains(w)); parts = []; parts += [(dots(1.2 * u) * .7, W.CASE), (dots(0), W.POND)]
+		for L, col, wd in ((tunnels, TUNNEL, 4), ([px(p) for p, _ in under_ if len(p) > 1], TUNNEL, 4)): parts += [(stroke(f, L, (wd + 2) * u) * .8, (255, 255, 255)), (stroke(f, L, wd * u), col)]
 		c = over(c, W.ink(parts + [(stroke(f, [px(p) for p in climbs], 9 * u), (255, 255, 255)), (stroke(f, [px(p) for p in climbs], 6 * u), CLIMB), (stroke(f, [px(p) for p, _, _ in falls], 6 * u), FALL), (drops(2 * u), (255, 255, 255)), (drops(0), FALL)], f)); w.fine = fine; w.__dict__.pop('land_', None)
 	elif water != 'none': c = over(c, W.mountains(w))
 	im = Image.fromarray(np.clip(c, 0, 255).astype(np.uint8)); d = ImageDraw.Draw(im, 'RGBA')
@@ -178,7 +178,7 @@ def legend(water, o, static=False):
 	L = [(f'Height every {o["contour"]} blocks, ' + ('local peaks dark' if o.get('crowd') else f'dark every {o["index"]}'), W.rgb(o['contour_color']), 1), ('Sea level lake' if 'trial' in water else 'Lake', W.LAKE, 0)]
 	if o['cliff_strength']: L.append(('Cliff', W.rgb(o['cliff_color']), 2))
 	if o['tint'] == 'steep': L += [(t, W.rgb(o['steep'][k][1]), 0) for t, k in (('Flat', 0), ('1 up in 5', 2), ('2 in 5', 3), ('7 in 10', 4), ('Steeper than 1 in 1', 5))]
-	if 'trial' in water: L += [('Sea level river in its valley', W.RIVER, 0), ('River under ground', TUNNEL, 4)] + [('Tunnel down at 45 degrees', CLIMB, 0), ('Rivers above sea level, still and flowing', ABOVE, 0), ('Lake above sea level', HIGH_LAKE, 0), ('Waterfall', FALL, 0), ('High pond', W.POND, 0)][:0 if static else None]
+	if 'trial' in water: L += [('Sea level river in its valley', W.RIVER, 0), ('River under ground', TUNNEL, 3), ('Underground river without a roof', OPEN, 0)] + [('Tunnel down at 45 degrees', CLIMB, 0), ('Rivers above sea level, still and flowing', ABOVE, 0), ('Lake above sea level', HIGH_LAKE, 0), ('Waterfall', FALL, 0), ('High pond', W.POND, 0)][:0 if static else None]
 	elif set(water) - {'none'}: L.append(('River, dashed underground', W.RIVER, 3))
 	if 'routes' in water: L.append(('Pond at the end of a river', W.POND, 0))
 	if 'noise' in water: L += [("Line of plain Minecraft's noise", VANILLA, 4)]
@@ -188,7 +188,7 @@ def legend(water, o, static=False):
 TITLES = {'none': 'Ground', 'noise': 'Rivers by noise (the vanilla rule, as the pack generates today)', 'routes': 'Current design: routes, lakes, ponds', 'trial': 'Trial of Creative Streams'}
 def main():
 	a = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter); A = a.add_argument
-	A('seed', type=int); A('--at', nargs=2, type=int, required=True, metavar=('X', 'Z')); A('--size', type=int, default=4000); A('--step', type=int, default=5, help='blocks; the noises change every 4'); A('--water', nargs='+', choices=tuple(TITLES), default=['none']); A('--look', nargs='+', default=['lines']); A('--set', nargs='+', default=[]); A('--px', type=int, default=1400, help='pixels per panel'); A('--mark', nargs=3, type=int, metavar=('X', 'Z', 'SIZE')); A('--title'); A('--out'); A('--rolls', nargs='+', type=int, default=[1], help='trial: one panel per roll'); A('--static', action='store_true', help='trial: only water at sea level'); A('--also', nargs=3, type=int, action='append', default=[], metavar=('SEED', 'X', 'Z'), help='one more panel of another seed, same size'); A('--cols', type=int, default=3, help='panels per row, with --also'); A('--per', type=float, default=20, help='trial: square kilometers of land per river')
+	A('seed', type=int); A('--at', nargs=2, type=int, required=True, metavar=('X', 'Z')); A('--size', type=int, default=4000); A('--step', type=int, default=5, help='blocks; the noises change every 4'); A('--water', nargs='+', choices=tuple(TITLES), default=['none']); A('--look', nargs='+', default=['lines']); A('--set', nargs='+', default=[]); A('--px', type=int, default=1400, help='pixels per panel'); A('--mark', nargs=3, type=int, metavar=('X', 'Z', 'SIZE')); A('--title'); A('--out'); A('--rolls', nargs='+', type=int, default=[1], help='trial: one panel per roll'); A('--static', action='store_true', help='trial: only water at sea level'); A('--also', nargs=3, type=int, action='append', default=[], metavar=('SEED', 'X', 'Z'), help='one more panel of another seed, same size'); A('--cols', type=int, default=3, help='panels per row, with --also'); A('--per', type=float, default=16, help='trial: square kilometers of land per river')
 	q = a.parse_args(); W.CACHE.mkdir(exist_ok=True); h = q.size / 2; box = (q.at[0] - h, q.at[1] - h, q.at[0] + h, q.at[1] + h); f = W.Frame(box, q.size / q.px); w = None if q.also or q.water == ['trial'] else W.World(q.seed, f, q.step); P = []; B = []
 	if q.also:                                       # several seeds, one roll each
 		with Pool(3) as p: R = p.starmap(other, [(n, x, z, q, q.rolls[0]) for n, x, z in [(q.seed, *q.at)] + q.also], 1)
