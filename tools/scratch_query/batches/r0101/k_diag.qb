@@ -1,0 +1,53 @@
+# SPDX-License-Identifier: GPL-3.0-only
+# Diagnosis of CQ-MJ-30 (r0101): why a sneaking client player does not place a Fruits Delight jam. No verdict counts.
+
+@@section 1
+@@title r0101 diagnosis: jam placed by a sneaking client player
+@@family client/world/food
+@@feature creative_delight mixed_jars
+@@phase client
+@@date 2027-01-01
+@@reviewed 2027-01-01
+@@jars creativedelight creativecommon creativecompat creativedevtools
+
+## CQ-MJ-30D | Jam placed by a sneaking client player: hungry, full, and an ordinary block as the control
+@group client
+@client true
+@commands the sneak click with a jam while hungry and while full, the same with an empty mason jar
+@pass states logged
+@fails FdJamJars, the step "walk" of the driver
+@from items/jars #14
+do [{"screen": "close"}, {"wait": 3}]
+> gamerule fallDamage false
+> forceload add 111190 0 111205 15
+do {"wait": 20}
+> fill 111190 120 0 111205 127 15 minecraft:air
+> fill 111190 119 0 111205 119 15 minecraft:grass_block
+> tp @s 111198.5 120 1.5 0 0
+do {"wait": "chunks"}
+> clear @s
+> gamemode survival @s
+> effect give @s minecraft:hunger 10 90 true
+do {"wait": 200}
+> effect clear @s
+> item replace entity @s weapon.offhand with minecraft:air
+> item replace entity @s hotbar.0 with fruitsdelight:peach_jelly 4
+> item replace entity @s hotbar.1 with vintagedelight:empty_mason_jar 4
+do [{"look": {"from": "111198.5 121.65 3.5", "at": "111198.5 120.0 5.9"}}, {"wait": 20}, {"fly": false}, {"slot": 1}, {"wait": 5}, {"target": true}, {"walk": 6, "keys": "sneak use", "after": 5}, {"held": true}, {"target": true}]
+> cdevtest state 111198 120 5
+> cdevtest state 111198 120 4
+> fill 111190 120 0 111205 127 15 minecraft:air
+do [{"look": {"from": "111198.5 121.65 3.5", "at": "111198.5 120.0 5.9"}}, {"wait": 20}, {"slot": 0}, {"wait": 5}, {"target": true}, {"walk": 6, "keys": "sneak use", "after": 5}, {"held": true}, {"target": true}]
+> cdevtest state 111198 120 5
+> cdevtest state 111198 120 4
+> fill 111190 120 0 111205 127 15 minecraft:air
+> effect give @s minecraft:saturation 2 20 true
+do {"wait": 50}
+do [{"look": {"from": "111198.5 121.65 3.5", "at": "111198.5 120.0 5.9"}}, {"wait": 20}, {"slot": 0}, {"wait": 5}, {"walk": 6, "keys": "sneak use", "after": 5}, {"held": true}, {"target": true}]
+> cdevtest state 111198 120 5
+> cdevtest state 111198 120 4
+> fill 111190 119 0 111205 127 15 minecraft:air
+> forceload remove 111190 0 111205 15
+> gamemode creative @s
+> clear @s
+do [{"screen": "close"}, {"wait": 3}]

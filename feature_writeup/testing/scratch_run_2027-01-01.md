@@ -14,6 +14,11 @@ boots.
 | B3 | the four rows left of B2 | server, Creative Compat of 04:16 with the corrected corner mixin, villagers on | LTP-51, POT-21, HUL-01, SQ-CN-13 |
 | K1 | `k_ui.qb` (section 1) `k_build.qb` `k_food.qb` | client, full pack, capture world | all rows of the three files |
 
+| K2 | the same files, `k_food.qb` section 2 too | client, Creative Compat of 04:51 (tooltips) | the 21 rows that failed in K1, the 11 rows of section 2 |
+| K3 | `k_diag.qb` `k_ui.qb` `k_food.qb` section 2 | client, Creative Delight of 05:11 (Kettle bar) | the 8 rows that failed in K2, four rows with new pictures, one diagnosis |
+| D1 | `k_ui.qb` section 2 | client with Distant Horizons | CMP-98, CQ-PNE-10, CQ-PNE-11 |
+| P1 | `p_ui.qb` | client joined to its own server | LTP-77, DY-43, CMP-130 |
+
 ## 2. Verdicts
 
 | ID | Result | Evidence |
@@ -38,3 +43,13 @@ boots.
   row -> sounds per bite counted from the log (0 1 0 0 1 in B2 already). BF-FIX LTP-51: only the first file's server properties apply, and
   `spawn-npcs=false` discards villagers, so the zombies had no target -> `s_ui` comes first.
 - 2027-01-01 04:16 to 04:21: boot B3, 4 of 4 PASS. No server row is left open. K1 started 04:21.
+- 2027-01-01 04:21 to 04:47: boot K1, PASS 17, LOOK 17, FAIL 21 of 55. Product faults found and fixed: sack and safe tooltips hidden (LTP-74, Quark
+  preview handler of Supplementaries), Dragon Egg (JC-41) and Slice of Blueberry Pie (CQ-RC-223) missing from JEI. `chain.sh` ran only section 1 of
+  `k_food.qb`; section 2 went to K2.
+- BF-FIX: the new probe met KubeJS bean names (`getTag`, `dimension`, overloads); CQ-RPI rows used `solrp carrot reset`; LTP-70 took its floor away in
+  survival, so CMP-128 began with a dead player; CQ-FO-109 fell from the air; CQ-RC-227 and CQ-VTD-92 asked for the wrong JEI tab.
+- 2027-01-01 04:53 to 05:11: boot K2. 24 of 32 settled. Product fault: JEI's recipe keys did nothing over the Kettle's fluid bar (JC-39), JEI 11.8 asks another
+  method; fixed (866f79529). CMP-128 measured 0.176 on smooth stone instead of 0.125: two view rules overlap there, `food-tuning #94`; on plain
+  ground the row holds.
+- Looks settled from text: GT-322 (gear effects have no HUD icon by design), CQ-CMP-88 (the line above the hotbar read from the client), DY-42 (an unlit
+  tinted campfire has plain logs).

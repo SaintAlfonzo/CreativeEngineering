@@ -54,9 +54,9 @@ rows (`releases #9`, `#12`, `interface #43`, `electrified-blocks #6`, publishing
 | 1 Select | Rebuild the groups with `tools/scratch_query/qopen.py OUT.csv --versions 1.4.0`; check each tick row's passes are current and cover the row (a stale or partial pass moves the row to run or write); mark each write row server, client with a text or count check, or look only | `scratch-judge`, then `doc-pass` for ticks | done 2027-01-01: 1 of 5 tick rows ticked, 4 moved to write |
 | 2 Build | The build rows, data and scripts before Java; each jar built once where possible | `general-purpose`, one code writer at a time | done 2027-01-01: planter, hull shapes, hull recipes, five descriptions; 8 jars installed 04:05 |
 | 3 Write tests | Batch rows for the write group and the build rows; `qrun.py lint`, `qrun.py dry`, `qprescreen.py`, `qrehearse.py` | `general-purpose` | done 2027-01-01: batches in `tools/scratch_query/batches/r0101/` |
-| 4 Server runs | Run and write groups, cheapest first | runner | running: B1 passed, B2 started 04:06 |
-| 5 Client runs | Same; client and pair runs | runner | not started |
-| 6 Fix and rerun | Product and test faults fixed, rerun until no FAIL is left | `general-purpose`, runner | not started |
+| 4 Server runs | Run and write groups, cheapest first | runner | done 2027-01-01 04:21: 13 rows, all PASS (B1 to B3) |
+| 5 Client runs | Same; client and pair runs | runner | running: K1, K2 done, K3, D1, P1 started 05:17 |
+| 6 Fix and rerun | Product and test faults fixed, rerun until no FAIL is left | `general-purpose`, runner | running with step 5: 5 product faults fixed so far ([scratch_run_2027-01-01.md](testing/scratch_run_2027-01-01.md) section 3) |
 | 7 Close | Verdicts on the rows, writeups, test lists, changelog bullet, `user_checks.md`, one picture list of looks, `check_all.py` and `--docs` | `doc-pass`, runner | not started |
 
 ## Snapshot of the testing rows
@@ -118,3 +118,5 @@ installs that testing needs, without asking. Never run on my saves.
   carries an earlier commit of another session (cb1f88487, stored End terrain), and Engineering the commits since 2026-12-28.
 - 2027-01-01 03:54: a capture client was started by mistake (`run_captures.py serve` ignores `--help`) and stopped at 03:58. It touched the
   capture world only; nothing from it counts.
+- 2027-01-01 05:11: product faults found by the client boots and fixed: sack and safe tooltips, Dragon Egg and Slice of Blueberry Pie missing from JEI,
+  recipe keys over the Kettle's bar (and the hull corners in step 4). Creative Compat (45c19fed6) and Creative Delight (866f79529) installed again.

@@ -878,9 +878,11 @@ do {"wait": 20}
 > item replace entity @s hotbar.1 with fruitsdelight:apple_jelly 2
 > item replace entity @s hotbar.2 with vintagedelight:apple_sauce_jar 2
 > item replace entity @s hotbar.3 with vintagedelight:empty_mason_jar 2
-do {"look": {"from": "111198.5 121.65 3.5", "at": "111198.5 119.9 5.5"}}
+# far enough that the lower eye of a sneaking player still meets the same block
+do {"look": {"from": "111198.5 121.65 3.5", "at": "111198.5 120.0 5.9"}}
 do {"wait": 20}
-do [{"fly": false}, {"slot": 0}, {"wait": 5}, {"held": true, "expect": "main fruitsdelight:peach_jelly x1"}, {"walk": 16, "keys": "sneak use", "after": 5}, {"wait": 10}]
+# 5 ticks: held longer, the empty hand takes the jar back
+do [{"fly": false}, {"slot": 0}, {"wait": 5}, {"held": true, "expect": "main fruitsdelight:peach_jelly x1"}, {"walk": 5, "keys": "sneak use", "after": 5}, {"wait": 10}]
 > cdevtest state 111198 120 5
 expect pos=111198,120,5 state="vintagedelight:fd_peach_jam_jar\[[^\]]*jars=1
 do {"look": {"from": "111198.5 121.65 3.5", "at": "111198.5 120.2 5.5"}}
@@ -1143,7 +1145,7 @@ do {"wait": 60}
 > tp @s 113000.5 121 4.5 0 0
 > gamemode survival @s
 > foodlist clear
-> effect give @s minecraft:hunger 20 60 true
+> effect give @s minecraft:hunger 20 120 true
 do {"wait": 200}
 > effect clear @s
 > item replace entity @s weapon.offhand with minecraft:air
@@ -1153,7 +1155,7 @@ do [{"slot": 4}, {"wait": 5}, {"eat": true}, {"wait": 10}]
 > item replace entity @s hotbar.4 with minecraft:bread
 do [{"slot": 4}, {"wait": 5}, {"eat": true}, {"wait": 10}]
 > item replace entity @s hotbar.4 with solcarrot:food_book
-do [{"slot": 4}, {"wait": 5}, {"use": "item"}, {"wait": "screen:FoodBookScreen"}, {"wait": 10}, {"click_widget": {"class": "PageFlipButton", "n": 1}}, {"wait": 10}, {"widgets": true, "expect": "^2 Button "}]
+do [{"slot": 4}, {"wait": 5}, {"use": "item"}, {"wait": "screen:FoodBookScreen"}, {"wait": 10}, {"click_widget": {"class": "PageFlipButton", "n": 1}}, {"wait": 10}, {"click_widget": {"class": "PageFlipButton", "n": 1}}, {"wait": 10}, {"widgets": true, "expect": "^2 Button "}]
 do [{"click_widget": 2}, {"wait": 5}, {"click_widget": 2}, {"wait": 5}, {"click_widget": 2}, {"wait": 5}, {"click_widget": 2}, {"wait": 5}, {"click_widget": 2}, {"wait": 5}]
 shell grep -q 'eatenSort = "CUSTOM"' config/solraspberrypie-client.toml
 shot custom_sort

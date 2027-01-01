@@ -321,7 +321,7 @@ reject (\[zui\] error|Unknown (item|block|block type|entity|or incomplete comman
 @family client/jei/interface
 @feature jei_ordering
 @commands the search for "enchanted book" in the order of the list, read by the probe; the first page
-@pass every enchantment stands in one run, its levels go up from the lowest to the highest without one missing; LOOK: the page
+@pass every enchantment stands in one run, its levels go up from the lowest to the highest without one missing, except Stockpile and Recovery, which JEI lists at their highest level only (jei-coverage #48); LOOK: the page
 @fails order.js (enchanted books). gaps: a level hidden on purpose would be listed there, compare with the hide lists before calling it a FAIL
 @from jei-ordering #15
 @code kubejs/startup_scripts/jei/order.js
@@ -331,7 +331,8 @@ do {"wait": "jei"}
 do [{"screen": "inventory"}, {"wait": 10}, {"jei_search": "enchanted book", "expect": "n [1-9]\\d* first (.*,)?minecraft:enchanted_book"}, {"wait": 10}]
 shot books
 > zui books
-expect \[zui\] books n=[1-9]\d+ enchantments=[1-9]\d+ with_levels=[1-9]\d* split=0 unordered=0 gaps=0
+expect \[zui\] books n=[1-9]\d+ enchantments=[1-9]\d+ with_levels=[1-9]\d* split=0 unordered=0 gaps=[02]\b
+reject \[zui\] books gap (?!nock_enough_arrows:(stockpile|recovery)=)
 do [{"screen": "inventory"}, {"wait": 5}, {"jei_search": ""}]
 look books: books of one enchantment side by side, hover not needed
 do [{"screen": "close"}, {"wait": 3}]
