@@ -3,7 +3,7 @@
 rivers above sea level with falls at cliffs, on top of the sea level rivers of sea_rivers.py. Used by tools/topo_map.py --water trial."""
 import hashlib, heapq, math, os, subprocess, sys
 import numpy as np
-import sea_rivers as S, high_lakes as HL, flowing as FL
+import sea_rivers as S, high_lakes as HL, flowing as FL, ponds as PO, streams as ST
 from sea_rivers import W, C, N8, away, field, label
 Q = W.CELL
 KN = dict(smooth=8, carve=10, cut=24, south=.85, north=1.2, to_sea=900,           # above sea level: blocks forward per block down that still flow smoothly, deepest cut made to get there (steeper than that is a waterfall), deepest cut of a route, price by direction, extra price of the coast as an end
@@ -270,7 +270,30 @@ def flowing(w, roll, real, R, U, P, high_):      # the rivers out of those lakes
 	for d, m, (zl, xl, lv) in high_:
 		four = lambda a: a.reshape(len(a) // 4, 4, -1, 4).mean((1, 3)); i, j = int((zl + W.HZ) // Q), int((xl + W.HX) // Q); k = len(d) // 4; a, b = max(i, 0), max(j, 0); at_ = (slice(a, i + k), slice(b, j + k)); d, m = four(d)[a - i:, b - j:], four(m.astype(float))[a - i:, b - j:] >= .5; n, o = y[at_].shape; d, m = d[:n, :o], m[:n, :o]
 		y[at_] = np.minimum(y[at_], y[at_] + d + lv - 62); high.append((np.argwhere(m) + (a, b), int(lv), 2 * math.sqrt(m.sum() * Q * Q / math.pi)))
-	return FL.rivers(w, roll, y, w.sea, real & ~w.sea, river & ~real & ~w.sea, away(tunnel, 2) <= 1, high)
+	lake, river, under = real & ~w.sea, river & ~real & ~w.sea, away(tunnel, 2) <= 1; flow = FL.rivers(w, roll, y, w.sea, lake, river, under, high); return flow, *small(w, roll, y, lake, river, under, high, flow, high_)
+
+def small(w, roll, y, lake, river, under, high, flow, high_):      # ponds (ponds.py) and streams (streams.py), after all lakes and rivers
+	for e in flow:
+		if e['check']: near, l = stamp(y.shape, Q, -W.HX, -W.HZ, e['points'], np.full(len(e['points']), e['half']), None, e['water']); y = np.where(w.sea, y, dug(y, near, l + 1, FL.KN['slope'], 40))
+	n = ST.Net(w, roll, y.copy(), w.sea, under, lake, river); none = lambda p: n.stand[tuple(p)] < 0
+	for k, (c, lv, _) in enumerate(high): n.put(c, lv, 3, 1000 + k)
+	for k, e in enumerate(flow):
+		if e['check']: n.line(e['points'], e['water'], 4, 2000 + k)
+	n.new(); start = [[tuple(v) for v in c.tolist()] for c, _, _ in high]
+	def way(k, p, h): n.stand[p] = h; n.body[p] = -1; r = n.finish(n.search(start[k], high[k][1], lambda e: n.body[e] == -1, ST.KN['half'][0], ST.KN['pond']), high[k][1], ST.KN['half'][0], ST.KN['pond']); n.stand[p] = -1; n.body[p] = 0; return r
+	E = PO.places(w, roll, n.y, n.stand, under, high, way); made = []
+	if len(E):
+		f = W.CACHE / f'ponds_{w.no}_{roll}_{hashlib.md5(E[:, :2].tobytes() + str(w.made).encode()).hexdigest()[:8]}.npz'
+		if not f.exists():
+			t = f.with_suffix(f'.{os.getpid()}.sites.npz'); np.savez(t, sites=E)
+			try: subprocess.run([sys.executable, str(PO.HERE / 'ponds.py'), 'patches', str(w.made), str(t), str(f)], check=True, cwd=W.ROOT)
+			finally: t.unlink()
+		made = PO.settle(w, roll, E, np.load(f)['ground'], high_)
+	put = []
+	for k, (z, x, _, m, lv, _, _, own) in enumerate(made):
+		P = np.argwhere(m); c, k_ = np.unique(np.floor(((P + .5) * PO.STEP + (z + W.HZ, x + W.HX)) / Q).astype(int), axis=0, return_counts=True); c = c[k_ >= min(6, k_.max())]; c = c[[none(v) for v in c]]
+		if len(c): n.put(c, lv, 5, 3000 + k); n.y[tuple(c.T)] = lv - 2; put.append((3000 + k, c, lv, 1000 + own))
+	n.new(); brooks, gone = ST.streams(w, roll, n, [(1000 + k, c, lv) for k, (c, lv, _) in enumerate(high)], [(2000 + k, e) for k, e in enumerate(flow) if e['check']], put); keep = {k for k, _, _, _ in put} - gone; return [m for k, m in enumerate(made) if 3000 + k in keep], brooks, len(E)
 
 def trial(w, box, per, roll, static=False):                    # everything in one area -> ground with beds, covers of the waters (fine grid), lines, falls, numbers
 	y, s, x0, z0 = w.fine; y = y.copy(); real, placed, g20 = lakes(w, roll); placed = [] if static else placed; two = lambda a: a.reshape(a.shape[0] // 2, 2, a.shape[1] // 2, 2).mean((1, 3)); old = w.lake; w.lake = real; B = S.base(w.no, w)[1:]; w.lake = old; g, sea, low, mass, big, area, mount, cold = B
@@ -303,7 +326,7 @@ def trial(w, box, per, roll, static=False):                    # everything in o
 	pink = np.zeros((h, wd), np.float32)
 	for p, kind in P:
 		if kind == 'open': d, _ = stamp((h, wd), s, x0, z0, p, np.full(len(p), 11.), None); y = dug(y, d, 62, .5, 50); y = np.where(d < 0, np.minimum(y, 59), y); pink = np.maximum(pink, np.clip(.5 - d / s, 0, 1))
-	flow = flowing(w, roll, real, R, U_all, open_parts(U_all, g), high_)
+	flow, pools, brooks, asked = flowing(w, roll, real, R, U_all, open_parts(U_all, g), high_)
 	for d, m, (zl, xl, lv) in high_:                 # the ground as if the basin were at sea level, lifted to the height of this lake
 		i = np.floor((z0 + (np.arange(h) + .5) * s - zl) / HL.STEP).astype(int); j = np.floor((x0 + (np.arange(wd) + .5) * s - xl) / HL.STEP).astype(int); I = np.flatnonzero((i >= 0) & (i < len(d))); J = np.flatnonzero((j >= 0) & (j < len(d)))
 		if not len(I) or not len(J): continue
@@ -312,6 +335,13 @@ def trial(w, box, per, roll, static=False):                    # everything in o
 		if not e['check']: continue
 		p, v = e['points'], e['water']; d, l = stamp((h, wd), s, x0, z0, p, np.full(len(p), e['half']), None, v, 100); wet = (np.maximum(blue, dark) > .5) | (river > .5) | sea_f
 		y = np.where((d < 1e8) & ~wet, dug(y, np.where(d < 1e8, d, 1e9), l + 1, FL.KN['slope'], 40), y); y = np.where((d < 0) & ~wet, np.minimum(y, l - 1), y)
+	pool = np.zeros((h, wd), np.float32)
+	for zl, xl, low_, m, lv, _, _, _ in pools:
+		i = np.floor((z0 + (np.arange(h) + .5) * s - zl) / PO.STEP).astype(int); j = np.floor((x0 + (np.arange(wd) + .5) * s - xl) / PO.STEP).astype(int); I = np.flatnonzero((i >= 0) & (i < len(m))); J = np.flatnonzero((j >= 0) & (j < len(m)))
+		if not len(I) or not len(J): continue
+		at_ = np.ix_(I, J); k = np.ix_(i[I], j[J]); deep = np.minimum(1 + away(~m, 12) * PO.STEP * .12, 4)[k]; rim = (away(m, 3) <= 2)[k]; v = y[at_] - low_[k]; y[at_] = np.where(m[k], np.minimum(v, lv - deep), np.where(rim, np.maximum(v, np.minimum(y[at_], lv + .6)), v)); pool[at_] = np.maximum(pool[at_], m[k])
+	for e in brooks:
+		p, v = e['points'], e['water']; d, l = stamp((h, wd), s, x0, z0, p, np.full(len(p), e['half']), None, v, 50); wet = (np.maximum(np.maximum(blue, dark), pool) > .5) | (river > .5) | sea_f; y = np.where((d < 1e8) & ~wet, dug(y, np.where(d < 1e8, d, 1e9), l + 1, ST.KN['slope'], 15), y)
 	for p, end, lv in A:
 		a = (p - (z0, x0)) / s; inside = ((a >= 0) & (a < (h, wd))).all(1); lengths.append((len(p) * 10, end))
 		if inside.sum() < 5: continue
@@ -329,5 +359,5 @@ def trial(w, box, per, roll, static=False):                    # everything in o
 		a = np.floor((p - (z0, x0)) / s).astype(int); inside = ((a >= 0) & (a < (h, wd))).all(1)
 		if inside.any(): ground = y[a[inside][:, 0], a[inside][:, 1]]; flat.append((H, round(len(p) * 10), round(float((ground - H).max())), round(float((H + 1 - ground).max()))))
 		d, _ = stamp((h, wd), s, x0, z0, p, np.full(len(p), 8.), None); m = d < 1e8; e = np.clip((d - 30) / 50, 0, 1); y = np.where(m & ~sea_f, np.minimum(y, H + 1 + np.maximum(d, 0) * .5) * (1 - e) + y * e, y); y = np.where((d >= 0) & (d < 8), np.maximum(y, H + 1), y); y = np.where(d < 0, H - 2, y); teal = np.maximum(teal, np.clip(.5 - d / s, 0, 1))
-	n = lambda P: sum(float(np.hypot(*np.diff(p, axis=0).T).sum()) for p in P) / 1000; stats = dict(raised=[(int(lv), round(2 * math.sqrt(m.sum() * HL.STEP ** 2 / math.pi)), round(float(xl + m.shape[1] * HL.STEP / 2)), round(float(zl + m.shape[0] * HL.STEP / 2))) for _, m, (zl, xl, lv) in high_], flow=flow, coast_heights=coasts, sea_rivers=len(R), range_rivers=sum(k == 'range' for _, k in U), off_range=sum(k == 'range and off it' for _, k in U), open_blocks=[len(p) * 10 for p, k in P if k == 'open'], range_mean_max_from_line_share_high_median_ground=[tuple(round(float(x), 2) for x in v) for v in ride], links=sorted(k for _, k in U if k not in ('range', 'range and off it', 'to a climb')), underground_km=round(n([p for p, _ in U]), 1), split_blocks=sorted(round(n([p]) * 1000) for p, k in U if k not in ('range', 'range and off it', 'to a climb')), continent_rivers=how, still_seed=[(H, len(p) * 10, round(p[len(p) // 2][1]), round(p[len(p) // 2][0])) for p, H, _ in E], still_in_view_height_length_cut_raise=flat, climb_ok=[round(float(min(g20[tuple(np.floor((c[0] + (c[1] - c[0]) * v + (W.HZ, W.HX)) / Q).astype(int))] - 62 - (H - 62) * v for v in (0, .25, .5, .75, .9)))) for _, H, q in E for _, c in q], above=len(A), above_km=round(n([p for p, _, _ in A]), 1), ends=[e for _, e, _ in A], falls=[(round(p[0][1]), round(p[0][0]), round(float(q)), (len(p) - 1) * 10, e) for p, q, e in falls], run_in_view=runs, lakes_at_sea=int((c[1:] * s * s >= 11300).sum()), lakes_above=sum(bool((m & np.kron(np.isin(mass, list(only)), np.ones((2, 2))).astype(bool)).any()) for _, m in still))
-	return (y, s, x0, z0), dict(blue=blue, dark=dark, river=river, teal=teal, pink=pink), R, [e for e in P if e[1] != 'open'], ponds, falls, stats, climbs
+	n = lambda P: sum(float(np.hypot(*np.diff(p, axis=0).T).sum()) for p in P) / 1000; stats = dict(raised=[(int(lv), round(2 * math.sqrt(m.sum() * HL.STEP ** 2 / math.pi)), round(float(xl + m.shape[1] * HL.STEP / 2)), round(float(zl + m.shape[0] * HL.STEP / 2))) for _, m, (zl, xl, lv) in high_], flow=flow, ponds_asked=asked, pools=[(int(lv), round(wide), bool(own), round(float(xl + PO.HALF)), round(float(zl + PO.HALF)), lake) for zl, xl, _, _, lv, wide, own, lake in pools], brooks=brooks, coast_heights=coasts, sea_rivers=len(R), range_rivers=sum(k == 'range' for _, k in U), off_range=sum(k == 'range and off it' for _, k in U), open_blocks=[len(p) * 10 for p, k in P if k == 'open'], range_mean_max_from_line_share_high_median_ground=[tuple(round(float(x), 2) for x in v) for v in ride], links=sorted(k for _, k in U if k not in ('range', 'range and off it', 'to a climb')), underground_km=round(n([p for p, _ in U]), 1), split_blocks=sorted(round(n([p]) * 1000) for p, k in U if k not in ('range', 'range and off it', 'to a climb')), continent_rivers=how, still_seed=[(H, len(p) * 10, round(p[len(p) // 2][1]), round(p[len(p) // 2][0])) for p, H, _ in E], still_in_view_height_length_cut_raise=flat, climb_ok=[round(float(min(g20[tuple(np.floor((c[0] + (c[1] - c[0]) * v + (W.HZ, W.HX)) / Q).astype(int))] - 62 - (H - 62) * v for v in (0, .25, .5, .75, .9)))) for _, H, q in E for _, c in q], above=len(A), above_km=round(n([p for p, _, _ in A]), 1), ends=[e for _, e, _ in A], falls=[(round(p[0][1]), round(p[0][0]), round(float(q)), (len(p) - 1) * 10, e) for p, q, e in falls], run_in_view=runs, lakes_at_sea=int((c[1:] * s * s >= 11300).sum()), lakes_above=sum(bool((m & np.kron(np.isin(mass, list(only)), np.ones((2, 2))).astype(bool)).any()) for _, m in still))
+	return (y, s, x0, z0), dict(blue=blue, dark=dark, river=river, teal=teal, pink=pink, pool=pool), R, [e for e in P if e[1] != 'open'], ponds, falls, stats, climbs
