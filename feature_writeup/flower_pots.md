@@ -154,9 +154,16 @@ Probe finding (2026-11-28, row decor-and-framed-blocks #1, plan_scratch_fixes_r1
    Vinery pot and box. Same plant twice: "2 Poppy". A silt pot shows "Rooted Dirt: Yes / No"; planters show nothing
    (the plant is its own block).
 9. **Floral Enchantment large pot: hidden 2026-10-31** (all 31 `floralench:large_*pot` items in `global.removedItems`,
-   recipe removed in `other/flowers.js`; placed ones still work). **Replacement planned, not built.** User decision 2026-10-31: a new pack block with the Floral pot
-   texture that takes small flowers inside like the flower box (box logic, Supplementaries models) and grows tall
-   flowers on top like a planter. Estimate in TODO `potions/enchanting #7`.
+   recipe removed in `other/flowers.js`; placed ones still work). Replaced by the **Floral Planter** (built 2027-01-01,
+   `creativecompat:floral_planter`, row `potions/enchanting #7`), registered only with Supplementaries and Floral
+   Enchantment and drawn with Floral's large pot texture, read from that jar.
+   - Recipe `TDT` / `TTT` (terracotta, dirt) -> 2, the Supplementaries flower box shape.
+   - Small flowers go inside, one in each third of the width as clicked (the flower box's plants). An empty hand takes one
+     back; a taken place does nothing. Sneaking plants on top instead.
+   - Tall flowers and every other plant grow on top as real blocks (Supplementaries' planter); the soil rises to the rim.
+     Both at once is allowed.
+   - Shines as bright as the brightest plant inside. Breaking it drops the planter and its plants. No hopper access.
+   - A tree grown on top turns the planter into rooted dirt, as Supplementaries' planter does.
 
 ### 3.3 Small fixes 2026-11-16 ([plan_small_fixes_1116.md](old_plans_need_execute/plan_small_fixes_1116.md) P6, P7)
 
@@ -305,6 +312,10 @@ Scratch server entries: SQ-POT-01 to SQ-POT-05 in `scratch_queue.md` (removed 20
   (fern green); empty hand on each half takes that plant back; a third flower pot places beside the block instead;
   sneaking with a pot places it against the pot as before; WTHIT says "Flower Pots" and "Contains: Poppy, Dandelion";
   break it -> 2 flower pots and both plants drop; F3+T keeps both plants drawn.
+- [ ] **POT-21 Floral Planter, server half:** (3.2.9) recipe makes 2; each third takes its own flower; a taken place takes
+  none; an empty hand gets one back; a rose bush grows on top as both halves; breaking drops planter and plants.
+- [ ] **CQ-POT-16 Floral Planter, look:** (3.2.9) empty, three flowers inside, a sunflower on top, both; WTHIT line,
+  tooltip and JEI icon.
 - [ ] **POT-16 silt pot as soil:** fill a silt pot with rooted dirt; wheat seeds, an oak sapling, sugar cane, cactus and
   a poppy each plant on top and stay after a block update; an unfilled silt pot takes none.
 - [ ] **POT-01 vanilla pot map:** with the matrix open, put 10 plants marked Y in a flower pot and 5 marked blank -> Y ones

@@ -5,11 +5,13 @@
 //                                  source, or ietesla_low, ietesla_high (Immersive Engineering's own Tesla Coil sources, which ask the
 //                                  worn armor first). Health is set to full and the hit cooldown cleared before each hit.
 //   /zr01 pending X Y Z              is a block tick scheduled for the block there (a firefly bush keeps one at night)
+//   /zr01 free NAME X1 Y1 Z1 X2 Y2 Z2   can a box that size be there, asked as the game asks for a moving player (collision shapes)
 // Output: "[zr01] shock NAME KIND took=N" (health and absorption lost) in logs/latest.log.
 (() => {
 	const $Z1Str = Java.loadClass('com.mojang.brigadier.arguments.StringArgumentType')
 	const $Z1Source = Java.loadClass('net.minecraft.world.damagesource.DamageSource')
 	const $Z1Ie = Java.loadClass('blusunrize.immersiveengineering.common.util.IEDamageSources')
+	const $Z1Box = Java.loadClass('net.minecraft.world.phys.AABB')
 	const $Z1Pos = Java.loadClass('net.minecraft.core.BlockPos')
 	function out(s) { console.info('[zr01] ' + s) }
 	ServerEvents.commandRegistry(e => {
@@ -22,6 +24,11 @@
 					var b = lv.getBlockState(at).getBlock()
 					out('pending ' + a.slice(1).join(' ') + ' block=' + b.getDescriptionId() + ' day=' + lv.isDay() + ' scheduled=' +
 						(lv.getBlockTicks().hasScheduledTick(at, b) || lv.getBlockTicks().willTickThisTick(at, b)))
+					return 1
+				}
+				if (a[0] == 'free') {
+					var c = a.slice(2).map(parseFloat)
+					out('free ' + a[1] + ' ' + ctx.source.server.overworld().noCollision(new $Z1Box(c[0], c[1], c[2], c[3], c[4], c[5])))
 					return 1
 				}
 				var p = ctx.source.server.getPlayerList().getPlayerByName(a[1])

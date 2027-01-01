@@ -1,0 +1,254 @@
+# SPDX-License-Identifier: GPL-3.0-only
+# Run r0101 (plan_1.4.0_run.md, groups run and write, 2027-01-01): server rows outside food and recipes, superflat (group A). Section 2 needs no game: its shell
+# lines read jars and run the offline publishing test; any server boot carries them. No row has run.
+
+@@section 1
+@@title 1.4.0 run: tips that were inconclusive, tips by visited dimension, deployer repair, Fungi Delight values
+@@family server/player/interface
+@@feature loading_tips
+@@phase server
+@@date 2027-01-01
+@@reviewed 2027-01-01
+@@prep difficulty=normal spawn-monsters=true spawn-animals=true spawn-npcs=true
+@@jars creativecommon creativecompat creativedelight creativeequipment creativedevtools cdevperfbot
+@@sources feature_writeup/loading_tips.md
+@@code kubejs/assets/creativetips development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/loadingtips
+
+## LTP-48 | Armor stands have arms; a totem works from the charm slot
+@group A
+@commands an armor stand placed from the item; a bot with a totem in the charm slot takes deadly magic damage
+@pass `ShowArms` 1; the bot lives with Regeneration, its charm slot is empty
+@fails quark or supplementaries armor stand arms; the charm slot rule of Creative Compat
+@from interface #46; tips OT-131 OT-168; LTP-48 of r1229 was inconclusive for the hands alone (a bot click has no hit height), which LTP-69 proved on a client
+@family server/player/gameplay
+pace 0.4
+> forceload add 311216 42000 311247 42031
+sleep 2
+> say LTP-48 begin
+> pbot spawn l171 311221.5 -60 42005.5 minecraft:overworld survival
+waitlog \[starter-kit\] .* kit given to l171 30
+> clear l171
+> effect clear l171
+> pbot pickup l171 off
+> cdevtest use 311224 -61 42008 held=minecraft:armor_stand face=up
+> data get entity @e[type=minecraft:armor_stand,x=311224,y=-61,z=42008,distance=..3,limit=1] ShowArms
+expect following entity data: 1b
+> clear l171
+> tp l171 311236.5 -60 42020.5
+> curios replace charm 0 l171 with minecraft:totem_of_undying
+sleep 1
+> pbot vulnerable l171 on
+> effect give l171 minecraft:instant_damage 1 5
+sleep 2
+> cdevtest player l171
+expect verb=player name=l171 effects=\S*minecraft:regeneration
+> execute unless entity @e[type=minecraft:player,name=l171] run say LTP-48 bot gone
+reject LTP-48 bot gone
+> data get entity l171 ForgeCaps."curios:inventory"
+shell sed -n '/LTP-48 begin/,$p' logs/latest.log | grep -E 'l171 has the following entity data' | tail -1 | tee ltp48.txt | cut -c1-200; [ -s ltp48.txt ] && ! grep -q totem_of_undying ltp48.txt
+reject l171 (was killed|died|was slain)
+> pbot remove l171
+> kill @e[type=!minecraft:player,x=311216,y=-64,z=42000,dx=31,dy=40,dz=31]
+> fill 311216 -60 42000 311247 -50 42031 minecraft:air
+reject (\[cdevtest\] .*(done=0|error=|placed=false)|Unknown (item|block|block type|entity|or incomplete command)|Incorrect argument for command|That position is not loaded|No player was found|no such bot|no such item)
+
+## LTP-51 | A head on a fence does not hold a zombie that chases a villager
+@group A
+@commands night; two villagers without AI in open ground, one beside a fence with a skeleton skull a bot put there, one without; a zombie 11 blocks from each, 30 s
+@pass the zombie of the bare villager reaches it (within 3 blocks), so does the one at the head: the head only turns away mobs without a target (tip is wrong)
+@fails quark Skull Pikes, Pike Range 5; both zombies stay away: they had no target (setup)
+@from interface #46; tips creativecompat:put_a_creeper_skeleton_or_zombie_head_on_a; expectation of the last reading of r1229: a head does not hold a mob that has a target, the tip was corrected
+@family server/entities/mobs
+pace 0.4
+> forceload add 311360 42000 311391 42031
+sleep 2
+> say LTP-51 begin
+> time set midnight
+> pbot spawn l270 311376.5 -60 42002.5 minecraft:overworld survival
+waitlog \[starter-kit\] .* kit given to l270 30
+> clear l270
+> effect clear l270
+> pbot pickup l270 off
+> setblock 311366 -60 42006 minecraft:oak_fence
+> tp l270 311366.5 -60 42004.5
+> pbot inv l270 select 0
+> pbot inv l270 set 0 minecraft:skeleton_skull 1
+> pbot use l270 311366 -60 42006 up
+> tp l270 311376.5 -60 42030.5
+> cdevtest state 311366 -59 42006
+expect verb=state pos=311366,-59,42006 state="?minecraft:skeleton_skull
+> summon mca:male_villager 311367.5 -60 42006.5 {NoAI:1b,Age:0,PersistenceRequired:1b,ActiveEffects:[{Id:11,Amplifier:4b,Duration:99999}]}
+> summon mca:male_villager 311386.5 -60 42006.5 {NoAI:1b,Age:0,PersistenceRequired:1b,ActiveEffects:[{Id:11,Amplifier:4b,Duration:99999}]}
+> summon minecraft:zombie 311366.5 -60 42017.5 {PersistenceRequired:1b,Tags:["l270p"]}
+> summon minecraft:zombie 311386.5 -60 42017.5 {PersistenceRequired:1b,Tags:["l270b"]}
+repeat 6
+sleep 5
+> execute positioned 311366.5 -60 42006.5 if entity @e[tag=l270p,distance=..3.9] run say LTP-51 inside the pike range
+> execute positioned 311386.5 -60 42006.5 if entity @e[tag=l270b,distance=..3] run say LTP-51 bare villager reached
+end
+expect LTP-51 bare villager reached
+expect LTP-51 inside the pike range
+> time set noon
+> pbot remove l270
+> kill @e[type=!minecraft:player,x=311360,y=-64,z=42000,dx=31,dy=40,dz=31]
+> fill 311360 -60 42000 311391 -50 42031 minecraft:air
+reject (\[cdevtest\] .*(done=0|error=|placed=false)|Unknown (item|block|block type|entity|or incomplete command)|Incorrect argument for command|That position is not loaded|No player was found|no such bot|no such item)
+
+## LTP-78 | The server remembers which dimensions a player has been in, for the chat tips, through death and a new login
+@group A
+@commands the tip data of a bot read in the Overworld, after the Nether, after death and a new login, after the End
+@pass the Nether is in the list only after the visit and stays; the End only after its visit
+@fails ChatTips.onJoinLevel, the persisted player data
+@odds which tip comes is chance: that the client hides the tips is LTP-73
+@from interface #45
+@code development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/loadingtips/ChatTips.java
+pace 0.5
+> forceload add 296000 32000 296015 32015
+sleep 3
+> pbot spawn ltp78 296008.5 -60 32008.5 minecraft:overworld survival
+waitlog \[starter-kit\] .* kit given to ltp78 30
+> clear ltp78
+> say LTP78 first
+> data get entity ltp78 ForgeData.PlayerPersisted.creativecommon_tips.visited
+waitlog has the following entity data: \["minecraft:overworld"\] 10
+> execute in minecraft:the_nether run tp ltp78 0.5 100 0.5
+sleep 3
+> say LTP78 nether
+> data get entity ltp78 ForgeData.PlayerPersisted.creativecommon_tips.visited
+waitlog has the following entity data: \["minecraft:overworld", "minecraft:the_nether"\] 10
+> kill ltp78
+sleep 4
+> pbot remove ltp78
+sleep 2
+> pbot spawn ltp78 296008.5 -60 32008.5 minecraft:overworld survival
+sleep 4
+> say LTP78 back
+> data get entity ltp78 ForgeData.PlayerPersisted.creativecommon_tips.visited
+> execute in minecraft:the_end run tp ltp78 0.5 100 0.5
+sleep 3
+> data get entity ltp78 ForgeData.PlayerPersisted.creativecommon_tips.visited
+waitlog has the following entity data: \[(?=[^\]]*overworld)(?=[^\]]*the_nether)(?=[^\]]*the_end) 10
+shell sed -n '/LTP78 back/,$p' logs/latest.log | grep 'entity data' | head -1 | grep the_nether | grep -v the_end
+> pbot remove ltp78
+> forceload remove 296000 32000 296015 32015
+reject (\[cdevtest\] .*(done=0|error=|placed=false)|Unknown (item|block|block type|entity|or incomplete command)|Incorrect argument for command|That position is not loaded|No player was found|no such bot|no such item)
+
+## GR-55 | A deployer repairs a sword on a grindstone up to a third, and nothing else
+@group A
+@commands three Deployers in use mode at 64 rpm over grindstones: worn iron sword, iron pickaxe, Sharpness sword; 20 s
+@pass the sword stops at 83 uses left (Damage 167); pickaxe and enchanted sword unchanged
+@fails GrindstoneRepair (DEPLOYER class name of the installed Create); Damage between 249 and 167: too few turns, wait longer
+@from tooltips #26; step6_3a_results.md test 14; PASS in r1228b
+@feature gear_tuning
+@family server/blocks/gear
+@code development/creativeEquipment/src/main/java/com/SaintAlfonzo/creativeequipment/gear/GrindstoneRepair.java
+pace 0.4
+> forceload add 290912 31072 290943 31103
+sleep 3
+> setblock 290916 -60 31098 minecraft:grindstone[face=floor]
+> setblock 290915 -58 31098 create:creative_motor[facing=east]{ScrollValue:64}
+> setblock 290916 -58 31098 create:deployer[facing=down,axis_along_first=true]{Mode:"USE",Inventory:[{Slot:0b,id:"minecraft:iron_sword",Count:1b,tag:{Damage:249}}]}
+> setblock 290921 -60 31098 minecraft:grindstone[face=floor]
+> setblock 290920 -58 31098 create:creative_motor[facing=east]{ScrollValue:64}
+> setblock 290921 -58 31098 create:deployer[facing=down,axis_along_first=true]{Mode:"USE",Inventory:[{Slot:0b,id:"minecraft:iron_pickaxe",Count:1b,tag:{Damage:249}}]}
+> setblock 290926 -60 31098 minecraft:grindstone[face=floor]
+> setblock 290925 -58 31098 create:creative_motor[facing=east]{ScrollValue:64}
+> setblock 290926 -58 31098 create:deployer[facing=down,axis_along_first=true]{Mode:"USE",Inventory:[{Slot:0b,id:"minecraft:iron_sword",Count:1b,tag:{Damage:249,Enchantments:[{id:"minecraft:sharpness",lvl:3s}]}}]}
+sleep 2
+> data get block 290916 -58 31098
+> data get block 290921 -58 31098
+> data get block 290926 -58 31098
+expect (?P<SETUP_turning>data: .*Speed: -?64\.0f)
+sleep 20
+> say GR55 END
+> data get block 290916 -58 31098
+> data get block 290921 -58 31098
+> data get block 290926 -58 31098
+shell sed -n "/GR55 END/,\$p" logs/latest.log | grep -E "290916, -58, 31098 has" | grep -E "iron_sword.*Damage: 167[,}]|Damage: 167[,}].*iron_sword"
+shell sed -n "/GR55 END/,\$p" logs/latest.log | grep -E "290921, -58, 31098 has" | grep -E "Damage: 249[,}]"
+shell sed -n "/GR55 END/,\$p" logs/latest.log | grep -E "290926, -58, 31098 has" | grep -E "Damage: 249[,}]"
+> fill 290912 -60 31098 290930 -58 31098 minecraft:air
+> kill @e[type=minecraft:item,x=290912,y=-62,z=31072,dx=32,dy=10,dz=32]
+reject (\[zeq\] error|\[cdevtest\] .*(done=0|error=|placed=false)|Unknown (item|block|block type|entity|or incomplete command)|Incorrect argument for command|That position is not loaded|No player was found|no such bot|no such item)
+
+## FGD-44 | Fungi Delight foods have their tuned values and effects
+@group A
+@family server/data/food
+@feature fungi_delight
+@commands `/cdevtest food` of the 14 foods
+@pass hunger, saturation and effects as in the food dump of 2026-12-31
+@fails the food values of the fungidelight member and the pack's food scripts (foods.json)
+@odds fungi_delight.md 2.5 still lists the older upstream numbers: the dump is the newer source
+@from ports/fungiport #2; replaces CQ-FGD-DUMP and SQ-INV-09 (a generator that writes into the repository, no test)
+@code development/creativeDelight/members/fungi/src/main
+pace 0.3
+> cdevtest food fungidelight:cleaned_cap
+expect verb=food item=fungidelight:cleaned_cap\S* food=true nutrition=4 modifier=0\.4\d* .*effects=-(\s|$)
+> cdevtest food fungidelight:cooked_cleaned_cap
+expect verb=food item=fungidelight:cooked_cleaned_cap\S* food=true nutrition=6 modifier=0\.6\d* .*effects=-(\s|$)
+> cdevtest food fungidelight:creamy_morel_soup
+expect verb=food item=fungidelight:creamy_morel_soup\S* food=true nutrition=6 modifier=0\.7\d* .*effects=farmersdelight:comfort:0:4800:1\.0(\s|$)
+> cdevtest food fungidelight:inky_cap_scrambled_eggs
+expect verb=food item=fungidelight:inky_cap_scrambled_eggs\S* food=true nutrition=10 modifier=0\.9\d* .*effects=farmersdelight:comfort:0:4800:1\.0(\s|$)
+> cdevtest food fungidelight:inky_caps_salad
+expect verb=food item=fungidelight:inky_caps_salad\S* food=true nutrition=8 modifier=0\.75\d* .*effects=minecraft:luck:0:600:1\.0,farmersdelight:comfort:0:2400:1\.0(\s|$)
+> cdevtest food fungidelight:mutton_chops_with_truffle
+expect verb=food item=fungidelight:mutton_chops_with_truffle\S* food=true nutrition=14 modifier=0\.75\d* .*effects=farmersdelight:comfort:0:4800:1\.0(\s|$)
+> cdevtest food fungidelight:pork_marsala_with_mushrooms
+expect verb=food item=fungidelight:pork_marsala_with_mushrooms\S* food=true nutrition=14 modifier=0\.75\d* .*effects=farmersdelight:nourishment:0:4800:1\.0(\s|$)
+> cdevtest food fungidelight:rabbit_with_morels
+expect verb=food item=fungidelight:rabbit_with_morels\S* food=true nutrition=14 modifier=0\.75\d* .*effects=farmersdelight:nourishment:0:4800:1\.0(\s|$)
+> cdevtest food fungidelight:steak_with_mushrooms
+expect verb=food item=fungidelight:steak_with_mushrooms\S* food=true nutrition=12 modifier=0\.8\d* .*effects=farmersdelight:nourishment:0:4800:1\.0(\s|$)
+> cdevtest food fungidelight:stuffed_morels
+expect verb=food item=fungidelight:stuffed_morels\S* food=true nutrition=12 modifier=0\.8\d* .*effects=farmersdelight:comfort:0:4800:1\.0(\s|$)
+> cdevtest food fungidelight:truffle
+expect verb=food item=fungidelight:truffle\S* food=true nutrition=6 modifier=0\.6\d* .*effects=-(\s|$)
+> cdevtest food fungidelight:truffle_ice_cream
+expect verb=food item=fungidelight:truffle_ice_cream\S* food=true nutrition=7 modifier=0\.5\d* .*effects=minecraft:haste:0:200:1\.0,farmersdelight:comfort:0:1200:1\.0(\s|$)
+> cdevtest food fungidelight:truffle_pasta
+expect verb=food item=fungidelight:truffle_pasta\S* food=true nutrition=15 modifier=0\.8\d* .*effects=farmersdelight:nourishment:0:4800:1\.0(\s|$)
+> cdevtest food fungidelight:truffle_slice
+expect verb=food item=fungidelight:truffle_slice\S* food=true nutrition=2 modifier=0\.2\d* .*effects=-(\s|$)
+reject (\[cdevtest\] .*(done=0|error=|placed=false)|Unknown (item|block|block type|entity|or incomplete command)|Incorrect argument for command|That position is not loaded|No player was found|no such bot|no such item)
+
+@@section 2
+@@title 1.4.0 run: checks that need no game
+@@family server/load/pack
+@@feature deploy
+@@phase server
+@@date 2027-01-01
+@@reviewed 2027-01-01
+@@jars creativebrewing
+@@sources feature_writeup/plan_update_pipeline.md feature_writeup/potion_buckets.md
+@@code tools/player_pack tools/build_starter_zip.py tools/publish_pack.py
+
+## PLU-11 | Signed updates: the offline test signs, refuses, backs up, pushes to a local repository and builds the site
+@group A
+@commands `tools/test_publish_pack.sh` with throwaway keys in temporary folders
+@pass the script ends with its number of passed checks, 60 or more, and no FAIL
+@fails publish_pack.py, amp.py, the AutoModpack jar in the library folder of the launcher
+@odds needs the launcher's library folder; no network, no real key
+@from releases #11
+@code tools/publish_pack.py tools/player_pack
+shell bash "$INST/tools/test_publish_pack.sh" > plu11.txt 2>&1; tail -2 plu11.txt; ! grep -q "^FAIL" plu11.txt && n=$(sed -n "s/^publish_pack: \([0-9]*\) checks passed.*/\1/p" plu11.txt) && [ "${n:-0}" -ge 60 ]
+
+## PLU-12 | Starter zip: the six files of a MultiMC pack, the same bytes at every build, no launch command
+@group A
+@commands the starter zip checks of the offline test, listed by name
+@pass reproducible, only the six files, license notice, no launch commands
+@fails build_starter_zip.py
+@from releases #10
+@code tools/build_starter_zip.py
+shell bash "$INST/tools/test_publish_pack.sh" > plu12.txt 2>&1; grep -E "starter|licenses|launch commands|memory" plu12.txt; for s in "starter zip is reproducible" "starter zip holds only the six files" "licenses.txt says whether AutoModpack is modified" "no launch commands"; do grep -qxF "ok   $s" plu12.txt || { echo "missing: $s"; exit 1; }; done
+
+## PB-26 | Potion bucket layers: each body is the KubeJS bucket, each liquid the KubeJS fluid in the colors of the Create potion
+@group A
+@family server/load/pack
+@feature potion_buckets
+@commands the six pictures of the installed Creative Brewing jar against a fresh run of palette_swap.py on the sources of sources.csv
+@pass three bodies and three liquids equal pixel by pixel; the recolored liquid differs from the plain one
+@fails an older jar in mods/; palette_swap.py changed since 2026-12-30
+@from texture-tooling #15
+@code development/creativeBrewing/src/main/resources/assets/creativebrewing/textures/item textureswapper/palette_swap.py
+shell d=$(mktemp -d); cd "$INST" && unzip -qoj mods/kubejs-forge-*.jar 'assets/kubejs/textures/item/bucket.png' 'assets/kubejs/textures/item/fluid.png' -d "$d" && unzip -qoj mods/create-1.19.2-*.jar 'assets/create/textures/fluid/potion_still.png' -d "$d" && unzip -qoj mods/creativebrewing-*.jar 'assets/creativebrewing/textures/item/*potion_bucket*.png' -d "$d" && python3 textureswapper/palette_swap.py "$d/fluid.png" "$d/potion_still.png" "$d/out.png" --mode nearest --stretch --palette-alpha 1 > /dev/null && python3 -c "import sys; from PIL import Image; d=sys.argv[1]+'/'; p=lambda n: (lambda i:(i.size,[q if q[3] else 0 for q in i.getdata()]))(Image.open(d+n).convert('RGBA')); k=['potion_bucket','splash_potion_bucket','lingering_potion_bucket']; r=[p(x+'.png')==p('bucket.png') for x in k]+[p(x+'_liquid.png')==p('out.png') for x in k]+[p('out.png')!=p('fluid.png')]; print(r); raise SystemExit(0 if all(r) else 1)" "$d"; s=$?; rm -rf "$d"; exit $s

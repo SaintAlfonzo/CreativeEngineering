@@ -3,9 +3,9 @@
 # /zr01 = tools/scratch_query/r0101_probe.js, copied in by qrun.
 
 @@section 1
-@@title 1.4.0 run: Faraday armor against every electric source, firefly bush ticks
+@@title 1.4.0 run: Faraday armor against every electric source, firefly bush ticks, floral planter, train hulls and boilers
 @@family server/player/gear
-@@feature armor_effects mob_spawns
+@@feature armor_effects mob_spawns flower_pots train_hulls
 @@phase server
 @@date 2027-01-01
 @@reviewed 2027-01-01
@@ -190,3 +190,329 @@ shell python3 "$INST/tools/scratch_query/batches/r0101/ms42.py" logs/latest.log
 expect verb=count block=minecraft:poppy .*\bn=2[45]\d\b
 expect verb=count block=fireflybushport:firefly_bush .*\bn=2[45]\d\b
 reject \[zr01\] error|Unknown or incomplete command|Incorrect argument for command|Unknown block type
+
+## POT-21 | Floral Planter: small flowers inside, tall flowers on top, everything drops
+@group A
+@family server/blocks/gameplay
+@commands recipe; a planter facing north: three small flowers by a click on each third, a fourth click on a taken place, one taken back with an empty hand; a rose bush and a small flower on the sides and top; glow berries or a torchflower light; break it
+@pass the recipe makes 2; each third takes its own flower and one item; the taken place takes none; the empty hand gets the middle one back; a rose bush does not go in from the side and grows on top as both halves, the planter turns extended; breaking drops the planter, the plants inside and the rose bush
+@fails development/creativeCompat compat/FloralPlanterBlock (use, placeAt, goesInside, onRemove), blocktags.js (supplementaries:planters), loot_tables/blocks/floral_planter.json, kubejs/server_scripts/other/flowers.js
+@from potions/enchanting #7, flower_pots.md 3.2.9
+@code development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/compat/FloralPlanterBlock.java kubejs/server_scripts/other/flowers.js
+pace 0.3
+> forceload add 340056 34196 340072 34204
+sleep 2
+> cdevtest makes creativecompat:floral_planter
+expect verb=makes id=creativecompat:\S*floral_planter result=creativecompat:floral_planter\*2 serializer=\S*shaped
+> cdevtest rdetail floral_planter
+expect verb=rdetail id=\S*floral_planter .*ingredients=minecraft:terracotta,minecraft:dirt,minecraft:terracotta,minecraft:terracotta,minecraft:terracotta,minecraft:terracotta
+> setblock 340060 -60 34200 creativecompat:floral_planter[facing=north]
+> cdevtest use 340060 -60 34200 held=minecraft:poppy face=north hit=0.15,0.8,0.0 hand=main
+expect verb=use main=empty off=empty state="?creativecompat:floral_planter
+> cdevtest use 340060 -60 34200 held=minecraft:dandelion face=north hit=0.5,0.8,0.0 hand=main
+> cdevtest use 340060 -60 34200 held=minecraft:azure_bluet face=north hit=0.85,0.8,0.0 hand=main
+> cdevtest be 340060 -60 34200
+expect verb=be .*Slot:0b,id:"minecraft:poppy".*Slot:1b,id:"minecraft:dandelion".*Slot:2b,id:"minecraft:azure_bluet"
+> cdevtest use 340060 -60 34200 held=minecraft:allium face=north hit=0.5,0.8,0.0 hand=main
+expect verb=use main=minecraft:allium\*1
+> cdevtest use 340060 -60 34200 held=minecraft:air face=north hit=0.5,0.8,0.0 hand=main
+expect verb=use main=minecraft:dandelion\*1
+> cdevtest use 340060 -60 34200 held=minecraft:rose_bush face=up hit=0.5,1.0,0.5 hand=main
+> cdevtest state 340060 -59 34200
+expect verb=state pos=340060,-59,34200 state="minecraft:rose_bush\[half=lower
+> cdevtest state 340060 -58 34200
+expect verb=state pos=340060,-58,34200 state="minecraft:rose_bush\[half=upper
+> cdevtest state 340060 -60 34200
+expect verb=state pos=340060,-60,34200 state="creativecompat:floral_planter.extended.true,facing.north
+> cdevtest loot 340060 -60 34200 rolls=1
+expect verb=loot state="creativecompat:floral_planter.* drops=creativecompat:floral_planter:1$
+> cdevtest break 340060 -60 34200 held=minecraft:iron_pickaxe
+expect verb=break drops=(?=\S*creativecompat:floral_planter:1)(?=\S*minecraft:poppy:1)(?=\S*minecraft:azure_bluet:1)\S+
+> setblock 340068 -60 34200 creativecompat:floral_planter[facing=north]
+> cdevtest use 340068 -60 34200 held=minecraft:sunflower face=north hit=0.5,0.8,0.0 hand=main
+> cdevtest be 340068 -60 34200
+reject verb=be .*minecraft:sunflower
+> cdevtest state 340068 -60 34200
+expect verb=state pos=340068,-60,34200 state="creativecompat:floral_planter.extended.false
+> fill 340056 -60 34196 340072 -57 34204 minecraft:air
+> forceload remove 340056 34196 340072 34204
+reject \[zr01\] error|Unknown or incomplete command|Incorrect argument for command|Unknown (item|block)|verb=\w+ .*(error=|done=0)
+
+## HUL-01 | Train hulls and boilers are as wide as they look, with sloped corners
+@group A
+@family server/blocks/gameplay
+@commands a copper hull, a copper boiler and the rose gold hull each facing north, up and east, and a copper large boiler facing north and up: a 0.14 block box at points inside the model outside the block (side, sloped corner) and outside the model (past the slope, past the side, past the end); a torch on a hull's side
+@pass no room at the points inside the model (the corner point lies in the block diagonally next to the hull), room at the points outside it; 8 structure blocks around a large boiler; the torch stays on
+@fails HullShapes, TrainHullShapeMixin, DecorBoilerShapeMixin, LargeBoilerStructureShapeMixin; only the corner points failing: WideBlockEdgeCollisionMixin (require = 0, silent when it does not apply)
+@from decor-and-framed-blocks #8
+@code development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/compat/HullShapes.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/mixin
+pace 0.2
+> forceload add 340060 34292 340098 34308
+sleep 2
+> setblock 340068 -50 34300 createdeco:copper_hull[facing=north]
+> cdevtest state 340068 -50 34300
+expect verb=state pos=340068,-50,34300 state="createdeco:copper_hull\[.*facing=north
+> zr01 free hull_north_side 340069.33 -49.57 34300.43 340069.47 -49.43 34300.57
+expect \[zr01\] free hull_north_side false$
+> zr01 free hull_north_side2 340068.43 -50.47 34300.43 340068.57 -50.33 34300.57
+expect \[zr01\] free hull_north_side2 false$
+> zr01 free hull_north_corner 340069.05 -48.95 34300.43 340069.19 -48.81 34300.57
+expect \[zr01\] free hull_north_corner false$
+> zr01 free hull_north_slope 340069.30 -48.70 34300.43 340069.44 -48.56 34300.57
+expect \[zr01\] free hull_north_slope true$
+> zr01 free hull_north_beyond 340069.55 -49.57 34300.43 340069.69 -49.43 34300.57
+expect \[zr01\] free hull_north_beyond true$
+> zr01 free hull_north_end 340068.43 -49.57 34301.05 340068.57 -49.43 34301.19
+expect \[zr01\] free hull_north_end true$
+> setblock 340068 -50 34300 minecraft:air
+> setblock 340068 -50 34300 createdeco:copper_hull[facing=up]
+> cdevtest state 340068 -50 34300
+expect verb=state pos=340068,-50,34300 state="createdeco:copper_hull\[.*facing=up
+> zr01 free hull_up_side 340069.33 -49.57 34300.43 340069.47 -49.43 34300.57
+expect \[zr01\] free hull_up_side false$
+> zr01 free hull_up_side2 340068.43 -49.57 34299.53 340068.57 -49.43 34299.67
+expect \[zr01\] free hull_up_side2 false$
+> zr01 free hull_up_corner 340069.05 -49.57 34301.05 340069.19 -49.43 34301.19
+expect \[zr01\] free hull_up_corner false$
+> zr01 free hull_up_slope 340069.30 -49.57 34301.30 340069.44 -49.43 34301.44
+expect \[zr01\] free hull_up_slope true$
+> zr01 free hull_up_beyond 340069.55 -49.57 34300.43 340069.69 -49.43 34300.57
+expect \[zr01\] free hull_up_beyond true$
+> zr01 free hull_up_end 340068.43 -48.95 34300.43 340068.57 -48.81 34300.57
+expect \[zr01\] free hull_up_end true$
+> setblock 340068 -50 34300 minecraft:air
+> setblock 340068 -50 34300 createdeco:copper_hull[facing=east]
+> cdevtest state 340068 -50 34300
+expect verb=state pos=340068,-50,34300 state="createdeco:copper_hull\[.*facing=east
+> zr01 free hull_east_side 340068.43 -48.67 34300.43 340068.57 -48.53 34300.57
+expect \[zr01\] free hull_east_side false$
+> zr01 free hull_east_side2 340068.43 -49.57 34299.53 340068.57 -49.43 34299.67
+expect \[zr01\] free hull_east_side2 false$
+> zr01 free hull_east_corner 340068.43 -48.95 34301.05 340068.57 -48.81 34301.19
+expect \[zr01\] free hull_east_corner false$
+> zr01 free hull_east_slope 340068.43 -48.70 34301.30 340068.57 -48.56 34301.44
+expect \[zr01\] free hull_east_slope true$
+> zr01 free hull_east_beyond 340068.43 -48.45 34300.43 340068.57 -48.31 34300.57
+expect \[zr01\] free hull_east_beyond true$
+> zr01 free hull_east_end 340069.05 -49.57 34300.43 340069.19 -49.43 34300.57
+expect \[zr01\] free hull_east_end true$
+> setblock 340068 -50 34300 minecraft:air
+> setblock 340068 -50 34300 design_decor:copper_boiler[facing=north]
+> cdevtest state 340068 -50 34300
+expect verb=state pos=340068,-50,34300 state="design_decor:copper_boiler\[.*facing=north
+> zr01 free boiler_north_side 340069.33 -49.57 34300.43 340069.47 -49.43 34300.57
+expect \[zr01\] free boiler_north_side false$
+> zr01 free boiler_north_side2 340068.43 -50.47 34300.43 340068.57 -50.33 34300.57
+expect \[zr01\] free boiler_north_side2 false$
+> zr01 free boiler_north_corner 340069.05 -48.95 34300.43 340069.19 -48.81 34300.57
+expect \[zr01\] free boiler_north_corner false$
+> zr01 free boiler_north_slope 340069.30 -48.70 34300.43 340069.44 -48.56 34300.57
+expect \[zr01\] free boiler_north_slope true$
+> zr01 free boiler_north_beyond 340069.55 -49.57 34300.43 340069.69 -49.43 34300.57
+expect \[zr01\] free boiler_north_beyond true$
+> zr01 free boiler_north_end 340068.43 -49.57 34301.05 340068.57 -49.43 34301.19
+expect \[zr01\] free boiler_north_end true$
+> setblock 340068 -50 34300 minecraft:air
+> setblock 340068 -50 34300 design_decor:copper_boiler[facing=up]
+> cdevtest state 340068 -50 34300
+expect verb=state pos=340068,-50,34300 state="design_decor:copper_boiler\[.*facing=up
+> zr01 free boiler_up_side 340069.33 -49.57 34300.43 340069.47 -49.43 34300.57
+expect \[zr01\] free boiler_up_side false$
+> zr01 free boiler_up_side2 340068.43 -49.57 34299.53 340068.57 -49.43 34299.67
+expect \[zr01\] free boiler_up_side2 false$
+> zr01 free boiler_up_corner 340069.05 -49.57 34301.05 340069.19 -49.43 34301.19
+expect \[zr01\] free boiler_up_corner false$
+> zr01 free boiler_up_slope 340069.30 -49.57 34301.30 340069.44 -49.43 34301.44
+expect \[zr01\] free boiler_up_slope true$
+> zr01 free boiler_up_beyond 340069.55 -49.57 34300.43 340069.69 -49.43 34300.57
+expect \[zr01\] free boiler_up_beyond true$
+> zr01 free boiler_up_end 340068.43 -48.95 34300.43 340068.57 -48.81 34300.57
+expect \[zr01\] free boiler_up_end true$
+> setblock 340068 -50 34300 minecraft:air
+> setblock 340068 -50 34300 design_decor:copper_boiler[facing=east]
+> cdevtest state 340068 -50 34300
+expect verb=state pos=340068,-50,34300 state="design_decor:copper_boiler\[.*facing=east
+> zr01 free boiler_east_side 340068.43 -48.67 34300.43 340068.57 -48.53 34300.57
+expect \[zr01\] free boiler_east_side false$
+> zr01 free boiler_east_side2 340068.43 -49.57 34299.53 340068.57 -49.43 34299.67
+expect \[zr01\] free boiler_east_side2 false$
+> zr01 free boiler_east_corner 340068.43 -48.95 34301.05 340068.57 -48.81 34301.19
+expect \[zr01\] free boiler_east_corner false$
+> zr01 free boiler_east_slope 340068.43 -48.70 34301.30 340068.57 -48.56 34301.44
+expect \[zr01\] free boiler_east_slope true$
+> zr01 free boiler_east_beyond 340068.43 -48.45 34300.43 340068.57 -48.31 34300.57
+expect \[zr01\] free boiler_east_beyond true$
+> zr01 free boiler_east_end 340069.05 -49.57 34300.43 340069.19 -49.43 34300.57
+expect \[zr01\] free boiler_east_end true$
+> setblock 340068 -50 34300 minecraft:air
+> setblock 340068 -50 34300 creativeengineering:rose_gold_hull[facing=north]
+> cdevtest state 340068 -50 34300
+expect verb=state pos=340068,-50,34300 state="creativeengineering:rose_gold_hull\[.*facing=north
+> zr01 free rose_north_side 340069.33 -49.57 34300.43 340069.47 -49.43 34300.57
+expect \[zr01\] free rose_north_side false$
+> zr01 free rose_north_side2 340068.43 -50.47 34300.43 340068.57 -50.33 34300.57
+expect \[zr01\] free rose_north_side2 false$
+> zr01 free rose_north_corner 340069.05 -48.95 34300.43 340069.19 -48.81 34300.57
+expect \[zr01\] free rose_north_corner false$
+> zr01 free rose_north_slope 340069.30 -48.70 34300.43 340069.44 -48.56 34300.57
+expect \[zr01\] free rose_north_slope true$
+> zr01 free rose_north_beyond 340069.55 -49.57 34300.43 340069.69 -49.43 34300.57
+expect \[zr01\] free rose_north_beyond true$
+> zr01 free rose_north_end 340068.43 -49.57 34301.05 340068.57 -49.43 34301.19
+expect \[zr01\] free rose_north_end true$
+> setblock 340068 -50 34300 minecraft:air
+> setblock 340068 -50 34300 creativeengineering:rose_gold_hull[facing=up]
+> cdevtest state 340068 -50 34300
+expect verb=state pos=340068,-50,34300 state="creativeengineering:rose_gold_hull\[.*facing=up
+> zr01 free rose_up_side 340069.33 -49.57 34300.43 340069.47 -49.43 34300.57
+expect \[zr01\] free rose_up_side false$
+> zr01 free rose_up_side2 340068.43 -49.57 34299.53 340068.57 -49.43 34299.67
+expect \[zr01\] free rose_up_side2 false$
+> zr01 free rose_up_corner 340069.05 -49.57 34301.05 340069.19 -49.43 34301.19
+expect \[zr01\] free rose_up_corner false$
+> zr01 free rose_up_slope 340069.30 -49.57 34301.30 340069.44 -49.43 34301.44
+expect \[zr01\] free rose_up_slope true$
+> zr01 free rose_up_beyond 340069.55 -49.57 34300.43 340069.69 -49.43 34300.57
+expect \[zr01\] free rose_up_beyond true$
+> zr01 free rose_up_end 340068.43 -48.95 34300.43 340068.57 -48.81 34300.57
+expect \[zr01\] free rose_up_end true$
+> setblock 340068 -50 34300 minecraft:air
+> setblock 340068 -50 34300 creativeengineering:rose_gold_hull[facing=east]
+> cdevtest state 340068 -50 34300
+expect verb=state pos=340068,-50,34300 state="creativeengineering:rose_gold_hull\[.*facing=east
+> zr01 free rose_east_side 340068.43 -48.67 34300.43 340068.57 -48.53 34300.57
+expect \[zr01\] free rose_east_side false$
+> zr01 free rose_east_side2 340068.43 -49.57 34299.53 340068.57 -49.43 34299.67
+expect \[zr01\] free rose_east_side2 false$
+> zr01 free rose_east_corner 340068.43 -48.95 34301.05 340068.57 -48.81 34301.19
+expect \[zr01\] free rose_east_corner false$
+> zr01 free rose_east_slope 340068.43 -48.70 34301.30 340068.57 -48.56 34301.44
+expect \[zr01\] free rose_east_slope true$
+> zr01 free rose_east_beyond 340068.43 -48.45 34300.43 340068.57 -48.31 34300.57
+expect \[zr01\] free rose_east_beyond true$
+> zr01 free rose_east_end 340069.05 -49.57 34300.43 340069.19 -49.43 34300.57
+expect \[zr01\] free rose_east_end true$
+> setblock 340068 -50 34300 minecraft:air
+> setblock 340088 -50 34300 design_decor:copper_boiler_large[facing=north]
+sleep 1.5
+> cdevtest count 340086 -52 34298 340090 -48 34302 design_decor:copper_boiler_structure
+> zr01 free large_north_side 340090.23 -49.57 34300.43 340090.37 -49.43 34300.57
+expect \[zr01\] free large_north_side false$
+> zr01 free large_north_side2 340088.43 -47.77 34300.43 340088.57 -47.63 34300.57
+expect \[zr01\] free large_north_side2 false$
+> zr01 free large_north_mid 340089.73 -48.27 34300.43 340089.87 -48.13 34300.57
+expect \[zr01\] free large_north_mid false$
+> zr01 free large_north_slope 340089.88 -48.12 34300.43 340090.02 -47.98 34300.57
+expect \[zr01\] free large_north_slope true$
+> zr01 free large_north_wide 340090.23 -48.27 34300.43 340090.37 -48.13 34300.57
+expect \[zr01\] free large_north_wide true$
+> zr01 free large_north_beyond 340090.53 -49.57 34300.43 340090.67 -49.43 34300.57
+expect \[zr01\] free large_north_beyond true$
+> zr01 free large_north_end 340089.73 -49.57 34301.05 340089.87 -49.43 34301.19
+expect \[zr01\] free large_north_end true$
+> setblock 340088 -50 34300 minecraft:air
+sleep 1
+> setblock 340088 -50 34300 design_decor:copper_boiler_large[facing=up]
+sleep 1.5
+> cdevtest count 340086 -52 34298 340090 -48 34302 design_decor:copper_boiler_structure
+> zr01 free large_up_side 340090.23 -49.57 34300.43 340090.37 -49.43 34300.57
+expect \[zr01\] free large_up_side false$
+> zr01 free large_up_side2 340088.43 -49.57 34302.23 340088.57 -49.43 34302.37
+expect \[zr01\] free large_up_side2 false$
+> zr01 free large_up_mid 340089.73 -49.57 34301.73 340089.87 -49.43 34301.87
+expect \[zr01\] free large_up_mid false$
+> zr01 free large_up_slope 340089.88 -49.57 34301.88 340090.02 -49.43 34302.02
+expect \[zr01\] free large_up_slope true$
+> zr01 free large_up_wide 340090.23 -49.57 34301.73 340090.37 -49.43 34301.87
+expect \[zr01\] free large_up_wide true$
+> zr01 free large_up_beyond 340090.53 -49.57 34300.43 340090.67 -49.43 34300.57
+expect \[zr01\] free large_up_beyond true$
+> zr01 free large_up_end 340089.73 -48.95 34300.43 340089.87 -48.81 34300.57
+expect \[zr01\] free large_up_end true$
+> setblock 340088 -50 34300 minecraft:air
+sleep 1
+count verb=count block=design_decor:copper_boiler_structure .*\bn=8\b == 2
+> setblock 340068 -50 34300 createdeco:copper_hull[facing=north]
+> cdevtest use 340068 -50 34300 held=minecraft:torch face=east hit=1.0,0.5,0.5 hand=main
+> cdevtest state 340069 -50 34300
+expect verb=state pos=340069,-50,34300 state="minecraft:wall_torch\[facing=east
+> fill 340065 -53 34297 340091 -47 34303 minecraft:air
+> forceload remove 340060 34292 340098 34308
+reject \[zr01\] error|Unknown or incomplete command|Incorrect argument for command|Unknown (item|block)|verb=\w+ .*(error=|done=0)
+
+## HUL-02 | One recipe per metal: 4 ingots make 2 hulls; the stonecutter turns hull, boiler and large boiler into each other
+@group A
+@family server/data/gameplay
+@commands every recipe under stonecutting/train_hull and design_decor's cyllinder; what makes a copper hull, copper boiler, copper large boiler and the gold and rose gold hull; what uses a brass hull
+@pass 46 conversions, each one for one with the right item on both sides; only aluminium's and capitalism's block recipes left (4); a copper hull has its ring recipe (4 ingots -> 2) and two conversions, both copper boilers only two conversions; the gold hull takes no rose gold; a brass hull gives nothing but the two boilers
+@fails kubejs/data/creativeengineering/kubejs/metal/train_hulls.js, rose_gold_interchange.js
+@from decor-and-framed-blocks #9, ruling U5
+@code kubejs/data/creativeengineering/kubejs/metal/train_hulls.js kubejs/data/creativeengineering/kubejs/metal/rose_gold_interchange.js
+pace 0.3
+> cdevtest rdetail stonecutting/train_hull/ max=100
+sleep 1
+count verb=rdetail id=creativeengineering:stonecutting/train_hull/ == 46
+expect verb=rdetail id=creativeengineering:stonecutting/train_hull/andesite_boiler_from_hull serializer=\S*stonecutting result=design_decor:andesite_boiler\*1 ingredients=createdeco:andesite_hull$
+expect verb=rdetail id=creativeengineering:stonecutting/train_hull/andesite_large_boiler_from_hull serializer=\S*stonecutting result=design_decor:andesite_boiler_large\*1 ingredients=createdeco:andesite_hull$
+expect verb=rdetail id=creativeengineering:stonecutting/train_hull/andesite_hull_from_boiler serializer=\S*stonecutting result=createdeco:andesite_hull\*1 ingredients=design_decor:andesite_boiler$
+expect verb=rdetail id=creativeengineering:stonecutting/train_hull/andesite_large_boiler_from_boiler serializer=\S*stonecutting result=design_decor:andesite_boiler_large\*1 ingredients=design_decor:andesite_boiler$
+expect verb=rdetail id=creativeengineering:stonecutting/train_hull/andesite_hull_from_large_boiler serializer=\S*stonecutting result=createdeco:andesite_hull\*1 ingredients=design_decor:andesite_boiler_large$
+expect verb=rdetail id=creativeengineering:stonecutting/train_hull/andesite_boiler_from_large_boiler serializer=\S*stonecutting result=design_decor:andesite_boiler\*1 ingredients=design_decor:andesite_boiler_large$
+expect verb=rdetail id=creativeengineering:stonecutting/train_hull/brass_boiler_from_hull serializer=\S*stonecutting result=design_decor:brass_boiler\*1 ingredients=createdeco:brass_hull$
+expect verb=rdetail id=creativeengineering:stonecutting/train_hull/brass_large_boiler_from_hull serializer=\S*stonecutting result=design_decor:brass_boiler_large\*1 ingredients=createdeco:brass_hull$
+expect verb=rdetail id=creativeengineering:stonecutting/train_hull/brass_hull_from_boiler serializer=\S*stonecutting result=createdeco:brass_hull\*1 ingredients=design_decor:brass_boiler$
+expect verb=rdetail id=creativeengineering:stonecutting/train_hull/brass_large_boiler_from_boiler serializer=\S*stonecutting result=design_decor:brass_boiler_large\*1 ingredients=design_decor:brass_boiler$
+expect verb=rdetail id=creativeengineering:stonecutting/train_hull/brass_hull_from_large_boiler serializer=\S*stonecutting result=createdeco:brass_hull\*1 ingredients=design_decor:brass_boiler_large$
+expect verb=rdetail id=creativeengineering:stonecutting/train_hull/brass_boiler_from_large_boiler serializer=\S*stonecutting result=design_decor:brass_boiler\*1 ingredients=design_decor:brass_boiler_large$
+expect verb=rdetail id=creativeengineering:stonecutting/train_hull/copper_boiler_from_hull serializer=\S*stonecutting result=design_decor:copper_boiler\*1 ingredients=createdeco:copper_hull$
+expect verb=rdetail id=creativeengineering:stonecutting/train_hull/copper_large_boiler_from_hull serializer=\S*stonecutting result=design_decor:copper_boiler_large\*1 ingredients=createdeco:copper_hull$
+expect verb=rdetail id=creativeengineering:stonecutting/train_hull/copper_hull_from_boiler serializer=\S*stonecutting result=createdeco:copper_hull\*1 ingredients=design_decor:copper_boiler$
+expect verb=rdetail id=creativeengineering:stonecutting/train_hull/copper_large_boiler_from_boiler serializer=\S*stonecutting result=design_decor:copper_boiler_large\*1 ingredients=design_decor:copper_boiler$
+expect verb=rdetail id=creativeengineering:stonecutting/train_hull/copper_hull_from_large_boiler serializer=\S*stonecutting result=createdeco:copper_hull\*1 ingredients=design_decor:copper_boiler_large$
+expect verb=rdetail id=creativeengineering:stonecutting/train_hull/copper_boiler_from_large_boiler serializer=\S*stonecutting result=design_decor:copper_boiler\*1 ingredients=design_decor:copper_boiler_large$
+expect verb=rdetail id=creativeengineering:stonecutting/train_hull/zinc_boiler_from_hull serializer=\S*stonecutting result=design_decor:zinc_boiler\*1 ingredients=createdeco:zinc_hull$
+expect verb=rdetail id=creativeengineering:stonecutting/train_hull/zinc_large_boiler_from_hull serializer=\S*stonecutting result=design_decor:zinc_boiler_large\*1 ingredients=createdeco:zinc_hull$
+expect verb=rdetail id=creativeengineering:stonecutting/train_hull/zinc_hull_from_boiler serializer=\S*stonecutting result=createdeco:zinc_hull\*1 ingredients=design_decor:zinc_boiler$
+expect verb=rdetail id=creativeengineering:stonecutting/train_hull/zinc_large_boiler_from_boiler serializer=\S*stonecutting result=design_decor:zinc_boiler_large\*1 ingredients=design_decor:zinc_boiler$
+expect verb=rdetail id=creativeengineering:stonecutting/train_hull/zinc_hull_from_large_boiler serializer=\S*stonecutting result=createdeco:zinc_hull\*1 ingredients=design_decor:zinc_boiler_large$
+expect verb=rdetail id=creativeengineering:stonecutting/train_hull/zinc_boiler_from_large_boiler serializer=\S*stonecutting result=design_decor:zinc_boiler\*1 ingredients=design_decor:zinc_boiler_large$
+expect verb=rdetail id=creativeengineering:stonecutting/train_hull/gold_boiler_from_hull serializer=\S*stonecutting result=design_decor:gold_boiler\*1 ingredients=createdeco:gold_hull$
+expect verb=rdetail id=creativeengineering:stonecutting/train_hull/gold_large_boiler_from_hull serializer=\S*stonecutting result=design_decor:gold_boiler_large\*1 ingredients=createdeco:gold_hull$
+expect verb=rdetail id=creativeengineering:stonecutting/train_hull/gold_hull_from_boiler serializer=\S*stonecutting result=createdeco:gold_hull\*1 ingredients=design_decor:gold_boiler$
+expect verb=rdetail id=creativeengineering:stonecutting/train_hull/gold_large_boiler_from_boiler serializer=\S*stonecutting result=design_decor:gold_boiler_large\*1 ingredients=design_decor:gold_boiler$
+expect verb=rdetail id=creativeengineering:stonecutting/train_hull/gold_hull_from_large_boiler serializer=\S*stonecutting result=createdeco:gold_hull\*1 ingredients=design_decor:gold_boiler_large$
+expect verb=rdetail id=creativeengineering:stonecutting/train_hull/gold_boiler_from_large_boiler serializer=\S*stonecutting result=design_decor:gold_boiler\*1 ingredients=design_decor:gold_boiler_large$
+expect verb=rdetail id=creativeengineering:stonecutting/train_hull/cast_iron_boiler_from_hull serializer=\S*stonecutting result=design_decor:cast_iron_boiler\*1 ingredients=createdeco:cast_iron_hull$
+expect verb=rdetail id=creativeengineering:stonecutting/train_hull/cast_iron_large_boiler_from_hull serializer=\S*stonecutting result=design_decor:cast_iron_boiler_large\*1 ingredients=createdeco:cast_iron_hull$
+expect verb=rdetail id=creativeengineering:stonecutting/train_hull/cast_iron_hull_from_boiler serializer=\S*stonecutting result=createdeco:cast_iron_hull\*1 ingredients=design_decor:cast_iron_boiler$
+expect verb=rdetail id=creativeengineering:stonecutting/train_hull/cast_iron_large_boiler_from_boiler serializer=\S*stonecutting result=design_decor:cast_iron_boiler_large\*1 ingredients=design_decor:cast_iron_boiler$
+expect verb=rdetail id=creativeengineering:stonecutting/train_hull/cast_iron_hull_from_large_boiler serializer=\S*stonecutting result=createdeco:cast_iron_hull\*1 ingredients=design_decor:cast_iron_boiler_large$
+expect verb=rdetail id=creativeengineering:stonecutting/train_hull/cast_iron_boiler_from_large_boiler serializer=\S*stonecutting result=design_decor:cast_iron_boiler\*1 ingredients=design_decor:cast_iron_boiler_large$
+expect verb=rdetail id=creativeengineering:stonecutting/train_hull/industrial_iron_boiler_from_hull serializer=\S*stonecutting result=design_decor:industrial_iron_boiler\*1 ingredients=createdeco:iron_hull$
+expect verb=rdetail id=creativeengineering:stonecutting/train_hull/industrial_iron_large_boiler_from_hull serializer=\S*stonecutting result=design_decor:industrial_iron_boiler_large\*1 ingredients=createdeco:iron_hull$
+expect verb=rdetail id=creativeengineering:stonecutting/train_hull/industrial_iron_hull_from_boiler serializer=\S*stonecutting result=createdeco:iron_hull\*1 ingredients=design_decor:industrial_iron_boiler$
+expect verb=rdetail id=creativeengineering:stonecutting/train_hull/industrial_iron_large_boiler_from_boiler serializer=\S*stonecutting result=design_decor:industrial_iron_boiler_large\*1 ingredients=design_decor:industrial_iron_boiler$
+expect verb=rdetail id=creativeengineering:stonecutting/train_hull/industrial_iron_hull_from_large_boiler serializer=\S*stonecutting result=createdeco:iron_hull\*1 ingredients=design_decor:industrial_iron_boiler_large$
+expect verb=rdetail id=creativeengineering:stonecutting/train_hull/industrial_iron_boiler_from_large_boiler serializer=\S*stonecutting result=design_decor:industrial_iron_boiler\*1 ingredients=design_decor:industrial_iron_boiler_large$
+expect verb=rdetail id=creativeengineering:stonecutting/train_hull/aluminium_boiler_from_large_boiler .*result=design_decor:aluminium_boiler\*1 ingredients=design_decor:aluminium_boiler_large$
+expect verb=rdetail id=creativeengineering:stonecutting/train_hull/aluminium_large_boiler_from_boiler .*result=design_decor:aluminium_boiler_large\*1 ingredients=design_decor:aluminium_boiler$
+expect verb=rdetail id=creativeengineering:stonecutting/train_hull/capitalism_boiler_from_large_boiler .*result=design_decor:capitalism_boiler\*1 ingredients=design_decor:capitalism_boiler_large$
+expect verb=rdetail id=creativeengineering:stonecutting/train_hull/capitalism_large_boiler_from_boiler .*result=design_decor:capitalism_boiler_large\*1 ingredients=design_decor:capitalism_boiler$
+> cdevtest recipes stonecutting/cyllinder/ max=100
+count verb=recipes id=design_decor:stonecutting/cyllinder/ == 4
+count verb=recipes id=design_decor:stonecutting/cyllinder/(aluminium|aluminum|capitalism)_ == 4
+> cdevtest makes createdeco:copper_hull
+count verb=makes .*result=createdeco:copper_hull\* == 3
+expect verb=makes id=createdeco:copper_hull result=createdeco:copper_hull\*2 serializer=minecraft:crafting_shaped
+> cdevtest makes design_decor:copper_boiler
+count verb=makes .*result=design_decor:copper_boiler\* == 2
+> cdevtest makes design_decor:copper_boiler_large
+count verb=makes .*result=design_decor:copper_boiler_large\* == 2
+> cdevtest makes creativeengineering:rose_gold_hull
+expect verb=makes id=creativeengineering:shaped/rose_gold/hull result=creativeengineering:rose_gold_hull\*2
+> cdevtest rdetail createdeco:gold_hull
+expect verb=rdetail id=createdeco:gold_hull .*result=createdeco:gold_hull\*2 ingredients=\S+
+reject verb=rdetail id=createdeco:gold_hull .*rose_gold
+> cdevtest uses createdeco:brass_hull
+count verb=uses id= == 2
+reject \[zr01\] error|Unknown or incomplete command|Incorrect argument for command|Unknown (item|block)|verb=\w+ .*(error=|done=0)

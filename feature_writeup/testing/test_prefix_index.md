@@ -144,6 +144,7 @@ same pass as the renames.
 | `GT-` | [gear_tuning.md](../gear_tuning.md) | SQ-GT (1), CQ-GT (1) |  | rose gold gear; the older tests of that writeup are `GR-` |
 | `HNH-` | [hearth_and_harvest.md](../hearth_and_harvest.md) |  | plan_hearth_crow_salt.md |  |
 | `HTD-` | [hostile_delight.md](../hostile_delight.md) |  |  |  |
+| `HUL-` | [train_hulls.md](../train_hulls.md) | SQ-HUL (0), CQ-HUL (1) |  | new 2027-01-01, train hulls and boilers (`decor-and-framed-blocks #8`, `#9`) |
 | `IM-` | [plan_1.0.3.md](../plans_archive/plan_1.0.3.md) |  |  | not in the README index yet |
 | `IP-` | [item_physics.md](../item_physics.md) | SQ-IP (2) |  | queue SQ-IP-15, -16 stay (item physics) |
 | `JC-` | [jei_coverage.md](../jei_coverage.md) |  |  |  |

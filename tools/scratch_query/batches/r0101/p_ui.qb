@@ -1,0 +1,168 @@
+# SPDX-License-Identifier: GPL-3.0-only
+# Run r0101 (plan_1.4.0_run.md, group write, 2027-01-01): one client joined to its own dedicated server (qrun.py pair, as r1231/p_pair.qb), superflat (group A).
+# srv> is the server console, do is the client. No creative menu and no probe needed. No row has run.
+
+@@section 1
+@@title 1.4.0 run: chat tips, dyeing and corpses across the network
+@@family client/world/gameplay
+@@feature creative_compat
+@@phase client
+@@date 2027-01-01
+@@reviewed 2027-01-01
+@@jars creativecommon creativecompat creativedevtools
+@@sources feature_writeup/plan_1.4.0_run.md
+@@code development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/loadingtips development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/dyeing development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/corpse
+
+## LTP-77 | Tips in chat on a dedicated server reach the client, stop at `tips off` of that player
+@group pair
+@client true
+@family client/screens/interface
+@feature loading_tips
+@commands minutes 1 in the running server; the client waits for its tip, turns its tips off in chat, waits again
+@pass the client's chat shows a `Tip:` line; after `off` 80 s without one
+@fails ChatTips, the packet side: the server picks, the client only shows
+@from ui/loadingtips #2
+@code development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/loadingtips/ChatTips.java
+sleep 5
+do [{"screen": "close"}, {"wait": 5}]
+do {"wait": "jei"}
+srv> op @a
+srv> gamerule doMobSpawning false
+srv> gamerule doDaylightCycle false
+srv> time set noon
+srv> weather clear
+srv> forceload add 40000 368 40015 383
+sleep 3
+srv> fill 40000 -60 368 40015 -54 383 minecraft:air
+srv> fill 40000 -61 368 40015 -61 383 minecraft:smooth_stone
+srv> gamemode survival @a
+srv> effect clear @a
+srv> clear @a
+srv> tp @a 40008.5 -60 369.5 0 0
+do {"wait": "chunks"}
+sleep 3
+do [{"fly": false}, {"slot": 0}, {"wait": 10}]
+cli> playersettings tips on
+srv:shell python3 "$INST/tools/scratch_query/qrun.py" toml config/creativecommon-common.toml chat_tips minutes 1
+srv:waitlog creativecommon-common\.toml reloaded 20
+cli:waitlog \[CHAT\] Tip: \S+ 90
+cli> playersettings tips off
+cli:waitlog \[CHAT\] You get no tips in chat\. 20
+sleep 2
+srv> say LTP77 OFF
+cli:waitlog LTP77 OFF 20
+sleep 80
+srv> say LTP77 END
+cli:waitlog LTP77 END 20
+cli:shell n=$(sed -n '/LTP77 OFF/,/LTP77 END/p' logs/latest.log | grep -c '\[CHAT\] Tip: '); echo "tips after off: $n"; [ "$n" -eq 0 ]
+srv:shell python3 "$INST/tools/scratch_query/qrun.py" toml config/creativecommon-common.toml chat_tips minutes 20
+cli> playersettings tips on
+srv> clear @a
+srv> kill @e[type=!minecraft:player,x=40000,y=-64,z=368,dx=16,dy=20,dz=16]
+srv> fill 40000 -60 368 40015 -54 383 minecraft:air
+srv> fill 40000 -61 368 40015 -61 383 minecraft:grass_block
+srv> forceload remove 40000 368 40015 383
+srv:reject (\[cdevtest\] .*(done=0|error=|placed=false)|Unknown (item|block|block type|entity|or incomplete command)|Incorrect argument for command|That position is not loaded|No player was found|no such bot|no such item)
+cli:reject (?i)(Network Protocol Error|Unknown (item|block)|---- Minecraft Crash Report)
+
+## DY-43 | Dye and soap by a client on a dedicated server: sharestone unchanged, campfire and wool change once, both sides agree
+@group pair
+@client true
+@feature dyeing
+@commands lime dye and soap on a sharestone, lime dye on an unlit campfire with a beef and on white wool
+@pass the block under the crosshair and the server's block are the same each time; the sharestone plain with 5 dyes and 5 soaps left; one dye for the campfire, one for the wool; the beef stays
+@fails WorldDye (client answer and server action must agree), SwapExtras.before
+@from blocks/dyeing #1; creative-compat-publish #67
+@code development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/dyeing/WorldDye.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/dyeing/SwapExtras.java
+sleep 5
+do [{"screen": "close"}, {"wait": 5}]
+do {"wait": "jei"}
+srv> op @a
+srv> gamerule doMobSpawning false
+srv> gamerule doDaylightCycle false
+srv> time set noon
+srv> weather clear
+srv> forceload add 40032 368 40047 383
+sleep 3
+srv> fill 40032 -60 368 40047 -54 383 minecraft:air
+srv> fill 40032 -61 368 40047 -61 383 minecraft:smooth_stone
+srv> gamemode survival @a
+srv> effect clear @a
+srv> clear @a
+srv> tp @a 40040.5 -60 369.5 0 0
+do {"wait": "chunks"}
+sleep 3
+do [{"fly": false}, {"slot": 0}, {"wait": 10}]
+srv> setblock 40036 -60 373 waystones:sharestone[half=lower]
+srv> setblock 40036 -59 373 waystones:sharestone[half=upper]
+srv> setblock 40040 -60 373 minecraft:campfire[lit=false]{Items:[{Slot:0b,id:"minecraft:beef",Count:1b}]}
+srv> setblock 40044 -60 373 minecraft:white_wool
+sleep 1
+srv> item replace entity @a weapon.mainhand with minecraft:lime_dye 5
+sleep 1
+do [{"look": {"from": "40036.5 -58.35 371.0", "at": "40036.5 -59.4 373.5"}}, {"wait": 10}, {"target": true, "expect": "block waystones:sharestone"}, {"use": "block"}, {"wait": 20}, {"screen": "close"}, {"wait": 5}, {"target": true, "expect": "block waystones:sharestone"}, {"held": true, "expect": "main minecraft:lime_dye x5\\b"}]
+srv> item replace entity @a weapon.mainhand with supplementaries:soap 5
+sleep 1
+do [{"look": {"from": "40036.5 -58.35 371.0", "at": "40036.5 -59.4 373.5"}}, {"wait": 10}, {"target": true, "expect": "block waystones:sharestone"}, {"use": "block"}, {"wait": 20}, {"screen": "close"}, {"wait": 5}, {"target": true, "expect": "block waystones:sharestone"}, {"held": true, "expect": "main supplementaries:soap x5\\b"}]
+srv> execute if block 40036 -60 373 waystones:sharestone if block 40036 -59 373 waystones:sharestone run say DY43 STONE
+srv:waitlog \] DY43 STONE 10
+srv> item replace entity @a weapon.mainhand with minecraft:lime_dye 5
+sleep 1
+do [{"look": {"from": "40040.5 -58.35 371.0", "at": "40040.5 -59.8 373.5"}}, {"wait": 10}, {"target": true, "expect": "block minecraft:campfire"}, {"use": "block"}, {"wait": 30}, {"target": true, "expect": "block tintedcampfires:lime_campfire"}, {"held": true, "expect": "main minecraft:lime_dye x4\\b"}]
+do [{"look": {"from": "40044.5 -58.35 371.0", "at": "40044.5 -59.6 373.5"}}, {"wait": 10}, {"target": true, "expect": "block minecraft:white_wool"}, {"use": "block"}, {"wait": 30}, {"target": true, "expect": "block minecraft:lime_wool"}, {"held": true, "expect": "main minecraft:lime_dye x3\\b"}]
+srv> execute if block 40040 -60 373 tintedcampfires:lime_campfire if block 40044 -60 373 minecraft:lime_wool run say DY43 DYED
+srv:waitlog \] DY43 DYED 10
+srv> data get block 40040 -60 373 Items
+srv:waitlog has the following block data: .*minecraft:beef 10
+srv> clear @a
+srv> kill @e[type=!minecraft:player,x=40032,y=-64,z=368,dx=16,dy=20,dz=16]
+srv> fill 40032 -60 368 40047 -54 383 minecraft:air
+srv> fill 40032 -61 368 40047 -61 383 minecraft:grass_block
+srv> forceload remove 40032 368 40047 383
+srv:reject (\[cdevtest\] .*(done=0|error=|placed=false)|Unknown (item|block|block type|entity|or incomplete command)|Incorrect argument for command|That position is not loaded|No player was found|no such bot|no such item)
+cli:reject (?i)(Network Protocol Error|Unknown (item|block)|---- Minecraft Crash Report)
+
+## CMP-130 | Empty corpse hit by a client on a dedicated server: skeleton after two hits, gone after four on both sides
+@group pair
+@client true
+@commands a corpse without items summoned by the server, four hits of the client
+@pass Stage 1 on the server after two; after four the client aims at no corpse and the server has none
+@fails CorpseDecayMixin, the Stage sync to the client
+@from creative-compat-publish #48
+@code development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/corpse/CorpseDecay.java
+sleep 5
+do [{"screen": "close"}, {"wait": 5}]
+do {"wait": "jei"}
+srv> op @a
+srv> gamerule doMobSpawning false
+srv> gamerule doDaylightCycle false
+srv> time set noon
+srv> weather clear
+srv> forceload add 40064 368 40079 383
+sleep 3
+srv> fill 40064 -60 368 40079 -54 383 minecraft:air
+srv> fill 40064 -61 368 40079 -61 383 minecraft:smooth_stone
+srv> gamemode survival @a
+srv> effect clear @a
+srv> clear @a
+srv> tp @a 40072.5 -60 369.5 0 0
+do {"wait": "chunks"}
+sleep 3
+do [{"fly": false}, {"slot": 0}, {"wait": 10}]
+srv> summon corpse:corpse 40072.5 -60 373.5 {Tags:["cmp130"],NoGravity:1b,Death:{PlayerName:"Test"}}
+sleep 1
+do [{"look": {"from": "40072.5 -58.35 371.9", "at": "40072.5 -59.85 373.5"}}, {"wait": 20}, {"target": true, "expect": "entity corpse:corpse"}, {"attack": true}, {"wait": 14}, {"attack": true}, {"wait": 14}]
+srv> data get entity @e[tag=cmp130,limit=1] "creativecompat:corpse".Stage
+srv:waitlog has the following entity data: 1b?\b 10
+shot skeleton hide=hud
+do [{"target": true, "expect": "entity corpse:corpse"}, {"attack": true}, {"wait": 14}, {"attack": true}, {"wait": 30}, {"target": true, "reject": "corpse:corpse"}]
+srv> execute unless entity @e[tag=cmp130] run say CMP130 GONE
+srv:waitlog \] CMP130 GONE 10
+look skeleton: a lying skeleton, no longer the player shape
+srv> clear @a
+srv> kill @e[type=!minecraft:player,x=40064,y=-64,z=368,dx=16,dy=20,dz=16]
+srv> fill 40064 -60 368 40079 -54 383 minecraft:air
+srv> fill 40064 -61 368 40079 -61 383 minecraft:grass_block
+srv> forceload remove 40064 368 40079 383
+srv:reject (\[cdevtest\] .*(done=0|error=|placed=false)|Unknown (item|block|block type|entity|or incomplete command)|Incorrect argument for command|That position is not loaded|No player was found|no such bot|no such item)
+cli:reject (?i)(Network Protocol Error|Unknown (item|block)|---- Minecraft Crash Report)

@@ -1,0 +1,159 @@
+# SPDX-License-Identifier: GPL-3.0-only
+# Run r0101 (plan_1.4.0_run.md, 2027-01-01): client rows of the build group. Shared launch, full pack, void capture world, x from 112000.
+
+@@section 1
+@@title 1.4.0 run, build rows on the client: firefly bush, floral planter, train hulls and boilers
+@@family client/world/gameplay
+@@feature mob_spawns flower_pots train_hulls
+@@phase client
+@@date 2027-01-01
+@@reviewed 2027-01-01
+@@jars creativecompat creativecommon creativedevtools
+@@sources feature_writeup/plan_1.4.0_run.md
+
+## CQ-WGE-18 | Look: fireflies around bushes at night
+@group client
+@client true
+@family client/world/mobs
+@commands eight bushes on grass at midnight, started by one random tick each; a picture after 10 s
+@pass the bushes stand there at night; LOOK: fireflies fly around them
+@fails fireflybush-1.19.2.jar (particle), the client's particle setting
+@from mobs/spawns #6
+do [{"screen": "close"}, {"wait": 3}]
+do {"macro": "clean_shot"}
+do {"wait": "jei"}
+> gamerule doDaylightCycle false
+> forceload add 112000 0 112015 15
+do {"wait": 20}
+> fill 112000 120 0 112015 127 15 minecraft:air
+> fill 112000 119 0 112015 119 15 minecraft:grass_block
+> tp @s 112008.5 120 1.5 0 0
+do {"wait": "chunks"}
+> time set midnight
+> setblock 112005 120 6 fireflybushport:firefly_bush
+> setblock 112008 120 6 fireflybushport:firefly_bush
+> setblock 112011 120 6 fireflybushport:firefly_bush
+> setblock 112006 120 8 fireflybushport:firefly_bush
+> setblock 112010 120 8 fireflybushport:firefly_bush
+> setblock 112005 120 10 fireflybushport:firefly_bush
+> setblock 112008 120 10 fireflybushport:firefly_bush
+> setblock 112011 120 10 fireflybushport:firefly_bush
+> cdevtest randomtick 112005 120 6 112011 120 10 1
+> effect give @s minecraft:night_vision 30 0 true
+> cdevtest count 112000 120 0 112015 120 15 fireflybushport:firefly_bush
+expect verb=count block=fireflybushport:firefly_bush .*\bn=8\b
+do {"look": {"from": "112008.5 122 1.5", "at": "112008.5 121 8.5"}}
+do {"wait": 200}
+shot firefly_bushes hide=hand,crosshair
+look firefly_bushes: at night, small glowing fireflies fly around and above the bushes
+> effect clear @s
+> time set noon
+> fill 112000 119 0 112015 127 15 minecraft:air
+> forceload remove 112000 0 112015 15
+do {"macro": "clean_shot_end"}
+do [{"screen": "close"}, {"wait": 3}]
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity|or incomplete command)|Incorrect argument for command|That position is not loaded|No player was found)
+
+## CQ-POT-16 | Look: the Floral Planter empty, with small flowers, with a sunflower on top, with both
+@group client
+@client true
+@commands four planters in a row, from left to right as seen: sunflower on top, flowers inside and a sunflower, flowers inside, empty; WTHIT and tooltip on the filled one; the item in JEI
+@pass the blocks hold what was planted (state and NBT); WTHIT names the three flowers; the tooltip line is there; LOOK: pot, soil and flowers sit right, no missing texture
+@fails compat/FloralPlanterClient (baked model), models/block/floral_planter*.json, WthitPotContents, tooltips.js
+@from potions/enchanting #7, flower_pots.md 3.2.9
+@code development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/compat/FloralPlanterClient.java
+do [{"screen": "close"}, {"wait": 3}]
+do {"macro": "clean_shot"}
+do {"wait": "jei"}
+> time set noon
+> forceload add 112100 0 112115 15
+do {"wait": 20}
+> fill 112100 120 0 112115 127 15 minecraft:air
+> fill 112100 119 0 112115 119 15 minecraft:smooth_stone
+> gamemode creative @s
+> item replace entity @s weapon.mainhand with minecraft:air
+> tp @s 112108.5 120 1.5 0 0
+do {"wait": "chunks"}
+> setblock 112103 120 6 creativecompat:floral_planter[facing=north]
+> setblock 112106 120 6 creativecompat:floral_planter[facing=north]
+> setblock 112109 120 6 creativecompat:floral_planter[facing=north]
+> setblock 112112 120 6 creativecompat:floral_planter[facing=north]
+> cdevtest use 112106 120 6 held=minecraft:poppy face=north hit=0.15,0.8,0.0 hand=main
+> cdevtest use 112106 120 6 held=minecraft:cornflower face=north hit=0.5,0.8,0.0 hand=main
+> cdevtest use 112106 120 6 held=minecraft:oxeye_daisy face=north hit=0.85,0.8,0.0 hand=main
+> cdevtest use 112109 120 6 held=minecraft:poppy face=north hit=0.15,0.8,0.0 hand=main
+> cdevtest use 112109 120 6 held=minecraft:cornflower face=north hit=0.5,0.8,0.0 hand=main
+> cdevtest use 112109 120 6 held=minecraft:oxeye_daisy face=north hit=0.85,0.8,0.0 hand=main
+> cdevtest use 112109 120 6 held=minecraft:sunflower face=up hit=0.5,1.0,0.5 hand=main
+> cdevtest use 112112 120 6 held=minecraft:sunflower face=up hit=0.5,1.0,0.5 hand=main
+do {"wait": 20}
+> cdevtest be 112106 120 6
+expect verb=be .*id:"minecraft:poppy".*id:"minecraft:cornflower".*id:"minecraft:oxeye_daisy"
+> cdevtest count 112100 120 0 112115 122 15 minecraft:sunflower
+expect verb=count block=minecraft:sunflower .*\bn=4\b
+do {"look": {"from": "112108.0 122.6 1.6", "at": "112108.0 120.6 6.5"}}
+do {"wait": 20}
+shot four_planters hide=hud,hand
+look four_planters: four terracotta pots with dirt; the empty one plain, two with three small flowers side by side inside, two with a whole sunflower on top; nothing floats or pokes through the pot; no purple squares
+do {"look": {"from": "112106.5 122.4 4.2", "at": "112106.5 120.9 6.5"}}
+do {"wait": 20}
+shot small_flowers_near hide=hud,hand
+look small_flowers_near: poppy, cornflower and daisy stand in one row in the soil, upright, at a size that fits the pot
+do {"look": {"from": "112106.5 121.6 3.6", "at": "112106.5 120.5 6.2"}}
+do [{"wait": 15}, {"target": true, "expect": "block creativecompat:floral_planter"}]
+shot wthit hide=hand
+look wthit: the WTHIT box names Floral Planter and a line Contains with the three flowers
+do [{"screen": "inventory"}, {"wait": 10}]
+do {"jei_search": "floral planter", "expect": "n [1-9]\\d* first creativecompat:floral_planter"}
+do {"tooltip": "creativecompat:floral_planter", "expect": "Small flowers go inside, tall flowers grow on top"}
+shot jei_icon
+look jei_icon: the JEI icon is a terracotta planter, same look as the block
+> fill 112100 119 0 112115 127 15 minecraft:air
+> forceload remove 112100 0 112115 15
+do {"macro": "clean_shot_end"}
+do [{"screen": "close"}, {"wait": 3}]
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity|or incomplete command)|Incorrect argument for command|That position is not loaded|No player was found)
+
+## CQ-HUL-01 | Look: the outline of train hull and boilers follows the model
+@group client
+@client true
+@commands a copper hull, a copper boiler and a copper large boiler, each facing the player; the crosshair on each in turn
+@pass the crosshair hits the hull, boiler and large boiler; LOOK: the black outline follows the round model with steps, sides included
+@fails compat/HullShapes, the three shape mixins of Creative Compat
+@from decor-and-framed-blocks #8
+@code development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/compat/HullShapes.java
+do [{"screen": "close"}, {"wait": 3}]
+do {"macro": "clean_shot"}
+do {"wait": "jei"}
+> time set noon
+> forceload add 112200 0 112215 15
+do {"wait": 20}
+> fill 112200 120 0 112215 127 15 minecraft:air
+> fill 112200 119 0 112215 119 15 minecraft:smooth_stone
+> gamemode creative @s
+> item replace entity @s weapon.mainhand with minecraft:air
+> tp @s 112208.5 120 1.5 0 0
+do {"wait": "chunks"}
+> setblock 112203 122 6 createdeco:copper_hull[facing=north]
+> setblock 112207 122 6 design_decor:copper_boiler[facing=north]
+> setblock 112212 122 6 design_decor:copper_boiler_large[facing=north]
+do {"wait": 40}
+> cdevtest count 112209 119 3 112215 125 9 design_decor:copper_boiler_structure
+expect verb=count block=design_decor:copper_boiler_structure .*\bn=8\b
+do {"look": {"from": "112204.6 123.6 3.0", "at": "112203.5 122.5 6.1"}}
+do [{"wait": 15}, {"target": true, "expect": "block createdeco:copper_hull"}]
+shot hull_outline hide=hand
+look hull_outline: the outline runs along the hull's eight sides in small steps, no wider than the hull and no gap of more than a pixel or so
+do {"look": {"from": "112208.6 123.6 3.0", "at": "112207.5 122.5 6.1"}}
+do [{"wait": 15}, {"target": true, "expect": "block design_decor:copper_boiler"}]
+shot boiler_outline hide=hand
+look boiler_outline: the same for the boiler
+do {"look": {"from": "112213.8 124.4 2.2", "at": "112213.4 122.9 6.1"}}
+do [{"wait": 15}, {"target": true, "expect": "block design_decor:copper_boiler"}]
+shot large_boiler_outline hide=hand
+look large_boiler_outline: the outlined part of the large boiler ends at the model's edge, its sloped corner in steps
+> fill 112200 119 0 112215 127 15 minecraft:air
+> forceload remove 112200 0 112215 15
+do {"macro": "clean_shot_end"}
+do [{"screen": "close"}, {"wait": 3}]
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity|or incomplete command)|Incorrect argument for command|That position is not loaded|No player was found)

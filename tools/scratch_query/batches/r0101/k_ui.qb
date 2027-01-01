@@ -1,0 +1,2179 @@
+# SPDX-License-Identifier: GPL-3.0-only
+# Run r0101 (plan_1.4.0_run.md, groups run and write, 2027-01-01): client rows outside food and recipes. Full pack, void capture world, platforms at y 119
+# from x 106000 on, the rows copied from r1228b, r1229_tips and r1231 keep their own. Every launch takes
+#   --file tools/scratch_query/r0101_ui_probe.js=kubejs/server_scripts/zz_r0101_ui_probe.js   (/zui: texts and numbers the client holds)
+# Section 1, shared launch: also --file feature_writeup/todo/build_1_4_0/tests_draft/g_rp_ladder.json=defaultconfigs/solraspberrypie/ladder.json, and no
+#   config/creativecommon/loading_tips_seen.csv in the game folder (LTP-73 runs first, the End row CQ-CMP-88 and everything else after it).
+# Section 2, a launch of its own: --dh --xmx 6G --option renderDistance=12 and
+#   --file feature_writeup/todo/build_1_4_0/tests_draft/tweaks_probe.js=kubejs/server_scripts/zz_tweaks_probe.js (/zct fog and vista * BIOME).
+# FOV is a number read from the player, never a picture. No row has run.
+
+@@section 1
+@@title 1.4.0 run: tips, JEI, tooltips, gear, decor, Raspberry Pie, looks
+@@family client/screens/interface
+@@feature loading_tips jei_coverage
+@@phase client
+@@date 2027-01-01
+@@reviewed 2027-01-01
+@@jars creativecommon creativecompat creativeatmosphere creativedelight creativeequipment creativebrewing solraspberrypie creativedevtools
+@@sources feature_writeup/plan_1.4.0_run.md feature_writeup/loading_tips.md
+@@code kubejs/assets development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/loadingtips development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/compat
+
+## LTP-73 | Nether and End tips come only after the first visit of that dimension
+@group client
+@client true
+@commands the tips this player may see are counted before any visit, after the Nether, after the End; the record file read
+@pass no Nether and no End tip at first although both have some; the Nether visit frees only the Nether tips, the End visit the End tips; the file names both dimensions
+@fails Tip.shows, ClientTipReader (loading_tips_seen.csv). The first shell line failing: the game folder already has a visit on record, delete the file before the launch (rig)
+@from interface #45
+@code development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/loadingtips/Tip.java development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/loadingtips/ClientTipReader.java
+do [{"screen": "close"}, {"wait": 3}]
+do {"macro": "clean_shot"}
+do {"wait": "jei"}
+shell ! grep -E '^dimension,minecraft:the_(nether|end)' config/creativecommon/loading_tips_seen.csv
+> zui tipshown before
+expect \[zui\] tipshown before all=[1-9]\d* nether=0 end=0 hidden_nether=[1-9]\d* hidden_end=[1-9]\d*
+> gamemode spectator @s
+> execute in minecraft:the_nether run tp @s 0.5 90 0.5 0 0
+do {"wait": "chunks"}
+sleep 3
+> zui tipshown nether
+expect \[zui\] tipshown nether all=[1-9]\d* nether=[1-9]\d* end=0 hidden_nether=0 hidden_end=[1-9]\d*
+> execute in minecraft:the_end run tp @s 0.5 90 0.5 0 0
+do {"wait": "chunks"}
+sleep 3
+> zui tipshown end
+expect \[zui\] tipshown end all=[1-9]\d* nether=[1-9]\d* end=[1-9]\d* hidden_nether=0 hidden_end=0
+> execute in minecraft:overworld run tp @s 0.5 121 0.5 0 0
+do {"wait": "chunks"}
+sleep 2
+shell f=config/creativecommon/loading_tips_seen.csv; grep '^dimension,' $f; grep -q '^dimension,minecraft:the_nether' $f && grep -q '^dimension,minecraft:the_end' $f
+> gamemode creative @s
+do [{"screen": "close"}, {"wait": 3}]
+do {"macro": "clean_shot_end"}
+reject (\[zui\] error|Unknown (item|block|block type|entity|or incomplete command)|Incorrect argument for command|That position is not loaded|No player was found)
+
+## LTP-72 | Heavy tips come three times as often; the two JEI search tips say what the search of this pack does
+@group client
+@client true
+@commands draws from a real deck until a plain tip came 20 times; the weight and text of both tips; the searches the texts name
+@pass weight 3, 50 to 70 draws against 20; @ finds a mod, # tooltip text, $ a tag, ^ a color, the signs add up and minus leaves out
+@fails TipDeck (weights), tips.json of creativetips, the prefix settings in config/jei
+@from interface #33
+@code development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/loadingtips/TipDeck.java kubejs/assets/creativetips/loading_tips/tips.json
+do [{"screen": "close"}, {"wait": 3}]
+do {"macro": "clean_shot"}
+do {"wait": "jei"}
+> zui tip prefixes creativetips:jei_search_prefixes
+expect \[zui\] tip prefixes weight=3 shows=true text=In the JEI search, @ finds a mod, # tooltip text, \$ a tag and \^ a color
+> zui tip combined creativetips:jei_search_combined
+expect \[zui\] tip combined weight=3 shows=true text=.*@create \^red .*\^red -@create
+> zui tip plain loading_tips:pigs_love_carrots
+expect \[zui\] tip plain weight=1 shows=true\b
+> zui deck creativetips:jei_search_prefixes loading_tips:pigs_love_carrots
+expect \[zui\] deck draws=\d+ heavy=(5\d|6\d|70) plain=20
+do [{"screen": "inventory"}, {"wait": 10}]
+do {"jei_search": "@create", "expect": "n [1-9]\\d* first create"}
+do {"jei_search": "#harvest", "expect": "n [1-9]"}
+do {"jei_search": "$armor", "expect": "n [1-9]"}
+do {"jei_search": "^red", "expect": "n [1-9]"}
+do {"jei_search": "@create ^red", "expect": "n [1-9]\\d* first create", "reject": "[ ,]minecraft:"}
+do {"jei_search": "^red -@create", "expect": "n [1-9]", "reject": "[ ,]create:"}
+do {"jei_search": ""}
+do [{"screen": "close"}, {"wait": 3}]
+do {"macro": "clean_shot_end"}
+reject (\[zui\] error|Unknown (item|block|block type|entity|or incomplete command)|Incorrect argument for command|That position is not loaded|No player was found)
+
+## LTP-74 | Corrected tips, tooltips and one config comment say what the pack does
+@group client
+@client true
+@commands texts of the tips and tooltips section 7 of the report lists, the oven names, the golem comment in the config file
+@pass every line has the corrected words, none of the old ones
+@fails tips.json of creativetips and the jars, tooltips.js of Creative Compat and Creative Brewing, CompatConfig (the comment is rewritten at boot)
+@from interface #47
+@code kubejs/assets/creativecompat/kubejs/tooltips.js kubejs/assets/creativetips/loading_tips/tips.json development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/CompatConfig.java
+do [{"screen": "close"}, {"wait": 3}]
+do {"macro": "clean_shot"}
+do {"wait": "jei"}
+> zui tip pigs loading_tips:pigs_love_carrots
+expect \[zui\] tip pigs .* text=Pigs breed with carrots, potatoes or beetroot, and have litters of 1 to 3 piglets
+> zui tip ice loading_tips:ice_blocks_melt_near_light_sources
+expect \[zui\] tip ice .* text=Ice melts near .*packed ice needs lava or magma close by, blue ice only touching lava
+> zui tip campfire loading_tips:campfires_can_cook_four_items
+expect \[zui\] tip campfire .* text=Campfires place unlit and cook four items
+> zui tip bombs creativecompat:bombs_hurt_mobs_but_break_only_fragile
+expect \[zui\] tip bombs .* text=Bombs hurt mobs but break only fragile blocks
+do {"tooltip_text": "supplementaries:bomb", "expect": "Throwable explosive, breaks only fragile blocks"}
+do {"tooltip_text": "supplementaries:sack", "expect": "more than 3 filled sacks will overencumber"}
+do {"tooltip_text": "supplementaries:quiver", "expect": "Swap between up to 9 different arrows"}
+do {"tooltip_text": "supplementaries:quiver", "expect": "Hold \\[R\\] and scroll to swap"}
+do {"tooltip_text": "domesticationinnovation:sinister_carrot", "expect": "Turns a zombie horse into a skeleton horse"}
+do {"tooltip_text": "vinery:grapevine_stem", "expect": "one stem or two high"}
+do {"tooltip_text": "creativedelight:oven", "expect": "0: *Oven *$"}
+do {"tooltip_text": "creativedelight:oven", "expect": "Only bakes: its own baking recipes"}
+do {"tooltip_text": "cookingforblockheads:oven", "expect": "0: *Steel Oven *$"}
+do {"tooltip_text": "cookingforblockheads:oven", "expect": "Smelts and smokes food, no baking recipes"}
+do {"tooltip_text": "handcrafted:oven", "expect": "0: *Rustic Oven *$"}
+do {"tooltip_text": "handcrafted:oven", "expect": "Only smokes food, like a smoker"}
+shell grep -n 'Ticks the village summons no golems' config/creativecompat-common.toml; grep -q 'Ticks the village summons no golems (24000 = 20 minutes)' config/creativecompat-common.toml
+do [{"screen": "close"}, {"wait": 3}]
+do {"macro": "clean_shot_end"}
+reject (\[zui\] error|Unknown (item|block|block type|entity|or incomplete command)|Incorrect argument for command|That position is not loaded|No player was found)
+
+## LTP-75 | A tip shows the value of a setting and follows it
+@group client
+@client true
+@commands the phantom tip read at 5 nights, after `[phantoms] sleeplessNights` is set to 7 and back; the fruit tree tip beside its setting
+@pass "after 5 nights", "after 7 nights", "after 5 nights"; the fruit tree tip names the number of `[fruit_tree_growth] daysPerBranch`; no braces in either
+@fails Tip.textFor (values), a value read once instead of live
+@odds the fallback text needs a setting that does not exist: not reachable in the game, left to the offline check
+@from interface #48
+@code development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/loadingtips/Tip.java
+do [{"screen": "close"}, {"wait": 3}]
+do {"macro": "clean_shot"}
+do {"wait": "jei"}
+shell python3 $INST/tools/scratch_query/qrun.py toml config/creativecommon-common.toml phantoms sleeplessNights 5
+sleep 3
+> zui tip five loading_tips:phantoms_spawn_if_you_havent_slept_for_three
+expect \[zui\] tip five .* text=Phantoms come after 5 nights in a row without sleep
+shell python3 $INST/tools/scratch_query/qrun.py toml config/creativecommon-common.toml phantoms sleeplessNights 7
+waitlog creativecommon-common\.toml reloaded 20
+sleep 2
+> zui tip seven loading_tips:phantoms_spawn_if_you_havent_slept_for_three
+expect \[zui\] tip seven .* text=Phantoms come after 7 nights in a row without sleep
+shell python3 $INST/tools/scratch_query/qrun.py toml config/creativecommon-common.toml phantoms sleeplessNights 5
+sleep 5
+> zui tip again loading_tips:phantoms_spawn_if_you_havent_slept_for_three
+expect \[zui\] tip again .* text=Phantoms come after 5 nights
+> zui tip tree creativedelight:fruit_tree_branches
+expect \[zui\] tip tree .* text=Fruit trees grow a new branch every [0-9.]+ days
+shell c=$(sed -n '/^\[fruit_tree_growth\]/,/^\[/p' config/creativedelight-common.toml | sed -n 's/^[[:space:]]*daysPerBranch = \([0-9.]*\).*/\1/p' | sed 's/\.0$//'); t=$(grep -o 'tip tree .* every [0-9.]* days' logs/latest.log | tail -1 | sed 's/.* every \([0-9.]*\) days/\1/; s/\.0$//'); echo "config $c tip $t"; [ -n "$c" ] && [ "$c" = "$t" ]
+do [{"screen": "close"}, {"wait": 3}]
+do {"macro": "clean_shot_end"}
+reject (\[zui\] error|Unknown (item|block|block type|entity|or incomplete command)|Incorrect argument for command|That position is not loaded|No player was found)
+
+## LTP-76 | Tips in chat on a real client: one within 75 s of play at one minute, none after `tips off`
+@group client
+@client true
+@commands `[chat_tips] minutes` 1; 80 s in the world; tips off, 80 s more; the chat lines read from the log
+@pass a `Tip:` line in the chat, none after `off`, the replies name the command to undo it; LOOK: the line in the chat
+@fails ChatTips (singleplayer: the integrated server sends them), TipFiles
+@odds the player has to be in the world with no menu open: play time stands still in a paused game
+@from ui/loadingtips #2
+@code development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/loadingtips/ChatTips.java
+do [{"screen": "close"}, {"wait": 3}]
+do {"macro": "clean_shot"}
+do {"wait": "jei"}
+> gamerule randomTickSpeed 0
+> time set noon
+> gamemode creative @s
+> effect clear @s
+> clear @s
+> forceload add 106000 0 106015 15
+do {"wait": 20}
+> fill 106000 120 0 106015 127 15 minecraft:air
+> fill 106000 119 0 106015 119 15 minecraft:smooth_stone
+> tp @s 106008.5 120 1.5 0 0
+do {"wait": "chunks"}
+> gamemode survival @s
+do [{"fly": false}, {"slot": 0}, {"wait": 10}]
+> playersettings tips on
+shell python3 $INST/tools/scratch_query/qrun.py toml config/creativecommon-common.toml chat_tips minutes 1
+waitlog creativecommon-common\.toml reloaded 20
+sleep 2
+> playersettings tips
+expect You get a tip in chat every 1 minutes of play\.
+waitlog \[CHAT\] Tip: \S+ 90
+shot chat_tip
+> playersettings tips off
+expect You get no tips in chat\. /playersettings tips on brings them back\.
+sleep 2
+> say LTP76 OFF
+sleep 80
+> say LTP76 END
+shell n=$(sed -n '/LTP76 OFF/,/LTP76 END/p' logs/latest.log | grep -c '\[CHAT\] Tip: '); echo "tips after off: $n"; grep -q 'LTP76 END' logs/latest.log && [ "$n" -eq 0 ]
+> playersettings tips on
+shell python3 $INST/tools/scratch_query/qrun.py toml config/creativecommon-common.toml chat_tips minutes 20
+look chat_tip: one line that starts with "Tip:", readable, in the chat and not over the hotbar
+do [{"screen": "close"}, {"wait": 3}]
+> gamemode creative @s
+> effect clear @s
+> clear @s
+> fill 106000 119 0 106015 127 15 minecraft:air
+> kill @e[type=!minecraft:player,x=106000,y=100,z=0,dx=16,dy=40,dz=16]
+> forceload remove 106000 0 106015 15
+> gamerule randomTickSpeed 3
+do {"macro": "clean_shot_end"}
+reject (\[zui\] error|Unknown (item|block|block type|entity|or incomplete command)|Incorrect argument for command|That position is not loaded|No player was found)
+
+## LTP-70 | Two matchmaker's rings marry two unmarried villagers
+@group client
+@client true
+@commands the Gift button of Minecraft Comes Alive's villager screen with two matchmaker's rings in the hand, another unmarried villager 3 blocks away
+@pass the villager is aimed at, its screen opens and both rings are used up; LOOK: hearts or the ring
+@fails MatchmakersRingItem. `Age` not 1 or 0: babies. A summon with data skips the genes and, at Age 0, MCA never sets the age state (the babies of r1229); a chat line of the villager names a refusal
+@from interface #46; tips creativecompat:hold_two_matchmakers_rings_and_use_one_on_a; repairs LTP-70 of r1229 (batch fault), replaces LTP-29
+do [{"screen": "close"}, {"wait": 3}]
+do {"macro": "clean_shot"}
+do {"wait": "jei"}
+> time set noon
+> clear @s
+> forceload add 101232 0 101263 15
+do {"wait": 20}
+> fill 101232 119 0 101263 119 15 minecraft:stone
+> fill 101232 120 0 101263 127 15 minecraft:air
+> tp @s 101240.5 120 1.5 0 0
+do {"wait": "chunks"}
+> summon mca:male_villager 101240.5 120 4.5
+> data merge entity @e[type=mca:male_villager,x=101240.5,y=120,z=4.5,distance=..4,limit=1,sort=nearest] {NoAI:1b,Age:1,PersistenceRequired:1b,Tags:["ltp70"]}
+> tp @e[tag=ltp70,limit=1] 101240.5 120 4.5 180 0
+> summon mca:female_villager 101243.5 120 4.5
+> data merge entity @e[type=mca:female_villager,x=101243.5,y=120,z=4.5,distance=..4,limit=1,sort=nearest] {NoAI:1b,Age:1,PersistenceRequired:1b,Tags:["ltp70b"]}
+> tp @e[tag=ltp70b,limit=1] 101243.5 120 4.5 180 0
+> gamemode survival @s
+> data get entity @e[tag=ltp70,limit=1] Age
+expect has the following entity data: [01]\b
+> item replace entity @s weapon.mainhand with mca:matchmakers_ring 2
+do [{"wait": 20}, {"look": {"from": "101240.5 121.65 2.0", "at": "101240.5 120.7 4.5"}}, {"wait": 10}, {"target": true, "expect": "entity mca:male_villager"}, {"held": true, "expect": "main mca:matchmakers_ring x2"}, {"use": "entity"}, {"wait": "screen:InteractScreen"}, {"wait": 10}, {"click_widget": "Interact"}, {"wait": 10}]
+shot rings_menu
+do [{"click_widget": "Gift"}, {"wait": 10}, {"click": {"x": 200, "y": 60}, "button": 1}, {"wait": 30}]
+shot rings_after
+do [{"screen": "close"}, {"wait": 5}]
+> cdevtest player @s
+do {"held": true, "expect": "main empty", "reject": "matchmakers_ring"}
+> kill @e[type=!minecraft:player,x=101232,y=118,z=0,dx=32,dy=12,dz=16]
+> clear @s
+> fill 101232 119 0 101263 127 15 minecraft:air
+> forceload remove 101232 0 101263 15
+do [{"screen": "close"}, {"wait": 5}]
+do {"macro": "clean_shot_end"}
+reject (Unknown (item|block|block type|entity|or incomplete command)|Incorrect argument for command|That position is not loaded|No player was found)
+
+## CMP-128 | Fleet-Footed widens the view by an eighth of its speed bonus: the new default 0.125
+@group client
+@client true
+@family client/screens/gameplay
+@feature creative_atmosphere
+@commands the setting read from the file; the view factor of the player read plain, with the Fleet-Footed modifier at 0.125, and at share 1
+@pass the file of a fresh client says 0.125; the widening at 0.125 is 0.12 to 0.13 of the widening at 1, so the view follows the setting
+@fails AtmosphereConfig.FLEET_FOOTED.fov, FleetFootedFov. An error line of fovshare: the modifier did not reach the client (rig)
+@odds how wide it feels is the owner's, in live play
+@from creative-compat-publish #35
+@code development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/mobs/FleetFootedFov.java development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/AtmosphereConfig.java
+do [{"screen": "close"}, {"wait": 3}]
+do {"macro": "clean_shot"}
+do {"wait": "jei"}
+> gamerule randomTickSpeed 0
+> time set noon
+> gamemode creative @s
+> effect clear @s
+> clear @s
+> forceload add 106048 0 106063 15
+do {"wait": 20}
+> fill 106048 120 0 106063 127 15 minecraft:air
+> fill 106048 119 0 106063 119 15 minecraft:smooth_stone
+> tp @s 106056.5 120 1.5 0 0
+do {"wait": "chunks"}
+> gamemode survival @s
+do [{"fly": false}, {"slot": 0}, {"wait": 10}]
+shell s=$(sed -n '/^\[fleet_footed\]/,/^\[/p' config/creativeatmosphere-common.toml | grep -E '^[[:space:]]*fov = '); echo "$s"; echo "$s" | grep -qE 'fov = 0\.125$'
+do {"wait": 40}
+> zui fov plain
+> attribute @s minecraft:generic.movement_speed modifier add 7E0292F2-9434-48D5-A29F-9583AF7DF29A fleet 0.2 add
+do {"wait": 40}
+> zui fov bonus
+shell python3 $INST/tools/scratch_query/qrun.py toml config/creativeatmosphere-common.toml fleet_footed fov 1.0
+waitlog creativeatmosphere-common\.toml reloaded 20
+sleep 2
+do {"wait": 40}
+> zui fov full
+shell python3 $INST/tools/scratch_query/qrun.py toml config/creativeatmosphere-common.toml fleet_footed fov 0.125
+sleep 3
+> zui fovshare plain bonus full
+expect \[zui\] fovshare 0\.1(2\d|30)\b
+> attribute @s minecraft:generic.movement_speed modifier remove 7E0292F2-9434-48D5-A29F-9583AF7DF29A
+do [{"screen": "close"}, {"wait": 3}]
+> gamemode creative @s
+> effect clear @s
+> clear @s
+> fill 106048 119 0 106063 127 15 minecraft:air
+> kill @e[type=!minecraft:player,x=106048,y=100,z=0,dx=16,dy=40,dz=16]
+> forceload remove 106048 0 106063 15
+> gamerule randomTickSpeed 3
+do {"macro": "clean_shot_end"}
+reject (\[zui\] error|Unknown (item|block|block type|entity|or incomplete command)|Incorrect argument for command|That position is not loaded|No player was found)
+
+## JO-28 | JEI lists enchanted books by enchantment, each from its lowest to its highest level
+@group client
+@client true
+@family client/jei/interface
+@feature jei_ordering
+@commands the search for "enchanted book" in the order of the list, read by the probe; the first page
+@pass every enchantment stands in one run, its levels go up from the lowest to the highest without one missing; LOOK: the page
+@fails order.js (enchanted books). gaps: a level hidden on purpose would be listed there, compare with the hide lists before calling it a FAIL
+@from jei-ordering #15
+@code kubejs/startup_scripts/jei/order.js
+do [{"screen": "close"}, {"wait": 3}]
+do {"macro": "clean_shot"}
+do {"wait": "jei"}
+do [{"screen": "inventory"}, {"wait": 10}, {"jei_search": "enchanted book", "expect": "n [1-9]\\d* first (.*,)?minecraft:enchanted_book"}, {"wait": 10}]
+shot books
+> zui books
+expect \[zui\] books n=[1-9]\d+ enchantments=[1-9]\d+ with_levels=[1-9]\d* split=0 unordered=0 gaps=0
+do [{"screen": "inventory"}, {"wait": 5}, {"jei_search": ""}]
+look books: books of one enchantment side by side, hover not needed
+do [{"screen": "close"}, {"wait": 3}]
+do {"macro": "clean_shot_end"}
+reject (\[zui\] error|Unknown (item|block|block type|entity|or incomplete command)|Incorrect argument for command|That position is not loaded|No player was found)
+
+## JC-41 | The dragon egg is in the JEI list
+@group client
+@client true
+@family client/jei/interface
+@feature jei_coverage
+@commands searches for the egg and for a name that does not exist
+@pass the search finds minecraft:dragon_egg, its tooltip reads Dragon Egg; the made-up name finds nothing
+@fails jeichanges.js (hidden items), creative tab of the egg
+@from jei-coverage #34
+@code kubejs/startup_scripts/jei
+do [{"screen": "close"}, {"wait": 3}]
+do {"macro": "clean_shot"}
+do {"wait": "jei"}
+do [{"screen": "inventory"}, {"wait": 10}]
+do {"jei_search": "dragon eggzz", "expect": "n 0\\b"}
+do {"jei_search": "@minecraft dragon egg", "expect": "n [1-9]\\d* first (.*,)?minecraft:dragon_egg"}
+do [{"wait": 10}, {"hover": {"jei": "minecraft:dragon_egg"}}, {"wait": 5}, {"tooltip_text": "jei", "expect": "0: *Dragon Egg"}]
+do {"jei_search": ""}
+do [{"screen": "close"}, {"wait": 3}]
+do {"macro": "clean_shot_end"}
+reject (\[zui\] error|Unknown (item|block|block type|entity|or incomplete command)|Incorrect argument for command|That position is not loaded|No player was found)
+
+## JC-39 | Kettle: a click on the fluid bar, or the recipe key over it, opens the recipe of that drink
+@group client
+@client true
+@family client/jei/food
+@feature jei_coverage
+@commands a kettle holding green tea, its screen; the bar hovered and R pressed; the bar clicked; R and a click beside the bar; the tabs compared with those of the Green Tea item
+@pass both ways open the same recipe tabs as the item; beside the bar nothing opens
+@fails KettleFluidAreas (place of the bar), KettleDrinks.bottleOf. All three tab lists equal but for the page: no FAIL
+@odds the click counts window points of a 960x540 GUI (the shared launch); at another size only the click half fails (rig)
+@from jei/jei-coverage #31
+@code development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/compat/farmersrespite/client/KettleFluidAreas.java
+do [{"screen": "close"}, {"wait": 3}]
+do {"macro": "clean_shot"}
+do {"wait": "jei"}
+> gamerule randomTickSpeed 0
+> time set noon
+> gamemode creative @s
+> effect clear @s
+> clear @s
+> forceload add 106096 0 106111 15
+do {"wait": 20}
+> fill 106096 120 0 106111 127 15 minecraft:air
+> fill 106096 119 0 106111 119 15 minecraft:smooth_stone
+> tp @s 106104.5 120 1.5 0 0
+do {"wait": "chunks"}
+> gamemode survival @s
+do [{"fly": false}, {"slot": 0}, {"wait": 10}]
+> setblock 106104 120 5 farmersrespite:kettle[facing=north,lid=true,support=none]{CETankFluid:{FluidName:"create_central_kitchen:green_tea",Amount:1},CETankLevel:4}
+do [{"look": {"from": "106104.5 121.65 3.0", "at": "106104.5 120.2 5.5"}}, {"wait": 10}, {"target": true, "expect": "block farmersrespite:kettle"}]
+do [{"screen": "jei_recipes:farmersrespite:green_tea"}, {"wait": 5}, {"jei_tab": true}]
+do [{"screen": "close"}, {"wait": 3}]
+do [{"use": "block"}, {"wait": "screen:KettleScreen"}, {"wait": 10}, {"hover": {"anchor": "gui", "x": 120, "y": 8}}, {"wait": 5}, {"press": "key.jei.showRecipe"}, {"wait": 10}, {"assert_screen": "KettleScreen"}]
+shot kettle hover=gui:36,30
+do [{"hover": {"anchor": "gui", "x": 36, "y": 30}}, {"wait": 5}, {"press": "key.jei.showRecipe"}, {"wait": 15}, {"assert_screen": "RecipesGui"}, {"jei_tab": true}]
+do [{"hover": "off"}, {"screen": "close"}, {"wait": 5}]
+do [{"use": "block"}, {"wait": "screen:KettleScreen"}, {"wait": 10}, {"click": {"x": 512, "y": 195}}, {"wait": 10}, {"assert_screen": "KettleScreen"}, {"click": {"x": 428, "y": 220}}, {"wait": 15}, {"assert_screen": "RecipesGui"}, {"jei_tab": true}]
+shell n=$(grep -o 'READ jei_tab .*' logs/latest.log | tail -3); echo "$n"; [ "$(echo "$n" | wc -l)" -eq 3 ] && [ "$(echo "$n" | sort -u | wc -l)" -eq 1 ]
+shot recipe
+look kettle: the bar holds a green fluid; recipe: green tea and a glass give the Green Tea item
+do [{"screen": "close"}, {"wait": 3}]
+> gamemode creative @s
+> effect clear @s
+> clear @s
+> fill 106096 119 0 106111 127 15 minecraft:air
+> kill @e[type=!minecraft:player,x=106096,y=100,z=0,dx=16,dy=40,dz=16]
+> forceload remove 106096 0 106111 15
+> gamerule randomTickSpeed 3
+do {"macro": "clean_shot_end"}
+reject (\[zui\] error|Unknown (item|block|block type|entity|or incomplete command)|Incorrect argument for command|That position is not loaded|No player was found)
+
+## JC-40 | No brewing recipe of Dioxide in JEI
+@group client
+@client true
+@family client/jei/effects
+@feature jei_coverage
+@commands every brewing recipe JEI holds, counted by result: Swiftness as the control, Dioxide
+@pass Swiftness has recipes, Dioxide none
+@fails DioxideBrewingMixin (Creative Compat), Hostile Delight registers the brew again
+@from jei/jei-coverage #32
+@code development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/mixin
+do [{"screen": "close"}, {"wait": 3}]
+do {"macro": "clean_shot"}
+do {"wait": "jei"}
+> zui brews
+expect \[zui\] brews n=[1-9]\d+ swiftness=[1-9]\d* dioxide=0\b
+do [{"screen": "close"}, {"wait": 3}]
+do {"macro": "clean_shot_end"}
+reject (\[zui\] error|Unknown (item|block|block type|entity|or incomplete command)|Incorrect argument for command|That position is not loaded|No player was found)
+
+## CQ-CMP-100 | JEI effect pages: more text on a page, Dioxide and Collapsing with one slot that cycles, nothing overlaps
+@group client
+@client true
+@family client/jei/interface
+@commands the JEI pages of Dioxide and Collapsing, Dioxide again after 3 s, and of the two effects with the longest texts (Toxin 577 characters, Burning 416)
+@pass text: both effects have their rewritten description; their page has one slot that holds more than one item, the page of Poison is not collapsed; LOOK: as the look line says
+@fails JeedEffectPageMixin, JeedEffectCategoryMixin, JeedPageTextMixin; [jei] effectTextHeight 135, collapsedEffects. No page opens: JEI does not list the effect
+@from ui/effects #10 (B17); step6_3c_results.md test Effect page; replaces CQ-DUMP-06, a food dump row that never tested this
+@code development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/compat/jei/EffectPages.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/mixin/JeedEffectCategoryMixin.java
+do [{"screen": "close"}, {"wait": 3}]
+do {"macro": "clean_shot"}
+do {"wait": "jei"}
+do {"tooltip_text": "minecraft:paper", "nbt": "{display:{Name:'{\"translate\":\"effect.hostiledelight.dioxide.description\"}'}}", "expect": "Keeps your air bar almost empty, so you can't hold your breath underwater\\."}
+do {"tooltip_text": "minecraft:paper", "nbt": "{display:{Name:'{\"translate\":\"effect.hostiledelight.collapsing.description\"}'}}", "expect": "Every time you take damage, you lose 3 more health, ignoring armor\\."}
+> zui collapsed hostiledelight:dioxide
+> zui collapsed hostiledelight:collapsing
+> zui collapsed minecraft:poison
+expect \[zui\] collapsed hostiledelight:dioxide true
+expect \[zui\] collapsed hostiledelight:collapsing true
+expect \[zui\] collapsed minecraft:poison false
+do [{"screen": "jei_recipes:effect:hostiledelight:dioxide"}, {"wait": 10}, {"screen_info": true}]
+shot dioxide
+do {"wait": 60}
+shot dioxide_later
+> zui slots dioxide
+expect \[zui\] slots dioxide recipes=\d+ slots=1 items=([2-9]|\d\d+)\b
+do [{"screen": "jei_recipes:effect:hostiledelight:collapsing"}, {"wait": 10}]
+shot collapsing
+> zui slots collapsing
+expect \[zui\] slots collapsing recipes=\d+ slots=1 items=([2-9]|\d\d+)\b
+do [{"screen": "jei_recipes:effect:creativecommon:toxin"}, {"wait": 10}]
+shot toxin
+do [{"screen": "jei_recipes:effect:creativeatmosphere:burning"}, {"wait": 10}]
+shot burning
+do [{"screen": "close"}, {"wait": 3}]
+do {"macro": "clean_shot_end"}
+look dioxide, dioxide_later, collapsing: one centered slot in its frame, another item in the later shot; toxin, burning: about half as many lines again as on a page 90 pixels high, no text under the slots or outside the page, the page arrows free
+reject (\[zui\] error|Unknown (item|block|block type|entity|or incomplete command)|Incorrect argument for command|That position is not loaded|No player was found)
+
+## CQ-PNE-01 | Client lag fixes are in: sign text ends at 24 blocks, season answers are kept
+@group client
+@client true
+@family client/load/pack
+@feature perf
+@commands a sign, leaves and grass looked at; the constant and the filled answer maps read in the running client; the log read for refusals
+@pass the sign constant is there with 24; the kept answers of the dimension and the season config are not empty; no failed mixin of ours
+@fails SignRendererMixin, SeasonAnswers and its mixins; `missing` names the part that did not apply
+@odds the Distant Horizons half is CQ-PNE-10 in section 2; launcher memory is the owner's setting
+@from pack/server #38; repairs the row of r1210c, whose only check was that no failure line stood in the log
+@code development/creativeAtmosphere/src/main/java/com/SaintAlfonzo/creativeatmosphere/seasons development/creativeCompat/src/main/resources/creativecompat.mixins.json
+do [{"screen": "close"}, {"wait": 3}]
+do {"macro": "clean_shot"}
+do {"wait": "jei"}
+> gamerule randomTickSpeed 0
+> time set noon
+> gamemode creative @s
+> effect clear @s
+> clear @s
+> forceload add 106144 0 106159 15
+do {"wait": 20}
+> fill 106144 120 0 106159 127 15 minecraft:air
+> fill 106144 119 0 106159 119 15 minecraft:grass_block
+> tp @s 106152.5 120 1.5 0 0
+do {"wait": "chunks"}
+> gamemode survival @s
+do [{"fly": false}, {"slot": 0}, {"wait": 10}]
+> season set MID_AUTUMN
+> setblock 106152 120 6 minecraft:oak_sign[rotation=8]{Text1:'{"text":"PNE"}'}
+> setblock 106150 120 6 minecraft:oak_leaves[persistent=true]
+do [{"look": {"from": "106152.5 121.65 2.5", "at": "106152.5 120.5 6.5"}}, {"wait": 60}]
+> zui mixins
+expect \[zui\] mixin SignTextDistance ok
+expect \[zui\] mixin SeasonAnswers ok
+expect \[zui\] seasons (?=.*(seasonal|lessColour)=[1-9]).*dimension=[1-9]\d* config=[1-9]
+bootreject (Mixin apply failed|InvalidMixinException|MixinApplyError|Critical injection failure).*(creativecompat|creativeatmosphere|creativecommon)
+> season set MID_SPRING
+do [{"screen": "close"}, {"wait": 3}]
+> gamemode creative @s
+> effect clear @s
+> clear @s
+> fill 106144 119 0 106159 127 15 minecraft:air
+> kill @e[type=!minecraft:player,x=106144,y=100,z=0,dx=16,dy=40,dz=16]
+> forceload remove 106144 0 106159 15
+> gamerule randomTickSpeed 3
+do {"macro": "clean_shot_end"}
+reject (\[zui\] error|Unknown (item|block|block type|entity|or incomplete command)|Incorrect argument for command|That position is not loaded|No player was found)
+
+## CMP-129 | An empty corpse wears down under hits and is gone after four
+@group client
+@client true
+@family client/world/gameplay
+@feature creative_compat
+@commands a corpse without items summoned, aimed at, hit twice by the client, then twice more
+@pass Stage 1 (a skeleton) after two hits, gone after four, no item left; LOOK: the player shape, then the skeleton
+@fails CorpseDecayMixin, `[corpse] hitsPerStage` 2; a target read that names stone is the aim (rig)
+@odds 30 s without a hit ages the corpse by itself: the first two hits come at once
+@from creative-compat-publish #48
+@code development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/corpse/CorpseDecay.java
+do [{"screen": "close"}, {"wait": 3}]
+do {"macro": "clean_shot"}
+do {"wait": "jei"}
+> gamerule randomTickSpeed 0
+> time set noon
+> gamemode creative @s
+> effect clear @s
+> clear @s
+> forceload add 106192 0 106207 15
+do {"wait": 20}
+> fill 106192 120 0 106207 127 15 minecraft:air
+> fill 106192 119 0 106207 119 15 minecraft:smooth_stone
+> tp @s 106200.5 120 1.5 0 0
+do {"wait": "chunks"}
+> gamemode survival @s
+do [{"fly": false}, {"slot": 0}, {"wait": 10}]
+> summon corpse:corpse 106200.5 120 5.5 {Tags:["cmp129"],NoGravity:1b,Death:{PlayerName:"Test"}}
+do [{"look": {"from": "106200.5 121.65 3.9", "at": "106200.5 120.15 5.5"}}, {"wait": 20}, {"target": true, "expect": "entity corpse:corpse"}]
+shot fresh
+do [{"attack": true}, {"wait": 14}, {"attack": true}, {"wait": 14}]
+> data get entity @e[tag=cmp129,limit=1] "creativecompat:corpse".Stage
+expect has the following entity data: 1b?\b
+shot skeleton
+do {"target": true, "expect": "entity corpse:corpse"}
+do [{"attack": true}, {"wait": 14}, {"attack": true}, {"wait": 20}]
+do {"target": true, "reject": "corpse:corpse"}
+> execute unless entity @e[tag=cmp129] run say CMP129 GONE
+> execute unless entity @e[type=minecraft:item,x=106192,y=118,z=0,dx=16,dy=10,dz=16] run say CMP129 NO-ITEM
+expect \] CMP129 GONE
+expect \] CMP129 NO-ITEM
+look fresh: a lying player; skeleton: a lying skeleton at the same spot
+do [{"screen": "close"}, {"wait": 3}]
+> gamemode creative @s
+> effect clear @s
+> clear @s
+> fill 106192 119 0 106207 127 15 minecraft:air
+> kill @e[type=!minecraft:player,x=106192,y=100,z=0,dx=16,dy=40,dz=16]
+> forceload remove 106192 0 106207 15
+> gamerule randomTickSpeed 3
+do {"macro": "clean_shot_end"}
+reject (\[zui\] error|Unknown (item|block|block type|entity|or incomplete command)|Incorrect argument for command|That position is not loaded|No player was found)
+
+## DY-42 | Dye and soap on a sharestone do nothing; a campfire takes the dye and keeps its food
+@group client
+@client true
+@family client/world/gameplay
+@feature dyeing
+@commands dye and soap used on a placed sharestone; lime dye, then soap, on an unlit campfire with a beef on it
+@pass the sharestone stays plain and no dye or soap is used; the campfire becomes lime, then plain again, the beef on it both times, one item used each
+@fails SwapExtras.before (sharestones), BlockSwap (Items of the campfire)
+@odds a click on a sharestone may open its list: that is the block's own use. CQ-DY-30 covers wool, sack, toolbox; replaces SQ-DY-03
+@from creative-compat-publish #67; blocks/dyeing #1
+@code development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/dyeing/SwapExtras.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/dyeing/WorldDye.java
+do [{"screen": "close"}, {"wait": 3}]
+do {"macro": "clean_shot"}
+do {"wait": "jei"}
+> gamerule randomTickSpeed 0
+> time set noon
+> gamemode creative @s
+> effect clear @s
+> clear @s
+> forceload add 106240 0 106255 15
+do {"wait": 20}
+> fill 106240 120 0 106255 127 15 minecraft:air
+> fill 106240 119 0 106255 119 15 minecraft:smooth_stone
+> tp @s 106248.5 120 1.5 0 0
+do {"wait": "chunks"}
+> gamemode survival @s
+do [{"fly": false}, {"slot": 0}, {"wait": 10}]
+> setblock 106245 120 5 waystones:sharestone[half=lower]
+> setblock 106245 121 5 waystones:sharestone[half=upper]
+> setblock 106250 120 5 minecraft:campfire[lit=false]{Items:[{Slot:0b,id:"minecraft:beef",Count:1b}]}
+> item replace entity @s weapon.mainhand with minecraft:lime_dye 5
+do [{"look": {"from": "106245.5 121.65 3.0", "at": "106245.5 120.6 5.5"}}, {"wait": 10}, {"target": true, "expect": "block waystones:sharestone"}, {"use": "block"}, {"wait": 20}, {"screen": "close"}, {"wait": 5}, {"target": true, "expect": "block waystones:sharestone"}, {"held": true, "expect": "main minecraft:lime_dye x5\\b"}]
+> item replace entity @s weapon.mainhand with supplementaries:soap 5
+do [{"look": {"from": "106245.5 121.65 3.0", "at": "106245.5 120.6 5.5"}}, {"wait": 10}, {"target": true, "expect": "block waystones:sharestone"}, {"use": "block"}, {"wait": 20}, {"screen": "close"}, {"wait": 5}, {"target": true, "expect": "block waystones:sharestone"}, {"held": true, "expect": "main supplementaries:soap x5\\b"}]
+> item replace entity @s weapon.mainhand with minecraft:lime_dye 5
+do [{"look": {"from": "106250.5 121.65 3.2", "at": "106250.5 120.2 5.5"}}, {"wait": 10}, {"target": true, "expect": "block minecraft:campfire"}, {"use": "block"}, {"wait": 20}, {"target": true, "expect": "block tintedcampfires:lime_campfire"}, {"held": true, "expect": "main minecraft:lime_dye x4\\b"}]
+> data get block 106250 120 5 Items
+waitlog has the following block data: .*minecraft:beef 10
+shot dyed_campfire
+> item replace entity @s weapon.mainhand with supplementaries:soap 5
+do [{"wait": 10}, {"use": "block"}, {"wait": 20}, {"target": true, "expect": "block minecraft:campfire"}, {"held": true, "expect": "main supplementaries:soap x4\\b"}]
+> data get block 106250 120 5 Items
+count has the following block data: .*minecraft:beef == 2
+look dyed_campfire: an unlit campfire with lime logs, a raw beef on it
+do [{"screen": "close"}, {"wait": 3}]
+> gamemode creative @s
+> effect clear @s
+> clear @s
+> fill 106240 119 0 106255 127 15 minecraft:air
+> kill @e[type=!minecraft:player,x=106240,y=100,z=0,dx=16,dy=40,dz=16]
+> forceload remove 106240 0 106255 15
+> gamerule randomTickSpeed 3
+do {"macro": "clean_shot_end"}
+reject (\[zui\] error|Unknown (item|block|block type|entity|or incomplete command)|Incorrect argument for command|That position is not loaded|No player was found)
+
+## GT-322 | Dragon pickaxe in the hand: Haste II, none while sneaking, none with a stick
+@group client
+@client true
+@family client/world/gear
+@feature armor_effects
+@commands the effects the client shows standing, at the end of 2 s of sneaking, standing again, with a stick
+@pass Haste amplifier 1 while standing, none the other times
+@fails gear_effects.js held rows, tool_effects.js unlessCrouching
+@from potions/effects #6
+@code development/creativeEquipment/src/main/resources/kubejs_startup/creativeequipment/gear_effects.js
+do [{"screen": "close"}, {"wait": 3}]
+do {"macro": "clean_shot"}
+do {"wait": "jei"}
+> gamerule randomTickSpeed 0
+> time set noon
+> gamemode creative @s
+> effect clear @s
+> clear @s
+> forceload add 106288 0 106303 15
+do {"wait": 20}
+> fill 106288 120 0 106303 127 15 minecraft:air
+> fill 106288 119 0 106303 119 15 minecraft:smooth_stone
+> tp @s 106296.5 120 1.5 0 0
+do {"wait": "chunks"}
+> gamemode survival @s
+do [{"fly": false}, {"slot": 0}, {"wait": 10}]
+> item replace entity @s weapon.mainhand with dragonloot:dragon_pickaxe
+do [{"wait": 40}, {"held": true, "expect": "main dragonloot:dragon_pickaxe"}, {"effects": true, "expect": "minecraft:haste amp 1 "}]
+shot haste_icon
+do [{"walk": 40, "keys": "sneak"}, {"effects": true, "reject": "minecraft:haste"}]
+do [{"wait": 40}, {"effects": true, "expect": "minecraft:haste amp 1 "}]
+> item replace entity @s weapon.mainhand with minecraft:stick
+do [{"wait": 40}, {"held": true, "expect": "main minecraft:stick"}, {"effects": true, "reject": "minecraft:haste"}]
+look haste_icon: the Haste icon top right
+do [{"screen": "close"}, {"wait": 3}]
+> gamemode creative @s
+> effect clear @s
+> clear @s
+> fill 106288 119 0 106303 127 15 minecraft:air
+> kill @e[type=!minecraft:player,x=106288,y=100,z=0,dx=16,dy=40,dz=16]
+> forceload remove 106288 0 106303 15
+> gamerule randomTickSpeed 3
+do {"macro": "clean_shot_end"}
+reject (\[zui\] error|Unknown (item|block|block type|entity|or incomplete command)|Incorrect argument for command|That position is not loaded|No player was found)
+
+## CQ-GR-58 | Grindstone name box: place, typing a name with "e", sword renamed with its enchantment; without a name as before
+@group client
+@client true
+@commands the screen empty, with one Sharpness sword, with the name "Eel Edge" typed and the key E pressed, the result taken; a second sword without a name; two plain swords
+@pass text: E does not close the screen while the box has the focus and does without it; the renamed sword keeps Sharpness and gives 0 experience, the other loses it and gives some; LOOK: the box
+@fails GrindstoneNameBox (onKey, sameItem resets the text), the name packet; no EditBox: the event listener
+@from gameplay/misc #9; step6_3a_results.md tests 15, 16, 18
+@code development/creativeEquipment/src/main/java/com/SaintAlfonzo/creativeequipment/gear/client/GrindstoneNameBox.java development/creativeEquipment/src/main/java/com/SaintAlfonzo/creativeequipment/gear/GrindstoneRename.java
+do [{"screen": "close"}, {"wait": 3}]
+do {"macro": "clean_shot"}
+> season set MID_SPRING
+> time set noon
+> gamemode creative @s
+> effect clear @s
+> clear @s
+> forceload add 100384 0 100399 15
+do {"wait": 20}
+> fill 100384 120 0 100399 127 15 minecraft:air
+> fill 100384 119 0 100399 119 15 minecraft:grass_block
+> tp @s 100392.5 120 1.5 0 0
+do {"wait": "chunks"}
+> gamemode survival @s
+> setblock 100392 120 5 minecraft:grindstone[face=floor,facing=north]
+do {"look": {"from": "100392.5 121.65 3.2", "at": "100392.5 120.6 5.5"}}
+do {"wait": 10}
+do {"target": true, "expect": "block minecraft:grindstone"}
+> experience set @s 0 levels
+> experience set @s 0 points
+> item replace entity @s hotbar.0 with minecraft:iron_sword{Damage:200,Enchantments:[{id:"minecraft:sharpness",lvl:3s}]}
+> item replace entity @s hotbar.1 with minecraft:iron_sword{Damage:200,Enchantments:[{id:"minecraft:sharpness",lvl:3s}]}
+do [{"use": "block"}, {"wait": 10}, {"assert_screen": "GrindstoneScreen"}]
+shot name_box_empty
+do [{"click_slot": 30, "shift": true}, {"wait": 5}, {"slot_item": 0, "expect": "minecraft:iron_sword x1"}, {"widgets": true}]
+shot name_box_one_item
+do [{"type_into": {"class": "EditBox", "n": 0}, "text": "Eel Edge", "clear": true}, {"wait": 5}, {"press": "e"}, {"wait": 5}, {"assert_screen": "GrindstoneScreen"}, {"widgets": true}, {"slot_item": 2, "expect": "Eel Edge"}, {"slot_item": 2, "expect": "sharpness"}]
+expect READ widgets \d+ EditBox "Item name" \d+ \d+ 80 12 value "Eel Edge"
+shot name_box_typed
+do [{"click_slot": 2, "shift": true}, {"wait": 5}, {"slot_item": 0, "expect": "empty"}, {"press": "escape"}, {"wait": 30}, {"assert_screen": "none"}]
+> experience query @s points
+> data get entity @s Inventory
+expect Eel Edge
+expect has 0 experience points
+do [{"use": "block"}, {"wait": 10}, {"assert_screen": "GrindstoneScreen"}]
+do [{"click_slot": 31, "shift": true}, {"wait": 5}, {"slot_item": 2, "reject": "sharpness"}, {"click_slot": 2, "shift": true}, {"wait": 5}, {"press": "e"}, {"wait": 40}, {"assert_screen": "none"}]
+> experience query @s points
+expect has [1-9]\d* experience points
+> clear @s
+> item replace entity @s hotbar.0 with minecraft:iron_sword{Damage:200}
+> item replace entity @s hotbar.1 with minecraft:iron_sword{Damage:200}
+do [{"use": "block"}, {"wait": 10}, {"assert_screen": "GrindstoneScreen"}]
+do [{"click_slot": 30, "shift": true}, {"wait": 3}, {"click_slot": 31, "shift": true}, {"wait": 5}, {"slot_item": 1, "expect": "minecraft:iron_sword"}]
+shot name_box_two_items
+do [{"screen": "close"}, {"wait": 5}]
+look name_box_empty and name_box_two_items: no box; name_box_one_item: the box with "Iron Sword" below the result slot, over no slot, arrow or label, in the style of the pack's GUI; name_box_typed: "Eel Edge" in the box, the sword in the result slot
+> gamemode creative @s
+> effect clear @s
+> clear @s
+> fill 100384 119 0 100399 127 15 minecraft:air
+> forceload remove 100384 0 100399 15
+do {"macro": "clean_shot_end"}
+reject (Unknown (item|block|block type|entity|or incomplete command)|Incorrect argument for command|That position is not loaded|No player was found)
+
+## GR-61 | Grindstone: tooltip, JEI page and loading tips explain the click repair
+@group client
+@client true
+@family client/tooltips/gear
+@feature gear_tuning
+@commands the two tooltip lines; the sentences of the JEI information page; the four tips
+@pass every text is there with its numbers: a third for free, two thirds with the ingot; LOOK: the page
+@fails tooltips.js and jei_grindstone.js (creativeequipment), tips.json (creativetips)
+@odds the repair itself: CQ-GR-59 (r1228b) for the hand, GR-55 for the deployer
+@from tooltips #26
+@code kubejs/assets/creativeequipment/kubejs/jei_grindstone.js kubejs/assets/creativeequipment/kubejs/tooltips.js
+do [{"screen": "close"}, {"wait": 3}]
+do {"macro": "clean_shot"}
+do {"wait": "jei"}
+do {"tooltip_text": "minecraft:grindstone", "expect": "Sneak and right-click with a worn metal sword or axe to repair it up to 1/3"}
+do {"tooltip_text": "minecraft:grindstone", "expect": "With its ingot in the other hand: up to 2/3"}
+> zui info minecraft:grindstone
+expect \[zui\] info minecraft:grindstone \d+: Sneak and right-click with a worn metal sword or axe: each click repairs 10% of its durability for free, up to 1/3\.
+expect \[zui\] info minecraft:grindstone \d+: With its ingot in the other hand, each click uses one and repairs up to 2/3\.
+expect \[zui\] info minecraft:grindstone \d+: Enchantments have to be ground off first
+expect \[zui\] info minecraft:grindstone \d+: A deployer using the item
+expect \[zui\] info minecraft:grindstone \d+: In the screen, a single item or stack can be renamed for free
+> zui tip repair creativetips:grindstone_repair
+expect \[zui\] tip repair .* shows=true text=Sneak and right-click a grindstone .* up to a third
+> zui tip material creativetips:grindstone_repair_material
+expect \[zui\] tip material .* shows=true text=With its ingot in the other hand, .* up to two thirds
+> zui tip deployer creativetips:grindstone_repair_deployer
+expect \[zui\] tip deployer .* shows=true text=A deployer using .* up to a third
+> zui tip ench loading_tips:grindstones_remove_enchantments
+expect \[zui\] tip ench .* shows=true text=Grindstones remove enchantments .* rename any item for free
+do [{"screen": "jei_recipes:minecraft:grindstone"}, {"wait": 5}, {"jei_tab": "jei:information", "expect": "jei:information page"}, {"wait": 5}]
+shot jei_page
+look jei_page: five sentences, none cut off
+do [{"screen": "close"}, {"wait": 3}]
+do {"macro": "clean_shot_end"}
+reject (\[zui\] error|Unknown (item|block|block type|entity|or incomplete command)|Incorrect argument for command|That position is not loaded|No player was found)
+
+## GT-320 | Armor trims on copper, echo and felsic armor draw their pattern, not the whole suit in one color
+@group client
+@client true
+@family client/world/gear
+@feature gear_tuning
+@commands four armor stands with a gold Coast trim on copper, echo, felsic and, as the control, iron; the trim line of each chestplate's tooltip
+@pass text: each chestplate says Coast Armor Trim, an untrimmed one does not; LOOK: the pattern on all four
+@fails ArmorTrimTextureMixin (the redirect may miss without an error)
+@from gear-tuning #12
+@code development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/mixin/ArmorTrimTextureMixin.java
+do [{"screen": "close"}, {"wait": 3}]
+do {"macro": "clean_shot"}
+do {"wait": "jei"}
+> gamerule randomTickSpeed 0
+> time set noon
+> gamemode creative @s
+> effect clear @s
+> clear @s
+> forceload add 106336 0 106351 15
+do {"wait": 20}
+> fill 106336 120 0 106351 127 15 minecraft:air
+> fill 106336 119 0 106351 119 15 minecraft:smooth_stone
+> tp @s 106344.5 120 1.5 0 0
+do {"wait": "chunks"}
+> gamemode survival @s
+do [{"fly": false}, {"slot": 0}, {"wait": 10}]
+> summon minecraft:armor_stand 106339.5 120 6.5 {Rotation:[180.0f,0.0f],NoGravity:1b,Tags:["gt320"],ArmorItems:[{id:"everythingcopper:copper_boots",Count:1b,tag:{trim:{material:"minecraft:gold_ingot",pattern:"armor_trims:coast"}}},{id:"everythingcopper:copper_leggings",Count:1b,tag:{trim:{material:"minecraft:gold_ingot",pattern:"armor_trims:coast"}}},{id:"everythingcopper:copper_chestplate",Count:1b,tag:{trim:{material:"minecraft:gold_ingot",pattern:"armor_trims:coast"}}},{id:"everythingcopper:copper_helmet",Count:1b,tag:{trim:{material:"minecraft:gold_ingot",pattern:"armor_trims:coast"}}}]}
+do {"tooltip_text": "everythingcopper:copper_chestplate", "nbt": "{trim:{material:\"minecraft:gold_ingot\",pattern:\"armor_trims:coast\"}}", "expect": "Coast Armor Trim"}
+> summon minecraft:armor_stand 106342.5 120 6.5 {Rotation:[180.0f,0.0f],NoGravity:1b,Tags:["gt320"],ArmorItems:[{id:"create_deep_dark:echo_armor_boots",Count:1b,tag:{trim:{material:"minecraft:gold_ingot",pattern:"armor_trims:coast"}}},{id:"create_deep_dark:echo_armor_leggings",Count:1b,tag:{trim:{material:"minecraft:gold_ingot",pattern:"armor_trims:coast"}}},{id:"create_deep_dark:echo_armor_chestplate",Count:1b,tag:{trim:{material:"minecraft:gold_ingot",pattern:"armor_trims:coast"}}},{id:"create_deep_dark:echo_armor_helmet",Count:1b,tag:{trim:{material:"minecraft:gold_ingot",pattern:"armor_trims:coast"}}}]}
+do {"tooltip_text": "create_deep_dark:echo_armor_chestplate", "nbt": "{trim:{material:\"minecraft:gold_ingot\",pattern:\"armor_trims:coast\"}}", "expect": "Coast Armor Trim"}
+> summon minecraft:armor_stand 106345.5 120 6.5 {Rotation:[180.0f,0.0f],NoGravity:1b,Tags:["gt320"],ArmorItems:[{id:"felsic_gear:felsic_boots",Count:1b,tag:{trim:{material:"minecraft:gold_ingot",pattern:"armor_trims:coast"}}},{id:"felsic_gear:felsic_leggings",Count:1b,tag:{trim:{material:"minecraft:gold_ingot",pattern:"armor_trims:coast"}}},{id:"felsic_gear:felsic_chestplate",Count:1b,tag:{trim:{material:"minecraft:gold_ingot",pattern:"armor_trims:coast"}}},{id:"felsic_gear:felsic_helmet",Count:1b,tag:{trim:{material:"minecraft:gold_ingot",pattern:"armor_trims:coast"}}}]}
+do {"tooltip_text": "felsic_gear:felsic_chestplate", "nbt": "{trim:{material:\"minecraft:gold_ingot\",pattern:\"armor_trims:coast\"}}", "expect": "Coast Armor Trim"}
+> summon minecraft:armor_stand 106348.5 120 6.5 {Rotation:[180.0f,0.0f],NoGravity:1b,Tags:["gt320"],ArmorItems:[{id:"minecraft:iron_boots",Count:1b,tag:{trim:{material:"minecraft:gold_ingot",pattern:"armor_trims:coast"}}},{id:"minecraft:iron_leggings",Count:1b,tag:{trim:{material:"minecraft:gold_ingot",pattern:"armor_trims:coast"}}},{id:"minecraft:iron_chestplate",Count:1b,tag:{trim:{material:"minecraft:gold_ingot",pattern:"armor_trims:coast"}}},{id:"minecraft:iron_helmet",Count:1b,tag:{trim:{material:"minecraft:gold_ingot",pattern:"armor_trims:coast"}}}]}
+do {"tooltip_text": "minecraft:iron_chestplate", "nbt": "{trim:{material:\"minecraft:gold_ingot\",pattern:\"armor_trims:coast\"}}", "expect": "Coast Armor Trim"}
+do {"tooltip_text": "everythingcopper:copper_chestplate", "expect": "0: .+", "reject": "Armor Trim"}
+> execute if entity @e[tag=gt320,nbt={ArmorItems:[{id:"felsic_gear:felsic_chestplate"}]}] run say GT320 DRESSED
+expect \] GT320 DRESSED
+do [{"look": {"from": "106344.5 121.65 1.5", "at": "106344.5 121.0 6.5"}}, {"wait": 30}]
+shot all_four hide=hud,hand
+do [{"look": {"from": "106342.5 121.65 3.5", "at": "106342.5 121.0 6.5"}}, {"wait": 20}]
+shot echo_near hide=hud,hand
+look all_four, echo_near: copper, echo and felsic keep their own color with gold Coast lines like the iron suit on the left; a suit that is gold all over is the bug
+do [{"screen": "close"}, {"wait": 3}]
+> gamemode creative @s
+> effect clear @s
+> clear @s
+> fill 106336 119 0 106351 127 15 minecraft:air
+> kill @e[type=!minecraft:player,x=106336,y=100,z=0,dx=16,dy=40,dz=16]
+> forceload remove 106336 0 106351 15
+> gamerule randomTickSpeed 3
+do {"macro": "clean_shot_end"}
+reject (\[zui\] error|Unknown (item|block|block type|entity|or incomplete command)|Incorrect argument for command|That position is not loaded|No player was found)
+
+## GT-321 | Only standard armor can be trimmed: JEI shows the trim page for the 38 listed pieces, not for the two steel sets
+@group client
+@client true
+@family client/jei/gear
+@feature gear_tuning
+@commands the trim tab among the uses of one piece of each of four allowed sets and of both excluded ones; the tag counted
+@pass the tab is there for iron, copper, felsic and dragon, missing for Immersive Engineering steel and compressed iron; the tag holds 38 items
+@fails equipmenttags.js trimSets, ArmorTrimsItemCache
+@odds the memory cost of the trim models stays open: no number to hold it against
+@from gear/tuning #16
+@code kubejs/data/creativeequipment/kubejs/tags/equipmenttags.js
+do [{"screen": "close"}, {"wait": 3}]
+do {"macro": "clean_shot"}
+do {"wait": "jei"}
+do [{"screen": "jei_uses:minecraft:iron_chestplate"}, {"wait": 5}, {"jei_tab": "armor_trims:armor_trimming", "expect": "armor_trims:armor_trimming page"}]
+do [{"screen": "jei_uses:everythingcopper:copper_chestplate"}, {"wait": 5}, {"jei_tab": "armor_trims:armor_trimming", "expect": "armor_trims:armor_trimming page"}]
+do [{"screen": "jei_uses:felsic_gear:felsic_chestplate"}, {"wait": 5}, {"jei_tab": "armor_trims:armor_trimming", "expect": "armor_trims:armor_trimming page"}]
+do [{"screen": "jei_uses:dragonloot:dragon_chestplate"}, {"wait": 5}, {"jei_tab": "armor_trims:armor_trimming", "expect": "armor_trims:armor_trimming page"}]
+do [{"screen": "jei_uses:immersiveengineering:armor_steel_chest"}, {"wait": 5}, {"assert_screen": "RecipesGui"}, {"jei_tab": true, "expect": "tabs \\S+", "reject": "armor_trims:armor_trimming"}]
+do [{"screen": "jei_uses:pneumaticcraft:compressed_iron_chestplate"}, {"wait": 5}, {"assert_screen": "RecipesGui"}, {"jei_tab": true, "expect": "tabs \\S+", "reject": "armor_trims:armor_trimming"}]
+> cdevtest tag item creativecommon:trimmable_armor
+waitlog verb=tag kind=item tag=creativecommon:trimmable_armor n=38 20
+do [{"screen": "close"}, {"wait": 3}]
+do {"macro": "clean_shot_end"}
+reject (\[zui\] error|Unknown (item|block|block type|entity|or incomplete command)|Incorrect argument for command|That position is not loaded|No player was found)
+
+## KT-46 | A cutting board of every wood: nine new ones with name, recipe and their own wood
+@group client
+@client true
+@family client/world/food
+@feature farmers_delight
+@commands tooltip names, a recipe page each, all nine placed in a row before their planks
+@pass nine names, nine crafting tabs, no missing blockstate; LOOK: the boards
+@fails FDBackportRegistry.WOOD_CUTTING_BOARDS, blockstates and recipes of farmersdelight
+@from blocks/framed-and-decor #14
+@code development/creativeDelight/src/main
+do [{"screen": "close"}, {"wait": 3}]
+do {"macro": "clean_shot"}
+do {"wait": "jei"}
+> gamerule randomTickSpeed 0
+> time set noon
+> gamemode creative @s
+> effect clear @s
+> clear @s
+> forceload add 106384 0 106399 15
+do {"wait": 20}
+> fill 106384 120 0 106399 127 15 minecraft:air
+> fill 106384 119 0 106399 119 15 minecraft:smooth_stone
+> tp @s 106392.5 120 1.5 0 0
+do {"wait": "chunks"}
+> gamemode survival @s
+do [{"fly": false}, {"slot": 0}, {"wait": 10}]
+do {"tooltip_text": "farmersdelight:ancient_cutting_board", "expect": "0: *Ancient Cutting Board *$"}
+do [{"screen": "jei_recipes:farmersdelight:ancient_cutting_board"}, {"wait": 3}, {"jei_tab": "minecraft:crafting", "expect": "minecraft:crafting page"}]
+> setblock 106387 120 5 farmersdelight:ancient_cutting_board[facing=north]
+do {"tooltip_text": "farmersdelight:azalea_cutting_board", "expect": "0: *Azalea Cutting Board *$"}
+do [{"screen": "jei_recipes:farmersdelight:azalea_cutting_board"}, {"wait": 3}, {"jei_tab": "minecraft:crafting", "expect": "minecraft:crafting page"}]
+> setblock 106388 120 5 farmersdelight:azalea_cutting_board[facing=north]
+do {"tooltip_text": "farmersdelight:blossom_cutting_board", "expect": "0: *Blossom Cutting Board *$"}
+do [{"screen": "jei_recipes:farmersdelight:blossom_cutting_board"}, {"wait": 3}, {"jei_tab": "minecraft:crafting", "expect": "minecraft:crafting page"}]
+> setblock 106389 120 5 farmersdelight:blossom_cutting_board[facing=north]
+do {"tooltip_text": "farmersdelight:twisted_cutting_board", "expect": "0: *Twisted Cutting Board *$"}
+do [{"screen": "jei_recipes:farmersdelight:twisted_cutting_board"}, {"wait": 3}, {"jei_tab": "minecraft:crafting", "expect": "minecraft:crafting page"}]
+> setblock 106390 120 5 farmersdelight:twisted_cutting_board[facing=north]
+do {"tooltip_text": "farmersdelight:cherry_cutting_board", "expect": "0: *Cherry Cutting Board *$"}
+do [{"screen": "jei_recipes:farmersdelight:cherry_cutting_board"}, {"wait": 3}, {"jei_tab": "minecraft:crafting", "expect": "minecraft:crafting page"}]
+> setblock 106391 120 5 farmersdelight:cherry_cutting_board[facing=north]
+do {"tooltip_text": "farmersdelight:bamboo_cutting_board", "expect": "0: *Bamboo Cutting Board *$"}
+do [{"screen": "jei_recipes:farmersdelight:bamboo_cutting_board"}, {"wait": 3}, {"jei_tab": "minecraft:crafting", "expect": "minecraft:crafting page"}]
+> setblock 106392 120 5 farmersdelight:bamboo_cutting_board[facing=north]
+do {"tooltip_text": "farmersdelight:driftwood_cutting_board", "expect": "0: *Driftwood Cutting Board *$"}
+do [{"screen": "jei_recipes:farmersdelight:driftwood_cutting_board"}, {"wait": 3}, {"jei_tab": "minecraft:crafting", "expect": "minecraft:crafting page"}]
+> setblock 106393 120 5 farmersdelight:driftwood_cutting_board[facing=north]
+do {"tooltip_text": "farmersdelight:dreamwood_cutting_board", "expect": "0: *Dreamwood Cutting Board *$"}
+do [{"screen": "jei_recipes:farmersdelight:dreamwood_cutting_board"}, {"wait": 3}, {"jei_tab": "minecraft:crafting", "expect": "minecraft:crafting page"}]
+> setblock 106394 120 5 farmersdelight:dreamwood_cutting_board[facing=north]
+do {"tooltip_text": "farmersdelight:treated_wood_cutting_board", "expect": "0: *Treated Wood Cutting Board *$"}
+do [{"screen": "jei_recipes:farmersdelight:treated_wood_cutting_board"}, {"wait": 3}, {"jei_tab": "minecraft:crafting", "expect": "minecraft:crafting page"}]
+> setblock 106395 120 5 farmersdelight:treated_wood_cutting_board[facing=north]
+do [{"screen": "close"}, {"wait": 3}]
+do [{"screen": "inventory"}, {"wait": 5}, {"jei_search": "cutting board", "expect": "n ([2-9]\\d|1\\d\\d) "}, {"jei_search": ""}, {"screen": "close"}, {"wait": 3}]
+do [{"look": {"from": "106391.5 122.6 2.0", "at": "106391.5 120.0 5.5"}}, {"wait": 30}]
+shot nine_boards hide=hud,hand
+look nine_boards: nine boards in different woods, no purple and black, each the color of its planks (left Treated Wood, right Ancient)
+do [{"screen": "close"}, {"wait": 3}]
+> gamemode creative @s
+> effect clear @s
+> clear @s
+> fill 106384 119 0 106399 127 15 minecraft:air
+> kill @e[type=!minecraft:player,x=106384,y=100,z=0,dx=16,dy=40,dz=16]
+> forceload remove 106384 0 106399 15
+> gamerule randomTickSpeed 3
+do {"macro": "clean_shot_end"}
+reject (\[zui\] error|Unknown (item|block|block type|entity|or incomplete command)|Incorrect argument for command|That position is not loaded|No player was found)
+
+## BR-114 | Painted Asphalt: its name, its own speed tooltip gone from Asphalt Concrete, the same walking speed on both
+@group client
+@client true
+@family client/input/gameplay
+@feature blockrunner
+@commands names and tooltip; the speed modifier and the distance of 40 ticks forward on stone, Asphalt Concrete and Black Painted Asphalt, as a real client walks
+@pass Black Painted Asphalt; no "walking speed" line; the modifier is 0.05 on both; the two distances within 5 % of each other and more than 20 % above stone
+@fails block_properties.js friction reset (painted much faster), surface_tags.js asphalt tier
+@from gameplay/blockrunner #5
+@code kubejs/data/creativeatmosphere/kubejs/tags/surface_tags.js
+do [{"screen": "close"}, {"wait": 3}]
+do {"macro": "clean_shot"}
+do {"wait": "jei"}
+> gamerule randomTickSpeed 0
+> time set noon
+> gamemode creative @s
+> effect clear @s
+> clear @s
+> forceload add 106432 0 106447 31
+do {"wait": 20}
+> fill 106432 120 0 106447 127 31 minecraft:air
+> fill 106432 119 0 106447 119 31 minecraft:smooth_stone
+> tp @s 106440.5 120 1.5 0 0
+do {"wait": "chunks"}
+> gamemode survival @s
+do [{"fly": false}, {"slot": 0}, {"wait": 10}]
+do {"tooltip_text": "create_dd:black_asphalt_block", "expect": "0: *Black Painted Asphalt *$"}
+do {"tooltip_text": "immersivepetroleum:asphalt", "expect": "0: *Asphalt Concrete", "reject": "(?i)walking speed"}
+> fill 106438 119 0 106440 119 31 immersivepetroleum:asphalt
+> fill 106443 119 0 106445 119 31 create_dd:black_asphalt_block
+do [{"look": {"from": "106434.5 121.62 1.5", "yaw": 0, "pitch": 0}}, {"wait": 30}]
+> say BR114 stone
+do [{"look": {"from": "106439.5 121.62 1.5", "yaw": 0, "pitch": 0}}, {"wait": 30}]
+> say BR114 concrete
+> attribute @s minecraft:generic.movement_speed modifier value get 23237052-61ad-11eb-ae93-0242ac130002
+do [{"walk": 40, "keys": "forward"}, {"player_pos": true}]
+do [{"look": {"from": "106444.5 121.62 1.5", "yaw": 0, "pitch": 0}}, {"wait": 30}]
+> say BR114 painted
+> attribute @s minecraft:generic.movement_speed modifier value get 23237052-61ad-11eb-ae93-0242ac130002
+do [{"walk": 40, "keys": "forward"}, {"player_pos": true}]
+shell for s in concrete painted; do sed -n "/BR114 $s/,/READ player_pos/p" logs/latest.log | grep -qE 'Value of modifier .* is 0\.05' || { echo "no 0.05 on $s"; exit 1; }; done; echo both 0.05
+shell python3 -I -c "import re; T=open('logs/latest.log',errors='replace').read(); V={k:float(z)-1.5 for k,z in re.findall(r'BR114 (\w+)\n(?:(?!BR114 ).*\n)*?.*READ player_pos \S+ \S+ (\S+) ',T)}; print(V); a,b,s=V['concrete'],V['painted'],V['stone']; raise SystemExit(0 if s>5 and max(a,b)<1.05*min(a,b) and min(a,b)>1.2*s else 1)"
+do [{"screen": "close"}, {"wait": 3}]
+> gamemode creative @s
+> effect clear @s
+> clear @s
+> fill 106432 119 0 106447 127 31 minecraft:air
+> kill @e[type=!minecraft:player,x=106432,y=100,z=0,dx=16,dy=40,dz=32]
+> forceload remove 106432 0 106447 31
+> gamerule randomTickSpeed 3
+do {"macro": "clean_shot_end"}
+reject (\[zui\] error|Unknown (item|block|block type|entity|or incomplete command)|Incorrect argument for command|That position is not loaded|No player was found)
+
+## CQ-CMP-88 | End death on a real client: a stack on the cursor and one in the grid are kept, the line "Ancient dragon magic preserved your form after death" shows once
+@group client
+@client true
+@commands in the End, survival, armor, a belt, 5 levels, the inventory open with 7 diamonds on the cursor and 3 logs in the grid; `/kill`, respawn, the hotbar line read eight times, then 5 s later; then the inventory
+@pass text: 7 diamonds, 3 logs, the helmet, the belt and 5 levels are back, no corpse and no item left in the End; the line stands above the hotbar after the respawn and is gone 5 s later. LOOK: the cursor, the line if the shot still has it
+@fails no line: a jar older than step 6 part 3c, or EndDeath.tellLater and tellNow (the player is remembered by UUID, as the respawn changes the id an entity hashes by). Things missing: the server rows SQ-CMP-81 and -82 tell more
+@from misc-gameplay #5; step6_3b_results.md tests End death keeps, End death, held stack
+@code development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/death
+do [{"screen": "close"}, {"wait": 3}]
+do {"macro": "clean_shot"}
+> gamerule doMobSpawning false
+> gamerule keepInventory false
+> gamerule doImmediateRespawn false
+> gamemode creative @s
+> effect clear @s
+> clear @s
+> curios clear @s
+> execute in minecraft:the_end run forceload add 400 400 415 415
+do {"wait": 100}
+> execute in minecraft:the_end run fill 400 70 400 415 70 415 minecraft:end_stone
+> kill @e[type=corpse:corpse]
+> kill @e[type=minecraft:item]
+> execute in minecraft:the_end run tp @s 408.5 71 408.5 0 0
+do {"wait": "chunks"}
+> experience set @s 5 levels
+> item replace entity @s armor.head with minecraft:iron_helmet
+> curios replace belt 0 @s with botania:travel_belt
+> item replace entity @s hotbar.0 with minecraft:diamond 7
+> item replace entity @s hotbar.1 with minecraft:oak_log 3
+> gamemode survival @s
+do {"macro": "clean_shot_end"}
+do [{"press": "e"}, {"wait": 10}, {"slot_item": 36, "expect": "minecraft:diamond x7"}, {"slot_item": 37, "expect": "minecraft:oak_log x3"}]
+do [{"click_slot": 37}, {"wait": 3}, {"click_slot": 1}, {"wait": 3}, {"click_slot": 36}, {"wait": 3}, {"slot_item": 1, "expect": "minecraft:oak_log x3"}, {"slot_item": 36, "expect": "empty"}]
+shot held_before
+> kill @s
+do {"wait": "screen:DeathScreen"}
+> zui overlay before
+expect \[zui\] overlay before time=\d+ text=(?!Ancient)
+do {"respawn": true}
+repeat 8
+> zui overlay line
+do {"wait": 8}
+end
+shot line
+do {"wait": 100}
+> zui overlay gone
+expect \[zui\] overlay line time=[1-9]\d* text=Ancient dragon magic preserved your form after death
+expect \[zui\] overlay gone time=\d+ text=(?!Ancient)
+shot line_gone
+> data get entity @s Inventory
+expect has the following entity data: \[(?=.*id: "minecraft:diamond", Count: 7b)(?=.*id: "minecraft:oak_log", Count: 3b)(?=.*id: "minecraft:iron_helmet")
+> data get entity @s XpLevel
+expect has the following entity data: 5(\s|$)
+do {"cmd": "execute unless entity @e[type=corpse:corpse]"}
+do {"cmd": "execute unless entity @e[type=minecraft:item]"}
+> gamemode survival @s
+do [{"press": "g"}, {"wait": "screen:CuriosScreen"}, {"wait": 10}, {"slot_item": 58, "expect": "travel_belt"}, {"screen": "close"}]
+look held_before: diamonds on the cursor, logs in the grid. line: the text above the hotbar, or already gone (the count is the check); line_gone: no line
+> gamemode creative @s
+> clear @s
+> curios clear @s
+> experience set @s 0 levels
+> execute in minecraft:the_end run forceload remove 400 400 415 415
+reject (Unknown (item|block|block type|entity|or incomplete command)|Incorrect argument for command|That position is not loaded|No player was found)
+
+## CQ-CMP-91 | Claimed chunks on Xaero's World Map: team color with an edge and tooltip, changes at once; the right-click menu offers Claim and Unclaim
+@group client
+@client true
+@family client/screens/gameplay
+@commands 9 chunks claimed with FTB Chunks' command, the world map open, the mouse on the chunk; the middle one unclaimed while the map is open; right-click on the free and on a claimed chunk; the map of the Nether from the Overworld is by hand
+@pass text: the map layer says claimed with a team name in the middle and at a corner, not 3 chunks on; after the unclaim the middle is free at once with the map open, the corner not; LOOK: tint, edge, both menus
+@fails nothing drawn: XaeroHighlighterRegistryMixin, FtbChunksClaimsMixin, `[claims] onXaerosMap` (the map must be reopened after a change); no redraw: FtbClaims.received; no menu line: XaeroClaimOptionsMixin
+@from largecontent/mod-additions #42; step6_3b_results.md test Claims on the map; B32
+@code development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/claims development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/mixin/XaeroClaimOptionsMixin.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/mixin/XaeroHighlighterRegistryMixin.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/mixin/FtbChunksClaimsMixin.java
+do [{"screen": "close"}, {"wait": 3}]
+do {"macro": "clean_shot"}
+> gamerule doMobSpawning false
+> season set MID_SPRING
+> time set noon
+> weather clear
+> gamemode creative @s
+> effect clear @s
+> clear @s
+> forceload add 100768 0 100783 15
+do {"wait": 20}
+> kill @e[type=!player,x=100768,y=100,z=0,dx=16,dy=40,dz=16]
+> fill 100768 120 0 100783 127 15 minecraft:air
+> fill 100768 119 0 100783 119 15 minecraft:grass_block
+> tp @s 100776.5 120 1.5 0 0
+do {"wait": "chunks"}
+> fill 100736 119 -32 100815 119 47 minecraft:grass_block
+do {"wait": 40}
+> ftbchunks unclaim_all
+> ftbchunks claim 16
+do {"press": "gui.xaero_open_map"}
+do [{"wait": 60}, {"screen_info": true}]
+do [{"hover": {"anchor": "center"}}, {"wait": 10}]
+shot claimed
+> zui claims mid 6298 0
+> zui claims edge 6299 1
+> zui claims out 6301 0
+expect \[zui\] claims mid true tip=(?!-)\S.*
+expect \[zui\] claims edge true tip=(?!-)\S.*
+expect \[zui\] claims out false
+do [{"click": {"x": 480, "y": 270}, "button": 1}, {"wait": 10}, {"widgets": true}]
+shot menu_claimed
+do [{"press": "escape"}, {"wait": 10}, {"assert_screen": "none"}]
+do {"press": "gui.xaero_open_map"}
+do {"wait": 30}
+do {"cmd": "ftbchunks unclaim"}
+do {"wait": 20}
+shot hole
+> zui claims hole 6298 0
+> zui claims rest 6299 1
+expect \[zui\] claims hole false
+expect \[zui\] claims rest true
+do [{"click": {"x": 480, "y": 270}, "button": 1}, {"wait": 10}]
+shot menu_free
+do {"screen": "close"}
+look claimed: about 3 x 3 chunks tinted, an edge around all, the team name; menu_claimed: Unclaim Chunks (1); hole: the middle chunk free at once; menu_free: Claim Chunks (1)
+> ftbchunks unclaim_all
+> clear @s
+> gamemode creative @s
+> kill @e[type=!player,x=100768,y=100,z=0,dx=16,dy=40,dz=16]
+> forceload remove 100768 0 100783 15
+do [{"screen": "close"}, {"macro": "clean_shot_end"}]
+reject (\[zui\] error|Unknown (item|block|block type|entity|or incomplete command)|Incorrect argument for command|That position is not loaded|No player was found)
+
+## PB-25 | Potion buckets: the liquid in the color of its potion, in the list and in the hand
+@group client
+@client true
+@family client/world/effects
+@feature potion_buckets
+@commands names of the three buckets; the normal bucket in the hand with three potions in turn, all three in the hotbar
+@pass three names; LOOK: layers
+@fails the two layers of the item models in Creative Brewing; the pixels themselves are checked without a game by PB-26 (s_ui.qb)
+@from texture-tooling #15
+@code development/creativeBrewing/src/main/resources/assets/creativebrewing
+do [{"screen": "close"}, {"wait": 3}]
+do {"macro": "clean_shot"}
+do {"wait": "jei"}
+> gamerule randomTickSpeed 0
+> time set noon
+> gamemode creative @s
+> effect clear @s
+> clear @s
+> forceload add 106480 0 106495 15
+do {"wait": 20}
+> fill 106480 120 0 106495 127 15 minecraft:air
+> fill 106480 119 0 106495 119 15 minecraft:smooth_stone
+> tp @s 106488.5 120 1.5 0 0
+do {"wait": "chunks"}
+> gamemode survival @s
+do [{"fly": false}, {"slot": 0}, {"wait": 10}]
+do {"tooltip_text": "creativebrewing:potion_bucket", "expect": "0: *Potion Bucket *$"}
+do {"tooltip_text": "creativebrewing:splash_potion_bucket", "expect": "0: *Splash Potion Bucket *$"}
+do {"tooltip_text": "creativebrewing:lingering_potion_bucket", "expect": "0: *Lingering Potion Bucket *$"}
+> item replace entity @s hotbar.0 with creativebrewing:potion_bucket{Potion:"minecraft:healing"}
+> item replace entity @s hotbar.1 with creativebrewing:splash_potion_bucket{Potion:"minecraft:swiftness"}
+> item replace entity @s hotbar.2 with creativebrewing:lingering_potion_bucket{Potion:"minecraft:poison"}
+> item replace entity @s hotbar.3 with creativebrewing:potion_bucket{Potion:"minecraft:night_vision"}
+do [{"slot": 0}, {"wait": 20}, {"held": true, "expect": "main creativebrewing:potion_bucket"}]
+shot in_hand hide=hud
+do [{"screen": "inventory"}, {"wait": 10}]
+shot hotbar
+look in_hand, hotbar: an iron bucket with a liquid whose color differs per potion, with light and dark spots, inside the rim; splash and lingering told apart from the plain one; nothing purple and black
+do [{"screen": "close"}, {"wait": 3}]
+> gamemode creative @s
+> effect clear @s
+> clear @s
+> fill 106480 119 0 106495 127 15 minecraft:air
+> kill @e[type=!minecraft:player,x=106480,y=100,z=0,dx=16,dy=40,dz=16]
+> forceload remove 106480 0 106495 15
+> gamerule randomTickSpeed 3
+do {"macro": "clean_shot_end"}
+reject (\[zui\] error|Unknown (item|block|block type|entity|or incomplete command)|Incorrect argument for command|That position is not loaded|No player was found)
+
+## CQ-FO-63 | Whale Oil Lamp: unlit when placed, lit by flint and steel or a fire charge, stands and hangs, water puts it out
+@group client
+@client true
+@family client/world/food
+@feature creative_delight
+@commands a lamp placed by hand and one hung under a stone; flint and steel on one, a fire charge on the other; water on the lit one; flint and steel again under water
+@pass text: placed unlit; lit after each tool, the flint and steel loses 1 durability, the fire charge is used; water unlights it and it stays unlit; LOOK: body and flame
+@fails WhaleOilLampBlock (LIT, use, updateShape), models whale_oil_lamp(_hanging)(_off)
+@odds the light level (15) is not read, only the lit state it hangs on
+@from dairy-fats-and-batter #10
+@code development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/fats/WhaleOilLampBlock.java
+do [{"screen": "close"}, {"wait": 3}]
+do {"macro": "clean_shot"}
+do {"wait": "jei"}
+> gamerule randomTickSpeed 0
+> time set noon
+> gamemode creative @s
+> effect clear @s
+> clear @s
+> forceload add 106528 0 106543 15
+do {"wait": 20}
+> fill 106528 120 0 106543 127 15 minecraft:air
+> fill 106528 119 0 106543 119 15 minecraft:smooth_stone
+> tp @s 106536.5 120 1.5 0 0
+do {"wait": "chunks"}
+> gamemode survival @s
+do [{"fly": false}, {"slot": 0}, {"wait": 10}]
+> item replace entity @s weapon.mainhand with creativedelight:whale_oil_lamp
+do [{"look": {"from": "106533.5 121.65 3.2", "at": "106533.5 120.0 5.5"}}, {"wait": 10}, {"use": "block"}, {"wait": 15}, {"look": {"from": "106533.5 121.65 3.2", "at": "106533.5 120.2 5.5"}}, {"wait": 5}, {"target": true, "expect": "block creativedelight:whale_oil_lamp"}]
+> cdevtest state 106533 120 5
+waitlog verb=state .*whale_oil_lamp\[(?=[^\]]*hanging=false)(?=[^\]]*lit=false) 10
+> setblock 106538 122 5 minecraft:stone
+> setblock 106538 121 5 creativedelight:whale_oil_lamp[hanging=true]
+do {"wait": 10}
+shot both_unlit hide=hud,hand
+> item replace entity @s weapon.mainhand with minecraft:flint_and_steel
+do [{"look": {"from": "106533.5 121.65 3.2", "at": "106533.5 120.2 5.5"}}, {"wait": 10}, {"use": "block"}, {"wait": 15}, {"held": true, "expect": "main minecraft:flint_and_steel x1 nbt \\{Damage:1\\}"}]
+> say FO63 FLINT
+> cdevtest state 106533 120 5
+waitlog verb=state .*whale_oil_lamp\[(?=[^\]]*hanging=false)(?=[^\]]*lit=true) 10
+> item replace entity @s weapon.mainhand with minecraft:fire_charge 2
+do [{"look": {"from": "106538.5 121.65 3.0", "at": "106538.5 121.3 5.5"}}, {"wait": 10}, {"target": true, "expect": "block creativedelight:whale_oil_lamp"}, {"use": "block"}, {"wait": 15}, {"held": true, "expect": "main minecraft:fire_charge x1\\b"}]
+> cdevtest state 106538 121 5
+waitlog verb=state .*whale_oil_lamp\[(?=[^\]]*hanging=true)(?=[^\]]*lit=true) 10
+> time set midnight
+> item replace entity @s weapon.mainhand with minecraft:air
+do [{"wait": 20}, {"look": {"from": "106536.0 121.65 2.0", "at": "106536.0 120.9 5.5"}}, {"wait": 20}]
+shot both_lit hide=hud,hand
+> time set noon
+> item replace entity @s weapon.mainhand with minecraft:water_bucket
+do [{"look": {"from": "106533.5 121.65 3.2", "at": "106533.5 120.2 5.5"}}, {"wait": 10}, {"use": "item"}, {"wait": 20}]
+> cdevtest state 106533 120 5
+waitlog verb=state .*whale_oil_lamp\[(?=[^\]]*lit=false)(?=[^\]]*waterlogged=true) 10
+> item replace entity @s weapon.mainhand with minecraft:flint_and_steel
+do [{"wait": 10}, {"use": "block"}, {"wait": 15}]
+> say FO63 WET
+> cdevtest state 106533 120 5
+sleep 1
+shell sed -n '/FO63 WET/,$p' logs/latest.log | grep -E 'whale_oil_lamp\[' | grep -q 'lit=false'
+look both_unlit: stone lamp body, the metal as light as the lighter iron of the sources row, no flame; both_lit: a yellow (sunny quartz) flame in both, the hanging one on its chain under the stone
+do [{"screen": "close"}, {"wait": 3}]
+> gamemode creative @s
+> effect clear @s
+> clear @s
+> fill 106528 119 0 106543 127 15 minecraft:air
+> kill @e[type=!minecraft:player,x=106528,y=100,z=0,dx=16,dy=40,dz=16]
+> forceload remove 106528 0 106543 15
+> gamerule randomTickSpeed 3
+do {"macro": "clean_shot_end"}
+reject (\[zui\] error|Unknown (item|block|block type|entity|or incomplete command)|Incorrect argument for command|That position is not loaded|No player was found)
+
+## FF-37 | Popcorn boxes: placed, four flavored servings by hand, the empty box gives a paper
+@group client
+@client true
+@family client/world/food
+@feature seasonings
+@commands a Cheese and a Garlic Popcorn Box from the hand; each used with an empty hand five times; the serving's tooltip
+@pass four popcorn with the flavor of the box, then a paper and no block; LOOK: the box at 4, 2 and 0 servings
+@fails PopcornBoxBlock (getServingItem, takeServing), blockstates of the boxes
+@from food/seasoning #3; was CQ-FF-06 in the queue of r1201d, an id user_checks.md uses for the drink tooltip
+@code development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/food/popcorn/PopcornBoxBlock.java
+do [{"screen": "close"}, {"wait": 3}]
+do {"macro": "clean_shot"}
+do {"wait": "jei"}
+> gamerule randomTickSpeed 0
+> time set noon
+> gamemode creative @s
+> effect clear @s
+> clear @s
+> forceload add 106576 0 106591 15
+do {"wait": 20}
+> fill 106576 120 0 106591 127 15 minecraft:air
+> fill 106576 119 0 106591 119 15 minecraft:smooth_stone
+> tp @s 106584.5 120 1.5 0 0
+do {"wait": "chunks"}
+> gamemode survival @s
+do [{"fly": false}, {"slot": 0}, {"wait": 10}]
+> clear @s
+> item replace entity @s weapon.mainhand with creativedelight:cheese_popcorn_box
+do [{"look": {"from": "106581.5 121.65 3.2", "at": "106581.5 120.0 5.5"}}, {"wait": 10}, {"use": "block"}, {"wait": 15}, {"look": {"from": "106581.5 121.65 3.2", "at": "106581.5 120.2 5.5"}}, {"wait": 5}, {"target": true, "expect": "block creativedelight:cheese_popcorn_box"}, {"slot": 8}, {"wait": 5}]
+shot cheese_full
+do [{"use": "block"}, {"wait": 8}, {"use": "block"}, {"wait": 8}]
+shot cheese_half
+do [{"use": "block"}, {"wait": 8}, {"use": "block"}, {"wait": 8}, {"target": true, "expect": "block creativedelight:cheese_popcorn_box"}]
+shot cheese_empty
+> say FF37 cheese
+> data get entity @s Inventory
+waitlog entity data: .*Count: 4b.*corn_delight:popcorn.*creativedelight:cheese|entity data: .*corn_delight:popcorn.*Count: 4b.*creativedelight:cheese|entity data: .*creativedelight:cheese.*corn_delight:popcorn.*Count: 4b 10
+do {"tooltip_text": "corn_delight:popcorn", "nbt": "{Flavors:[\"creativedelight:cheese\"]}", "expect": "Cheese"}
+do [{"use": "block"}, {"wait": 10}, {"target": true, "reject": "popcorn_box"}]
+> data get entity @s Inventory
+waitlog entity data: .*minecraft:paper 10
+> clear @s
+> item replace entity @s weapon.mainhand with creativedelight:garlic_popcorn_box
+do [{"look": {"from": "106586.5 121.65 3.2", "at": "106586.5 120.0 5.5"}}, {"wait": 10}, {"use": "block"}, {"wait": 15}, {"look": {"from": "106586.5 121.65 3.2", "at": "106586.5 120.2 5.5"}}, {"wait": 5}, {"target": true, "expect": "block creativedelight:garlic_popcorn_box"}, {"slot": 8}, {"wait": 5}]
+shot garlic_full
+do [{"use": "block"}, {"wait": 8}, {"use": "block"}, {"wait": 8}]
+shot garlic_half
+do [{"use": "block"}, {"wait": 8}, {"use": "block"}, {"wait": 8}, {"target": true, "expect": "block creativedelight:garlic_popcorn_box"}]
+shot garlic_empty
+> say FF37 garlic
+> data get entity @s Inventory
+waitlog entity data: .*Count: 4b.*corn_delight:popcorn.*creativedelight:garlic|entity data: .*corn_delight:popcorn.*Count: 4b.*creativedelight:garlic|entity data: .*creativedelight:garlic.*corn_delight:popcorn.*Count: 4b 10
+do {"tooltip_text": "corn_delight:popcorn", "nbt": "{Flavors:[\"creativedelight:garlic\"]}", "expect": "Garlic"}
+do [{"use": "block"}, {"wait": 10}, {"target": true, "reject": "popcorn_box"}]
+> data get entity @s Inventory
+waitlog entity data: .*minecraft:paper 10
+look *_full, *_half, *_empty: Corn Delight's box standing on the floor, less popcorn each time, an empty box last
+do [{"screen": "close"}, {"wait": 3}]
+> gamemode creative @s
+> effect clear @s
+> clear @s
+> fill 106576 119 0 106591 127 15 minecraft:air
+> kill @e[type=!minecraft:player,x=106576,y=100,z=0,dx=16,dy=40,dz=16]
+> forceload remove 106576 0 106591 15
+> gamerule randomTickSpeed 3
+do {"macro": "clean_shot_end"}
+reject (\[zui\] error|Unknown (item|block|block type|entity|or incomplete command)|Incorrect argument for command|That position is not loaded|No player was found)
+
+## CQ-MND-01 | Miner's Delight: names, the cure of the Nutritional Bar, effects, the redrawn art
+@group client
+@client true
+@family client/world/food
+@feature miners_delight
+@commands names of six items; Nutritional Bar, Bat Cookie and Golden Nutritional Bar eaten, the first two while poisoned; the items in frames
+@pass text: names; the bar takes the poison away and gives Comfort, the cookie does not, the golden bar gives Regeneration and Speed; LOOK: the art
+@fails the curing bar of the members jar, foods.json values; missing art: the textures of Miner's Delight 1.1.2
+@from largecontent/mod-additions #7; also replaces SQ-MDP-02 (SQ-MDP-17 passed in r1217)
+@code development/creativeDelight/src/main
+do [{"screen": "close"}, {"wait": 3}]
+do {"macro": "clean_shot"}
+do {"wait": "jei"}
+> gamerule randomTickSpeed 0
+> time set noon
+> gamemode creative @s
+> effect clear @s
+> clear @s
+> forceload add 106624 0 106639 15
+do {"wait": 20}
+> fill 106624 120 0 106639 127 15 minecraft:air
+> fill 106624 119 0 106639 119 15 minecraft:smooth_stone
+> tp @s 106632.5 120 1.5 0 0
+do {"wait": "chunks"}
+> gamemode survival @s
+do [{"fly": false}, {"slot": 0}, {"wait": 10}]
+do {"tooltip_text": "miners_delight:baked_cave_carrot", "expect": "0: *Baked Cave Carrot *$"}
+do {"tooltip_text": "miners_delight:cave_carrot", "expect": "0: *Cave Carrot *$"}
+do {"tooltip_text": "miners_delight:weird_caviar", "expect": "0: *Weird Caviar *$"}
+do {"tooltip_text": "miners_delight:bowl_of_stuffed_squid", "expect": "0: *Bowl of Stuffed Squid *$"}
+do {"tooltip_text": "miners_delight:sticky_basket", "expect": "0: *Sticky Basket *$"}
+do {"tooltip_text": "miners_delight:gossypium", "expect": "0: *Gossypium *$"}
+> effect give @s minecraft:poison 120 0
+do [{"wait": 5}, {"effects": true, "expect": "minecraft:poison"}]
+> effect give @s minecraft:hunger 60 255
+> item replace entity @s weapon.mainhand with miners_delight:bat_cookie 2
+do [{"wait": 15}, {"held": true, "expect": "main miners_delight:bat_cookie"}, {"eat": true}, {"wait": 5}]
+do {"effects": true, "expect": "minecraft:poison"}
+> effect give @s minecraft:hunger 60 255
+> item replace entity @s weapon.mainhand with miners_delight:nutritional_bar 2
+do [{"wait": 15}, {"held": true, "expect": "main miners_delight:nutritional_bar"}, {"eat": true}, {"wait": 5}]
+do {"effects": true, "expect": "farmersdelight:comfort", "reject": "minecraft:poison"}
+> effect clear @s
+> effect give @s minecraft:hunger 60 255
+> item replace entity @s weapon.mainhand with miners_delight:golden_nutritional_bar 2
+do [{"wait": 15}, {"held": true, "expect": "main miners_delight:golden_nutritional_bar"}, {"eat": true}, {"wait": 5}]
+do {"effects": true, "expect": "minecraft:regeneration amp 1"}
+do {"effects": true, "expect": "minecraft:speed amp 1"}
+> clear @s
+> effect clear @s
+> fill 106627 120 7 106637 123 7 minecraft:smooth_stone
+> summon minecraft:item_frame 106629 121 6 {Facing:2b,Invisible:1b,Item:{id:"miners_delight:baked_cave_carrot",Count:1b}}
+> summon minecraft:item_frame 106630 121 6 {Facing:2b,Invisible:1b,Item:{id:"miners_delight:cave_carrot",Count:1b}}
+> summon minecraft:item_frame 106631 121 6 {Facing:2b,Invisible:1b,Item:{id:"miners_delight:weird_caviar",Count:1b}}
+> summon minecraft:item_frame 106632 121 6 {Facing:2b,Invisible:1b,Item:{id:"miners_delight:bowl_of_stuffed_squid",Count:1b}}
+> summon minecraft:item_frame 106633 121 6 {Facing:2b,Invisible:1b,Item:{id:"miners_delight:sticky_basket",Count:1b}}
+> summon minecraft:item_frame 106634 121 6 {Facing:2b,Invisible:1b,Item:{id:"miners_delight:gossypium",Count:1b}}
+do [{"look": {"from": "106632.0 121.65 3.4", "at": "106632.0 121.5 7.0"}}, {"wait": 30}]
+shot six_items hide=hud,hand
+look six_items, from the right: Baked Cave Carrot, Cave Carrot, Weird Caviar, Bowl of Stuffed Squid, Sticky Basket, Gossypium, each its own picture
+do [{"screen": "close"}, {"wait": 3}]
+> gamemode creative @s
+> effect clear @s
+> clear @s
+> fill 106624 119 0 106639 127 15 minecraft:air
+> kill @e[type=!minecraft:player,x=106624,y=100,z=0,dx=16,dy=40,dz=16]
+> forceload remove 106624 0 106639 15
+> gamerule randomTickSpeed 3
+do {"macro": "clean_shot_end"}
+reject (\[zui\] error|Unknown (item|block|block type|entity|or incomplete command)|Incorrect argument for command|That position is not loaded|No player was found)
+
+## HTD-51 | Hostile Delight tooltips: the effects of the food, none of the mod's own lines
+@group client
+@client true
+@family client/tooltips/food
+@feature hostile_delight
+@commands tooltip text of six foods
+@pass each food with a food effect shows it (Blazing Sauce: Fire Immunity, as the pack names that effect, Blazing Cookie: Strength III, Spiked Tartare: Water Breathing, Glowing Apple: Haste IV); Ender Cream: Gives 55 experience
+@fails no line for food effects outside Farmer's Delight's own item classes
+@from largecontent/mod-additions #43, HTD-21; FAIL in r1230, fixed since by the food effect lines of Creative Delight (HTD-52 and -53 passed in r1231)
+@code kubejs/assets/creativedelight/kubejs/hostiledelight/tooltips.js
+do [{"screen": "close"}, {"wait": 3}]
+do {"wait": "jei"}
+do {"tooltip_text": "hostiledelight:magicalbutter", "expect": "Gives 55 experience"}
+do {"tooltip_text": "hostiledelight:ardentsauce"}
+do {"tooltip_text": "hostiledelight:blazecookie"}
+do {"tooltip_text": "hostiledelight:guardiantartar"}
+do {"tooltip_text": "hostiledelight:glowapple"}
+expect tooltip_text hostiledelight:ardentsauce \d+: .*Fire Immunity
+expect tooltip_text hostiledelight:blazecookie \d+: .*Strength III
+expect tooltip_text hostiledelight:guardiantartar \d+: .*Water Breathing
+expect tooltip_text hostiledelight:glowapple \d+: .*Haste IV
+do [{"screen": "close"}, {"wait": 3}]
+reject (Unknown (item|block|block type|entity|or incomplete command)|Incorrect argument for command|That position is not loaded|No player was found)
+
+## CQ-FGD-PLAY | Fungi Delight by hand: two dishes, shears and a bowl on its cows, truffle dirt with and without Silk Touch
+@group client
+@client true
+@family client/world/food
+@feature fungi_delight
+@commands Creamy Morel Soup and Inky Caps Salad eaten; an Inky Cap Cow sheared; a bowl used on a Morel Cow; truffle dirt dug twice with a shovel
+@pass Comfort; Luck and Comfort; a plain cow and five inky caps; a mushroom stew; truffles without Silk Touch, the block with it
+@fails the fungidelight member (cow interactions, loot table truffle_dirt), foods.json
+@from ports/fungiport #2; FGD-07, FGD-13, FGD-14, FGD-21
+@code development/creativeDelight/members/fungi/src/main
+do [{"screen": "close"}, {"wait": 3}]
+do {"macro": "clean_shot"}
+do {"wait": "jei"}
+> gamerule randomTickSpeed 0
+> time set noon
+> gamemode creative @s
+> effect clear @s
+> clear @s
+> forceload add 106672 0 106687 15
+do {"wait": 20}
+> fill 106672 120 0 106687 127 15 minecraft:air
+> fill 106672 119 0 106687 119 15 minecraft:smooth_stone
+> tp @s 106680.5 120 1.5 0 0
+do {"wait": "chunks"}
+> gamemode survival @s
+do [{"fly": false}, {"slot": 0}, {"wait": 10}]
+> effect give @s minecraft:hunger 60 255
+> item replace entity @s weapon.mainhand with fungidelight:creamy_morel_soup
+do [{"wait": 15}, {"held": true, "expect": "main fungidelight:creamy_morel_soup"}, {"eat": true}, {"wait": 5}]
+do {"effects": true, "expect": "farmersdelight:comfort"}
+> effect clear @s
+> effect give @s minecraft:hunger 60 255
+> item replace entity @s weapon.mainhand with fungidelight:inky_caps_salad
+do [{"wait": 15}, {"held": true, "expect": "main fungidelight:inky_caps_salad"}, {"eat": true}, {"wait": 5}]
+do {"effects": true, "expect": "minecraft:luck"}
+do {"effects": true, "expect": "farmersdelight:comfort"}
+> effect clear @s
+> clear @s
+> summon fungidelight:inky_cap_cow 106677.5 120 5.5 {NoAI:1b,Tags:["fgdi"]}
+> summon fungidelight:morel_cow 106682.5 120 5.5 {NoAI:1b,Tags:["fgdm"]}
+> item replace entity @s weapon.mainhand with minecraft:shears
+do [{"wait": 20}, {"look": {"from": "106677.5 121.65 3.0", "at": "106677.5 120.8 5.5"}}, {"wait": 10}, {"target": true, "expect": "entity fungidelight:inky_cap_cow"}]
+shot cows
+do [{"use": "entity"}, {"wait": 20}]
+> execute if entity @e[type=minecraft:cow,x=106677.5,y=120,z=5.5,distance=..3] unless entity @e[type=fungidelight:inky_cap_cow,x=106677.5,y=120,z=5.5,distance=..3] run say FGD SHEARED
+expect \] FGD SHEARED
+> tp @e[type=minecraft:item,distance=..12] @s
+do {"wait": 50}
+> clear @s fungidelight:inky_cap_mushroom 0
+expect Found 5 matching item
+> item replace entity @s weapon.mainhand with minecraft:bowl
+do [{"look": {"from": "106682.5 121.65 3.0", "at": "106682.5 120.8 5.5"}}, {"wait": 10}, {"target": true, "expect": "entity fungidelight:morel_cow"}, {"use": "entity"}, {"wait": 10}]
+> data get entity @s Inventory
+waitlog entity data: .*stew 10
+> clear @s
+> kill @e[type=!minecraft:player,x=106672,y=118,z=0,dx=16,dy=10,dz=16]
+> setblock 106680 120 5 fungidelight:truffle_dirt
+> item replace entity @s weapon.mainhand with minecraft:diamond_shovel
+do [{"look": {"from": "106680.5 121.65 3.6", "at": "106680.5 120.5 5.5"}}, {"wait": 10}, {"target": true, "expect": "block fungidelight:truffle_dirt"}, {"walk": 30, "keys": "attack", "after": 10}, {"walk": 12, "keys": "forward"}, {"wait": 20}]
+> say FGD DUG plain
+> data get entity @s Inventory
+waitlog entity data: .*fungidelight:truffle" 10
+shell sed -n '/FGD DUG plain/,$p' logs/latest.log | grep 'entity data' | grep -v 'fungidelight:truffle_dirt' | grep -q 'fungidelight:truffle'
+> clear @s
+> setblock 106680 120 5 fungidelight:truffle_dirt
+> item replace entity @s weapon.mainhand with minecraft:diamond_shovel{Enchantments:[{id:"minecraft:silk_touch",lvl:1s}]}
+do [{"look": {"from": "106680.5 121.65 3.6", "at": "106680.5 120.5 5.5"}}, {"wait": 10}, {"target": true, "expect": "block fungidelight:truffle_dirt"}, {"walk": 30, "keys": "attack", "after": 10}, {"walk": 12, "keys": "forward"}, {"wait": 20}]
+> say FGD DUG silk
+> data get entity @s Inventory
+waitlog entity data: .*fungidelight:truffle_dirt" 10
+> clear @s
+look cows: an Inky Cap Cow with its caps on the back, upright
+do [{"screen": "close"}, {"wait": 3}]
+> gamemode creative @s
+> effect clear @s
+> clear @s
+> fill 106672 119 0 106687 127 15 minecraft:air
+> kill @e[type=!minecraft:player,x=106672,y=100,z=0,dx=16,dy=40,dz=16]
+> forceload remove 106672 0 106687 15
+> gamerule randomTickSpeed 3
+do {"macro": "clean_shot_end"}
+reject (\[zui\] error|Unknown (item|block|block type|entity|or incomplete command)|Incorrect argument for command|That position is not loaded|No player was found)
+
+## CQ-RPI-129 | Diet Ladder page: 3, 4, 5 and 8 rewards on one point; the ones on the first and last point stay on the paper
+@group client
+@family client/screens/food
+@feature raspberry_pie
+@client true
+@commands gate open; the Diet Ladder page at diversity 0.5 and at 1.5 (the point at 1 is then the left end and hides its reached unlock); five icons hovered
+@pass text: the test ladder loaded without a warning; each point holds its rewards in one column up to 3, else two wide with the bottom rows full, 8 as six cells with "+3"; LOOK: as the look line says
+@fails LadderCells, DietLogPages.ProgressPage. A wrong rung count: the launch lacks `--file` (batch fault)
+@from raspberry-pie-publish #40; step 5 test lines 1 and 2
+@code development/solRaspberryPie/src/main/java/com/SaintAlfonzo/solraspberrypie/client/LadderCells.java development/solRaspberryPie/src/main/java/com/SaintAlfonzo/solraspberrypie/client/DietLogPages.java
+do [{"screen": "close"}, {"wait": 3}]
+do {"macro": "clean_shot"}
+> gamerule doDaylightCycle false
+> gamerule randomTickSpeed 0
+> gamerule fallDamage false
+> weather clear
+> time set noon
+> gamemode creative @s
+> forceload add 99840 0 99855 15
+do {"wait": 20}
+> fill 99840 120 0 99855 127 15 minecraft:air
+> fill 99840 119 0 99855 119 15 minecraft:smooth_stone
+> tp @s 99848.5 120 4.5 0 20
+do {"wait": "chunks"}
+> gamerule sendCommandFeedback true
+> solrp reset @s
+> solrp carrot reset @s
+> effect clear @s
+> clear @s
+> gamemode survival @s
+do [{"fly": false}, {"slot": 0}, {"wait": 10}]
+> effect give @s minecraft:hunger 60 255
+> item replace entity @s weapon.mainhand with minecraft:apple 2
+do [{"wait": 15}, {"eat": true}]
+> effect give @s minecraft:hunger 60 255
+> item replace entity @s weapon.mainhand with minecraft:bread 2
+do [{"wait": 15}, {"eat": true}]
+> effect give @s minecraft:hunger 60 255
+> item replace entity @s weapon.mainhand with minecraft:carrot 2
+do [{"wait": 15}, {"eat": true}]
+> effect give @s minecraft:hunger 60 255
+> item replace entity @s weapon.mainhand with minecraft:cookie 2
+do [{"wait": 15}, {"eat": true}]
+> effect give @s minecraft:hunger 60 255
+> item replace entity @s weapon.mainhand with minecraft:melon_slice 2
+do [{"wait": 15}, {"eat": true}]
+> effect clear @s
+> clear @s
+shell grep -E 'Diet ladder|naming effects or attributes' logs/latest.log | tail -5; grep -q 'Diet ladder: 37 rungs, 3 slots, 5 pool effects' logs/latest.log && ! grep -qE 'Diet ladder \(|naming effects or attributes that are not registered' logs/latest.log
+> solrp diversity set @s 0.5
+sleep 1
+> item replace entity @s weapon.mainhand with solapplepie:food_book
+do [{"wait": 5}, {"use": "item"}, {"wait": "screen:FoodBookScreen"}, {"wait": 10}, {"scroll": -1}, {"wait": 10}]
+shot ladder_start
+> zui ladder start
+expect \[zui\] ladder start threshold=1 n=5 cols=2 rows_from_below=2/2/1 more=0
+expect \[zui\] ladder start threshold=2 n=3 cols=1 rows_from_below=1/1/1 more=0
+expect \[zui\] ladder start threshold=3 n=5 cols=2 rows_from_below=2/2/1 more=0
+expect \[zui\] ladder start threshold=4 n=1 cols=1 rows_from_below=1 more=0
+expect \[zui\] ladder start threshold=5 n=6 cols=2 rows_from_below=2/2/2 more=3
+do {"screen": "close"}
+> solrp diversity set @s 1.5
+sleep 1
+> item replace entity @s weapon.mainhand with solapplepie:food_book
+do [{"wait": 5}, {"use": "item"}, {"wait": "screen:FoodBookScreen"}, {"wait": 10}, {"scroll": -1}, {"wait": 10}]
+shot ladder_ends
+> zui ladder ends
+expect \[zui\] ladder ends threshold=1 n=4 cols=2 rows_from_below=2/2 more=0
+shot four_first hover=center:-97,-44
+shot four_last hover=center:-83,-57
+shot three_top hover=center:-52,-70
+shot five_last hover=center:-10,-70
+shot eight_more hover=center:89,-70
+do [{"hover": "off"}, {"screen": "close"}, {"wait": 3}]
+> effect clear @s
+> clear @s
+> solrp reset @s
+> solrp carrot reset @s
+> gamemode creative @s
+> gamerule sendCommandFeedback false
+> gamerule fallDamage true
+> gamerule randomTickSpeed 3
+> fill 99840 119 0 99855 127 15 minecraft:air
+> forceload remove 99840 0 99855 15
+do {"macro": "clean_shot_end"}
+reject (\[zui\] error|Unknown (item|block|block type|entity|or incomplete command)|Incorrect argument for command|That position is not loaded|No player was found)
+look ladder_start: the points 1 to 5 hold 5, 3, 5, 1 and 8 rewards: 3 in one column; 5 two wide and three high with the bottom rows full; 8 as six cells, the last reads "+3"
+look ladder_ends: point 1 is the left end of the bar with 4 icons two by two (slot, heart, armor, toughness; the reached Night Vision unlock is left out), point 5 the right end; no block leaves the paper, touches the "Highest" line or covers its neighbor
+look hovers: four_first "1:" and the first effect slot; four_last "1:" armor toughness; three_top "2:" Water Breathing; five_last "3:" the last reward of that point; eight_more three lines (reach distance, attack range, toughness). A hover beside its icon: the window or book scale differs, see the plain shots
+
+## CQ-RPI-130 | Drop and change panels: one hearts line, one line per stat, the source of each effect, three columns, "+N"
+@group client
+@family client/screens/food
+@feature raspberry_pie
+@client true
+@commands diversity 30, slots filled with Night Vision, Jump Boost and Water Breathing; Drop of slot 1 read and canceled; Change of slot 1 read and canceled; Drop confirmed
+@pass text: one hearts line and one line per stat with the sum, every effect names its source; both cancels leave diversity 30 and all three effects; the drop leaves 29.99 and takes Night Vision only; LOOK: three columns, "+7", hovers
+@fails SlotActions.losses / planDrop, EffectScreen.drawLosses. The wrong effect in a slot: the picker order is the ladder file's pool order
+@from raspberry-pie-publish #42; raspberry-pie-publish #44; raspberry-pie-publish #45; step 5 test lines 5 and 6
+@code development/solRaspberryPie/src/main/java/com/SaintAlfonzo/solraspberrypie/client/EffectScreen.java development/solRaspberryPie/src/main/java/com/SaintAlfonzo/solraspberrypie/logic/SlotActions.java
+do [{"screen": "close"}, {"wait": 3}]
+do {"macro": "clean_shot"}
+> gamerule doDaylightCycle false
+> gamerule randomTickSpeed 0
+> gamerule fallDamage false
+> weather clear
+> time set noon
+> gamemode creative @s
+> forceload add 99880 0 99895 15
+do {"wait": 20}
+> fill 99880 120 0 99895 127 15 minecraft:air
+> fill 99880 119 0 99895 119 15 minecraft:smooth_stone
+> tp @s 99888.5 120 4.5 0 20
+do {"wait": "chunks"}
+> gamerule sendCommandFeedback true
+> solrp reset @s
+> solrp carrot reset @s
+> effect clear @s
+> clear @s
+> gamemode survival @s
+do [{"fly": false}, {"slot": 0}, {"wait": 10}]
+> effect give @s minecraft:hunger 60 255
+> item replace entity @s weapon.mainhand with minecraft:apple 2
+do [{"wait": 15}, {"eat": true}]
+> effect give @s minecraft:hunger 60 255
+> item replace entity @s weapon.mainhand with minecraft:bread 2
+do [{"wait": 15}, {"eat": true}]
+> effect give @s minecraft:hunger 60 255
+> item replace entity @s weapon.mainhand with minecraft:carrot 2
+do [{"wait": 15}, {"eat": true}]
+> effect give @s minecraft:hunger 60 255
+> item replace entity @s weapon.mainhand with minecraft:cookie 2
+do [{"wait": 15}, {"eat": true}]
+> effect give @s minecraft:hunger 60 255
+> item replace entity @s weapon.mainhand with minecraft:melon_slice 2
+do [{"wait": 15}, {"eat": true}]
+> effect clear @s
+> clear @s
+> solrp diversity set @s 30
+sleep 1
+do [{"press": "key.solraspberrypie.open"}, {"wait": "screen:EffectScreen"}, {"wait": 5}]
+do [{"click_widget": "Choose"}, {"wait": 5}, {"click_widget": {"class": "Button", "n": 0}}, {"wait": 15}]
+do [{"click_widget": "Choose"}, {"wait": 5}, {"click_widget": {"class": "Button", "n": 0}}, {"wait": 15}]
+do [{"click_widget": "Choose"}, {"wait": 5}, {"click_widget": {"class": "Button", "n": 0}}, {"wait": 15}]
+do {"effects": true, "expect": "minecraft:night_vision"}
+do {"effects": true, "expect": "minecraft:jump_boost"}
+do {"effects": true, "expect": "minecraft:water_breathing"}
+do [{"click_widget": {"class": "TipButton", "n": 1}}, {"wait": 15}, {"widgets": true, "expect": "\"Confirm\""}]
+shot drop_panel
+> zui panel drop
+expect \[zui\] panel drop n=16\b
+count \[zui\] panel drop \d+: .*Hearts? == 1
+expect \[zui\] panel drop \d+: 2 Hearts
+count \[zui\] panel drop \d+: .+ \+[0-9.]+ == 10
+expect \[zui\] panel drop \d+: Armor \+2\b
+expect \[zui\] panel drop \d+: Effect Slot 3
+count \[zui\] panel drop \d+: .*\(permanent buff\) == 3
+expect \[zui\] panel drop \d+: Haste.*\(permanent buff\)
+expect \[zui\] panel drop \d+: Strength.*\(permanent buff\)
+expect \[zui\] panel drop \d+: Resistance.*\(permanent buff\)
+expect \[zui\] panel drop \d+: Night Vision.*\(this slot\)
+reject \[zui\] panel drop \d+: .*(Jump Boost|Water Breathing)
+shot drop_cut_line hover=center:-20,25
+shot drop_this_slot hover=center:60,55
+do [{"hover": "off"}, {"click_widget": "Cancel"}, {"wait": 10}]
+> solrp diversity get @s
+do [{"click_widget": {"class": "TipButton", "n": 0}}, {"wait": 10}, {"click_widget": {"class": "Button", "n": 0}}, {"wait": 15}, {"widgets": true, "expect": "\"Confirm\""}]
+shot change_panel
+> zui panel change
+expect \[zui\] panel change 1: .*\[yellow\]
+count \[zui\] panel change \d+: .*Hearts? == 1
+expect \[zui\] panel change \d+: 5 Hearts
+count \[zui\] panel change \d+: .+ \+[0-9.]+ == 10
+expect \[zui\] panel change \d+: Armor \+3\b
+expect \[zui\] panel change \d+: Armor Toughness \+3\b
+count \[zui\] panel change \d+: .*\(permanent buff\) == 4
+expect \[zui\] panel change \d+: Speed.*\(permanent buff\)
+expect \[zui\] panel change \d+: Night Vision.*\(this slot\)
+expect \[zui\] panel change \d+: Jump Boost.*\(slot 2\)
+expect \[zui\] panel change \d+: Water Breathing.*\(slot 3\)
+shot change_rest hover=center:50,77
+do [{"hover": "off"}, {"click_widget": "Cancel"}, {"wait": 10}]
+> solrp diversity get @s
+do {"effects": true, "expect": "minecraft:night_vision"}
+do [{"click_widget": {"class": "TipButton", "n": 1}}, {"wait": 15}, {"click_widget": "Confirm"}, {"wait": 20}]
+> solrp diversity get @s
+do {"effects": true, "reject": "minecraft:night_vision"}
+do {"effects": true, "expect": "minecraft:jump_boost"}
+do {"effects": true, "expect": "minecraft:water_breathing"}
+shot after_drop
+count food diversity 30(\.0+)?, highest == 2
+count food diversity 29\.99, highest == 1
+do [{"hover": "off"}, {"screen": "close"}, {"wait": 3}]
+> effect clear @s
+> clear @s
+> solrp reset @s
+> solrp carrot reset @s
+> gamemode creative @s
+> gamerule sendCommandFeedback false
+> gamerule fallDamage true
+> gamerule randomTickSpeed 3
+> fill 99880 119 0 99895 127 15 minecraft:air
+> forceload remove 99880 0 99895 15
+do {"macro": "clean_shot_end"}
+reject (\[zui\] error|Unknown (item|block|block type|entity|or incomplete command)|Incorrect argument for command|That position is not loaded|No player was found)
+look drop_panel: 16 red lines in 3 columns of 6, 6 and 4: "2 Hearts", ten stats once each (Armor +2), "Effect Slot 3", Haste, Strength and Resistance "(permanent buff)", Night Vision "(this slot)"; nothing under the buttons; a long line ends in "..."; drop_cut_line and drop_this_slot show the whole text on hover
+look change_panel: the yellow "switches off" line, then "5 Hearts" once, ten stats summed (Armor +3, toughness +3), slots, Speed "(permanent buff)", and a last cell "+7"; change_rest lists the 7: Effect Slot 3, Haste, Strength, Resistance, then Night Vision "(this slot)", Jump Boost "(slot 2)", Water Breathing "(slot 3)"
+look after_drop: slot 1 Jump Boost, slot 2 Water Breathing, slot 3 grayed
+
+## CQ-RPI-131 | Food Dictionary: the sort button on the foods not eaten yet goes through seven orders; eaten foods keep their own
+@group client
+@family client/screens/food
+@feature raspberry_pie
+@client true
+@commands 5 foods eaten; one click on the eaten page; seven clicks on the first page of foods not eaten, the config file read after each
+@pass the eaten click changes `eatenSort` only; the seven clicks give NAME, EASIEST, HARDEST, HIGHEST_FOOD, HIGHEST_SATURATION, HIGHEST_DIVERSITY, MOD_NAME in `uneatenSort` and leave `eatenSort`; LOOK: icon, tooltip and order
+@fails CarrotBookScreenMixin page ranges, FoodDictionarySort.cycleUneaten. Every check one page off: another page order in the dictionary (batch fault)
+@from raspberry-pie-publish #48; step 5 test line 7
+@code development/solRaspberryPie/src/main/java/com/SaintAlfonzo/solraspberrypie/mixin/client/CarrotBookScreenMixin.java development/solRaspberryPie/src/main/java/com/SaintAlfonzo/solraspberrypie/client/FoodDictionarySort.java
+do [{"screen": "close"}, {"wait": 3}]
+do {"macro": "clean_shot"}
+> gamerule doDaylightCycle false
+> gamerule randomTickSpeed 0
+> gamerule fallDamage false
+> weather clear
+> time set noon
+> gamemode creative @s
+> forceload add 99920 0 99935 15
+do {"wait": 20}
+> fill 99920 120 0 99935 127 15 minecraft:air
+> fill 99920 119 0 99935 119 15 minecraft:smooth_stone
+> tp @s 99928.5 120 4.5 0 20
+do {"wait": "chunks"}
+> gamerule sendCommandFeedback true
+> solrp reset @s
+> solrp carrot reset @s
+> effect clear @s
+> clear @s
+> gamemode survival @s
+do [{"fly": false}, {"slot": 0}, {"wait": 10}]
+> effect give @s minecraft:hunger 60 255
+> item replace entity @s weapon.mainhand with minecraft:apple 2
+do [{"wait": 15}, {"eat": true}]
+> effect give @s minecraft:hunger 60 255
+> item replace entity @s weapon.mainhand with minecraft:bread 2
+do [{"wait": 15}, {"eat": true}]
+> effect give @s minecraft:hunger 60 255
+> item replace entity @s weapon.mainhand with minecraft:carrot 2
+do [{"wait": 15}, {"eat": true}]
+> effect give @s minecraft:hunger 60 255
+> item replace entity @s weapon.mainhand with minecraft:cookie 2
+do [{"wait": 15}, {"eat": true}]
+> effect give @s minecraft:hunger 60 255
+> item replace entity @s weapon.mainhand with minecraft:melon_slice 2
+do [{"wait": 15}, {"eat": true}]
+> effect clear @s
+> clear @s
+shell python3 $INST/tools/scratch_query/qrun.py toml config/solraspberrypie-client.toml foodDictionary eatenSort '"NEWEST_UNLOCK"'
+shell python3 $INST/tools/scratch_query/qrun.py toml config/solraspberrypie-client.toml foodDictionary uneatenSort '"MOD_NAME"'
+sleep 2
+> item replace entity @s weapon.mainhand with solcarrot:food_book
+do [{"wait": 5}, {"use": "item"}, {"wait": "screen:FoodBookScreen"}, {"wait": 10}, {"widgets": true}]
+do [{"scroll": -1}, {"wait": 3}, {"scroll": -1}, {"wait": 10}]
+shot eaten_newest
+do [{"click_widget": {"class": "Button", "n": 2}}, {"wait": 10}]
+shell f=config/solraspberrypie-client.toml; grep -E 'eatenSort = ' $f; grep -q 'uneatenSort = "MOD_NAME"' $f && grep -qE '(^|[[:space:]])eatenSort = "LATEST_EATEN"' $f
+shot eaten_latest
+do [{"scroll": -1}, {"wait": 10}]
+shot uneaten_mod_name
+do [{"click_widget": {"class": "Button", "n": 2}}, {"wait": 10}]
+shell f=config/solraspberrypie-client.toml; grep -E 'eatenSort = ' $f; grep -q 'uneatenSort = "NAME"' $f && grep -qE '(^|[[:space:]])eatenSort = "LATEST_EATEN"' $f
+shot uneaten_name
+do [{"click_widget": {"class": "Button", "n": 2}}, {"wait": 10}]
+shell f=config/solraspberrypie-client.toml; grep -E 'eatenSort = ' $f; grep -q 'uneatenSort = "EASIEST"' $f && grep -qE '(^|[[:space:]])eatenSort = "LATEST_EATEN"' $f
+shot uneaten_easiest
+do [{"click_widget": {"class": "Button", "n": 2}}, {"wait": 10}]
+shell f=config/solraspberrypie-client.toml; grep -E 'eatenSort = ' $f; grep -q 'uneatenSort = "HARDEST"' $f && grep -qE '(^|[[:space:]])eatenSort = "LATEST_EATEN"' $f
+shot uneaten_hardest
+do [{"click_widget": {"class": "Button", "n": 2}}, {"wait": 10}]
+shell f=config/solraspberrypie-client.toml; grep -E 'eatenSort = ' $f; grep -q 'uneatenSort = "HIGHEST_FOOD"' $f && grep -qE '(^|[[:space:]])eatenSort = "LATEST_EATEN"' $f
+shot uneaten_highest_food
+do [{"click_widget": {"class": "Button", "n": 2}}, {"wait": 10}]
+shell f=config/solraspberrypie-client.toml; grep -E 'eatenSort = ' $f; grep -q 'uneatenSort = "HIGHEST_SATURATION"' $f && grep -qE '(^|[[:space:]])eatenSort = "LATEST_EATEN"' $f
+shot uneaten_highest_saturation
+do [{"click_widget": {"class": "Button", "n": 2}}, {"wait": 10}]
+shell f=config/solraspberrypie-client.toml; grep -E 'eatenSort = ' $f; grep -q 'uneatenSort = "HIGHEST_DIVERSITY"' $f && grep -qE '(^|[[:space:]])eatenSort = "LATEST_EATEN"' $f
+shot uneaten_highest_diversity
+do [{"click_widget": {"class": "Button", "n": 2}}, {"wait": 10}]
+shell f=config/solraspberrypie-client.toml; grep -E 'eatenSort = ' $f; grep -q 'uneatenSort = "MOD_NAME"' $f && grep -qE '(^|[[:space:]])eatenSort = "LATEST_EATEN"' $f
+shot uneaten_back
+do {"screen": "close"}
+shell python3 $INST/tools/scratch_query/qrun.py toml config/solraspberrypie-client.toml foodDictionary eatenSort '"NEWEST_UNLOCK"'
+do [{"hover": "off"}, {"screen": "close"}, {"wait": 3}]
+> effect clear @s
+> clear @s
+> solrp reset @s
+> solrp carrot reset @s
+> gamemode creative @s
+> gamerule sendCommandFeedback false
+> gamerule fallDamage true
+> gamerule randomTickSpeed 3
+> fill 99920 119 0 99935 127 15 minecraft:air
+> forceload remove 99920 0 99935 15
+do {"macro": "clean_shot_end"}
+reject (\[zui\] error|Unknown (item|block|block type|entity|or incomplete command)|Incorrect argument for command|That position is not loaded|No player was found)
+look eaten_*: the 5 eaten foods, golden carrot then clock on the button; the mouse is on the button after a click, so its tooltip names the order and says "Click to change"
+look uneaten_*: always the first page of foods not eaten; the button shows bookshelf, name tag, bread, enchanted golden apple, steak, rabbit stew, suspicious stew; the foods change with each order and uneaten_back equals uneaten_mod_name
+
+## CQ-RPI-132 | Liquid Diet Log: overview, tasted and untried pages, 8 columns with the wide book and 6 without
+@group client
+@family client/screens/food
+@feature raspberry_pie
+@client true
+@commands hot cocoa, apple cider and a water bottle drunk; the book paged by arrow and wheel with `[dietLog] extraWidth` 48 and 0. Run it a second time on the launch with GUI scale 4
+@pass text: nothing tasted at first; then three, the potion first and the cocoa last; eight columns with the wide book, six without; wheel and arrow change the page; the Done button is inside the window; LOOK: as the look lines say
+@fails LiquidDietLogScreen, DrinkPages. No arrow at the named place: the window is not 960, 640 or 480 wide in GUI units (batch fault)
+@from raspberry-pie-publish #50; step 5 test lines 8 and 9
+@code development/solRaspberryPie/src/main/java/com/SaintAlfonzo/solraspberrypie/client/LiquidDietLogScreen.java development/solRaspberryPie/src/main/java/com/SaintAlfonzo/solraspberrypie/client/DrinkPages.java
+do [{"screen": "close"}, {"wait": 3}]
+do {"macro": "clean_shot"}
+> gamerule doDaylightCycle false
+> gamerule randomTickSpeed 0
+> gamerule fallDamage false
+> weather clear
+> time set noon
+> gamemode creative @s
+> forceload add 99960 0 99975 15
+do {"wait": 20}
+> fill 99960 120 0 99975 127 15 minecraft:air
+> fill 99960 119 0 99975 119 15 minecraft:smooth_stone
+> tp @s 99968.5 120 4.5 0 20
+do {"wait": "chunks"}
+> gamerule sendCommandFeedback true
+> solrp reset @s
+> solrp carrot reset @s
+> effect clear @s
+> clear @s
+> gamemode survival @s
+do [{"fly": false}, {"slot": 0}, {"wait": 10}]
+> effect give @s minecraft:hunger 60 255
+> item replace entity @s weapon.mainhand with minecraft:apple 2
+do [{"wait": 15}, {"eat": true}]
+> effect give @s minecraft:hunger 60 255
+> item replace entity @s weapon.mainhand with minecraft:bread 2
+do [{"wait": 15}, {"eat": true}]
+> effect give @s minecraft:hunger 60 255
+> item replace entity @s weapon.mainhand with minecraft:carrot 2
+do [{"wait": 15}, {"eat": true}]
+> effect give @s minecraft:hunger 60 255
+> item replace entity @s weapon.mainhand with minecraft:cookie 2
+do [{"wait": 15}, {"eat": true}]
+> effect give @s minecraft:hunger 60 255
+> item replace entity @s weapon.mainhand with minecraft:melon_slice 2
+do [{"wait": 15}, {"eat": true}]
+> effect clear @s
+> clear @s
+shell python3 $INST/tools/scratch_query/qrun.py toml config/solraspberrypie-client.toml dietLog extraWidth 48
+sleep 2
+> item replace entity @s weapon.mainhand with solraspberrypie:liquid_diet_log
+do [{"wait": 5}, {"use": "item"}, {"wait": "screen:LiquidDietLogScreen"}, {"wait": 10}]
+shot nothing_drunk
+> zui liquid none
+expect \[zui\] liquid none had=0 all=[1-9]\d* .* tasted=\s*$
+do {"screen": "close"}
+> effect give @s minecraft:hunger 60 255
+> item replace entity @s weapon.mainhand with farmersdelight:hot_cocoa 1
+do [{"wait": 15}, {"eat": true}, {"wait": 5}]
+> effect give @s minecraft:hunger 60 255
+> item replace entity @s weapon.mainhand with farmersdelight:apple_cider 1
+do [{"wait": 15}, {"eat": true}, {"wait": 5}]
+> effect give @s minecraft:hunger 60 255
+> item replace entity @s weapon.mainhand with minecraft:potion{Potion:"minecraft:water"} 1
+do [{"wait": 15}, {"eat": true}, {"wait": 5}]
+> effect clear @s
+> clear @s
+> data get entity @s ForgeCaps."solraspberrypie:diet".drinks
+expect has the following entity data: (?=.*farmersdelight:hot_cocoa)(?=.*farmersdelight:apple_cider)(?=.*(since: 0, id: "minecraft:potion"|id: "minecraft:potion", since: 0))
+> item replace entity @s weapon.mainhand with solraspberrypie:liquid_diet_log
+do [{"wait": 5}, {"use": "item"}, {"wait": "screen:LiquidDietLogScreen"}, {"wait": 10}]
+do {"widgets": true, "expect": "FlipButton \"\" (529|369|289) "}
+do {"widgets": true, "expect": "\"Done\" \\d+ (368|278|233) 56 20"}
+shot wide_overview
+> zui liquid wide
+expect \[zui\] liquid wide had=3 all=[1-9]\d* cols=8 page=0 .* tasted=minecraft:potion,farmersdelight:apple_cider,farmersdelight:hot_cocoa
+do [{"click_widget": {"class": "FlipButton", "n": 1}}, {"wait": 10}]
+shot wide_tasted hover=center:-63,-51
+> zui liquid wide1
+expect \[zui\] liquid wide1 had=3 all=\d+ cols=8 page=1\b
+do {"hover": "off"}
+do [{"scroll": -1}, {"wait": 10}]
+shot wide_untried
+> zui liquid wide2
+expect \[zui\] liquid wide2 had=3 all=\d+ cols=8 page=2\b
+do [{"scroll": 1}, {"wait": 5}, {"scroll": 1}, {"wait": 10}]
+shot wide_overview_again
+> zui liquid wide0
+expect \[zui\] liquid wide0 had=3 all=\d+ cols=8 page=0\b
+do {"screen": "close"}
+shell python3 $INST/tools/scratch_query/qrun.py toml config/solraspberrypie-client.toml dietLog extraWidth 0
+sleep 2
+> item replace entity @s weapon.mainhand with solraspberrypie:liquid_diet_log
+do [{"wait": 5}, {"use": "item"}, {"wait": "screen:LiquidDietLogScreen"}, {"wait": 10}]
+do {"widgets": true, "expect": "FlipButton \"\" (505|345|265) "}
+shot narrow_overview
+> zui liquid narrow
+expect \[zui\] liquid narrow had=3 all=\d+ cols=6 page=0 .* tasted=minecraft:potion,farmersdelight:apple_cider,farmersdelight:hot_cocoa
+do [{"click_widget": {"class": "FlipButton", "n": 1}}, {"wait": 10}]
+shot narrow_tasted hover=center:-45,-51
+do {"hover": "off"}
+do [{"scroll": -1}, {"wait": 10}]
+shot narrow_untried
+do {"screen": "close"}
+shell python3 $INST/tools/scratch_query/qrun.py toml config/solraspberrypie-client.toml dietLog extraWidth 48
+do [{"hover": "off"}, {"screen": "close"}, {"wait": 3}]
+> effect clear @s
+> clear @s
+> solrp reset @s
+> solrp carrot reset @s
+> gamemode creative @s
+> gamerule sendCommandFeedback false
+> gamerule fallDamage true
+> gamerule randomTickSpeed 3
+> fill 99960 119 0 99975 127 15 minecraft:air
+> forceload remove 99960 0 99975 15
+do {"macro": "clean_shot_end"}
+reject (\[zui\] error|Unknown (item|block|block type|entity|or incomplete command)|Incorrect argument for command|That position is not loaded|No player was found)
+look nothing_drunk: "No drinks yet." and "Drinks tasted: 0 of N"; wide_overview: "Drinks tasted: 3 of N", "Last: Any Potion" with its icon, a count per drink type in one or two columns, no text over another or off the paper; wide_overview_again is the same page
+look wide_tasted: "Already Tasted: 3", potion, cider, cocoa in that order, hover "Any Potion"; wide_untried: "Not Yet Tried: N-3" (N of the overview), 8 columns by 6 rows; no arrow back on the overview
+look narrow_*: Apple Pie's book width, 6 columns; on both launches nothing crosses the paper or the window edge
+
+## CQ-RPI-133 | Creative inventory: the diet widget on the inventory tab only; other tabs list every effect
+@group client
+@family client/screens/food
+@feature raspberry_pie
+@client true
+@commands diversity 5 (permanent Speed, Night Vision in slot 1) in creative mode; the inventory tab: hover, Shift+T twice, click; the same on the Combat tab; the widget put to the right by config.
+@pass on the inventory tab the click opens the Diet Bonuses screen and Shift+T switches `[widget] locked`; on the Combat tab neither happens; LOOK: as the look lines say
+@fails InventoryWidget.host, EffectFilter.inventory, ClientSetup. No CreativeModeInventoryScreen: the menu switch of the row was not read (batch fault)
+@from raspberry-pie-publish #51; step 5 test lines 10 and 11
+@code development/solRaspberryPie/src/main/java/com/SaintAlfonzo/solraspberrypie/client/InventoryWidget.java development/solRaspberryPie/src/main/java/com/SaintAlfonzo/solraspberrypie/client/EffectFilter.java development/solRaspberryPie/src/main/java/com/SaintAlfonzo/solraspberrypie/client/ClientSetup.java
+do [{"screen": "close"}, {"wait": 3}]
+do {"macro": "clean_shot"}
+> gamerule doDaylightCycle false
+> gamerule randomTickSpeed 0
+> gamerule fallDamage false
+> weather clear
+> time set noon
+> gamemode creative @s
+> forceload add 100000 0 100015 15
+do {"wait": 20}
+> fill 100000 120 0 100015 127 15 minecraft:air
+> fill 100000 119 0 100015 119 15 minecraft:smooth_stone
+> tp @s 100008.5 120 4.5 0 20
+do {"wait": "chunks"}
+> gamerule sendCommandFeedback true
+> solrp reset @s
+> solrp carrot reset @s
+> effect clear @s
+> clear @s
+> gamemode survival @s
+do [{"fly": false}, {"slot": 0}, {"wait": 10}]
+> effect give @s minecraft:hunger 60 255
+> item replace entity @s weapon.mainhand with minecraft:apple 2
+do [{"wait": 15}, {"eat": true}]
+> effect give @s minecraft:hunger 60 255
+> item replace entity @s weapon.mainhand with minecraft:bread 2
+do [{"wait": 15}, {"eat": true}]
+> effect give @s minecraft:hunger 60 255
+> item replace entity @s weapon.mainhand with minecraft:carrot 2
+do [{"wait": 15}, {"eat": true}]
+> effect give @s minecraft:hunger 60 255
+> item replace entity @s weapon.mainhand with minecraft:cookie 2
+do [{"wait": 15}, {"eat": true}]
+> effect give @s minecraft:hunger 60 255
+> item replace entity @s weapon.mainhand with minecraft:melon_slice 2
+do [{"wait": 15}, {"eat": true}]
+> effect clear @s
+> clear @s
+# the pack switches the creative menu off; the switch is read each time the inventory opens
+shell python3 $INST/tools/scratch_query/qrun.py toml config/creativecommon-common.toml creative_menu disabled false
+sleep 3
+shell python3 $INST/tools/scratch_query/qrun.py toml config/solraspberrypie-client.toml widget locked true
+shell python3 $INST/tools/scratch_query/qrun.py toml config/solraspberrypie-client.toml widget x -24
+shell python3 $INST/tools/scratch_query/qrun.py toml config/solraspberrypie-client.toml widget y -28
+> solrp diversity set @s 5
+sleep 1
+do [{"press": "key.solraspberrypie.open"}, {"wait": "screen:EffectScreen"}, {"wait": 5}]
+do [{"click_widget": "Choose"}, {"wait": 5}, {"click_widget": {"class": "Button", "n": 0}}, {"wait": 15}]
+do {"screen": "close"}
+> gamemode creative @s
+do {"wait": 20}
+do {"effects": true, "expect": "minecraft:speed"}
+do {"effects": true, "expect": "minecraft:night_vision"}
+# the inventory tab (a plain `screen inventory` opens Building Blocks). The click is the widget's first icon in a 960x540 GUI, the shared launch (130 51 at 480x270, 210 96 at 640x360)
+do [{"screen": "creative:inventory"}, {"wait": 20}, {"assert_screen": "CreativeModeInventoryScreen"}]
+shot inventory_tab hover=1,200
+shot widget_speed hover=gui:-12,-16
+shot widget_night_vision hover=gui:-12,4
+do [{"press": "t", "shift": true}, {"wait": 10}]
+shell f=config/solraspberrypie-client.toml; grep -E "locked = " $f; grep -q "locked = false" $f
+# vanilla: T in the creative menu also opens the Search tab, where the widget is not drawn; open the inventory tab again
+do [{"screen": "creative:inventory"}, {"wait": 20}, {"assert_screen": "CreativeModeInventoryScreen"}]
+shot unlocked hover=1,200
+do [{"press": "t", "shift": true}, {"wait": 10}]
+shell f=config/solraspberrypie-client.toml; grep -E "locked = " $f; grep -q "locked = true" $f
+do [{"screen": "creative:inventory"}, {"wait": 20}, {"assert_screen": "CreativeModeInventoryScreen"}]
+do [{"click": {"x": 370, "y": 186}}, {"wait": 5}]
+do {"assert_screen": "EffectScreen"}
+do [{"screen": "close"}, {"wait": 5}]
+do [{"screen": "creative:combat"}, {"wait": 20}, {"assert_screen": "CreativeModeInventoryScreen"}]
+do {"hover": "off"}
+shot combat_tab hover=1,200
+shot combat_effect hover=effect:0
+do [{"press": "t", "shift": true}, {"wait": 10}]
+shell f=config/solraspberrypie-client.toml; grep -E "locked = " $f; grep -q "locked = true" $f
+do [{"click": {"x": 370, "y": 186}}, {"wait": 5}]
+do {"assert_screen": "CreativeModeInventoryScreen"}
+do [{"screen": "close"}, {"wait": 5}]
+shell python3 $INST/tools/scratch_query/qrun.py toml config/solraspberrypie-client.toml widget x 176
+sleep 2
+do [{"hover": "off"}, {"screen": "creative:inventory"}, {"wait": 20}]
+shot inventory_right hover=1,200
+do {"screen": "close"}
+shell python3 $INST/tools/scratch_query/qrun.py toml config/solraspberrypie-client.toml widget x -24
+> gamemode survival @s
+> effect give @s minecraft:haste 60 0
+do [{"wait": 20}, {"screen": "inventory"}, {"wait": 20}]
+shot survival_inventory hover=1,200
+do {"screen": "close"}
+> effect clear @s minecraft:haste
+shell python3 $INST/tools/scratch_query/qrun.py toml config/solraspberrypie-client.toml widget x -24
+do [{"hover": "off"}, {"screen": "close"}, {"wait": 3}]
+> effect clear @s
+> clear @s
+> solrp reset @s
+> solrp carrot reset @s
+> gamemode creative @s
+> gamerule sendCommandFeedback false
+> gamerule fallDamage true
+> gamerule randomTickSpeed 3
+> fill 100000 119 0 100015 127 15 minecraft:air
+> forceload remove 100000 0 100015 15
+shell python3 $INST/tools/scratch_query/qrun.py toml config/creativecommon-common.toml creative_menu disabled true
+do {"macro": "clean_shot_end"}
+reject (\[zui\] error|Unknown (item|block|block type|entity|or incomplete command)|Incorrect argument for command|That position is not loaded|No player was found)
+look inventory_tab: beside the creative screen's top left corner a bar with Speed (gold) above Night Vision, no creative tab covered, neither effect in the vanilla list; widget_speed says it is permanent from 4, widget_night_vision names slot 1; unlocked: yellowish border
+look combat_tab, combat_effect: no bar; Speed and Night Vision both in the vanilla list. inventory_right: the bar touches the right side of the wider screen and covers no item slot
+look survival_inventory: the bar beside the survival inventory; the effect list holds Haste only, neither Speed nor Night Vision
+
+@@section 2
+@@title 1.4.0 run: Distant Horizons launch: Nether fog, no distant Nether, database read beside the client
+@@family client/world/worldgen
+@@feature creative_compat
+@@phase client
+@@date 2027-01-01
+@@reviewed 2027-01-01
+@@jars creativecompat creativecommon creativedevtools
+@@sources feature_writeup/perf.md feature_writeup/plan_1.4.0_leftovers_2.md
+@@code development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/fog tools/perf/dh_bench.py
+
+## CMP-98 | Nether fog with Distant Horizons installed: solid at 8 chunks at render distance 12, from 4 chunks on in basalt deltas and soul sand valley, from 6 in the other three; no distant terrain
+@group client
+@client true
+@commands render distance 12, Distant Horizons on; a spectator in each vanilla Nether biome at the spot of that biome with the longest free view (`/zct vista * BIOME`), the fog distances read there, one shot each; the sizes of Distant Horizons' files
+@pass the fog reads 64 to 128 blocks in basalt deltas and soul sand valley and 96 to 128 in the other three; each biome answers its color of [fog] colors (dark red, black, light red-orange, dark cyan, brown); LOOK: the colors on the screen, nothing shows past the fog
+@odds a spot within about 10 blocks of another biome reads a start between 64 and 96: the blend, accepted in every biome. All of one kind wrong is a FAIL, which the count catches
+@fails BiomeFog, FogRules.span, [fog] netherEnd (128); distant terrain seen: DhIgnoredDimensionMixin. A vista line with free under 60: a closed spot, no FAIL
+@from creative-compat-publish #49; creative-compat-publish #66; CMP-98 passed in r1231 for #68 (M8): the distances proved there, the colors of #49 are read here; replaces CQ-CMP-98 (r1228b) and CMP-107 (r1229), both batch faults
+do [{"screen": "close"}, {"wait": 3}]
+do {"macro": "clean_shot"}
+> gamemode spectator @s
+> gamerule doMobSpawning false
+> effect clear @s
+> execute in minecraft:the_nether positioned 0 70 0 run locate biome minecraft:nether_wastes
+waitlog The nearest minecraft:nether_wastes 300
+capture A The nearest minecraft:nether_wastes is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
+> execute in minecraft:the_nether run tp @s {A1} 70 {A3} 0 0
+do {"wait": "chunks"}
+do {"wait": 200}
+> zct vista * minecraft:nether_wastes
+waitlog \[zct\] (vista|error) 60
+do {"wait": "chunks"}
+do {"wait": 300}
+shot nether_wastes hide=hud
+expect \[zct\] vista biome=minecraft:nether_wastes free=
+> zct fog nether_wastes
+> zui fogcolor nether_wastes
+expect \[zui\] fogcolor nether_wastes minecraft:nether_wastes 5A0C08\b
+waitlog \[zct\] (fog nether_wastes|error) 30
+expect \[zct\] fog nether_wastes near=(6[4-9]|[78]\d|9[0-6])-128\b
+> execute in minecraft:the_nether positioned 0 70 0 run locate biome minecraft:basalt_deltas
+waitlog The nearest minecraft:basalt_deltas 300
+capture B The nearest minecraft:basalt_deltas is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
+> execute in minecraft:the_nether run tp @s {B1} 70 {B3} 0 0
+do {"wait": "chunks"}
+do {"wait": 200}
+> zct vista * minecraft:basalt_deltas
+waitlog \[zct\] (vista|error) 60
+do {"wait": "chunks"}
+do {"wait": 300}
+shot basalt_deltas hide=hud
+expect \[zct\] vista biome=minecraft:basalt_deltas free=
+> zct fog basalt_deltas
+> zui fogcolor basalt_deltas
+expect \[zui\] fogcolor basalt_deltas minecraft:basalt_deltas 000000\b
+waitlog \[zct\] (fog basalt_deltas|error) 30
+expect \[zct\] fog basalt_deltas near=(6[4-9]|[78]\d|9[0-6])-128\b
+> execute in minecraft:the_nether positioned 0 70 0 run locate biome minecraft:crimson_forest
+waitlog The nearest minecraft:crimson_forest 300
+capture C The nearest minecraft:crimson_forest is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
+> execute in minecraft:the_nether run tp @s {C1} 70 {C3} 0 0
+do {"wait": "chunks"}
+do {"wait": 200}
+> zct vista * minecraft:crimson_forest
+waitlog \[zct\] (vista|error) 60
+do {"wait": "chunks"}
+do {"wait": 300}
+shot crimson_forest hide=hud
+expect \[zct\] vista biome=minecraft:crimson_forest free=
+> zct fog crimson_forest
+> zui fogcolor crimson_forest
+expect \[zui\] fogcolor crimson_forest minecraft:crimson_forest C9552F\b
+waitlog \[zct\] (fog crimson_forest|error) 30
+expect \[zct\] fog crimson_forest near=(6[4-9]|[78]\d|9[0-6])-128\b
+> execute in minecraft:the_nether positioned 0 70 0 run locate biome minecraft:warped_forest
+waitlog The nearest minecraft:warped_forest 300
+capture D The nearest minecraft:warped_forest is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
+> execute in minecraft:the_nether run tp @s {D1} 70 {D3} 0 0
+do {"wait": "chunks"}
+do {"wait": 200}
+> zct vista * minecraft:warped_forest
+waitlog \[zct\] (vista|error) 60
+do {"wait": "chunks"}
+do {"wait": 300}
+shot warped_forest hide=hud
+expect \[zct\] vista biome=minecraft:warped_forest free=
+> zct fog warped_forest
+> zui fogcolor warped_forest
+expect \[zui\] fogcolor warped_forest minecraft:warped_forest 0C4F54\b
+waitlog \[zct\] (fog warped_forest|error) 30
+expect \[zct\] fog warped_forest near=(6[4-9]|[78]\d|9[0-6])-128\b
+> execute in minecraft:the_nether positioned 0 70 0 run locate biome minecraft:soul_sand_valley
+waitlog The nearest minecraft:soul_sand_valley 300
+capture E The nearest minecraft:soul_sand_valley is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
+> execute in minecraft:the_nether run tp @s {E1} 70 {E3} 0 0
+do {"wait": "chunks"}
+do {"wait": 200}
+> zct vista * minecraft:soul_sand_valley
+waitlog \[zct\] (vista|error) 60
+do {"wait": "chunks"}
+do {"wait": 300}
+shot soul_sand_valley hide=hud
+expect \[zct\] vista biome=minecraft:soul_sand_valley free=
+> zct fog soul_sand_valley
+> zui fogcolor soul_sand_valley
+expect \[zui\] fogcolor soul_sand_valley minecraft:soul_sand_valley 4B3826\b
+waitlog \[zct\] (fog soul_sand_valley|error) 30
+expect \[zct\] fog soul_sand_valley near=(6[4-9]|[78]\d|9[0-6])-128\b
+count \[zct\] fog (basalt_deltas|soul_sand_valley) near=(6[4-9]|7\d)-128\b >= 1
+count \[zct\] fog (nether_wastes|crimson_forest|warped_forest) near=9[0-6]-128\b >= 2
+shell find saves -name 'DistantHorizons.sqlite*' -printf '%P %s bytes\n'
+> execute in minecraft:overworld run tp @s 0 121 0 0 0
+do {"wait": "chunks"}
+> gamemode creative @s
+do {"macro": "clean_shot_end"}
+look each of the five shots: clear near you, thickening evenly, fully fogged at 8 chunks although 12 are drawn; no distant terrain, no ring, no hole in the fog; colors as before: wastes dark red, deltas black-gray, crimson orange-red, warped teal, soul sand valley brown
+look the list of Distant Horizons' files: none under DIM-1, or an empty one (under about 200 KB)
+reject (\[zui\] error|\[zct\] error|Unknown (item|block|block type|entity|or incomplete command)|Incorrect argument for command|That position is not loaded|No player was found)
+
+## CQ-PNE-10 | Distant Horizons draws and makes nothing in the Nether, and still works in the Overworld
+@group client
+@client true
+@family client/load/pack
+@feature perf
+@commands the ignored dimensions and the generation switch of each loaded level read in the running client, from the Overworld and from the Nether
+@pass the Nether is ignored, the Overworld is not and has a level of its own; no level of the Nether generates
+@fails DhIgnoredDimensionMixin, DhNoGenerationMixin: `missing` means the mixin is not in
+@odds the row text still names a Nether radius of 32 chunks and an edge fog: both gone since M8 (perf.md 19.4)
+@from pack/server #38; creative-compat-publish #66 (M8: no distant terrain in the Nether, so none with another fog)
+@code development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/mixin/DhIgnoredDimensionMixin.java
+do [{"screen": "close"}, {"wait": 3}]
+> gamemode spectator @s
+> execute in minecraft:overworld run tp @s 0.5 121 0.5 0 0
+do {"wait": "chunks"}
+sleep 5
+> zui dh
+expect \[zui\] dh ignored nether=true overworld=false
+expect \[zui\] dh level \S*overworld\S* nogeneration=false
+> execute in minecraft:the_nether run tp @s 0.5 90 0.5 0 0
+do {"wait": "chunks"}
+sleep 5
+> zui dh
+reject \[zui\] dh level \S*nether\S* nogeneration=false
+reject \[zui\] dh level .* missing
+count \[zui\] dh ignored nether=true overworld=false == 2
+> execute in minecraft:overworld run tp @s 0.5 121 0.5 0 0
+do {"wait": "chunks"}
+> gamemode creative @s
+reject (\[zui\] error|Unknown (item|block|block type|entity|or incomplete command)|Incorrect argument for command|That position is not loaded|No player was found)
+
+## CQ-PNE-11 | The benchmark reads Distant Horizons' database beside the running client without killing it
+@group client
+@client true
+@family client/load/pack
+@feature perf
+@commands twenty reads by the sampler of dh_bench.py while the client flies and writes new terrain
+@pass at least ten reads give a count, the client answers afterwards, no hs_err file
+@fails Sampler.read opening the live file again instead of a copy
+@odds the crash of r1227dh came once: twenty reads make it likely to show, they do not prove that it cannot happen
+@from performance-and-server #67
+@code tools/perf/dh_bench.py
+do [{"screen": "close"}, {"wait": 3}]
+> gamemode spectator @s
+> execute in minecraft:overworld run tp @s 3000.5 140 3000.5 0 0
+do {"wait": "chunks"}
+shell python3 -c "import sys,os,glob,time; sys.path.insert(0,'$INST/tools/perf'); sys.dont_write_bytecode=True; import dh_bench; here=os.path.realpath('.'); pid=next(int(p) for p in os.listdir('/proc') if p.isdigit() and os.path.exists('/proc/'+p+'/comm') and open('/proc/'+p+'/comm').read().strip()=='java' and os.path.realpath('/proc/'+p+'/cwd')==here); world=max(glob.glob('saves/*/data/DistantHorizons.sqlite'),key=os.path.getmtime).rsplit('/data/',1)[0]; s=dh_bench.Sampler(pid,world); r=[]; [(r.append(s.read()),time.sleep(1)) for _ in range(20)]; ok=[x for x in r if x]; print('reads',len(ok),'of',len(r),'tiles',ok[-1][1] if ok else None); raise SystemExit(0 if len(ok)>=10 and ok[-1][1]>0 and not glob.glob('hs_err_pid*.log') else 1)"
+> execute in minecraft:overworld run tp @s 5000.5 140 3000.5 0 0
+do {"wait": "chunks"}
+sleep 5
+> say PNE11 ALIVE
+waitlog \] PNE11 ALIVE 20
+shell ! ls hs_err_pid*.log 2>/dev/null
+> execute in minecraft:overworld run tp @s 0.5 121 0.5 0 0
+do {"wait": "chunks"}
+> gamemode creative @s
+reject (?i)(---- Minecraft Crash Report|SIGBUS|OutOfMemoryError)

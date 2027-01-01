@@ -1,0 +1,55 @@
+todo_id,tier,test_id,kind,what_it_proves,left_open
+creative-compat-publish #49,C,CMP-98,check,the five biomes answer their colors; fog starts at the biome's distance and is full at 128 blocks,"the picture of the colors, and through Immersive Portals, is the look"
+creative-compat-publish #66,C,CQ-PNE-10,check,Distant Horizons has no terrain in the Nether that could have another fog (M8),shots of CMP-98: nothing past the fog
+raspberry-pie-publish #40,C,CQ-RPI-129,check,"number, columns and rows of the icons per point, ""+3"" on the eight",icons inside the paper and the hovers are the look
+raspberry-pie-publish #42,C,CQ-RPI-130,check,"each effect names its source: permanent buff, this slot, slot 2, slot 3",
+raspberry-pie-publish #44,C,CQ-RPI-130,check,one hearts line and one line per stat with the sum in both panels,
+raspberry-pie-publish #45,C,CQ-RPI-130,look,"a second and third column, a last ""+7"" cell, hover text","layout only: shots drop_panel, change_panel, change_rest"
+raspberry-pie-publish #48,C,CQ-RPI-131,check,the sort button goes through seven orders and is saved apart from the eaten order,the order of the foods on the page is the look
+raspberry-pie-publish #50,C,CQ-RPI-132,check,"counts, tasted order, 8 and 6 columns, page changes",GUI scale 4 needs a second launch
+raspberry-pie-publish #51,C,CQ-RPI-133,check,"on the inventory tab the widget answers click and Shift+T, on Combat it does not",that the effect list leaves out or shows the two effects is the look
+dairy-fats-and-batter #10,C,CQ-FO-63,look,"body and flame recolor, unlit and lit, standing and hanging","the same row checks the lit state, tools used and water as text; the light level is not read"
+food/seasoning #3,C,FF-37,check,"box placed, four flavored servings, paper, block gone",player test (P); the box shape is the look
+interface #46,C,LTP-70,check,two rings marry two villagers: both used up,LTP-60 to LTP-62 (r1229) still wait for the owner's look
+interface #46,S,LTP-48,check,armor stand has arms; a totem works from the charm slot,hands of the stand: LTP-69 passed on a client
+interface #46,S,LTP-51,check,a head on a fence does not hold a zombie that has a target,
+ui/effects #10,C,CQ-CMP-100,check,new descriptions; one collapsed slot with several items for Dioxide and Collapsing,no overlap on the page is the look
+largecontent/mod-additions #7,C,CQ-MND-01,check,"six names, poison cure and effects of three foods",redrawn art is the look
+largecontent/mod-additions #43,C,HTD-51,check,"four foods show their effect with its level, the cream its experience",
+ports/fungiport #2,S,FGD-44,check,values and effects of the 14 foods,
+ports/fungiport #2,C,CQ-FGD-PLAY,check,"eating, shears, bowl, truffle dirt with and without Silk Touch","Fortune on truffle dirt, Burrowing (FGD-19), winter growth (FGD-40)"
+creative-compat-publish #35,C,CMP-128,check,default 0.125 in the file; the view factor follows it,"how wide it feels: owner, live play"
+jei-ordering #15,C,JO-28,check,"enchanted books in one run per enchantment, lowest to highest level, none missing",
+jei-coverage #34,C,JC-41,check,the egg is found by search and named,
+pack/server #38,C,CQ-PNE-01,check,sign text constant and filled season answers in the running client,launcher memory: owner setting; the log filter of the basalt warning is not read
+pack/server #38,C,CQ-PNE-10,check,"Nether ignored by Distant Horizons, Overworld not, as the game reads it",
+creative-compat-publish #48,C,CMP-129,check,"two client hits: Stage 1, two more: gone, no item",player shape and skeleton are the look
+creative-compat-publish #48,P,CMP-130,check,"the same on a dedicated server, both sides agree",
+creative-compat-publish #67,C,DY-42,check,dye and soap leave a sharestone alone and are not used,
+creative-compat-publish #67,P,DY-43,check,the same on a dedicated server,
+gear-tuning #12,C,GT-320,look,"Coast trim drawn as a pattern on copper, echo and felsic beside iron",tooltip line of the trim is a check in the same row
+gear/tuning #16,C,GT-321,check,"trim page for the allowed sets, none for the two steel sets, 38 items in the tag",memory cost of the trim models: no number to judge against
+interface #33,C,LTP-72,check,weight 3 gives three draws to one; the searches the tips name work,
+interface #45,C,LTP-73,check,"no Nether or End tip before the visit, all after it",
+interface #45,S,LTP-78,check,the server keeps the visited dimensions through death and login,
+interface #47,C,LTP-74,check,"corrected tips, tooltips, oven names and the golem comment",
+interface #48,C,LTP-75,check,"the tip shows 5, then 7, then 5 nights; fruit tree tip equals its setting","fallback text: needs a setting that does not exist (offline only); a tip in chat on a server uses the same code, not read"
+jei/jei-coverage #31,C,JC-39,check,"click and recipe key on the fluid bar open the drink's recipe, beside it nothing",
+jei/jei-coverage #32,C,JC-40,check,"no Dioxide brew among JEI's brewing recipes, Swiftness is there",
+tooltips #26,C,GR-61,check,"two tooltip lines, five JEI sentences, four tips",none cut off on the page is the look
+tooltips #26,S,GR-55,check,"a deployer repairs to a third, not a pickaxe or an enchanted sword",
+ui/loadingtips #2,C,LTP-76,check,"a tip within 90 s at one minute, none after off",
+ui/loadingtips #2,P,LTP-77,check,the same from a dedicated server,
+blocks/dyeing #1,C,DY-42,check,campfire dyed and soaped keeps its food,"wool, sack, toolbox, vault, bed: CQ-DY-30 passed in r1228b"
+blocks/dyeing #1,P,DY-43,check,client and server agree on campfire and wool,
+blocks/framed-and-decor #14,C,KT-46,check,"nine names, nine recipe pages",the wood of each board is the look
+gameplay/blockrunner #5,C,BR-114,check,"names, missing speed line, 0.05 on both, distances within 5 %",
+gameplay/misc #9,C,CQ-GR-58,check,rename keeps Sharpness and costs nothing; without a name as before,the look of the box
+misc-gameplay #5,C,CQ-CMP-88,check,"items back, the message above the hotbar read, gone later",
+largecontent/mod-additions #42,C,CQ-CMP-91,check,"the map layer has claim and team name, the unclaim shows at once",tint and the two right-click entries are the look: the menu is no widget
+potions/effects #6,C,GT-322,check,"Haste II standing, none sneaking or with a stick",
+performance-and-server #67,C,CQ-PNE-11,check,"twenty database reads beside the live client, which still answers",the crash came once in r1227dh: no proof that it cannot come back
+releases #10,S,PLU-12,check,"zip reproducible, six files, no launch command",import into ATLauncher and the first start: owner
+releases #11,S,PLU-11,check,"signing, refusals and site build offline",signing tests 1 to 3 of plan_update_pipeline.md with the real key and site: owner
+texture-tooling #15,C,PB-25,look,liquid color per potion in the hand and the hotbar,
+texture-tooling #15,S,PB-26,check,"all six layers equal the recipe of sources.csv, pixel by pixel",
