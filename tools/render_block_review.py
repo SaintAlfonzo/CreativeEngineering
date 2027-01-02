@@ -35,18 +35,26 @@ def state(name):
 	return (name, tuple(d.items()))
 
 
+JOINED = ('_wall', '_pane', '_bars', '_bars_overlay')  # drawn as a 2x2 run, so the face of the texture shows
+
+
 def wall(name):
-	def st(**side):
-		d = {'north': 'none', 'south': 'none', 'east': 'none', 'west': 'none', 'up': 'true', **side}
+	"""A wall, pane or bars block as it looks in a run two wide and two high."""
+	pane = not name.endswith('_wall')
+
+	def st(side, height):
+		on = 'true' if pane else height
+		off = 'false' if pane else 'none'
+		d = {'north': off, 'south': off, 'east': off, 'west': off, **({} if pane else {'up': 'true'}), side: on}
 		return (name, tuple(d.items()))
-	return {(0, 0, 0): st(east='tall'), (1, 0, 0): st(west='tall'), (0, 1, 0): st(east='low'), (1, 1, 0): st(west='low')}
+	return {(0, 0, 0): st('east', 'tall'), (1, 0, 0): st('west', 'tall'), (0, 1, 0): st('east', 'low'), (1, 1, 0): st('west', 'low')}
 
 
 def main():
 	look = S.Look(32, 'plains', 0)
 	walls = {}
 	for r in IDS:
-		if r['block id'].endswith('_wall'):
+		if r['block id'].endswith('_wall') and not r['block id'].startswith('securitycraft:'):
 			walls.setdefault(r['block id'].split(':')[0], []).append(r['block id'])
 	for mod, names in walls.items():
 		cells = [(S.draw(wall(n), look), n.split(':')[1]) for n in sorted(names)]
@@ -55,8 +63,8 @@ def main():
 		pairs = [(r['block id'], DUP[r['block id']]) for r in IDS if r['line id'] == line]
 		cells = []
 		for a, b in pairs:
-			left = S.draw(wall(a) if a.endswith('_wall') else {(0, 0, 0): state(a)}, look)
-			right = S.draw(wall(b) if b.endswith('_wall') else {(0, 0, 0): state(b)}, look)
+			left = S.draw(wall(a) if a.endswith(JOINED) else {(0, 0, 0): state(a)}, look)
+			right = S.draw(wall(b) if b.endswith(JOINED) else {(0, 0, 0): state(b)}, look)
 			both = S.Image.new('RGBA', (left.width + right.width + 60, max(left.height, right.height)))
 			both.alpha_composite(left, (0, both.height - left.height))
 			both.alpha_composite(right, (left.width + 60, both.height - right.height))

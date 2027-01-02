@@ -1,0 +1,6 @@
+{
+    "parent": "immersive_weathering:block/vertical_slab",
+    "textures": {
+        "all": "architects_palette:block/cracked_end_stone_bricks"
+    }
+}

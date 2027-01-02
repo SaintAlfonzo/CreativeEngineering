@@ -6,7 +6,8 @@ name and id. Renders only compose the jars' own art.
 
     python3 tools/render_stone_grid.py      # writes feature_writeup/renders/block_cut/stone/*.png and stone/blocks.csv
 """
-import csv, json, re, sys
+import csv, json, os, re, sys
+from multiprocessing import Pool
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -24,8 +25,12 @@ MATERIALS = {'calcite': 'calcite', 'dripstone': 'dripstone', 'tuff': r'(?<!s)tuf
 # not building blocks: ores, plants, machines, furniture and natural growths
 SKIP = re.compile(r'chest|_tank|headstone|chimney|_button|pressure_plate|cabinet|_ore$|_ore_|pointed|spike|stalac|geyser|crop|sapling|drill|cluster|_bud|ender(?!stone)|_rock$|pile|layer|infested'
 	r'|silverfish|grindstone|stonecutter|furnace|cauldron|_mine$|_table|chair|bench|sofa|_lamp_post|redstone|glowstone|lodestone')
-MIN_FAMILIES = 4  # sets (block, slab, stairs, ...) a material needs before a sheet is worth drawing
-COLS = ('Block', 'Slab', 'Stairs', 'Wall', 'Vertical slab')
+SMALL = 4  # a material with fewer sets than this goes on the shared sheet of small ones
+# not a duplicate of anything by its nature: machines, furniture pieces, SecurityCraft's reinforced copies, one block per flower
+APART = re.compile(r'millstone|crushing_wheel|_pilot$|stepping_stones|_trim$|^securitycraft:|copycat|framed_|oneway|compressed|_nub$|sturdy|^floralench:')
+# a block without a set stays when its shape words say it can double another, or another mod has one of the same name
+DOUBLES = re.compile(r'pillar|column|chiseled|cracked|brick|tile|polished|cut_|mossy|smooth|heavy|sandy|snowy|_bond|_pane|_bars')
+SHAPES = ('Block', 'Slab', 'Stairs', 'Wall / pane / bars', 'Vertical slab')
 KINDS = ('Natural', 'Polished', 'Cut', 'Bricks', 'Tiles', 'Smooth')
 
 
@@ -33,10 +38,12 @@ def split(i):
 	"""(family, column): quark:calcite_bricks_slab -> (quark:calcite_brick, 1)."""
 	ns, n = i.split(':')
 	col = 0
-	for c, suffix in ((4, '_vertical_slab'), (1, '_slab'), (2, '_stairs'), (3, '_wall')):
+	for c, suffix in ((4, '_vertical_slab'), (1, '_slab'), (2, '_stairs'), (3, '_wall'), (3, '_pane'), (3, '_bars')):
 		if n.endswith(suffix):
 			n, col = n[:-len(suffix)], c
 			break
+	if col == 0:
+		n = re.sub(r'_block$', '', n)  # quartz_block sits with quartz_slab and quartz_stairs
 	n = re.sub(r'(brick|tile)s$', r'\1', n)
 	return ns + ':' + n, col
 
@@ -46,85 +53,172 @@ def kind(family):
 	return 4 if 'tile' in n else 3 if 'brick' in n else 1 if 'polished' in n else 2 if n.startswith('cut') else 5 if 'smooth' in n else 0
 
 
-def sheet(rows, title, out):
-	"""rows: [(section or None, row label, {column: (picture, name, id)}, column count)]"""
-	f, b, g = S.font(13), S.font(16), S.font(22)
-	cells = [c for r in rows for c in r[2].values()]
-	cw = max(max(c[0].width for c in cells), max(int(f.getlength(t)) for c in cells for t in c[1:])) + 16
-	lw = max(int(b.getlength(r[1])) for r in rows) + 32
-	ncol = max(max(r[2]) + 1 for r in rows)
-	hs = [max(c[0].height for c in r[2].values()) + 50 + (34 if r[0] else 0) for r in rows]
-	im = S.Image.new('RGB', (max(lw + cw * ncol, int(g.getlength(title)) + 40), sum(hs) + 70), S.BACK)
+PX, TEXT, WIDE = 64, 17, 10  # half a block's width in the picture, caption size, columns in a band
+TYPES = ('chiseled', 'cracked', 'pillar', 'column', 'tile', 'brick', 'polished', 'smooth', 'lamp')
+# the end stone set the owner chose (2027-01-02); its columns come first on the end stone sheet
+IW, AP = 'immersive_weathering:cracked_end_stone_brick', 'architects_palette:'
+END_SET = (('Bricks', ('minecraft:end_stone_bricks', 'minecraft:end_stone_brick_slab', 'minecraft:end_stone_brick_stairs',
+		'minecraft:end_stone_brick_wall', 'quark:end_stone_brick_vertical_slab')),
+	('Cracked', (AP + 'cracked_end_stone_bricks', IW + '_slab', IW + '_stairs', IW + '_wall', IW + '_vertical_slab')),
+	('Choral', (AP + 'choral_end_stone_bricks',)), ('Heavy', (AP + 'heavy_end_stone_bricks',)),
+	('Heavy cracked', (AP + 'heavy_cracked_end_stone_bricks',)), ('Chiseled', (AP + 'chiseled_end_stone_bricks',)))
+
+
+def wrap(text, font, width):
+	"""Lines no wider than width, broken at spaces, after ':' and after '_'."""
+	lines, cur = [], ''
+	for part in re.findall(r'[^ :_]+[ :_]?', text):
+		if cur and font.getlength((cur + part).rstrip()) > width:
+			lines.append(cur.rstrip())
+			cur = ''
+		cur += part
+	return lines + [cur.rstrip()]
+
+
+def sheet(bands, title, out):
+	"""bands: [(heading, [row names], [(column name, {row: (picture, name, id)})])], one shape to a row and one source
+	set to a column; a band wider than WIDE columns goes on below itself."""
+	f, b, g = S.font(TEXT), S.font(22), S.font(30)
+	cells = [c for _, _, cols in bands for _, got in cols for c in got.values()]
+	cw, lh, lw = max(max(c[0].width for c in cells) + 12, 176), TEXT + 4, 150
+	text = lambda c: [(t, (20, 20, 20)) for t in wrap(c[1], f, cw - 8)] + [(t, (95, 95, 95)) for t in wrap(c[2], f, cw - 8)]
+	blocks = []  # (heading or None, row names, columns, picture height per row, text height per row)
+	for heading, names, cols in bands:
+		for n in range(0, len(cols), WIDE):
+			part = cols[n:n + WIDE]
+			used = [r for r in range(len(names)) if any(r in got for _, got in part)]
+			ph = {r: max(got[r][0].height for _, got in part if r in got) for r in used}
+			th = {r: max(len(text(got[r])) for _, got in part if r in got) * lh for r in used}
+			blocks.append((heading if n == 0 else None, names, part, ph, th))
+	ncol = max(len(p) for _, _, p, _, _ in blocks)
+	height = 60 + sum((44 if h else 0) + 40 + sum(ph[r] + th[r] + 22 for r in ph) for h, _, _, ph, th in blocks)
+	im = S.Image.new('RGB', (max(lw + cw * ncol, int(g.getlength(title)) + 40), height), S.BACK)
 	d = S.ImageDraw.Draw(im)
 	d.text((16, 12), title, fill=(20, 20, 20), font=g)
-	for k, c in enumerate(COLS):
-		d.text((lw + k * cw + (cw - b.getlength(c)) / 2, 46), c, fill=(20, 20, 20), font=b)
-	y = 70
-	for (section, label, got, _), h in zip(rows, hs):
-		top = y
-		if section:
-			d.rectangle([0, y, im.width, y + 30], fill=(214, 218, 224))
-			d.text((16, y + 6), section, fill=(20, 20, 20), font=b)
-			top += 34
-		d.line([(0, y + h - 2), (im.width, y + h - 2)], fill=(205, 208, 212))
-		d.text((16, (top + y + h) // 2 - 12), label, fill=(20, 20, 20), font=b)
-		for k, (p, name, rid) in got.items():
-			x = lw + k * cw
-			im.paste(p, (x + (cw - p.width) // 2, y + h - 44 - p.height), p)
-			for n, (t, col) in enumerate(((name, (20, 20, 20)), (rid, (90, 90, 90)))):
-				d.text((x + (cw - f.getlength(t)) / 2, y + h - 38 + n * 16), t, fill=col, font=f)
-		y += h
+	y = 60
+	for heading, names, part, ph, th in blocks:
+		if heading:
+			d.rectangle([0, y, im.width, y + 38], fill=(214, 218, 224))
+			d.text((16, y + 7), heading, fill=(20, 20, 20), font=b)
+			y += 44
+		for k, (name, _) in enumerate(part):
+			for n, t in enumerate(wrap(name, f, cw - 8)[:2]):
+				d.text((lw + k * cw + (cw - f.getlength(t)) / 2, y + n * lh), t, fill=(30, 70, 130), font=f)
+		y += 40
+		for r in ph:
+			d.line([(0, y), (im.width, y)], fill=(205, 208, 212))
+			for n, t in enumerate(wrap(names[r], f, lw - 20)):
+				d.text((12, y + ph[r] // 2 + n * lh), t, fill=(20, 20, 20), font=f)
+			for k, (_, got) in enumerate(part):
+				if r not in got:
+					continue
+				c, x = got[r], lw + k * cw
+				im.paste(c[0], (x + (cw - c[0].width) // 2, y + 6 + ph[r] - c[0].height), c[0])
+				for n, (t, col) in enumerate(text(c)):
+					d.text((x + (cw - f.getlength(t)) / 2, y + ph[r] + 10 + n * lh), t, fill=col, font=f)
+			y += ph[r] + th[r] + 22
 	out.parent.mkdir(parents=True, exist_ok=True)
 	im.save(out, optimize=True)
-	print(f'{out.relative_to(S.R.ROOT)} {im.width}x{im.height} ({len(cells)} blocks)')
+	print(f'{out.relative_to(S.R.ROOT)} {im.width}x{im.height} ({len(cells)} blocks)', flush=True)
+
+
+def lone_band(heading, lone):
+	"""Blocks without a set: one type of block to a row, one mod to a column."""
+	kinds = lambda i: next((w for w in TYPES if w in i.split(':')[1]), 'other')
+	mods = sorted({c[2].split(':')[0] for c in lone}, key=lambda m: (m != 'minecraft', m))
+	grid = {}
+	for c in sorted(lone, key=lambda c: c[2]):
+		grid.setdefault((kinds(c[2]), c[2].split(':')[0]), []).append(c)
+	names, cols = [], [(m, {}) for m in mods]
+	for t in (*TYPES, 'other'):
+		deep = max((len(grid.get((t, m), ())) for m in mods), default=0)
+		for n in range(deep):
+			for k, m in enumerate(mods):
+				if n < len(grid.get((t, m), ())):
+					cols[k][1][len(names)] = grid[t, m][n]
+			names.append(t.capitalize() if n == 0 else '')
+	return heading, names, cols
+
+
+def material(item):
+	"""One material: draws its sheet, or for a small one returns its bands for the shared sheet. In its own process."""
+	mat, got = item
+	look = S.Look(PX, 'plains', 0)
+
+	def cell(b):
+		i = b['id']
+		return (S.draw(B.wall(i) if i.endswith(B.JOINED) else {(0, 0, 0): B.state(i)}, look), b['name'], i)
+
+	names = {}
+	for b in got:
+		names.setdefault(b['id'].split(':')[1], set()).add(b['ns'])
+	families = {}
+	for b in got:
+		fam, col = split(b['id'])
+		families.setdefault(fam, {})[col] = b
+	for fam in list(families):  # a vertical slab for a vanilla stone stands in the vanilla column
+		base = 'minecraft:' + fam.split(':')[1]
+		if set(families[fam]) == {4} and base != fam and 4 not in families.get(base, {4: 0}):
+			families[base][4] = families.pop(fam)[4]
+	if mat != 'end_stone':  # the end stone sheet shows everything that is left
+		for fam in list(families):
+			if len(families[fam]) == 1:
+				n = next(iter(families[fam].values()))['id'].split(':')[1]
+				if not (DOUBLES.search(n) or len(names[n]) > 1 or re.fullmatch(rf'(?:{MATERIALS[mat]})(?:_block)?', n)):
+					del families[fam]
+	kept = [b for c in families.values() for b in c.values()]
+	sets = [f for f, c in families.items() if len(c) > 1]
+	row = {'material': mat, 'blocks': len(kept), 'families': len(sets), 'mods': len({b['ns'] for b in kept})}
+	table = [{'material': mat, 'id': b['id'], 'name': b['name'], 'family': split(b['id'])[0], 'mark': ''} for b in kept]
+	if not kept:
+		return row, table, []
+	bands, done = [], set()
+	if mat == 'end_stone':
+		by = {b['id']: b for b in kept}
+		cols = [(n, {r: cell(by[i]) for r, i in enumerate(ids) if i in by}) for n, ids in END_SET]
+		done = {i for _, ids in END_SET for i in ids}
+		bands.append(('The chosen end stone set', SHAPES, [c for c in cols if c[1]]))
+	rest = {f: {k: b for k, b in c.items() if b['id'] not in done} for f, c in families.items()}
+	order = lambda f: (f.split(':')[1].replace('polished_', '').replace('cut_', ''), not f.startswith('minecraft:'), f)
+	cols = [(f, {r: cell(b) for r, b in rest[f].items()}) for f in sorted(sets, key=lambda f: (kind(f), order(f))) if len(rest[f]) > 1]
+	if cols:
+		bands.append(('Sets: ' + ', '.join(dict.fromkeys(KINDS[kind(f)].lower() for f, _ in cols)) + ' (left to right)', SHAPES, cols))
+	lone = [cell(b) for c in rest.values() if len(c) == 1 for b in c.values()]
+	if lone:
+		bands.append(lone_band('Single blocks', lone))
+	if len(sets) < SMALL and mat != 'end_stone':
+		return row, table, bands
+	sheet(bands, f'{mat}: {len(kept)} blocks from {row["mods"]} mods', OUT / f'{mat}.png')
+	return row, table, []
 
 
 def main():
 	blocks = json.load(open(S.R.ROOT / 'kubejs/exported/display_names.json'))['entries']['block']
-	look = S.Look(32, 'plains', 0)
 	table, ranking, per = [], [], {m: [] for m in MATERIALS}
 	for b in blocks:
 		n = b['id'].split(':')[1]
 		m = next((m for m, rx in MATERIALS.items() if re.search(rx, n)), None)
-		if m and b.get('hasItem') and not SKIP.search(b['id']):
+		if m and b.get('hasItem') and not SKIP.search(b['id']) and not APART.search(b['id']):
 			per[m].append(b)
-	for mat, got in per.items():
-		sets = {}
-		for b in got:
-			fam, col = split(b['id'])
-			sets.setdefault(fam, set()).add(col)
-		many = [f for f, c in sets.items() if len(c) > 1]
-		ranking.append({'material': mat, 'blocks': len(got), 'families': len(many), 'mods': len({b['ns'] for b in got})})
-		if len(many) < MIN_FAMILIES:
-			(OUT / f'{mat}.png').unlink(missing_ok=True)
-			continue
-		families = {}
-		for b in got:
-			i = b['id']
-			pic = S.draw(B.wall(i) if i.endswith('_wall') else {(0, 0, 0): B.state(i)}, look)
-			fam, col = split(i)
-			families.setdefault(fam, {})[col] = (pic, b['name'], i)
-			table.append({'material': mat, 'id': i, 'name': b['name'], 'family': fam, 'mark': ''})
-		order = lambda f: (kind(f), f.split(':')[1].replace('polished_', '').replace('cut_', ''), not f.startswith('minecraft:'), f)
-		rows, last = [], None
-		for fam in sorted((f for f, c in families.items() if len(c) > 1), key=order):
-			section = KINDS[kind(fam)] if kind(fam) != last else None
-			last = kind(fam)
-			rows.append((section, fam, families[fam], 5))
-		# blocks with no shape set, five to a row, look-alike names together
-		singles = sorted((next(iter(c.values())) for c in families.values() if len(c) == 1),
-			key=lambda c: (c[2].split(':')[1].split('_')[-1], c[2].split(':')[1], c[2]))
-		for n in range(0, len(singles), 5):
-			rows.append(('Single blocks (no slab or stair set)' if n == 0 else None, '', dict(enumerate(singles[n:n + 5])), 5))
-		sheet(rows, f'{mat}: {len(got)} blocks from {len({b["ns"] for b in got})} mods', OUT / f'{mat}.png')
-	with open(OUT / 'ranking.csv', 'w', newline='') as fh:
-		w = csv.DictWriter(fh, ['material', 'blocks', 'families', 'mods'], lineterminator='\n')
-		w.writeheader()
-		w.writerows(sorted(ranking, key=lambda r: (-r['families'], -r['blocks'])))
+	with Pool(min(3, os.cpu_count() or 1)) as pool:
+		small = []
+		for (mat, _), (row, ids, rows) in zip(per.items(), pool.map(material, per.items(), chunksize=1)):
+			ranking.append(row)
+			table += ids
+			if rows:
+				small.append((mat, rows))
+			if rows or not ids:
+				(OUT / f'{mat}.png').unlink(missing_ok=True)
+	sheet([(f'{m}: {h}', n, c) for m, its in small for h, n, c in its],
+		f'stones with few sets: {", ".join(m for m, _ in small)}', OUT / 'small_stones.png')
 	with open(OUT / 'blocks.csv', 'w', newline='') as fh:
 		w = csv.DictWriter(fh, ['material', 'id', 'name', 'family', 'mark'], lineterminator='\n')
 		w.writeheader()
 		w.writerows(sorted(table, key=lambda r: (r['material'], r['family'], r['id'])))
+	with open(OUT / 'ranking.csv', 'w', newline='') as fh:
+		w = csv.DictWriter(fh, ['material', 'blocks', 'families', 'mods'], lineterminator='\n')
+		w.writeheader()
+		w.writerows(sorted(ranking, key=lambda r: (-r['families'], -r['blocks'])))
 
 
 if __name__ == '__main__':
