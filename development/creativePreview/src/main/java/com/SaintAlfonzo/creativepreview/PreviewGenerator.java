@@ -5,6 +5,11 @@ import com.mojang.datafixers.util.Pair;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import net.minecraft.core.BlockPos;
+import net.minecraft.util.RandomSource;
+import net.minecraft.world.level.levelgen.NoiseSettings;
+import net.minecraft.world.level.levelgen.feature.ConfiguredFeature;
+import net.minecraft.world.level.levelgen.feature.Feature;
+import net.minecraft.world.level.levelgen.feature.configurations.TreeConfiguration;
 import net.minecraft.core.Holder;
 import net.minecraft.core.HolderSet;
 import net.minecraft.core.Registry;
@@ -59,6 +64,7 @@ public final class PreviewGenerator extends NoiseBasedChunkGenerator {
 	private final Registry<Biome> biomes;
 	private final Holder<NoiseGeneratorSettings> plain;
 	private final Map<Long, Shaper.Columns> columns = new ConcurrentHashMap<>();
+	private static final Set<String> POND = Set.of("terralith:highlands/lake", "terralith:mountains/misty/tuff_lake", "terralith:mountains/misty/v_lake", "terralith:taiga/birch/pond");
 	private volatile Set<PlacedFeature> wanted;
 
 	private PreviewGenerator(Registry<StructureSet> sets, Registry<NormalNoise.NoiseParameters> noises, Registry<Biome> biomes,
@@ -76,9 +82,9 @@ public final class PreviewGenerator extends NoiseBasedChunkGenerator {
 		if (w == null) throw new IllegalStateException("This save needs the world file creativepreview/" + name + ".zip in the game folder");
 		Fields f = new Fields(w);
 		NoiseGeneratorSettings s = plain.value();
-		NoiseGeneratorSettings t = new NoiseGeneratorSettings(s.noiseSettings(), s.defaultBlock(), s.defaultFluid(), s.noiseRouter().mapAll(f), s.surfaceRule(),
+		NoiseGeneratorSettings t = new NoiseGeneratorSettings(new NoiseSettings(-64, PreviewWorlds.HEIGHT, s.noiseSettings().noiseSizeHorizontal(), s.noiseSettings().noiseSizeVertical()), s.defaultBlock(), s.defaultFluid(), s.noiseRouter().mapAll(f), s.surfaceRule(),
 				s.spawnTarget(), s.seaLevel(), true, s.aquifersEnabled(), false, s.useLegacyRandomSource());
-		if (f.found.size() != 4) throw new IllegalStateException("Creative Preview found only these formulas to replace: " + f.found + "; is Tectonic's data pack on?");
+		if (f.found.size() != 5) throw new IllegalStateException("Creative Preview found only these formulas to replace: " + f.found + "; is Tectonic's data pack on?");
 		return new PreviewGenerator(sets, noises, biomes, plain, Holder.direct(t), w);
 	}
 
@@ -101,12 +107,32 @@ public final class PreviewGenerator extends NoiseBasedChunkGenerator {
 						default -> false;
 					};
 					for (Holder<PlacedFeature> h : steps.get(i))
-						if (all || h.value().feature().value().feature() instanceof DiskFeature) w.add(h.value());
+						if (!pond(h) && (all || h.value().feature().value().feature() instanceof DiskFeature)) w.add(h.value());
 				}
 			}
 			wanted = w;
 		}
 		return w.contains(feature);
+	}
+
+	/** Trees with low leaves, boulders, icicles and ponds stay away from rivers and lakes (RIV-123, RIV-124, RIV-132). */
+	public boolean keepsOff(ConfiguredFeature<?, ?> f, RandomSource random, BlockPos pos) {
+		boolean tree = f.config() instanceof TreeConfiguration, rock = f.feature() == Feature.FOREST_ROCK, icicles = f.feature().getClass().getSimpleName().startsWith("Icicle");
+		if (!tree && !rock && !icicles || !inside(new ChunkPos(pos))) return false;
+		double d = world.water(pos.getX() + .5, pos.getZ() + .5);
+		if (rock) return d < 7;
+		if (icicles) return d < 9 && pos.getY() > 62;
+		if (d >= 10 || Palette.has(world.biomes[world.biome(pos.getX(), pos.getZ())], "mangrove")) return false;
+		if (d < 2) return true;
+		TreeConfiguration t = (TreeConfiguration) f.config();
+		RandomSource own = RandomSource.create(pos.asLong());
+		int high = t.trunkPlacer.getTreeHeight(own);
+		return high - t.foliagePlacer.foliageHeight(own, high, t) < 5;
+	}
+
+	/** Terralith's own ponds, except in land that is built around them. */
+	private boolean pond(Holder<PlacedFeature> h) {
+		return h.unwrapKey().map(k -> k.location().toString()).filter(POND::contains).isPresent();
 	}
 
 	private boolean inside(ChunkPos p) {
@@ -135,6 +161,7 @@ public final class PreviewGenerator extends NoiseBasedChunkGenerator {
 		} finally {
 			TOPS.remove();
 		}
+		Palette.lay(world, chunk, of(chunk));
 	}
 
 	@Override
@@ -146,8 +173,10 @@ public final class PreviewGenerator extends NoiseBasedChunkGenerator {
 
 	@Override
 	public void applyBiomeDecoration(@NotNull WorldGenLevel level, @NotNull ChunkAccess chunk, @NotNull StructureManager structures) {
-		columns.remove(chunk.getPos().toLong());
-		if (inside(chunk.getPos())) super.applyBiomeDecoration(level, chunk, structures);
+		Shaper.Columns c = columns.remove(chunk.getPos().toLong());
+		if (!inside(chunk.getPos())) return;
+		super.applyBiomeDecoration(level, chunk, structures);
+		Growth.grow(level, world, chunk.getPos(), c == null ? Shaper.columns(world, chunk) : c);
 	}
 
 	@Override

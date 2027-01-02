@@ -58,8 +58,12 @@ public final class Pregen {
 		return server.getWorldPath(LevelResource.ROOT).resolve("creativepreview_" + world.name + ".txt");
 	}
 
-	static boolean begun(MinecraftServer server, PreviewWorld world) {
-		return Files.exists(file(server, world));
+	static boolean finished(MinecraftServer server, PreviewWorld world) {
+		try {
+			return Files.exists(file(server, world)) && Integer.parseInt(Files.readString(file(server, world)).trim()) >= world.chunks;
+		} catch (IOException | NumberFormatException e) {
+			return false;
+		}
 	}
 
 	private static synchronized void next(MinecraftServer server) {

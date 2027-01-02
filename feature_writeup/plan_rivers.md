@@ -463,8 +463,8 @@ The game builds the world of a map in a stripped instance. Nothing of it ships; 
   - Cave biomes, ores, dungeons, springs and lava lakes are left out. The game rules stop creatures, weather, daylight and random growth, so that the laid water stays still.
   - Commands: `/cpreview go <world>`, `speed <1 to 40>`, `pregen <world>`, `status`, `stop`, `list`. Several worlds are generated one after another; a stopped run goes on where it was.
 - **Check:** `continents_src/world_check.py` reads the finished world and compares ground, water heights and open places with the file.
-- **Instance:** `tools/preview_instance.py GAME_DIR` fills an empty instance (Minecraft 1.19.2, Forge 43.3.9) with seven mods, the pack's configs, the world files and the generated save. Distant Horizons only shows chunks that exist there.
-  The player arrives as a spectator in the first world that has ground. Run it again after a rebuild or a new world file; the save stays.
+- **Instance:** `tools/preview_instance.py GAME_DIR` fills an empty instance (Minecraft 1.19.2, Forge 43.3.9) with ten mods, the pack's configs, the world files and a save of the same name. World files that are no longer used go to `creativepreview/old`. Distant Horizons only shows chunks that exist there.
+  The player arrives as a spectator in an empty overworld, where a world that is not finished starts to generate by itself; once all are finished the player arrives in the first one. Run it again after a rebuild or a new world file; saves stay.
 - **First world, 2027-01-01** (`s35_r1_lake111`, 1,232 x 1,024 blocks, seed 35): [from above](seed_preview/preview_s35_lake111_above.png), [in the game](seed_preview/preview_s35_lake111_game.png). Half of the ground is within 0.7 blocks of the
   map, all lake and river water stands at its height. At steep slopes nine of ten points are within 10 blocks.
 - **Time and space, measured:** 41 to 46 chunks a second on a server, 32 to 37 in the client with the game open. The west continent of seed 35, roll 1 (`s35_r1`) has 141,514 chunks: about 70 minutes in the client, 2.1 GB.
@@ -472,7 +472,7 @@ The game builds the world of a map in a stripped instance. Nothing of it ships; 
 - **Ground 4.3 blocks lower than on the maps.** Measured in a save of the pack (6,046 points, the same from y 64 to 160) and in a preview world. All continent and river maps show the ground too high by that much. The world files add it, so
   that the game shows the map. The real generation raises the ground by the same 4.3 (RIV-115).
 
-## 9. Beds, banks and shores (RIV-117 to RIV-119, RIV-155 to RIV-159, nothing built)
+## 9. Beds, banks and shores (RIV-117 to RIV-119, RIV-155 to RIV-159)
 
 Measured in the test world on seed 35 ([lake from above](seed_preview/preview_s35_lake111_shore.png), 5 pixels per block). How other mods do it: [river_mods.md](briefs/river_mods.md) 2b.
 
@@ -530,7 +530,7 @@ Enlarging a lake at sea level makes it wider and deeper; its water stays at sea 
 
 ## 11. Next test world (RIV-120 to RIV-162)
 
-Measured in the generated continent of seed 35, roll 1 ([fault map](seed_preview/preview_s35_r1_faults.png)): 179 islets under 1,000 blocks, 169 dry holes, 21 cut peaks, three tunnel ends short of the sea, one river that ends 65 blocks short of the next, one join that sticks out.
+Measured in the generated continent of seed 35, roll 1 ([fault map](seed_preview/preview_s35_r1_faults.png)): 179 islets under 1,000 blocks, 169 dry holes, 21 cut peaks, three tunnel ends short of the sea, one river that ends 65 blocks short of the next, one join that sticks out (the northernmost underground river at the continent river; point 10, moved there 2027-01-02).
 
 Seed 35, x -5,900 to -900, z -700 to 5,200, lakes and rivers about 3 times as dense, top of the world at y 384. First one roll, then two more. Generation runs while the player waits in an empty place where nothing else loads.
 
@@ -544,6 +544,22 @@ Seed 35, x -5,900 to -900, z -700 to 5,200, lakes and rivers about 3 times as de
 
 Calculated water speeds are kept in the world file and can be shown by a command; the water itself stays frozen vanilla water. **Later:** own water blocks with current, white water on the map (`biomes #35`), ponds and streams, and rivers below sea level with the cave update (RIV-143).
 
+### 11.1 Built (2027-01-02)
+
+Map: [seed 35, roll 1, three times as dense](seed_preview/topo_35_dense_roll1.png). In the game: [rivers and lakes](seed_preview/preview_s35_n1_open.png), [tunnels, a mouth and a join](seed_preview/preview_s35_n1_tunnels.png).
+
+- **World file `s35_n1`:** 94,552 chunks, 10 lakes above sea level (y 76 to 197), about 45 minutes and 2.7 GB (35 chunks a second on a server). Files of the version before (`s35_r1`) cannot be read any more.
+- **Blocky cliffs (RIV-149), cause:** Tectonic's rugged land (`tectonic:overworld/wackiness`) is switched on by the sign of the ridge value. Our ridges jump from -0.22 to 0.22, so it starts at full strength from one block to the next.
+  The preview fades it in over 130 blocks, at 0.8 of its strength. The real continents need the same (`biomes #34`).
+- **Ends (`flows.py`, `tidy`):** every end meets the sea, a lake or another river, in the direction of that river. Rivers no longer run along a coast. One end outside the test area, at 6,860, 12,420, still meets nothing.
+- **Tunnel mouths:** a valley ends where a tunnel begins. Without that rule the mouth of a river cut its wide valley into the mountain on both sides of its tunnel.
+- **Water of the frozen plateau lake:** Immersive Weathering's icicles covered it in dense fields; they keep off lakes and rivers in the preview.
+- **Waiting place:** Terralith replaces the overworld with its own, also in a world made as empty. Creative Preview now sets the empty one itself.
+
+**Agent defaults, unconfirmed:** a straight starts at 48 blocks; plateaus need 110 blocks of flat ground at y 150 or more, two of three get a lake; valleys of tunnel mouths 28 blocks at most; rugged land at 0.8.
+
+**Not built yet:** breakouts between basins (RIV-144); ways from tunnels into caves are alcoves only (RIV-142); forks differ only by rounding and wobble (RIV-133). Overhang waterfalls into the sea are built (RIV-127), but this roll has no river that reaches a high enough cliff.
+
 ## Order
 
 | Step | What | Who | Built | Run state | Blocker |
@@ -554,7 +570,7 @@ Calculated water speeds are kept in the world file and can be shown by a command
 | 4 | Trial in the preview: sea level rivers, high lakes and ponds (section 6), temperate | agent | 2026-12-31 | n/a | |
 | 5 | Trial on seed 34: real lakes, underground rivers with links, still rivers above sea level (6.0); then, when the still water stands, lakes, ponds, flowing rivers and streams; then seeds 35 and 36 | agent | in part | n/a | step 4 |
 | 5b | Preview worlds (section 8): a 1,000 x 1,000 test on seed 35, then its west continent, roll 1; seed 34 roll 2 later | agent, owner looks | 2027-01-01 | both worlds of seed 35 generated and looked at by the owner (RIV-120 to RIV-158) | |
-| 5c | Next test world: sections 9 to 11, one roll first, then two more | agent, owner looks | no | not run | |
+| 5c | Next test world: sections 9 to 11, one roll first, then two more | agent, owner looks | 2027-01-02, first roll | spots checked on a server and in a client; waits for the owner's look | |
 | 6 | Creative Streams: water blocks with current, then each part of section 7 | agent | no | not run | step 5; `biomes #34` |
 
 ## Running changes
@@ -581,3 +597,4 @@ Calculated water speeds are kept in the world file and can be shown by a command
 - 2027-01-01: RIV-115 and RIV-116: the real generation raises the ground by 4.3 blocks; file of the west continent of seed 35; the owner's instance filled.
 - 2027-01-01: first notes of the owner on the test world (RIV-117 to RIV-119); causes measured, section 9 drafted, RIV-D12 to RIV-D15 opened.
 - 2027-01-01: the owner's notes on the whole west continent taken in (RIV-120 to RIV-167), faults measured and mapped, flow model (section 10) and next test world (section 11) written; RIV-D6 and RIV-D12 to RIV-D15 answered.
+- 2027-01-02: first roll of the next test world built (section 11.1): flow model, new beds, banks and tunnels, taller world, empty waiting place; map and pictures; point 10 of the fault map corrected by the owner.

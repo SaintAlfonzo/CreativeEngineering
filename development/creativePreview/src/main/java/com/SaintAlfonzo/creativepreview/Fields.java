@@ -20,7 +20,7 @@ import java.util.Set;
  */
 public final class Fields implements DensityFunction.Visitor {
 	private static final String LAND = "minecraft:overworld/continents", RANGES = "tectonic:overworld/ridges",
-			EROSION = "tectonic:overworld/erosion", OFFSET = "minecraft:overworld/offset";
+			EROSION = "tectonic:overworld/erosion", OFFSET = "minecraft:overworld/offset", RUGGED = "tectonic:overworld/wackiness";
 	private final PreviewWorld world;
 	private final Map<DensityFunction, DensityFunction> same = new HashMap<>();
 	private final Map<String, DensityFunction> made = new HashMap<>();
@@ -40,7 +40,7 @@ public final class Fields implements DensityFunction.Visitor {
 	public DensityFunction named(Holder<DensityFunction> holder) {
 		String id = holder.unwrapKey().map(ResourceKey::location).map(Object::toString).orElse("");
 		switch (id) {
-			case LAND, RANGES, EROSION, OFFSET -> found.add(id);
+			case LAND, RANGES, EROSION, OFFSET, RUGGED -> found.add(id);
 			default -> {
 				return null;
 			}
@@ -51,6 +51,7 @@ public final class Fields implements DensityFunction.Visitor {
 			case LAND -> flat(world.continents, 1, false);
 			case RANGES -> flat(world.ridges, 1, true);
 			case EROSION -> flat(world.erosion, 1, false);
+			case RUGGED -> DensityFunctions.mul(holder.value().mapAll(this), flat(world.calm, 1, false));      // no walls where the ranges change their sign (RIV-149)
 			default -> DensityFunctions.add(holder.value().mapAll(this), flat(world.lift, 1 / 128., false));
 		};
 		made.put(id, f);

@@ -61,12 +61,20 @@ public final class CreativePreview {
 		s.overworld().setDayTime(6000);
 	}
 
-	/** Who stands in the empty overworld is brought to the first preview world with generated ground, else to the first. */
+	/**
+	 * Who stands in the empty overworld waits there while a world is being generated, so that nothing else is loaded, and is
+	 * brought to the first preview world once all are finished (RIV-154).
+	 */
 	private static void arrive(PlayerEvent.PlayerLoggedInEvent event) {
-		if (event.getEntity() instanceof ServerPlayer p && p.level.dimension() == Level.OVERWORLD && !PreviewWorlds.all().isEmpty()) {
-			go(p, PreviewWorlds.all().values().stream().filter(w -> Pregen.begun(p.server, w)).findFirst().orElseGet(() -> PreviewWorlds.all().values().iterator().next()));
-			p.displayClientMessage(Component.literal("/cpreview go <world> | speed <1 to 40> | pregen <world> | list"), false);
+		if (!(event.getEntity() instanceof ServerPlayer p) || p.level.dimension() != Level.OVERWORLD || PreviewWorlds.all().isEmpty()) return;
+		p.setGameMode(GameType.SPECTATOR);
+		java.util.List<PreviewWorld> open = PreviewWorlds.all().values().stream().filter(w -> !Pregen.finished(p.server, w)).toList();
+		if (open.isEmpty()) go(p, PreviewWorlds.all().values().iterator().next());
+		else {
+			for (PreviewWorld w : open) p.displayClientMessage(Component.literal(Pregen.start(p.server, w.name)), false);
+			p.displayClientMessage(Component.literal("Wait here, nothing else is loaded. When it is finished: /cpreview go " + open.get(0).name), false);
 		}
+		p.displayClientMessage(Component.literal("/cpreview go <world> | speed <1 to 40> | pregen <world> | status | stop | list"), false);
 	}
 
 	private static void go(ServerPlayer p, PreviewWorld w) {

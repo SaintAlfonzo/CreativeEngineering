@@ -6,12 +6,13 @@
 
 GAME_DIR   folder of a Minecraft 1.19.2 instance with Forge 43.3.9 and no mods of its own
 --worlds   world files of world_export.py (default ~/.cache/ce_preview/worlds)
---save     a save with pregenerated worlds, copied as saves/CreativePreview when GAME_DIR has none yet
-           (default ~/.cache/ce_preview/CreativePreview; commands are switched on in the copy)
+--save     a save with these worlds, copied under its own name when GAME_DIR has none of that name yet
+           (default ~/.cache/ce_preview/save/*, the newest; commands are switched on in the copy)
 
-Mods: terrain (Tectonic, Terralith), viewing (Rubidium, Distant Horizons, Xaero's maps) and Creative Preview. Configs
+Mods: terrain (Tectonic, Terralith), blocks of the river beds (Immersive Weathering, Twigs), viewing (Rubidium, Distant Horizons, Xaero's maps) and Creative Preview. Configs
 are the pack's, except that Distant Horizons only shows chunks that exist. Run again after a rebuild or a new world
-file: mods and world files are replaced, the save and options.txt stay. Refuses while a game runs in GAME_DIR.
+file: mods and world files are replaced (world files that are not in DIR go to creativepreview/old, a later version
+cannot read them), saves and options.txt stay. Refuses while a game runs in GAME_DIR.
 """
 import argparse
 import glob
@@ -23,7 +24,7 @@ import sys
 
 INST = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
 CACHE = os.path.expanduser("~/.cache/ce_preview")
-MODS = ("tectonic-forge-*", "Terralith_*", "rubidium-mc*", "DistantHorizons-*", "xaerominimap-forge-*", "xaeroworldmap-forge-*")
+MODS = ("tectonic-forge-*", "Terralith_*", "rubidium-mc*", "DistantHorizons-*", "xaerominimap-forge-*", "xaeroworldmap-forge-*", "immersive_weathering-*", "moonlight-*", "twigs-forge-*")
 OWN = os.path.join(INST, "development/creativePreview/build/libs/creativePreview-*.jar")
 CONFIGS = ("tectonic.json", "DistantHorizons.toml", "rubidium-options.json", "xaero")
 DH = {"generatorPlan": '"CHUNKS_ONLY"', "chunkGeneratorMode": '"PRE_EXISTING_ONLY"', "lodChunkRenderDistanceRadius": "128"}
@@ -50,7 +51,7 @@ def main():
 	a = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
 	a.add_argument("game")
 	a.add_argument("--worlds", default=CACHE + "/worlds")
-	a.add_argument("--save", default=CACHE + "/CreativePreview")
+	a.add_argument("--save", default=None)
 	a.add_argument("--windowed", action="store_true")
 	a = a.parse_args()
 	game = os.path.abspath(a.game)
@@ -94,9 +95,15 @@ def main():
 	to = os.path.join(game, "creativepreview")
 	os.makedirs(to, exist_ok=True)
 	worlds = sorted(glob.glob(os.path.join(a.worlds, "*.zip")))
+	names = {os.path.basename(w) for w in worlds}
+	for old in glob.glob(os.path.join(to, "*.zip")):
+		if os.path.basename(old) not in names:
+			os.makedirs(os.path.join(to, "old"), exist_ok=True)
+			os.replace(old, os.path.join(to, "old", os.path.basename(old)))
 	for w in worlds:
 		shutil.copy2(w, to)
-	save = os.path.join(game, "saves", "CreativePreview")
+	a.save = os.path.abspath(a.save or one(CACHE + "/save/*"))
+	save = os.path.join(game, "saves", os.path.basename(a.save))
 	if os.path.isdir(a.save) and not os.path.exists(os.path.join(save, "level.dat")):
 		shutil.copytree(a.save, save, ignore=shutil.ignore_patterns("session.lock", "playerdata"), dirs_exist_ok=True)
 		p = os.path.join(save, "level.dat")
@@ -108,7 +115,7 @@ def main():
 		with gzip.open(p, "wb") as f:
 			f.write(d[:i] + b"\x01" + d[i + 1:])
 	there = os.path.exists(os.path.join(save, "level.dat"))
-	print(f"{len(jars)} mods, {len(worlds)} world files, save {'there' if there else 'missing'}")
+	print(f"{len(jars)} mods, {len(worlds)} world files, save {os.path.basename(a.save)} {'there' if there else 'missing'}")
 
 
 if __name__ == "__main__":

@@ -22,6 +22,7 @@ from PIL import Image, ImageDraw
 sys.path.insert(0, str(Path(__file__).resolve().parent)); import world_map as W
 STYLE = W.SEED / 'topo_style.json'
 VANILLA = (150, 60, 170)
+DENSE = 1.
 UNBENT = 'dfeccb435'                             # the last commit with unbent layers of seeds 34 to 36
 HIGH_LAKE, TUNNEL, OPEN, FLOW, ABOVE, FALL, CLIMB = (30, 84, 180), (126, 40, 140), (214, 60, 130), (20, 70, 170), (0, 140, 130), (240, 120, 20), (250, 180, 0)
 POOL, STREAM, SPRING, LEVEL = (46, 158, 84), (14, 116, 52), (150, 196, 30), (52, 112, 205)
@@ -220,7 +221,7 @@ def trials(no, box, px, step, per, rolls, static=False, small=False):      # sev
 	with Pool(min(3, len(rolls))) as p: return dict(zip(rolls, p.starmap(trial, [(no, box, px, step, per, r, static, small) for r in rolls])))
 
 def trial(no, box, px, step, per, roll, static=False, small=False):      # one roll: its world, and the waters of continents_src/water_net.py with their beds cut into the ground
-	sys.path.insert(0, str(W.SEED / 'continents_src')); w = lake_world(no, box, px, step, roll); import water_net; r = water_net.trial(w, box, per, roll, static, small); print(f'seed {no} roll {roll}:', {k: v for k, v in r[-2].items() if k not in ('flow', 'brooks')}, *[f'  lake y {e["level"]}, {e["wide"]:.0f} wide: ' + (f'check {e["check"]}, {e["length"]} long to a {e["end"]}, {e["dug"]} blocks dug, deepest cut {e["cut"]}, level share {e["flat"]}, longest {e["longest"]}, drops {e["drops"]}' if e['check'] else 'no river') for e in r[-2]['flow']], *[f'  stream {e["sort"]} {KIND[e["start"]]} {e["out_of"]} -> {KIND[e["end"]]} {e["into"]}: {e["length"]} long, fall {e["fall"]}, {e["dug"]} dug, cut {e["cut"]}, steepest {e["steep"]}, ratio {e["ratio"]}' for e in r[-2]['brooks']], sep='\n', flush=True); return w, r
+	sys.path.insert(0, str(W.SEED / 'continents_src')); w = lake_world(no, box, px, step, roll); import water_net; water_net.DENSE = DENSE; r = water_net.trial(w, box, per, roll, static, small); print(f'seed {no} roll {roll}:', {k: v for k, v in r[-2].items() if k not in ('flow', 'brooks')}, *[f'  lake y {e["level"]}, {e["wide"]:.0f} wide: ' + (f'check {e["check"]}, {e["length"]} long to a {e["end"]}, {e["dug"]} blocks dug, deepest cut {e["cut"]}, level share {e["flat"]}, longest {e["longest"]}, drops {e["drops"]}' if e['check'] else 'no river') for e in r[-2]['flow']], *[f'  stream {e["sort"]} {KIND[e["start"]]} {e["out_of"]} -> {KIND[e["end"]]} {e["into"]}: {e["length"]} long, fall {e["fall"]}, {e["dug"]} dug, cut {e["cut"]}, steepest {e["steep"]}, ratio {e["ratio"]}' for e in r[-2]['brooks']], sep='\n', flush=True); return w, r
 
 def other(no, x, z, q, roll):                    # one panel of one seed
 	h = q.size / 2; box = (x - h, z - h, x + h, z + h); w, made = trial(no, box, q.size / q.px, q.step, q.per, roll, q.static, q.ponds) if q.water == ['trial'] else (W.World(no, W.Frame(box, q.size / q.px), q.step), None); return f'Seed {no}', panel(w, q.water[0], look(q.look[0], q.set), box, q.step, None, made), box
@@ -244,7 +245,7 @@ TITLES = {'none': 'Ground', 'noise': 'Rivers by noise (the vanilla rule, as the 
 def main():
 	a = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter); A = a.add_argument
 	A('seed', type=int); A('--at', nargs=2, type=int, required=True, metavar=('X', 'Z')); A('--size', type=int, default=4000); A('--step', type=int, default=5, help='blocks; the noises change every 4'); A('--water', nargs='+', choices=tuple(TITLES), default=['none']); A('--look', nargs='+', default=['lines']); A('--set', nargs='+', default=[]); A('--px', type=int, default=1400, help='pixels per panel'); A('--mark', nargs=3, type=int, metavar=('X', 'Z', 'SIZE')); A('--title'); A('--out'); A('--rolls', nargs='+', type=int, default=[1], help='trial: one panel per roll'); A('--static', action='store_true', help='trial: only water at sea level'); A('--ponds', action='store_true', help='trial: ponds and streams too'); A('--also', nargs=3, type=int, action='append', default=[], metavar=('SEED', 'X', 'Z'), help='one more panel of another seed, same size'); A('--cols', type=int, default=3, help='panels per row, with --also'); A('--per', type=float, default=16, help='trial: square kilometers of land per river')
-	q = a.parse_args(); W.CACHE.mkdir(exist_ok=True); h = q.size / 2; box = (q.at[0] - h, q.at[1] - h, q.at[0] + h, q.at[1] + h); f = W.Frame(box, q.size / q.px); w = None if q.also or q.water == ['trial'] else W.World(q.seed, f, q.step); P = []; B = []
+	A('--dense', type=float, default=1., help='trial: times as many lakes and rivers as usual'); q = a.parse_args(); global DENSE; DENSE = q.dense; W.CACHE.mkdir(exist_ok=True); h = q.size / 2; box = (q.at[0] - h, q.at[1] - h, q.at[0] + h, q.at[1] + h); f = W.Frame(box, q.size / q.px); w = None if q.also or q.water == ['trial'] else W.World(q.seed, f, q.step); P = []; B = []
 	if q.also:                                       # several seeds, one roll each
 		with Pool(3) as p: R = p.starmap(other, [(n, x, z, q, q.rolls[0]) for n, x, z in [(q.seed, *q.at)] + q.also], 1)
 		P = [e[:2] for e in R]; B = [e[2] for e in R]; q.look = q.look[:1]

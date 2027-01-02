@@ -89,13 +89,17 @@ def rivers(w, roll, y, sea, lake, river, tunnel, high, under):      # y: ground 
 			if not p or len(p) < 3: continue
 			i = p[-1]; z = line(p); to = math.floor(stand[i]) if k < 2 else 0; q = tuple(np.floor((z + (W.HZ, W.HX)) / Q).astype(int).clip(0, np.array(y.shape) - 1).T); g = np.where(stand[q] < 0, at(y, z), np.minimum(at(y, z), stand[q])); top = np.minimum.accumulate(np.minimum(np.where(stand[q] < 0, g, 1e3) - 1, lv)); top[0] = lv
 			if k == 2: to = math.floor(top[-1])
+			falls = False
+			if k == 0 and kind[i] == 0:                  # the sea behind a cliff: the river keeps its height up to the edge and falls (RIV-44, RIV-127, RIV-146)
+				dry = np.flatnonzero(g >= 68); lip = int(dry[-1]) if len(dry) else 0; edge_ = math.floor(top[:lip + 1].min()) if lip > 5 else 0
+				if edge_ >= 69: falls = True; to = edge_; n_ = min(lip + 5, len(z)); z, g, top = z[:n_], np.r_[g[:lip + 1], np.full(n_ - lip - 1, g[lip])], np.full(n_, 1e3); q = tuple(v[:n_] for v in q); top[:lip + 1] = np.minimum.accumulate(np.minimum(g[:lip + 1] - 1, lv)); top[lip + 1:] = top[lip]; top[0] = lv
 			if to > 62 and (to - top).max() > 1.5 or k == 2 and to < KN['drain'][0]: continue
 			top = np.maximum(top, to); top[-1] = to; s = np.arange(len(z)) * 10.; v = steps(top + 1e-6, np.where(stand[q] < 0, g, 1e3), int(lv), int(to), half)
 			if v is None: continue
 			all_ = float(sum(area(np.maximum(g - v, 0), half)) * 10)
 			if all_ <= dug and not flows[q][:-8].any(): break
 		else: continue
-		e.update(check=k + 1, points=z, water=v, length=round(s[-1]), dug=round(all_), cut=round(float((g - v).max()), 1), steep=round(float((v[:-1] - v[1:]).max() / 10), 2), end=('sea', 'lake', 'river', 'high lake', 'flowing river')[kind[i]] if k < 2 else 'tunnel', **stairs(v), **({'down': sink[i], 'to': to} if k == 2 else {}))
+		e.update(check=k + 1, points=z, water=v, length=round(s[-1]), dug=round(all_), cut=round(float((g - v).max()), 1), steep=round(float((v[:-1] - v[1:]).max() / 10), 2), end=('sea', 'lake', 'river', 'high lake', 'flowing river')[kind[i]] if k < 2 else 'tunnel', **stairs(v), falls=falls, to_lake=next((m for m, (c_, _, _) in enumerate(high) if k < 2 and kind[i] == 3 and (c_ == i).all(1).any()), None), **({'down': sink[i], 'to': to} if k == 2 else {}))
 		for a, l in zip(zip(*[v_.tolist() for v_ in q]), v):
 			if stand[a] < 0: stand[a] = l; kind[a] = 4; flows[a] = True; y[a] = min(y[a], l + 1)
 	return out

@@ -63,24 +63,28 @@ public final class PreviewWorld {
 
 	public enum Kind { VALLEY, TUNNEL, ELEVATED }
 
-	/** A lake above sea level: blocks to its shore (negative inside) and the ground of its basin. */
-	public record Lake(int level, Grid edge, Grid bed) {
+	/** A lake above sea level: blocks to its shore (negative inside), its depth in the middle, and whether ice covers it. */
+	public record Lake(int level, Grid edge, double depth, boolean ice) {
 	}
 
-	/** Ten blocks of a river: both ends with the height of the water, half the width and the rise of the banks. */
-	public record Piece(Kind kind, double x0, double z0, double l0, double h0, double s0, double x1, double z1, double l1, double h1,
-						double s1, double join0, double join1) {
+	/** One point of a river. {@code bend}: -1 to 1, which side is the outside of a curve; {@code lush}: how much grows in a tunnel. */
+	public record Point(double x, double z, double level, double half, double depth, double valley, double roof, double bend, double lush, double speed) {
+	}
+
+	/** Ten blocks of a river. {@code falls}: it ends at a cliff and falls into the sea. */
+	public record Piece(int river, Kind kind, boolean falls, Point a, Point b) {
 	}
 
 	public final String name;
 	public final long seed;
-	public final Grid continents, ridges, erosion, lift, ground;
+	public final Grid continents, ridges, erosion, lift, ground, calm, plug;
 	public final String[] biomes;
 	public final int lookX, lookZ, chunks, minX, minZ, sizeX, sizeZ;
 	public final List<Lake> lakes = new ArrayList<>();
 	private final byte[] biome, mask;
 	private final int bx0, bz0, bw, bh, bstep;
 	private final Map<Long, List<Piece>> pieces = new HashMap<>();
+	private final Map<Long, List<Lake>> near = new java.util.concurrent.ConcurrentHashMap<>();
 
 	public PreviewWorld(Path file) throws IOException {
 		try (ZipFile zip = new ZipFile(file.toFile())) {
@@ -93,6 +97,8 @@ public final class PreviewWorld {
 			erosion = grid(zip, "erosion", g);
 			lift = grid(zip, "lift", g);
 			ground = grid(zip, "ground", g);
+			calm = grid(zip, "calm", g);
+			plug = grid(zip, "plug", g);
 			JsonObject b = meta.getAsJsonObject("biomes");
 			bx0 = b.get("x0").getAsInt();
 			bz0 = b.get("z0").getAsInt();
@@ -121,9 +127,10 @@ public final class PreviewWorld {
 				l.addProperty("w", size);
 				l.addProperty("h", size);
 				String f = l.get("file").getAsString();
-				lakes.add(new Lake(l.get("level").getAsInt(), grid(zip, f + "_edge", l), grid(zip, f + "_bed", l)));
+				lakes.add(new Lake(l.get("level").getAsInt(), grid(zip, f + "_edge", l), l.get("depth").getAsDouble(), l.get("ice").getAsBoolean()));
 			}
-			for (var e : meta.getAsJsonArray("rivers")) river(e.getAsJsonObject());
+			int k = 0;
+			for (var e : meta.getAsJsonArray("rivers")) river(k++, e.getAsJsonObject());
 		}
 	}
 
@@ -142,19 +149,20 @@ public final class PreviewWorld {
 		return new Grid(v, o.get("x0").getAsDouble(), o.get("z0").getAsDouble(), o.get("w").getAsInt(), o.get("h").getAsInt(), o.get("step").getAsDouble());
 	}
 
-	private void river(JsonObject o) {
+	private void river(int number, JsonObject o) {
 		Kind kind = Kind.valueOf(o.get("kind").getAsString().toUpperCase(java.util.Locale.ROOT));
-		JsonArray join = o.getAsJsonArray("join"), points = o.getAsJsonArray("points");
-		double j0 = join.get(0).getAsDouble(), j1 = join.get(1).getAsDouble();
-		double[] a = null;
-		for (var e : points) {
-			double[] p = new double[5];
-			for (int i = 0; i < 5; i++) p[i] = e.getAsJsonArray().get(i).getAsDouble();
+		boolean falls = o.get("falls").getAsBoolean();
+		Point a = null;
+		for (var e : o.getAsJsonArray("points")) {
+			double[] v = new double[10];
+			for (int i = 0; i < 10; i++) v[i] = e.getAsJsonArray().get(i).getAsDouble();
+			Point p = new Point(v[0], v[1], v[2], v[3], v[4], v[5], v[6], v[7], v[8], v[9]);
 			if (a != null) {
-				Piece s = new Piece(kind, a[0], a[1], a[2], a[3], a[4], p[0], p[1], p[2], p[3], p[4], j0, j1);
-				double r = (kind == Kind.TUNNEL ? 4 : j1) + Math.max(a[3], p[3]);
-				for (int cx = (int) Math.floor((Math.min(a[0], p[0]) - r) / 16); cx <= Math.floor((Math.max(a[0], p[0]) + r) / 16); cx++)
-					for (int cz = (int) Math.floor((Math.min(a[1], p[1]) - r) / 16); cz <= Math.floor((Math.max(a[1], p[1]) + r) / 16); cz++)
+				Piece s = new Piece(number, kind, falls, a, p);
+				// tunnels reach as far as the widest valley: it has to end where one begins
+				double r = (kind == Kind.TUNNEL ? 175 : 12 + 1.5 * Math.max(a.valley, p.valley)) + 1.5 * Math.max(a.half, p.half);
+				for (int cx = (int) Math.floor((Math.min(a.x, p.x) - r) / 16); cx <= Math.floor((Math.max(a.x, p.x) + r) / 16); cx++)
+					for (int cz = (int) Math.floor((Math.min(a.z, p.z) - r) / 16); cz <= Math.floor((Math.max(a.z, p.z) + r) / 16); cz++)
 						pieces.computeIfAbsent(ChunkPos.asLong(cx, cz), k -> new ArrayList<>()).add(s);
 			}
 			a = p;
@@ -164,6 +172,23 @@ public final class PreviewWorld {
 	/** The river pieces that can change something in this chunk. */
 	public List<Piece> pieces(ChunkPos pos) {
 		return pieces.getOrDefault(pos.toLong(), List.of());
+	}
+
+	/** Lakes whose reshaped shore can touch the chunk of this block. */
+	public List<Lake> lakesNear(int x, int z) {
+		return near.computeIfAbsent(ChunkPos.asLong(x >> 4, z >> 4), k -> {
+			int x0 = x >> 4 << 4, z0 = z >> 4 << 4;
+			return lakes.stream().filter(l -> x0 + 15 >= l.edge.x0 && z0 + 15 >= l.edge.z0 && x0 < l.edge.x0 + l.edge.w * l.edge.step && z0 < l.edge.z0 + l.edge.h * l.edge.step).toList();
+		});
+	}
+
+	/** Blocks to the nearest river or lake of the file, negative in the water, 99 when far; tunnels do not count. */
+	public double water(double x, double z) {
+		double d = 99;
+		for (Lake l : lakesNear((int) Math.floor(x), (int) Math.floor(z))) if (l.edge.has(x, z)) d = Math.min(d, l.edge.at(x, z));
+		Shaper.Near n = new Shaper.Near();
+		for (Piece p : pieces.getOrDefault(ChunkPos.asLong((int) Math.floor(x) >> 4, (int) Math.floor(z) >> 4), List.of())) if (p.kind != Kind.TUNNEL) n.look(p, x, z, Shaper.wobble(x, z));
+		return Math.min(d, n.d);
 	}
 
 	/** Is this chunk inside the outline; outside it nothing is generated. */

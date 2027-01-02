@@ -1,0 +1,81 @@
+land,band,blocks
+# land: a family (plains forest hills stone jungle dry swamp cold beach badlands) or one biome id, which wins. band: deep, shallow, edge, shore, top for rivers; lake_deep, lake_shallow for lakes; drop = where water falls; inside = flat side of a bend; steep = outside of a bend; tunnel_bed, tunnel_wall, tunnel_lush. keep = the block that is there
+plains,deep,minecraft:gravel:3 immersive_weathering:silt:3 minecraft:dirt:2 minecraft:clay:1
+plains,shallow,minecraft:sand:3 minecraft:gravel:3 immersive_weathering:silt:2 minecraft:clay:1
+plains,edge,minecraft:sand:2 immersive_weathering:silt:2 minecraft:coarse_dirt:2 minecraft:gravel:1 keep:3
+plains,shore,minecraft:coarse_dirt:2 immersive_weathering:silt:1 minecraft:rooted_dirt:1 keep:6
+plains,top,twigs:rocky_dirt:1 minecraft:coarse_dirt:1 keep:12
+plains,lake_deep,minecraft:clay:3 immersive_weathering:silt:4 minecraft:mud:2
+plains,lake_shallow,minecraft:sand:4 immersive_weathering:silt:2 minecraft:clay:1 minecraft:gravel:1
+forest,deep,minecraft:gravel:3 minecraft:cobblestone:1 immersive_weathering:silt:2 minecraft:mud:1
+forest,shallow,minecraft:gravel:4 minecraft:mossy_cobblestone:1 immersive_weathering:silt:2 minecraft:coarse_dirt:2
+forest,edge,minecraft:coarse_dirt:2 immersive_weathering:humus:2 minecraft:gravel:1 minecraft:moss_block:1 keep:3
+forest,shore,immersive_weathering:humus:2 minecraft:rooted_dirt:1 minecraft:podzol:1 minecraft:moss_block:1 keep:6
+forest,top,immersive_weathering:humus:1 twigs:rocky_dirt:1 keep:12
+forest,lake_deep,minecraft:mud:4 immersive_weathering:silt:3 minecraft:clay:2
+forest,lake_shallow,minecraft:gravel:3 immersive_weathering:silt:3 immersive_weathering:humus:1
+hills,deep,minecraft:gravel:4 minecraft:cobblestone:2 minecraft:stone:2
+hills,shallow,minecraft:gravel:4 minecraft:cobblestone:2 immersive_weathering:mossy_stone:1 immersive_weathering:silt:1
+hills,edge,minecraft:gravel:3 minecraft:cobblestone:1 twigs:rocky_dirt:2 keep:3
+hills,shore,twigs:rocky_dirt:3 minecraft:gravel:1 minecraft:coarse_dirt:1 keep:6
+hills,top,twigs:rocky_dirt:2 immersive_weathering:mossy_stone:1 keep:12
+hills,lake_deep,minecraft:gravel:3 immersive_weathering:silt:3 minecraft:clay:2
+hills,lake_shallow,minecraft:gravel:4 minecraft:cobblestone:1 immersive_weathering:silt:2
+stone,deep,minecraft:stone:3 minecraft:cobblestone:3 minecraft:gravel:3 minecraft:andesite:1
+stone,shallow,minecraft:cobblestone:3 minecraft:gravel:3 minecraft:stone:2 immersive_weathering:mossy_stone:1
+stone,edge,minecraft:gravel:2 minecraft:cobblestone:2 immersive_weathering:mossy_stone:1 keep:5
+stone,shore,minecraft:gravel:1 minecraft:cobblestone:1 immersive_weathering:mossy_stone:1 keep:8
+stone,top,keep:1
+stone,lake_deep,minecraft:gravel:4 minecraft:stone:2 minecraft:clay:2
+stone,lake_shallow,minecraft:gravel:4 minecraft:cobblestone:2 minecraft:stone:1
+jungle,deep,minecraft:mud:3 immersive_weathering:silt:3 minecraft:gravel:2
+jungle,shallow,minecraft:mud:3 immersive_weathering:silt:2 minecraft:clay:1 minecraft:mossy_cobblestone:1
+jungle,edge,minecraft:mud:2 minecraft:moss_block:3 minecraft:rooted_dirt:1 keep:3
+jungle,shore,minecraft:moss_block:3 minecraft:rooted_dirt:1 immersive_weathering:humus:1 keep:5
+jungle,top,minecraft:moss_block:2 keep:10
+jungle,lake_deep,minecraft:mud:4 immersive_weathering:silt:2 minecraft:clay:2
+jungle,lake_shallow,minecraft:mud:3 minecraft:clay:2 immersive_weathering:silt:2
+dry,deep,minecraft:sand:4 minecraft:gravel:2 minecraft:clay:1
+dry,shallow,minecraft:sand:5 minecraft:gravel:2 immersive_weathering:silt:1
+dry,edge,minecraft:sand:3 immersive_weathering:cracked_mud:2 minecraft:coarse_dirt:1 keep:3
+dry,shore,immersive_weathering:cracked_mud:1 minecraft:sand:2 minecraft:coarse_dirt:1 keep:6
+dry,top,minecraft:coarse_dirt:1 keep:12
+dry,lake_deep,minecraft:clay:3 minecraft:sand:3 immersive_weathering:silt:1
+dry,lake_shallow,minecraft:sand:5 minecraft:clay:1
+badlands,deep,minecraft:red_sand:3 minecraft:terracotta:2 minecraft:gravel:2
+badlands,shallow,minecraft:red_sand:4 minecraft:terracotta:1 minecraft:gravel:1
+badlands,edge,minecraft:red_sand:3 immersive_weathering:cracked_mud:1 keep:4
+badlands,shore,minecraft:red_sand:2 minecraft:coarse_dirt:1 keep:6
+badlands,top,keep:1
+badlands,lake_deep,minecraft:clay:3 minecraft:red_sand:3
+badlands,lake_shallow,minecraft:red_sand:5 minecraft:clay:1
+swamp,deep,minecraft:mud:4 minecraft:clay:2 immersive_weathering:silt:2
+swamp,shallow,minecraft:mud:4 immersive_weathering:silt:2 minecraft:clay:1
+swamp,edge,minecraft:mud:4 minecraft:rooted_dirt:1 keep:3
+swamp,shore,minecraft:mud:2 immersive_weathering:humus:1 keep:5
+swamp,top,minecraft:mud:1 keep:10
+swamp,lake_deep,minecraft:mud:5 minecraft:clay:2
+swamp,lake_shallow,minecraft:mud:4 minecraft:clay:1 immersive_weathering:silt:1
+cold,deep,minecraft:gravel:5 minecraft:stone:2 minecraft:cobblestone:1
+cold,shallow,minecraft:gravel:5 minecraft:cobblestone:1 immersive_weathering:silt:1
+cold,edge,minecraft:gravel:3 minecraft:coarse_dirt:1 keep:4
+cold,shore,minecraft:gravel:1 minecraft:coarse_dirt:1 keep:7
+cold,top,keep:1
+cold,lake_deep,minecraft:gravel:4 minecraft:clay:2
+cold,lake_shallow,minecraft:gravel:5 immersive_weathering:silt:1
+beach,deep,minecraft:sand:5 minecraft:gravel:1
+beach,shallow,minecraft:sand:1
+beach,edge,keep:1
+beach,shore,keep:1
+beach,top,keep:1
+beach,lake_deep,minecraft:sand:3 minecraft:clay:1
+beach,lake_shallow,minecraft:sand:1
+any,drop,minecraft:cobblestone:4 minecraft:gravel:3 minecraft:stone:3 immersive_weathering:mossy_stone:1
+any,inside,minecraft:gravel:4 minecraft:sand:4 immersive_weathering:silt:1 keep:2
+any,steep,minecraft:stone:3 minecraft:cobblestone:1 twigs:rocky_dirt:2 keep:3
+any,tunnel_bed,minecraft:gravel:4 minecraft:stone:2 immersive_weathering:silt:2 minecraft:clay:1
+any,tunnel_wall,minecraft:stone:6 minecraft:cobblestone:1 minecraft:andesite:1 immersive_weathering:mossy_stone:1
+any,tunnel_lush,immersive_weathering:mossy_stone:5 minecraft:moss_block:4 minecraft:mossy_cobblestone:2 minecraft:stone:1 minecraft:clay:1
+minecraft:cherry_grove,shore,minecraft:moss_block:1 keep:6
+terralith:white_cliffs,edge,minecraft:calcite:2 minecraft:gravel:1 keep:5
+terralith:white_cliffs,shore,minecraft:calcite:1 keep:6
