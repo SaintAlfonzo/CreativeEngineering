@@ -8,15 +8,14 @@ inhabited,floating market,8
 inhabited,fort at the coast,1
 inhabited,fort island,4
 inhabited,merchant convoy,41
-inhabited,merchants beside a sky island,1
-inhabited,merchants beside a sky village,6
+inhabited,merchants beside a sky village,7
 inhabited,pillager,38
 inhabited,pillager fleet,20
 inhabited,pillager fleet off a village,21
 inhabited,pillager ship off a village,7
 inhabited,raft,90
 inhabited,raft convoy,30
-inhabited,raft on a lake,3
+inhabited,raft on a lake,5
 inhabited,"raft on a river, open",2
 inhabited,raiding party,3
 inhabited,river,10
@@ -28,12 +27,13 @@ inhabited,sky village,7
 inhabited,villager,64
 wrecks,beached,485
 wrecks,buried in the desert,1
-wrecks,debris,3216
+wrecks,debris,3224
 wrecks,debris in a lake,17
 wrecks,debris in a river,34
 wrecks,graveyard,14
 wrecks,whole wrecks at a raiding party,3
 wrecks,wreck,407
+wrecks,wreck hanging in a ravine,3
 wrecks,wreck with debris,193
 wrecks,wreckage of a fleet,43
 wrecks,"wrecks at a blockade, fork",1
@@ -45,15 +45,15 @@ driftwood,flotilla,6
 driftwood,small fan at a river mouth,7
 driftwood,under a sky island,7
 driftwood,wide fan at a river mouth,3
-wreck pieces,"debris, sunk",3117
-wreck pieces,"debris, floating",883
-wreck pieces,"debris, frozen",127
+wreck pieces,"debris, sunk",3142
+wreck pieces,"debris, floating",870
+wreck pieces,"debris, frozen",123
 wreck pieces,"debris, beached",452
 wreck pieces,"partial, sunk",633
 wreck pieces,"partial, floating",63
 wreck pieces,"partial, frozen",21
 wreck pieces,"partial, beached",32
-wreck pieces,"full, sunk",183
+wreck pieces,"full, sunk",186
 wreck pieces,"full, floating",11
 wreck pieces,"full, frozen",4
 wreck pieces,"full, beached",6
