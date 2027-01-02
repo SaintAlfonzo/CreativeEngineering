@@ -164,17 +164,49 @@ Open decisions: [plan_structure_placement_decisions.md](plan_structure_placement
 | STP-150 | "monuments should spawn in deep warm oceans, and spawn in deep frozen oceans as frozen monuments" | Section 5.8; confirms deep warm of STP-146. Frozen: Philip's frozen prismarine, frozen prismarine bricks, frozen dark prismarine and frozen sea lantern, one for each block of a monument. `structures/new #6` | 2027-01-01 | chat 2027-01-01 |
 | STP-151 | "ruin guardian statue shouldnt spawn" | Taken out of Philip's ocean ruins | 2027-01-01 | chat 2027-01-01 |
 | STP-152 | "big mossy should be frozen - temperate (cold), all the minecraft warms should be in warm/hot (warm) and the minecraft colds in cold. hopo cold is in cold, and hopo warm is in warm" | Cold: frozen, cold and normal sea; warm: lukewarm and warm, deep warm too. Vanilla lays the brick, cracked and mossy version of a cold ruin on top of each other, so mossy ones cannot stand alone | 2027-01-01 | chat 2027-01-01 |
-| STP-153 | "philips ruins ocean ruin 1-11 should generate in any climate, with the gravel/sand swapped for the local seabed, the ruins with prismarine only spawn in deep oceans, and ruins with sandstone only spawn in warm oceans" | Section 5.10. Prismarine: 1, 2, 3, 5, 6, 7, 8, 11. Sandstone: 9, 10. Neither: 4. Traces ignored: six sandstone blocks in 8, one prismarine block in 10. Strictness open: STP-D33 | 2027-01-01 | chat 2027-01-01 |
-| STP-154 | "hopo large sunk towns and buildings only spawn in deep oceans, and the size/connecteness and freq needs to be tuned further" | Deep warm included. Open: STP-D35 | 2027-01-01 | chat 2027-01-01 |
-| STP-155 | "ocean fortresses should only spawn in deep oceans and swap the gravel/sand for the local seabed, and spawn in the same pools/rules as ocean monuments (swap to frozen prismarine as well) at a lower frequency, about a third of all monuments" | One pool with the monuments and the same distances; one site in three is a fortress. Frozen stairs, slabs and walls do not exist: STP-D34 | 2027-01-01 | chat 2027-01-01 |
+| STP-153 | "philips ruins ocean ruin 1-11 should generate in any climate, with the gravel/sand swapped for the local seabed, the ruins with prismarine only spawn in deep oceans, and ruins with sandstone only spawn in warm oceans" | Section 5.10. Prismarine: 1, 2, 3, 5, 6, 7, 8, 11. Sandstone: 9, 10. Neither: 4. Traces ignored: six sandstone blocks in 8, one prismarine block in 10. Strictness: STP-164 | 2027-01-01 | chat 2027-01-01 |
+| STP-154 | "hopo large sunk towns and buildings only spawn in deep oceans, and the size/connecteness and freq needs to be tuned further" | Deep warm included. Sizes: STP-167 | 2027-01-01 | chat 2027-01-01 |
+| STP-155 | "ocean fortresses should only spawn in deep oceans and swap the gravel/sand for the local seabed, and spawn in the same pools/rules as ocean monuments (swap to frozen prismarine as well) at a lower frequency, about a third of all monuments" | One pool with the monuments and the same distances; one site in three is a fortress. Frozen stairs, slabs and walls do not exist: STP-165 | 2027-01-01 | chat 2027-01-01 |
 | STP-156 | "hopo fossils should spawn 50-75% covered, most commonly in deep and warm oceans, but in any ocean biome" | Read as: most in deep seas and in warm seas. Sunk by half to three quarters of their height; the four flat ones (9, 16, 17, 19) get seabed strewn over as much of them | 2027-01-01 | chat 2027-01-01 |
 | STP-157 | "ocean cabin should spawn in deep oceans, with the sand swapped for the local seabed, and relatively common to offset the hidden aspect" | Needs the sea floor as its height instead of y 24 to 44, its cover level with the seabed | 2027-01-01 | chat 2027-01-01 |
-| STP-158 | "metastructures should follow their anchor structure" | Groups appear where and as often as their main structure; which structures are anchors: STP-D36 | 2027-01-01 | chat 2027-01-01 |
+| STP-158 | "metastructures should follow their anchor structure" | Groups appear where and as often as their main structure; anchors: STP-168, STP-169 | 2027-01-01 | chat 2027-01-01 |
 | STP-159 | "all ruins have a small minumum distance from shore (100 blocks)" | Fossils and cabins as well: agent default, unconfirmed | 2027-01-01 | chat 2027-01-01 |
-| STP-160 | "small ruins should spawn relatively uniformly with slight denser and thinner areas in shallow oceans, and less frequently in deep oceans" | Section 5.10; numbers open: STP-D35 | 2027-01-01 | chat 2027-01-01 |
+| STP-160 | "small ruins should spawn relatively uniformly with slight denser and thinner areas in shallow oceans, and less frequently in deep oceans" | Section 5.10; numbers: trial | 2027-01-01 | chat 2027-01-01 |
 | STP-161 | "ocean meteroites almost exclusively spawn in deep oceans" | Hit ruins and monuments, and lone meteorites at sea (4 on seed 35 today) | 2027-01-01 | chat 2027-01-01 |
 | STP-162 | "sunken towns (in deep oceans only) should spawn in clusters" | Section 5.10 | 2027-01-01 | chat 2027-01-01 |
 | STP-163 | "break down any structures not ruled on or potential holes you see" | Section 5.11; STP-D33 to STP-D39 | 2027-01-01 | chat 2027-01-01 |
+| STP-164 | "prismarine ruins should only spawn in deep oceans, and the prismarine rule holds here" | Any prismarine: deep only. Of Philip's ruins only 4 stands in cold shallows; 4, 9 and 10 in warm ones. Answers STP-D33 | 2027-01-01 | chat 2027-01-01 |
+| STP-165 | "mark a building update plan to implement the frozen prismarine variants and swap on world gen, only use the frozen monument structure for this now" | New frozen stairs, slabs and walls with the swap for everything else: `new-blocks #7` in [plan_update_building.md](plan_update_building.md). Now: monuments in deep frozen sea only (`structures/new #6`); fortresses stay normal prismarine until then. Answers STP-D34, changes STP-155 | 2027-01-01 | chat 2027-01-01 |
+| STP-166 | "keep the current loot dist for the towns, tuning and accounting for the large number of chests will be handled in creative loot" | No containers taken out; noted for Creative Loot: `loot-tables #11` | 2027-01-01 | chat 2027-01-01 |
+| STP-167 | "use the proposed town clumpings, with small town structures sprinkled through deep oceans as well" | A large town (8 to 12 buildings) in the middle of each cluster, small ones (2 to 5) around it, and 45 lone ones of 1 to 3 buildings per world (number: agent default, unconfirmed). Answers STP-D35 | 2027-01-01 | chat 2027-01-01 |
+| STP-168 | "towns, fortresses, and monuments should get the small debris around them, no others" | 2 or 3 small ruins around each. Philip's ruins and lone town buildings get none. Answers STP-D36 | 2027-01-01 | chat 2027-01-01 |
+| STP-169 | "metastructures of small+large vanilla and adjacent ruins aref sprinkled in the highest frequency small ruins areas" | Section 5.10: 30 per world in the densest fifth of the sea, one big vanilla ruin with 2 to 4 small ones beside it | 2027-01-01 | chat 2027-01-01 |
+| STP-170 | "meteorites should hit 2-5 monuments and fortresses combined" | Section 5.12. Ruins and towns are no longer hit | 2027-01-01 | chat 2027-01-01 |
+| STP-171 | "ocean meterorites on the seabed or partially buried (no crator) are the most common, at 10-15 per world for now" | Section 5.12; half of them buried: agent default, unconfirmed | 2027-01-01 | chat 2027-01-01 |
+| STP-172 | "3-5 underwater crator meterorites are in each world, which get special rules" | Section 5.12 | 2027-01-01 | chat 2027-01-01 |
+| STP-173 | "these place at the deepest parts of deep oceans farthest from shore, and spawn with a wide, flat crator that digs out the deep ocean deeper, these are placed very early so the impact ... can be felt by vegitation, structures, and other featuers" | A step of the terrain itself, before biomes, structures and plants; where it reaches into shallow sea, that turns into deep sea. The world border counts as a shore (agent default, unconfirmed): STP-D40 | 2027-01-01 | chat 2027-01-01 |
+| STP-174 | "mark these on a meteroite map with different dots for surface/buried, and the outline of the crator ... with the center marked, and struct monuments/forts marked, on the topo map of the oceans" | [meteorites_35.png](seed_preview/meteorites_35.png); the one sea map drawn before the others | 2027-01-01 | chat 2027-01-01 |
+| STP-175 | "identify the ruins w/ magma blocks iun them and give me iso renders by family" | Section 5.14; which ones stand around volcanoes: STP-D42 | 2027-01-01 | chat 2027-01-01 |
+| STP-176 | "buried treasure should mostly spawn in hot and warm coastal beaches, with a boost to small islands and tiny land patches far from other coasts ... a low number of gravel and non-coastal beaches can spawn treasure chests" | Section 5.13. Answers part of STP-D38 | 2027-01-01 | chat 2027-01-01 |
+| STP-177 | "ensure buried treasure chests are buried at least 8 blocks from water and below sand, and buried shallow at 2-3 blocks deep" | Needs code: vanilla digs down to the first stone under the sand | 2027-01-01 | chat 2027-01-01 |
+| STP-178 | "keep monuments and fortresses 1000 (radius) blocks from spawn, ship villages and villager ships 250 blocks from monuments (rafts exempt)" | Monuments and fortresses both; floating markets are ship villages. Rafts inside a villager group go with it. Answers part of STP-D39 | 2027-01-01 | chat 2027-01-01 |
+| STP-179 | "villager ships and metastructures shouldnt spawn near graveyards, rafts also exempt" | 300 blocks from every wreck of a graveyard: agent default, unconfirmed | 2027-01-01 | chat 2027-01-01 |
+| STP-180 | "coral reefs are only in shallow warm and spawn in large blobs 50-100 blocks from coasts with usual density, with about 33% of shallow warm covered by them" | Section 5.13. Read as: a reef starts 50 to 100 blocks off the coast and reaches out from there; the strip of 50 to 100 blocks alone is 11 to 14 % of the shallow warm sea | 2027-01-01 | chat 2027-01-01 |
+| STP-181 | "all icons are square for now" | All sea maps. Answers the symbol part of STP-D32 | 2027-01-01 | chat 2027-01-01 |
+| STP-182 | "ice bergs spawn more frequently farther north, and the icicles are also more common farther north on ice sheets" | Section 5.13 | 2027-01-01 | chat 2027-01-01 |
+| STP-183 | "sea pickles should spawn uniformly in warm/hot oceans and more frequent at shallow depths, still common up to the shallow portions of reefs, and less common spread about the rest" | Section 5.13. Warm and hot read as the lukewarm and warm shallow sea | 2027-01-01 | chat 2027-01-01 |
+| STP-184 | "break down the kelp variations and existing rules, mark a note to ensure all kelp is interchangable and mark any recipes that require 1 specific kelp" | Section 5.15; the kelp review is its own TODO row | 2027-01-01 | chat 2027-01-01 |
+| STP-185 | "seagrass spawns commonly in rivers and streams (part of the bed and bank work)" | With `biomes #35`, section 9 of [plan_rivers.md](plan_rivers.md) | 2027-01-01 | chat 2027-01-01 |
+| STP-186 | "sea grapes are pinned to the kelp review" | With the kelp row | 2027-01-01 | chat 2027-01-01 |
+| STP-187 | "seashells spawn most common in warm/hot beaches and shallows, with a lower chance for temperate beaches/shallows and a very low chance on cold beaches/shallows and deep oceans" | Section 5.13 | 2027-01-01 | chat 2027-01-01 |
+| STP-188 | "prismarine geodes only spawn in deep oceans rarely, with many common around monuments and a few common around fortresses" | Section 5.13 | 2027-01-01 | chat 2027-01-01 |
+| STP-189 | "ancient corpses should be randomly distributed anywhere on the ocean floor 100+ blocks away from a shore, 2/3 in deep oceans and 1/3 in shallow" | Section 5.13; how many: STP-D46 | 2027-01-01 | chat 2027-01-01 |
+| STP-190 | "seafloor work is tied to riverbed work" | Sand, gravel and clay of the sea floor come from the same block bands as the river beds (`biomes #35`) | 2027-01-01 | chat 2027-01-01 |
+| STP-191 | "ocean ravines should have a high chance for magma blocks at the bottom of them, similar to the original update aquatic generation. these ravines are common at the borders of deep and shallow oceans" | Section 5.13; Upgrade Aquatic's ravines: STP-D44 | 2027-01-01 | chat 2027-01-01 |
+| STP-192 | "blackstone large boulder globs are imbedded in the ocean floor, spekeled with magma blocks, and have a patchy top surfrace of magma, and spawn in clumps very common in volcanic biomes or as clusters under floating islands and sprinkled in deep oceans" | Section 5.13; sizes and numbers: STP-D45 | 2027-01-01 | chat 2027-01-01 |
+| STP-193 | "other plants are pinned until the rest of the generation is finished" | Beach, river and lake plants | 2027-01-01 | chat 2027-01-01 |
+| STP-194 | "deepslate cabins are left for underground work" | About 15,400 under the sea | 2027-01-01 | chat 2027-01-01 |
+| STP-195 | "break down more holes and questions" | STP-D40 to STP-D49 | 2027-01-01 | chat 2027-01-01 |
 
 ## 1. The trial
 
@@ -621,7 +653,7 @@ Villages stand where today's settings put them. River width is not checked; the 
 
 ### 5.7 Everything else in the water (STP-142)
 
-What the pack puts in the water besides ships, wrecks and driftwood. No families and no map rules yet: STP-D32. Counts: seed 35 with the approved sea depth and today's rates, before terrain and overlaps cancel any.
+What the pack puts in the water besides ships, wrecks and driftwood. Rules since then: sections 5.10 to 5.15. Counts: seed 35 with the approved sea depth and today's rates, before terrain and overlaps cancel any.
 Sea of seed 35: 366 km², shallow / deep per climate: frozen 36 / 40, cold 27 / 30, normal 54 / 65, lukewarm 31 / 31, warm 23 / 29 km².
 
 **Structures**
@@ -723,36 +755,103 @@ Counts from `structures_src/ocean_sites.py`; no picture yet (STP-143).
 - **The sunken towns** are the largest source of loot in the sea: about 1,600 on seed 35, one every 161 blocks, with about 90 containers each.
 - Guardians and skeletons of the sunken towns never appear: the mod looks for them under a wrong path (`structure-contents #8`).
 
-### 5.10 Sea ruins, towns, fortresses, fossils, cabins: trial (STP-150 to STP-162)
+### 5.10 Sea ruins, towns, fortresses, fossils, cabins: trial (STP-150 to STP-162, STP-164 to STP-169)
 
 Counts from `structures_src/ocean_sites.py all <seed>`; no picture yet (STP-143). Every number without a ruling is an agent default, unconfirmed, and stands at the top of that file.
 
 | | Rule of the trial | Seeds 34, 35, 36 | Nearest of its kind, middle value | Today, seed 35 |
 |---|---|---|---:|---:|
-| Monuments | Section 5.8, two sites in three | 40, 37, 37 | 1,280 | 68 |
-| Fortresses | The same sites, one in three | 20, 18, 19 | 2,042 | 812 |
-| Sunken towns | 12 clusters of 3 to 5 towns in deep sea, 2,500 blocks apart; towns 170 to 420 blocks from the middle; 210 from monuments | 45, 44, 45 | 228 | 1,608 |
-| Small ruins | 6 per km² in shallow and 2 in deep sea; denser and thinner areas about 1,500 blocks wide, by about a third | 1,066, 1,165, 1,178 | 251 | 7,680 |
-| of them vanilla / Hopo / Philip's | By climate; Philip's 5 % in cold shallows (only ruin 4 fits there), 15 % in warm shallows, 40 % in the deep | 453 / 492 / 220 on seed 35 | | 2,921 / 2,858 / 1,901 |
-| Fossils | Per km²: 0.8 in shallow cold sea, 2 in shallow warm and in deep sea, 3 in deep warm sea | 591, 585, 586 | 369 | 1,690 |
-| Cabins | 4 per km² of deep sea | 712, 739, 696 | 288 | 14,912 |
+| Monuments | Section 5.8, two sites in three, 1,000 blocks or more from spawn | 39, 38, 33 | 1,321 | 68 |
+| Fortresses | The same sites, one in three | 20, 19, 17 | 2,406 | 812 |
+| Sunken towns | 12 clusters in deep sea, 2,500 blocks apart: one town of 8 to 12 buildings in the middle, 2 to 4 of 2 to 5 buildings around it, 170 to 420 blocks away | 41, 44, 41 | 225 | 1,608 |
+| Lone town buildings | 1 to 3 buildings, anywhere in deep sea, 600 apart | 45, 45, 45 | 1,560 | 0 |
+| Small ruins | 6 per km² in shallow and 2 in deep sea; denser and thinner areas about 1,500 blocks wide, by about a third | 1,061, 1,167, 1,166 | 267 | 7,680 |
+| of them vanilla / Hopo / Philip's | By climate; Philip's 5 % in cold shallows (only ruin 4 fits there), 15 % in warm shallows, 40 % in the deep | 450 / 487 / 231 on seed 35 | | 2,921 / 2,858 / 1,901 |
+| Small ruins around towns, fortresses and monuments | 2 or 3 each, 45 to 95 blocks from the edge | 250, 252, 228 | | part of the above |
+| Ruin groups | One big vanilla ruin with 2 to 4 small ones 18 to 45 blocks beside it, in the densest fifth of the sea | 30, 30, 30 | 1,999 | 0 |
+| Fossils | Per km²: 0.8 in shallow cold sea, 2 in shallow warm and in deep sea, 3 in deep warm sea | 588, 582, 582 | 382 | 1,690 |
+| Cabins | 4 per km² of deep sea | 706, 734, 688 | 288 | 14,912 |
 
-- All together 2,588 on seed 35, one every 190 blocks.
+- All together 2,659 on seed 35, those around other structures not counted; one every 189 blocks.
+- **Ruin groups** land in shallow sea only: small ruins are three times as dense there.
 - **Water above:** at 100 blocks from the shore the sea is about 11 deep. Six small ruins are 10 to 13 blocks high; a ruin only stands where 2 blocks of water stay above it.
 - **Local seabed:** ground matching (structure_tuning.md section 3.8) does this for grass and dirt already. It needs a second family for sand and gravel, in the lowest layers of Philip's ruins, fortresses and cabins. Ruin 1 also stands on dirt.
 - **Deep warm sea** has to be added to the biome lists of all of these; it is missing from `#minecraft:is_ocean` too.
 
 ### 5.11 Without a rule, and holes (STP-163)
 
-| | What | Seed 35 | Question |
-|---|---|---:|---|
-| 1 | Ruins with magma around volcano biomes (STP-120) | 0 | which ruins, how many: STP-D37 |
-| 2 | Buried treasure | about 550 | beaches, 1.5 % of the chunks; no rule yet: STP-D38 |
-| 3 | Lakes and rivers | 0 ruins | none, or a few: STP-D38 |
-| 4 | Monuments, fortresses and towns against ships, floating markets, graveyards, coral reefs, spawn | not checked | distances: STP-D39 |
-| 5 | Cabins and other rooms under the sea floor | about 15,400 deepslate cabins | with the underground structures |
-| 6 | Icebergs, reefs, sea plants, geodes, corpses, lakes, shore (the features, rivers, lakes and shore of 5.7) | | families and rules: STP-D32 |
-| 7 | Symbols and colors of all of these on the maps | | STP-D32 |
+Answered by STP-164 to STP-195, except what moved to STP-D40 to STP-D49. Pinned: other plants (STP-193); cabins under the sea floor (STP-194).
+
+### 5.12 Meteorites in the sea (STP-170 to STP-174)
+
+[Map of seed 35](seed_preview/meteorites_35.png), from `structures_src/ocean_sites.py meteorites 35`. Seven shades of the sea floor from the approved sea depth (CNT-141), three shallow and four deep; not blocks, since the floor is not generated with it yet.
+
+| | Rule | Seeds 34, 35, 36 |
+|---|---|---|
+| Struck | 2 to 5 per world, any monument or fortress | 4, 4, 5 |
+| On the floor or partly buried, no crater | 10 to 15 per world, almost only deep; 900 blocks apart, 250 from monuments, fortresses, towns and craters | 14, 10, 12; half buried |
+| With a crater | 3 to 5 per world, 3,000 blocks apart, 1,000 from spawn, 500 from the border | 3, 3, 5 |
+
+- **Craters:** in the deepest sea farthest from every shore. Without the border as a shore all of them lie along it. 0.29 to 0.56 km², 710 to 1,020 blocks long and 520 to 740 wide. The shape grows from the middle over the deep floor, unevenly and slower over shallow
+  floor, so that it follows the sea.
+- **Order:** the crater is part of the terrain. Sea floor, biomes, plants and structures come after it. Monuments, fortresses and towns keep 100 blocks from its edge (agent default, unconfirmed: STP-D41).
+- **Overlap with shallow sea** is possible in the rule, but did not happen on the three seeds: the deepest places are 970 to 1,890 blocks from a shore (STP-D40).
+- **Size of the meteorite:** AE2 makes them 4 to 16 blocks across, and never a crater under water. In the middle of 800 blocks of crater that is a dot: STP-D40.
+
+Row: `structure-rates-and-groups #29`.
+
+### 5.13 Treasure and features of the sea (STP-176, STP-177, STP-180 to STP-192)
+
+Numbers without a ruling are agent defaults, unconfirmed. Today: section 5.7.
+
+| | Rule | Number |
+|---|---|---|
+| Buried treasure | Sandy beaches: warm and hot 1, temperate 0.12, cold 0.03; gravel beaches and sand at lakes and rivers 0.06. Islands under 0.3 km² 25 times, tiny patches 60 times. Chest 2 or 3 blocks under sand, 8 blocks or more from water | 60 per world; seed 35: 38 warm, 9 temperate, 1 cold, 11 gravel, 1 inland; 9 of them on small islands. STP-D43 |
+| Coral reefs | Shallow warm sea, blobs from 50 to 100 blocks off the coast outward, density as today | 33 % of it: 11.7, 7.4, 8.6 km² in 46, 32, 35 blobs |
+| Icebergs | Frozen sea, more toward the north | today 1 chunk in 16; 1 in 10 at the north border, 1 in 40 at the south edge of the frozen sea |
+| Icicles | Ice sheets, more toward the north | the same slope |
+| Sea pickles | Lukewarm and warm shallow sea, by depth: most in the shallowest water, still many in the shallow part of reefs, few farther down | today 5,500 patches, warm only |
+| Seashells | Warm and hot beaches and shallows 1, temperate 0.3, cold and deep sea 0.05 | against today's 2 patches per chunk |
+| Prismarine geodes | Deep sea: rare; 4 to 8 within 120 blocks of a monument, 1 to 3 of a fortress | 1 per km² of deep sea, about 400 in all; today 20,400 tries |
+| Ancient corpses | Sea floor 100 blocks or more from a shore, two thirds deep, one third shallow | STP-D46; today about 37,400 |
+| Ravines with magma | Most at the border between deep and shallow sea | STP-D44 |
+| Boulders of blackstone and magma | Clumps in the sea of volcanoes, clusters under floating islands, a few in the deep | STP-D45 |
+| Seagrass, sand, gravel, clay | With the river beds | `biomes #35` |
+
+- **Ravines exist already, by the code of Upgrade Aquatic** (not looked at in the game): 1 chunk in 30 in every sea but the deep warm one, about 43,800 on seed 35. They start at y 38 to 58 and end at a flat floor at y 10, one block in four magma, the rest obsidian. A
+  fifth to a quarter of them (8,600 to 11,400 per world) lie within 150 blocks of the border between deep and shallow.
+- **Magma makes whirlpools:** the bubble column over a magma block pulls boats and swimmers down, all the way to the surface. Ravines and boulders with open magma are traps for boats: STP-D45.
+- **Treasure maps** in wrecks and sea ruins lead to the nearest buried treasure within about 800 blocks. With 60 per world only 14 % of the sea has one so close (today nearly all of it): STP-D43.
+
+Rows: `structure-rates-and-groups #30` (treasure), `biomes #45` (features), `biomes #46` (ravines, boulders).
+
+### 5.14 Sea ruins with magma (STP-175)
+
+| Family | Pieces with magma | Blocks each | Picture |
+|---|---|---|---|
+| Vanilla, cold, big | 12 of 12 | 1 to 5 | [cold](renders/structures/sea_ruins_magma_vanilla_cold.png) |
+| Vanilla, cold, small | 17 of 24 | 1 to 4 | the same |
+| Vanilla, warm, big | 4 of 4 | 2 to 5 | [warm](renders/structures/sea_ruins_magma_vanilla_warm.png) |
+| Vanilla, warm, small | 4 of 8 (3, 4, 6, 8) | 1 to 5 | the same |
+| Hopo, sunken town buildings | 3 of 21 (food 1, materials 1, prismarine 2) | 1 to 3 | [towns](renders/structures/sea_ruins_magma_hopo_towns.png) |
+| Hopo small, Philip's ruins and fortress, fossils, cabin | none | | |
+
+Each piece is drawn whole and cut open at its highest magma block. All three volcanoes of seeds 34 to 36 stand in lukewarm or warm sea, 1.9 to 2.8 km² of it within 500 blocks: STP-D42. Row: `structure-rates-and-groups #31`.
+
+### 5.15 Kelp (STP-184)
+
+| Kelp | Grows today | Source in survival | Dried |
+|---|---|---|---|
+| Kelp (vanilla) | Cold, normal and lukewarm sea, shallow and deep, by a noise; not in frozen and warm | harvest, fishing net, loot, trade | yes |
+| Ochre, polar, thorny, tongue kelp (Upgrade Aquatic) | nowhere | none: no worldgen, no trade, no loot | yes, the same dried kelp |
+
+- **Blocks:** one storage block per kelp (9 each) and kelpy cobblestone and stone bricks in its color, with stairs, slabs, walls. Vanilla's sea ruins get the kelpy blocks of vanilla kelp in place of mossy ones.
+- **Accept any kelp already:** the three ways of drying (one recipe each). The fishing net harvests all five.
+- **Need vanilla kelp only:** shark tooth arrow (crafting, fletching table, engineer's blueprint), algal blend, overgrown algal bricks, gummies (pot and mixer), kelp encrusted cod, stuffed cod, steamed beef, two dishes of Hostile Delight (`csaladrecp`, `grossrecp`), Frost
+  Fermenta, nautilus juice, nutrient paste and decomposing (Biomancy), the kelp crop of Botany Pots, four Yuushya recipes (`itemblock`, `primitive_31`, `showblock`, `textblock`).
+- **Need one of the four, and should keep it:** its storage block and back, its kelpy cobblestone and stone bricks.
+- **Lists with vanilla kelp only:** the plants tag of Create Crafts & Additions, the seed pouch, the kelp of the fishing net's loot. The flower box takes the other four, but not vanilla kelp.
+- Sea grapes wait for the same review (STP-186). Where each kelp grows: STP-D47. Row: `ocean-foods #6`.
 
 ## 6. Accuracy
 
@@ -800,3 +899,4 @@ Seed choice (`performance-and-server #68`) can use `stats` from step 1 on: kinds
 - 2027-01-01: STP-137 to STP-143: rafts off the grid, ships off coast forts, rafts 200 blocks from pillagers; everything else in the water laid out (section 5.7). No pictures. Open: STP-D32.
 - 2027-01-01: STP-144 to STP-149: coast forts 150 blocks from the sea, ocean monuments on the sea bed of the far deep sea (5.8), sea ruins by source with pictures (5.9). Open: STP-D32.
 - 2027-01-01: STP-150 to STP-163: rules for sea ruins, sunken towns, fortresses, fossils and cabins, placed on seeds 34 to 36 (5.10); what is still without a rule (5.11). Open: STP-D32 to STP-D39.
+- 2027-01-01: STP-164 to STP-195: meteorites and craters on a map of the sea floor (5.12), treasure, reefs and features (5.13), ruins with magma (5.14), kelp (5.15); towns in sizes, lone buildings, ruin groups (5.10); villager ships away from monuments and graveyards (255 / 273 / 262 ships on seed 35). Ship pictures still wait (STP-143). Open: STP-D40 to STP-D49.

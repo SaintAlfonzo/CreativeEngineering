@@ -1,12 +1,12 @@
 # SPDX-License-Identifier: GPL-3.0-only
 # trial on the approved sea depth: inhabited ships, wrecks, driftwood; one map each. Rules: plan_structure_placement.md section 5.6
 import sys,os,csv,time; sys.path[:0]=[os.path.dirname(os.path.abspath(__file__)),'tools']
-import numpy as np, ocean_depth as D, ocean_count as O, structure_map as SM
+import numpy as np, ocean_depth as D, ocean_count as O, ocean_sites as SI, structure_map as SM
 from collections import Counter
 from scipy.spatial import cKDTree
 from PIL import Image,ImageDraw,ImageFont
 ndi=D.ndi; F,HX,HZ=20,8000,20000; OUT='feature_writeup/seed_preview/'; KM=(F/1000)**2
-SHIPS=dict(pillager=57,villager=112,raft=124)                                             # starts at sea (ships on the slots of their group, rafts anywhere), set so that all pillager ships, villager ships and rafts of a world come out about equal (STP-136)
+SHIPS=dict(pillager=57,villager=119,raft=127)                                             # starts at sea (ships on the slots of their group, rafts anywhere), set so that all pillager ships, villager ships and rafts of a world come out about equal (STP-136)
 LEAST=dict(pillager=500,villager=0,raft=150)                                              # smallest distance from a shore
 WANT=dict(pillager='deep',villager='shallow',raft=None); AGAIN=320                        # a start in the other depth gets one more try, up to so many blocks away along each axis; where that misses too it stays
 LAND_END=5400                                                                             # mean distance of the outermost land from x = 0, nine worlds
@@ -17,6 +17,7 @@ GROUPS=dict(fleet=.35,convoy=.3,merchants=.4); OFF=dict(share=.2,fleet=.75,way=(
 FROZEN=dict(shallow=.2,deep=.1)                                                            # share of the pieces in a frozen sea that lie on the ice (STP-126)
 SAFE=1500                                                                                 # no pillagers of any kind so close to spawn (STP-132)
 AVOID=dict(villager=500,raft=200)                                                         # villager ships and rafts keep so far from pillager ships and forts of any other group (STP-130, STP-140)
+CLEAR=dict(monument=250,grave=300)                                                          # villager ships, their groups, ship villages and ships off villages: blocks from monuments and fortresses, and from every wreck of a graveyard; rafts alone are free (STP-178, STP-179)
 RAFTS=dict(gap=130,patch=1100,uneven=.75)                                                 # raft starts are free of the ships' slots: smallest distance between two, and how large and how strong the busy and empty patches of sea are (STP-137)
 COASTAL=150                                                                               # a fort so close to the sea is a coast fort: pillager ships off its shore, as off an island fort; forts farther inland have none and are not on these maps (STP-138)
 RAID=dict(n=(3,6),villager=(1,3),pillager=(1,3),sunk=(1,2),apart=2500,reach=150)           # raiding parties in deep sea: per world; villager ships or rafts, pillager ships, whole wrecks on the floor; blocks between two, size (STP-131)
@@ -42,13 +43,6 @@ COAST=22.; OPEN=3.5; BORDER=14.; DEEP=3.5; EDGE=(600,1400)                      
 BEACHED=dict(debris=450,partial=30,full=5)
 GRAVE=dict(sigma=230,reach=550,n=(16,29),mix=(.40,.45,.15),some=.6,others=5)               # one graveyard: spread and largest distance in blocks, pieces, debris / partial / full; share of the unique islands that have any; graveyards elsewhere
 WOOD=dict(thin=2.5,high=10.,flotillas=6)                                                  # against the first trial; rate off mangrove swamps and jungle in warm seas (others 1, deserts 0); flotillas per world
-def info_noise(x,z):                                                                      # the game's Biome.BIOME_INFO_NOISE (the same in every world); checked against the 1.19.2 class
-	r=SM.Rnd(2345); [(r.bits(26),r.bits(27)) for _ in range(3)]; p=list(range(256))
-	for l in range(256): j=r.below(256-l); p[l],p[l+j]=p[l+j],p[l]
-	p=np.array(p); G=np.array([(1,1),(-1,1),(1,-1),(-1,-1),(1,0),(-1,0),(1,0),(-1,0),(0,1),(0,-1),(0,1),(0,-1)],float); g=(3-3**.5)/6
-	s=(x+z)*.5*(3**.5-1); i=np.floor(x+s).astype(int); j=np.floor(z+s).astype(int); t=(i+j)*g; a=x-(i-t); b=z-(j-t); k=(a>b).astype(int); l=1-k; Q=lambda v:p[v&255]
-	c=lambda q,u,v:np.maximum(.5-u*u-v*v,0)**4*(G[q%12,0]*u+G[q%12,1]*v)
-	return 70*(c(Q((i&255)+Q(j&255)),a,b)+c(Q((i&255)+k+Q((j&255)+l)),a-k+g,b-l+g)+c(Q((i&255)+1+Q((j&255)+1)),a-1+2*g,b-1+2*g))
 def wood_of(n,f,u):                                                                       # wood of a land biome (agent default)
 	if n=='mangrove_swamp': return 'mangrove'
 	if f=='Jungle' or n=='basalt_cliffs': return 'jungle'
@@ -69,7 +63,7 @@ def job(no,K):
 	cell=lambda X,Z:(min(max(int(Z+HZ)//F,0),H-1),min(max(int(X+HX)//F,0),W-1)); at=lambda a,X,Z:a[cell(X,Z)]; R=lambda k:np.random.default_rng([no,k])
 	fam={r['biome'].split(':')[-1]:(r['family'],r['subgroup']) for r in csv.DictReader(open(OUT+'biome_groups.csv'))}; fm=np.array([fam.get(n,('',''))[0] for n in short])
 	soft=lambda rng,c:(lambda a:(a-a.mean())/a.std())(ndi.zoom(rng.normal(size=(H//c+3,W//c+3)),c,order=3)[:H,:W])
-	X_=(np.arange(W)*F-HX+8)/400; Z_=(np.arange(H)*F-HZ+8)/400; reef=shal&(base=='warm_ocean')&(info_noise(*np.meshgrid(X_,Z_))>0)      # corals: minecraft:warm_ocean_vegetation, 20 x noise tries per chunk
+	reef=SI.reefs(no,shal&(base=='warm_ocean'),shore)      # corals in blobs, a third of the shallow warm sea (STP-180)
 	cliff=~s&(inland<=100)&np.isin(short,CLIFF)[bio]; C=ndi.distance_transform_edt(~cliff)*F
 	land=~s&~np.isin(fm,('Coast','Water',''))[bio]; q=ndi.distance_transform_edt(~land,return_distances=False,return_indices=True); lb=bio[q[0],q[1]]; kinds=list(WOODS); wn=np.array([kinds.index(wood_of(n,*fam.get(n,('','')))) for n in short],np.uint8)[lb]      # nearest land behind the beach, its wood
 	safe=lambda X,Z,k:k not in ('pillager','off village') or np.hypot(X,Z)>=SAFE
@@ -294,6 +288,14 @@ def job(no,K):
 			if np.hypot(*q)>GRAVE['reach'] or abs(X)>=HX-20 or abs(Z)>=HZ-20 or not (at(s,X,Z) or at(inland,X,Z)<=40 and at(h,X,Z)<=70 and rng.random()<.5) or not all(np.hypot(X-a[1],Z-a[2])>=34 for a in g): continue
 			g.append(piece(rng,SIZES[rng.choice(3,p=GRAVE['mix'])],X,Z))
 		WR.append(('graveyard',g,True)); graves.append((round(X0),round(Z0),t,len(g),isl))
+	GT=cKDTree([a[1:] for g in WR if g[0]=='graveyard' for a in g[1]]); MT=cKDTree(SI.monuments(no,SI.sea(no))[1]); lost=Counter(); keep_=[]      # villager ships give way to monuments and graveyards
+	for g in I:
+		v=[a[1:] for a in g[1] if a[0]=='villager']
+		if v and g[0]!='raiding party': why='monument' if MT.query(v)[0].min()<CLEAR['monument'] else 'graveyard' if GT.query(v)[0].min()<CLEAR['grave'] else None
+		else: why=None
+		if why: lost[why]+=1
+		else: keep_.append(g)
+	I=keep_; n=Counter('pillager' if a[0]=='off village' else a[0] for g in I for a in g[1]); most['ships']={k:n[k] for k in SHIPS}; most['cleared']=dict(lost)
 	# ── lone wrecks: larger ones farther out, two thirds in shallow water
 	rng=R(6); wk=Near(); [wk.add(a[1],a[2]) for g in WR for a in g[1]]; most_=[a for g in WR for a in g[1] if a[0][0]!='debris' and a[0][1]!='beached' and at(s,a[1],a[2])]; gs=sum(bool(at(shal,a[1],a[2])) for a in most_); tot=sum(LONE.values()); ns=min(tot,max(0,round(SHALLOW*(tot+len(most_))-gs)))
 	hump=lambda mid,width,floor:np.exp(-(np.log((shore+20)/mid)/width)**2/2)+floor; wt=dict(partial=hump(280,.65,.08),full=hump(560,.45,.04)); inner=rim>=40; share=dict(partial=.79,full=.21)      # of the shallow ones

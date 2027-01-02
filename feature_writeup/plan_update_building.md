@@ -13,6 +13,7 @@ future update whose number and order the owner sets.
 | # | Item (owner's words) | Ruling | Date | Source |
 |---|---|---|---|---|
 | R1 | "Row #1 and this go to a building plan" | Rows keyed `building` belong to this plan | 2026-12-22 | chat |
+| R2 | "mark a building update plan to implement the frozen prismarine variants and swap on world gen, only use the frozen monument structure for this now" | Frozen prismarine stairs, slabs and walls, then the swap for fortresses, ruins, towns and cabins in deep frozen sea; monuments get the swap before, from Philip's full blocks | 2027-01-01 | chat |
 
 ## Rows moved in (2026-12-22)
 
@@ -30,3 +31,4 @@ Not set; the owner orders keyed updates later.
 - 2026-12-22: plan made during the plan_finish_off D6 walk-through.
 - 2026-12-24: owner notes from the r1224 screenshot checks: furniture hammer unification (`decor-and-framed-blocks #11`), weathered box shapes (`decor-and-framed-blocks #12`), cabinet cycling (`mod-updates #7`).
 - 2026-12-28: `decor-and-framed-blocks #2`, `#5` and `blocks/framed-and-decor #1` moved to the [frames update](plan_update_frames.md) (owner).
+- 2027-01-01: frozen prismarine variants and the rest of the frozen swap added as `new-blocks #7` (R2); monuments get theirs before, with `structures/new #6`.
