@@ -44,7 +44,7 @@ Answers of 2027-01-01 to the questions of run r0101 (source: AskUserQuestion). T
 |---|---|---|---|---|---|
 | 1 Records | `publish-readiness #5` | agent | no | no game needed | none |
 | 2 Data and config | `pack/release #5`, `pack/server #38`, `jei-coverage #48` | agent | no | not run | none |
-| 3 Java | `potions #13`, `food-tuning #94`, `camera-bags #7` | agent, one code writer | no | not run | none |
+| 3 Java | `potions #13`, `food-tuning #94`, `camera-bags #7`, `raspberry-pie-publish #50` | agent, one code writer | no | not run | none |
 | 4 Versions, build, install | `publish-readiness #14` | agent | no | not run | steps 2 and 3, and every added code row |
 | 5 Server tests | rows of 2 to 4 | runner | - | not run | owner's prompt |
 | 6 Client tests | rows of 2 to 4, `jei-coverage #34` | runner | - | not run | owner's prompt |
@@ -82,6 +82,8 @@ Answers of 2027-01-01 to the questions of run r0101 (source: AskUserQuestion). T
   `jei/jei-coverage #32` with it.
 - `food-tuning #94`: Creative Atmosphere.
 - `camera-bags #7`: Exposure backport.
+- `raspberry-pie-publish #50` (owner, 2027-01-02): Liquid Diet Log: smaller font for the `0/x` counts so the labels get more
+  room, and "drinks" dropped from the type labels (Milk, Mixed, Warm). Raspberry Pie; test on the narrow and wide page.
 
 ### 4 Versions, build, install
 
@@ -145,3 +147,4 @@ that testing needs, without asking. Never run on my saves.
 
 - 2027-01-01: plan written from the owner's answers on r0101. Nothing built or run.
 - 2027-01-02: license question settled, texture rows and notice written (step 1). RN-D2 and RN-D4 found already answered.
+- 2027-01-02: owner answered RN-D1 (partly), D3 and D10; Liquid Diet Log added to step 3.

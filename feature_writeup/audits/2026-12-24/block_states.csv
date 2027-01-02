@@ -1,6 +1,6 @@
 id,example,blocks,states,now,proposed,reason,mark
 create: wall,create:cut_andesite_brick_wall,32,10368,registered,keep,324 states a wall is the vanilla wall cost; Create's own base palette,
-redeco: chair,redeco:acacia_chair,9,8568,registered,cut,"952 states a chair, the most of any block in the list; Handcrafted (64 states) and Another Furniture chairs cover the same nine woods; picture in feature_writeup/renders/block_cut/another_furniture_acacia_chair.png (right one)",
+redeco: chair,redeco:acacia_chair,9,8568,registered,cut,"952 states a chair, the most of any block in the list; Handcrafted (64 states) and Another Furniture chairs cover the same nine woods; picture in feature_writeup/renders/block_cut/another_furniture_acacia_chair.png (right one)",cut
 create_dd: wall,create_dd:cut_basalt_brick_wall,24,7776,registered,cut,"324 states each; no structure, world generation or pack recipe uses them (only the mod's own stonecutting); blocks, stairs and slabs stay",
 securitycraft: wall,securitycraft:reinforced_andesite_wall,22,7128,registered,keep,reinforced blocks are the mod's protection feature: a wall that cannot be reinforced is a hole,
 quark: wall,quark:andesite_bricks_wall,19,6156,registered,keep,324 states a wall is the vanilla wall cost; Quark is the copy that stays where Twigs and Architects Palette repeat it,
