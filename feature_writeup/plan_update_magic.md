@@ -30,3 +30,4 @@ Not set; the owner orders keyed updates later.
 - 2026-12-28: owner: Livingwood is to become a form of green plank (row `magic-recipes #1`); all wood integration for it is pinned until then.
 
 - 2026-12-30: owner note "elvin trade w/ botania items" is `magic-recipes #3`: integrate Botania items into the elven trade (owner, 2026-12-30).
+- 2027-01-02: owner: Botania building blocks are off the block dedup sheets and pinned to this update (row `decor-and-framed-blocks #34`).

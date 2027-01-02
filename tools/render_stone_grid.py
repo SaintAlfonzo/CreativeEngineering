@@ -24,10 +24,10 @@ MATERIALS = {'calcite': 'calcite', 'dripstone': 'dripstone', 'tuff': r'(?<!s)tuf
 	'shale': 'shale', 'jasper': 'jasper', 'marble': 'marble', 'slate': r'(?<![a-z])slate', 'stone': r'(?<![a-z])stone(?![a-z])'}
 # not building blocks: ores, plants, machines, furniture and natural growths
 SKIP = re.compile(r'chest|_tank|headstone|chimney|_button|pressure_plate|cabinet|_ore$|_ore_|pointed|spike|stalac|geyser|crop|sapling|drill|cluster|_bud|ender(?!stone)|_rock$|pile|layer|infested'
-	r'|createdeco:andesite_(?:catwalk|sheet)|silverfish|grindstone|stonecutter|furnace|cauldron|_mine$|_table|chair|bench|sofa|_lamp_post|redstone|glowstone|lodestone')
+	r'|createdeco:(?:locked_)?andesite_|create:andesite_(?:door|bars)|silverfish|grindstone|stonecutter|furnace|cauldron|_mine$|_table|chair|bench|sofa|_lamp_post|redstone|glowstone|lodestone')
 SMALL = 4  # a material with fewer sets than this goes on the shared sheet of small ones
 # not a duplicate of anything by its nature: machines, furniture pieces, SecurityCraft's reinforced copies, one block per flower
-APART = re.compile(r'millstone|crushing_wheel|_pilot$|stepping_stones|_trim$|^securitycraft:|copycat|framed_|oneway|compressed|_nub$|sturdy|^floralench:')
+APART = re.compile(r'^botania:|millstone|crushing_wheel|_pilot$|stepping_stones|_trim$|^securitycraft:|copycat|framed_|oneway|compressed|_nub$|sturdy|^floralench:')
 # a block without a set stays when its shape words say it can double another, or another mod has one of the same name
 DOUBLES = re.compile(r'pillar|column|chiseled|cracked|brick|tile|polished|cut_|mossy|smooth|heavy|sandy|snowy|_bond|_pane|_bars')
 SHAPES = ('Block', 'Slab', 'Stairs', 'Wall / pane / bars', 'Vertical slab')
@@ -66,7 +66,8 @@ def planned(full, shapes=(1, 2, 3, 4)):
 	return tuple((k, full) for k in shapes)
 
 
-END_SET = (('Bricks', ('minecraft:end_stone_bricks', *DONORS[1:])),
+END_SET = (('Natural', ('minecraft:end_stone', *planned('minecraft:end_stone'))),
+	('Bricks', ('minecraft:end_stone_bricks', *DONORS[1:])),
 	('Cracked', (IW + 's', IW + '_slab', IW + '_stairs', IW + '_wall', IW + '_vertical_slab')),
 	*((name, (AP + i + '_end_stone_bricks', *planned(AP + i + '_end_stone_bricks')))
 		for name, i in (('Choral', 'choral'), ('Heavy', 'heavy'), ('Heavy cracked', 'heavy_cracked'))),
@@ -75,13 +76,14 @@ END_SET = (('Bricks', ('minecraft:end_stone_bricks', *DONORS[1:])),
 
 def chosen(mat, families):
 	"""The sets chosen so far (owner, 2027-01-02) for a stone Create cuts: natural, vanilla polished, Create's cut (to be
-	called Smooth) and small bricks: [(column, family)]."""
+	called Smooth), small bricks, and for andesite Quark's polished andesite bricks (to be called Andesite Bricks): [(column, family)]."""
 	out = []
 	for stone in (mat, 'scorchia') if mat == 'scoria' else (mat,):
 		if 'create:cut_' + stone not in families:
 			continue
 		natural = next((f for f in (f'minecraft:{stone}', f'create:{stone}') if f in families), None)
 		for name, fam in (('Natural', natural), ('Polished', 'minecraft:polished_' + stone), ('Smooth', 'create:cut_' + stone),
+				('Bricks', 'quark:andesite_brick' if stone == 'andesite' else ''),
 				('Small bricks', f'create:small_{stone}_brick')):
 			if fam in families:
 				out.append((name if stone == mat else f'{stone.title()} {name.lower()}', fam))
@@ -210,13 +212,20 @@ def material(item):
 
 	def cell(b):
 		i = b['id']
-		return (picture(i, look), smooth(b['name']) if i.startswith('create:cut_') else b['name'], i)
+		return (picture(i, look), new_name(b), i)
+
+	def new_name(b):
+		if b['id'].startswith('quark:andesite_bricks'):
+			return b['name'].replace('Polished Andesite', 'Andesite')
+		return smooth(b['name']) if b['id'].startswith('create:cut_') else b['name']
 
 	def smooth(name):
 		return re.sub(r'^Cut (?!.*Bricks?\b)', 'Smooth ', name)
 
 	def picture(i, view):
-		return S.draw(B.wall(i) if i.endswith(B.JOINED) else {(0, 0, 0): B.state(i)}, view)
+		if i.endswith(B.JOINED):
+			return B.patch(B.wall(i), view)
+		return S.draw({(0, 0, 0): B.state(i)}, view)
 
 	def new(shape, full):
 		texture = look.quads(B.state(full))[0][1]
@@ -281,6 +290,101 @@ def material(item):
 	return row, table, []
 
 
+def candidates(blocks):
+	"""The two sets that could become each stone's Cut set (owner, 2027-01-02), one band each, stones in the same order."""
+	global WIDE
+	look = S.Look(PX, 'plains', 0)
+	by = {b['id']: b for b in blocks}
+	stones = sorted(m[1] for i in by if (m := re.fullmatch(r'create:polished_cut_([a-z]+)', i)))
+	bands = []
+	for heading, block, part in (('Create polished cut', 'create:polished_cut_{}', 'create:polished_cut_{}'),
+			("Design n' Decor castel tiles", 'design_decor:{}_castel_tiles', 'design_decor:{}_castel_tile')):
+		cols = []
+		for stone in stones:
+			ids = [block.format(stone), *(part.format(stone) + e for e in ('_slab', '_stairs', '_wall'))]
+			cols.append((stone, {r: (B.patch(B.wall(i), look) if r == 3 else S.draw({(0, 0, 0): B.state(i)}, look), by[i]['name'], i)
+				for r, i in enumerate(ids) if i in by}))
+		bands.append((heading, SHAPES, [c for c in cols if c[1]]))
+	WIDE = max(len(c) for _, _, c in bands)
+	sheet(bands, 'which set becomes Cut: polished cut or castel tiles', OUT / 'cut_candidates.png')
+
+
+# the focused review sheets (owner, 2027-01-02): vanilla stone and cobblestone in any mod's variant, no other stone
+# types. The Quark cobblestone brick sets are already cut (D3)
+QUALIFIERS = set('mossy cracked chiseled smooth polished small cut brick bricks tile tiles castel pillar paver pavers very sandy '
+	'snowy kelpy overgrown wall slab stairs vertical pane bars block the of'.split())
+IWE, UA = 'immersive_weathering:', 'upgrade_aquatic:kelpy_'
+# sheet -> (source block, [(band, [(column, family, chiseled block)])]); a chosen set gets every shape
+FOCUS = {
+	'stone': ('minecraft:stone', (
+		('Chosen sets: stone', (('Stone', 'minecraft:stone', None), ('Snowy', IWE + 'snowy_stone', None),
+			('Sandy', IWE + 'sandy_stone', None), ('Mossy', IWE + 'mossy_stone', None))),
+		('Chosen sets: stone bricks', (('Bricks', 'minecraft:stone_brick', 'minecraft:chiseled_stone_bricks'),
+			('Snowy bricks', IWE + 'snowy_stone_brick', IWE + 'snowy_chiseled_stone_bricks'),
+			('Sandy bricks', IWE + 'sandy_stone_brick', IWE + 'sandy_chiseled_stone_bricks'),
+			('Mossy bricks', 'minecraft:mossy_stone_brick', IWE + 'mossy_chiseled_stone_bricks'),
+			('Cracked bricks', 'minecraft:cracked_stone_brick', None), ('Kelpy bricks', UA + 'stone_brick', None),
+			('Small bricks', 'create_dd:small_stone_brick', None))),
+		('Chosen set: smooth stone', (('Smooth', 'minecraft:smooth_stone', None),)))),
+	'cobblestone': ('minecraft:cobblestone', (
+		('Chosen sets', (('Cobblestone', 'minecraft:cobblestone', None), ('Snowy', IWE + 'snowy_cobblestone', None),
+			('Sandy', IWE + 'sandy_cobblestone', None), ('Mossy', 'minecraft:mossy_cobblestone', None),
+			('Bricks', 'twigs:cobblestone_brick', None), ('Mossy bricks', 'twigs:mossy_cobblestone_brick', None),
+			('Cracked bricks', 'twigs:cracked_cobblestone_brick', None))),
+		('Chosen sets, second row', (('Kelpy', UA + 'cobblestone', None),))))}
+
+
+def focus(blocks):
+	look = S.Look(PX, 'plains', 0)
+	by = {b['id']: b for b in blocks}
+
+	def picture(i, view):
+		return B.patch(B.wall(i), view) if i.endswith(B.JOINED) else S.draw({(0, 0, 0): B.state(i)}, view)
+
+	def cell(b):
+		return picture(b['id'], look), b['name'], b['id']
+
+	def new(shape, full):
+		name = f'{by[full]["name"].removesuffix("s")} {SHAPES[shape].split(" /")[0].title()}'
+		return picture(DONORS[shape], Reskin(look.quads(B.state(full))[0][1])), name, 'new, not built yet'
+
+	families = {}
+	for b in blocks:
+		ns, n = b['id'].split(':')
+		left = set(n.split('_')) - QUALIFIERS
+		if (left in ({'stone'}, {'cobblestone'}) and b.get('hasItem') and not SKIP.search(b['id']) and not APART.search(b['id'])
+				and not re.match(r'quark:(mossy_)?cobblestone_bricks', b['id'])):
+			fam, col = split(b['id'])
+			families.setdefault(fam, {})[col] = b
+	for fam in list(families):  # shapes another mod adds to a vanilla set stand in the vanilla column
+		base = 'minecraft:' + fam.split(':')[1]
+		if base != fam and base in families and not set(families[base]) & set(families[fam]):
+			families[base].update(families.pop(fam))
+	taken = {f for _, bands in FOCUS.values() for _, cols in bands for _, f, _ in cols}
+	chiseled = {c for _, bands in FOCUS.values() for _, cols in bands for _, _, c in cols if c}
+	for sheet_name, (source, chosen_bands) in FOCUS.items():
+		bands = []
+		for title, spec in chosen_bands:
+			cols = []
+			for name, fam, carved in spec:
+				got = {k: cell(b) for k, b in families[fam].items()}
+				got.update({k: new(k, families[fam][0]['id']) for k in range(1, len(SHAPES)) if k not in got})
+				if carved:
+					got[len(SHAPES)] = cell(by[carved])
+				cols.append((name, got))
+			bands.append((title, (*SHAPES, 'Chiseled') if any(c for _, _, c in spec) else SHAPES, cols))
+		cobbled = sheet_name == 'cobblestone'
+		rest = sorted((f for f in families if f not in taken and ('cobblestone' in f) == cobbled),
+			key=lambda f: (not f.startswith('minecraft:'), f))
+		cols = [(f, {r: cell(b) for r, b in families[f].items()}) for f in rest if len(families[f]) > 1]
+		if cols:
+			bands.append(('Sets not chosen yet', SHAPES, cols))
+		lone = [cell(b) for f in rest if len(families[f]) == 1 for b in families[f].values() if b['id'] not in chiseled]
+		if lone:
+			bands.append(lone_band('Single blocks', lone))
+		sheet(bands, f'{sheet_name}: review sheet', OUT / f'focus_{sheet_name}.png', picture(source, look))
+
+
 def main():
 	blocks = json.load(open(S.R.ROOT / 'kubejs/exported/display_names.json'))['entries']['block']
 	table, ranking, per = [], [], {m: [] for m in MATERIALS}
@@ -308,6 +412,8 @@ def main():
 		w = csv.DictWriter(fh, ['material', 'blocks', 'families', 'mods'], lineterminator='\n')
 		w.writeheader()
 		w.writerows(sorted(ranking, key=lambda r: (-r['families'], -r['blocks'])))
+	candidates(blocks)
+	focus(blocks)
 
 
 if __name__ == '__main__':

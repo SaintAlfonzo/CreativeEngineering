@@ -1,7 +1,6 @@
 material,blocks,families,mods
-stone,166,34,15
-cobblestone,96,21,6
-quartz,69,14,7
+stone,134,26,14
+cobblestone,64,13,5
 calcite,60,13,6
 tuff,60,13,6
 limestone,59,13,4
@@ -9,9 +8,10 @@ blackstone,59,12,7
 deepslate,58,12,6
 scoria,52,12,2
 dripstone,49,10,5
-andesite,46,9,5
+andesite,41,9,4
 diorite,41,9,4
 granite,41,9,4
+quartz,39,8,6
 prismarine,38,7,6
 basalt,33,6,4
 shale,28,5,2
