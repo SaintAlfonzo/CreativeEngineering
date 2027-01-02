@@ -1,12 +1,13 @@
 # Scratch runner claim
 
 One session runs scratch servers or clients at a time (skill `scratch-test`, part B1). Claim this file before
-Updated: 2027-01-02 00:46
+Updated: 2027-01-02 04:08
 State: idle
 Runner: -
 ETA: -
 Phase: done
-Run: rivprev4 finished 2027-01-02 00:46: three patches for world_check; plan_rivers.md section 11.1
+Run: r0102 finished 2027-01-02 04:08: 1.4.0 follow-up: 4 server and 7 client tests, no FAIL left, 5 looks for the owner; scratch_run_2027-01-02.md
+Previous: rivprev4 finished 2027-01-02 00:46: three patches for world_check; plan_rivers.md section 11.1
 Previous: rivprev3 finished 2027-01-02 00:44: preview world s35_n1 (seed 35, dense lakes and rivers) checked on a server and in a client; GenTest filled, owner generates it; plan_rivers.md section 11
 Previous: rivprev2 finished 2027-01-01 15:43: seed 35 continent loads and generates in the preview client
 Previous: rivprev finished 2027-01-01 15:28: rivers preview worlds: 1,000 x 1,000 test on seed 35 generated and looked at in a client, seed 34 roll 2 starts; plan_rivers.md section 8

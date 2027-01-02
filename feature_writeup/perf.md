@@ -2011,7 +2011,7 @@ and the local-cap path in `MobCapMixin`. Note: `#forge:monsters` does not hold z
   Xaero's biome blending is off since 1.4.0 (owner, 2027-01-01), on the world map (`biome_blending`) and the minimap
   (`minimap_biome_blending`): one call per pixel instead of up to 9, with hard biome edges on both maps.
 - **Recording**: `server/perf/ce-server.jfc` `jdk.Deoptimization` disabled.
-- [ ] **CQ-PNE-12:** ([fu_client.qb](../tools/scratch_query/batches/r0102/fu_client.qb)) Xaero's biome blending stays off after a start: `biome_blending` and `minimap_biome_blending` read false in the files the game wrote back. (TODO `pack/server #38`)
+- [x] **CQ-PNE-12:** ([fu_client.qb](../tools/scratch_query/batches/r0102/fu_client.qb)) Xaero's biome blending stays off after a start: `biome_blending` and `minimap_biome_blending` read false in the files the game wrote back. (TODO `pack/server #38`) *2027-01-02 scratch client PASSED (r0102).*
 - Tests: CQ-PNE-01..07 (scratch_queue.md). Changelog: 4 bullets under Performance & Stability. TODO `pack/server #38`.
 
 Since 1.4.0 the Nether has no distant terrain and no Nether overrides (19.4).

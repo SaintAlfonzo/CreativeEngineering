@@ -4,9 +4,8 @@
 **Type:** plan ([layout.md](todo/layout.md) type b). The running record of this batch; any agent working on it adds to it.
 Row status and row text stay in `todo.csv`: link row ids.
 
-**State: in work since 2027-01-02** (owner's execution prompt). It follows the unattended run r0101 ([plan_1.4.0_run.md](plan_1.4.0_run.md)).
-The owner adds work before it runs (section "Adding to this plan"). Nothing here is built, run or uploaded until the
-owner pastes the execution prompt.
+**State: built and tested 2027-01-02, five looks wait for the owner** (owner's execution prompt). It follows the unattended run r0101 ([plan_1.4.0_run.md](plan_1.4.0_run.md)).
+Nothing was uploaded or published. Open: the looks in [user_checks.md](testing/user_checks.md), "1.4.0 follow-up, run r0102".
 
 Rows: `python3 tools/todo.py find --plan plan_1.4.0_followup.md --open`, plus the rows of other plans named in Order.
 Open decisions: [plan_1.4.0_followup_decisions.md](plan_1.4.0_followup_decisions.md).
@@ -43,12 +42,12 @@ Answers of 2027-01-01 to the questions of run r0101 (source: AskUserQuestion). T
 | Step | Rows | Who | Built | Run state | Blocker |
 |---|---|---|---|---|---|
 | 1 Records | `publish-readiness #5` | agent | 2027-01-02 | no game needed | none |
-| 2 Data and config | `pack/release #5`, `pack/server #38`, `jei-coverage #48` | agent | 2027-01-02 | not run | none |
-| 3 Java | `potions #13`, `food-tuning #94`, `camera-bags #7`, `raspberry-pie-publish #50` | agent, one code writer | 2027-01-02 | not run | none |
-| 4 Versions, build, install | `publish-readiness #14` | agent | 2027-01-02, 15 jars installed | not run | none |
+| 2 Data and config | `pack/release #5`, `pack/server #38`, `jei-coverage #48` | agent | 2027-01-02 | tested, PASS | none |
+| 3 Java | `potions #13`, `food-tuning #94`, `camera-bags #7`, `raspberry-pie-publish #50` | agent, one code writer | 2027-01-02 | tested, looks open | none |
+| 4 Versions, build, install | `publish-readiness #14` | agent | 2027-01-02, 15 jars installed | tested, PASS | none |
 | 5 Server tests | rows of 2 to 4 | runner | - | 2027-01-02: 4 of 4 PASS ([r0102](testing/scratch_run_2027-01-02.md)) | none |
-| 6 Client tests | rows of 2 to 4, `jei-coverage #34` | runner | - | not run | owner's prompt |
-| 7 Close | all | agent | - | - | steps 1 to 6 |
+| 6 Client tests | rows of 2 to 4, `jei-coverage #34` | runner | - | 2027-01-02: 7 of 7 checks PASS, 5 looks open ([r0102](testing/scratch_run_2027-01-02.md)) | none |
+| 7 Close | all | agent | 2027-01-02 | - | the owner's looks close the rows |
 
 ### 1 Records
 
@@ -156,3 +155,5 @@ that testing needs, without asking. Never run on my saves.
 - 2027-01-02: step 4: 15 jars built and installed, the old Creative Common 1.3.0 and Raspberry Pie 1.0.0 moved to `jar_archive/displaced/`.
   The build stopped once on a lost refmap of Brewin', Vinery and Vintage ([root-gradle-build](agent_notes/root-gradle-build.md)); a clean of
   the three fixed it.
+- 2027-01-02: steps 5 and 6, run r0102: 4 server and 7 client tests. One fault found by eye and fixed: the camera bag screen repeated the name
+  plate of the pack's GUI pack (CB-12). Defaults taken are in the decisions doc (FU-D1 to FU-D4).

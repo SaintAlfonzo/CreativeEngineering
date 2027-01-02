@@ -193,7 +193,7 @@ Rows of scratch run r1229 ([README](../tools/scratch_query/batches/r1229/README.
 
 ### 1.4.0 follow-up tests (open)
 
-- [ ] **ATM-86:** ([fu_client.qb](../tools/scratch_query/batches/r0102/fu_client.qb)) Fleet-Footed widens the view by an eighth of its own speed bonus on fast ground too. Expected: view factor 1.125 on smooth stone (block speed 1.25) with the bonus on, the same as on ground of speed 1.0. Before the fix it was 1.176 on smooth stone. (TODO `food-tuning #94`)
+- [x] **ATM-86:** ([fu_client.qb](../tools/scratch_query/batches/r0102/fu_client.qb)) Fleet-Footed widens the view by an eighth of its own speed bonus on fast ground too. Expected: view factor 1.125 on smooth stone (block speed 1.25) with the bonus on, the same as on ground of speed 1.0. Before the fix it was 1.176 on smooth stone. (TODO `food-tuning #94`) *2027-01-02 scratch client PASSED (r0102): 1.1250 on dirt and on smooth stone.*
 
 ## 5. History
 

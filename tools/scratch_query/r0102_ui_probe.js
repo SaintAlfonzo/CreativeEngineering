@@ -7,7 +7,7 @@
 //   /zfu fov LABEL        the player's view factor from speed
 //   /zfu ratio NAME A B   factor A / factor B
 //   /zfu liquid LABEL     the drink types on the open Liquid Diet Log, as written: "liquid LABEL types=Milk 1/9;.."
-//   /zfu tab TAB ITEM     whether the creative tab TAB (folder name) lists ITEM: "tab TAB n=.. has=.."
+//   /zfu tab ITEM TITLE   place of ITEM in the creative tab with that title (-1: not in it): "tab TITLE n=.. at=.."
 // Output: "[zfu] ..." lines in logs/latest.log; a fault prints "[zfu] error ...".
 (() => {
 	const $ZStr = Java.loadClass('com.mojang.brigadier.arguments.StringArgumentType')
@@ -82,14 +82,14 @@
 				out('liquid ' + a[1] + ' types=' + t.join(';')); return
 			}
 			case 'tab': {
-				var tabs = Java.loadClass('net.minecraft.world.item.CreativeModeTab').TABS
+				var tabs = Java.loadClass('net.minecraft.world.item.CreativeModeTab').TABS, title = a.slice(2).join(' ')
 				for (var q = 0; q < tabs.length; q++) {
-					if (String(tabs[q].getRecipeFolderName()) != a[1]) continue
+					if (String(tabs[q].getDisplayName().getString()) != title) continue
 					var got = Java.loadClass('net.minecraft.core.NonNullList').create()
 					tabs[q].fillItemList(got)
-					out('tab ' + a[1] + ' n=' + got.size() + ' has=' + (ids(got, idOf).indexOf(a[2]) >= 0)); return
+					out('tab ' + title + ' n=' + got.size() + ' at=' + ids(got, idOf).indexOf(a[1])); return
 				}
-				out('error no tab ' + a[1]); return
+				out('error no tab ' + title); return
 			}
 			}
 			out('error unknown verb ' + a[0])

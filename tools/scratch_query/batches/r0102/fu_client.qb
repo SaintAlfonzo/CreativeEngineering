@@ -55,9 +55,9 @@ expect \[zfu\] brewsof hostiledelight:dioxiding in=\S*minecraft:potion/hostilede
 expect \[zfu\] brewsof hostiledelight:dioxiding in=\S*minecraft:splash_potion/hostiledelight:dioxiding\S* by=minecraft:dragon_breath out=minecraft:lingering_potion
 expect \[zfu\] brewsby hostiledelight:guardianfillet n=0
 expect \[zfu\] brewsby oceansdelight:fugu_slice n=[2-9]
-do [{"screen": "jei_uses:oceansdelight:fugu_slice"}, {"wait": 15}]
+do [{"screen": "jei_uses:oceansdelight:fugu_slice"}, {"wait": 10}, {"jei_tab": "minecraft:brewing"}, {"wait": 10}]
 shot brewing
-look brewing: the uses of the fugu slice; the brewing tab, opened by hand if another tab stands first
+look brewing: the brewing tab of the fugu slice: Awkward bottles give Dioxiding, Poison II bottles Toxin
 do [{"screen": "close"}, {"wait": 3}]
 do {"macro": "clean_shot_end"}
 reject (\[z(ui|fu)\] error|Unknown (item|block|block type|entity|or incomplete command)|Incorrect argument for command|That position is not loaded|No player was found)
@@ -77,11 +77,11 @@ do {"macro": "clean_shot"}
 do {"wait": "jei"}
 > zui books
 expect \[zui\] books n=[1-9]\d+ enchantments=[1-9]\d+ with_levels=[1-9]\d* split=0 unordered=0 gaps=0\b
-do [{"screen": "inventory"}, {"wait": 10}, {"jei_search": "stockpile", "expect": "n 4 first (.*,)?minecraft:enchanted_book"}, {"wait": 10}]
+do [{"screen": "inventory"}, {"wait": 10}, {"jei_search": "#stockpile", "expect": "first ((?!minecraft:enchanted_book)[^,]*,)*(minecraft:enchanted_book(,|$)){4}$"}, {"wait": 10}]
 shot stockpile
-do [{"jei_search": "recovery", "expect": "n \\d+ first (.*,)?minecraft:enchanted_book"}, {"wait": 10}]
+do [{"jei_search": "#recovery", "expect": "first .*(minecraft:enchanted_book(,|$)){3}"}, {"wait": 10}]
 shot recovery
-look stockpile, recovery: four and three books, nothing else of that name
+look stockpile, recovery: four Stockpile books; the Recovery books beside Quick Recovery or others with the word in their text
 do [{"jei_search": ""}, {"wait": 2}, {"screen": "close"}, {"wait": 3}]
 do {"macro": "clean_shot_end"}
 reject (\[z(ui|fu)\] error|Unknown (item|block|block type|entity|or incomplete command)|Incorrect argument for command|That position is not loaded|No player was found)
@@ -122,7 +122,7 @@ do [{"wait": 10}, {"use": "item"}, {"wait": "screen:CameraBagScreen"}, {"wait": 
 expect \[zfu\] bag netherite slots=50 bag=14 outside=0 overlap=0 size=176x166 chest=true solapplepie=false
 shot netherite
 do [{"screen": "close"}, {"wait": 5}]
-look leather, iron, netherite: one panel in the style of a chest, a frame around every bag slot, the paper, apples and sticks inside the player's frames, title and "Inventory" readable
+look leather, iron, netherite: one panel in the style of a chest, a frame around every bag slot, the paper, apples and sticks inside the player's frames, title and "Inventory" each on the one name plate of the pack's picture, no other plate in the panel
 > clear @s
 > gamemode creative @s
 do {"macro": "clean_shot_end"}
@@ -318,17 +318,17 @@ look wide_overview, narrow_overview: counts smaller than the names, no name over
 @group client
 @client true
 @commands a launch with the creative menu on; the tab's own item list read by the probe; the tab opened
-@pass the tab lists the Creative Generator; LOOK: the tab
+@pass the tab lists the Creative Generator as its fourth item; LOOK: the tab
 @fails the removed items list of Creative Common still has createaddition:creative_energy
 @from jei-coverage #34 (the rest of JC-36)
 do [{"screen": "close"}, {"wait": 3}]
 do {"macro": "clean_shot"}
 > gamemode creative @s
-> zfu tab createaddition:main createaddition:creative_energy
-expect \[zfu\] tab createaddition\S* n=[1-9]\d* has=true
+> zfu tab createaddition:creative_energy Create Crafts & Additions
+expect \[zfu\] tab Create Crafts & Additions n=[1-9]\d* at=3\b
 do [{"screen": "creative:Create Crafts & Additions"}, {"wait": 20}]
 shot tab
-look tab: the tab is titled Create Crafts & Additions and shows the Creative Generator
+look tab: the tab is titled Create Crafts & Additions and shows the Creative Generator (purple block) as the fourth item
 do [{"screen": "close"}, {"wait": 3}]
 do {"macro": "clean_shot_end"}
 reject (\[z(ui|fu)\] error|Unknown (item|block|block type|entity|or incomplete command)|Incorrect argument for command|That position is not loaded|No player was found)

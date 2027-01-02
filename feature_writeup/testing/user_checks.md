@@ -2263,3 +2263,18 @@ Looks:
 - **LTP-70** Two matchmaker's rings marry two unmarried villagers -> hearts over the pair, or the ring gone from the hand | `interface #46` | [rings_menu](../../test_captures/judgement/qrun_k2_res/LTP-70_rings_menu.png), [rings_after](../../test_captures/judgement/qrun_k2_res/LTP-70_rings_after.png), read: the ring is gone from the hand and green sparkles show; no hearts in the picture
 - **LTP-76** Tips in chat on a real client: one within 75 s of play at one minute, none after `tips off` -> chat_tip: one line that starts with "Tip:", readable, in the chat and not over the hotbar | `ui/loadingtips #2` | [chat_tip](../../test_captures/judgement/qrun_k3_res/LTP-76_chat_tip.png)
 - **PB-25** Potion buckets: the liquid in the color of its potion, in the list and in the hand -> in_hand, hotbar: an iron bucket with a liquid whose color differs per potion, with light and dark spots, inside the rim; splash and lingering told apart from the plain one; nothing purple and black | `texture-tooling #15` | [in_hand](../../test_captures/judgement/qrun_k3_res/PB-25_in_hand.png), [hotbar](../../test_captures/judgement/qrun_k3_res/PB-25_hotbar.png)
+
+## 1.4.0 follow-up, run r0102 (2027-01-02)
+
+Batches: [r0102](../../tools/scratch_query/batches/r0102/), run doc [scratch_run_2027-01-02.md](scratch_run_2027-01-02.md). Every check these tests could read from the
+game passed; the look is yours to mark. An agent saw no fault in these pictures.
+
+Looks:
+
+- **CB-12** Camera bag screens on the chest picture -> each bag: title and "Inventory" on one name plate each, a frame around every bag slot, apples, sticks and paper inside their frames | `camera-bags #7` | [leather](../../test_captures/judgement/qrun_k2_res/CB-12_leather.png), [iron](../../test_captures/judgement/qrun_k2_res/CB-12_iron.png), [netherite](../../test_captures/judgement/qrun_k2_res/CB-12_netherite.png)
+- **CQ-RPI-135** Liquid Diet Log with smaller counts and the types Milk, Mixed, Warm -> wide_overview, narrow_overview: no name over its count; on the narrow page "Smoothies" and "Lemonade" still shrink to fit | `raspberry-pie-publish #50` | [wide_overview](../../test_captures/judgement/qrun_k1_res/CQ-RPI-135_wide_overview.png), [narrow_overview](../../test_captures/judgement/qrun_k1_res/CQ-RPI-135_narrow_overview.png)
+- **JC-40** Brewing page of the fugu slice -> four brews on page 1: Awkward gives Dioxide as potion, splash and lingering | `potions #13` | [brewing](../../test_captures/judgement/qrun_k2_res/JC-40_brewing.png)
+- **JC-42** Stockpile and Recovery books in JEI -> stockpile: four books after two blocks; recovery: the Recovery books in one run | `jei-coverage #48` | [stockpile](../../test_captures/judgement/qrun_k3_res/JC-42_stockpile.png), [recovery](../../test_captures/judgement/qrun_k3_res/JC-42_recovery.png)
+- **JC-43** Creative tab of Create Crafts & Additions -> tab: the Creative Generator (purple block) is the fourth item | `jei-coverage #34` | [tab](../../test_captures/judgement/qrun_k3_res/JC-43_tab.png)
+
+To play: **LOOT-26** first half (an eye of ender toward a stronghold), **LOOT-27** (dolphin), and how Fleet-Footed feels on stone and paths (**ATM-86** has only the number).
