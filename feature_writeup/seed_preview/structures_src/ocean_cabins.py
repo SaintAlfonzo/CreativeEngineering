@@ -5,7 +5,7 @@ import structure_render as S
 from collections import Counter
 from PIL import Image,ImageDraw
 INK=(24,24,28); fo=lambda n:S.font(n); SID='subterrestrial:ocean_cabin'; look=lambda v,px=13:S.Look(px,'plains',v)
-WORK={'minecraft:enchanting_table':'enchanting table','minecraft:stonecutter':'stonecutter','minecraft:anvil':'anvil','minecraft:jukebox':'jukebox'}
+WORK={'minecraft:enchanting_table':'enchanting table','minecraft:stonecutter':'stonecutter','minecraft:anvil':'anvil','minecraft:chipped_anvil':'anvil','minecraft:damaged_anvil':'anvil','minecraft:jukebox':'jukebox'}
 def work(b): return next((v for s in b.values() for k,v in WORK.items() if s[0]==k),None)
 def opened(b):                                             # cut along the middle and seen from the open side: the half with the workstation stays
 	e=[sorted({p[i] for p in b}) for i in range(3)]; ax=0 if len(e[0])<len(e[2]) else 2; mid=(e[ax][0]+e[ax][-1])/2; at=[p[ax] for p,s in b.items() if s[0] in WORK] or [p[ax] for p,s in b.items() if s[0]=='minecraft:chest'] or [mid]; low=at[0]<=mid
@@ -16,7 +16,7 @@ for seed in range(1,400):
 	b,n=S.build(SID,seed,'minecraft:sand'); b=dry(b); k=work(b)
 	if k and k not in whole: whole[k]=b
 	if len(whole)==4: break
-whole=[(k,whole[k]) for k in WORK.values() if k in whole]; size=lambda b:(lambda e:f'{max(e[0],e[2])} x {min(e[0],e[2])} blocks, {e[1]} high')(S.extent(b))
+whole=[(k,whole[k]) for k in dict.fromkeys(WORK.values()) if k in whole]; size=lambda b:(lambda e:f'{max(e[0],e[2])} x {min(e[0],e[2])} blocks, {e[1]} high')(S.extent(b))
 rows=[]
 rows.append(('As it generates, sand of the sea floor left out',[(S.draw(b,look(0)),size(b)) for k,b in whole]))
 rows.append(('The same four cut open along the middle',[(opened(b),'With '+('an ' if k[0] in 'ae' else 'a ')+k) for k,b in whole]))
