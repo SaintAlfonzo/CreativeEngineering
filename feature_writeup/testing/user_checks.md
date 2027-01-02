@@ -580,6 +580,7 @@ Each wants your eyes; the readings are the orchestrator's from the pictures ([ru
 
 ## Ocean Foods (dishes_and_ingredients)
 
+- **DA-16** JEI, uses of Ochre Kelp -> every recipe with kelp takes all five kelps; storage blocks and kelpy stone take only their own | `ocean-foods #6`, [ocean_delight.md](../ocean_delight.md)
 - **CQ-CDM2-01** Hover Inky Cap Cow and Morel Cow spawn eggs, Mini Cantaloupe Plant, Cantaloupe Stem; an Oceanic dish; JEED Weak Stomach page -> LOOK: all named; the dish tooltip shows its effect; Weak Stomach lists inky cap and durian foods and names no causes in its description | `dishes/ocean #8`
 - **CQ-CM-37** crafting table, survival: 7 spruce slabs in the composter shape (Polymorph button), pick each; 7 oak slabs; 4 spruce + 3 birch slabs; a Spruce Composter alone in the grid -> spruce slabs: the Polymorph list shows Spruce Composter first, then Composter, and each can be taken; oak slabs and mixed slabs: Composter only (no button); a Spruce Composter alone: Composter | `dishes/ocean #4`
 - **CQ-CM-42** platform at 0 100 0, the 12 wood composters and vanilla's in a row at level 0, a second row at level 4, a third at level 8; shots; WTHIT on a level-4 one -> LOOK: each composter shows its own wood (palette swaps of vanilla's composter, R8) on the side, top and bottom, the vanilla compost fill at level 4 and the ready texture at 8; WTHIT shows the level line on a wood composter | `dishes/ocean #4`
@@ -1144,6 +1145,11 @@ Each wants your eyes; the readings are the orchestrator's from the pictures ([ru
 - **RC-02** (existing, expected answer) JEI `minecraft:cake` -> FD's, Neapolitan's, Create's crafting recipes and the oven's; no `minecraft:cake` recipe id. | [recipes_cooking.md](../briefs/recipes_cooking.md)
 - **RC-51** Crab bars id: JEI crab bars -> shapeless x2 with id `creativeengineering:shapeless/crab_bars_manual_only`; the mixer doesn't offer it. | [recipes_cooking.md](../briefs/recipes_cooking.md)
 - **RC-52** FD meals: JEI grilled salmon, bacon and eggs, salmon roll, cod roll -> one shapeless recipe each under the `farmersdelight:` id, plus the pack's sequenced assembly. | [recipes_cooking.md](../briefs/recipes_cooking.md)
+
+## Lootr (loot_and_trade)
+
+- **LOOT-17** Hover an unread Buried Treasure Map (`/loot give @s loot minecraft:chests/shipwreck_map`), then use it near a coast -> green line "Use to search for the location", then a map with a red X | `lootr #3`, [creative_loot.md](../creative_loot.md) 2e
+- **LOOT-18** Use an unread map in the Nether -> "You can't seem to determine the location from here" above the hotbar, the map stays unread | `lootr #3`
 
 ## Wandering Trader (loot_and_trade)
 

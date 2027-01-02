@@ -51,8 +51,8 @@ ServerEvents.recipes(e => {
 		var GUMMIES = [[i.cantaloupe_gummy, i.t_fruits_cantaloupe], [i.matcha_gummy, i.t_matcha]]
 		GUMMIES.forEach(g => {
 			var name = g[0].split(':')[1]
-			R.fdCooking([g[1], i.any_sweetener, i.honey_bottle, i.kelp], g[0], e, name, 1.0, 200)
-			R.createMixing(Item.of(g[0], 9), [g[1], i.any_sweetener, i.honey_block, i.kelp], e, name, 'heated')
+			R.fdCooking([g[1], i.any_sweetener, i.honey_bottle, i.t_kelp], g[0], e, name, 1.0, 200)
+			R.createMixing(Item.of(g[0], 9), [g[1], i.any_sweetener, i.honey_block, i.t_kelp], e, name, 'heated')
 		})
 
 		//######################### Cactus #########################

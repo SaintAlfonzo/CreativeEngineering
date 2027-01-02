@@ -56,7 +56,7 @@ ServerEvents.recipes(e => {
 			[i.adzuki_beans, i.adzuki_beans, ROOT, i.tomato, i.brown_mushroom], 1.0],
 		// Oceanic Delight, Ocean's Delight (from slices: oceansdelight/recipes.js)
 		[i.shrimp_stew, ['oceanic_delight:shrimp_stew'], [i.t_shrimps, i.raw_fish, i.tomato_sauce, ROOT, i.onion], 1.0],
-		[i.steamed_beef, ['oceanic_delight:steamed_beef'], [i.raw_beef, ROOT, i.onion, i.kelp], 1.0, 2],
+		[i.steamed_beef, ['oceanic_delight:steamed_beef'], [i.raw_beef, ROOT, i.onion, i.t_kelp], 1.0, 2],
 		[i.braised_sea_pickle, ['oceansdelight:cooking/braised_sea_pickle'], [i.sea_pickle, i.mushrooms, i.mushrooms], 0.35],
 		// Rustic Delight
 		[i.calamari_soup, ['rusticdelight:cooking/calamari_soup'], [i.t_raw_calamari, ROOT, i.onion, i.milk], 1.0],

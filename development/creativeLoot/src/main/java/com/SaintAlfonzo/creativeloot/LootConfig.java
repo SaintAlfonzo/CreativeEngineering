@@ -3,13 +3,14 @@ package com.SaintAlfonzo.creativeloot;
 
 import java.util.List;
 
+import net.minecraft.resources.ResourceLocation;
 import net.minecraftforge.common.ForgeConfigSpec;
 
 /**
  * {@code config/creativeloot-common.toml}. Holds {@code [wandering_trader]}, which moved here from Creative Common in the
  * wave 2 carve (plan_wave2_publish.md W2-2): {@link CreativeLoot} carries the player's values over once from
  * {@link #COMMON_FILE} before registering this spec (Forge reads COMMON configs after every constructor), and Creative
- * Common drops the section from its own file when Forge corrects it.
+ * Common drops the section from its own file when Forge corrects it. Also {@code [treasure_maps]} ({@code treasure/}).
  */
 public final class LootConfig {
 
@@ -19,10 +20,12 @@ public final class LootConfig {
 
 	public static final ForgeConfigSpec SPEC;
 	public static final WanderingTrader WANDERING_TRADER;
+	public static final TreasureMaps TREASURE_MAPS;
 
 	static {
 		ForgeConfigSpec.Builder b = new ForgeConfigSpec.Builder();
 		WANDERING_TRADER = new WanderingTrader(b);
+		TREASURE_MAPS = new TreasureMaps(b);
 		SPEC = b.build();
 	}
 
@@ -67,6 +70,37 @@ public final class LootConfig {
 					.defineInRange("rareTrades", 1, 1, 50);
 
 			b.pop(); // wandering_trader
+		}
+	}
+
+	/** Dials for {@code treasure.UnreadMap}: loot maps that search when a player uses them. */
+	public static final class TreasureMaps {
+		public final ForgeConfigSpec.BooleanValue enabled;
+		public final ForgeConfigSpec.IntValue searchBlocks;
+		public final ForgeConfigSpec.ConfigValue<List<? extends String>> destinations;
+
+		private TreasureMaps(ForgeConfigSpec.Builder b) {
+			b.comment(
+					"Explorer maps from loot that search when a player uses them, around that player. Buried treasure maps",
+					"prefer a treasure nobody has opened, then one only others have opened. They never lead to one the",
+					"player has opened or already has a map to."
+			).push("treasure_maps");
+
+			enabled = b.comment("Off = new loot maps are searched from the chest when the loot is rolled, as in vanilla. Unread maps still work.")
+					.define("enabled", true);
+
+			searchBlocks = b.comment("How far from the player a map searches, in blocks.")
+					.defineInRange("searchBlocks", 2500, 100, 20000);
+
+			destinations = b.comment("Structure tags (the destination of the loot function exploration_map) whose maps search when used.")
+					.defineList("destinations", List.of("minecraft:on_treasure_maps", "minecraft:buried_treasure", "minecraft:shipwreck",
+							"minecraft:mineshaft", "minecraft:ocean_ruin"), o -> o instanceof String s && ResourceLocation.isValidResourceLocation(s));
+
+			b.pop(); // treasure_maps
+		}
+
+		public boolean searchesOnUse(ResourceLocation destination) {
+			return enabled.get() && destinations.get().contains(destination.toString());
 		}
 	}
 }

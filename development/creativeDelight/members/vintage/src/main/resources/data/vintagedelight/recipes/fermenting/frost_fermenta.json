@@ -14,7 +14,7 @@
       "item": "minecraft:snowball"
     },
     {
-      "item": "minecraft:kelp"
+      "tag": "creativecommon:kelp"
     }
   ],
   "output": {

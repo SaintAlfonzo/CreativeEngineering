@@ -310,6 +310,9 @@ Tests: SQ-DNR-O-01 to -05 (scratch queue). Old-world check: a 1.1.03+ world with
 | DA-11 | `latest.log` after start and `/reload` | grep `fishing_net`, `biome_tag`, `oceanic_upstream` | No loot table parse error; the data pack `oceanic_upstream_data (built-in)` is listed (a dedicated server has only that one, no resource pack; the mixin is gone since 5.6). PASS in r1213b2 |
 
 
+| DA-16 | JEI, all five kelps (vanilla, ochre, polar, thorny, tongue) | Look up the uses of Ochre Kelp; craft or cook two of them: Kelp Encrusted Cod, Cantaloupe Gummy, Nautilus Juice, Shark Tooth Arrow, Algal Blend, Stuffed Cod; put any kelp in the Biomancy Decomposer | Every recipe with kelp takes all five; storage blocks and kelpy stone still take their own kelp |
+| DA-17 | A water Botany Pot; a fishing net in a kelp forest | Plant ochre, polar, thorny and tongue kelp; search kelp about 40 times | Each grows its own kelp like vanilla's; the net finds all five kelps, as much kelp as before in total |
+
 ## 7. Built 2026-11-02 (food and cooking batch, [plan_food_cooking_batch.md](old_plans_need_execute/plan_food_cooking_batch.md))
 
 - Kelp Encrusted Cod (3.1, TODO `dishes/ocean #7`): `creativeengineering:kelp_encrusted_cod`, CD startup
@@ -389,6 +392,15 @@ Shell and Guardian Soup built 2026-11-20 (marked below); the rest not built (che
   Oceanic Delight, which has the eye).
 - **Fugu** (`dishes/ocean #13`): eating any fugu food has a 0.5% chance of Wither III and Poison III for 10 s.
 - **Elder guardian chunk** (`dishes/ocean #14`, open): a source for the elder guardian chunk; the mob-drop JEI tab updated with it.
+
+## Kelp (2027-01-01, TODO `ocean-foods #6`)
+
+Recipes take any of the five kelps through the item tag `#creativecommon:kelp` (`i.t_kelp`, filled in Creative Common's
+`tags/kelp_tags.js`); only a kelp's own storage block and kelpy stones ask for that kelp. Recipes of other mods, and the
+item lists (Create Crafts & Additions' plants, Quark's seed pouch, flower and planter boxes, JEI's crops):
+`kubejs/server_scripts/other/kelp.js`. Botany Pots has a crop per kelp ([botany_pots.md](botany_pots.md)); the fishing net's kelp is any
+of the five, at the weight vanilla kelp had. Where the kelps grow: [plan_structure_placement.md](plan_structure_placement.md) 5.15, not in the game
+yet; until then the net is the only source of the other four. Tests DA-16, DA-17, offline `tools/test_nch_blueprint.sh`.
 
 ## History
 

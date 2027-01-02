@@ -955,6 +955,30 @@ global.NCH = {
 		return n
 	},
 
+	// Replaces the item of an { item } object field (the single `ingredient` of Biomancy's digesting and decomposing) with
+	// another item or a '#tag', keeping its other fields such as count. For recipe types KubeJS has no handler for, where
+	// replaceInput finds nothing. Returns the number of recipes changed.
+	//   R.setRecipeIngredient({ id: 'biomancy:decomposing/kelp_decomposing' }, 'ingredient', i.kelp, i.t_kelp, e)
+	setRecipeIngredient(filter, key, oldItem, newItem, e) {
+		if (!e) throw new Error('setRecipeIngredient called without event object!')
+		global.NCH._validateAny(oldItem, 'setRecipeIngredient old item')
+		global.NCH._validateAny(newItem, 'setRecipeIngredient new item')
+		var parser = Java.loadClass('com.google.gson.JsonParser')
+		var isTag = String(newItem).charAt(0) === '#'
+		var value = parser.parseString(JSON.stringify(isTag ? String(newItem).substring(1) : String(newItem)))
+		var n = 0
+		e.forEachRecipe(filter, r => {
+			if (!r.json || !r.json.has(key) || !r.json.get(key).isJsonObject()) return
+			var o = r.json.get(key).getAsJsonObject()
+			if (!o.has('item') || String(o.get('item').getAsString()) !== String(oldItem)) return
+			o.remove('item')
+			o.add(isTag ? 'tag' : 'item', value)
+			r.changed = true
+			n++
+		})
+		return n
+	},
+
 	// KubeJS 1902.6's e.replaceInput / e.replaceOutput / e.remove only walk the recipes loaded from data
 	// (originalRecipes), never the ones scripts added (addedRecipes). With includeAdded, replaceInput /
 	// replaceOutput repeat the swap on the added recipes for a plain { input: X } / { output: X } filter (item

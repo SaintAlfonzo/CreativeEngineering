@@ -15,8 +15,8 @@
           "weight": 10
         },
         {
-          "type": "minecraft:item",
-          "name": "minecraft:kelp",
+          "type": "minecraft:loot_table",
+          "name": "creativedelight:gameplay/fishing_net/any_kelp",
           "weight": 6
         },
         {

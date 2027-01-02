@@ -17,7 +17,8 @@ import org.slf4j.Logger;
  * serializer ({@code corpse/}, plan_corpses.md 3.2; active only with the Corpse mod) and the loot condition
  * {@link DifficultyChanceCondition} (clothing loot scaled by world difficulty, CS-160). Also the Wandering Trader spawn
  * wait and offer counts ({@code trader/}, two mixins, {@link LootConfig} {@code [wandering_trader]}), moved here from
- * Creative Common in the wave 2 carve (plan_wave2_publish.md W2-2). Requires Creative Common and Creative Compat;
+ * Creative Common in the wave 2 carve (plan_wave2_publish.md W2-2), and the loot maps that search when used
+ * ({@code treasure/}, {@link LootConfig} {@code [treasure_maps]}). Requires Creative Common and Creative Compat;
  * Creative Worldgen, Creative Delight and Creative Brewing require this jar.
  */
 @Mod(CreativeLoot.MOD_ID)

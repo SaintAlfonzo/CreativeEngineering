@@ -4,7 +4,7 @@ Written 2026-11-17 (plan_rules_fixes.md section 5b, D13; section 5, D14, D25; TO
 
 Written for: the owner and agents working on loot. Own mod `creativeloot` (development/creativeLoot,
 `creativeloot-1.0.0.jar`, side both), package `com.SaintAlfonzo.creativeloot`, config `creativeloot-common.toml`
-(`[wandering_trader]` only, since 2026-11-24), script packs
+(`[wandering_trader]`, since 2026-11-24; `[treasure_maps]`, since 2027-01-01), script packs
 `kubejs_startup/creativeloot/` (in the jar) and `kubejs/data/creativeloot/kubejs/` (pack folder, copied into the jar).
 Split out of Creative Worldgen with the same behavior: loot is not worldgen, and Creative Delight and Creative Brewing
 need the engine without needing Worldgen. How the engine tunes loot (pre-roll rewrite, post-roll LootJS layer, bans,
@@ -17,7 +17,8 @@ packed food, drops) is [loot.md](loot.md); this file is the jar.
 - Registers the ancient corpse feature, its configured and placed features and the `creativeloot:ancient_corpses`
   biome modifier serializer (section 2c, since 2026-11-18). Loot knobs are in `loot/loot_config.json`; Worldgen never had
   a `[loot]` config section, so there was nothing to carry with `ConfigRename`.
-- Wandering Trader spawn wait and offer counts (section 2d, since 2026-11-24): the jar's one toml file.
+- Wandering Trader spawn wait and offer counts (section 2d, since 2026-11-24).
+- Treasure maps that search when used (section 2e, since 2027-01-01).
 
 ## 1. What it holds
 
@@ -172,6 +173,31 @@ that skipped every version since still gets it. Trade Sync, `TradeListings`, `Ta
 in Common; what the pools hold is still `kubejs/server_scripts/economy/wandering_trades.js`. Mechanics:
 [wandering_trader.md](wandering_trader.md).
 
+## 2e. Treasure maps that search when used (2027-01-01)
+
+`lootr #3`; rulings STP-202, STP-203, STP-220, STP-221 in [plan_structure_placement.md](plan_structure_placement.md). Code in `treasure/`.
+
+- **Unread map:** `mixin/ExplorationMapFunctionMixin` takes over the loot function `exploration_map` for the destinations
+  of `[treasure_maps]`: buried treasure, shipwrecks, mineshafts and ocean ruins (vanilla's shipwreck and sea ruin chests,
+  Hopo's copper, food and materials chests). The loot is a filled map without a map id, with the search in its tag
+  `creativeloot:unread_map`; the loot table's name for it stays. Village, monument and other maps go on as before.
+- **Use** (`UnreadMap`): searches 2,500 blocks around the player (`searchBlocks`), off the server thread on Async
+  Locator's search thread, and turns one map of the stack into the normal explorer map. Nothing found: "You can't seem to
+  determine the location from here" above the hotbar; the map stays unread and works elsewhere.
+- **Which treasure** (`TreasureBook`, `MapSearch`): the nearest one nobody has opened, else the nearest only others have
+  opened, never one this player has opened or has read a map to. Other destinations: the game's own nearest search, cut
+  off at the same distance.
+- **Who opened what** (`TreasureRecords`): saved per dimension in `data/creativeloot_treasure.dat`. `mixin/LootTableFillMixin`
+  sees a chest roll `minecraft:chests/buried_treasure`; a Lootr chest rolls once per player, a plain chest once for the
+  first. No dependency on Lootr. Chests opened before 2027-01-01 are not in it, so a map can lead to one of those.
+- A read map counts even when it is lost: that player's maps never name the treasure again.
+- Unread maps cannot be copied with empty maps (`mixin/MapCloningRecipeMixin`); read ones can.
+- Hopo's treasure maps name a structure tag `minecraft:buried_treasure` that no mod has, so they were always blank;
+  they now search like vanilla's.
+- **Radius of the game's search:** `findNearestMapStructure` counts steps of the structure set's spacing, not chunks.
+  Buried treasure (spacing 1) at 50 is 800 blocks; monuments (spacing 32) at 100 are 51,200. Villagers' monument maps
+  therefore reach past the 5,000 blocks of STP-220 already and are unchanged.
+
 ## 3. Edges
 
 - `global.CWG.lootRules` is gone (no alias): the four Creative Delight callers (`miners_delight/loot.js`,
@@ -223,11 +249,23 @@ stronghold corridor, crossing and common). Not in `dustrial_decor:chests/dungeon
 - [ ] **LOOT-16 Clothing by difficulty:** `minecraft:chests/igloo_chest` 40 times on each difficulty -> about 18 rolls
   with clothing on peaceful (x1.5), 12 on easy (x1), 9 on normal (x0.75), 6 on hard (x0.5); the multiplier is fixed,
   no config key (CS-160, CS-187, `loot-tables #6`).
+- [ ] **LOOT-17 Unread map:** `/loot give @s loot minecraft:chests/shipwreck_map` until a Buried Treasure Map drops -> the
+  map has no picture and the green line "Use to search for the location"; using it near a coast turns it into a map with a
+  red X within 2,500 blocks of where you stood, and a buried chest lies under the X.
+- [ ] **LOOT-18 Nothing in reach:** use an unread map in the Nether -> "You can't seem to determine the location from here"
+  above the hotbar, the map stays unread; the same map works back in the Overworld.
+- [ ] **LOOT-19 Another treasure each time:** use three unread maps on the same spot -> three different X; open the chest
+  of the nearest one, use a fourth map -> a fourth place, never the opened one.
+- [ ] **LOOT-20 Two players:** one player opens a treasure, a second uses a map beside it -> the map names an unopened
+  one while there is one within 2,500 blocks.
+- [ ] **LOOT-21 Stack and copy:** use a stack of two unread maps -> one is read, one stays; an unread map with an empty
+  map in the crafting grid -> no result; a read map copies as before.
 - [ ] **LOOT-09 Remains:** remains in the Visceral Heap -> a hit breaks them and drops bones; they never despawn. Queue
   SQ-LOOT-09.
 
 ## 5. History
 
+- 2027-01-01: treasure maps search when used (section 2e, `lootr #3`); LOOT-17 to LOOT-21, offline `tools/test_treasure_maps.sh`.
 - 2026-11-24: the Wandering Trader spawn wait and offer counts moved in from Creative Common (section 2d; W2-2,
   `creative-common-publish #19`); first config file `creativeloot-common.toml`. LOOT-12, SQ-WT-03, SQ-WT-04.
 - 2026-11-23: `L.ban` records its mod (`mod` option, default from an `@mod` target) and `checkBanSwitches` skips a ban whose mod is not loaded with one INFO line (`loot-tables #3`). `swapDrop` with several conditions writes an alternative of inverted terms instead of `minecraft:all_of`, which 1.19.2 lacks (`creativebrewing/publish #13`); the modded composter tables (twisted, ancient, blossom, azalea) carry a top-level `forge:conditions` mod_loaded.

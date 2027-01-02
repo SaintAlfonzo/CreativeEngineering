@@ -60,6 +60,7 @@ jars are covered and JEI shows the new times.
   wheat for seeds (produce 1 to 2, the seed back at 5%), like carrot for produce (15% extra), like the red mushroom
   colony for colonies (1400 ticks), the berry bushes from Botany Pots' own berry recipes. Base growth 1200 ticks (1400
   colonies), so the x8 pass applies. Mixed Seeds drop one of their five plants' produce at 20% each.
+  Since 2027-01-01 also ochre, polar, thorny and tongue kelp, each like vanilla's kelp crop in water (`ocean-foods #6`).
   Generator: `python3 tools/gen_botany_crops.py` (`--check`, `--report`), /cdevgen id `botany_crops`; it reads the
   item and block dicts, the recipe, tag and crop-growth dumps and every pot crop and soil JSON in the jars, and
   checks seeds, soil categories (each must belong to a loaded pot soil), drop and display keys against the loaded

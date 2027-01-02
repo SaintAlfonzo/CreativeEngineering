@@ -60,3 +60,7 @@ warped_fungus,gate,warped_fungus,botanypots:minecraft/crop/warped_fungus,,,,,net
 crimson_roots,gate,crimson_roots,botanypots:minecraft/crop/crimson_roots,,,,,nether,Botany Pots' own recipe (crops #59)
 warped_roots,gate,warped_roots,botanypots:minecraft/crop/warped_roots,,,,,nether,Botany Pots' own recipe (crops #59)
 ender_seeds,gate,ender_seeds,botanypots:endercrop/crop/ender,,,,,end,Ender Crop: Botany Pots' own recipe (End soils only already; crops #59)
+ochre_kelp,new,ochre_kelp,,water,ochre_kelp@1,1200,upgrade_aquatic:ochre_kelp[age=25],,like the kelp pot crop
+polar_kelp,new,polar_kelp,,water,polar_kelp@1,1200,upgrade_aquatic:polar_kelp[age=25],,like the kelp pot crop
+thorny_kelp,new,thorny_kelp,,water,thorny_kelp@1,1200,upgrade_aquatic:thorny_kelp[age=25],,like the kelp pot crop
+tongue_kelp,new,tongue_kelp,,water,tongue_kelp@1,1200,upgrade_aquatic:tongue_kelp[age=25],,like the kelp pot crop

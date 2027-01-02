@@ -80,7 +80,7 @@ ServerEvents.recipes(e => {
 		// Nautilus: the pot recipe is already the rule (kelp, apple, sweet berries, plated in the nautilus shell); Kettle:
 		// kelp and sweet berries on water, poured into a nautilus shell
 		if (on('oceanic_delight')) {
-			kettle([i.kelp, i.sweet_berries], i.nautilus_juice, 'nautilus_juice', f.water, { container: i.nautilus_shell })
+			kettle([i.t_kelp, i.sweet_berries], i.nautilus_juice, 'nautilus_juice', f.water, { container: i.nautilus_shell })
 		}
 		// Pickerelweed and sea grape: pot 2 sugar + 2 of the ingredient; Kettle 1 + 1 on water. Their fluids exist for the
 		// Sea Pickle Tea's Kettle base. Upgrade Aquatic's pot recipe goes in abnormals_delight/upgrade_aquatic.js; Oceanic

@@ -25,5 +25,8 @@ $(java -cp "$T:$RHINO:$GSON" NchRun "$ROOT" tools/nch_test/prelude.js "$C/func/h
 # gear/tuning #8: shaped crafts of another mod's own type
 OUT="$OUT
 $(java -cp "$T:$RHINO:$GSON" NchRun "$ROOT" tools/nch_test/prelude.js "$C/func/has.js" "$C/_lib/item_dict.js" "$C/_lib/fluid_dict.js" "$C/func/neoCraftHelper.js" tools/nch_test/shaped_custom_test.js)"
+# ocean-foods #6: the real kelp script (kubejs/server_scripts/other/kelp.js) on Biomancy's two recipes as Gson objects
+OUT="$OUT
+$(java -cp "$T:$RHINO:$GSON" NchRun "$ROOT" tools/nch_test/prelude.js tools/nch_test/kelp_prelude.js "$C/func/has.js" "$C/_lib/item_dict.js" "$C/_lib/fluid_dict.js" "$C/func/neoCraftHelper.js" kubejs/server_scripts/other/kelp.js tools/nch_test/kelp_test.js)"
 echo "$OUT"
 case "$OUT" in *FAIL*) exit 1;; esac

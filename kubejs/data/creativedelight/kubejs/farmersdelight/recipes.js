@@ -41,8 +41,8 @@ ServerEvents.recipes(e => {
 
 		//######################### Kelp Encrusted Cod #########################
 		// Ocean's Delight 1.0.4's dish in the pack namespace (TODO dishes/ocean #7; item: CD startup farmersdelight/ocean_dishes.js):
-		// cod slice, any egg, kelp in the pot, 0.35 xp, 200 ticks as upstream
-		R.fdCooking([i.cod_slice, i.eggs, i.kelp], i.kelp_encrusted_cod, e, 'kelp_encrusted_cod', 0.35, 200)
+		// cod slice, any egg, any kelp in the pot, 0.35 xp, 200 ticks as upstream
+		R.fdCooking([i.cod_slice, i.eggs, i.t_kelp], i.kelp_encrusted_cod, e, 'kelp_encrusted_cod', 0.35, 200)
 
 		//######################### Cabbage leaves #########################
 		// A cabbage cuts into 4 leaves (TODO dishes/ingredients #25; upstream 2), on the board and in the Create mixer

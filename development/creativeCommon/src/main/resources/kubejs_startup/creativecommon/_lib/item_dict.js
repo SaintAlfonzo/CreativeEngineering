@@ -15754,6 +15754,8 @@ i.t_planter_box_placeables = '#another_furniture:planter_box_placeables';
 // Any grass, for crafts that do not show which one (recipes/materials #7; creativecommon/tags/grass_tags.js)
 i.t_grass_like                     = '#creativecommon:grass_like';        // grass, fern
 i.t_tall_grass_like                = '#creativecommon:tall_grass_like';   // tall grass, large fern
+// Any kelp, for every recipe but the blocks of one kelp (ocean-foods #6; creativecommon/tags/kelp_tags.js)
+i.t_kelp                           = '#creativecommon:kelp';              // kelp, ochre, polar, thorny, tongue kelp
 i.blackstone_blast_furnace         = 'nethersdelight:blackstone_blast_furnace';
 i.ac_wheel                         = 'astikorcarts:wheel';
 i.ac_animal_cart                   = 'astikorcarts:animal_cart';

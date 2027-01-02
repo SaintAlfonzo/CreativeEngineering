@@ -22,8 +22,7 @@ ServerEvents.recipes(e => {
 		if (global.has('upgrade_aquatic')) {
 			var KELPS = ['ochre', 'polar', 'thorny', 'tongue']
 			;[['campfire_cooking', 'campfire'], ['smelting', 'smelting'], ['smoking', 'smoking']].forEach(s =>
-				fold('minecraft:dried_kelp_from_' + s[0], KELPS.map(k => 'upgrade_aquatic:' + k + '_kelp_' + s[1]), i.kelp,
-					[i.kelp].concat(KELPS.map(k => i[k + '_kelp']))))
+				fold('minecraft:dried_kelp_from_' + s[0], KELPS.map(k => 'upgrade_aquatic:' + k + '_kelp_' + s[1]), i.kelp, i.t_kelp))
 		}
 
 		if (global.CD.on('veggiesdelight')) {

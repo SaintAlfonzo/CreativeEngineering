@@ -71,9 +71,9 @@ R.ieBlueprint({ item: i.spectral_arrow, count: 2 }, [i.glowstone, i.arrow, i.glo
 // Shark Arrow
 // ============================================================
 //Fletching efficiency
-R.fletching(i.shark_tooth, i.arrow_shaft, i.kelp, { item: i.shark_tooth_arrow, count: 10 }, e);
+R.fletching(i.shark_tooth, i.arrow_shaft, i.t_kelp, { item: i.shark_tooth_arrow, count: 10 }, e);
 //IE Blueprint
-R.ieBlueprint({ item: i.shark_tooth_arrow, count: 10 }, [i.shark_tooth, i.arrow_shaft, i.kelp], 'archery', e, 'shark_tooth_arrow');
+R.ieBlueprint({ item: i.shark_tooth_arrow, count: 10 }, [i.shark_tooth, i.arrow_shaft, i.t_kelp], 'archery', e, 'shark_tooth_arrow');
 
 // ============================================================
 // Torch Arrow
