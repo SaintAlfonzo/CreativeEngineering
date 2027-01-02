@@ -1,59 +1,58 @@
 map,kind,count
-inhabited,"blockade, fork",1
+inhabited,"blockade, fork",4
 inhabited,"blockade, river mouth",4
-inhabited,"blockade, strait",8
+inhabited,"blockade, strait",1
 inhabited,castle island,3
-inhabited,coastal village,122
-inhabited,floating market,8
+inhabited,coastal village,120
+inhabited,floating market,6
 inhabited,fort at the coast,1
 inhabited,fort island,4
-inhabited,merchant convoy,41
-inhabited,merchants beside a sky village,7
-inhabited,pillager,38
-inhabited,pillager fleet,20
-inhabited,pillager fleet off a village,21
+inhabited,merchant convoy,36
+inhabited,merchants beside a sky village,6
+inhabited,pillager,48
+inhabited,pillager fleet,22
+inhabited,pillager fleet off a village,22
 inhabited,pillager ship off a village,7
-inhabited,raft,90
-inhabited,raft convoy,30
-inhabited,raft on a lake,5
-inhabited,"raft on a river, open",2
+inhabited,raft,88
+inhabited,raft convoy,31
+inhabited,raft on a lake,6
 inhabited,raiding party,3
 inhabited,river,10
-inhabited,ships off a castle island,2
+inhabited,ships off a castle island,3
 inhabited,ships off a fort at the coast,1
 inhabited,ships off a fort island,4
-inhabited,ships off a village,26
+inhabited,ships off a village,37
 inhabited,sky village,7
-inhabited,villager,64
+inhabited,villager,58
 wrecks,beached,485
 wrecks,buried in the desert,1
-wrecks,debris,3224
+wrecks,debris,3296
 wrecks,debris in a lake,17
-wrecks,debris in a river,34
+wrecks,debris in a river,39
 wrecks,graveyard,14
 wrecks,whole wrecks at a raiding party,3
-wrecks,wreck,407
-wrecks,wreck hanging in a ravine,3
-wrecks,wreck with debris,193
-wrecks,wreckage of a fleet,43
-wrecks,"wrecks at a blockade, fork",1
+wrecks,wreck,424
+wrecks,wreck hanging in a ravine,5
+wrecks,wreck with debris,176
+wrecks,wreckage of a fleet,45
+wrecks,"wrecks at a blockade, fork",4
 wrecks,"wrecks at a blockade, river mouth",4
-wrecks,"wrecks at a blockade, strait",8
+wrecks,"wrecks at a blockade, strait",1
 wrecks,wrecks at a river mouth,14
-driftwood,driftwood,224
+driftwood,driftwood,225
 driftwood,flotilla,6
 driftwood,small fan at a river mouth,7
 driftwood,under a sky island,7
 driftwood,wide fan at a river mouth,3
-wreck pieces,"debris, sunk",3142
-wreck pieces,"debris, floating",870
-wreck pieces,"debris, frozen",123
-wreck pieces,"debris, beached",452
-wreck pieces,"partial, sunk",633
-wreck pieces,"partial, floating",63
-wreck pieces,"partial, frozen",21
-wreck pieces,"partial, beached",32
+wreck pieces,"debris, sunk",3118
+wreck pieces,"debris, floating",891
+wreck pieces,"debris, frozen",130
+wreck pieces,"debris, beached",453
+wreck pieces,"partial, sunk",637
+wreck pieces,"partial, floating",67
+wreck pieces,"partial, frozen",17
+wreck pieces,"partial, beached",30
 wreck pieces,"full, sunk",186
-wreck pieces,"full, floating",11
+wreck pieces,"full, floating",18
 wreck pieces,"full, frozen",4
 wreck pieces,"full, beached",6

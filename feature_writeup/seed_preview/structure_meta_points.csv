@@ -26,18 +26,15 @@ seed,number,kind,meta,anchor,x,z,box_chunks,settled_area,share_of_box_fit,note,b
 34,25,castle,red_roof_castle,eugene:red_roof_castle,-4904,2792,4 x 4,0,1.0,deep wilderness,-4904,2792
 34,26,castle,red_roof_castle,eugene:red_roof_castle,6056,-4616,4 x 4,0,1.0,island,6056,-4616
 34,27,fort,pillager_stronghold_siege,takesapillage:bastille,4024,2984,8 x 8,0,1.0,deep wilderness,4024,2984
-34,28,fort,pillager_stronghold_siege,towns_and_towers:pillager_outpost_grove,-2552,-15688,4 x 4,0,1.0,deep wilderness,-2552,-15688
-34,29,fort,pillager_stronghold_siege,towns_and_towers:pillager_outpost_old_growth_taiga,-904,-14264,4 x 4,0,1.0,deep wilderness,-904,-14264
-34,30,fort,pillager_stronghold_siege,towns_and_towers:pillager_outpost_grove,728,-10408,4 x 4,0,1.0,deep wilderness,728,-10408
-34,31,fort,pillager_stronghold_siege,towns_and_towers:pillager_outpost_old_growth_taiga,-4696,-8872,4 x 4,0,1.0,deep wilderness,-4696,-8872
-34,32,fort,pillager_stronghold_siege,towns_and_towers:pillager_outpost_old_growth_taiga,6792,-2984,4 x 4,0,1.0,deep wilderness,6792,-2984
-34,33,fort,pillager_stronghold_siege,towns_and_towers:pillager_outpost_grove,6984,-15656,4 x 4,0,1.0,island,6984,-15656
-34,34,fort,pillager_stronghold_siege,towns_and_towers:exclusives/pillager_outpost_iberian,-4088,-552,4 x 4,0,1.0,island,-4088,-552
-34,35,fort,pillager_stronghold_siege,towns_and_towers:exclusives/pillager_outpost_mediterranean,2632,8104,4 x 4,0,1.0,island,2632,8104
-34,36,fort,pillager_stronghold_siege,towns_and_towers:pillager_outpost_badlands,2088,9656,4 x 4,0,1.0,island,2088,9656
-34,37,fort,pillager_stronghold_siege,takesapillage:bastille,-3272,-11528,8 x 8,0,0.96,remote,-3272,-11528
-34,38,fort,pillager_stronghold_siege,towns_and_towers:exclusives/pillager_outpost_rustic,5608,2296,4 x 4,0,1.0,remote,5608,2296
-34,39,fort,pillager_stronghold_siege,towns_and_towers:exclusives/pillager_outpost_iberian,-3048,-4104,4 x 4,0,1.0,remote,-3048,-4104
+34,28,fort,pillager_stronghold_siege,towns_and_towers:pillager_outpost_old_growth_taiga,2664,-2152,4 x 4,0,1.0,deep wilderness,2664,-2152
+34,29,fort,pillager_stronghold_siege,towns_and_towers:pillager_outpost_grove,-2552,-15688,4 x 4,0,1.0,deep wilderness,-2552,-15688
+34,30,fort,pillager_stronghold_siege,towns_and_towers:pillager_outpost_old_growth_taiga,-904,-14264,4 x 4,0,1.0,deep wilderness,-904,-14264
+34,31,fort,pillager_stronghold_siege,towns_and_towers:pillager_outpost_grove,728,-10408,4 x 4,0,1.0,deep wilderness,728,-10408
+34,32,fort,pillager_stronghold_siege,towns_and_towers:pillager_outpost_grove,-4696,-8872,4 x 4,0,1.0,deep wilderness,-4696,-8872
+34,33,fort,pillager_stronghold_siege,towns_and_towers:exclusives/pillager_outpost_iberian,-4088,-552,4 x 4,0,1.0,island,-4088,-552
+34,34,fort,pillager_stronghold_siege,takesapillage:bastille,-3272,-11528,8 x 8,0,0.96,remote,-3272,-11528
+34,35,fort,pillager_stronghold_siege,towns_and_towers:pillager_outpost_badlands,-6568,19128,4 x 4,0,1.0,remote,-6568,19128
+34,36,fort,pillager_stronghold_siege,towns_and_towers:exclusives/pillager_outpost_rustic,5608,2296,4 x 4,0,1.0,remote,5608,2296
 35,1,town,town_villages,terralith:fortified_village,-728,11192,29 x 29,8,1.0,,-664,11192
 35,2,town,town_villages,terralith:fortified_village,-1064,10024,29 x 29,8,0.88,,-1064,9944
 35,3,town,town_villages,terralith:fortified_desert_village,-4328,15128,29 x 29,10,1.0,,-4328,15144
@@ -60,9 +57,9 @@ seed,number,kind,meta,anchor,x,z,box_chunks,settled_area,share_of_box_fit,note,b
 35,20,siege,village_siege_ring or village_siege_camp,towns_and_towers:village_snowy_slopes,632,-14248,15 x 15,0,1.0,remote,632,-14232
 35,21,castle,red_roof_castle,eugene:red_roof_castle,-4664,-3384,4 x 4,0,1.0,small island,-4664,-3384
 35,22,castle,red_roof_castle,eugene:red_roof_castle,-2744,-4792,4 x 4,0,1.0,small island,-2744,-4792
-35,23,castle,red_roof_castle,eugene:red_roof_castle,-3848,6472,4 x 4,0,1.0,deep wilderness,-3848,6472
-35,24,castle,red_roof_castle,eugene:red_roof_castle,-3016,3928,4 x 4,0,1.0,deep wilderness,-3016,3928
-35,25,castle,red_roof_castle,eugene:red_roof_castle,-632,6264,4 x 4,0,1.0,deep wilderness,-632,6264
+35,23,castle,red_roof_castle,eugene:red_roof_castle,4456,11496,4 x 4,0,1.0,deep wilderness,4456,11496
+35,24,castle,red_roof_castle,eugene:red_roof_castle,6328,12312,4 x 4,0,1.0,deep wilderness,6328,12312
+35,25,castle,red_roof_castle,eugene:red_roof_castle,-3848,6472,4 x 4,0,1.0,deep wilderness,-3848,6472
 35,26,castle,red_roof_castle,eugene:red_roof_castle,3976,5032,4 x 4,0,1.0,island,3976,5032
 35,27,fort,pillager_stronghold_siege,takesapillage:bastille,6184,-11608,8 x 8,0,1.0,deep wilderness,6184,-11608
 35,28,fort,pillager_stronghold_siege,towns_and_towers:pillager_outpost_grove,4968,-14408,4 x 4,0,1.0,deep wilderness,4968,-14408
@@ -93,20 +90,22 @@ seed,number,kind,meta,anchor,x,z,box_chunks,settled_area,share_of_box_fit,note,b
 36,14,siege,village_siege_ring or village_siege_camp,towns_and_towers:village_sunflower_plains,776,-2456,15 x 15,0,0.78,remote,792,-2504
 36,15,siege,village_siege_ring or village_siege_camp,towns_and_towers:village_badlands,-2424,18632,15 x 15,0,0.98,remote,-2408,18616
 36,16,siege,village_siege_ring or village_siege_camp,towns_and_towers:exclusives/village_mediterranean,-856,12504,15 x 15,0,0.82,remote,-808,12568
-36,17,castle,red_roof_castle,eugene:red_roof_castle,-4168,-5976,4 x 4,0,1.0,deep wilderness,-4168,-5976
-36,18,castle,red_roof_castle,eugene:red_roof_castle,5128,-1784,4 x 4,0,1.0,deep wilderness,5128,-1784
-36,19,castle,red_roof_castle,eugene:red_roof_castle,1144,7288,4 x 4,0,1.0,deep wilderness,1144,7288
-36,20,castle,red_roof_castle,eugene:red_roof_castle,-1432,1448,4 x 4,0,1.0,island,-1432,1448
-36,21,fort,pillager_stronghold_siege,takesapillage:bastille,1592,-9944,8 x 8,0,1.0,deep wilderness,1592,-9944
-36,22,fort,pillager_stronghold_siege,towns_and_towers:pillager_outpost_badlands,-1224,16584,4 x 4,0,1.0,deep wilderness,-1224,16584
-36,23,fort,pillager_stronghold_siege,towns_and_towers:pillager_outpost_grove,3144,-13816,4 x 4,0,1.0,deep wilderness,3144,-13816
-36,24,fort,pillager_stronghold_siege,towns_and_towers:pillager_outpost_grove,2504,-8584,4 x 4,0,1.0,deep wilderness,2504,-8584
-36,25,fort,pillager_stronghold_siege,towns_and_towers:pillager_outpost_old_growth_taiga,776,2744,4 x 4,0,1.0,deep wilderness,776,2744
-36,26,fort,pillager_stronghold_siege,towns_and_towers:pillager_outpost_badlands,-2024,14824,4 x 4,0,1.0,deep wilderness,-2024,14824
-36,27,fort,pillager_stronghold_siege,towns_and_towers:exclusives/pillager_outpost_rustic,-6632,-10072,4 x 4,0,1.0,island,-6632,-10072
-36,28,fort,pillager_stronghold_siege,towns_and_towers:exclusives/pillager_outpost_iberian,-3544,2088,4 x 4,0,1.0,island,-3544,2088
-36,29,fort,pillager_stronghold_siege,towns_and_towers:pillager_outpost_grove,5032,-16392,4 x 4,0,1.0,island,5032,-16392
-36,30,fort,pillager_stronghold_siege,towns_and_towers:exclusives/pillager_outpost_rustic,7192,-8232,4 x 4,0,1.0,island,7192,-8232
-36,31,fort,pillager_stronghold_siege,takesapillage:bastille,5864,15768,8 x 8,0,0.98,remote,5864,15768
-36,32,fort,pillager_stronghold_siege,towns_and_towers:pillager_outpost_desert,-5864,17752,4 x 4,0,1.0,remote,-5864,17752
-36,33,fort,pillager_stronghold_siege,towns_and_towers:pillager_outpost_jungle,4056,9368,4 x 4,0,1.0,remote,4056,9368
+36,17,castle,red_roof_castle,eugene:red_roof_castle,2632,4568,4 x 4,0,1.0,small island,2632,4568
+36,18,castle,red_roof_castle,eugene:red_roof_castle,-4136,-3448,4 x 4,0,1.0,small island,-4136,-3448
+36,19,castle,red_roof_castle,eugene:red_roof_castle,-4168,-5976,4 x 4,0,1.0,deep wilderness,-4168,-5976
+36,20,castle,red_roof_castle,eugene:red_roof_castle,5128,-1784,4 x 4,0,1.0,deep wilderness,5128,-1784
+36,21,castle,red_roof_castle,eugene:red_roof_castle,1144,7288,4 x 4,0,1.0,deep wilderness,1144,7288
+36,22,castle,red_roof_castle,eugene:red_roof_castle,-1432,1448,4 x 4,0,1.0,island,-1432,1448
+36,23,fort,pillager_stronghold_siege,takesapillage:bastille,1592,-9944,8 x 8,0,1.0,deep wilderness,1592,-9944
+36,24,fort,pillager_stronghold_siege,towns_and_towers:pillager_outpost_badlands,-1224,16584,4 x 4,0,1.0,deep wilderness,-1224,16584
+36,25,fort,pillager_stronghold_siege,towns_and_towers:pillager_outpost_grove,3144,-13816,4 x 4,0,1.0,deep wilderness,3144,-13816
+36,26,fort,pillager_stronghold_siege,towns_and_towers:pillager_outpost_grove,2504,-8584,4 x 4,0,1.0,deep wilderness,2504,-8584
+36,27,fort,pillager_stronghold_siege,towns_and_towers:pillager_outpost_old_growth_taiga,776,2744,4 x 4,0,1.0,deep wilderness,776,2744
+36,28,fort,pillager_stronghold_siege,towns_and_towers:pillager_outpost_badlands,-2024,14824,4 x 4,0,1.0,deep wilderness,-2024,14824
+36,29,fort,pillager_stronghold_siege,towns_and_towers:exclusives/pillager_outpost_rustic,-6632,-10072,4 x 4,0,1.0,island,-6632,-10072
+36,30,fort,pillager_stronghold_siege,towns_and_towers:exclusives/pillager_outpost_iberian,-3544,2088,4 x 4,0,1.0,island,-3544,2088
+36,31,fort,pillager_stronghold_siege,towns_and_towers:pillager_outpost_grove,5032,-16392,4 x 4,0,1.0,island,5032,-16392
+36,32,fort,pillager_stronghold_siege,towns_and_towers:exclusives/pillager_outpost_rustic,7192,-8232,4 x 4,0,1.0,island,7192,-8232
+36,33,fort,pillager_stronghold_siege,takesapillage:bastille,5864,15768,8 x 8,0,0.98,remote,5864,15768
+36,34,fort,pillager_stronghold_siege,towns_and_towers:pillager_outpost_desert,-5864,17752,4 x 4,0,1.0,remote,-5864,17752
+36,35,fort,pillager_stronghold_siege,towns_and_towers:exclusives/pillager_outpost_mediterranean,808,12632,4 x 4,0,1.0,remote,808,12632
