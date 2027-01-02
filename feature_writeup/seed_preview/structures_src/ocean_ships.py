@@ -18,6 +18,7 @@ FROZEN=dict(shallow=.2,deep=.1)                                                 
 SAFE=1500                                                                                 # no pillagers of any kind so close to spawn (STP-132)
 AVOID=dict(villager=500,raft=200)                                                         # villager ships and rafts keep so far from pillager ships and forts of any other group (STP-130, STP-140)
 CLEAR=dict(monument=250,grave=300)                                                          # villager ships, their groups, ship villages and ships off villages: blocks from monuments and fortresses, and from every wreck of a graveyard; rafts alone are free (STP-178, STP-179)
+DRIFT=dict(ship=25,raft=17,wreck=30,step=10,most=200)                                    # blocks from the middle line of a ravine (it is up to 19 wide) for boats, rafts, and partial or full wrecks at sea; where one lies too near it moves to the nearest free place, up to so far (STP-206)
 RAFTS=dict(gap=130,patch=1100,uneven=.75)                                                 # raft starts are free of the ships' slots: smallest distance between two, and how large and how strong the busy and empty patches of sea are (STP-137)
 COASTAL=150                                                                               # a fort so close to the sea is a coast fort: pillager ships off its shore, as off an island fort; forts farther inland have none and are not on these maps (STP-138)
 RAID=dict(n=(3,6),villager=(1,3),pillager=(1,3),sunk=(1,2),apart=2500,reach=150)           # raiding parties in deep sea: per world; villager ships or rafts, pillager ships, whole wrecks on the floor; blocks between two, size (STP-131)
@@ -240,6 +241,25 @@ def job(no,K):
 		for q_,lo,hi,gap_,kind in ((n[0],0,60,40,None),(n[1],50,RAID['reach'],50,'pillager'),(n[2],20,120,30,('full','sunk'))):
 			for _ in range(q_): g=around(rng,(X,Z),1,lo,hi,gap_,kind or ('villager' if ice or rng.random()<.5 else 'raft'),g)
 		I.append(('raiding party',g,True)); WR.append(('whole wrecks at a raiding party',[a for a in g if a[0]==('full','sunk')],True))
+	BED=SI.sea(no); drifted=Counter()
+	def drift(parts,least):                                                                  # off the ravines, in the same depth of sea
+		out=[]
+		for j,a in enumerate(parts):
+			d_=least(a)
+			if d_ and at(s,a[1],a[2]) and BED['tree'].query(a[1:])[0]<d_:
+				rest=[b_ for k_,b_ in enumerate(parts) if k_!=j and k_>j]+out; rest=[b_ for b_ in rest if b_[0]!='village']; was=at(deep,a[1],a[2]); q_=None
+				for l in range(DRIFT['step'],DRIFT['most']+1,DRIFT['step']):
+					c=[(a[1]+np.cos(u)*l,a[2]+np.sin(u)*l) for u in np.linspace(0,2*np.pi,max(8,l//6),False)]; c=[p_ for p_ in c if abs(p_[0])<HX-20 and abs(p_[1])<HZ-20 and at(s,*p_) and at(deep,*p_)==was and at(shore,*p_)>=min(40,at(shore,a[1],a[2])) and all(np.hypot(p_[0]-b_[1],p_[1]-b_[2])>=(18 if 'raft' in (a[0],b_[0]) else 34) for b_ in rest)]
+					c=[p_ for p_,e in zip(c,BED['tree'].query(c)[0]) if e>=d_] if c else c
+					if c: q_=c[0]; break
+				k_=a[0] if isinstance(a[0],str) else 'wreck'; drifted[k_+(' moved' if q_ else ' left out')]+=1
+				if (a[1],a[2]) in head: t_=head.pop((a[1],a[2])); q_ and head.__setitem__(tuple(map(float,q_)),t_)
+				if not q_: continue
+				a=(a[0],float(q_[0]),float(q_[1]))
+			out.append(a)
+		return out
+	boat=lambda a:DRIFT['raft'] if a[0]=='raft' else DRIFT['ship'] if a[0] in ('pillager','off village','villager') else DRIFT['wreck'] if a[0]==('full','sunk') else 0
+	I=[(g[0],q_,g[2]) for g in I if (q_:=drift(g[1],boat))]
 	foe=('pillager','off village','fort'); foes=[a[1:] for g in I for a in g[1] if a[0] in foe]+inner; FT=cKDTree(foes); keep_=[]
 	for g in I:                                                                            # the villagers give way
 		if not any(a[0] in foe for a in g[1]) and any(a[0] in ('villager','raft') and FT.query(a[1:])[0]<AVOID[a[0]] for a in g[1]): gone[g[0]]+=1
@@ -288,7 +308,7 @@ def job(no,K):
 			if np.hypot(*q)>GRAVE['reach'] or abs(X)>=HX-20 or abs(Z)>=HZ-20 or not (at(s,X,Z) or at(inland,X,Z)<=40 and at(h,X,Z)<=70 and rng.random()<.5) or not all(np.hypot(X-a[1],Z-a[2])>=34 for a in g): continue
 			g.append(piece(rng,SIZES[rng.choice(3,p=GRAVE['mix'])],X,Z))
 		WR.append(('graveyard',g,True)); graves.append((round(X0),round(Z0),t,len(g),isl))
-	GT=cKDTree([a[1:] for g in WR if g[0]=='graveyard' for a in g[1]]); MT=cKDTree(SI.monuments(no,SI.sea(no))[1]); lost=Counter(); keep_=[]      # villager ships give way to monuments and graveyards
+	GT=cKDTree([a[1:] for g in WR if g[0]=='graveyard' for a in g[1]]); MT=cKDTree(SI.monuments(no,BED)[1]); lost=Counter(); keep_=[]      # villager ships give way to monuments and graveyards
 	for g in I:
 		v=[a[1:] for a in g[1] if a[0]=='villager']
 		if v and g[0]!='raiding party': why='monument' if MT.query(v)[0].min()<CLEAR['monument'] else 'graveyard' if GT.query(v)[0].min()<CLEAR['grave'] else None
@@ -306,6 +326,7 @@ def job(no,K):
 				g=[piece(rng,k,X,Z)]; meta=rng.random()<.3
 				if meta: g+=[piece(rng,'debris',a_,c_) for _,a_,c_ in around(rng,(X,Z),int(rng.integers(1,5)),12,48,14,'x',[('x',X,Z)])[1:]]
 				WR.append(('wreck with debris' if len(g)>1 else 'wreck',g,len(g)>1))
+	WR=[(g[0],q_,g[2]) for g in WR if (q_:=drift(g[1],lambda a:0 if a[0][1]=='beached' or a[0][0]=='debris' and a[0][1]!='floating' else DRIFT['wreck']))]; most['ravines']=dict(drifted)
 	# ── debris: thick at the shore and along the border, a thin uneven blanket on the deep floor
 	wave=np.clip(1+.55*soft(rng,60)+.25*soft(rng,18),.15,2.3); edge=np.interp(rim,EDGE,(1,0)); rate=np.where(shal,OPEN+(COAST-OPEN)*np.exp(-shore/170),DEEP*wave); rate=np.where(s&inner,np.maximum(rate,edge*BORDER*(.6+.4*wave)),0); n_=int(rate.sum()*KM); db=Near()
 	WR+=[('debris',[piece(rng,'debris',X,Z)],False) for X,Z in spots(rng,rate,n_,40,db,'debris')]
@@ -330,26 +351,24 @@ def job(no,K):
 	zone=lambda c:'mangrove and jungle' if at(hi,*c) else 'other'; wood=dict(n=n_,first=round(today),high=sum(zone(c)[0]=='m' for c in lone),high_area=round(float((hi&shal).sum()/shal.sum()),3),dry_area=round(float((dry&shal).sum()/shal.sum()),3),flot_dist=[int(at(shore,*c)) for c in fl],limit=int(np.percentile(shore[rt>0],90)))
 	allp=[a for g in WR for a in g[1]]; sea=[a for a in allp if a[0][1]!='beached']; fr={k:round(float(np.mean([at(shal,a[1],a[2]) for a in sea if a[0][0]==k])),2) for k in SIZES}; fr['partial and full']=round(float(np.mean([at(shal,a[1],a[2]) for a in sea if a[0][0]!='debris'])),3)
 	med={k:np.percentile([at(shore,a[1],a[2]) for a in sea if a[0][0]==k and at(shal,a[1],a[2])],(10,50,90)).astype(int).tolist() for k in SIZES}
-	return dict(most=most,no=no,wn=wn,sky=sky,fleets=big,ports=ports,straits=[q_[:4] for q_ in good],shut=shut_,forks=len(forks),head=head,mouths=mouths,stranded=stranded,fans=fans,z=z,x=x,base=base,reef=reef,cliff=cliff,hi=hi,dry=dry,shore=shore,inland=inland,I=I,WR=WR,DW=DW,graves=graves,unique=U,shallow=fr,shallow_dist=med,pieces=Counter(a[0] for a in allp),count=(Counter(g[0] for g in I),Counter(g[0] for g in WR),Counter(g[0] for g in DW)),dist={k:(len(v),int(np.median(v))) for k,v in dist.items()},names=names,moved=moved,third={'pillager, outer third north and south':np.mean([abs(a[1])>HZ*2/3 for a in pos['pillager']]).round(2),'same share of the sea':round(float((s&(np.abs(zz*F-HZ)>HZ*2/3)).sum()/s.sum()),2),'villager, middle third east to west':np.mean([abs(a[0])<HX/3 for a in pos['villager']]).round(2),'same share of the sea ':round(float((s&(np.abs(xx*F-HX)<HX/3)).sum()/s.sum()),2),'pillager deep':np.mean([at(deep,*a) for a in pos['pillager']]).round(2),'villager shallow':np.mean([at(shal,*a) for a in pos['villager']]).round(2)},wood=wood,share=round(float(deep.sum()/s.sum()),3),reef_km=round(float(reef.sum()*KM),1))
+	return dict(most=most,no=no,wn=wn,sky=sky,fleets=big,ports=ports,straits=[q_[:4] for q_ in good],shut=shut_,forks=len(forks),head=head,mouths=mouths,stranded=stranded,fans=fans,z=z,x=x,base=base,reef=reef,cliff=cliff,hi=hi,dry=dry,shore=shore,inland=inland,I=I,WR=WR,DW=DW,graves=graves,grave_at=np.array([a[1:] for g in WR if g[0]=='graveyard' for a in g[1]]),BED=BED,unique=U,shallow=fr,shallow_dist=med,pieces=Counter(a[0] for a in allp),count=(Counter(g[0] for g in I),Counter(g[0] for g in WR),Counter(g[0] for g in DW)),dist={k:(len(v),int(np.median(v))) for k,v in dist.items()},names=names,moved=moved,third={'pillager, outer third north and south':np.mean([abs(a[1])>HZ*2/3 for a in pos['pillager']]).round(2),'same share of the sea':round(float((s&(np.abs(zz*F-HZ)>HZ*2/3)).sum()/s.sum()),2),'villager, middle third east to west':np.mean([abs(a[0])<HX/3 for a in pos['villager']]).round(2),'same share of the sea ':round(float((s&(np.abs(xx*F-HX)<HX/3)).sum()/s.sum()),2),'pillager deep':np.mean([at(deep,*a) for a in pos['pillager']]).round(2),'villager shallow':np.mean([at(shal,*a) for a in pos['villager']]).round(2)},wood=wood,share=round(float(deep.sum()/s.sum()),3),reef_km=round(float(reef.sum()*KM),1))
 # ── drawing
 fo=lambda n,b=False:ImageFont.truetype('/usr/share/fonts/truetype/dejavu/DejaVuSans%s.ttf'%('-Bold' if b else ''),n); INK=(24,24,28); rgb=lambda h:tuple(int(h[i:i+2],16) for i in (1,3,5)); PINK=(255,92,190); RED=(226,30,30)
+RAVINE=(244,96,12)
 COL=dict(debris=(190,122,66),partial=(158,92,40),full=(112,60,22),pillager=(226,34,34),villager=(40,196,72),raft=(168,66,226),village=(255,226,40),wood=(160,98,48),log=(160,98,48)); COL['off village']=(255,146,24); COL.update(fort=(120,8,30),castle=(16,120,60),sky=(96,226,246)); AIRY=(206,170,255)
-SIZE=dict(debris=6,partial=11,full=17,raft=12,pillager=12,villager=12,village=14,wood=10,log=5); SIZE['off village']=12; SIZE.update(fort=18,castle=18,sky=18); ORDER=['sky','fort','castle','log','debris','partial','full','wood','raft','villager','pillager','village','off village']; SHAPE=dict(sunk='circle',frozen='pentagon',beached='square',floating='square')
+SIZE=dict(debris=6,partial=11,full=17,raft=12,pillager=12,villager=12,village=14,wood=10,log=5); SIZE['off village']=12; SIZE.update(fort=16,castle=16,sky=14); ORDER=['sky','fort','castle','log','debris','partial','full','wood','raft','villager','pillager','village','off village']
 def ground(r):
 	C={q['biome']:rgb(q['color']) for q in csv.DictReader(open(OUT+'map_colors.csv')) if q['biome'].endswith('ocean')}; z,x=r['z'],r['x']; a=np.zeros(x.shape+(3,),np.float32); t=np.clip(x,0,1)[...,None]; u=np.clip(x-1,0,1)[...,None]
 	for n in np.unique(r['base']):
 		if n in C: m=r['base']==n; s0=np.array(C[n],np.float32); s1=np.array(C['deep_'+n if n!='warm_ocean' else 'deep_lukewarm_ocean'],np.float32); a[m]=np.where(x[...,None]<1,(s0+(255-s0)*.30*(1-t))*(1-.10*t),s1*(1-.22*u))[m]
 	h=z['height'].astype(np.float32); sh=np.clip((np.roll(h,1,0)-np.roll(h,-1,0)+np.roll(h,1,1)-np.roll(h,-1,1))*-.7,-16,16); g=np.repeat((172+sh)[...,None],3,2); g[z['lake']]=140; return np.where(z['sea'][...,None],a,g).clip(0,255)
-def mark(d,k,X,Y,s,shape='square'):
-	n={'circle':0,'square':4,'pentagon':5}[shape]; edge=INK if s>=6 else None; c=COL[k]; r=s/2
-	if k=='village': d.polygon([(X+np.sin(i*np.pi/5)*(s if i%2==0 else s*.42),Y-np.cos(i*np.pi/5)*(s if i%2==0 else s*.42)) for i in range(10)],fill=c,outline=INK)
-	elif k in ('fort','castle','sky'): d.polygon([(X,Y-s*.7),(X+s*.7,Y),(X,Y+s*.7),(X-s*.7,Y)],fill=c,outline=INK)
-	elif n==0: d.ellipse((X-r,Y-r,X+r,Y+r),fill=c,outline=edge)
-	elif n==5: r*=1.25; d.polygon([(X+np.sin(i*np.pi*.4)*r,Y-np.cos(i*np.pi*.4)*r) for i in range(5)],fill=c,outline=edge)
-	else: a=(round(X-r),round(Y-r)); d.rectangle((*a,a[0]+s-1,a[1]+s-1),fill=c,outline=edge)
+EDGE_OF=dict(frozen=(255,255,255),beached=(255,214,40),floating=(255,214,40))               # all marks are squares (STP-181); the state of a wreck shows in the line around it
+def mark(d,k,X,Y,s,state='sunk'):
+	s+=(state in EDGE_OF)*2; a=(round(X-s/2),round(Y-s/2)); d.rectangle((*a,a[0]+s-1,a[1]+s-1),fill=COL[k],outline=EDGE_OF.get(state,INK if s>=6 else None),width=1+(state in EDGE_OF and s>=10)+(s>=18))
 def picture(r,base,M,x0,z0,w,h,bpp,k=1.,reef=False):
 	im=Image.fromarray(base.astype(np.uint8)).resize((int(w/bpp),int(h/bpp)),Image.NEAREST,((x0+HX)/F,(z0+HZ)/F,(x0+w+HX)/F,(z0+h+HZ)/F)); d=ImageDraw.Draw(im); pt=lambda X,Z:((X-x0)/bpp,(Z-z0)/bpp); rv=r['z']['rivers']
 	for i in np.unique(rv[:,2]): v=rv[rv[:,2]==i]; d.line([pt(a[1],a[0]) for a in v],fill=(120,128,140),width=max(1,round(12/bpp)))
+	for v in r['BED']['lines']: -200<v[0][0]-x0<w+200 and -200<v[0][1]-z0<h+200 and d.line([pt(*a) for a in v],fill=RAVINE,width=max(1,round(12/bpp)) if bpp<4 else 1)
 	if reef:
 		m=np.asarray(Image.fromarray(r['reef'].astype(np.uint8)*255).resize(im.size,Image.BILINEAR,((x0+HX)/F,(z0+HZ)/F,(x0+w+HX)/F,(z0+h+HZ)/F)))>127; e=m&~ndi.binary_erosion(m,iterations=max(2,round(2*k))); a=np.asarray(im).copy(); a[e]=PINK; im=Image.fromarray(a); d=ImageDraw.Draw(im)
 	m=np.asarray(Image.fromarray(r['sky'].astype(np.uint8)*255).resize(im.size,Image.BILINEAR,((x0+HX)/F,(z0+HZ)/F,(x0+w+HX)/F,(z0+h+HZ)/F)))>127
@@ -358,7 +377,7 @@ def picture(r,base,M,x0,z0,w,h,bpp,k=1.,reef=False):
 	S=[]
 	for g,parts,meta in M:
 		q=[]
-		for s,X,Z in parts: t=s if isinstance(s,str) else s[0]; q.append((t,*pt(X,Z),round(SIZE[t]*k),'square' if isinstance(s,str) else SHAPE[s[1]]))
+		for s,X,Z in parts: t=s if isinstance(s,str) else s[0]; q.append((t,*pt(X,Z),round(SIZE[t]*k),'sunk' if isinstance(s,str) else s[1]))
 		S+=q
 		if meta and q and -200<q[0][1]<im.width+200 and -200<q[0][2]<im.height+200: p=4; d.rectangle((min(a[1]-a[3]/2 for a in q)-p,min(a[2]-a[3]/2 for a in q)-p,max(a[1]+a[3]/2 for a in q)+p,max(a[2]+a[3]/2 for a in q)+p),outline=(255,255,255),width=2 if g=='graveyard' else 1)
 	if bpp<2.2:                                                                            # hulls with a bow where the heading is set
@@ -372,16 +391,17 @@ def legend(d,items,x,y,width,size,k=1.):
 	for what,t in items:
 		kind=what if isinstance(what,str) else what[0]; pad=size*2.2; n=f.getlength(t)+pad+size*1.2
 		if x+n>x0+width: x=x0; y+=int(size*1.9)
-		if kind in COL: mark(d,kind,x+size*.9,y+size*.6,round(SIZE[kind]*k),'square' if isinstance(what,str) else what[1])
+		if kind in COL: mark(d,kind,x+size*.9,y+size*.6,round(SIZE[kind]*k),'sunk' if isinstance(what,str) else what[1])
 		elif kind=='outline': d.rectangle((x+2,y,x+size*1.6,y+size*1.2),fill=(90,120,180),outline=(255,255,255),width=2)
+		elif kind=='ravine': d.line((x+2,y+size,x+size*.6,y+size*.5,x+size*1.5,y+size*.2),fill=RAVINE,width=3)
 		elif kind=='ring': d.ellipse((x+2,y,x+size*1.5,y+size*1.3),outline=INK,width=6); d.ellipse((x+4,y+2,x+size*1.5-2,y+size*1.3-2),outline=(255,255,255),width=2)
 		elif kind=='air': d.rectangle((x+2,y,x+size*1.6,y+size*1.2),fill=AIRY,outline=(120,60,200),width=3)
 		elif kind=='reef': d.rectangle((x+2,y,x+size*1.6,y+size*1.2),fill=(90,210,230),outline=PINK,width=4)
 		else: d.rectangle((x+2,y,x+size*1.6,y+size*1.2),fill=what[1])
 		d.text((x+pad,y),t,font=f,fill=INK); x+=n
 	return y+int(size*1.9)
-WRK=[(('debris','circle'),'Debris, sunk'),(('partial','circle'),'Partial wreck, sunk'),(('full','circle'),'Mostly full wreck, sunk'),(('partial','pentagon'),'Frozen'),(('partial','square'),'Beached (on land) or floating (on water)'),('reef','Coral reef'),(('c',(214,92,92)),'High cliff coast'),('air','Sky island'),('ring','Spawn, 1,500 blocks'),('outline','One meta structure; thick: ship graveyard')]
-PLACES=[('village','Coastal village'),('fort','Fort'),('castle','Castle on an island'),('sky','Sky village'),('air','Sky island'),('ring','Spawn: no pillagers within 1,500 blocks')]
+WRK=[(('debris','sunk'),'Debris, sunk'),(('partial','sunk'),'Partial wreck, sunk'),(('full','sunk'),'Mostly full wreck, sunk'),(('partial','frozen'),'Frozen (white line)'),(('partial','beached'),'Beached or floating (yellow line)'),('reef','Coral reef'),(('c',(214,92,92)),'High cliff coast'),('air','Sky island'),('ring','Spawn, 1,500 blocks'),('ravine','Ravine with magma'),('outline','One meta structure; thick: ship graveyard')]
+PLACES=[('village','Coastal village'),('fort','Fort'),('castle','Castle on an island'),('sky','Sky village'),('air','Sky island'),('ring','Spawn: no pillagers within 1,500 blocks'),('ravine','Ravine with magma')]
 def main():
 	T0=time.time(); no=35; K=SM.pack(); K={k:K[k] for k in ('sets','pools','chance','harsh','harsh_groups','hostile')}; K['sets']={n:K['sets'][n] for n in ('boats','settlements','flotsam','sky')}
 	r=job(no,K); print('rules %.0f s'%(time.time()-T0)); b=ground(r); near=np.where(r['cliff'],np.clip(1.15-r['inland']/110,.15,1)*.85,0)[...,None]; cl=b*(1-near)+np.array(RED,np.float32)*near; coast=~r['z']['sea']&(r['inland']<=60); q=ndi.distance_transform_edt(~r['z']['sea'],return_distances=False,return_indices=True); wd=b.copy()
@@ -394,7 +414,7 @@ def main():
 			while any(abs(v-b_)<34 and abs(u-a_)<l for a_,b_ in im_): v+=36
 			im_.append((u,v)); dr.text((u,v),s,font=f,fill=(255,255,255),stroke_width=4,stroke_fill=INK)
 		im.paste(p,(g,y0)); d.rectangle((g-1,y0-1,g+W,y0+H),outline=INK); im.save(OUT+name); print(name,im.size,'legend to',y)
-	sheet('ships_35_inhabited.png',f'Seed {no}: inhabited ships',[('pillager','Pillager ship'),('off village','Pillager ship off a coastal village'),('villager','Villager ship'),('raft','Villager raft'),(('full','circle'),'Whole wreck at a raiding party'),*PLACES,('outline','One group')],b,r['I'])
+	sheet('ships_35_inhabited.png',f'Seed {no}: inhabited ships',[('pillager','Pillager ship'),('off village','Pillager ship off a coastal village'),('villager','Villager ship'),('raft','Villager raft'),(('full','sunk'),'Whole wreck at a raiding party'),*PLACES,('outline','One group')],b,r['I'])
 	sheet('ships_35_wrecks.png',f'Seed {no}: wrecks',WRK,cl,r['WR'],True,[(X,Z,t) for X,Z,t in {c[4]:(c[0],c[1],c[2]) for c in r['graves'] if c[4]>0}.values()])
 	sheet('ships_35_driftwood.png',f'Seed {no}: driftwood',[('wood','Driftwood, 1 to 4 logs'),('raft','Villager raft'),(('c',(28,120,52)),'Mangrove swamp or jungle at a warm sea: high rate'),(('c',(236,196,92)),'Desert: none'),(('c',(172,172,172)),'Other land: low rate'),('outline','Fan at a river mouth, or flotilla'),('air','Sky island')],wd,r['DW'])
 	# close up: graveyards, cliffs, corals, border
@@ -410,7 +430,7 @@ def main():
 	G=lambda M,n:next((g for g in M if n in g[0] and g[1]),None); mid=lambda g:(np.mean([a[-2] for a in g[1]]),np.mean([a[-1] for a in g[1]])); every=r['DW']+r['WR']+r['I']; towns=[g for g in r['I'] if g[0]=='ships off a village' and len(g[1])==3]
 	P_=[('Raiding party in deep sea',G(r['I'],'raiding party')),('Blockade in a strait (hulls point the way they face)',G(r['I'],'blockade, strait')),('Blockade where channels fork',G(r['I'],'blockade, fork')),('Blockade at a river mouth',G(r['I'],'blockade, river mouth')),('Wide driftwood fan, warm river mouth',G(r['DW'],'wide fan')),('Small fan, temperate river mouth',G(r['DW'],'small fan')),('Merchants beside a sky island, driftwood below',G(r['I'],'beside a sky island')),('Merchants beside a sky village',G(r['I'],'beside a sky village')),('Pillager ships at a fort island',G(r['I'],'off a fort')),('Ships off a large coastal village',towns[0] if towns else None),('Raft on a large lake',G(r['I'],'raft on a lake')),('Wreck buried in the desert',G(r['WR'],'desert'))]; P_=[(t,mid(g)) for t,g in P_ if g]
 	rows=(len(P_)+2)//3; im=Image.new('RGB',(36+3*(c+36),300+rows*(c+66)),(252,252,250)); d=ImageDraw.Draw(im); d.text((36,14),f'Seed {no}: the new places from close up',font=fo(44,True),fill=INK)
-	legend(d,[('pillager','Pillager ship'),('villager','Villager ship'),('raft','Villager raft'),('wood','Driftwood'),(('debris','circle'),'Debris, sunk'),(('partial','circle'),'Partial wreck, sunk'),(('full','square'),'Mostly full wreck, buried')]+PLACES+[('outline','One group')],36,84,im.width-72,27,1.4)
+	legend(d,[('pillager','Pillager ship'),('villager','Villager ship'),('raft','Villager raft'),('wood','Driftwood'),(('debris','sunk'),'Debris, sunk'),(('partial','sunk'),'Partial wreck, sunk'),(('full','beached'),'Mostly full wreck, buried')]+PLACES+[('outline','One group')],36,84,im.width-72,27,1.4)
 	for m,(t,(X,Z)) in enumerate(P_):
 		w_=1800; x0=min(max(X-w_/2,-HX),HX-w_); z0=min(max(Z-w_/2,-HZ),HZ-w_); x,y=36+m%3*(c+36),300+m//3*(c+66); im.paste(picture(r,b,every,x0,z0,w_,w_,w_/c,1.6),(x,y)); d.rectangle((x-1,y-1,x+c,y+c),outline=INK); d.text((x,y-38),t,font=fo(28,True),fill=INK)
 	im.save(OUT+'ships_35_places_close.png'); print('places',im.size)
