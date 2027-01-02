@@ -26,6 +26,8 @@ dependencies {
 	compileOnly project(':creativeCommon')
 	// Creative Compat: required by every Creative jar (creative_split.md 7.6).
 	compileOnly project(':creativeCompat')
+	// Creative Loot: a hard dependency; the limit of map searches (compat/AsyncMapTrades, worldgen/LocateStats).
+	compileOnly project(':creativeLoot')
 	// The mods the worldgen and fauna rows target: the pack's jars, shared with Creative Common (git-ignored libs/, SRG-named).
 	compileOnly fileTree(dir: rootProject.file('development/creativeCommon/libs'), include: '*.jar')
 }

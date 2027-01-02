@@ -46,6 +46,13 @@ public final class TreasureBook {
 		return out;
 	}
 
+	/** A treasure nobody has opened was passed over within {@code blocks} because this player has a map to it. */
+	public boolean passedOwnMap(UUID player, int blockX, int blockZ, int blocks) {
+		for (long chunk : mapped.getOrDefault(player, Set.of()))
+			if (!opened.containsKey(chunk) && distanceSq(chunk, blockX, blockZ) <= (long) blocks * blocks) return true;
+		return false;
+	}
+
 	/** The nearest treasure only others have opened, within {@code blocks} of the point, or null. */
 	public Long nearestOpenedByOthers(UUID player, int blockX, int blockZ, int blocks) {
 		Long best = null;

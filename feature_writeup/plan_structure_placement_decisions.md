@@ -6,7 +6,7 @@
 Answer by id in chat or after `Answer:`; "rec" takes the recommended option. An answered item becomes a ruling in the
 plan and leaves this file. When it is empty it stays, with a note saying so, for reuse by testing and fixes.
 
-Pinned (owner, 2026-12-31), until their family is tuned: D5, D14, D16, D21 to D24. Nothing else is open.
+Pinned (owner, 2026-12-31), until their family is tuned: D5, D14, D21 to D24. Nothing else is open.
 
 **STP-D5. Village sizes for the dots.** The map knows where a village starts, not how many houses it gets; the game builds that from random pieces.
 
@@ -19,14 +19,6 @@ Answer:
 
 - a) (rec) Wait for it, then you travel seed 35 on foot, by horse and by ship along routes the map draws, and note too close, right or too far.
 - b) Now, on a normal world with the trial rates, for a first feeling of distances only.
-
-Answer:
-
-**STP-D16. Thinner still.** With half at sea there are about 6,900 sea ruins and 310 ships per world ([before and after](seed_preview/structure_compare_aquatic.png)); on land about 1,500 ruins and 750 dungeons ([before and after](seed_preview/structure_compare_land.png)).
-
-- a) (rec) A quarter of today for sea ruins and for ruins on land, a third for ships and dungeons.
-- b) Stay at half until you have traveled a world.
-- c) A quarter for everything but monuments.
 
 Answer:
 

@@ -14,4 +14,7 @@ Snapshot of the programs behind `../structures_trial_*.png` (2026-12-31), the st
 | `mushroom_islands.patch` | Change to `../continents_src/layout.py` (round nine) for two larger mushroom islands, also near the border; not applied until the owner has seen it (STP-D15) |
 | `ocean_count.py`, `ocean_report.py`, `ocean_maps.py` | Counts, distances, depth and coast of every sea structure with today's settings (`../ocean_structures.csv`, `../ocean_structures_34.png`); `ocean_sizes.json` holds 24 built sizes per structure |
 | `ocean_depth.py` | Trial of sea depth by the gap between continents (`../ocean_depth_trial.png`); knobs in `KN` |
+| `small_islands.py` | More small islands in finished layers, after `special_islands.py`, once per file (STP-225) |
+| `ocean_sites.py`, `sea_maps.py` | Everything else in the sea, and its maps of one seed (`../sea_35_*.png`, `../meteorites_35.png`) |
+| `kelp_grid.py`, `magma_ruins.py`, `ocean_cabins.py`, `sea_grapes.py` | Sheets of blocks, textures and buildings in `../../renders/structures/` |
 | `ocean_ships.py` | Trial of inhabited ships, wrecks and driftwood on seed 35 (`../ships_35_*.png`, counts in `../ships_35.csv`); all values at the top of the file. Needs the region files of `tools/structure_map.py regions` |

@@ -1,9 +1,9 @@
 package com.SaintAlfonzo.creativeworldgen.compat;
 
-import brightspark.asynclocator.AsyncLocator;
 import brightspark.asynclocator.logic.CommonLogic;
 import brightspark.asynclocator.logic.MerchantLogic;
 import brightspark.asynclocator.platform.Services;
+import com.SaintAlfonzo.creativeloot.treasure.CappedLocate;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.HolderSet;
 import net.minecraft.core.Registry;
@@ -39,7 +39,7 @@ import java.util.function.Function;
  *
  * THE FIX (same flow as Async Locator's own TreasureMapForEmeraldsMixin):
  *   return the offer at once with Async Locator's pending map ("Working...", and its SlotMixin stops anyone
- *   taking it), run the search on Async Locator's thread, then fill in the map on the server thread and apply
+ *   taking it), run the search on Async Locator's thread within Creative Loot's limit for maps (STP-227), then fill in the map on the server thread and apply
  *   the mod's own finishing touch (LC locks its maps, Cloud Storage tints them). Nothing found: Async Locator
  *   removes the offer or marks it out of stock (its removeOffer config). A trader that has never been in a
  *   world one server task later (the /dumptrades sample villagers) gets the pending map with no search:
@@ -60,7 +60,7 @@ public final class AsyncMapTrades {
 			TagKey<Structure> destination, String displayName, MapDecoration.Type decoration, int maxTrades, int xp,
 			float priceMult) {
 		return offer(trader, displayName, decoration,
-				(level, from, then) -> AsyncLocator.locate(level, destination, from, 100, true).thenOnServerThread(then),
+				(level, from, then) -> CappedLocate.tag(level, destination, from, true).thenOnServerThread(then),
 				(level, map) -> MapItem.lockMap(level, map),
 				map -> new MerchantOffer(price1, price2, map, maxTrades, xp, priceMult));
 	}
@@ -76,7 +76,7 @@ public final class AsyncMapTrades {
 				.getHolder(structure).<HolderSet<Structure>>map(HolderSet::direct).orElse(null);
 		if (target == null) return null;
 		return offer(trader, displayName, decoration,
-				(lvl, from, then) -> AsyncLocator.locate(lvl, target, from, 100, false)
+				(lvl, from, then) -> CappedLocate.set(lvl, target, from, false)
 						.thenOnServerThread(found -> then.accept(found == null ? null : found.getFirst())),
 				(lvl, map) -> map.getOrCreateTagElement("display").putInt("MapColor", mapColor),
 				map -> new MerchantOffer(priceA, priceB, map, maxUses, xp, 0.2F));

@@ -40,6 +40,8 @@ import net.minecraftforge.fml.util.ObfuscationReflectionHelper;
 final class MapSearch {
 
 	private static final long TIMEOUT_NANOS = 60_000_000_000L;
+	/** Chunks between two starts of the densest larger structures (metas) a search may walk. */
+	private static final int SMALLEST_STEP = 8;
 	private static ExecutorService own;
 
 	/** ChunkGenerator.getStructureGeneratingAt: whether a structure of the set starts in a chunk, as the game's own search asks. */
@@ -76,10 +78,15 @@ final class MapSearch {
 		return own;
 	}
 
-	/** The structure sets a tag's structures are placed by. */
-	private static List<Slot> slots(ServerLevel level, TagKey<Structure> tag) {
-		HolderSet<Structure> wanted = level.registryAccess().registryOrThrow(Registry.STRUCTURE_REGISTRY).getTag(tag)
-				.<HolderSet<Structure>>map(s -> s).orElse(null);
+	/** What a search ended with. {@code complete}: it looked everywhere it should, so finding nothing means there is nothing. */
+	record Result<T>(T found, boolean complete) {}
+
+	static HolderSet<Structure> wanted(ServerLevel level, TagKey<Structure> tag) {
+		return level.registryAccess().registryOrThrow(Registry.STRUCTURE_REGISTRY).getTag(tag).<HolderSet<Structure>>map(s -> s).orElse(null);
+	}
+
+	/** The structure sets these structures are placed by. */
+	private static List<Slot> slots(ServerLevel level, HolderSet<Structure> wanted) {
 		List<Slot> slots = new ArrayList<>();
 		if (wanted == null) return slots;
 		for (StructureSet set : level.registryAccess().registryOrThrow(Registry.STRUCTURE_SET_REGISTRY)) {
@@ -91,21 +98,23 @@ final class MapSearch {
 		return slots;
 	}
 
-	/** The nearest structure of the tag within {@code blocks} whose chunk isn't passed over, or null. */
-	static BlockPos nearest(ServerLevel level, TagKey<Structure> tag, BlockPos from, int blocks, Set<Long> passedOver) {
-		if (!level.getServer().getWorldData().worldGenSettings().generateStructures()) return null;
+	/** The nearest structure of the tag within {@code blocks} whose chunk isn't passed over or in an area searched before. */
+	static Result<BlockPos> nearest(ServerLevel level, TagKey<Structure> tag, BlockPos from, int blocks, Set<Long> passedOver, List<SearchedArea> searched) {
+		if (!level.getServer().getWorldData().worldGenSettings().generateStructures()) return new Result<>(null, false);
 		ChunkGenerator generator = level.getChunkSource().getGenerator();
 		RandomState random = level.getChunkSource().randomState();
 		long seed = level.getSeed();
 		ChunkPos center = new ChunkPos(from);
 		List<Candidate> candidates = new ArrayList<>();
-		for (Slot slot : slots(level, tag)) {
+		for (Slot slot : slots(level, wanted(level, tag))) {
 			int spacing = slot.placement.spacing(), reach = rings(blocks, spacing);
 			for (int i = -reach; i <= reach; i++) {
 				for (int j = -reach; j <= reach; j++) {
 					ChunkPos chunk = slot.placement.getPotentialStructureChunk(seed, center.x + i * spacing, center.z + j * spacing);
-					double d = flat(slot.placement.getLocatePos(chunk), from);
+					BlockPos at = slot.placement.getLocatePos(chunk);
+					double d = SearchLimit.flat(at, from);
 					if (d > (double) blocks * blocks || passedOver.contains(chunk.toLong())) continue;
+					if (searched.stream().anyMatch(a -> a.holds(at.getX(), at.getZ()))) continue;
 					if (slot.placement.isStructureChunk(generator, random, seed, chunk.x, chunk.z)) candidates.add(new Candidate(slot, chunk, d));
 				}
 			}
@@ -113,15 +122,15 @@ final class MapSearch {
 		candidates.sort(Comparator.comparingDouble(Candidate::distance));
 		long end = System.nanoTime() + TIMEOUT_NANOS;
 		for (Candidate c : candidates) {
-			if (Thread.currentThread().isInterrupted() || !level.getServer().isRunning()) return null;
+			if (Thread.currentThread().isInterrupted() || !level.getServer().isRunning()) return new Result<>(null, false);
 			if (System.nanoTime() > end) {
 				CreativeLoot.LOGGER.warn("[treasure] search for {} around {} gave up after 60 s", tag.location(), from.toShortString());
-				return null;
+				return new Result<>(null, false);
 			}
 			BlockPos found = structureAt(level, c);
-			if (found != null) return found;
+			if (found != null) return new Result<>(found, true);
 		}
-		return null;
+		return new Result<>(null, true);
 	}
 
 	@SuppressWarnings("unchecked")
@@ -137,22 +146,32 @@ final class MapSearch {
 		}
 	}
 
+	/** {@link #limited} for a map in the hand: the structures of a tag, at most a minute. */
+	static Result<BlockPos> nearestVanilla(ServerLevel level, TagKey<Structure> tag, BlockPos from, int blocks, boolean skipKnown, List<SearchedArea> searched) {
+		HolderSet<Structure> wanted = wanted(level, tag);
+		if (wanted == null || !level.getServer().getWorldData().worldGenSettings().generateStructures()) return new Result<>(null, false);
+		var result = limited(level, wanted, from, blocks, skipKnown, searched, TIMEOUT_NANOS);
+		return new Result<>(result.found == null ? null : result.found.getFirst(), result.complete);
+	}
+
 	/**
-	 * The game's own search, cut off at {@code blocks}. Its radius counts steps of the structure set's spacing, not
-	 * chunks; creativeworldgen's hooks on it also find structures that are part of a larger one.
+	 * The game's own search within {@code blocks} ({@link SearchLimit}); creativeworldgen's hooks on it also find structures
+	 * that are part of a larger one. Those are placed by other sets, so the rings are counted in steps of at most
+	 * {@link #SMALLEST_STEP} chunks; a ring outside the limit costs no chunk.
 	 */
-	static BlockPos nearestVanilla(ServerLevel level, TagKey<Structure> tag, BlockPos from, int blocks, boolean skipKnown) {
-		int rings = 0;
-		for (Slot slot : slots(level, tag)) rings = Math.max(rings, rings(blocks, slot.placement.spacing()));
-		if (rings == 0) return null;
-		BlockPos found = level.findNearestMapStructure(tag, from, rings, skipKnown);
-		return found == null || flat(found, from) > (double) blocks * blocks ? null : found;
+	static Result<Pair<BlockPos, Holder<Structure>>> limited(ServerLevel level, HolderSet<Structure> wanted, BlockPos from, int blocks, boolean skipKnown,
+			List<SearchedArea> searched, long nanos) {
+		int spacing = SMALLEST_STEP;
+		for (Slot slot : slots(level, wanted)) spacing = Math.min(spacing, slot.placement.spacing());
+		SearchLimit limit = SearchLimit.open(from, blocks, searched, nanos);
+		try {
+			var found = level.getChunkSource().getGenerator().findNearestMapStructure(level, wanted, from, rings(blocks, spacing), skipKnown);
+			if (found != null && !limit.reaches(found.getFirst())) found = null;   // strongholds: no rings of steps
+			return new Result<>(found, !limit.wasCut() && level.getServer().isRunning());
+		} finally {
+			SearchLimit.close();
+		}
 	}
 
-	private static int rings(int blocks, int spacing) { return (int) Math.ceil(blocks / 16.0 / spacing) + 1; }
-
-	private static double flat(BlockPos a, BlockPos b) {
-		double dx = a.getX() - b.getX(), dz = a.getZ() - b.getZ();
-		return dx * dx + dz * dz;
-	}
+	private static int rings(int blocks, int spacing) { return (int) Math.ceil((blocks + SearchedArea.MARGIN) / 16.0 / spacing) + 1; }
 }

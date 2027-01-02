@@ -5,9 +5,61 @@
       "rolls": 1,
       "entries": [
         {
+          "type": "minecraft:item",
+          "name": "minecraft:kelp",
+          "conditions": [
+            {
+              "condition": "minecraft:inverted",
+              "term": {
+                "condition": "creativedelight:biome_tag",
+                "tag": "creativedelight:fishing_net/no_plain_kelp"
+              }
+            }
+          ]
+        },
+        {
           "type": "minecraft:tag",
-          "name": "creativecommon:kelp",
-          "expand": true
+          "name": "creativedelight:fishing_net/polar_kelp",
+          "expand": true,
+          "conditions": [
+            {
+              "condition": "creativedelight:biome_tag",
+              "tag": "creativedelight:fishing_net/polar_kelp"
+            }
+          ]
+        },
+        {
+          "type": "minecraft:tag",
+          "name": "creativedelight:fishing_net/ochre_kelp",
+          "expand": true,
+          "conditions": [
+            {
+              "condition": "creativedelight:biome_tag",
+              "tag": "creativedelight:fishing_net/ochre_kelp"
+            }
+          ]
+        },
+        {
+          "type": "minecraft:tag",
+          "name": "creativedelight:fishing_net/tongue_kelp",
+          "expand": true,
+          "conditions": [
+            {
+              "condition": "creativedelight:biome_tag",
+              "tag": "creativedelight:fishing_net/tongue_kelp"
+            }
+          ]
+        },
+        {
+          "type": "minecraft:tag",
+          "name": "creativedelight:fishing_net/thorny_kelp",
+          "expand": true,
+          "conditions": [
+            {
+              "condition": "creativedelight:biome_tag",
+              "tag": "creativedelight:fishing_net/thorny_kelp"
+            }
+          ]
         }
       ]
     }

@@ -77,6 +77,7 @@ public final class LootConfig {
 	public static final class TreasureMaps {
 		public final ForgeConfigSpec.BooleanValue enabled;
 		public final ForgeConfigSpec.IntValue searchBlocks;
+		public final ForgeConfigSpec.IntValue searchLimitBlocks;
 		public final ForgeConfigSpec.ConfigValue<List<? extends String>> destinations;
 
 		private TreasureMaps(ForgeConfigSpec.Builder b) {
@@ -92,12 +93,18 @@ public final class LootConfig {
 			searchBlocks = b.comment("How far from the player a map searches, in blocks.")
 					.defineInRange("searchBlocks", 2500, 100, 20000);
 
+			searchLimitBlocks = b.comment("No map searches farther than this, in blocks: unread maps, maps villagers sell and all other loot maps.",
+							"A villager with nothing in reach doesn't offer the map. /locate, eyes of ender and dolphins have no limit.")
+					.defineInRange("searchLimitBlocks", 5000, 500, 50000);
+
 			destinations = b.comment("Structure tags (the destination of the loot function exploration_map) whose maps search when used.")
 					.defineList("destinations", List.of("minecraft:on_treasure_maps", "minecraft:buried_treasure", "minecraft:shipwreck",
 							"minecraft:mineshaft", "minecraft:ocean_ruin"), o -> o instanceof String s && ResourceLocation.isValidResourceLocation(s));
 
 			b.pop(); // treasure_maps
 		}
+
+		public int searchLimit() { return searchLimitBlocks.get(); }
 
 		public boolean searchesOnUse(ResourceLocation destination) {
 			return enabled.get() && destinations.get().contains(destination.toString());

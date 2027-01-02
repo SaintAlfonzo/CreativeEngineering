@@ -175,18 +175,31 @@ in Common; what the pools hold is still `kubejs/server_scripts/economy/wandering
 
 ## 2e. Treasure maps that search when used (2027-01-01)
 
-`lootr #3`; rulings STP-202, STP-203, STP-220, STP-221 in [plan_structure_placement.md](plan_structure_placement.md). Code in `treasure/`.
+`lootr #3`; rulings STP-202, STP-203, STP-220, STP-221, STP-227 to STP-229 in [plan_structure_placement.md](plan_structure_placement.md). Code in `treasure/`.
 
 - **Unread map:** `mixin/ExplorationMapFunctionMixin` takes over the loot function `exploration_map` for the destinations
   of `[treasure_maps]`: buried treasure, shipwrecks, mineshafts and ocean ruins (vanilla's shipwreck and sea ruin chests,
   Hopo's copper, food and materials chests). The loot is a filled map without a map id, with the search in its tag
-  `creativeloot:unread_map`; the loot table's name for it stays. Village, monument and other maps go on as before.
+  `creativeloot:unread_map`; the loot table's name for it stays. Village, monument and other maps search at once as before.
 - **Use** (`UnreadMap`): searches 2,500 blocks around the player (`searchBlocks`), off the server thread on Async
   Locator's search thread, and turns one map of the stack into the normal explorer map. Nothing found: "You can't seem to
   determine the location from here" above the hotbar; the map stays unread and works elsewhere.
 - **Which treasure** (`TreasureBook`, `MapSearch`): the nearest one nobody has opened, else the nearest only others have
-  opened, never one this player has opened or has read a map to. Other destinations: the game's own nearest search, cut
-  off at the same distance.
+  opened, never one this player has opened or has read a map to. Other destinations: the game's own nearest search
+  within the same distance.
+- **Remembers where nothing was** (STP-228, `SearchedArea`): a search that ends with nothing writes its circle into the
+  map's tag (`searched`: dimension, x, z, radius), 128 blocks smaller than the search, since a structure's part can lie
+  that far from its start. The next search skips every start in it. At most 16 circles; one inside another is dropped.
+  A search cut short (60 s, Creative Worldgen's own deadline, server stop, an error) writes nothing. When a treasure was
+  passed over because the player already has a map to it, the circle counts for that player only. Treasures others have
+  opened are asked fresh every time. A map that remembers no longer stacks with a new one.
+- **Limit of 5,000 blocks for every map** (STP-227, `searchLimitBlocks`): unread maps, maps villagers sell (vanilla,
+  Lightman's Currency, Cloud Storage) and the other loot maps. `CappedLocate` takes the place of Async Locator's call in
+  `mixin/AsyncMerchantMapMixin`, `mixin/AsyncLootMapMixin` and Creative Worldgen's `AsyncMapTrades`; `SearchLimit` and
+  `mixin/ChunkGeneratorLimitMixin` skip every start too far away before its chunk loads. /locate, eyes of ender and
+  dolphins are unchanged. A villager with nothing in reach drops the offer or shows it as out of stock, as Async Locator's
+  config says.
+- **Tooltip** of unread buried treasure maps: "Lots of treasure is buried where it's warm".
 - **Who opened what** (`TreasureRecords`): saved per dimension in `data/creativeloot_treasure.dat`. `mixin/LootTableFillMixin`
   sees a chest roll `minecraft:chests/buried_treasure`; a Lootr chest rolls once per player, a plain chest once for the
   first. No dependency on Lootr. Chests opened before 2027-01-01 are not in it, so a map can lead to one of those.
@@ -195,8 +208,8 @@ in Common; what the pools hold is still `kubejs/server_scripts/economy/wandering
 - Hopo's treasure maps name a structure tag `minecraft:buried_treasure` that no mod has, so they were always blank;
   they now search like vanilla's.
 - **Radius of the game's search:** `findNearestMapStructure` counts steps of the structure set's spacing, not chunks.
-  Buried treasure (spacing 1) at 50 is 800 blocks; monuments (spacing 32) at 100 are 51,200. Villagers' monument maps
-  therefore reach past the 5,000 blocks of STP-220 already and are unchanged.
+  Buried treasure (spacing 1) at 50 is 800 blocks; monuments (spacing 32) at 100 are 51,200, which is how far
+  villagers' monument maps searched until 2027-01-02.
 
 ## 3. Edges
 
@@ -260,11 +273,19 @@ stronghold corridor, crossing and common). Not in `dustrial_decor:chests/dungeon
   one while there is one within 2,500 blocks.
 - [ ] **LOOT-21 Stack and copy:** use a stack of two unread maps -> one is read, one stays; an unread map with an empty
   map in the crafting grid -> no result; a read map copies as before.
+- [ ] **LOOT-22 Remembered area:** use an unread treasure map in the Nether twice on the same spot -> the same message both
+  times, the second at once; `/data get entity @s SelectedItem` shows one entry under `searched` with radius 2372; the map
+  then finds a treasure in the Overworld.
+- [ ] **LOOT-23 Limit of 5,000 blocks:** level a Cartographer to Journeyman, buy the monument map -> the monument is at most
+  5,000 blocks from the villager; with none in reach the offer is missing or out of stock.
+- [ ] **LOOT-24 Tooltip:** hover an unread Buried Treasure Map -> two green lines, "Use to search for the location" and
+  "Lots of treasure is buried where it's warm"; an unread shipwreck map has only the first.
 - [ ] **LOOT-09 Remains:** remains in the Visceral Heap -> a hit breaks them and drops bones; they never despawn. Queue
   SQ-LOOT-09.
 
 ## 5. History
 
+- 2027-01-02: all map searches end at 5,000 blocks, unread maps remember searched areas, second tooltip line; LOOT-22 to LOOT-24.
 - 2027-01-01: treasure maps search when used (section 2e, `lootr #3`); LOOT-17 to LOOT-21, offline `tools/test_treasure_maps.sh`.
 - 2026-11-24: the Wandering Trader spawn wait and offer counts moved in from Creative Common (section 2d; W2-2,
   `creative-common-publish #19`); first config file `creativeloot-common.toml`. LOOT-12, SQ-WT-03, SQ-WT-04.

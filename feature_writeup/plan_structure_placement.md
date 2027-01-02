@@ -234,6 +234,18 @@ Open decisions: [plan_structure_placement_decisions.md](plan_structure_placement
 | STP-220 | "5,000 for monuments" | Monument maps of villagers reach 5,000 blocks: they already did, the game counts the radius in steps of 32 chunks (up to 51,200 blocks), so nothing changes. Hopo's maps work like treasure maps. Answers STP-D55 | 2027-01-01 | AskUserQuestion 2027-01-01 |
 | STP-221 | "Find a different one" | A second treasure map skips treasures this player already has a map to. Answers STP-D56 | 2027-01-01 | AskUserQuestion 2027-01-01 |
 | STP-222 | "Treasure maps and kelp recipes" | Built now: `lootr #3`, `ocean-foods #6` (recipe part). Answers STP-D57 | 2027-01-01 | AskUserQuestion 2027-01-01 |
+| STP-223 | "thorny kelp patches on the edges are too large, these should be just within 250 blocks of the world border with some noise. thorny kelp around islands also sticks close" | Border strip 70 to 250 blocks wide, wavering; 30 to 120 blocks off the coasts of volcanoes, scarlet mountains, emerald peaks and mangrove swamps (30 to 120 and 70: agent default, unconfirmed). Replaces the 300 of STP-218 | 2027-01-01 | chat 2027-01-01 |
+| STP-224 | "cold ocean is any ocean in the cold band or deep oceans in the temperate band, warm is the warm and hot bands (so lukewarm and warm oceans), hot is warm ocean in the hot band" | The words for every rule of the sea. Frozen stays its own; the shallow temperate sea is in between: kelp share of the cold sea (30 %), vanilla and ochre (agent default, unconfirmed). Section 5.15; [bands and ocean biomes of seed 35](seed_preview/sea_35_climate.png) | 2027-01-01 | chat 2027-01-01 |
+| STP-225 | "attempt to generate more small islands near coasts in shallows (but about at least 50 blocks away) and between other bodies of water that dont have deep water between them and as outer small and tiny islands around rare islands" | Read as: off coasts, between two lands with only shallow water between, and around the rare islands. Section 5.16 | 2027-01-01 | chat 2027-01-01 |
+| STP-226 | "place magma rocks around the entirety of the large craters half buried, and sprinkle a few around each smaller meteorite" | One every 20 to 34 blocks along the whole edge, 3 to 6 around each other meteorite (numbers: agent default, unconfirmed). Section 5.12 | 2027-01-01 | chat 2027-01-01 |
+| STP-227 | "cap all map searchs at 5k blocks" | Unread maps, villagers' maps, all other loot maps. /locate, eyes of ender and dolphins are no maps and keep their reach. Built: `lootr #3` | 2027-01-01 | chat 2027-01-01 |
+| STP-228 | "cache the search failure ranges on treasure maps as nbt so future searches can check quicker, cache slightly within the actual search distance" | Built: `lootr #3`; 128 blocks within | 2027-01-01 | chat 2027-01-01 |
+| STP-229 | "increase the buried treasures affinity for islands, increase the minimum seperation of treasure chests ... give buried treasure maps a tooltip about lots of treasure being buried where its warm" | Islands under 0.3 km² 70 times (was 25), tiny ones 300 times (was 60), 350 blocks apart (was 150) (numbers: agent default, unconfirmed). Tooltip built: `lootr #3` | 2027-01-01 | chat 2027-01-01 |
+| STP-230 | "confirm fishing nets catch kelp by the biome the user/block is in" | They did not, any of the five came up everywhere. Built: by the biome of the plant that is searched: `ocean-foods #6` | 2027-01-01 | chat 2027-01-01 |
+| STP-231 | "mark a note to expand hopos maps to many other structure families, including a peculiar map, which points to special structures like mushroom island villages, remote forts, struct monuments/fortresses (if the strike occured correctly, skip if meteorite placement was skipped), ship graveyards, volcano crater, mirage isles, desert buiried ship wreck, etc" | Row `loot-tables #12` | 2027-01-01 | chat 2027-01-01 |
+| STP-232 | "in the future, villages will place before ships, and coastal villages will be determined by the village after building its roads and self tagging based on ocean distance" | Row `structure-rates-and-groups #32` | 2027-01-01 | chat 2027-01-01 |
+| STP-233 | "remove ravines from future visuals like this" | No ravines on the sea and ship maps; the rules stay | 2027-01-01 | chat 2027-01-01 |
+| STP-234 | "close STP-D16" | Closed without thinning further | 2027-01-01 | chat 2027-01-01 |
 
 ## 1. The trial
 
@@ -809,7 +821,7 @@ Counts from `structures_src/ocean_sites.py`; no picture yet (STP-143).
 
 ### 5.11 Without a rule, and holes (STP-163)
 
-Answered by STP-164 to STP-211; STP-213 to STP-222 took the rest. Pinned: other plants (STP-193); cabins under the sea floor (STP-194).
+Answered by STP-164 to STP-211; STP-213 to STP-222 took the rest. Pinned: other plants (STP-193); cabins under the sea floor (STP-194; [pictures](renders/structures/ocean_cabins.png)).
 
 ### 5.12 Meteorites in the sea (STP-170 to STP-174, STP-196, STP-197, STP-200, STP-201, STP-215)
 
@@ -824,21 +836,22 @@ Answered by STP-164 to STP-211; STP-213 to STP-222 took the rest. Pinned: other 
 
 - **Impact craters:** in the deepest sea farthest from every shore; the world border counts as one. 0.66 to 1.26 km², 1,100 to 1,540 blocks long and 770 to 1,140 wide, 20 blocks deeper than the deep floor around them. The shape grows from the middle over the deep floor, unevenly and slower over shallow
   floor, so that it follows the sea.
-- **Order:** the impact crater is part of the terrain. Sea floor, biomes, plants and structures come after it as on any deep floor, since it is old: no extra magma, no thinner plants.
+- **Order:** the impact crater is part of the terrain. Sea floor, biomes, plants and structures come after it as on any deep floor, since it is old: no thinner plants. Only its edge is marked: magma rocks, half buried, one every 20 to 34 blocks all the way around (STP-226).
 - **One per world at the edge of the deep sea** (STP-215): its middle lies 180 to 300 blocks inside, and 43, 31 and 48 % of it is former shallow sea, now a deep bay that ends 250 blocks from the shore. The others stay 950 to 1,630 blocks from a shore.
+- **Around each other meteorite** lie 3 to 6 of the same rocks, 14 to 60 blocks away, outside its small crater. Seed 35: 354 rocks in all.
 - **Small craters** are fresh: placed with the meteorite, after towns and monuments and before all small ruins.
 
 Row: `structure-rates-and-groups #29`.
 
 ### 5.13 Treasure and features of the sea (STP-176, STP-177, STP-180 to STP-192, STP-202 to STP-209)
 
-Maps of seed 35: [sea floor](seed_preview/sea_35_floor.png) with reefs, ravines, boulders and kelp, [small finds](seed_preview/sea_35_finds.png), [close-ups](seed_preview/sea_35_close.png). Numbers without a ruling are agent defaults, unconfirmed. Today: section 5.7.
+Maps of seed 35: [sea floor](seed_preview/sea_35_floor.png) with reefs, boulders and kelp (ravines are left out, STP-233), [small finds](seed_preview/sea_35_finds.png), [close-ups](seed_preview/sea_35_close.png). Numbers without a ruling are agent defaults, unconfirmed. Today: section 5.7.
 
 **Order on the sea floor:** impact craters, ravines, monuments and fortresses, towns, meteorites with small craters, volcano ruins, small ruins, fossils, cabins, geodes and corpses, boulders, reefs, kelp. Ships last: they see ravines and boulders.
 
 | | Rule | Number |
 |---|---|---|
-| Buried treasure | Sandy beaches: warm and hot 1, temperate 0.12, cold 0.03; gravel beaches and sand at lakes and rivers 0.03. Islands under 0.3 km² 25 times, tiny patches 60 times. Chest 2 or 3 blocks under sand, 8 blocks or more from water; 150 blocks apart | 150 per world; seed 35: 96 warm, 29 temperate, 4 cold, 19 gravel, 2 inland; 20 of them on small islands |
+| Buried treasure | Sandy beaches: warm and hot 1, temperate 0.12, cold 0.03; gravel beaches and sand at lakes and rivers 0.03. Islands under 0.3 km² 70 times, under 0.03 km² 300 times (STP-229). Chest 2 or 3 blocks under sand, 8 blocks or more from water; 350 blocks apart | 150 per world; on small islands 82, 99, 96 (seeds 34, 35, 36; before the new islands 20 on seed 35); warm sand 88, 68, 79 |
 | Coral reefs | Shallow warm sea, blobs from 50 to 100 blocks off the coast outward, density as today | 33 % of it: 11.7, 7.4, 8.6 km² in 46, 32, 35 blobs |
 | Icebergs | Frozen sea, more toward the north | today 1 chunk in 16; 1 in 10 at the north border, 1 in 40 at the south edge of the frozen sea |
 | Icicles | Ice sheets, more toward the north | the same slope |
@@ -847,7 +860,7 @@ Maps of seed 35: [sea floor](seed_preview/sea_35_floor.png) with reefs, ravines,
 | Prismarine geodes | Deep sea: rare; 4 to 8 within 120 blocks of a monument, 1 to 3 of a fortress | 1 per km² of deep sea; 483 on seed 35; today 20,400 tries |
 | Ancient corpses | Sea floor 100 blocks or more from a shore, two thirds deep, one third shallow | 500 per world; today about 37,400 |
 | Ravines with magma | 1 in 120 chunks within 150 blocks of the line between deep and shallow sea, 1 in 200 elsewhere, none within 20 blocks of a reef; half of the floor magma | 6,700, 7,500, 7,200 (today about 43,800) |
-| Boulders of blackstone and magma | 6 to 14 blocks wide, sunk by a third to a half, in clumps of 3 to 7: 12 clumps within 500 blocks of each volcano, 1 to 3 under each floating island, 60 in the deep; 100 blocks from ship groups, ports and straits, 40 from ravines | 362 in 86 clumps on seed 35 |
+| Boulders of blackstone and magma | 6 to 14 blocks wide, sunk by a third to a half, in clumps of 3 to 7: 12 clumps within 500 blocks of each volcano, 1 to 3 under each floating island, 60 in the deep; 100 blocks from ship groups, ports and straits, 40 from ravines | 357 in 84 clumps on seed 35 |
 | Seagrass, sand, gravel, clay | With the river beds | `biomes #35` |
 
 - **Ravines exist already, by the code of Upgrade Aquatic** (not looked at in the game): 1 chunk in 30 in every sea but the deep warm one, about 43,800 on seed 35. They start at y 38 to 58 and end at a flat floor at y 10, one block in four magma, the rest obsidian. A
@@ -857,8 +870,8 @@ Maps of seed 35: [sea floor](seed_preview/sea_35_floor.png) with reefs, ravines,
 - **Treasure maps** (STP-202, STP-203) lie in wrecks, vanilla's sea ruins and Hopo's copper, food and materials chests. Today the chest looks for the treasure when its loot is rolled (Async Locator, off the server thread), up to 50 chunks, and hands out a blank map when nothing is found.
   - A map needs the player who uses it, so it can only be resolved on use: the loot is an unread map; a right click searches 2,500 blocks around the player. Found: it turns into the normal map. Not found: it stays unread and says "You can't seem to determine the location from here".
   - Choice: nearest treasure nobody has opened, else nearest that others have opened, never one this player has opened or already has a map to (STP-221). Lootr keeps the players who opened a chest in the chest itself, so a far chest cannot be asked: Creative Loot keeps its own list of who opened which treasure ([creative_loot.md](creative_loot.md) 2e).
-  - With 150 treasures 80 % of the sea and 81 % of the small ruins have one within 2,500 blocks (21 % within 800).
-  - Villagers' monument maps: only 13 % of the coastal villages of seed 35 have a monument within 1,600 blocks, 45 % within 2,500, 93 % within 5,000: they have to reach 5,000 (STP-220). Corrected 2027-01-01: their radius of 100 counts steps of 32 chunks, so they reach up to 51,200 blocks already.
+  - With 150 treasures 92 % of the sea and 93 % of the small ruins have one within 2,500 blocks (34 % of the sea within 800).
+  - Villagers' monument maps: only 13 % of the coastal villages of seed 35 have a monument within 1,600 blocks, 45 % within 2,500, 93 % within 5,000: they have to reach 5,000 (STP-220). Corrected 2027-01-01: their radius of 100 counts steps of 32 chunks, so they reached up to 51,200 blocks; since 2027-01-02 no map searches farther than 5,000 (STP-227).
 
 Rows: `structure-rates-and-groups #30` (treasure), `biomes #45` (features), `biomes #46` (ravines, boulders), `lootr #3` (treasure maps and Lootr).
 
@@ -892,13 +905,28 @@ Each piece is drawn whole and cut open at its highest magma block. All three vol
   Fermenta, nautilus juice, nutrient paste and decomposing (Biomancy), the kelp crop of Botany Pots, four Yuushya recipes (`itemblock`, `primitive_31`, `showblock`, `textblock`).
 - **Need one of the four, and should keep it:** its storage block and back, its kelpy cobblestone and stone bricks.
 - **Lists with vanilla kelp only until then:** the plants tag of Create Crafts & Additions, the seed pouch, the kelp of the fishing net's loot. The flower box takes the other four, but not vanilla kelp.
-- Sea grapes wait for the same review (STP-186). Row: `ocean-foods #6`.
+- Sea grapes wait for the same review (STP-186; [textures](renders/structures/sea_grapes.png)). Row: `ocean-foods #6`.
 - **Recipes:** one item tag with all five kelps, in every recipe of the third point above; the lists of the fifth point take all five as well, and the net finds all five ([ocean_delight.md](ocean_delight.md)). Botany Pots has one crop per kelp.
 - **How much** (STP-217): 30 % of the frozen, cold and temperate shallow sea, 20 % of the warm and hot one, half as much in the deep.
-- **Where:** polar in frozen and cold sea, vanilla in cold, temperate and warm, ochre in temperate and warm, tongue in warm and hot (Minecraft's lukewarm and warm ocean), 60 blocks from reefs. Forests of one kind, mixed at their edges.
-- **Thorny kelp** (STP-218) grows alone in its places and nowhere else: within 300 blocks of the coasts of volcanoes, scarlet mountains, emerald peaks and mangrove swamps and of the world border, 60 blocks around the wrecks of ship graveyards, 150 around monuments and fortresses, under sky islands. There it is as thick in the deep as in the shallows
+- **The words** (STP-224): cold is the cold band and the deep sea of the temperate band, warm the lukewarm and warm ocean of the warm and hot bands, hot the warm ocean of the hot band.
+- **Where:** frozen polar; cold polar and vanilla; shallow temperate vanilla and ochre; warm vanilla, ochre and tongue; hot tongue; 60 blocks from reefs. Forests of one kind, mixed at their edges.
+- **Thorny kelp** (STP-218) grows alone in its places and nowhere else: 30 to 120 blocks off the coasts of volcanoes, scarlet mountains, emerald peaks and mangrove swamps, 70 to 250 along the world border (both waver, STP-223), 60 blocks around the wrecks of ship graveyards, 150 around monuments and fortresses, under sky islands. There it is as thick in the deep as in the shallows
   (distances and thickness: agent default, unconfirmed). It hurts swimmers like a berry bush and slows them more than other kelp: `ocean-foods #7`.
-- On seed 35 in km²: vanilla 20, polar 20, ochre 13, thorny 13, tongue 7, of 366 of sea.
+- On seed 35 in km²: vanilla 20, polar 26, ochre 11, thorny 8, tongue 6, of 363 of sea.
+- **The net** gives the kelps of the biome the plant stands in: as above by biome; thorny kelp in the five biomes of its coasts; plain kelp everywhere else (STP-230).
+
+### 5.16 Small islands (STP-225)
+
+[small_islands.py](seed_preview/structures_src/small_islands.py) adds them to the approved layers, after `special_islands.py` and with the same duty: run it again after every new export. All numbers but the 50 blocks are agent defaults, unconfirmed. Small is 0.03 to 0.16 km² (200 to 450 blocks across), tiny 0.004 to 0.03.
+
+| | Rule | Seeds 34, 35, 36 |
+|---|---|---|
+| Off coasts | Shallow sea 50 to 420 blocks from land of 1 km² and more, 0.55 per km² of it, 330 apart; 45 % small | 43, 49, 48 |
+| Between two lands | Near the middle of water 260 to 1,300 blocks wide without deep sea between; 380 apart; 60 % small | 24, 24, 24 (the most allowed) |
+| Around rare islands | 3 to 6 each, 50 to 420 blocks off; 30 % small. Mushroom islands, mirage isles and warped mesas pass their biome on, the others get a beach and the land of their climate | 29, 33, 39 |
+| Together | At least 50 blocks of water on every side; 600 from the border, 160 from rivers, 400 from spawn; land 1 to 11 blocks high, beach of the climate around it | 96, 106, 111; about 3 km² |
+
+Islands under 0.3 km² went from 23, 16, 24 to 119, 122, 135. They get no ship graveyards of their own. The maps of the land structures were not redrawn. Row: `biomes #47`.
 
 ## 6. Accuracy
 
@@ -914,7 +942,7 @@ world and its own biome map; the placement code is the same.
 | 2 | Owner agrees on the regions; special islands go into the clustered world | owner, agent | no | not run | `biomes #34` |
 | 3 | The remaining rules of 5.2 in the map tool: height and slope, rivers and ridges, distance from spawn, maximum per world, clusters | agent | no | not run | |
 | 4 | The rules in Creative Worldgen | agent | no | not run | `biomes #34` |
-| 5 | Travel in the game, then tuning by family: aquatic, ruins and dungeons, pillagers, metas, sky | agent, owner | no | not run | step 4; STP-D14, D16, D19 to D24 |
+| 5 | Travel in the game, then tuning by family: aquatic, ruins and dungeons, pillagers, metas, sky | agent, owner | no | not run | step 4; STP-D14, D19 to D24 |
 | 6 | Settlements (section 5.4) | agent, owner | no | not run | the owner's go (STP-19); STP-D5 |
 | 7 | Overlap, rank and typical sizes; check against a census in the game | agent | no | not run | STP-D5; the owner's go for a scratch run |
 | 8 | Other views of section 3, `watch`, `try`, `page`; underground with cave biomes | agent | no | not run | step 7 |
@@ -950,3 +978,4 @@ Seed choice (`performance-and-server #68`) can use `stats` from step 1 on: kinds
 - 2027-01-01: STP-196 to STP-212: larger impact craters, small craters, ravines before structures, 150 treasures with maps that search 2,500 blocks, extra ruins at volcanoes, boulders, kelp by climate (5.10 to 5.15). Drawn on seed 35: three sea maps, close-ups, meteorites, kelp sheet; ship maps redrawn with square marks (255 / 279 / 263 ships).
 - 2027-01-01: STP-213 to STP-222: fewer ravines and none in reefs, one crater at the edge of the deep sea, wrecks hanging in ravines, kelp by climate with thorny kelp at dangerous places, no boats at sky islands; all maps of seed 35 redrawn (255 / 279 / 266 ships). Treasure maps and kelp recipes go into the game first. Nothing open besides the pinned items.
 - 2027-01-01: treasure maps (`lootr #3`) and kelp recipes (`ocean-foods #6`) built. STP-220 corrected: monument maps reach past 5,000 blocks already.
+- 2027-01-02: STP-223 to STP-234: small islands in the layers of seeds 34 to 36, magma rocks at craters and meteorites, thorny kelp closer, treasure on islands, words for cold, warm and hot; all sea and ship maps of seed 35 redrawn without ravines (255 pillager ships, 274 villager ships, 253 rafts). Map searches capped and remembered, net by biome built.

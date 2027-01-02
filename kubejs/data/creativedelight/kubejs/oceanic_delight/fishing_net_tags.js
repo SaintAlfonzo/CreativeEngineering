@@ -31,6 +31,11 @@
 		;['brain', 'bubble', 'fire', 'horn', 'tube', 'acan', 'branch', 'chrome', 'finger', 'moss', 'petal',
 		  'pillow', 'rock', 'silk', 'star']
 			.forEach(c => t.add(e, i.t_fishing_net_coral, '#upgrade_aquatic:' + c + '_fans_corals'))
+		// one item each: a loot table can't name an item of an absent mod, an empty tag gives nothing
+		t.add(e, i.t_fishing_net_polar_kelp, [i.polar_kelp])
+		t.add(e, i.t_fishing_net_ochre_kelp, [i.ochre_kelp])
+		t.add(e, i.t_fishing_net_tongue_kelp, [i.tongue_kelp])
+		t.add(e, i.t_fishing_net_thorny_kelp, [i.thorny_kelp])
 	})
 
 	ServerEvents.tags('worldgen/biome', e => {
@@ -42,5 +47,16 @@
 			['#creativedelight:fishing_net/warm_ocean', 'minecraft:ocean', 'minecraft:deep_ocean'])
 		t.add(e, 'creativedelight:fishing_net/ocean', ['#minecraft:is_ocean', 'minecraft:deep_warm_ocean'])
 		t.add(e, 'creativedelight:fishing_net/river', ['#minecraft:is_river', 'terralith:warm_river'])
+
+		// Kelp by climate (fishing_net/any_kelp.json; STP-217, STP-224, STP-230), at the plant the net searches. Deep temperate
+		// sea counts as cold; thorny kelp has the biomes its coasts belong to; every other biome gives plain kelp.
+		t.add(e, 'creativedelight:fishing_net/polar_kelp',
+			['minecraft:frozen_ocean', 'minecraft:deep_frozen_ocean', 'minecraft:cold_ocean', 'minecraft:deep_cold_ocean', 'minecraft:deep_ocean'])
+		t.add(e, 'creativedelight:fishing_net/ochre_kelp', ['minecraft:ocean', 'minecraft:lukewarm_ocean', 'minecraft:deep_lukewarm_ocean'])
+		t.add(e, 'creativedelight:fishing_net/tongue_kelp', ['#creativedelight:fishing_net/warm_ocean'])
+		t.add(e, 'creativedelight:fishing_net/thorny_kelp',
+			['terralith:volcanic_peaks', 'terralith:volcanic_crater', 'terralith:scarlet_mountains', 'terralith:emerald_peaks', 'minecraft:mangrove_swamp'])
+		t.add(e, 'creativedelight:fishing_net/no_plain_kelp',
+			['minecraft:frozen_ocean', 'minecraft:deep_frozen_ocean', 'minecraft:warm_ocean', 'minecraft:deep_warm_ocean', '#creativedelight:fishing_net/thorny_kelp'])
 	})
 })()

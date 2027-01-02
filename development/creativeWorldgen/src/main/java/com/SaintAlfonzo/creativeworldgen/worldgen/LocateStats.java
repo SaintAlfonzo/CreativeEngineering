@@ -1,5 +1,6 @@
 package com.SaintAlfonzo.creativeworldgen.worldgen;
 
+import com.SaintAlfonzo.creativeloot.treasure.SearchLimit;
 import com.mojang.datafixers.util.Pair;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;
@@ -152,7 +153,10 @@ public final class LocateStats {
 			int limit = WorldgenConfig.locateSearchTimeoutSeconds();
 			if (limit > 0 && System.nanoTime() - s.started > limit * 1_000_000_000L) why = "timed out after " + limit + " s";
 		}
-		if (why != null && s != null) s.ended = why;
+		if (why != null && s != null) {
+			s.ended = why;
+			SearchLimit.cutShort();   // a map must not remember this as "nothing there"
+		}
 		return why != null;
 	}
 

@@ -120,7 +120,8 @@ def sources():
 	out.append(Source('kubejs', folder=ROOT / 'kubejs'))
 	for j in sorted(P.MODS.glob('*.jar')):
 		out += _jar_and_nested(j)
-	for j in sorted(ROOT.glob('*_upstream/*.jar')):
+	# upstream/oceanic_delight: Creative Delight reads its art from there; the other jars in upstream/ hold blocks of newer versions
+	for j in sorted(ROOT.glob('*_upstream/*.jar')) + sorted((ROOT / 'upstream').glob('oceanic_delight-*.jar')):
 		out += _jar_and_nested(j)
 	v = P.vanilla_jar()
 	if v:

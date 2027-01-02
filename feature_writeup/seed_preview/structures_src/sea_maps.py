@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: GPL-3.0-only
-# maps of the sea of one seed on the chart of its floor: meteorites, ruins, small finds, sea floor, close-ups (STP-174, STP-207). Rules: ocean_sites.py, ships: ocean_ships.py
+# maps of the sea of one seed on the chart of its floor: ocean biomes with temperature bands, meteorites, ruins, small finds, sea floor, close-ups (STP-174, STP-207). Rules: ocean_sites.py, ships: ocean_ships.py
 # sea_maps.py [seed] [maps]: places ships first, since graveyards keep towns away and ship groups keep magma boulders away
 import sys,os; sys.path[:0]=[os.path.dirname(os.path.abspath(__file__)),'tools']
 import numpy as np, ocean_depth as D, ocean_sites as O
@@ -8,13 +8,13 @@ from PIL import Image,ImageDraw,ImageFont
 ndi=D.ndi; F,HX,HZ=20,8000,20000; OUT='feature_writeup/seed_preview/'; INK=(24,24,28); fo=lambda n,b=False:ImageFont.truetype('/usr/share/fonts/truetype/dejavu/DejaVuSans%s.ttf'%('-Bold' if b else ''),n)
 CORPSE=dict(n=500,deep=2/3,gap=150)                                                       # ancient corpses on the sea floor per world, 100 blocks and more from a shore (STP-189, STP-209)
 GEODE=dict(monument=(4,8),fortress=(1,3),way=(35,120),open=1.)                            # prismarine geodes around each, blocks from its middle, and per km2 of other deep sea (STP-188)
-BOULDER=dict(clump=(3,7),way=45,volcano=12,island=(1,3),deep=60,ships=100)                # boulders in a clump and its radius; clumps in the sea 500 blocks around a volcano, under each sky island, in deep sea; blocks from ship groups, villages on the coast and straits (STP-208)
-KELP=dict(cold=.30,warm=.20,deep=.5,patch=70,kind=350,reef=60)                           # share of the shallow sea with kelp from frozen to temperate, and in warm and hot sea; the deep sea has so much of that; width of a forest and of the stretches of one kind in blocks; blocks from reefs (STP-217)
-GROWS=dict(frozen_ocean=('polar',),cold_ocean=('polar','kelp'),ocean=('kelp','ochre'),lukewarm_ocean=('kelp','ochre','tongue'),warm_ocean=('tongue',))      # STP-217; lukewarm is the warm sea, warm the hot one
-THORN=dict(coast=300,grave=60,monument=150,sky=40,border=300)                             # thorny kelp alone grows so many blocks around: coasts of volcanoes, scarlet mountains, emerald peaks and mangrove swamps, every wreck of a graveyard, monuments and fortresses, under sky islands, along the world border; as thick there in the deep as in the shallows (STP-218, distances agent defaults)
+BOULDER=dict(clump=(3,7),way=45,volcano=12,island=(1,3),deep=60,ships=100,rim=(20,34),fall=(3,6),near=(14,60))                # boulders in a clump and its radius; clumps in the sea 500 blocks around a volcano, under each sky island, in deep sea; blocks from ship groups, villages on the coast and straits (STP-208); half buried all around the edge of an impact crater, one after so many blocks; around each other meteorite, and how far from it or from the edge of its small crater (STP-226)
+KELP=dict(frozen=.30,cold=.30,mild=.30,warm=.20,hot=.20,deep=.5,patch=70,kind=350,reef=60)      # share of the shallow sea with kelp by class of the sea (ocean_sites.CLASSES); the deep sea has so much of that; width of a forest and of the stretches of one kind in blocks; blocks from reefs (STP-217, STP-224)
+GROWS=dict(frozen=('polar',),cold=('polar','kelp'),mild=('kelp','ochre'),warm=('kelp','ochre','tongue'),hot=('tongue',))      # STP-217, STP-224
+THORN=dict(coast=(30,120),grave=60,monument=150,sky=40,border=(70,250))                   # thorny kelp alone grows so many blocks around: coasts of volcanoes, scarlet mountains, emerald peaks and mangrove swamps, every wreck of a graveyard, monuments and fortresses, under sky islands, along the world border; two numbers: the width wavers between them; as thick there in the deep as in the shallows (STP-218, STP-223)
 SPINY=('volcanic_peaks','volcanic_crater','scarlet_mountains','emerald_peaks','mangrove_swamp')
 KINDS=dict(kelp=(70,170,40),ochre=(226,196,60),polar=(60,214,150),thorny=(170,118,88),tongue=(236,84,104))
-COL=dict(monument=(70,200,170),fortress=(160,110,230),town=(255,214,40),lone=(255,150,40),small=(150,150,156),around=(226,226,230),group=(96,62,40),vmagma=(228,40,24),vrest=(250,170,150),open=(255,255,255),buried=(150,92,46),crater=(255,196,0),hit=(230,36,36),fossil=(244,240,214),vfossil=(244,240,214),cabin=(122,78,44),corpse=(40,160,70),treasure=(255,196,0),geode=(60,220,214),boulder=(28,20,22),ravine=(244,96,12),reef=(255,92,190),volcano=(214,92,84),sky=(206,170,255))
+COL=dict(monument=(70,200,170),fortress=(160,110,230),town=(255,214,40),lone=(255,150,40),small=(150,150,156),around=(226,226,230),group=(96,62,40),vmagma=(228,40,24),vrest=(250,170,150),open=(255,255,255),buried=(150,92,46),crater=(255,196,0),hit=(230,36,36),fossil=(244,240,214),vfossil=(244,240,214),cabin=(122,78,44),corpse=(40,160,70),treasure=(255,196,0),geode=(60,220,214),boulder=(28,20,22),glow=(244,96,12),reef=(255,92,190),volcano=(214,92,84),sky=(206,170,255))
 def features(no,S,x,ships,graves):                                                    # everything that only the maps need
 	s,deep,d=S['sea'],S['deep'],S['shore']; W=S['W']; r=np.random.default_rng([no,101]); out={}; cell=x['cell']; ok=s&(d>=100)&(S['rim']>=60)
 	def away(p,l): m=np.ones(s.shape,bool); m[cell(p)]=False; return ndi.distance_transform_edt(m)*F>=l
@@ -35,11 +35,26 @@ def features(no,S,x,ships,graves):                                              
 			p=c+r.normal(0,BOULDER['way']/2,2)
 			if all(np.hypot(*(p-q))>=15 for q in g): g.append(p)
 		B+=g
-	out.update(clumps=len(C),boulder=np.array(B),bare=bare); base=np.char.replace(x['base'].astype(str),'deep_',''); soft=lambda b:(lambda u:u/u.std())(ndi.gaussian_filter(r.normal(size=s.shape),b/F/2)); u,v=soft(KELP['patch']),soft(KELP['kind']); hot=np.isin(base,('warm_ocean','lukewarm_ocean')); m=s&(d>=30)&(ndi.distance_transform_edt(~x['reef'])*F>=KELP['reef'])&away(x['met']['small'],O.FALL['crater'][1]/2)
-	shoreland=~s&(ndi.distance_transform_edt(~s)*F<=60)&np.isin(nm[z['biome']],SPINY); thorn=(ndi.distance_transform_edt(~shoreland)*F<=THORN['coast'])|~away(graves,THORN['grave'])|~away(x['sites'],THORN['monument'])|(ndi.distance_transform_edt(~sky)*F<=THORN['sky'])|(S['rim']<=THORN['border']); out['thorn']=thorn&s
-	share=np.where(hot,KELP['warm'],KELP['cold'])*np.where(deep&~thorn,KELP['deep'],1.); rank=np.zeros(s.shape); rank[s]=np.argsort(np.argsort(-u[s]))/s.sum(); m&=rank<share; k=np.zeros(s.shape,np.uint8); names=list(KINDS); vr=np.zeros(s.shape); vr[s]=np.argsort(np.argsort(v[s]))/s.sum()
+	rocks=[]
+	for c in S['craters']:                                                                # around the whole edge of each impact crater, in order of the angle
+		m=S['blob']==S['blob'][c['cell']]; e=np.argwhere(m&~ndi.binary_erosion(m)); left=np.ones(len(e),bool); p=e[:,::-1]*F+10.-np.array((HX,HZ))+r.uniform(-9,9,(len(e),2))
+		for i in r.permutation(len(e)):
+			if left[i]: rocks.append(p[i]); left&=np.hypot(*(p-p[i]).T)>=r.uniform(*BOULDER['rim'])
+	M=x['met']; wide={tuple(q):w for q,w in zip(M['small'],M['wide'])}
+	for q in np.concatenate([M['open'],M['buried']]):
+		g=[]; o=wide.get(tuple(q),0)/2
+		for _ in range(200):
+			if len(g)>=r.integers(BOULDER['fall'][0],BOULDER['fall'][1]+1): break
+			a,l=r.uniform(0,6.283),o+r.uniform(*BOULDER['near']); v=q+l*np.array((np.cos(a),np.sin(a)))
+			if all(np.hypot(*(v-w))>=14 for w in g): g.append(v)
+		rocks+=g
+	rocks=np.array(rocks); i=cell(rocks); rocks=rocks[s[i]&(S['rav'][i]>=15)]; out['rock']=rocks
+	out.update(clumps=len(C),boulder=np.array(B),bare=bare); soft=lambda b:(lambda u:u/u.std())(ndi.gaussian_filter(r.normal(size=s.shape),b/F/2)); u,v=soft(KELP['patch']),soft(KELP['kind']); m=s&(d>=30)&(ndi.distance_transform_edt(~x['reef'])*F>=KELP['reef'])&away(x['met']['small'],O.FALL['crater'][1]/2)
+	near_noise=soft(90); waver=lambda q:np.interp(near_noise,(-1.5,1.5),q)
+	shoreland=~s&(ndi.distance_transform_edt(~s)*F<=60)&np.isin(nm[z['biome']],SPINY); thorn=(ndi.distance_transform_edt(~shoreland)*F<=waver(THORN['coast']))|~away(graves,THORN['grave'])|~away(x['sites'],THORN['monument'])|(ndi.distance_transform_edt(~sky)*F<=THORN['sky'])|(S['rim']<=waver(THORN['border'])); out['thorn']=thorn&s
+	share=np.array([KELP[k] for k in O.CLASSES])[S['temp']]*np.where(deep&~thorn,KELP['deep'],1.); rank=np.zeros(s.shape); rank[s]=np.argsort(np.argsort(-u[s]))/s.sum(); m&=rank<share; k=np.zeros(s.shape,np.uint8); names=list(KINDS); vr=np.zeros(s.shape); vr[s]=np.argsort(np.argsort(v[s]))/s.sum()
 	for b,g in GROWS.items():
-		for i,a in enumerate(g): k[m&(base==b)&(vr>=i/len(g))&(vr<=(i+1)/len(g))]=names.index(a)+1
+		for i,a in enumerate(g): k[m&(S['temp']==O.CLASSES.index(b))&(vr>=i/len(g))&(vr<=(i+1)/len(g))]=names.index(a)+1
 	k[m&thorn]=names.index('thorny')+1
 	out['kelp']=k; out['treasure']=O.treasure(no,S)[0]; return out
 # ── chart
@@ -59,8 +74,6 @@ class Chart:
 	def start(c): c.im=Image.fromarray(c.a.clip(0,255).astype(np.uint8)); c.d=ImageDraw.Draw(c.im); return c
 	def pt(c,p): return (p[0]-c.b[0])/c.P,(p[1]-c.b[1])/c.P
 	def inside(c,p,m=200): return c.b[0]-m<p[0]<c.b[0]+c.b[2]+m and c.b[1]-m<p[1]<c.b[1]+c.b[3]+m
-	def lines(c,col=COL['ravine'],width=14):
-		for v in c.S['lines']: c.inside(v[0]) and c.d.line([c.pt(p) for p in v],fill=col,width=max(1,round(width/c.P)))
 	def box(c,p,r,col,w=1,ink=INK): u,v=c.pt(p); c.d.rectangle((u-r,v-r,u+r,v+r),fill=col,outline=ink,width=w)
 	def put(c,ps,k,r,w=1,ink=INK): [c.box(p,r,COL[k],w,ink) for p in ps if c.inside(p)]
 	def ring(c): u,v=c.pt((0,0)); r=1000/c.P; c.d.ellipse((u-r,v-r,u+r,v+r),outline=INK,width=3); c.d.line((u-9,v,u+9,v),fill=INK,width=3); c.d.line((u,v-9,u,v+9),fill=INK,width=3)
@@ -77,13 +90,12 @@ def legend(d,items,x,y,right,size):
 		if k=='crater': d.rectangle(b,fill=(30,48,92),outline=COL[k],width=4); m=((b[0]+b[2])/2,(b[1]+b[3])/2); d.rectangle((m[0]-4,m[1]-4,m[0]+4,m[1]+4),fill=COL[k],outline=INK)
 		elif k=='smallcrater': d.ellipse((x+2,y+1,x+q*1.25,y+q*1.15),fill=(24,44,92),outline=COL['crater'],width=3)
 		elif k=='hit': d.rectangle(b,outline=COL[k],width=5); d.rectangle((x+q*.42,y+q*.35,x+q*.93,y+q*.83),fill=COL['monument'],outline=INK)
-		elif k=='ravine': d.line((x,y+q*1.05,x+q*.5,y+q*.5,x+q*1.35,y+q*.2),fill=COL[k],width=4)
 		elif k=='depth':
 			d.text((x,y),s,font=f,fill=INK); u=x+f.getlength(s)+10
 			for i,c in enumerate(SEA): d.rectangle((u,y,u+q*1.7,y+q*1.1),fill=tuple(int(v) for v in c),outline=INK); u+=q*1.7+(10 if i==2 else 0)
 			d.text((u+8,y),'deep',font=f,fill=INK); x+=l; continue
 		elif isinstance(k,tuple): d.rectangle(b,fill=k[0],outline=k[1],width=3)
-		elif k: d.rectangle((x+q*.2,y+q*.15,x+q*1.1,y+q*1.02),fill=COL[k],outline=COL['ravine'] if k=='boulder' else INK,width=3 if k=='boulder' else 2)
+		elif k: d.rectangle((x+q*.2,y+q*.15,x+q*1.1,y+q*1.02),fill=COL[k],outline=COL['glow'] if k=='boulder' else INK,width=3 if k=='boulder' else 2)
 		d.text((x+(q*1.65 if k else 0),y),s,font=f,fill=INK); x+=l
 	return y+round(q*1.5)
 def sheet(c,title,items,name):
@@ -95,30 +107,47 @@ def main(no,which,r=None):
 	S=O.sea(no); o,x=O.place(no,S,r['grave_at']); x['towns']=np.concatenate([o['town'],o['lone town']]); M=x['met']; ships=np.array([a[1:] for g in r['I'] if g[2] or 'village' in g[0] for a in g[1]]+[q[1:3] for q in r['shut']]+[q[1:3] for q in r['straits']],float); e=features(no,S,x,ships,r['grave_at']); w=dict(height=r['z']['height']); n={k:len(v) for k,v in o.items()}; f=x['fort']; deep=S['deep']; km=4e-4; names=list(KINDS)
 	at=lambda m,p:float(m[x['cell'](p)].mean()); print('corpses deep %.2f'%at(deep,e['corpse']),'geodes',len(e['geode']),'clumps',e['clumps'],'boulders',len(e['boulder']),'sky islands without',e['bare'],'treasure',len(e['treasure']),'kelp km2',{k:round(float((e['kelp']==i+1).sum()*km)) for i,k in enumerate(names)},'of',round(float(S['sea'].sum()*km))); print(n)
 	T=cKDTree(e['treasure']); q=np.argwhere(S['sea'])[::50][:,::-1]*F+10.-np.array((HX,HZ)); l=T.query(q)[0]; print('treasure within 800, 2500 blocks of a place at sea: %.0f %%, %.0f %%; of a small ruin %.0f %%'%(100*(l<=800).mean(),100*(l<=2500).mean(),100*(T.query(o['small'])[0]<=2500).mean()))
-	side=[('depth','Sea floor: shallow'),((COL['volcano'],INK),'Volcano'),('','Circle: 1,000 blocks around spawn')]; fl=('ravine',f"Ravine with magma ({len(S['lines']):,})")
+	side=[('depth','Sea floor: shallow'),((COL['volcano'],INK),'Volcano'),('','Circle: 1,000 blocks around spawn')]
 	def sites(c,r_): c.put(x['sites'][~f],'monument',r_,2); c.put(x['sites'][f],'fortress',r_,2)
 	def craters(c,label=True):
 		for k in S['craters']:
 			if not c.inside(k['at']): continue
 			c.box(k['at'],8,COL['crater'],2); u=c.pt(k['at'])[0]; t=f"{k['long']:,} x {k['wide']:,}"; g=fo(26,True); label and c.d.text((u-g.getlength(t)/2,c.pt((0,k['low']))[1]+6),t,font=g,fill=(255,255,255),stroke_width=3,stroke_fill=INK)
+	def climate():
+		N=['frozen_ocean','deep_frozen_ocean','cold_ocean','deep_cold_ocean','ocean','deep_ocean','lukewarm_ocean','deep_lukewarm_ocean','warm_ocean']; C=np.array([(214,226,250),(150,166,222),(122,164,214),(54,92,158),(96,178,226),(26,92,180),(104,222,214),(20,140,150),(250,214,110)],np.float32); z=np.load(D.path(no)); s=S['sea']; zone=z['zone']; b=np.char.replace(S['base'].astype(str),'deep_',''); k=np.zeros(s.shape,int)
+		for i,a in enumerate(N[::2]): k[b==a]=2*i
+		k=np.where(deep,np.minimum(k+1,7),k); part=np.bincount(k[s],minlength=9)/s.sum()*100; c=Chart(no,S,e,w); q=c.up(k,0); Z=c.up(zone,0); B=('Frozen','Cold','Temperate','Warm','Hot'); BC=[(120,96,214),(40,110,200),(44,150,70),(236,140,30),(214,40,40)]; h=c.up(w['height']); sh=np.clip((np.roll(h,2,0)-np.roll(h,-2,0)+np.roll(h,2,1)-np.roll(h,-2,1))*-1.1,-20,20); land=np.repeat((200+sh)[...,None],3,2); land=land*.72+np.array(BC,np.float32)[Z]*.28; c.a=np.where(c.wet[...,None],C[q],land)
+		for i in range(5): m=Z==i; c.rim(m,BC[i],5)
+		c.start(); g=fo(40,True)
+		for i,t in enumerate(B):
+			L,n_=ndi.label(Z==i); A=np.bincount(L.ravel())[1:]
+			for j in range(n_):
+				if A[j]<.012*Z.size: continue
+				d=ndi.distance_transform_edt(np.pad(L[::4,::4]==j+1,1))[1:-1,1:-1]; v,u=np.unravel_index(d.argmax(),d.shape); c.d.text((min(max(u*4-g.getlength(t)/2,8),c.im.width-g.getlength(t)-8),v*4-22),t,font=g,fill=(255,255,255),stroke_width=5,stroke_fill=BC[i])
+		c.ring(); sheet(c,f'Seed {no}: ocean biomes and temperature bands',[*[((tuple(int(v) for v in C[i]),INK),f"{a.replace('_',' ').capitalize()} {part[i]:.0f} %") for i,a in enumerate(N) if part[i]>=.05],*[(((255,255,255),BC[i]),f'{t} band') for i,t in enumerate(B)],('','Land: gray, tinted by its band')],f'sea_{no}_climate.png')
+	if 'climate' in which: climate()
+	def rocks(c):
+		for p in e['rock']:
+			if c.inside(p): u,v=c.pt(p); q=4 if c.P<4 else 2.2; c.d.pieslice((u-q,v-q,u+q,v+q),180,360,fill=COL['boulder'],outline=COL['glow']) if c.P<4 else c.d.ellipse((u-q,v-q,u+q,v+q),fill=COL['glow'],outline=COL['boulder'])
 	if 'meteorites' in which:
 		c=Chart(no,S,e,w).start(); sites(c,6)
 		for p in M['struck']: u,v=c.pt(p); c.d.rectangle((u-17,v-17,u+17,v+17),outline=INK,width=8); c.d.rectangle((u-16,v-16,u+16,v+16),outline=COL['hit'],width=5); sites_=(np.abs(x['sites']-p).sum(1)).argmin(); c.box(p,8,COL['fortress' if f[sites_] else 'monument'],2)
-		c.falls(M); craters(c); c.ring(); sheet(c,f'Seed {no}: meteorites in the sea',[('open',f"On the sea floor ({len(M['open'])})"),('buried',f"Partly buried ({len(M['buried'])})"),('smallcrater',f"{len(M['small'])} of both in a small crater, drawn larger than it is"),('crater',f"Impact crater ({len(S['craters'])}), length x width in blocks"),('hit',f"Struck monument or fortress ({len(M['struck'])})"),('monument',f"Monument ({(~f).sum()})"),('fortress',f"Ocean fortress ({f.sum()})"),*side],f'meteorites_{no}.png')
+		rocks(c); c.falls(M); craters(c); c.ring(); sheet(c,f'Seed {no}: meteorites in the sea',[('open',f"On the sea floor ({len(M['open'])})"),('buried',f"Partly buried ({len(M['buried'])})"),('smallcrater',f"{len(M['small'])} of both in a small crater, drawn larger than it is"),('crater',f"Impact crater ({len(S['craters'])}), length x width in blocks"),('boulder',f"Magma rock, half buried ({len(e['rock'])})"),('hit',f"Struck monument or fortress ({len(M['struck'])})"),('monument',f"Monument ({(~f).sum()})"),('fortress',f"Ocean fortress ({f.sum()})"),*side],f'meteorites_{no}.png')
 	if 'ruins' in which:
-		c=Chart(no,S,e,w); c.start(); c.lines((206,140,104),8); c.put(o['small'],'small',4); c.put(o['around'],'around',3); c.put(o['beside group'],'small',3)
+		c=Chart(no,S,e,w); c.start(); c.put(o['small'],'small',4); c.put(o['around'],'around',3); c.put(o['beside group'],'small',3)
 		for p in o['ruin group']: u,v=c.pt(p); c.d.rectangle((u-11,v-11,u+11,v+11),outline=(255,255,255),width=2)
-		c.put(o['ruin group'],'group',5); c.put(o['volcano rest'],'vrest',5); c.put(o['volcano magma'],'vmagma',5); c.put(o['lone town'],'lone',6,2); c.put(o['town'],'town',7,2); sites(c,9); c.ring(); sheet(c,f'Seed {no}: sea ruins, towns, monuments, fortresses',[('monument',f"Monument ({n['monument']})"),('fortress',f"Ocean fortress ({n['fortress']})"),('town',f"Sunken town ({n['town']})"),('lone',f"Lone town buildings ({n['lone town']})"),('group',f"Ruin group ({n['ruin group']})"),('small',f"Small ruin ({n['small']:,})"),('around',f"Small ruin beside a town, monument or fortress ({n['around']})"),('vmagma',f"Warm ruin with magma at a volcano ({n['volcano magma']})"),('vrest',f"Other warm ruin at a volcano ({n['volcano rest']})"),((((206,140,104)),(206,140,104)),'Ravine'),*side],f'sea_{no}_ruins.png')
+		c.put(o['ruin group'],'group',5); c.put(o['volcano rest'],'vrest',5); c.put(o['volcano magma'],'vmagma',5); c.put(o['lone town'],'lone',6,2); c.put(o['town'],'town',7,2); sites(c,9); c.ring(); sheet(c,f'Seed {no}: sea ruins, towns, monuments, fortresses',[('monument',f"Monument ({n['monument']})"),('fortress',f"Ocean fortress ({n['fortress']})"),('town',f"Sunken town ({n['town']})"),('lone',f"Lone town buildings ({n['lone town']})"),('group',f"Ruin group ({n['ruin group']})"),('small',f"Small ruin ({n['small']:,})"),('around',f"Small ruin beside a town, monument or fortress ({n['around']})"),('vmagma',f"Warm ruin with magma at a volcano ({n['volcano magma']})"),('vrest',f"Other warm ruin at a volcano ({n['volcano rest']})"),*side],f'sea_{no}_ruins.png')
 	if 'finds' in which:
 		c=Chart(no,S,e,w).start(); c.put(o['cabin'],'cabin',4); c.put(np.concatenate([o['fossil'],o['volcano fossil']]),'fossil',4); c.put(e['geode'],'geode',4); c.put(e['corpse'],'corpse',5); c.put(e['treasure'],'treasure',8,3); c.ring(); sheet(c,f'Seed {no}: fossils, cabins, corpses, treasure, geodes',[('treasure',f"Buried treasure ({len(e['treasure'])})"),('corpse',f"Ancient corpse ({len(e['corpse'])})"),('fossil',f"Fossil ({n['fossil']+n['volcano fossil']})"),('cabin',f"Ocean cabin ({n['cabin']})"),('geode',f"Prismarine geode ({len(e['geode'])})"),*side],f'sea_{no}_finds.png')
 	def floor(c,k_=1.):
 		kk=c.up(e['kelp'],0)
 		for i,k in enumerate(names): c.tint((kk==i+1)&c.wet,KINDS[k],.62)
-		m=(c.up(x['reef'])>.5)&c.wet; c.tint(m,COL['reef'],.45); c.rim(m,COL['reef'],max(2,round(2*k_))); c.sky(); c.start(); c.lines()
-		if c.P<4: [c.d.ellipse((*[v-5/c.P for v in c.pt(p)],*[v+5/c.P for v in c.pt(p)]),fill=COL['boulder'],outline=COL['ravine'],width=2) for p in e['boulder'] if c.inside(p)]
-		else: c.put(e['boulder'],'boulder',3,1,COL['ravine'])
+		m=(c.up(x['reef'])>.5)&c.wet; c.tint(m,COL['reef'],.45); c.rim(m,COL['reef'],max(2,round(2*k_))); c.sky(); c.start()
+		if c.P<4: [c.d.ellipse((*[v-5/c.P for v in c.pt(p)],*[v+5/c.P for v in c.pt(p)]),fill=COL['boulder'],outline=COL['glow'],width=2) for p in e['boulder'] if c.inside(p)]
+		else: c.put(e['boulder'],'boulder',3,1,COL['glow'])
+		rocks(c)
 		c.falls(M,8 if c.P>4 else 10); craters(c,c.P>4)
-	key=[fl,('boulder',f"Magma boulder ({len(e['boulder'])} in {e['clumps']} clumps)"),((COL['reef'],COL['reef']),'Coral reef'),('crater','Impact crater'),('smallcrater','Small crater'),*[((KINDS[k],INK),t) for k,t in (('polar','Polar kelp'),('kelp','Kelp'),('ochre','Ochre kelp'),('thorny','Thorny kelp'),('tongue','Tongue kelp'))],((COL['sky'],(120,60,200)),'Under a sky island')]
+	key=[('boulder',f"Magma boulder ({len(e['boulder'])} in {e['clumps']} clumps, {len(e['rock'])} around craters and meteorites)"),((COL['reef'],COL['reef']),'Coral reef'),('crater','Impact crater'),('smallcrater','Small crater'),*[((KINDS[k],INK),t) for k,t in (('polar','Polar kelp'),('kelp','Kelp'),('ochre','Ochre kelp'),('thorny','Thorny kelp'),('tongue','Tongue kelp'))],((COL['sky'],(120,60,200)),'Under a sky island')]
 	if 'floor' in which: c=Chart(no,S,e,w); floor(c); c.ring(); sheet(c,f'Seed {no}: sea floor',key+side,f'sea_{no}_floor.png')
 	if 'close' in which:
 		W=1500; P=W/900; pick=[]; m=e['volcano'][0]; v=np.argwhere(m).mean(0); pick.append(('Volcano: ruins with magma, boulders',(v[1]*F-HX,v[0]*F-HZ)))
@@ -134,4 +163,4 @@ def main(no,which,r=None):
 			X,Y=G+j%3*(900+G),300+j//3*970; im.paste(c.im,(X,Y)); d.rectangle((X-1,Y-1,X+900,Y+900),outline=INK); d.text((X,Y-38),t,font=fo(28,True),fill=INK)
 		im.save(OUT+f'sea_{no}_close.png',optimize=True); print('close',im.size,'legend to',y)
 if __name__=='__main__':
-	a=sys.argv[1:]; main(int(a[0]) if a and a[0].isdigit() else 35,[v for v in a if not v.isdigit()] or ['meteorites','ruins','finds','floor','close'])
+	a=sys.argv[1:]; main(int(a[0]) if a and a[0].isdigit() else 35,[v for v in a if not v.isdigit()] or ['climate','meteorites','ruins','finds','floor','close'])

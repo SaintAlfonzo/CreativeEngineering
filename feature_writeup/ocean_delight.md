@@ -311,7 +311,8 @@ Tests: SQ-DNR-O-01 to -05 (scratch queue). Old-world check: a 1.1.03+ world with
 
 
 | DA-16 | JEI, all five kelps (vanilla, ochre, polar, thorny, tongue) | Look up the uses of Ochre Kelp; craft or cook two of them: Kelp Encrusted Cod, Cantaloupe Gummy, Nautilus Juice, Shark Tooth Arrow, Algal Blend, Stuffed Cod; put any kelp in the Biomancy Decomposer | Every recipe with kelp takes all five; storage blocks and kelpy stone still take their own kelp |
-| DA-17 | A water Botany Pot; a fishing net in a kelp forest | Plant ochre, polar, thorny and tongue kelp; search kelp about 40 times | Each grows its own kelp like vanilla's; the net finds all five kelps, as much kelp as before in total |
+| DA-17 | A water Botany Pot | Plant ochre, polar, thorny and tongue kelp | Each grows its own kelp like vanilla's |
+| DA-18 | A fishing net; kelp in a cold, a normal, a lukewarm and a warm ocean (place it where none grows) | Search each about 30 times | Cold: kelp and polar; normal: kelp and ochre; lukewarm: kelp, ochre, tongue; warm: only tongue; in a frozen ocean only polar, in a river only kelp |
 
 ## 7. Built 2026-11-02 (food and cooking batch, [plan_food_cooking_batch.md](old_plans_need_execute/plan_food_cooking_batch.md))
 
@@ -401,6 +402,8 @@ item lists (Create Crafts & Additions' plants, Quark's seed pouch, flower and pl
 `kubejs/server_scripts/other/kelp.js`. Botany Pots has a crop per kelp ([botany_pots.md](botany_pots.md)); the fishing net's kelp is any
 of the five, at the weight vanilla kelp had. Where the kelps grow: [plan_structure_placement.md](plan_structure_placement.md) 5.15, not in the game
 yet; until then the net is the only source of the other four. Tests DA-16, DA-17, offline `tools/test_nch_blueprint.sh`.
+Since 2027-01-02 the net gives only the kelps of the biome the searched plant stands in (STP-230; biome tags
+`fishing_net/*_kelp` in `fishing_net_tags.js`): test DA-18, offline `tools/test_net_kelp.py`.
 
 ## History
 

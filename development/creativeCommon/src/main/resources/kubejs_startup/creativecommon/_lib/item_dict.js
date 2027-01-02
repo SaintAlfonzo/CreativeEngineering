@@ -15424,6 +15424,10 @@ i.stuffed_pufferfish              = 'oceanic_delight:stuffed_pufferfish';
 i.oceanic_takoyaki                = 'oceanic_delight:takoyaki';
 i.wild_sea_grape                  = 'oceanic_delight:wild_sea_grape';
 i.t_fishing_net_coral              = '#creativedelight:fishing_net/coral';  // live corals and fans the net drops in warm oceans
+i.t_fishing_net_polar_kelp        = '#creativedelight:fishing_net/polar_kelp';  // one kelp each, for the net's loot table (empty without Upgrade Aquatic)
+i.t_fishing_net_ochre_kelp        = '#creativedelight:fishing_net/ochre_kelp';
+i.t_fishing_net_tongue_kelp       = '#creativedelight:fishing_net/tongue_kelp';
+i.t_fishing_net_thorny_kelp       = '#creativedelight:fishing_net/thorny_kelp';
 
 // ===== Abnormals Delight 6.0.3 salvaging and recipes (abnormals_delight.md 3.1-3.4) ===== Driftwood set and
 // Boatload boats for the cutting-board salvaging (farmersdelight/recipes.js), the pickerelweed tag
