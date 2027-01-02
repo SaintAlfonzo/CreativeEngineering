@@ -24,7 +24,7 @@ MATERIALS = {'calcite': 'calcite', 'dripstone': 'dripstone', 'tuff': r'(?<!s)tuf
 	'shale': 'shale', 'jasper': 'jasper', 'marble': 'marble', 'slate': r'(?<![a-z])slate', 'stone': r'(?<![a-z])stone(?![a-z])'}
 # not building blocks: ores, plants, machines, furniture and natural growths
 SKIP = re.compile(r'chest|_tank|headstone|chimney|_button|pressure_plate|cabinet|_ore$|_ore_|pointed|spike|stalac|geyser|crop|sapling|drill|cluster|_bud|ender(?!stone)|_rock$|pile|layer|infested'
-	r'|silverfish|grindstone|stonecutter|furnace|cauldron|_mine$|_table|chair|bench|sofa|_lamp_post|redstone|glowstone|lodestone')
+	r'|createdeco:andesite_(?:catwalk|sheet)|silverfish|grindstone|stonecutter|furnace|cauldron|_mine$|_table|chair|bench|sofa|_lamp_post|redstone|glowstone|lodestone')
 SMALL = 4  # a material with fewer sets than this goes on the shared sheet of small ones
 # not a duplicate of anything by its nature: machines, furniture pieces, SecurityCraft's reinforced copies, one block per flower
 APART = re.compile(r'millstone|crushing_wheel|_pilot$|stepping_stones|_trim$|^securitycraft:|copycat|framed_|oneway|compressed|_nub$|sturdy|^floralench:')
@@ -73,6 +73,21 @@ END_SET = (('Bricks', ('minecraft:end_stone_bricks', *DONORS[1:])),
 	('Smooth', (SMOOTH, SMOOTH + '_slab', SMOOTH + '_stairs', SMOOTH + '_wall', *planned(SMOOTH, (4,)))))
 
 
+def chosen(mat, families):
+	"""The sets chosen so far (owner, 2027-01-02) for a stone Create cuts: natural, vanilla polished, Create's cut (to be
+	called Smooth) and small bricks: [(column, family)]."""
+	out = []
+	for stone in (mat, 'scorchia') if mat == 'scoria' else (mat,):
+		if 'create:cut_' + stone not in families:
+			continue
+		natural = next((f for f in (f'minecraft:{stone}', f'create:{stone}') if f in families), None)
+		for name, fam in (('Natural', natural), ('Polished', 'minecraft:polished_' + stone), ('Smooth', 'create:cut_' + stone),
+				('Small bricks', f'create:small_{stone}_brick')):
+			if fam in families:
+				out.append((name if stone == mat else f'{stone.title()} {name.lower()}', fam))
+	return out
+
+
 class Reskin(S.Look):
 	"""Draws a block with every face in one texture."""
 
@@ -82,6 +97,31 @@ class Reskin(S.Look):
 
 	def quads(self, st):
 		return [(q[0], self.texture, *q[2:]) for q in super().quads(st)]
+
+
+# planned walls that use the outlined-post templates (tools/gen_outlined_wall_models.py): full block -> template suffix
+OUTLINED = {'minecraft:polished_andesite': '', 'architects_palette:heavy_end_stone_bricks': '_dark',
+	'architects_palette:heavy_cracked_end_stone_bricks': '_dark'}
+
+
+class Outlined(S.Look):
+	"""Draws a wall state with an outlined-post template in one texture."""
+
+	def __init__(self, texture, suffix):
+		super().__init__(PX, 'plains', 0)
+		self.texture, self.suffix = texture, suffix
+
+	def quads(self, st):
+		props, out = dict(st[1]), []
+		# in the 2 by 2 run the lower blocks' arms are tall (a wall above), the upper ones' low
+		foot = 'bottom' if 'tall' in props.values() else 'top'
+		parts = [(f'post_{foot}', 0)] + [('side_tall' if props[d] == 'tall' else 'side', y)
+			for d, y in (('north', 0), ('east', 90), ('south', 180), ('west', 270)) if props.get(d) in ('low', 'tall')]
+		for part, y in parts:
+			_, els, _, _, _ = S.R.load_model(f'creativecommon:block/template_outlined_wall{self.suffix}_{part}')
+			for e in els:
+				out += self.element(e, {'wall': self.texture}, 0, y)
+		return out
 
 
 def wrap(text, font, width):
@@ -95,7 +135,7 @@ def wrap(text, font, width):
 	return lines + [cur.rstrip()]
 
 
-def sheet(bands, title, out):
+def sheet(bands, title, out, source=None):
 	"""bands: [(heading, [row names], [(column name, {row: (picture, name, id)})])], one shape to a row and one source
 	set to a column; a band wider than WIDE columns goes on below itself."""
 	f, b, g = S.font(TEXT), S.font(22), S.font(30)
@@ -111,11 +151,14 @@ def sheet(bands, title, out):
 			th = {r: max(len(text(got[r])) for _, got in part if r in got) * lh for r in used}
 			blocks.append((heading if n == 0 else None, names, part, ph, th))
 	ncol = max(len(p) for _, _, p, _, _ in blocks)
-	height = 60 + sum((44 if h else 0) + 40 + sum(ph[r] + th[r] + 22 for r in ph) for h, _, _, ph, th in blocks)
+	top = max(60, source.height + 16) if source else 60
+	height = top + sum((44 if h else 0) + 40 + sum(ph[r] + th[r] + 22 for r in ph) for h, _, _, ph, th in blocks)
 	im = S.Image.new('RGB', (max(lw + cw * ncol, int(g.getlength(title)) + 40), height), S.BACK)
 	d = S.ImageDraw.Draw(im)
-	d.text((16, 12), title, fill=(20, 20, 20), font=g)
-	y = 60
+	if source:  # the natural block the sheet's sets are made of
+		im.paste(source, (12, 8), source)
+	d.text((source.width + 28, top // 2 - 18) if source else (16, 12), title, fill=(20, 20, 20), font=g)
+	y = top
 	for heading, names, part, ph, th in blocks:
 		if heading:
 			d.rectangle([0, y, im.width, y + 38], fill=(214, 218, 224))
@@ -167,14 +210,18 @@ def material(item):
 
 	def cell(b):
 		i = b['id']
-		return (picture(i, look), b['name'], i)
+		return (picture(i, look), smooth(b['name']) if i.startswith('create:cut_') else b['name'], i)
+
+	def smooth(name):
+		return re.sub(r'^Cut (?!.*Bricks?\b)', 'Smooth ', name)
 
 	def picture(i, view):
 		return S.draw(B.wall(i) if i.endswith(B.JOINED) else {(0, 0, 0): B.state(i)}, view)
 
 	def new(shape, full):
-		skin = Reskin(look.quads(B.state(full))[0][1])
-		name = f'{by[full]["name"].removesuffix("s")} {SHAPES[shape].split(" /")[0].title()}'
+		texture = look.quads(B.state(full))[0][1]
+		skin = Outlined(texture, OUTLINED[full]) if shape == 3 and full in OUTLINED else Reskin(texture)
+		name = f'{smooth(by[full]["name"]).removesuffix("s")} {SHAPES[shape].split(" /")[0].title()}'
 		return picture(DONORS[shape], skin), name, 'new, not built yet'
 
 	names = {}
@@ -201,22 +248,36 @@ def material(item):
 	if not kept:
 		return row, table, []
 	bands, done = [], set()
+	by = {b['id']: b for b in kept}
+	picks = chosen(mat, families)
+	if picks:
+		cols = []
+		for name, fam in picks:
+			got_ = {k: cell(b) for k, b in families[fam].items()}
+			if name.split()[-1].lower() != 'natural':  # every chosen set gets every shape
+				got_.update({k: new(k, families[fam][0]['id']) for k in range(1, len(SHAPES)) if k not in got_})
+			cols.append((name, got_))
+			done |= {b['id'] for b in families[fam].values()}
+		bands.append(('Chosen sets', SHAPES, cols))
 	if mat == 'end_stone':
-		by = {b['id']: b for b in kept}
 		cols = [(n, {r: new(*i) if isinstance(i, tuple) else cell(by[i]) for r, i in enumerate(ids)}) for n, ids in END_SET]
 		done = {i for _, ids in END_SET for i in ids}
 		bands.append(('The chosen end stone sets', SHAPES, cols))
+		done |= {'minecraft:end_stone', AP + 'cracked_end_stone_bricks', 'supplementaries:end_stone_lamp'}  # source; cut; not shown
 	rest = {f: {k: b for k, b in c.items() if b['id'] not in done} for f, c in families.items()}
 	order = lambda f: (f.split(':')[1].replace('polished_', '').replace('cut_', ''), not f.startswith('minecraft:'), f)
 	cols = [(f, {r: cell(b) for r, b in rest[f].items()}) for f in sorted(sets, key=lambda f: (kind(f), order(f))) if len(rest[f]) > 1]
 	if cols:
-		bands.append(('Sets: ' + ', '.join(dict.fromkeys(KINDS[kind(f)].lower() for f, _ in cols)) + ' (left to right)', SHAPES, cols))
+		bands.append((('Sets not chosen yet: ' if picks else 'Sets: ') + ', '.join(dict.fromkeys(KINDS[kind(f)].lower() for f, _ in cols)) + ' (left to right)', SHAPES, cols))
 	lone = [cell(b) for c in rest.values() if len(c) == 1 for b in c.values()]
 	if lone:
 		bands.append(lone_band('Single blocks', lone))
 	if len(sets) < SMALL and mat != 'end_stone':
 		return row, table, bands
-	sheet(bands, f'{mat}: {len(kept)} blocks from {row["mods"]} mods', OUT / f'{mat}.png')
+	if mat == 'end_stone':
+		sheet(bands, 'end_stone: the chosen sets', OUT / f'{mat}.png', picture('minecraft:end_stone', look))
+	else:
+		sheet(bands, f'{mat}: {len(kept)} blocks from {row["mods"]} mods', OUT / f'{mat}.png')
 	return row, table, []
 
 
