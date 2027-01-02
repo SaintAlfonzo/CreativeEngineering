@@ -128,6 +128,54 @@ Row: `biomes #35`. Open decisions: [plan_rivers_decisions.md](plan_rivers_decisi
 | RIV-117 | "river and stream beds and banks need better block palettes" | Section 9.1, draft | 2027-01-01 | chat 2027-01-01 |
 | RIV-118 | "rivers and lakes should blend with the terrain around them more, rounding out the river banks and smoothing out the greater area around the lakes" | Section 9.2, draft | 2027-01-01 | chat 2027-01-01 |
 | RIV-119 | "a stone pattern not blended with the hill is south of that lake"; "dont build anything yet" | Section 9.3; analysis only until RIV-D12 to RIV-D15 are answered | 2027-01-01 | chat 2027-01-01 |
+| RIV-120 | "rivers/streams should be placed before placed features so they dont get cut off" | Water and ground are finished before any plant, rock or tree; section 11, step 4 | 2027-01-01 | notes 2027-01-01 |
+| RIV-121 | "rivers and streams need thickness variation, both a global range for an entire length and local variation in coastline shape on both sided" | Section 10 (size) and 9.2 (each side has its own noise) | 2027-01-01 | notes 2027-01-01 |
+| RIV-122 | "need to blend rivers/streams with sides so overall land looks blended and bank sides can be jumped onto (no sunked water, check screenshots)" | The first block beside the water is at most one block over it, along the whole river | 2027-01-01 | notes 2027-01-01 |
+| RIV-123 | "certain placed features should avoid placing over water, like bolders" | Section 11, step 4 | 2027-01-01 | notes 2027-01-01 |
+| RIV-124 | "naturally generated trees should avoid growing short over rivers, growing close to banks is ok if trunk is tall before leaves start, mangrove rivers are an exception" | No leaves low over the water, except in mangrove rivers | 2027-01-01 | notes 2027-01-01 |
+| RIV-125 | "in river/stream debris is placed as its own feature step, with appropriate size and depth boulders/fallen logs/small ruins/ancient remains (corpse)" | A step of its own after the other features. The remains are the pack's ancient corpses. Near tunnel forks: boulders and more ship debris, which may stick out of the water | 2027-01-01 | notes 2027-01-01 |
+| RIV-126 | "dotted island channels are seen along some coasts, long island arm chains that petter out in long lines need removal" | Islets under 1,000 blocks close to a coast are sunk; also his note on "tiny islands and underwater peaks along many shores in lines" | 2027-01-01 | notes 2027-01-01 |
+| RIV-127 | "stony shores are cliff overhangs, great candidates for overhang waterfalls into the sea" | In the next test (dialog); moves that part of `biomes #40` forward | 2027-01-01 | notes 2027-01-01, AskUserQuestion 2027-01-01 |
+| RIV-128 | "flowing rivers should be wider and deeper, cut slope down at river/lake connections to ease into riverbed/sides" | Sizes: RIV-163. Mouths widen and slope down | 2027-01-01 | notes 2027-01-01 |
+| RIV-129 | "render downward/flowing water as white on xaeros map, still doesnt count" | With our own water blocks, not in the next test (RIV-161) | 2027-01-01 | notes 2027-01-01 |
+| RIV-130 | "rebuild boat/stream interaction on new water blocks, like other stream mod" | With our own water blocks, not in the next test (RIV-161) | 2027-01-01 | notes 2027-01-01 |
+| RIV-131 | "placed lake cuts into cave w/o proper walls or floor thick stone shell placed around the water" | A thick shell that runs into the rock around it, for lakes and for tunnels; no upper shell where a tunnel enters an open cave; holes in wall and roof stay allowed | 2027-01-01 | notes 2027-01-01 |
+| RIV-132 | "remove vanilla random water patches, identify biomes where these are intentional or should otherwise stay" | Kept in biomes built around them: swamps, oases, hot springs, calderas, ice marsh, cave biomes (agent default, unconfirmed) | 2027-01-01 | notes 2027-01-01 |
+| RIV-133 | "rivers fork too cleanly, overall shape and coastal shape of forks needs to be more random" | Section 11, step 2 | 2027-01-01 | notes 2027-01-01 |
+| RIV-134 | "river tunnels are too clean ... smaller mouth that increases in height when entered ... wavy + random bulge variations, random width and depth variation, increase minimum tunnel thickness between top and surface above" | Sizes: RIV-162 | 2027-01-01 | notes 2027-01-01 |
+| RIV-135 | "some (33% of coverage, in patches near underground river intersections and enterances with a lower chance in between) under ground rivers should be covered in moss on the roofs, with vines and glowberries" | Lush stretches: moss, vines, glow berries, grass, dripleaf and azalea on moss patches along the sides and on uneven walls, more mossy stone of Immersive Weathering in bed, banks, walls and roof. Other stretches: patches of glow lichen | 2027-01-01 | notes 2027-01-01 |
+| RIV-136 | "river connection lines at near perpendicular angles (like a T) can fail to stop before bulging out the other side" | Joins end at the middle line of the other river, at a shallow angle, and nothing is drawn past it | 2027-01-01 | notes 2027-01-01 |
+| RIV-137 | "river connection lines have failed to connect" | Every end is checked against the real ground: water, sea or pond, otherwise the river is dropped or led on | 2027-01-01 | notes 2027-01-01 |
+| RIV-138 | "continent rivers still draw along coasts instead of canceling and connecting once getting an ocean at a coast" | RIV-67 did not catch it: 580 blocks of one river run within 200 blocks of the sea | 2027-01-01 | notes 2027-01-01 |
+| RIV-139 | "continent rivers leave terrain way too stair-step ... shrink 'valley' width ... different carve patterns for different biomes" | Widths: RIV-160 | 2027-01-01 | notes 2027-01-01 |
+| RIV-140 | "dont build upper under ground river shell if the space it enters is open cave" | With RIV-131 | 2027-01-01 | notes 2027-01-01 |
+| RIV-141 | "add boosts and additions to certain ores on the walls/roofs/bed of underground rivers in certain biomes" | 3 times the usual amount in the outer 3 blocks, in patches, also outside the usual heights of the ore (dialog). Iron: mountains. Emerald: taiga, cold highlands. Gold: desert, terracotta highlands. Redstone: savanna. Lapis: jungle | 2027-01-01 | notes 2027-01-01, AskUserQuestion 2027-01-01 |
+| RIV-142 | "some underground tunnels should look for nearby open open spaces and carve walls/ceiling out for them or draw cave paths to the open space from the walls" | Section 11, step 3 | 2027-01-01 | notes 2027-01-01 |
+| RIV-143 | "some rivers deeper than sea level, start at ocean floors at varing heights, surface rivers flow into these lower rivers, underground waterfalls that spill into caverns ... pin to cave update" | The whole item waits for the cave update (read so in the dialog, not picked for the next test) | 2027-01-01 | notes 2027-01-01 |
+| RIV-144 | "break sides of underground river basins if the water will spill into another basin, and sometimes break out if water will flow out into an open cavern" | Section 11, step 3 | 2027-01-01 | notes 2027-01-01 |
+| RIV-145 | "underground river not punching through cliff wall to ocean is observed" | Three tunnel ends stop 7 to 21 blocks short of open water | 2027-01-01 | notes 2027-01-01 |
+| RIV-146 | "elevated rivers can meet the ocean at cliffs through underground rivers (punching through high land behind a cliff) and end at a waterfall" | Section 11, step 3 | 2027-01-01 | notes 2027-01-01 |
+| RIV-147 | "try to prevent small patches spread along large vertical distances ... keep grass patches and other similar block variation patches on flatish ground" | Surface patches only where the ground is nearly flat; cliff faces keep the cliff's block | 2027-01-01 | notes 2027-01-01 |
+| RIV-148 | "cliff biomes should run further into the ocean, so blocks encountered at the water edge and a skirt several blocks out will be the cliff materials" | A skirt of 8 to 16 blocks (agent default, unconfirmed) | 2027-01-01 | notes 2027-01-01 |
+| RIV-149 | "some lavendar valley and blooming valley ... mountains are extremely chunky and block like" | Cause open: the height map has flat ground at y 70 there, the game builds up to y 130. First thing to find out | 2027-01-01 | notes 2027-01-01 |
+| RIV-150 | "jagged peaks get cut off at y319, can world height be increased?" | Top of the overworld at y 384 (dialog), new worlds only. To check: mods and settings that expect 320, Distant Horizons, our snow lines | 2027-01-01 | notes 2027-01-01, AskUserQuestion 2027-01-01 |
+| RIV-151 | "rocky mountains are flat? ... great place to put large lakes and frozen lakes, with rivers that flow from them ... boost frequency" | Real plateaus of the terrain formula; they stay as they are. About 2 of 3 that are wide enough get a large lake, frozen in cold biomes with melted ice at the river mouths (dialog). Adds lakes above the tree line to RIV-102 | 2027-01-01 | notes 2027-01-01, AskUserQuestion 2027-01-01 |
+| RIV-152 | "thin slice 'vertical pancake' islands are common, these should be wider or shorter" | The 6 larger ones are widened or lowered, the small ones sunk (RIV-126). They stand where Tectonic's rule for sea cliffs applies | 2027-01-01 | notes 2027-01-01 |
+| RIV-153 | "white cliff air pockets spawn at coast cliffs, arent filled with water below sea level and growing trees" | 169 dry holes below sea level, at the coast and along the sea level rivers: closed, or filled when they are open to the sea or a river | 2027-01-01 | notes 2027-01-01 |
+| RIV-154 | "next test will be 3 rolls of 5kx5k seed 35, the portion thats been reviewed consistantly, with rivers and lake frequency much higher for fault checking" | Dialog: "both, 5x5.9k, only generate 1 at first, prepare the instance to generate this while not in a generated world (to save resources)"; about 3 times the density, only for the test. Box x -5,900 to -900, z -700 to 5,200 | 2027-01-01 | notes 2027-01-01, AskUserQuestion 2027-01-01 |
+| RIV-155 | "deep and shallow beds, waterlines, shore, bank top should all have their own palettes per climate or biome, where biome overrides; use the frayed edges; implement the blocks following the water; implement the river bank shaping from other mods" | Section 9 as drafted, different sides in bends included (answers RIV-D14) | 2027-01-01 | notes 2027-01-01 |
+| RIV-156 | "make some lakes more bowl shaped on their bottom, and give lakes and ponds their own bed/bank/waterline blocks by climate/biome, with biome overriding" | Section 9.1 and 9.2 | 2027-01-01 | notes 2027-01-01 |
+| RIV-157 | "soften everywhere" | Answers RIV-D12 | 2027-01-01 | notes 2027-01-01 |
+| RIV-158 | "only reshape out to 40, but this should be smooth and random between the lake and existing terrain. keep lakes lifted and potentially larger when needed" | Answers RIV-D13 | 2027-01-01 | notes 2027-01-01 |
+| RIV-159 | Dialog: palettes from vanilla, Immersive Weathering and Twigs | Answers RIV-D15; both mods go into the preview instance | 2027-01-01 | AskUserQuestion 2027-01-01 |
+| RIV-160 | Dialog: "rec, but jungle tweak needs in game check and later tweaks for those climate tweaks" | Valley width on each side: plains 80 to 120, forest 40 to 60, hills 25 to 40, stone 10 to 20 and deep. Open up to ground at y 95, in stone y 130, in jungle y 170, above that a tunnel. Changes RIV-30, answers RIV-D6; jungle to be looked at in the game | 2027-01-01 | AskUserQuestion 2027-01-01 |
+| RIV-161 | Dialog, additions in the next test: only overhang waterfalls | Own water blocks with current, ponds and streams, and rivers below sea level wait | 2027-01-01 | AskUserQuestion 2027-01-01 |
+| RIV-162 | "medium, but small width and bulges, shinks of the same magnitude of bulges make the tunnel smaller in parts but never close it" | Mouth 7 to 10 wide, inside 10 to 24, bulges up to 32, pinches by as much; heights of the medium size: mouth 5 to 7, inside 8 to 22; depth 3 to 7; at least 8 blocks of rock over the roof | 2027-01-01 | AskUserQuestion 2027-01-01 |
+| RIV-163 | "variation between 6 to 20, 2 to 5 deep depending on width, flow rate is based on the average cross sectional area of the flow", lakes with a size by volume, sections, forks, current | The flow model, section 10 | 2027-01-01 | AskUserQuestion 2027-01-01 |
+| RIV-164 | Dialog: lake with inflow "own volume plus inflow" | Section 10. A lake that is too small for its outflow is enlarged; joining rivers add up | 2027-01-01 | AskUserQuestion 2027-01-01 |
+| RIV-165 | "drop the 'water speed' value", "rename current speed to water speed and current effect to current speed", continental and underground rivers, sinks, sea level links | Section 10 | 2027-01-01 | AskUserQuestion 2027-01-01 |
+| RIV-166 | "apply a 'shallowing' function to straights after a certain length", "straights that get shallow enough should end in a pond equivelent to their flow rate"; dialog: starts at 150, pond near 600 | Section 10. Read as: only rivers above sea level, because continental rivers keep their flow rate | 2027-01-01 | AskUserQuestion 2027-01-01 |
+| RIV-167 | Dialog: cross section by flow rate alone; only the continental river leaving a lake is at least as large as the one coming in; links run toward the nearest sink | Section 10 | 2027-01-01 | AskUserQuestion 2027-01-01 |
 
 ## 1. The evaluation area
 
@@ -424,7 +472,7 @@ The game builds the world of a map in a stripped instance. Nothing of it ships; 
 - **Ground 4.3 blocks lower than on the maps.** Measured in a save of the pack (6,046 points, the same from y 64 to 160) and in a preview world. All continent and river maps show the ground too high by that much. The world files add it, so
   that the game shows the map. The real generation raises the ground by the same 4.3 (RIV-115).
 
-## 9. Beds, banks and shores (RIV-117 to RIV-119, draft, nothing built)
+## 9. Beds, banks and shores (RIV-117 to RIV-119, RIV-155 to RIV-159, nothing built)
 
 Measured in the test world on seed 35 ([lake from above](seed_preview/preview_s35_lake111_shore.png), 5 pixels per block). How other mods do it: [river_mods.md](briefs/river_mods.md) 2b.
 
@@ -452,11 +500,49 @@ Measured in the test world on seed 35 ([lake from above](seed_preview/preview_s3
   to 6 blocks. Outside of a bend: steep, little strip. Inside: wide, flat bar.
 - **Lakes, place:** the ground at the shore may stand at most about 6 blocks over the water in the middle case. Otherwise the level goes up, or the lake goes elsewhere.
 - **Lakes, shore:** lowered land value on a grid of 10 instead of 50 blocks for small lakes, and the shoreline rounded.
-- **Lakes, land around:** the same profile as for rivers, wider. The land is drawn toward it, fully at the shore and fading out to nothing at the distance of RIV-D13. Hills stay, walls become slopes. Large natural cliffs may stay on one side.
+- **Lakes, land around:** the same profile as for rivers, wider. The land is drawn toward it, fully at the shore and fading out to nothing within 40 blocks, with a noise of its own (RIV-158). Hills stay, walls become slopes. Large natural cliffs may stay on one side.
 
 ### 9.3 Terralith's patches
 
-The bands and the stone stripes are not ours and show far from any water too. Borders of the bands get mixed in patches, and the rule for steep ground looks at the slope over several blocks. How far this reaches: RIV-D12.
+The bands and the stone stripes are not ours and show far from any water too. Borders of the bands get mixed in patches, and the rule for steep ground looks at the slope over several blocks. Everywhere in the pack (RIV-157).
+
+## 10. Flows: how much water, how large, how fast (RIV-163 to RIV-167)
+
+- **Flow:** the water between two joins, forks, lakes or ends. Its **flow rate** is its average cross section in blocks (a river 13 wide and 3 deep has about 40). It stays the same along the flow, except for shallowing.
+- **Lake size** is the flow rate its outlets have on average, with some variation. It belongs to the volume of the lake: what flows in is added to its own share, and a lake too small for its outlet is enlarged. Ponds do the same for streams later.
+- **Joins** add up. **Forks** make two new flows; the cheaper way gets more, in proportion to the costs. There are no forks into three, but two forks may be close together.
+- **Sections:** every flow is cut into freeflows (falling) and straights (flat for 48 blocks or more; agent default, unconfirmed). Shorter flat pieces belong to the freeflow around them, and small drops far apart count as one freeflow. Every flow starts with a
+  freeflow. Width, depth, drop and water speed hold for a whole section.
+- **Cross section:** by the flow rate alone. The biome decides between wide and flat or narrow and deep. Flowing rivers: 6 to 20 wide, 2 to 5 deep.
+- **Shallowing**, only above sea level: a straight longer than 150 blocks slowly gets wider, flatter and smaller in cross section; near 600 blocks it ends in a pond of its flow rate. A drop on the way starts a new section, with less flow if the water was already shallow.
+- **Water speed** of a section: from flow rate, width and depth (deep and narrow is fast, wide and flat is slow). Freeflows multiply it by their drop, which is the height lost over the distance from start to end.
+- **Current speed** of a column of water, in the game: water speed x depth of the column x distance from the middle x biome x weather (faster in rain, more in thunder). Too little becomes still. It moves entities, and sets the animation and the particles (foam, splash, mist, bubbles).
+  Slower in plains, deserts, swamps, flower biomes and savannas; faster in jungles, cold biomes, badlands and mountains. Flowing water does not freeze. Needs our own water blocks.
+
+| Kind | Flow rate | Direction | Lakes joined to it |
+|---|---|---|---|
+| Continental river (sea level) | One value from a range, the same from start to end | Toward spawn where possible | Enlarged early to fit, then sinks: they do not grow, and do not count in the sums. Only the river going on is at least as large as the one coming in |
+| Underground river | From the size it was placed with; bulges and pinches are sections; more ground above it means faster water | Set last, as the sums need it | The same |
+| Sea level link between lakes | From its source; adds less to a lake than other flows, and enlarges one only if it is much smaller than the flow | Toward the lake nearer to a sink; without a sink from the larger to the smaller lake | By the rules above, sinks excepted |
+| River above sea level | From its lake | Down | By the rules above |
+
+Enlarging a lake at sea level makes it wider and deeper; its water stays at sea level.
+
+## 11. Next test world (RIV-120 to RIV-162)
+
+Measured in the generated continent of seed 35, roll 1 ([fault map](seed_preview/preview_s35_r1_faults.png)): 179 islets under 1,000 blocks, 169 dry holes, 21 cut peaks, three tunnel ends short of the sea, one river that ends 65 blocks short of the next, one join that sticks out.
+
+Seed 35, x -5,900 to -900, z -700 to 5,200, lakes and rivers about 3 times as dense, top of the world at y 384. First one roll, then two more. Generation runs while the player waits in an empty place where nothing else loads.
+
+| Step | What | Rulings |
+|---|---|---|
+| 1 | Ground: cause of the blocky cliffs, height 384, islets and thin islands, dry holes, cliff skirt, soft patches, no patches on steep faces | RIV-126, RIV-147 to RIV-150, RIV-152, RIV-153, RIV-157 |
+| 2 | Network: flow rates and sections (section 10), lakes on plateaus, ends that reach their goal, joins and forks, no runs along coasts, denser | RIV-133, RIV-136 to RIV-138, RIV-145, RIV-151, RIV-154, RIV-163 to RIV-167 |
+| 3 | Shape: banks, lake shores, valleys by biome, tunnels, shells, breakouts into caves, mouths, falls at cliffs | RIV-121, RIV-122, RIV-127, RIV-128, RIV-131, RIV-134, RIV-139, RIV-140, RIV-142, RIV-144, RIV-146, RIV-155, RIV-156, RIV-158, RIV-160, RIV-162 |
+| 4 | Blocks: palettes, lush and dry tunnels, ores; trees, boulders and water patches that keep off; debris | RIV-120, RIV-123 to RIV-125, RIV-132, RIV-135, RIV-141, RIV-155, RIV-159 |
+| 5 | Instance: generation from the empty place, Immersive Weathering and Twigs, one roll | RIV-154, RIV-159 |
+
+Calculated water speeds are kept in the world file and can be shown by a command; the water itself stays frozen vanilla water. **Later:** own water blocks with current, white water on the map (`biomes #35`), ponds and streams, and rivers below sea level with the cave update (RIV-143).
 
 ## Order
 
@@ -467,8 +553,8 @@ The bands and the stone stripes are not ours and show far from any water too. Bo
 | 3 | First questions; the look of the map; design of Creative Streams | owner | 2026-12-31 | n/a | |
 | 4 | Trial in the preview: sea level rivers, high lakes and ponds (section 6), temperate | agent | 2026-12-31 | n/a | |
 | 5 | Trial on seed 34: real lakes, underground rivers with links, still rivers above sea level (6.0); then, when the still water stands, lakes, ponds, flowing rivers and streams; then seeds 35 and 36 | agent | in part | n/a | step 4 |
-| 5b | Preview worlds (section 8): a 1,000 x 1,000 test on seed 35, then its west continent, roll 1; seed 34 roll 2 later | agent, owner looks | 2027-01-01 | test world generated, checked and seen in a client; continent of seed 35 starts, generated by the owner | owner's look |
-| 5c | Beds, banks and shores (section 9), then the test world again | agent | no | not run | RIV-D12 to RIV-D15 |
+| 5b | Preview worlds (section 8): a 1,000 x 1,000 test on seed 35, then its west continent, roll 1; seed 34 roll 2 later | agent, owner looks | 2027-01-01 | both worlds of seed 35 generated and looked at by the owner (RIV-120 to RIV-158) | |
+| 5c | Next test world: sections 9 to 11, one roll first, then two more | agent, owner looks | no | not run | |
 | 6 | Creative Streams: water blocks with current, then each part of section 7 | agent | no | not run | step 5; `biomes #34` |
 
 ## Running changes
@@ -494,3 +580,4 @@ The bands and the stone stripes are not ours and show far from any water too. Bo
 - 2027-01-01: test world on seed 35 finished, `tools/preview_instance.py`, file of seed 34 roll 2; holes in the outline of whole continents found in the client and fixed.
 - 2027-01-01: RIV-115 and RIV-116: the real generation raises the ground by 4.3 blocks; file of the west continent of seed 35; the owner's instance filled.
 - 2027-01-01: first notes of the owner on the test world (RIV-117 to RIV-119); causes measured, section 9 drafted, RIV-D12 to RIV-D15 opened.
+- 2027-01-01: the owner's notes on the whole west continent taken in (RIV-120 to RIV-167), faults measured and mapped, flow model (section 10) and next test world (section 11) written; RIV-D6 and RIV-D12 to RIV-D15 answered.
