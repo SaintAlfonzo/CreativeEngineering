@@ -29,6 +29,11 @@ Rows: `python3 tools/todo.py find --plan plan_block_dedup.md --open`. Open quest
 | 4 Moss stages | Vanilla -> Mossy -> Very Mossy in Immersive Weathering's moss spread, including recipes and shears | agent | not started |
 | 5 Test | Server: ids gone, old blocks in a save become the kept ones, growth stages. Client: names, textures, JEI | runner | not started |
 
+## Render faults in the sheets (noted by the owner, 2027-01-02; not to be fixed now)
+
+- Crushing wheels and millstones (the grindstones) do not render right.
+- SecurityCraft's reinforced blocks have the wrong tint (they come out green).
+
 ## Running changes
 
 - 2027-01-02: plan made. Very Mossy Bricks texture and names in `kubejs/assets`. Nothing cut yet.

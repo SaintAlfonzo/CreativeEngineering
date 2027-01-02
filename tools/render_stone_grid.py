@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: GPL-3.0-only
-"""Review grids of the calcite, dripstone, tuff and end stone building blocks of all mods (block dedup,
+"""Review grids of the stone building blocks of all mods with the most overlap (block dedup,
 plan_block_dedup.md): one sheet per material, ordered by shape so look-alikes sit together, each block with its display
 name and id. Renders only compose the jars' own art.
 
@@ -14,9 +14,17 @@ import structure_render as S  # noqa: E402
 import render_block_review as B  # noqa: E402
 
 OUT = B.OUT / 'stone'
-MATERIALS = {'calcite': r'calcite', 'dripstone': r'dripstone', 'tuff': r'(?<!s)tuff', 'end_stone': r'end_?stone'}
-# not building blocks: ores, plants, machines and natural growths
-SKIP = re.compile(r'cabinet|_ore$|_ore_|pointed|spike|stalac|geyser|crop|sapling|fence_gate_|drill|cluster|_bud|ender|_rock$|pile|layer|infested|silverfish')
+# a block belongs to the first material its id matches
+MATERIALS = {'calcite': 'calcite', 'dripstone': 'dripstone', 'tuff': r'(?<!s)tuff', 'end_stone': r'end_?stone', 'deepslate': 'deepslate',
+	'andesite': 'andesite', 'diorite': 'diorite', 'granite': 'granite', 'blackstone': 'blackstone', 'basalt': 'basalt',
+	'soul_sandstone': r'soul_?sandstone', 'red_sandstone': r'red_?sandstone', 'sandstone': 'sandstone',
+	'cobblestone': r'cobble(?:d_)?stone|cobble(?![a-z])', 'limestone': 'limestone', 'scoria': r'scoria|scorchia', 'prismarine': 'prismarine',
+	'quartz': 'quartz', 'purpur': 'purpur', 'nether_brick': r'nether_?brick', 'mud_brick': r'mud_?brick', 'obsidian': 'obsidian',
+	'shale': 'shale', 'jasper': 'jasper', 'marble': 'marble', 'slate': r'(?<![a-z])slate', 'stone': r'(?<![a-z])stone(?![a-z])'}
+# not building blocks: ores, plants, machines, furniture and natural growths
+SKIP = re.compile(r'chest|_tank|headstone|chimney|_button|pressure_plate|cabinet|_ore$|_ore_|pointed|spike|stalac|geyser|crop|sapling|drill|cluster|_bud|ender(?!stone)|_rock$|pile|layer|infested'
+	r'|silverfish|grindstone|stonecutter|furnace|cauldron|_mine$|_table|chair|bench|sofa|_lamp_post|redstone|glowstone|lodestone')
+MIN_FAMILIES = 4  # sets (block, slab, stairs, ...) a material needs before a sheet is worth drawing
 COLS = ('Block', 'Slab', 'Stairs', 'Wall', 'Vertical slab')
 KINDS = ('Natural', 'Polished', 'Cut', 'Bricks', 'Tiles', 'Smooth')
 
@@ -74,9 +82,22 @@ def sheet(rows, title, out):
 def main():
 	blocks = json.load(open(S.R.ROOT / 'kubejs/exported/display_names.json'))['entries']['block']
 	look = S.Look(32, 'plains', 0)
-	table = []
-	for mat, rx in MATERIALS.items():
-		got = [b for b in blocks if re.search(rx, b['id'].split(':')[1]) and b.get('hasItem') and not SKIP.search(b['id'])]
+	table, ranking, per = [], [], {m: [] for m in MATERIALS}
+	for b in blocks:
+		n = b['id'].split(':')[1]
+		m = next((m for m, rx in MATERIALS.items() if re.search(rx, n)), None)
+		if m and b.get('hasItem') and not SKIP.search(b['id']):
+			per[m].append(b)
+	for mat, got in per.items():
+		sets = {}
+		for b in got:
+			fam, col = split(b['id'])
+			sets.setdefault(fam, set()).add(col)
+		many = [f for f, c in sets.items() if len(c) > 1]
+		ranking.append({'material': mat, 'blocks': len(got), 'families': len(many), 'mods': len({b['ns'] for b in got})})
+		if len(many) < MIN_FAMILIES:
+			(OUT / f'{mat}.png').unlink(missing_ok=True)
+			continue
 		families = {}
 		for b in got:
 			i = b['id']
@@ -96,6 +117,10 @@ def main():
 		for n in range(0, len(singles), 5):
 			rows.append(('Single blocks (no slab or stair set)' if n == 0 else None, '', dict(enumerate(singles[n:n + 5])), 5))
 		sheet(rows, f'{mat}: {len(got)} blocks from {len({b["ns"] for b in got})} mods', OUT / f'{mat}.png')
+	with open(OUT / 'ranking.csv', 'w', newline='') as fh:
+		w = csv.DictWriter(fh, ['material', 'blocks', 'families', 'mods'], lineterminator='\n')
+		w.writeheader()
+		w.writerows(sorted(ranking, key=lambda r: (-r['families'], -r['blocks'])))
 	with open(OUT / 'blocks.csv', 'w', newline='') as fh:
 		w = csv.DictWriter(fh, ['material', 'id', 'name', 'family', 'mark'], lineterminator='\n')
 		w.writeheader()
