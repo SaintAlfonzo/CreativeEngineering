@@ -176,6 +176,55 @@ Row: `biomes #35`. Open decisions: [plan_rivers_decisions.md](plan_rivers_decisi
 | RIV-165 | "drop the 'water speed' value", "rename current speed to water speed and current effect to current speed", continental and underground rivers, sinks, sea level links | Section 10 | 2027-01-01 | AskUserQuestion 2027-01-01 |
 | RIV-166 | "apply a 'shallowing' function to straights after a certain length", "straights that get shallow enough should end in a pond equivelent to their flow rate"; dialog: starts at 150, pond near 600 | Section 10. Read as: only rivers above sea level, because continental rivers keep their flow rate | 2027-01-01 | AskUserQuestion 2027-01-01 |
 | RIV-167 | Dialog: cross section by flow rate alone; only the continental river leaving a lake is at least as large as the one coming in; links run toward the nearest sink | Section 10 | 2027-01-01 | AskUserQuestion 2027-01-01 |
+| RIV-168 | "fences, slabs and other partial blocks should spawn waterlogged when in water" | Every block of ours that can hold water does | 2027-01-02 | notes 2027-01-02 |
+| RIV-169 | "spawn wooden debris resting on riverbeds in rivers, not sticking up. bury partially and destroy whats buried if needed" | Wood lies on the bed, partly sunk into it, never upright. Changes RIV-125, where ship wood could stick out of the water | 2027-01-02 | notes 2027-01-02 |
+| RIV-170 | "blend blocks used for mossy side of water edge or outer shell side with the plain stone revealed from cuts ... lush underground greenery blocks dont blend well" | Mossy and lush blocks thin out in patches into the plain stone over several blocks (12.1 no. 9) | 2027-01-02 | notes 2027-01-02 |
+| RIV-171 | "only allow lush underground caves under y100+ ground and at very high underground river mouth entrances" | Limits RIV-135. Forks under lower ground: RIV-D16 | 2027-01-02 | notes 2027-01-02 |
+| RIV-172 | "underground river cuts are better but still too clean" | More noise of a size between single blocks and bulges, on walls, roof and floor | 2027-01-02 | notes 2027-01-02 |
+| RIV-173 | "edges of rivers and lakes still needs better blending, river cut doesnt go all the way through lake bed to ends of rivers get shallow mount" | The river's bed runs on through the lake's edge down to the lake's bed (12.1 no. 4) | 2027-01-02 | notes 2027-01-02 |
+| RIV-174 | "reduce spore blossom and roots freq, glowberry vine freq and length (1-3 blocks to start) and regular vines to lush underground rivers" | Fewer of all; glow berries 1 to 3 long. Reading of the last part: RIV-D17 | 2027-01-02 | notes 2027-01-02 |
+| RIV-175 | "replace most sunken logs in rivers/lakes with driftwood" | Driftwood of Upgrade Aquatic, which the pack has and the preview instance does not: RIV-D18 | 2027-01-02 | notes 2027-01-02 |
+| RIV-176 | "reduce mountain plataue size and make it less flat, for ones like the largest continue generating mountain higher until the plateu is ~1/2 the size of the largest" | Changes RIV-151 ("they stay as they are"). Target: no plateau with more than half the flat area of today's largest; to be measured first. With `biomes #34` | 2027-01-02 | notes 2027-01-02 |
+| RIV-177 | "reduce the regularness of mountain lakes and make them deeper, mountain plataue lake was observed at no more than 5 blocks deep but veryvery wide across" | Seen right: 4 to 6.5 deep at 145 to 311 wide (12.1 no. 5). Depths: RIV-D19 | 2027-01-02 | notes 2027-01-02 |
+| RIV-178 | "blend flat cuts next to underground river into stone better" | 12.1 no. 6 | 2027-01-02 | notes 2027-01-02 |
+| RIV-179 | "straight regular pillar was observed intruding on an underground river, is this a pinch? needs way better blending" | Probably a pinch, not proven (12.1 no. 8) | 2027-01-02 | notes 2027-01-02 |
+| RIV-180 | "add pillars jutting out of the center of the widest parts of underground rivers, some are spikes about halfway up and the others are larger pillars that connect to the ceiling ... more common in wider bulges" | Found to build on: the large dripstone feature with its own blocks, which Terralith uses for its ice and frostfire cave pillars (floor to roof or broken off, size by cave height). Terralith's highland pillar is a small patch feature for the surface | 2027-01-02 | notes 2027-01-02 |
+| RIV-181 | "grass patch spread over slope seed on rocky mountain" | RIV-147 did not catch it: its rule covers our patches, this one is Terralith's surface (section 9.3) | 2027-01-02 | notes 2027-01-02 |
+| RIV-182 | "placed features in rivers should be buried 1-3 blocks more on average" | Dial: burial depth | 2027-01-02 | notes 2027-01-02 |
+| RIV-183 | "block palettes being used by rivers/streams etc needs review but placement looks good now" | Form of the review: RIV-D20 | 2027-01-02 | notes 2027-01-02 |
+| RIV-184 | "continent river ... shores are varied but its a very predictible variation, it needs some randomness like real minecraft shores ... first flat block level above water is way to flat and uniform in width ... the overall river thickness should differ because both river sides are fluctuating with randomness and without regard for the other side" | Each side gets its own noise of several sizes, modeled on vanilla shores; the flat strip changes in width down to nothing and keeps some of the old ground | 2027-01-02 | notes 2027-01-02 |
+| RIV-185 | "continetal rivers should get a budget to add tighter bends that can loop back and forth through low cost terrain while still reaching their destination ... weavyness is a new dial" | Dial: weavyness, extra length a continental river may spend on bends in cheap, flat land | 2027-01-02 | notes 2027-01-02 |
+| RIV-186 | "give continental rivers a sharper drop deeper channel in the middle at times" | A deeper channel in stretches, not everywhere | 2027-01-02 | notes 2027-01-02 |
+| RIV-187 | "riverbank mounds observed" | 12.1 no. 10, cause open | 2027-01-02 | notes 2027-01-02 |
+| RIV-188 | "underground river entrances into tall terrain pushes the entrance back too far, the entrance should be further forward and the land above and around it should fill out to cover the cave and the entrance instead of sinking it in, this dial is underground river entrance sink" | Dial: underground river entrance sink. Measured in 12.2 | 2027-01-02 | notes 2027-01-02 |
+| RIV-189 | "river and underground river blending into environment could be better, shell shape looks good but outer shell exposed to air from underneith and sides should fill up and out in random piling to fill out, any other strat to achieve better blending of these 'floating basins'" | Strategies: 12.3 | 2027-01-02 | notes 2027-01-02 |
+| RIV-190 | "large lakes made from worldgen and filled basins need to be much deeper, basin filling with water should carve out the center and up toward edges to make look like an actual lake" | A bowl from the middle to the shore in place of a flat bed. Depths: RIV-D19 | 2027-01-02 | notes 2027-01-02 |
+| RIV-191 | "rivers shouldnt run in a perfectly or near perfectly straight lines for too long, especially on n-s w-e lines ... broken up with small angle changes and waving shores" | Longest straight becomes a limit, tighter along x and z | 2027-01-02 | notes 2027-01-02 |
+| RIV-192 | "river flows also dont connect all the way through lake banks" | Same as RIV-173, for flowing rivers | 2027-01-02 | notes 2027-01-02 |
+| RIV-193 | "sunk boulders and sunk logs shouldnt overhang blocks in the river by sitting on the bed" | Each column of a boulder or log goes down to its own bed | 2027-01-02 | notes 2027-01-02 |
+| RIV-194 | "river flows need more shape variation and randomness on their banks and depth" | As RIV-184, for flowing rivers | 2027-01-02 | notes 2027-01-02 |
+| RIV-195 | "some large boulders can be placed in the middle or edges of rivers, flows or not, as obstacles as long as a boat can navigate around them" | At least 3 blocks of open water stay free beside them (agent default, unconfirmed) | 2027-01-02 | notes 2027-01-02 |
+| RIV-196 | "t junction slight cut is still present, it can probably be hidden by random shore noise now but see about stopping connecting rivers at the halfway line of the river they join" | The joining line ends on the middle line since RIV-136; its rounded end and its valley still reach past it. To do: stop both there too | 2027-01-02 | notes 2027-01-02 |
+| RIV-197 | "moss and mossy blocks in beds and banks should be common in flowery biomes" | A palette family of its own for flowery biomes | 2027-01-02 | notes 2027-01-02 |
+| RIV-198 | "lake beds should extend farther up the shore" | Lake shores get the bed's blocks over more than the waterline | 2027-01-02 | notes 2027-01-02 |
+| RIV-199 | "can be very different/forced in some biomes" | Single biomes may have forced palettes; the table can do it already | 2027-01-02 | notes 2027-01-02 |
+| RIV-200 | "some lakes are very angular and straight lined" | 12.1 no. 7 | 2027-01-02 | notes 2027-01-02 |
+| RIV-201 | "under the river support has similar weirdness to the river bank mounds, but the shape overall is good" | With RIV-187 and RIV-189 | 2027-01-02 | notes 2027-01-02 |
+| RIV-202 | "decrease wood/boulder rate in rivers and lakes" | Half of today to start (agent default, unconfirmed). Dial: debris rate | 2027-01-02 | notes 2027-01-02 |
+| RIV-203 | "flat walled pillars and holes are observed around continental rivers" | 12.1 no. 2 and no. 10 | 2027-01-02 | notes 2027-01-02 |
+| RIV-204 | "some underground rivers roofs are very flat at mouth entrance, unblended terrain the roof could have been in was observed" | 12.1 no. 3 | 2027-01-02 | notes 2027-01-02 |
+| RIV-205 | "cliff blending is way off. the biome skirt to water is working, but the skirt should continue to follow the terrain downward and swap blocks, not generate new land at the bottom of the coasts" | 12.1 no. 1. The skirt only swaps blocks of ground that is there | 2027-01-02 | notes 2027-01-02 |
+| RIV-206 | "rocky mountains and other mountains should generate peaks when possible. even when large plataues are present, these should be around or next to a peak in the mountain that reaches higher" | With `biomes #34` | 2027-01-02 | notes 2027-01-02 |
+| RIV-207 | "a rocky mountain 'slope' was observed, where the entire biome was a slant toward a cliffs edge, these should be potential mountain types and tuned to reach higher and steeper. remember for these mountain tunes that the world height is increased" | The slant stays as one type of mountain, higher and steeper, up to the new top at y 384. With `biomes #34` | 2027-01-02 | notes 2027-01-02 |
+| RIV-208 | "more weirdness at river intersections" | 12.1 no. 2 | 2027-01-02 | notes 2027-01-02 |
+| RIV-209 | "freeflows should have some variation in shore width/shape along their length, especially in straight portions, but not with a lot of" | The sentence stops there: RIV-D21 | 2027-01-02 | notes 2027-01-02 |
+| RIV-210 | "make under ground river t intersections high priority for lush, deeper water, higher ceilings" | Forks come first for lush places; also deeper water and a higher roof. See RIV-D16 | 2027-01-02 | notes 2027-01-02 |
+| RIV-211 | "strange lake clipping by river observed" | 12.1 no. 11, cause open | 2027-01-02 | notes 2027-01-02 |
+| RIV-212 | "place features after all water is complete, spawn fewer features in flows" | In the preview a chunk gets all its water before its plants and debris, but not its neighbors: a feature that reaches over the chunk's edge can meet unfinished land. To check; the rule also holds for the real generation | 2027-01-02 | notes 2027-01-02 |
+| RIV-213 | "strange blending on mountain lake" | 12.1 no. 11, cause open | 2027-01-02 | notes 2027-01-02 |
+| RIV-214 | "choppy coasts are still there, but better" | Partly the new strips of land (12.1 no. 1), the rest open | 2027-01-02 | notes 2027-01-02 |
+| RIV-215 | "rounded square chunk patterns are spawning underwater near these cliffs" | 12.1 no. 11, cause open | 2027-01-02 | notes 2027-01-02 |
+| RIV-216 | "check several cross section layers of the underground river entrances, the entrances is stretched over about 30 blocks at at angle usually" | Confirmed: 40 blocks at y 65, 36 at y 70, 27 at y 76, 11 at y 82 (section 12.2) | 2027-01-02 | chat 2027-01-02 |
 
 ## 1. The evaluation area
 
@@ -560,6 +609,79 @@ Map: [seed 35, roll 1, three times as dense](seed_preview/topo_35_dense_roll1.pn
 
 **Not built yet:** breakouts between basins (RIV-144); ways from tunnels into caves are alcoves only (RIV-142); forks differ only by rounding and wobble (RIV-133). Overhang waterfalls into the sea are built (RIV-127), but this roll has no river that reaches a high enough cliff.
 
+## 12. The owner's look at `s35_n1` (RIV-168 to RIV-216)
+
+The owner generated the world (94,552 chunks in 44 minutes, none failed) and flew over it on 2027-01-02. **Nothing of this section is built; it is the input for the next rivers session.** Pictures, each with place and time of the screenshot:
+[tunnels T1 to T9](seed_preview/notes_s35_n1_tunnels.png), [joins J1 to J9](seed_preview/notes_s35_n1_joins.png), [banks and shells B1 to B9](seed_preview/notes_s35_n1_banks.png), [lakes L1 to L9](seed_preview/notes_s35_n1_lakes.png),
+[coast and mountains C1 to C9](seed_preview/notes_s35_n1_coast.png).
+
+Better than before, by the owner's words: tunnel cuts, shape of the shells, place of the block palettes, width of the continental valleys, coasts.
+
+### 12.1 Faults and causes
+
+| No. | Seen | Cause | Sure? | Fix | Pictures |
+|---|---|---|---|---|---|
+| 1 | New land at the foot of sea cliffs | The rule that fills dry holes (RIV-153) also works along the open sea. It holds for 100, 97 and 76 % of the strips at the east, south and west coast, but for 16 to 44 % of all ground there | measured | Fill holes only where no open sea is near | C1 to C3 |
+| 2 | V-shaped walls and scars where rivers meet | Only the nearest river sets level and valley, so two valleys of different height meet in a wall on the line halfway between them (-2,500, 1,877: valleys of 60 and 89 blocks) | measured | Blend all rivers nearby by weight | J1 to J6 |
+| 3 | Flat roof at a tunnel mouth | The roof is cut at 8 blocks under the ground, so flat ground gives a flat roof | from the code | Roof keeps its own arch; ground over it is raised where it is too thin | T9 |
+| 4 | Lip between river and lake, step at tunnel mouths | A river is not cut inside a lake. The lake is about 1 deep at its edge, and the river gets a quarter shallower at its end | from the code | Cut the river on into the lake, down to the lake's bed; no shallowing there | B7 to B9 |
+| 5 | Wide, flat, shallow lakes | Depth is 4 to 9 by width, reached 26 blocks from the shore and level after that | measured | Bowl over the whole width, depth by RIV-D19 | L1 to L3 |
+| 6 | Flat floors beside tunnels | The wall of a tunnel gets a solid floor at exactly y 62 where a cave opens above it | from the code | Floor height with noise, sloping up into the cave's wall | T2, T8 |
+| 7 | Lakes with straight shores | Lowered land value on a grid of 50 blocks (section 9); the grid of 10 planned in 9.2 was not built | likely | Build it | L4 to L6 |
+| 8 | Straight pillar in a tunnel | A pinch: the width falls by up to 11 blocks within 20 to 30 | likely, not proven | Longer, uneven pinches; wall noise over the full height | T7 |
+| 9 | Mossy beside bare stone | Lush and ore blocks are laid only on the tunnel's own walls; caves and cuts next to it stay plain | from the code | Fade in patches into the stone around | T1 to T3 |
+| 10 | Mounds and pits at banks | **Open.** Mounds at -3,754, -611 and -2,532, 1,437 have one river nearby only, so it is not no. 2 | open | First thing to find out | B1 to B3, J7, J8 |
+| 11 | Lake clipped by a river, rim at the mountain lake, rounded squares under water | **Open** | open | Find out | J9, L7, L8, C6 |
+
+### 12.2 Entrances of underground rivers (RIV-188, RIV-216)
+
+[Cuts at five heights through four entrances](seed_preview/preview_s35_n1_entrances.png), made and measured with `seed_preview/continents_src/entrances.py`. Thirteen entrances could be read: nine inland, four at low ground or cliffs at the sea.
+
+- **Sunk:** at eight of the nine inland entrances the roof starts 20 to 25 blocks behind the place where the plan starts the tunnel. That is the sum of two things: the open river runs 10 blocks into the tunnel's line, and no roof is allowed inside the open river's rounded end, 12 to 14 blocks more.
+- **Cut too far back in the first place:** at all nine, the old hillside would have covered the tunnel with at least 4 blocks of rock from 37 blocks farther out, at seven of them from 70 blocks or more. The plan starts a tunnel by the height limits of RIV-160, not where the hill is high enough to
+  cover one.
+- **Stretched at an angle:** the cut narrows from its full width to the roof over 40 blocks at y 65, 36 at y 70, 27 at y 76 and 11 at y 82 (middle values). The valley ends by "how much nearer is the tunnel than the river", and the lines of equal difference run diagonally away from the mouth. The blocks follow
+  that rule: nothing is cut where both are equally near, a third at 2 blocks of difference, 95 % at 14, all from 16 on.
+- **Flat walls:** above about y 76 the whole hillside is cut away up to the roof's start, so the entrance stands in a wall 15 to 45 blocks high.
+
+**Fix for the next session:** start the tunnel where the hill is as high as the roof plus the rock over it; end the open river there without overlap or rounded end; end the valley across the river's direction, over 6 to 10 blocks, each height with its own noise; then fill ground up over and around the mouth.
+**Underground river entrance sink** is the distance between the foot of the hill and the roof's start: 0 = the mouth stands out of the hill, today 37 to more than 80. Start with 4 to 8 (agent default, unconfirmed).
+
+### 12.3 Strategies for shells in open caves (RIV-189, RIV-201)
+
+1. **Piles:** from the shell down to the cave's floor, a slope of rubble with an uneven edge, when the floor is at most about 12 blocks below.
+2. **Ribs and pillars:** when the floor is deeper, uneven supports every 10 to 20 blocks, thick at both ends, from the same feature as the tunnel pillars (RIV-180).
+3. **Grow into the wall:** when a cave wall is at most about 8 blocks beside the shell, close the gap.
+4. **Hanging underside:** what stays free gets an uneven lower side with stone teeth in place of the smooth shell.
+5. **Move the line:** tunnels cost more through large caves, so that fewer shells hang free at all.
+
+Recommended: 1 to 4 in this order by the space that is there; 5 later, because it changes the map.
+
+### 12.4 New dials
+
+| Dial | What it does | Today | Start |
+|---|---|---|---|
+| Weavyness | Extra length a continental river may spend on bends in flat land | 0 | 25 % |
+| Underground river entrance sink | 12.2 | 37 to over 80 | 4 to 8 |
+| Lake depth | RIV-D19 | 4 to 9 | RIV-D19 |
+| Debris rate | Boulders, wood, ruins, bones in rivers and lakes | 1 | 0.5, flowing rivers 0.25 |
+| Burial depth | How deep debris sits in the bed | 0 | 1 to 3 |
+| Longest straight | Longest stretch without a bend | none | 80, along x or z 40 |
+
+All starting values are agent defaults, unconfirmed.
+
+### 12.5 Order of work for the next session
+
+| Step | What | Rulings |
+|---|---|---|
+| 1 | Causes still open: no. 8, 10 and 11, features at chunk edges | RIV-179, RIV-187, RIV-203, RIV-211 to RIV-215 |
+| 2 | Rules that make faults: dry holes at the sea, blending of several rivers, lake grid of 10, rivers cut on into lakes | RIV-173, RIV-192, RIV-196, RIV-200, RIV-205, RIV-208 |
+| 3 | Entrances, roofs, shells, tunnel walls, pillars, forks | RIV-170, RIV-172, RIV-178 to RIV-180, RIV-188, RIV-189, RIV-201, RIV-204, RIV-210, RIV-216 |
+| 4 | Lines and shores: weavyness, straights, own noise for each side, channels, flowing rivers; lake bowls | RIV-177, RIV-184 to RIV-186, RIV-190, RIV-191, RIV-194, RIV-209 |
+| 5 | Debris and plants: waterlogged, lying, buried, fewer, driftwood, obstacles; lush limits; palettes | RIV-168, RIV-169, RIV-171, RIV-174, RIV-175, RIV-182, RIV-183, RIV-193, RIV-195, RIV-197 to RIV-199, RIV-202, RIV-212 |
+| 6 | Mountains, with `biomes #34`: peaks, slanted mountains, smaller plateaus, grass on steep slopes | RIV-176, RIV-181, RIV-206, RIV-207 |
+| 7 | Same box again, compared at the places of the pictures; then two more rolls | RIV-154 |
+
 ## Order
 
 | Step | What | Who | Built | Run state | Blocker |
@@ -570,7 +692,8 @@ Map: [seed 35, roll 1, three times as dense](seed_preview/topo_35_dense_roll1.pn
 | 4 | Trial in the preview: sea level rivers, high lakes and ponds (section 6), temperate | agent | 2026-12-31 | n/a | |
 | 5 | Trial on seed 34: real lakes, underground rivers with links, still rivers above sea level (6.0); then, when the still water stands, lakes, ponds, flowing rivers and streams; then seeds 35 and 36 | agent | in part | n/a | step 4 |
 | 5b | Preview worlds (section 8): a 1,000 x 1,000 test on seed 35, then its west continent, roll 1; seed 34 roll 2 later | agent, owner looks | 2027-01-01 | both worlds of seed 35 generated and looked at by the owner (RIV-120 to RIV-158) | |
-| 5c | Next test world: sections 9 to 11, one roll first, then two more | agent, owner looks | 2027-01-02, first roll | spots checked on a server and in a client; waits for the owner's look | |
+| 5c | Next test world: sections 9 to 11, one roll first, then two more | agent, owner looks | 2027-01-02, first roll | generated and looked at by the owner 2027-01-02 (RIV-168 to RIV-216) | |
+| 5d | Second version of the test world: section 12.5, then two more rolls | agent, owner looks | no | not run | RIV-D16 to RIV-D21 for step 5 and the lake depths only |
 | 6 | Creative Streams: water blocks with current, then each part of section 7 | agent | no | not run | step 5; `biomes #34` |
 
 ## Running changes
@@ -598,3 +721,4 @@ Map: [seed 35, roll 1, three times as dense](seed_preview/topo_35_dense_roll1.pn
 - 2027-01-01: first notes of the owner on the test world (RIV-117 to RIV-119); causes measured, section 9 drafted, RIV-D12 to RIV-D15 opened.
 - 2027-01-01: the owner's notes on the whole west continent taken in (RIV-120 to RIV-167), faults measured and mapped, flow model (section 10) and next test world (section 11) written; RIV-D6 and RIV-D12 to RIV-D15 answered.
 - 2027-01-02: first roll of the next test world built (section 11.1): flow model, new beds, banks and tunnels, taller world, empty waiting place; map and pictures; point 10 of the fault map corrected by the owner.
+- 2027-01-02: the owner looked at `s35_n1`; notes taken in (RIV-168 to RIV-216), causes, entrance measurements, dials and order of work in section 12; RIV-D16 to RIV-D21 opened. Saves and map data of the first preview worlds deleted; `s35_n1` stays.
