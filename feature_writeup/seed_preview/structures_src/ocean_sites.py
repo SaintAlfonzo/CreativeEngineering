@@ -5,38 +5,43 @@ import numpy as np, ocean_depth as D
 from scipy.spatial import cKDTree
 ndi=D.ndi; F,HX,HZ=20,8000,20000
 MONUMENT=dict(least=750,mean=1500,pull=(.03,1800,2),room=60,border=200,spawn=1000)                     # blocks between two: at least, and on average to the nearest other; chance beside the shore against far out, from how far on it is full, and how steeply it rises; the whole building and so many blocks around lie in deep sea; blocks from the border; blocks from spawn (STP-146, STP-147, STP-178)
+def waters(z):                                                                            # ocean biome of every cell, the nearest one where a river or beach reaches into the sea
+	nm=np.array([str(n).split(':')[1] for n in z['names']]); oc=np.array([n.endswith('ocean') for n in nm]); q=ndi.distance_transform_edt(~(oc[z['biome']]&z['sea']),return_distances=False,return_indices=True); return nm[z['biome'][q[0],q[1]]]
 def sea(no):
 	f=D.fields(no); z=np.load(D.path(no)); s=z['sea']; H,W=s.shape; x=np.where(s,np.maximum(ndi.zoom(D.new(f)[0],4,order=1,grid_mode=True,mode='nearest'),.02),0); deep=s&(x>=1)
 	zz,xx=np.mgrid[:H,:W]; rim=np.minimum(np.minimum(zz,H-1-zz),np.minimum(xx,W-1-xx))*F
 	shore=ndi.distance_transform_edt(s)*F; spawn=np.hypot(xx*F+10-HX,zz*F+10-HZ); C,blob=craters(no,s,deep,x,shore,rim,spawn); deep=deep|blob>0      # the craters come first: where one reaches into shallow sea, that turns deep
-	rav,half=ravines(no,s,deep,blob,shore); tree=cKDTree(rav); cells=np.argwhere(s); rv=np.zeros(s.shape); rv[s]=tree.query(cells[:,::-1]*F+10-np.array((HX,HZ)),distance_upper_bound=400)[0]
-	return dict(sea=s,x=x,deep=deep,shore=shore,inside=ndi.distance_transform_edt(np.pad(deep,1))[1:-1,1:-1]*F,rim=rim,W=W,spawn=spawn,craters=C,blob=blob,off=ndi.distance_transform_edt(blob==0)*F if C else np.full(s.shape,1e9),core=np.min([np.hypot(xx*F+10-HX-c['at'][0],zz*F+10-HZ-c['at'][1]) for c in C],0),rav=rv,lines=half,tree=tree)
+	b=waters(z); reef=reefs(no,s&~deep&np.isin(b,['warm_ocean','deep_warm_ocean']),shore); rav,half=ravines(no,s,deep,blob,shore,reef); tree=cKDTree(rav); cells=np.argwhere(s); rv=np.zeros(s.shape); rv[s]=tree.query(cells[:,::-1]*F+10-np.array((HX,HZ)),distance_upper_bound=400)[0]
+	return dict(base=b,reef=reef,sea=s,x=x,deep=deep,shore=shore,inside=ndi.distance_transform_edt(np.pad(deep,1))[1:-1,1:-1]*F,rim=rim,W=W,spawn=spawn,craters=C,blob=blob,off=ndi.distance_transform_edt(blob==0)*F if C else np.full(s.shape,1e9),core=np.min([np.hypot(xx*F+10-HX-c['at'][0],zz*F+10-HZ-c['at'][1]) for c in C],0),rav=rv,lines=half,tree=tree)
 # ravines with magma (STP-204 to STP-206): cut after the craters and before everything else. Course and width as in Upgrade Aquatic's carver: 84 to 112 blocks long, 10 to 19 wide in the middle
-RAVINE=dict(border=1/30,else_=1/200,band=150,half=9)                                       # chance per chunk within so many blocks of the line between deep and shallow sea, and elsewhere; half of the width
+RAVINE=dict(border=1/120,else_=1/200,band=150,half=9,reef=20)                                       # chance per chunk within so many blocks of the line between deep and shallow sea, and elsewhere (STP-213); half of the width; blocks kept from reefs (STP-214)
 GAP=dict(ruin=12)                                                                         # blocks of sea floor left between a structure and the edge of a ravine (agent default)
-def ravines(no,s,deep,blob,shore):
-	r=np.random.default_rng([no,81]); H,W=s.shape; line=(ndi.distance_transform_edt(deep)*F<=RAVINE['band'])&deep|(ndi.distance_transform_edt(~deep)*F<=RAVINE['band'])&s&~deep; c=np.argwhere(np.ones((H*F//16,W*F//16),bool)); p=c*16+r.uniform(0,16,c.shape); i=(p[:,0]//F).astype(int),(p[:,1]//F).astype(int); k=s[i]&(shore[i]>=40)&(r.random(len(c))<np.where(line[i],RAVINE['border'],RAVINE['else_'])); p=p[k][:,::-1]-np.array((HX,HZ)); n=len(p)
+def ravines(no,s,deep,blob,shore,reef):
+	near_=ndi.distance_transform_edt(~reef)*F<RAVINE['reef']+RAVINE['half']+F/2 if reef.any() else reef; r=np.random.default_rng([no,81]); H,W=s.shape; line=(ndi.distance_transform_edt(deep)*F<=RAVINE['band'])&deep|(ndi.distance_transform_edt(~deep)*F<=RAVINE['band'])&s&~deep; c=np.argwhere(np.ones((H*F//16,W*F//16),bool)); p=c*16+r.uniform(0,16,c.shape); i=(p[:,0]//F).astype(int),(p[:,1]//F).astype(int); k=s[i]&(shore[i]>=40)&(r.random(len(c))<np.where(line[i],RAVINE['border'],RAVINE['else_'])); p=p[k][:,::-1]-np.array((HX,HZ)); n=len(p)
 	l=(112*r.uniform(.75,1,n)).astype(int); a=r.uniform(0,2*np.pi,n); f=np.zeros(n); way=np.zeros((n,112,2))
 	for j in range(112): way[:,j]=p; p=p+np.stack([np.cos(a),np.sin(a)],1); a=a+f*.05; f=f*.5+(r.random(n)-r.random(n))*r.random(n)*4
 	lines=[]
 	for v,m in zip(way,l):
 		v=v[:m:4]; i=((v[:,1]+HZ)//F).astype(int).clip(0,H-1),((v[:,0]+HX)//F).astype(int).clip(0,W-1)
-		if not blob[i].any() and s[i].all(): lines.append(v)
+		if not blob[i].any() and not near_[i].any() and s[i].all(): lines.append(v)
 	return np.concatenate(lines),lines
 # impact craters (STP-173): wide and flat, in the deepest sea far from every shore
-CRATER=dict(n=(3,5),km2=(.6,1.3),apart=3000,spawn=1000,border=500,shore=250,shallow=2.2,wild=.45,meteorite=60)      # per world; area (STP-196); blocks between two, from spawn, from the border, from a shore to the edge; how much slower the crater grows over shallow floor; unevenness of the edge; blocks kept free around the meteorite in the middle: craters are old, nothing else keeps away (STP-200)
+CRATER=dict(n=(3,5),km2=(.6,1.3),apart=3000,spawn=1000,border=500,shore=250,shallow=2.2,wild=.45,meteorite=60,edge=(180,300))      # per world; area (STP-196); blocks between two, from spawn, from the border, from a shore to the edge; how much slower the crater grows over shallow floor; unevenness of the edge; blocks kept free around the meteorite in the middle: craters are old, nothing else keeps away (STP-200); the last one of a world has its middle so far inside the edge of the deep sea and grows evenly into the shallows (STP-215)
 def craters(no,s,deep,x,shore,rim,spawn):
 	from scipy.sparse import coo_matrix; from scipy.sparse.csgraph import dijkstra
 	c=CRATER; r=np.random.default_rng([no,41]); want=int(r.integers(c['n'][0],c['n'][1]+1)); ok=deep&(rim>=c['border']+300)&(spawn>=c['spawn']+400)&(shore>=600); H,W=s.shape; blob=np.zeros(s.shape,np.uint8); out=[]
 	rank=lambda a:np.argsort(np.argsort(a))/len(a); i=np.flatnonzero(ok); score=rank(np.where(rim>=1500,ndi.gaussian_filter(x,6),1.).ravel()[i])+2*rank(np.minimum(shore,rim).ravel()[i])      # the deepest and the farthest from shore at once; the border counts as a shore, or all would lie along it, where the sea is made deeper
-	for k in i[np.argsort(-score)]:
-		if len(out)>=want: break
+	ins=ndi.distance_transform_edt(deep)*F; e=np.flatnonzero((ins>=c['edge'][0])&(ins<=c['edge'][1])&(rim>=1600)&(spawn>=c['spawn']+700)&(shore>=500)); part=lambda m:ndi.uniform_filter(m.astype(float),51).ravel()[e]; wide=np.minimum(part(s&~deep),.7*part(deep)); way_in=e[np.argsort(-wide*r.uniform(.7,1,len(e)))]; order=[(k,0) for k in i[np.argsort(-score)]]; order=order+[(k,1) for k in way_in]
+	for k,at_edge in order:
+		if len(out)>=(want if at_edge else want-1):
+			if at_edge: break
+			continue
 		y,a=divmod(k,W)
 		if any(np.hypot(y-o['cell'][0],a-o['cell'][1])*F<c['apart'] for o in out): continue
-		n=75; b=(slice(max(y-n,0),min(y+n+1,H)),slice(max(a-n,0),min(a+n+1,W))); h,w=blob[b].shape; u=ndi.gaussian_filter(r.normal(size=(h,w)),5); way=np.exp(c['wild']*u/u.std())*np.where(deep[b],1.,c['shallow']); free=s[b]&(shore[b]>=c['shore'])&(rim[b]>=c['border']); I,J,V=[],[],[]; ids=np.arange(h*w).reshape(h,w)
+		n=75; b=(slice(max(y-n,0),min(y+n+1,H)),slice(max(a-n,0),min(a+n+1,W))); h,w=blob[b].shape; u=ndi.gaussian_filter(r.normal(size=(h,w)),5); way=np.exp(c['wild']*u/u.std())*np.where(deep[b],1.,1.2 if at_edge else c['shallow']); free=s[b]&(shore[b]>=c['shore'])&(rim[b]>=c['border']); I,J,V=[],[],[]; ids=np.arange(h*w).reshape(h,w)
 		for dy,dx,l in ((0,1,1.),(1,0,1.),(1,1,1.414),(1,-1,1.414)): p=ids[:h-dy,max(0,-dx):w-max(0,dx)].ravel(); q=ids[dy:,max(0,dx):w-max(0,-dx)].ravel(); m=free.ravel()[p]&free.ravel()[q]; I.append(p[m]); J.append(q[m]); V.append(l*(way.ravel()[p]+way.ravel()[q])[m]/2)
 		d=dijkstra(coo_matrix(tuple((np.concatenate(V),(np.concatenate(I),np.concatenate(J)))),shape=(h*w,)*2).tocsr(),False,ids[y-b[0].start,a-b[1].start]).reshape(h,w); size=r.uniform(*c['km2']); m=d<=np.sort(d.ravel())[int(size*1e6/F/F)]; m=ndi.binary_fill_holes(ndi.gaussian_filter(m.astype(float),4)>.5)&free; q=np.argwhere(m)
-		blob[b][m]=len(out)+1; q=q[((q-q.mean(0))**2).sum(1).argmin()]+[b[0].start,b[1].start]; e=np.linalg.eigvalsh(np.cov(np.argwhere(m).T)); out.append(dict(cell=(y,a),low=int((np.argwhere(m)[:,0].max()+b[0].start+1)*F-HZ),at=(int(q[1]*F+10-HX),int(q[0]*F+10-HZ)),km2=float(m.sum()*F*F/1e6),long=int(4*e[1]**.5*F),wide=int(4*e[0]**.5*F),shallow=float((~deep[b][m]).mean()),shore=int(shore[b][m].min())))      # the meteorite lies in the middle
+		blob[b][m]=len(out)+1; q=q[((q-q.mean(0))**2).sum(1).argmin()]+[b[0].start,b[1].start]; e=np.linalg.eigvalsh(np.cov(np.argwhere(m).T)); out.append(dict(edge=bool(at_edge),cell=(y,a),low=int((np.argwhere(m)[:,0].max()+b[0].start+1)*F-HZ),at=(int(q[1]*F+10-HX),int(q[0]*F+10-HZ)),km2=float(m.sum()*F*F/1e6),long=int(4*e[1]**.5*F),wide=int(4*e[0]**.5*F),shallow=float((~deep[b][m]).mean()),shore=int(shore[b][m].min())))      # the meteorite lies in the middle
 	return out,blob
 def scatter(rng,rate,n,least,W):                                                         # up to n places by weight, never closer than least
 	c=np.flatnonzero(rate); c=rng.choice(c,min(len(c),12000),False); order=c[np.argsort(-rng.random(len(c))**(1/rate.ravel()[c]))]; p=np.stack([(order%W)*F+10-HX,(order//W)*F+10-HZ],1); out=[]; free=np.ones(len(p),bool); i=0
@@ -73,10 +78,10 @@ GRAVES=300                                                                      
 VOLCANO=dict(reach=500,magma=(10,20),rest=(10,16),fossil=(3,6),gap=45)                    # extra ruins in the sea around each volcano: warm vanilla ones with magma, the other warm sea ruins, fossils (STP-198)
 REST=('vanilla warm, no magma','hopo warm',"philip's 4, 9, 10")
 def place(no,S,graves=None):                                                              # graves: places of the ship graveyards, from ocean_ships
-	z=np.load(D.path(no)); nm=np.array([str(n).split(':')[1] for n in z['names']]); oc=np.array([n.endswith('ocean') for n in nm]); s=z['sea']; q=ndi.distance_transform_edt(~(oc[z['biome']]&s),return_distances=False,return_indices=True); b=nm[z['biome'][q[0],q[1]]]; warm=np.isin(b,[a+n for a in ('','deep_') for n in ('lukewarm_ocean','warm_ocean')]); frozen=np.isin(b,['frozen_ocean','deep_frozen_ocean'])
+	z=np.load(D.path(no)); nm=np.array([str(n).split(':')[1] for n in z['names']]); s=z['sea']; b=S['base']; warm=np.isin(b,[a+n for a in ('','deep_') for n in ('lukewarm_ocean','warm_ocean')]); frozen=np.isin(b,['frozen_ocean','deep_frozen_ocean'])
 	deep,d=S['deep'],S['shore']; ok=s&(d>=SHORE)&(S['rim']>=100); W=S['W']; H=s.shape[0]; km=F*F/1e6; cell=lambda p:(((p[:,1]+HZ)//F).astype(int),((p[:,0]+HX)//F).astype(int)); out={}
 	def away(p,r): m=np.ones(s.shape,bool); m[cell(p)]=False; return ndi.distance_transform_edt(m)*F>=r
-	n,sites,_,_=monuments(no,S); ok&=S['core']>=CRATER['meteorite']; rv=S['rav']; reef=reefs(no,s&~deep&np.isin(b,['warm_ocean','deep_warm_ocean']),d); far=away(np.asarray(graves),GRAVES) if graves is not None and len(graves) else np.ones(s.shape,bool); r=np.random.default_rng([no,31]); f=np.zeros(len(sites),bool); f[r.permutation(len(sites))[:round(len(sites)*FORT)]]=True; out['monument'],out['fortress']=sites[~f],sites[f]
+	n,sites,_,_=monuments(no,S); ok&=S['core']>=CRATER['meteorite']; rv=S['rav']; reef=S['reef']; far=away(np.asarray(graves),GRAVES) if graves is not None and len(graves) else np.ones(s.shape,bool); r=np.random.default_rng([no,31]); f=np.zeros(len(sites),bool); f[r.permutation(len(sites))[:round(len(sites)*FORT)]]=True; out['monument'],out['fortress']=sites[~f],sites[f]
 	mid=scatter(r,(deep&(S['inside']>=300)&(S['rim']>=400)&far&(rv>=room(TIGHT['town']))&(S['core']>=150)&away(sites,400)).astype(float),TOWN['clusters'],TOWN['apart'],W); T=[]; good=deep&(S['inside']>=TOWN['inner'])&(d>=SHORE)&far&(rv>=room(TIGHT['town']))&(S['core']>=120)&away(sites,KEEP['site']+60); groups=[]
 	for c in mid:
 		g=[]

@@ -9,11 +9,13 @@ ndi=D.ndi; F,HX,HZ=20,8000,20000; OUT='feature_writeup/seed_preview/'; INK=(24,2
 CORPSE=dict(n=500,deep=2/3,gap=150)                                                       # ancient corpses on the sea floor per world, 100 blocks and more from a shore (STP-189, STP-209)
 GEODE=dict(monument=(4,8),fortress=(1,3),way=(35,120),open=1.)                            # prismarine geodes around each, blocks from its middle, and per km2 of other deep sea (STP-188)
 BOULDER=dict(clump=(3,7),way=45,volcano=12,island=(1,3),deep=60,ships=100)                # boulders in a clump and its radius; clumps in the sea 500 blocks around a volcano, under each sky island, in deep sea; blocks from ship groups, villages on the coast and straits (STP-208)
-KELP=dict(share=.35,patch=70,kind=350,warm=.2,reef=60)                                    # share of the sea with kelp, width of a forest and of the stretches of one kind in blocks; share in the warm sea, blocks from reefs (agent defaults)
-GROWS=dict(frozen_ocean=('polar',),cold_ocean=('polar','kelp'),ocean=('kelp','ochre'),lukewarm_ocean=('thorny','tongue'),warm_ocean=('tongue',))      # STP-210
+KELP=dict(cold=.30,warm=.20,deep=.5,patch=70,kind=350,reef=60)                           # share of the shallow sea with kelp from frozen to temperate, and in warm and hot sea; the deep sea has so much of that; width of a forest and of the stretches of one kind in blocks; blocks from reefs (STP-217)
+GROWS=dict(frozen_ocean=('polar',),cold_ocean=('polar','kelp'),ocean=('kelp','ochre'),lukewarm_ocean=('kelp','ochre','tongue'),warm_ocean=('tongue',))      # STP-217; lukewarm is the warm sea, warm the hot one
+THORN=dict(coast=300,grave=60,monument=150,sky=40,border=300)                             # thorny kelp alone grows so many blocks around: coasts of volcanoes, scarlet mountains, emerald peaks and mangrove swamps, every wreck of a graveyard, monuments and fortresses, under sky islands, along the world border; as thick there in the deep as in the shallows (STP-218, distances agent defaults)
+SPINY=('volcanic_peaks','volcanic_crater','scarlet_mountains','emerald_peaks','mangrove_swamp')
 KINDS=dict(kelp=(70,170,40),ochre=(226,196,60),polar=(60,214,150),thorny=(170,118,88),tongue=(236,84,104))
 COL=dict(monument=(70,200,170),fortress=(160,110,230),town=(255,214,40),lone=(255,150,40),small=(150,150,156),around=(226,226,230),group=(96,62,40),vmagma=(228,40,24),vrest=(250,170,150),open=(255,255,255),buried=(150,92,46),crater=(255,196,0),hit=(230,36,36),fossil=(244,240,214),vfossil=(244,240,214),cabin=(122,78,44),corpse=(40,160,70),treasure=(255,196,0),geode=(60,220,214),boulder=(28,20,22),ravine=(244,96,12),reef=(255,92,190),volcano=(214,92,84),sky=(206,170,255))
-def features(no,S,x,ships,place=None):                                                    # everything that only the maps need
+def features(no,S,x,ships,graves):                                                    # everything that only the maps need
 	s,deep,d=S['sea'],S['deep'],S['shore']; W=S['W']; r=np.random.default_rng([no,101]); out={}; cell=x['cell']; ok=s&(d>=100)&(S['rim']>=60)
 	def away(p,l): m=np.ones(s.shape,bool); m[cell(p)]=False; return ndi.distance_transform_edt(m)*F>=l
 	n=round(CORPSE['n']*CORPSE['deep']); out['corpse']=np.concatenate([O.scatter(r,(ok&m&(S['rav']>=15)).astype(float),k,CORPSE['gap'],W) for m,k in ((deep,n),(~deep,CORPSE['n']-n))])
@@ -33,8 +35,12 @@ def features(no,S,x,ships,place=None):                                          
 			p=c+r.normal(0,BOULDER['way']/2,2)
 			if all(np.hypot(*(p-q))>=15 for q in g): g.append(p)
 		B+=g
-	out.update(clumps=len(C),boulder=np.array(B),bare=bare); base=np.char.replace(x['base'].astype(str),'deep_',''); soft=lambda b:(lambda u:u/u.std())(ndi.gaussian_filter(r.normal(size=s.shape),b/F/2)); u,v=soft(KELP['patch']),soft(KELP['kind']); hot=base=='warm_ocean'; m=s&(d>=30)&(ndi.distance_transform_edt(~x['reef'])*F>=KELP['reef'])&away(x['met']['small'],O.FALL['crater'][1]/2); q=np.quantile(u[s],(1-KELP['share'],1-KELP['warm'])); m&=np.where(hot,u>=q[1],u>=q[0]); k=np.zeros(s.shape,np.uint8); names=list(KINDS)
-	for b,g in GROWS.items(): h=m&(base==b); k[h]=names.index(g[0])+1; len(g)>1 and k.__setitem__(h&(v>0),names.index(g[1])+1)
+	out.update(clumps=len(C),boulder=np.array(B),bare=bare); base=np.char.replace(x['base'].astype(str),'deep_',''); soft=lambda b:(lambda u:u/u.std())(ndi.gaussian_filter(r.normal(size=s.shape),b/F/2)); u,v=soft(KELP['patch']),soft(KELP['kind']); hot=np.isin(base,('warm_ocean','lukewarm_ocean')); m=s&(d>=30)&(ndi.distance_transform_edt(~x['reef'])*F>=KELP['reef'])&away(x['met']['small'],O.FALL['crater'][1]/2)
+	shoreland=~s&(ndi.distance_transform_edt(~s)*F<=60)&np.isin(nm[z['biome']],SPINY); thorn=(ndi.distance_transform_edt(~shoreland)*F<=THORN['coast'])|~away(graves,THORN['grave'])|~away(x['sites'],THORN['monument'])|(ndi.distance_transform_edt(~sky)*F<=THORN['sky'])|(S['rim']<=THORN['border']); out['thorn']=thorn&s
+	share=np.where(hot,KELP['warm'],KELP['cold'])*np.where(deep&~thorn,KELP['deep'],1.); rank=np.zeros(s.shape); rank[s]=np.argsort(np.argsort(-u[s]))/s.sum(); m&=rank<share; k=np.zeros(s.shape,np.uint8); names=list(KINDS); vr=np.zeros(s.shape); vr[s]=np.argsort(np.argsort(v[s]))/s.sum()
+	for b,g in GROWS.items():
+		for i,a in enumerate(g): k[m&(base==b)&(vr>=i/len(g))&(vr<=(i+1)/len(g))]=names.index(a)+1
+	k[m&thorn]=names.index('thorny')+1
 	out['kelp']=k; out['treasure']=O.treasure(no,S)[0]; return out
 # ── chart
 STEP=(.35,.7,1.,1.5,2.,2.7); SEA=np.array([(206,236,244),(168,216,236),(128,190,224),(84,148,200),(56,112,172),(36,80,142),(22,52,108)],np.float32)
@@ -86,7 +92,7 @@ def main(no,which,r=None):
 	if r is None:
 		import ocean_ships as S_,structure_map as SM
 		K=SM.pack(); K={k:K[k] for k in ('sets','pools','chance','harsh','harsh_groups','hostile')}; K['sets']={n:K['sets'][n] for n in ('boats','settlements','flotsam','sky')}; r=S_.job(no,K)
-	S=O.sea(no); o,x=O.place(no,S,r['grave_at']); x['towns']=np.concatenate([o['town'],o['lone town']]); M=x['met']; ships=np.array([a[1:] for g in r['I'] if g[2] or 'village' in g[0] for a in g[1]]+[q[1:3] for q in r['shut']]+[q[1:3] for q in r['straits']],float); e=features(no,S,x,ships); w=dict(height=r['z']['height']); n={k:len(v) for k,v in o.items()}; f=x['fort']; deep=S['deep']; km=4e-4; names=list(KINDS)
+	S=O.sea(no); o,x=O.place(no,S,r['grave_at']); x['towns']=np.concatenate([o['town'],o['lone town']]); M=x['met']; ships=np.array([a[1:] for g in r['I'] if g[2] or 'village' in g[0] for a in g[1]]+[q[1:3] for q in r['shut']]+[q[1:3] for q in r['straits']],float); e=features(no,S,x,ships,r['grave_at']); w=dict(height=r['z']['height']); n={k:len(v) for k,v in o.items()}; f=x['fort']; deep=S['deep']; km=4e-4; names=list(KINDS)
 	at=lambda m,p:float(m[x['cell'](p)].mean()); print('corpses deep %.2f'%at(deep,e['corpse']),'geodes',len(e['geode']),'clumps',e['clumps'],'boulders',len(e['boulder']),'sky islands without',e['bare'],'treasure',len(e['treasure']),'kelp km2',{k:round(float((e['kelp']==i+1).sum()*km)) for i,k in enumerate(names)},'of',round(float(S['sea'].sum()*km))); print(n)
 	T=cKDTree(e['treasure']); q=np.argwhere(S['sea'])[::50][:,::-1]*F+10.-np.array((HX,HZ)); l=T.query(q)[0]; print('treasure within 800, 2500 blocks of a place at sea: %.0f %%, %.0f %%; of a small ruin %.0f %%'%(100*(l<=800).mean(),100*(l<=2500).mean(),100*(T.query(o['small'])[0]<=2500).mean()))
 	side=[('depth','Sea floor: shallow'),((COL['volcano'],INK),'Volcano'),('','Circle: 1,000 blocks around spawn')]; fl=('ravine',f"Ravine with magma ({len(S['lines']):,})")

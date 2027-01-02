@@ -18,7 +18,7 @@ FROZEN=dict(shallow=.2,deep=.1)                                                 
 SAFE=1500                                                                                 # no pillagers of any kind so close to spawn (STP-132)
 AVOID=dict(villager=500,raft=200)                                                         # villager ships and rafts keep so far from pillager ships and forts of any other group (STP-130, STP-140)
 CLEAR=dict(monument=250,grave=300)                                                          # villager ships, their groups, ship villages and ships off villages: blocks from monuments and fortresses, and from every wreck of a graveyard; rafts alone are free (STP-178, STP-179)
-DRIFT=dict(ship=25,raft=17,wreck=30,step=10,most=200)                                    # blocks from the middle line of a ravine (it is up to 19 wide) for boats, rafts, and partial or full wrecks at sea; where one lies too near it moves to the nearest free place, up to so far (STP-206)
+DRIFT=dict(ship=25,raft=17,wreck=30,step=10,most=300,sky=40)                                    # blocks from the middle line of a ravine (it is up to 19 wide) for boats, rafts, and partial or full wrecks at sea; where one lies too near it moves to the nearest free place, up to so far (STP-206); blocks around the footprint of a sky island without boats (STP-219)
 RAFTS=dict(gap=130,patch=1100,uneven=.75)                                                 # raft starts are free of the ships' slots: smallest distance between two, and how large and how strong the busy and empty patches of sea are (STP-137)
 COASTAL=150                                                                               # a fort so close to the sea is a coast fort: pillager ships off its shore, as off an island fort; forts farther inland have none and are not on these maps (STP-138)
 RAID=dict(n=(3,6),villager=(1,3),pillager=(1,3),sunk=(1,2),apart=2500,reach=150)           # raiding parties in deep sea: per world; villager ships or rafts, pillager ships, whole wrecks on the floor; blocks between two, size (STP-131)
@@ -27,7 +27,7 @@ FLEET=(2,5)                                                                     
 STRAIT=dict(widest=1000,least=130,sea=3.,detour=2500,share=.3,gap=900,between=2500,land=45)            # blockades in straits: widest and narrowest from shore to shore in blocks, least water on both sides in km² (else it is a bay), shortest way around in blocks, share that gets one, longest way around first, blocks between two straits and between two blockades, blocks kept from land
 FORK=dict(open=(200,650),arm=160,share=.5,mouth=.3)                                        # the same where three or more channels meet: distance of the middle from land, narrowest channel; share of the forks, share of the large river mouths (STP-127)
 PORT=dict(medium=1,large=2,town=3)                                                        # villager ships off a village that touches the coast, by its size (STP-108)
-SKY=dict(island=.6,villages=7,way=(40,150))                                               # villager groups beside sky islands (share) and sky villages over the sea (number), blocks from the edge of the footprint
+SKY=dict(villages=7)                                               # villager groups beside sky villages over the sea; none at sky islands any more (STP-219)
 LAKE=dict(raft=.3,least=.1,debris=6.); RIVER=dict(raft=.1,large=3000,every=5000)          # rafts: chance per lake of this size in km² and per river this long; debris: per km² of lake, one per so many blocks of river
 MOUTH=dict(debris=(7,14),partial=(1,4),reach=380)                                         # at the sea end of a large river
 FAN=dict(boost=dict(n=(40,66),long=950,half=.62),small=dict(n=(9,16),long=380,half=.5))   # driftwood at river mouths: pieces, length in blocks, half of the angle
@@ -39,7 +39,7 @@ VILL={'antiquetradingship:antique_trading_ship':1,'towns_and_towers:village_ocea
 UNIQUE={'volcanic_peaks':'Volcano','volcanic_crater':'Volcano','mirage_isles':'Mirage isle','scarlet_mountains':'Scarlet mountains','emerald_peaks':'Emerald peaks','mushroom_fields':'Mushroom island','warped_mesa':'Warped mesa'}
 CLIFF=('white_cliffs','basalt_cliffs','stony_shore','frozen_cliffs','granite_cliffs','yosemite_cliffs','glacial_chasm')
 SIZES=('debris','partial','full')
-LONE=dict(partial=450,full=150); SHALLOW=2/3                                               # wrecks outside graveyards and fleets; share of all partial and full wrecks at sea that lies in shallow water
+LONE=dict(partial=450,full=150); HUNG=(3,6); SHALLOW=2/3                                               # wrecks outside graveyards and fleets; whole wrecks hanging in a ravine, per world (STP-216); share of all partial and full wrecks at sea that lies in shallow water
 COAST=22.; OPEN=3.5; BORDER=14.; DEEP=3.5; EDGE=(600,1400)                               # debris per km²: at the shore, in shallow water away from it, at the border up to 600 blocks (normal again at 1,400), on the deep floor
 BEACHED=dict(debris=450,partial=30,full=5)
 GRAVE=dict(sigma=230,reach=550,n=(16,29),mix=(.40,.45,.15),some=.6,others=5)               # one graveyard: spread and largest distance in blocks, pieces, debris / partial / full; share of the unique islands that have any; graveyards elsewhere
@@ -168,8 +168,7 @@ def job(no,K):
 	sky=z['sky']>0; SJ,sn=ndi.label(ndi.binary_dilation(sky,iterations=3)); SD=ndi.distance_transform_edt(~sky)*F; skies=[]
 	for k in range(1,sn+1):
 		if (sky&(SJ==k)).sum()<40: continue
-		skies.append(k); m=np.argwhere(s&(SJ!=k)&(SD>=SKY['way'][0])&(SD<=SKY['way'][1])&(ndi.distance_transform_edt(SJ!=k)*F<=SKY['way'][1])&(shore>=60))
-		if len(m) and rng.random()<SKY['island']: c=m[rng.integers(len(m))]; I.append(('merchants beside a sky island',[g for g in merchants(rng,c[1]*F+10-HX,c[0]*F+10-HZ) if not at(sky,g[1],g[2])],True))
+		skies.append(k)
 	V=[r for r in SM.place(w,K,False,only=('sky',)) if 'skyvillage' in r[2] and at(s,r[3],r[4]) and 200<=at(shore,r[3],r[4])<=1000 and at(rim,r[3],r[4])>=1500]
 	for r in [V[i] for i in rng.permutation(len(V))[:SKY['villages']]]:
 		u=rng.uniform(0,6.283); a,c=r[3]+np.cos(u)*130,r[4]+np.sin(u)*130
@@ -241,15 +240,16 @@ def job(no,K):
 		for q_,lo,hi,gap_,kind in ((n[0],0,60,40,None),(n[1],50,RAID['reach'],50,'pillager'),(n[2],20,120,30,('full','sunk'))):
 			for _ in range(q_): g=around(rng,(X,Z),1,lo,hi,gap_,kind or ('villager' if ice or rng.random()<.5 else 'raft'),g)
 		I.append(('raiding party',g,True)); WR.append(('whole wrecks at a raiding party',[a for a in g if a[0]==('full','sunk')],True))
-	BED=SI.sea(no); drifted=Counter()
+	BED=SI.sea(no); drifted=Counter(); roof=SD<=DRIFT['sky']
 	def drift(parts,least):                                                                  # off the ravines, in the same depth of sea
 		out=[]
 		for j,a in enumerate(parts):
 			d_=least(a)
-			if d_ and at(s,a[1],a[2]) and BED['tree'].query(a[1:])[0]<d_:
+			boat_=isinstance(a[0],str)
+			if d_ and at(s,a[1],a[2]) and (BED['tree'].query(a[1:])[0]<d_ or boat_ and at(roof,a[1],a[2])):
 				rest=[b_ for k_,b_ in enumerate(parts) if k_!=j and k_>j]+out; rest=[b_ for b_ in rest if b_[0]!='village']; was=at(deep,a[1],a[2]); q_=None
 				for l in range(DRIFT['step'],DRIFT['most']+1,DRIFT['step']):
-					c=[(a[1]+np.cos(u)*l,a[2]+np.sin(u)*l) for u in np.linspace(0,2*np.pi,max(8,l//6),False)]; c=[p_ for p_ in c if abs(p_[0])<HX-20 and abs(p_[1])<HZ-20 and at(s,*p_) and at(deep,*p_)==was and at(shore,*p_)>=min(40,at(shore,a[1],a[2])) and all(np.hypot(p_[0]-b_[1],p_[1]-b_[2])>=(18 if 'raft' in (a[0],b_[0]) else 34) for b_ in rest)]
+					c=[(a[1]+np.cos(u)*l,a[2]+np.sin(u)*l) for u in np.linspace(0,2*np.pi,max(8,l//6),False)]; c=[p_ for p_ in c if abs(p_[0])<HX-20 and abs(p_[1])<HZ-20 and at(s,*p_) and at(deep,*p_)==was and not (boat_ and at(roof,*p_)) and at(shore,*p_)>=min(40,at(shore,a[1],a[2])) and all(np.hypot(p_[0]-b_[1],p_[1]-b_[2])>=(18 if 'raft' in (a[0],b_[0]) else 34) for b_ in rest)]
 					c=[p_ for p_,e in zip(c,BED['tree'].query(c)[0]) if e>=d_] if c else c
 					if c: q_=c[0]; break
 				k_=a[0] if isinstance(a[0],str) else 'wreck'; drifted[k_+(' moved' if q_ else ' left out')]+=1
@@ -327,6 +327,11 @@ def job(no,K):
 				if meta: g+=[piece(rng,'debris',a_,c_) for _,a_,c_ in around(rng,(X,Z),int(rng.integers(1,5)),12,48,14,'x',[('x',X,Z)])[1:]]
 				WR.append(('wreck with debris' if len(g)>1 else 'wreck',g,len(g)>1))
 	WR=[(g[0],q_,g[2]) for g in WR if (q_:=drift(g[1],lambda a:0 if a[0][1]=='beached' or a[0][0]=='debris' and a[0][1]!='floating' else DRIFT['wreck']))]; most['ravines']=dict(drifted)
+	rng=R(17); hung=[]
+	for i in rng.permutation(len(BED['lines'])):
+		v=BED['lines'][i]; X,Z=map(float,v[len(v)//2])
+		if len(hung)>=rng.integers(HUNG[0],HUNG[1]+1): break
+		if at(shore,X,Z)>=200 and wk.free(X,Z,200) and all(np.hypot(X-a,Z-c_)>=2500 for a,c_ in hung): hung.append((X,Z)); WR.append(('wreck hanging in a ravine',[(('full','sunk'),X,Z)],False))
 	# ── debris: thick at the shore and along the border, a thin uneven blanket on the deep floor
 	wave=np.clip(1+.55*soft(rng,60)+.25*soft(rng,18),.15,2.3); edge=np.interp(rim,EDGE,(1,0)); rate=np.where(shal,OPEN+(COAST-OPEN)*np.exp(-shore/170),DEEP*wave); rate=np.where(s&inner,np.maximum(rate,edge*BORDER*(.6+.4*wave)),0); n_=int(rate.sum()*KM); db=Near()
 	WR+=[('debris',[piece(rng,'debris',X,Z)],False) for X,Z in spots(rng,rate,n_,40,db,'debris')]
@@ -428,7 +433,7 @@ def main():
 	im.save(OUT+'ships_35_wrecks_close.png'); print(im.size)
 	# the new places from close up
 	G=lambda M,n:next((g for g in M if n in g[0] and g[1]),None); mid=lambda g:(np.mean([a[-2] for a in g[1]]),np.mean([a[-1] for a in g[1]])); every=r['DW']+r['WR']+r['I']; towns=[g for g in r['I'] if g[0]=='ships off a village' and len(g[1])==3]
-	P_=[('Raiding party in deep sea',G(r['I'],'raiding party')),('Blockade in a strait (hulls point the way they face)',G(r['I'],'blockade, strait')),('Blockade where channels fork',G(r['I'],'blockade, fork')),('Blockade at a river mouth',G(r['I'],'blockade, river mouth')),('Wide driftwood fan, warm river mouth',G(r['DW'],'wide fan')),('Small fan, temperate river mouth',G(r['DW'],'small fan')),('Merchants beside a sky island, driftwood below',G(r['I'],'beside a sky island')),('Merchants beside a sky village',G(r['I'],'beside a sky village')),('Pillager ships at a fort island',G(r['I'],'off a fort')),('Ships off a large coastal village',towns[0] if towns else None),('Raft on a large lake',G(r['I'],'raft on a lake')),('Wreck buried in the desert',G(r['WR'],'desert'))]; P_=[(t,mid(g)) for t,g in P_ if g]
+	P_=[('Raiding party in deep sea',G(r['I'],'raiding party')),('Blockade in a strait (hulls point the way they face)',G(r['I'],'blockade, strait')),('Blockade where channels fork',G(r['I'],'blockade, fork')),('Blockade at a river mouth',G(r['I'],'blockade, river mouth')),('Wide driftwood fan, warm river mouth',G(r['DW'],'wide fan')),('Small fan, temperate river mouth',G(r['DW'],'small fan')),('Whole wreck hanging in a ravine',G(r['WR'],'hanging')),('Merchants beside a sky village',G(r['I'],'beside a sky village')),('Pillager ships at a fort island',G(r['I'],'off a fort')),('Ships off a large coastal village',towns[0] if towns else None),('Raft on a large lake',G(r['I'],'raft on a lake')),('Wreck buried in the desert',G(r['WR'],'desert'))]; P_=[(t,mid(g)) for t,g in P_ if g]
 	rows=(len(P_)+2)//3; im=Image.new('RGB',(36+3*(c+36),300+rows*(c+66)),(252,252,250)); d=ImageDraw.Draw(im); d.text((36,14),f'Seed {no}: the new places from close up',font=fo(44,True),fill=INK)
 	legend(d,[('pillager','Pillager ship'),('villager','Villager ship'),('raft','Villager raft'),('wood','Driftwood'),(('debris','sunk'),'Debris, sunk'),(('partial','sunk'),'Partial wreck, sunk'),(('full','beached'),'Mostly full wreck, buried')]+PLACES+[('outline','One group')],36,84,im.width-72,27,1.4)
 	for m,(t,(X,Z)) in enumerate(P_):
