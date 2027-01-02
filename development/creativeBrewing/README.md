@@ -11,7 +11,7 @@ Brewing, alcohol and potions in one jar, made for the Creative Engineering pack:
 
 ## Requirements
 
-Required: Forge 43 and Creative Common 1.3.0, Creative Compat 1.0.0, Creative Atmosphere 1.0.0, Creative Delight 1.1.0,
+Required: Forge 43 and Creative Common 1.4.0, Creative Compat 1.0.0, Creative Atmosphere 1.0.0, Creative Delight 1.1.0,
 Creative Loot 1.0.0 and MoreJS 0.3.0, or newer, with what those require (see
 [Creative Delight](../creativeDelight/README.md)). Other integrations are optional.
 

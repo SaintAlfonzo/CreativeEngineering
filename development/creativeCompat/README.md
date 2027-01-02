@@ -11,7 +11,7 @@ section of `creativecompat-common.toml` (all on by default).
 
 ## Requirements
 
-Required: Forge 43 and Creative Common 1.3.0 or newer (and through it KubeJS, Rhino and Architectury). Every other mod is
+Required: Forge 43 and Creative Common 1.4.0 or newer (and through it KubeJS, Rhino and Architectury). Every other mod is
 optional.
 
 ## AI disclosure

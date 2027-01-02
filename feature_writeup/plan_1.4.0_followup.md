@@ -4,7 +4,7 @@
 **Type:** plan ([layout.md](todo/layout.md) type b). The running record of this batch; any agent working on it adds to it.
 Row status and row text stay in `todo.csv`: link row ids.
 
-**State: open for additions, not started.** It follows the unattended run r0101 ([plan_1.4.0_run.md](plan_1.4.0_run.md)).
+**State: in work since 2027-01-02** (owner's execution prompt). It follows the unattended run r0101 ([plan_1.4.0_run.md](plan_1.4.0_run.md)).
 The owner adds work before it runs (section "Adding to this plan"). Nothing here is built, run or uploaded until the
 owner pastes the execution prompt.
 
@@ -42,9 +42,9 @@ Answers of 2027-01-01 to the questions of run r0101 (source: AskUserQuestion). T
 
 | Step | Rows | Who | Built | Run state | Blocker |
 |---|---|---|---|---|---|
-| 1 Records | `publish-readiness #5` | agent | no | no game needed | none |
-| 2 Data and config | `pack/release #5`, `pack/server #38`, `jei-coverage #48` | agent | no | not run | none |
-| 3 Java | `potions #13`, `food-tuning #94`, `camera-bags #7`, `raspberry-pie-publish #50` | agent, one code writer | no | not run | none |
+| 1 Records | `publish-readiness #5` | agent | 2027-01-02 | no game needed | none |
+| 2 Data and config | `pack/release #5`, `pack/server #38`, `jei-coverage #48` | agent | 2027-01-02 | not run | none |
+| 3 Java | `potions #13`, `food-tuning #94`, `camera-bags #7`, `raspberry-pie-publish #50` | agent, one code writer | 2027-01-02 | not run | none |
 | 4 Versions, build, install | `publish-readiness #14` | agent | no | not run | steps 2 and 3, and every added code row |
 | 5 Server tests | rows of 2 to 4 | runner | - | not run | owner's prompt |
 | 6 Client tests | rows of 2 to 4, `jei-coverage #34` | runner | - | not run | owner's prompt |
@@ -148,3 +148,8 @@ that testing needs, without asking. Never run on my saves.
 - 2027-01-01: plan written from the owner's answers on r0101. Nothing built or run.
 - 2027-01-02: license question settled, texture rows and notice written (step 1). RN-D2 and RN-D4 found already answered.
 - 2027-01-02: owner answered RN-D1 (partly), D3 and D10; Liquid Diet Log added to step 3.
+- 2027-01-02, execution: steps 1 to 3 built. Found on the way: the "old" config copy of step 1 was the newer one except for the food
+  order, so the right copy was first brought up to the live file. The drink blacklist also lost five drinks the pack removed on
+  2026-12-28. Names: "Cherry Pie" is the pack's own name since 2026-12-28, so its old "Placed" rule is gone; the two Incomplete
+  Sandwich names do not change in game.
+- 2027-01-02: step 4 source: 12 jars need Creative Common 1.4.0 (checked against the published 1.3.0 jar); Labels and Magic stay at 1.3.0.

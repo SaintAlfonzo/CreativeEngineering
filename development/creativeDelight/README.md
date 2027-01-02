@@ -10,7 +10,7 @@ namespace; their sources are in [members/](members/). Made for the Creative Engi
 
 Required: Forge 43 and:
 
-- Creative Common 1.3.0, Creative Compat 1.0.0, Creative Atmosphere 1.0.0 and Creative Loot 1.0.0, or newer
+- Creative Common 1.4.0, Creative Compat 1.0.0, Creative Atmosphere 1.0.0 and Creative Loot 1.0.0, or newer
 - KubeJS Create 1902.2.4 or newer (which needs Create), KubeJS Delight 1.1.2 or newer, LootJS 2.9.1 or newer
 
 Farmer's Delight 1.2.4 is nested in this jar; do not install it separately. Integrations with other food and cooking
