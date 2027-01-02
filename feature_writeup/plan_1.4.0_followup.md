@@ -45,7 +45,7 @@ Answers of 2027-01-01 to the questions of run r0101 (source: AskUserQuestion). T
 | 1 Records | `publish-readiness #5` | agent | 2027-01-02 | no game needed | none |
 | 2 Data and config | `pack/release #5`, `pack/server #38`, `jei-coverage #48` | agent | 2027-01-02 | not run | none |
 | 3 Java | `potions #13`, `food-tuning #94`, `camera-bags #7`, `raspberry-pie-publish #50` | agent, one code writer | 2027-01-02 | not run | none |
-| 4 Versions, build, install | `publish-readiness #14` | agent | no | not run | steps 2 and 3, and every added code row |
+| 4 Versions, build, install | `publish-readiness #14` | agent | 2027-01-02, 15 jars installed | not run | none |
 | 5 Server tests | rows of 2 to 4 | runner | - | not run | owner's prompt |
 | 6 Client tests | rows of 2 to 4, `jei-coverage #34` | runner | - | not run | owner's prompt |
 | 7 Close | all | agent | - | - | steps 1 to 6 |
@@ -153,3 +153,6 @@ that testing needs, without asking. Never run on my saves.
   2026-12-28. Names: "Cherry Pie" is the pack's own name since 2026-12-28, so its old "Placed" rule is gone; the two Incomplete
   Sandwich names do not change in game.
 - 2027-01-02: step 4 source: 12 jars need Creative Common 1.4.0 (checked against the published 1.3.0 jar); Labels and Magic stay at 1.3.0.
+- 2027-01-02: step 4: 15 jars built and installed, the old Creative Common 1.3.0 and Raspberry Pie 1.0.0 moved to `jar_archive/displaced/`.
+  The build stopped once on a lost refmap of Brewin', Vinery and Vintage ([root-gradle-build](agent_notes/root-gradle-build.md)); a clean of
+  the three fixed it.

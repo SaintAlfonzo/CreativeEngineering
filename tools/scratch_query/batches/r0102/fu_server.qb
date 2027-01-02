@@ -1,0 +1,145 @@
+# SPDX-License-Identifier: GPL-3.0-only
+# Run r0102 (plan_1.4.0_followup.md step 5, 2027-01-02): server rows of the follow-up build, superflat (group A), one boot. x 342000 to 342095.
+# /zsv is tools/scratch_query/r0102_srv_probe.js, copied in by the prep line.
+
+@@section 1
+@@title 1.4.0 follow-up: load check, Dioxide brew, drinks and diet lists, eyes of ender
+@@family server/player/food
+@@feature hostile_delight potions raspberry_pie creative_loot
+@@phase server
+@@date 2027-01-02
+@@reviewed 2027-01-02
+@@prep difficulty=normal spawn-monsters=false spawn-animals=false spawn-npcs=false
+@@prep run cp "$INST/tools/scratch_query/r0102_srv_probe.js" kubejs/server_scripts/zz_r0102_srv_probe.js
+@@jars creativecommon creativebrewing creativedelight creativeloot solraspberrypie creativedevtools
+@@sources feature_writeup/plan_1.4.0_followup.md
+@@code development/creativeBrewing/src/main/resources/kubejs_startup/creativebrewing/potions.js kubejs/generation_scripts/stacks/stack_sizes.json defaultconfigs/solapplepie-server.toml
+
+## SQ-UPG-17 | The server loads with Creative Common 1.4.0 and Raspberry Pie 1.1.0
+@group A
+@family server/load/pack
+@feature publish_readiness
+@commands the log of this boot and the jars in mods/
+@pass one jar each of Creative Common (1.4.0) and Raspberry Pie (1.1.0); no missing dependency, no failed mixin, no KubeJS error at startup
+@fails a version range of the 12 jars that ask for Common 1.4.0; an `Error` line of KubeJS names its script
+@from publish-readiness #14
+@code development/creativeCommon/gradle.properties development/solRaspberryPie/gradle.properties
+shell ls mods | grep -iE '^(creativecommon|solraspberrypie)-' | tee /dev/stderr | sort | tr '\n' ' ' | grep -qx 'creativecommon-1.4.0.jar solRaspberryPie-1.1.0.jar '
+shell ! grep -nE 'Mixin apply .*failed|MixinApplyError|InvalidInjectionException|InjectionError|Missing or unsupported mandatory dependencies|requires .* creativecommon' logs/latest.log
+shell grep -nE '\[KubeJS (Server|Startup)/?\]?.*(Error|#[0-9]+: )|Failed to load script|kubejs.*ERROR' logs/latest.log logs/kubejs/*.txt | head -5; ! grep -qE 'ERROR' logs/kubejs/startup.txt logs/kubejs/server.txt
+> zsv mixin brightspark.asynclocator.AsyncLocator creativeloot$
+> zsv mixin brightspark.asynclocator.logic.EnderEyeItemLogic creativeloot$
+expect \[zsv\] mixin brightspark\.asynclocator\.AsyncLocator creativeloot\$=true
+expect \[zsv\] mixin brightspark\.asynclocator\.logic\.EnderEyeItemLogic creativeloot\$=true
+
+## HTD-08 | Dioxide is brewed from Awkward and a fugu slice; the fillet brews nothing, Poison II and the slice still give Toxin
+@group A
+@family server/blocks/food
+@feature hostile_delight potions
+@commands five brewing stands: Awkward + Fugu Slice, Dioxiding + gunpowder, splash Dioxiding + dragon's breath, Awkward + Guardian Fillet, Poison II + Fugu Slice; the same asked of the recipe registry
+@pass Dioxiding as potion, splash, lingering; the fillet's bottle stays Awkward and the fillet stays; Toxin from Poison II
+@fails DIOXIDE_POTION_MIXES (potions.js); a fillet that brews: DioxideBrewingMixin
+@from potions #13
+@code development/creativeBrewing/src/main/resources/kubejs_startup/creativebrewing/potions.js
+pace 0.4
+> forceload add 342000 34000 342031 34015
+sleep 2
+> say HTD-08 begin
+> cdevtest potion minecraft:awkward oceansdelight:fugu_slice,hostiledelight:guardianfillet
+> cdevtest potion minecraft:strong_poison oceansdelight:fugu_slice
+expect verb=potion potion=minecraft:awkward ingredient=oceansdelight:fugu_slice output="?minecraft:potion hostiledelight:dioxiding
+expect verb=potion potion=minecraft:awkward ingredient=hostiledelight:guardianfillet output="?nothing
+expect verb=potion potion=minecraft:strong_poison ingredient=oceansdelight:fugu_slice output="?minecraft:potion creativecommon:toxin
+> setblock 342002 -60 34004 minecraft:brewing_stand{Fuel:20b,Items:[{Slot:0b,id:"minecraft:potion",Count:1b,tag:{Potion:"minecraft:awkward"}},{Slot:3b,id:"oceansdelight:fugu_slice",Count:1b}]}
+> setblock 342006 -60 34004 minecraft:brewing_stand{Fuel:20b,Items:[{Slot:0b,id:"minecraft:potion",Count:1b,tag:{Potion:"hostiledelight:dioxiding"}},{Slot:3b,id:"minecraft:gunpowder",Count:1b}]}
+> setblock 342010 -60 34004 minecraft:brewing_stand{Fuel:20b,Items:[{Slot:0b,id:"minecraft:splash_potion",Count:1b,tag:{Potion:"hostiledelight:dioxiding"}},{Slot:3b,id:"minecraft:dragon_breath",Count:1b}]}
+> setblock 342014 -60 34004 minecraft:brewing_stand{Fuel:20b,Items:[{Slot:0b,id:"minecraft:potion",Count:1b,tag:{Potion:"minecraft:awkward"}},{Slot:3b,id:"hostiledelight:guardianfillet",Count:1b}]}
+> setblock 342018 -60 34004 minecraft:brewing_stand{Fuel:20b,Items:[{Slot:0b,id:"minecraft:potion",Count:1b,tag:{Potion:"minecraft:strong_poison"}},{Slot:3b,id:"oceansdelight:fugu_slice",Count:1b}]}
+sleep 25
+> data get block 342002 -60 34004 Items
+> data get block 342006 -60 34004 Items
+> data get block 342010 -60 34004 Items
+> data get block 342014 -60 34004 Items
+> data get block 342018 -60 34004 Items
+expect 342002, -60, 34004 has the following block data: (?=.*id: "minecraft:potion")(?=.*Potion: "hostiledelight:dioxiding")(?!.*fugu_slice)
+expect 342006, -60, 34004 has the following block data: (?=.*id: "minecraft:splash_potion")(?=.*Potion: "hostiledelight:dioxiding")
+expect 342010, -60, 34004 has the following block data: (?=.*id: "minecraft:lingering_potion")(?=.*Potion: "hostiledelight:dioxiding")
+expect 342014, -60, 34004 has the following block data: (?=.*Potion: "minecraft:awkward")(?=.*hostiledelight:guardianfillet)
+expect 342018, -60, 34004 has the following block data: .*Potion: "creativecommon:toxin"
+> fill 342000 -60 34000 342031 -55 34015 minecraft:air
+> kill @e[type=minecraft:item,x=342000,y=-64,z=34000,dx=31,dy=20,dz=15]
+> forceload remove 342000 34000 342031 34015
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity|or incomplete command)|Incorrect argument for command|That position is not loaded)
+
+## SQ-RPI-113 | Fermented Spider Eye counts in the diet and stacks to 64; Dragon Brew is a drink outside Spice of Life's count
+@group A
+@feature raspberry_pie
+@commands both items and two controls (an apple, a hot cocoa) asked of Raspberry Pie's diversity table, the drinks tag and Spice of Life's blacklist; the eye's stack size
+@pass the eye: diversity 1.0909, no drink, counted, stack 64; the apple is counted, no drink; Dragon Brew and the cocoa are drinks and not counted
+@fails diversity/creativedelight.json, stack_sizes.json, defaultconfigs/solapplepie-server.toml (only new worlds read it)
+@from pack/release #5
+@code development/creativeDelight/src/main/resources/solraspberrypie/diversity/creativedelight.json kubejs/generation_scripts/stacks/stack_sizes.json defaultconfigs/solapplepie-server.toml
+> zsv food minecraft:fermented_spider_eye
+> zsv food minecraft:apple
+> zsv food brewinandchewin:dragon_brew
+> zsv food farmersdelight:hot_cocoa
+> cdevtest item minecraft:fermented_spider_eye
+expect \[zsv\] food minecraft:fermented_spider_eye diversity=1\.0909 drink=false counted=true
+expect \[zsv\] food minecraft:apple diversity=\d\S* drink=false counted=true
+expect \[zsv\] food brewinandchewin:dragon_brew diversity=\S+ drink=true counted=false
+expect \[zsv\] food farmersdelight:hot_cocoa diversity=\S+ drink=true counted=false
+expect verb=item item=minecraft:fermented_spider_eye .*max_stack=64\b
+reject (\[zsv\] error|\[cdevtest\] .*(done=0|error=))
+
+## LOOT-26 | Eyes of ender with no stronghold in reach drop back, none is lost
+@group A
+@family server/player/gameplay
+@feature creative_loot
+@commands a survival bot throws 12 eyes one after another in a superflat world
+@pass 12 eyes lie in the world or with the bot afterwards; no error of the search. The throw toward a real stronghold is LOOT-26's first half, for play
+@fails AsyncEnderEyeMixin, CappedLocate.keepEye: without it an eye with nothing found is lost
+@odds vanilla drops an eye back with 80 %: 12 of 12 by luck 7 %
+@from Ocean structures session, two mixins that no game had run
+@code development/creativeLoot/src/main/java/com/SaintAlfonzo/creativeloot/mixin/AsyncEnderEyeMixin.java development/creativeLoot/src/main/java/com/SaintAlfonzo/creativeloot/treasure/CappedLocate.java
+pace 0.4
+> forceload add 342064 34000 342095 34031
+sleep 2
+> say LOOT-26 begin
+> locate structure minecraft:stronghold
+> pbot spawn l26 342080.5 -60 34016.5 minecraft:overworld survival
+waitlog \[starter-kit\] .* kit given to l26 30
+> clear l26
+> pbot pickup l26 off
+> item replace entity l26 weapon.mainhand with minecraft:ender_eye 12
+> pbot useitem l26 main
+sleep 1
+> pbot useitem l26 main
+sleep 1
+> pbot useitem l26 main
+sleep 1
+> pbot useitem l26 main
+sleep 1
+> pbot useitem l26 main
+sleep 1
+> pbot useitem l26 main
+sleep 1
+> pbot useitem l26 main
+sleep 1
+> pbot useitem l26 main
+sleep 1
+> pbot useitem l26 main
+sleep 1
+> pbot useitem l26 main
+sleep 1
+> pbot useitem l26 main
+sleep 1
+> pbot useitem l26 main
+sleep 1
+> pbot inv l26
+sleep 12
+> execute as @e[type=minecraft:item,x=342000,y=-64,z=33900,dx=200,dy=200,dz=260] run data get entity @s Item
+shell n=$(sed -n '/LOOT-26 begin/,$p' logs/latest.log | grep 'has the following entity data' | grep ender_eye | grep -oE 'Count: [0-9]+' | awk '{s+=$2} END{print s+0}'); echo "eyes dropped: $n"; [ "$n" = 12 ]
+reject \[treasure\] the search of a map
+> pbot remove l26
+> kill @e[type=minecraft:item,x=342000,y=-64,z=33900,dx=200,dy=200,dz=260]
+> forceload remove 342064 34000 342095 34031

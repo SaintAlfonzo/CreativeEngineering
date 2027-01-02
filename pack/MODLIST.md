@@ -137,7 +137,7 @@ Full data (ids, sha1, download urls) is in `manifest.json`.
 | both | Create: Vintage Improvements | `vintageimprovements` | 1.19.2-0.2.0.3 | `vintageimprovements-1.19.2-0.2.0.3.jar` | [CF](https://www.curseforge.com/minecraft/mc-mods/create-vintage-improvements/files/5661435) [MR](https://modrinth.com/mod/create-vintage-improvements/version/nXivVakq) |
 | both | creativeatmosphere-1.0.0 | `creativeatmosphere` |  | `creativeatmosphere-1.0.0.jar` | local |
 | both | creativebrewing-1.0.0.jar | `creativebrewing` | Unknown | `creativebrewing-1.0.0.jar` | local |
-| both | creativecommon-1.3.0 | `creativecommon` |  | `creativecommon-1.3.0.jar` | local |
+| both | creativecommon-1.4.0 | `creativecommon` |  | `creativecommon-1.4.0.jar` | local |
 | both | creativecompat-1.1.0 | `creativecompat` |  | `creativecompat-1.1.0.jar` | local |
 | both | CreativeCore | `creativecore` | 2.11.28 | `CreativeCore_FORGE_v2.11.28_mc1.19.2.jar` | [CF](https://www.curseforge.com/minecraft/mc-mods/creativecore/files/5491926) [MR](https://modrinth.com/mod/creativecore/version/FHuLs5LQ) |
 | both | creativedelight-1.1.0.jar | `creativedelight` | Unknown | `creativedelight-1.1.0.jar` | local |
@@ -372,7 +372,7 @@ Full data (ids, sha1, download urls) is in `manifest.json`.
 | both | Sky Structures | `sky_structures` | Sky Structures 1.0.0 | `Sky Structures 1.0.0 - 1.19.2.jar` | [CF](https://www.curseforge.com/minecraft/mc-mods/sky-structures/files/4416898) |
 | both | Smaller Nether Portals | `smallernetherportals` | 1.19.2-3.6-fabric+forge+neo | `smallernetherportals-1.19.2-3.6.jar` | [CF](https://www.curseforge.com/minecraft/mc-mods/smaller-nether-portals/files/4963859) [MR](https://modrinth.com/mod/smaller-nether-portals/version/rHtuDJM0) |
 | both | Snow! Real Magic! ⛄ (Neo/Forge) | `snowrealmagic` | 6.5.4 | `SnowRealMagic-1.19.2-forge-6.5.4.jar` | [CF](https://www.curseforge.com/minecraft/mc-mods/snow-real-magic/files/4779691) [MR](https://modrinth.com/mod/snow-real-magic/version/BywGg9xj) |
-| both | solRaspberryPie-1.0.0.jar | `solraspberrypie` | Unknown | `solRaspberryPie-1.0.0.jar` | local |
+| both | solRaspberryPie-1.1.0 | `solraspberrypie` |  | `solRaspberryPie-1.1.0.jar` | local |
 | both | Sooty Chimneys | `sootychimneys` | 1.2.1 | `sootychimneys-1.19.2-1.2.1.jar` | [CF](https://www.curseforge.com/minecraft/mc-mods/sooty-chimneys/files/5060719) [MR](https://modrinth.com/mod/sooty-chimneys/version/IdmSySlD) |
 | both | Sophisticated Backpacks | `sophisticatedbackpacks` | 1.19.2-3.20.2.1035 | `sophisticatedbackpacks-1.19.2-3.20.2.1035.jar` | [CF](https://www.curseforge.com/minecraft/mc-mods/sophisticated-backpacks/files/5194759) [MR](https://modrinth.com/mod/sophisticated-backpacks/version/1TblkbcZ) |
 | both | Sophisticated Core | `sophisticatedcore` | 1.19.2-0.6.4.730 | `sophisticatedcore-1.19.2-0.6.4.730.jar` | [CF](https://www.curseforge.com/minecraft/mc-mods/sophisticated-core/files/5870031) [MR](https://modrinth.com/mod/sophisticated-core/version/LRDUyYPU) |
@@ -464,8 +464,8 @@ Full data (ids, sha1, download urls) is in `manifest.json`.
 | `creativeworldgen-1.0.0.jar` | `moremooblooms` | 1.1.0 | `moreMooblooms-1.1.0.jar` |
 | `creativeworldgen-1.0.0.jar` | `babymobs` | 1.1.0 | `babyMobs-1.1.0.jar` |
 | `creativeworldgen-1.0.0.jar` | `terrablender` | 2.0.1.128 | `terrablenderStub-2.0.1.128.jar` |
-| `solRaspberryPie-1.0.0.jar` | `solapplepie` | 1.19.2-2.2.0 | `solapplepie-1.19.2-2.2.0.jar` |
-| `solRaspberryPie-1.0.0.jar` | `solcarrot` | 1.19.2-1.14.0 | `SoL-Carrot-1.19.2-1.14.0.jar` |
+| `solRaspberryPie-1.1.0.jar` | `solapplepie` | 1.19.2-2.2.0 | `solapplepie-1.19.2-2.2.0.jar` |
+| `solRaspberryPie-1.1.0.jar` | `solcarrot` | 1.19.2-1.14.0 | `SoL-Carrot-1.19.2-1.14.0.jar` |
 
 ## Resource packs
 
