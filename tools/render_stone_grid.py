@@ -55,7 +55,7 @@ def kind(family):
 
 PX, TEXT, WIDE = 64, 17, 10  # half a block's width in the picture, caption size, columns in a band
 TYPES = ('chiseled', 'cracked', 'pillar', 'column', 'tile', 'brick', 'polished', 'smooth', 'lamp')
-# the end stone sets the owner chose (2027-01-02); they are the columns at the top of the end stone sheet. A
+# the end stone sets the owner chose; they are the columns at the top of the end stone sheet. A
 # (shape, full block) pair is a block that does not exist yet, drawn as the vanilla brick shape with that block's texture
 IW, AP, SMOOTH = 'immersive_weathering:cracked_end_stone_brick', 'architects_palette:', 'geode:smooth_end_stone'
 DONORS = ('', 'minecraft:end_stone_brick_slab', 'minecraft:end_stone_brick_stairs', 'minecraft:end_stone_brick_wall',
@@ -309,7 +309,7 @@ def candidates(blocks):
 	sheet(bands, 'which set becomes Cut: polished cut or castel tiles', OUT / 'cut_candidates.png')
 
 
-# the focused review sheets (owner, 2027-01-02): vanilla stone and cobblestone in any mod's variant, no other stone
+# the focused review sheets (owner): vanilla stone and cobblestone in any mod's variant, no other stone
 # types. The Quark cobblestone brick sets are already cut (D3)
 QUALIFIERS = set('mossy cracked chiseled smooth polished small cut brick bricks tile tiles castel pillar paver pavers very sandy '
 	'snowy kelpy overgrown wall slab stairs vertical pane bars block the of'.split())
