@@ -55,13 +55,33 @@ def kind(family):
 
 PX, TEXT, WIDE = 64, 17, 10  # half a block's width in the picture, caption size, columns in a band
 TYPES = ('chiseled', 'cracked', 'pillar', 'column', 'tile', 'brick', 'polished', 'smooth', 'lamp')
-# the end stone set the owner chose (2027-01-02); its columns come first on the end stone sheet
-IW, AP = 'immersive_weathering:cracked_end_stone_brick', 'architects_palette:'
-END_SET = (('Bricks', ('minecraft:end_stone_bricks', 'minecraft:end_stone_brick_slab', 'minecraft:end_stone_brick_stairs',
-		'minecraft:end_stone_brick_wall', 'quark:end_stone_brick_vertical_slab')),
-	('Cracked', (AP + 'cracked_end_stone_bricks', IW + '_slab', IW + '_stairs', IW + '_wall', IW + '_vertical_slab')),
-	('Choral', (AP + 'choral_end_stone_bricks',)), ('Heavy', (AP + 'heavy_end_stone_bricks',)),
-	('Heavy cracked', (AP + 'heavy_cracked_end_stone_bricks',)), ('Chiseled', (AP + 'chiseled_end_stone_bricks',)))
+# the end stone sets the owner chose (2027-01-02); they are the columns at the top of the end stone sheet. A
+# (shape, full block) pair is a block that does not exist yet, drawn as the vanilla brick shape with that block's texture
+IW, AP, SMOOTH = 'immersive_weathering:cracked_end_stone_brick', 'architects_palette:', 'geode:smooth_end_stone'
+DONORS = ('', 'minecraft:end_stone_brick_slab', 'minecraft:end_stone_brick_stairs', 'minecraft:end_stone_brick_wall',
+	'quark:end_stone_brick_vertical_slab')
+
+
+def planned(full, shapes=(1, 2, 3, 4)):
+	return tuple((k, full) for k in shapes)
+
+
+END_SET = (('Bricks', ('minecraft:end_stone_bricks', *DONORS[1:])),
+	('Cracked', (IW + 's', IW + '_slab', IW + '_stairs', IW + '_wall', IW + '_vertical_slab')),
+	*((name, (AP + i + '_end_stone_bricks', *planned(AP + i + '_end_stone_bricks')))
+		for name, i in (('Choral', 'choral'), ('Heavy', 'heavy'), ('Heavy cracked', 'heavy_cracked'))),
+	('Smooth', (SMOOTH, SMOOTH + '_slab', SMOOTH + '_stairs', SMOOTH + '_wall', *planned(SMOOTH, (4,)))))
+
+
+class Reskin(S.Look):
+	"""Draws a block with every face in one texture."""
+
+	def __init__(self, texture):
+		super().__init__(PX, 'plains', 0)
+		self.texture = texture
+
+	def quads(self, st):
+		return [(q[0], self.texture, *q[2:]) for q in super().quads(st)]
 
 
 def wrap(text, font, width):
@@ -147,7 +167,15 @@ def material(item):
 
 	def cell(b):
 		i = b['id']
-		return (S.draw(B.wall(i) if i.endswith(B.JOINED) else {(0, 0, 0): B.state(i)}, look), b['name'], i)
+		return (picture(i, look), b['name'], i)
+
+	def picture(i, view):
+		return S.draw(B.wall(i) if i.endswith(B.JOINED) else {(0, 0, 0): B.state(i)}, view)
+
+	def new(shape, full):
+		skin = Reskin(look.quads(B.state(full))[0][1])
+		name = f'{by[full]["name"].removesuffix("s")} {SHAPES[shape].split(" /")[0].title()}'
+		return picture(DONORS[shape], skin), name, 'new, not built yet'
 
 	names = {}
 	for b in got:
@@ -175,9 +203,9 @@ def material(item):
 	bands, done = [], set()
 	if mat == 'end_stone':
 		by = {b['id']: b for b in kept}
-		cols = [(n, {r: cell(by[i]) for r, i in enumerate(ids) if i in by}) for n, ids in END_SET]
+		cols = [(n, {r: new(*i) if isinstance(i, tuple) else cell(by[i]) for r, i in enumerate(ids)}) for n, ids in END_SET]
 		done = {i for _, ids in END_SET for i in ids}
-		bands.append(('The chosen end stone set', SHAPES, [c for c in cols if c[1]]))
+		bands.append(('The chosen end stone sets', SHAPES, cols))
 	rest = {f: {k: b for k, b in c.items() if b['id'] not in done} for f, c in families.items()}
 	order = lambda f: (f.split(':')[1].replace('polished_', '').replace('cut_', ''), not f.startswith('minecraft:'), f)
 	cols = [(f, {r: cell(b) for r, b in rest[f].items()}) for f in sorted(sets, key=lambda f: (kind(f), order(f))) if len(rest[f]) > 1]

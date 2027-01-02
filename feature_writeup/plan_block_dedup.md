@@ -19,6 +19,7 @@ Rows: `python3 tools/todo.py find --plan plan_block_dedup.md --open`. Open quest
 | D6 | "pin a brick review and put both twigs and iw cracked bricks as brick variants to keep" | Keep `twigs:cracked_bricks` and `immersive_weathering:cracked_bricks`; a brick review is pinned | 2027-01-02 | owner, chat |
 | D7 | "use the create deco catwalks" | Cut `design_decor:{brass,copper,iron,zinc}_catwalk` | 2027-01-02 | owner, chat |
 | D8 | "architects palette cracked endstone looks much better than iw, can that cracked texture be wrapped around the rest of the set? if so, include the cracked endstone, choral endstone, heavy and cracked heavy endstone, end vertical slab, and chiseled end stone bricks as the end stone set" | The end stone set: vanilla end stone blocks, Architects Palette's cracked, choral, heavy, heavy cracked and chiseled bricks, the end stone brick vertical slab, and Immersive Weathering's cracked slab, stairs, wall and vertical slab with Architects Palette's cracked texture. Immersive Weathering's full cracked block is then the spare one (cut with step 3) | 2027-01-02 | owner, chat |
+| D10 | "use iw cracked with the ap texture on in for the cracked end brick, give smooth endstone a vertical slab, give choral, heavy, and heavy cracked an endstone palette, and leave chiseled to be matched with the rest of the sets 1 off blocks like chiseled and pillars" | Replaces D8's set. Chosen sets, each a block, slab, stairs, wall and vertical slab: vanilla bricks; cracked (Immersive Weathering's blocks with Architects Palette's texture, its full block included, so Architects Palette's cracked block is the spare); choral, heavy and heavy cracked (new shapes); smooth (Geode, new vertical slab). Chiseled stays a single block, to be matched later with the other one-off blocks (chiseled, pillars) | 2027-01-02 | owner, chat |
 
 ## Goal
 
@@ -34,6 +35,7 @@ decisions: the shape list itself is not chosen yet.
 | 1 Evaluate | Sheets: [walls](renders/block_cut/walls/), [duplicates](audits/2027-01-02/dupes.md), [calcite](renders/block_cut/stone/calcite.png), [dripstone](renders/block_cut/stone/dripstone.png), [tuff](renders/block_cut/stone/tuff.png), [end stone](renders/block_cut/stone/end_stone.png), [andesite](renders/block_cut/stone/andesite.png), [stone](renders/block_cut/stone/stone.png), [small stones](renders/block_cut/stone/small_stones.png), [all stones](renders/block_cut/stone/) (`tools/render_stone_grid.py`, list [blocks.csv](renders/block_cut/stone/blocks.csv)) | agent, owner marks | sheets made 2027-01-02; marks open |
 | 2 Textures and names | Very Mossy Bricks texture on the vanilla brick, names | agent | done 2027-01-02 (needs a restart to see) |
 | 3 Cuts | Unregister the marked ids of Quark, Twigs, Architects Palette, Design n' Decor and Redeco with a swap for each to the kept block (`tools/gen_block_cuts.py`, registration mixins) | agent, one code writer | not started: after step 1, so each jar is built once |
+| 3b New shapes | The 13 end stone blocks of D10 (`decor-and-framed-blocks #33`, ids under our own mod), drawn on the sheet from the existing textures | agent, one code writer | not started: with step 3 |
 | 4 Moss stages | Vanilla -> Mossy -> Very Mossy in Immersive Weathering's moss spread, including recipes and shears | agent | not started |
 | 5 Test | Server: ids gone, old blocks in a save become the kept ones, growth stages. Client: names, textures, JEI | runner | not started |
 
@@ -49,3 +51,4 @@ decisions: the shape list itself is not chosen yet.
   duplicate nothing and SecurityCraft's blocks left out; walls, panes and bars drawn as a 2x2 run.
 - 2027-01-02: Immersive Weathering's cracked end stone brick models point at Architects Palette's texture
   (`kubejs/assets/immersive_weathering/models/block/`, no art copied; seen after a resource reload).
+- 2027-01-02: end stone sheet shows the six chosen sets side by side, the 13 missing blocks marked "new, not built yet".
