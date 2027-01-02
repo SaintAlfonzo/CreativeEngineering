@@ -12,14 +12,20 @@ import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.inventory.Slot;
 
 /**
- * Drawn from Minecraft's own chest picture: its top edge, its blank strip repeated over the bag's area and its player
- * inventory make a 176x166 panel; one of its slot frames is drawn per bag slot wherever the menu put it.
+ * Drawn from Minecraft's own chest picture, so it follows resource packs: its top edge, its player inventory with the line
+ * of the "Inventory" label, and plain panel between the two. One of its slot frames is drawn per bag slot wherever the
+ * menu put it.
  */
 public class CameraBagScreen extends AbstractContainerScreen<CameraBagMenu> {
 
     private static final ResourceLocation CHEST = new ResourceLocation("textures/gui/container/generic_54.png");
-    /** Rows of the chest picture: the top up to its first slots, the strip above the player's slots, those slots. */
-    private static final int TOP_H = 17, BLANK_V = 125, BLANK_H = 14, INVENTORY_V = 139, INVENTORY_H = 83;
+    /** Rows of the chest picture: the top up to its first slots; the "Inventory" label with the player's slots. */
+    private static final int TOP_H = 17, INVENTORY_V = 126, INVENTORY_H = 96;
+    /**
+     * Plain panel in the chest picture: the label's line, right of the label. Resource packs may draw a name plate behind
+     * the label, so the left half of that line is no plain panel. EDGE is the panel's border at both sides.
+     */
+    private static final int PLAIN_U = 88, PLAIN_V = 126, PLAIN_W = 80, PLAIN_H = 12, EDGE = 7, EDGE_V = 17;
     /** A slot frame of the chest picture. */
     private static final int SLOT_U = 7, SLOT_V = 17, SLOT_SIZE = 18;
 
@@ -40,10 +46,15 @@ public class CameraBagScreen extends AbstractContainerScreen<CameraBagMenu> {
         RenderSystem.setShaderColor(1.0F, 1.0F, 1.0F, 1.0F);
         RenderSystem.setShaderTexture(0, CHEST);
         blit(pose, leftPos, topPos, 0, 0, imageWidth, TOP_H);
-        int inventoryY = imageHeight - INVENTORY_H;
-        for (int y = TOP_H; y < inventoryY; y += BLANK_H) {
-            blit(pose, leftPos, topPos + y, 0, BLANK_V, imageWidth, Math.min(BLANK_H, inventoryY - y));
+        int inventoryY = imageHeight - INVENTORY_H, right = imageWidth - EDGE;
+        for (int y = TOP_H; y < inventoryY; y += PLAIN_H) {
+            int h = Math.min(PLAIN_H, inventoryY - y);
+            for (int x = EDGE; x < right; x += PLAIN_W) {
+                blit(pose, leftPos + x, topPos + y, PLAIN_U, PLAIN_V, Math.min(PLAIN_W, right - x), h);
+            }
         }
+        blit(pose, leftPos, topPos + TOP_H, 0, EDGE_V, EDGE, inventoryY - TOP_H);
+        blit(pose, leftPos + right, topPos + TOP_H, right, EDGE_V, EDGE, inventoryY - TOP_H);
         blit(pose, leftPos, topPos + inventoryY, 0, INVENTORY_V, imageWidth, INVENTORY_H);
 
         for (int index = 0; index < menu.bagSize(); index++) {

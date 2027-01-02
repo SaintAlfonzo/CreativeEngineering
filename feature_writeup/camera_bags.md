@@ -147,3 +147,6 @@ Also R4-04 (remap), R4-05 (basics), R4-06 (slot count), R4-11 (dye) in [plan_1.0
 - 2026-11-21: the old plain `exposure_extras:camera_bag` (no `exposureextras` twin: only the three tiers are registered)
   loads as a Leather Camera Bag with its contents; stacks past the leather bag's slots spill on open (`spillOverflow`).
   Owner ruling R2, plan_scratch_findings_1121 F9; row SQ-RFX-27.
+- 2027-01-02: the screen is drawn from Minecraft's chest picture instead of Spice of Life's panel (`camera-bags #7`, CB-12). Plain panel comes
+  from the right half of the "Inventory" line only: the pack's GUI pack has a name plate in the left half, which the first build repeated
+  over the whole panel.

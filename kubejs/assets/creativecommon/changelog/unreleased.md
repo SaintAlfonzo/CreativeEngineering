@@ -383,6 +383,7 @@
 - **Changed:** Each sea grape stem block drops a kelp [nothing], and the stems have the colors of kelp.
 - **Changed:** Bats drop Bat Wings only to a knife [half the time without one].
 - **Fixed:** Dyed camera bags wash in a water cauldron.
+- **Changed:** Camera bags open on a chest panel in the style of the resource pack [lunch box panel].
 - **Fixed:** The manasteel hoe tills 3x3 [4x4].
 - **Fixed:** The golden goose egg skips a torch, flower or rail cell.
 - **Fixed:** Quark cut vines stay on walls.
