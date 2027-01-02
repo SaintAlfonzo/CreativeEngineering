@@ -7,7 +7,7 @@ R=S.R; INK=(24,24,28); fo=lambda n:S.font(n); look=S.Look(44,'plains',0); ns='oc
 def raw(p): return Image.open(io.BytesIO(R.asset('assets/oceanic_delight/textures/'+p+'.png')[0])).convert('RGBA')      # with every picture of a moving texture
 def tex(p,i=0):
 	im=raw(p); w=im.width; im=im.crop((0,i*w,w,(i+1)*w)).convert('RGBA'); c=Image.new('RGBA',(w,w),BG+(255,)); c.alpha_composite(im); return c.resize((N,N),Image.NEAREST)
-def strip(p): 
+def strip(p):
 	im=raw(p); n=im.height//im.width; o=Image.new('RGBA',(n*(N//2)+(n-1)*4,N//2),S.BACK[:3]+(255,))
 	for i in range(n): o.paste(tex(p,i).resize((N//2,N//2),Image.NEAREST),(i*(N//2+4),0))
 	return o
