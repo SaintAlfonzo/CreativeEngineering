@@ -6,6 +6,7 @@
 //   - no banned item is left in any rewritten table
 //   - packed food is a split: loose + crates keep the loose entry's old share, crates take `rate` of it
 //   - reverted tables start from vanilla's pools
+//   - times(): the items a table gives on average grew by the factor, and a full roll fits a chest
 //   - restored injections, aliases and '#tag' rules landed
 // The mod-config switches (PneumaticCraft / Lightman) are read from the real config files.
 //   node tools/loot_tuning_sim.js                 summary + checks
@@ -218,6 +219,20 @@ for (const a of aliases) if (!after[a] || !created.has(a)) problems.push(`alias 
 const gfBook = e => isItem(e) && norm(e.name) === 'minecraft:enchanted_book' && (e.functions || []).some(f => /goldenfood:gf_enchantment/.test(f.tag || ''))
 const gfTables = Object.entries(after).filter(([, t]) => t.pools.some(p => (p.entries || []).some(gfBook))).map(([id]) => id)
 if (gfTables.length) problems.push(`Golden Food book still in: ${gfTables.join(', ')}`)
+
+// times(): average and largest yield of a table, counted from its pools
+const mean = v => v == null ? 1 : typeof v === 'number' ? v : (v.min + v.max) / 2
+const most = v => v == null ? 1 : typeof v === 'number' ? v : v.max
+const perEntry = e => (e.functions || []).filter(f => norm(f.function) === 'minecraft:set_count' && !f.add).map(f => mean(f.count)).pop() ?? 1
+for (const [id, op] of Object.entries(T.ops)) {
+	if (op.times === 1) continue
+	const sum = pools => pools.reduce((s, p) => s + mean(p.rolls) * p.entries.filter(isItem).reduce((q, e) => q + (e.weight ?? 1) * perEntry(e), 0) / total(p), 0)
+	if (!after[id]) { problems.push(`${id}: marked for times but not rewritten`); continue }
+	const was = sum(basePools(id)), now = sum(after[id].pools), slots = after[id].pools.reduce((s, p) => s + most(p.rolls), 0)
+	console.log(`times: ${id} gives ${now.toFixed(1)} items on average, ${was.toFixed(1)} before, in ${slots} stacks at most`)
+	if (Math.abs(now / was - op.times) > 0.02) problems.push(`${id}: ${(now / was).toFixed(2)} times the yield, want ${op.times}`)
+	if (slots > 27) problems.push(`${id}: up to ${slots} stacks, a chest has 27 slots`)
+}
 
 // tag rules
 for (const r of T.patterns.filter(r => r.key.startsWith('#'))) {

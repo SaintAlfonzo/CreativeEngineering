@@ -258,4 +258,10 @@
 		],
 	}])
 
+	// ── buried treasure: three times the yield ───────────────────────────────────────────────
+	// The way to one is long in the new worlds (STP-245). For now only more of the same; its own loot, and poorer chests
+	// with the next map in them, are loot-tables #13.
+
+	L.times('minecraft:chests/buried_treasure', 3)
+
 })()

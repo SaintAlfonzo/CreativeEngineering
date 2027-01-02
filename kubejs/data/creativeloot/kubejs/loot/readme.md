@@ -77,10 +77,11 @@ KubeJS ignores this `.md` and the `.json` files here (it only loads `.js`).
 | `L.addPool(tables, poolJson)` | append a whole pool |
 | `L.restoreInjection(tables, poolJson, { mod })` | a mod's code-injected pool, re-added only where a jar/datapack override of the vanilla table made Forge skip it |
 | `L.useVanilla(tables, { winner })` | swap a jar's override of a vanilla table back to vanilla's pools |
+| `L.times(tables, factor)` | everything the table itself gives, factor times over: larger stacks, more rolls where nothing has a count |
 | `L.alias(missing, source or [pools])` | create a table containers name but nobody ships |
 
 Precedence: bans, then an item's own `loot_config.json` entry, then patterns in file order, then script rules in
-call order. Per table the order is alias, useVanilla, addPool/restore, add, pack/companion, tuning, so a rule on a
+call order. Per table the order is alias, useVanilla, addPool/restore, add, pack/companion, tuning, times, so a rule on a
 packed or added item still applies, and removing a packed or added item switches it off. `#tag` rules read the tag
 from the same reload (`95_tag_capture.js`); define tags in `tags/loottags.js` with `global.tags`.
 

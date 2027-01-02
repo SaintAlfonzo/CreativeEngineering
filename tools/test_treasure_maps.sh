@@ -28,9 +28,16 @@ done
 # the calls in Async Locator that get the limit of 5,000 blocks
 AL="$(ls development/creativeCommon/libs/async-locator-forge-*.jar | head -1)"
 for t in 'MerchantLogic lambda$updateMapAsync$4(net.minecraft.tags.TagKey' 'MerchantLogic lambda$updateMapAsync$6(net.minecraft.core.HolderSet' \
-		'ExplorationMapFunctionLogic updateMapAsync('; do
+		'ExplorationMapFunctionLogic updateMapAsync(' 'EnderEyeItemLogic locateAsync('; do
 	javap -p -c -cp "$AL" "brightspark.asynclocator.logic.${t%% *}" > "$T/members.txt"
 	awk -v m="${t#* }" '/^  [a-z].*\(/ { in_ = index($0, m) > 0 } in_ && /AsyncLocator.locate:/ { hit = 1 } END { exit !hit }' "$T/members.txt" \
 		|| { echo "FAIL no locate call in $t"; exit 1; }
 done
+# dolphins: the call and its tag sit in a mixin of Async Locator; the whole limit hangs on AsyncLocator.locate and that tag
+javap -p -c -cp "$AL" brightspark.asynclocator.mixins.DolphinSwimToTreasureGoalMixin > "$T/members.txt"
+grep -B12 'AsyncLocator.locate:' "$T/members.txt" | grep -q 'StructureTags.f_215883_\|StructureTags.DOLPHIN_LOCATED\|StructureTags\.f_' || { echo "FAIL dolphins don't search a structure tag"; exit 1; }
+javap -p -s -cp "$AL" brightspark.asynclocator.AsyncLocator | grep -q 'ServerLevel;Lnet/minecraft/tags/TagKey;Lnet/minecraft/core/BlockPos;IZ)' || { echo "FAIL no AsyncLocator.locate for tags"; exit 1; }
+# the eye of ender's only boolean is whether it drops when its flight ends
+[ "$(javap -p -cp "$SRG" net.minecraft.world.entity.projectile.EyeOfEnder | grep -c 'boolean f_')" = 1 ] && javap -p -cp "$SRG" net.minecraft.world.entity.projectile.EyeOfEnder | grep -q 'boolean f_36954_' \
+	|| { echo "FAIL no EyeOfEnder.surviveAfterDeath"; exit 1; }
 grep -q '^ALL [0-9]* OK' "$T/out.txt"

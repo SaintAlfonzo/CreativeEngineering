@@ -68,5 +68,3 @@ decisions: the shape list itself is not chosen yet.
 - 2027-01-02: end stone sheet shows the six chosen sets side by side, the 13 missing blocks marked "new, not built yet".
 - 2027-01-02: stone sheets show the chosen sets (natural, polished, Smooth, small bricks) above the unchosen ones;
   andesite alloy catwalk and sheet left out. Nothing built.
-- 2027-01-02: owner pinned this work as a high-priority 1.4.0 item (rows `decor-and-framed-blocks #30` to
-  `#33` and `#35`).

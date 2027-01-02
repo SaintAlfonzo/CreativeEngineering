@@ -7,6 +7,8 @@
 		"defaultRequire": 1
 	},
 	"mixins": [
+		"AsyncDolphinMixin",
+		"AsyncEnderEyeMixin",
 		"AsyncLootMapMixin",
 		"AsyncMerchantMapMixin",
 		"ChunkGeneratorLimitMixin",

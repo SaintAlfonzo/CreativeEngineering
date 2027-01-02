@@ -1151,6 +1151,8 @@ Each wants your eyes; the readings are the orchestrator's from the pictures ([ru
 - **LOOT-17** Hover an unread Buried Treasure Map (`/loot give @s loot minecraft:chests/shipwreck_map`), then use it near a coast -> green line "Use to search for the location", then a map with a red X | `lootr #3`, [creative_loot.md](../creative_loot.md) 2e
 - **LOOT-18** Use an unread map in the Nether -> "You can't seem to determine the location from here" above the hotbar, the map stays unread | `lootr #3`
 - **LOOT-24** Hover an unread Buried Treasure Map, then an unread shipwreck map -> the first has two green lines, the second of them "Lots of treasure is buried where it's warm"; the shipwreck map has only "Use to search for the location" | `lootr #3`, [creative_loot.md](../creative_loot.md) 2e
+- **LOOT-26** Throw an eye of ender in a world without structures -> it rises, hovers and drops back as an item | `magic-recipes #4`, [creative_loot.md](../creative_loot.md) 2e
+- **DA-19** Look at a sea grape plant beside kelp -> the same greens, blue fruit | `ocean-foods #6`, [sea grapes](../renders/structures/sea_grapes.png)
 
 ## Wandering Trader (loot_and_trade)
 

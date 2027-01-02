@@ -196,9 +196,14 @@ in Common; what the pools hold is still `kubejs/server_scripts/economy/wandering
 - **Limit of 5,000 blocks for every map** (STP-227, `searchLimitBlocks`): unread maps, maps villagers sell (vanilla,
   Lightman's Currency, Cloud Storage) and the other loot maps. `CappedLocate` takes the place of Async Locator's call in
   `mixin/AsyncMerchantMapMixin`, `mixin/AsyncLootMapMixin` and Creative Worldgen's `AsyncMapTrades`; `SearchLimit` and
-  `mixin/ChunkGeneratorLimitMixin` skip every start too far away before its chunk loads. /locate, eyes of ender and
-  dolphins are unchanged. A villager with nothing in reach drops the offer or shows it as out of stock, as Async Locator's
+  `mixin/ChunkGeneratorLimitMixin` skip every start too far away before its chunk loads. Only /locate has no
+  limit. A villager with nothing in reach drops the offer or shows it as out of stock, as Async Locator's
   config says.
+- **Eyes of ender and dolphins** have the same limit (STP-246, `mixin/AsyncEnderEyeMixin`, `mixin/AsyncDolphinMixin`). An eye with no
+  stronghold in reach rises and drops back; Async Locator alone would lose it. Whether that is a problem: `magic-recipes #4`.
+- **Yield of buried treasure** (STP-245): three times the table's own loot, 92 items on average [31], in at most 25 of 27 slots:
+  `L.times` in `loot/07_rules.js`, larger stacks, and three rolls where nothing has a count (3 Hearts of the Sea). What mods add
+  after the roll is unchanged. Loot of its own, and poorer chests with the next map: `loot-tables #13`.
 - **Tooltip** of unread buried treasure maps: "Lots of treasure is buried where it's warm".
 - **Who opened what** (`TreasureRecords`): saved per dimension in `data/creativeloot_treasure.dat`. `mixin/LootTableFillMixin`
   sees a chest roll `minecraft:chests/buried_treasure`; a Lootr chest rolls once per player, a plain chest once for the
@@ -280,11 +285,18 @@ stronghold corridor, crossing and common). Not in `dustrial_decor:chests/dungeon
   5,000 blocks from the villager; with none in reach the offer is missing or out of stock.
 - [ ] **LOOT-24 Tooltip:** hover an unread Buried Treasure Map -> two green lines, "Use to search for the location" and
   "Lots of treasure is buried where it's warm"; an unread shipwreck map has only the first.
+- [ ] **LOOT-25 Treasure yield:** `/loot give @s loot minecraft:chests/buried_treasure` 5 times -> each time 3 Hearts of the Sea
+  and stacks of 3 to 12 iron and gold, 12 to 24 emeralds or 3 to 6 diamonds; `/loottuning` counts 1 multiplied table.
+- [ ] **LOOT-26 Eye of ender:** survival, overworld near spawn: throw an eye -> it flies toward a stronghold at most 5,000 blocks
+  away. Throw one in a world without structures -> it rises, hovers and drops as an item, never lost.
+- [ ] **LOOT-27 Dolphin:** feed a dolphin raw cod by the sea -> it swims toward a wreck or an ocean ruin at most 5,000 blocks away;
+  the server does not stutter.
 - [ ] **LOOT-09 Remains:** remains in the Visceral Heap -> a hit breaks them and drops bones; they never despawn. Queue
   SQ-LOOT-09.
 
 ## 5. History
 
+- 2027-01-02: buried treasure gives three times as much, eyes of ender and dolphins search 5,000 blocks at most; LOOT-25 to LOOT-27.
 - 2027-01-02: all map searches end at 5,000 blocks, unread maps remember searched areas, second tooltip line; LOOT-22 to LOOT-24.
 - 2027-01-01: treasure maps search when used (section 2e, `lootr #3`); LOOT-17 to LOOT-21, offline `tools/test_treasure_maps.sh`.
 - 2026-11-24: the Wandering Trader spawn wait and offer counts moved in from Creative Common (section 2d; W2-2,

@@ -48,15 +48,18 @@
 		t.add(e, 'creativedelight:fishing_net/ocean', ['#minecraft:is_ocean', 'minecraft:deep_warm_ocean'])
 		t.add(e, 'creativedelight:fishing_net/river', ['#minecraft:is_river', 'terralith:warm_river'])
 
-		// Kelp by climate (fishing_net/any_kelp.json; STP-217, STP-224, STP-230), at the plant the net searches. Deep temperate
-		// sea counts as cold; thorny kelp has the biomes its coasts belong to; every other biome gives plain kelp.
+		// Kelp by climate (fishing_net/any_kelp.json; STP-236), at the plant the net searches: where each kelp grows, as far as
+		// the biome tells. Deep lukewarm covers the deep sea of the warm and of the hot band: kelp and ochre. Thorny kelp has the
+		// biomes its coasts belong to; every other biome gives plain kelp; nothing grows in the shallow warm ocean.
 		t.add(e, 'creativedelight:fishing_net/polar_kelp',
-			['minecraft:frozen_ocean', 'minecraft:deep_frozen_ocean', 'minecraft:cold_ocean', 'minecraft:deep_cold_ocean', 'minecraft:deep_ocean'])
-		t.add(e, 'creativedelight:fishing_net/ochre_kelp', ['minecraft:ocean', 'minecraft:lukewarm_ocean', 'minecraft:deep_lukewarm_ocean'])
-		t.add(e, 'creativedelight:fishing_net/tongue_kelp', ['#creativedelight:fishing_net/warm_ocean'])
+			['minecraft:frozen_ocean', 'minecraft:deep_frozen_ocean', 'minecraft:deep_cold_ocean'])
+		t.add(e, 'creativedelight:fishing_net/ochre_kelp',
+			['minecraft:lukewarm_ocean', 'minecraft:deep_lukewarm_ocean', 'minecraft:deep_warm_ocean'])
+		t.add(e, 'creativedelight:fishing_net/tongue_kelp', ['minecraft:lukewarm_ocean'])
 		t.add(e, 'creativedelight:fishing_net/thorny_kelp',
 			['terralith:volcanic_peaks', 'terralith:volcanic_crater', 'terralith:scarlet_mountains', 'terralith:emerald_peaks', 'minecraft:mangrove_swamp'])
 		t.add(e, 'creativedelight:fishing_net/no_plain_kelp',
-			['minecraft:frozen_ocean', 'minecraft:deep_frozen_ocean', 'minecraft:warm_ocean', 'minecraft:deep_warm_ocean', '#creativedelight:fishing_net/thorny_kelp'])
+			['minecraft:frozen_ocean', 'minecraft:deep_frozen_ocean', 'minecraft:lukewarm_ocean', 'minecraft:warm_ocean',
+				'minecraft:deep_warm_ocean', '#creativedelight:fishing_net/thorny_kelp'])
 	})
 })()

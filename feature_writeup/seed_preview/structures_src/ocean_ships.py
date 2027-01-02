@@ -14,6 +14,7 @@ CHANCE=dict(pillager=lambda d,x,z:(.1+.9*min(d/2000,1))*(.85+.3*abs(z)/HZ)*(.4+1
 	villager=lambda d,x,z:(.04+.50*(1-min(d/1200,1)))*(.35+1.3*(1-abs(x)/HX)),            # more near shores and near x = 0
 	raft=lambda d,x,z:.35+.65*(1-np.minimum(d/3000,1)))                                          # slightly more near shores
 GROUPS=dict(fleet=.35,convoy=.3,merchants=.4); OFF=dict(share=.2,fleet=.75,way=(240,420))  # share of the starts that become a group; villages with pillagers off the shore, share of fleets among them, blocks off the shore
+ICE=.35                                                                                   # ships and rafts in an iced over sea, against the same place without ice; rafts do not start there at all (STP-109, STP-247)
 FROZEN=dict(shallow=.2,deep=.1)                                                            # share of the pieces in a frozen sea that lie on the ice (STP-126)
 SAFE=1500                                                                                 # no pillagers of any kind so close to spawn (STP-132)
 AVOID=dict(villager=500,raft=200)                                                         # villager ships and rafts keep so far from pillager ships and forts of any other group (STP-130, STP-140)
@@ -24,7 +25,7 @@ COASTAL=150                                                                     
 RAID=dict(n=(3,6),villager=(1,3),pillager=(1,3),sunk=(1,2),apart=2500,reach=150)           # raiding parties in deep sea: per world; villager ships or rafts, pillager ships, whole wrecks on the floor; blocks between two, size (STP-131)
 BLOCK=dict(step=105,jitter=28,gap=85)                                                     # ships of a blockade along the channel: blocks between two, and at least; fleets at sea: from 44 (STP-134)
 FLEET=(2,5)                                                                               # ships in a fleet, more of them the deeper the sea (STP-106)
-STRAIT=dict(widest=1000,least=130,sea=3.,detour=2500,share=.3,gap=900,between=2500,land=45)            # blockades in straits: widest and narrowest from shore to shore in blocks, least water on both sides in km² (else it is a bay), shortest way around in blocks, share that gets one, longest way around first, blocks between two straits and between two blockades, blocks kept from land
+STRAIT=dict(widest=1000,least=130,sea=3.,detour=2500,share=.35,gap=900,between=2500,land=45)            # blockades in straits: widest and narrowest from shore to shore in blocks, least water on both sides in km² (else it is a bay), shortest way around in blocks, share that gets one, longest way around first, blocks between two straits and between two blockades, blocks kept from land
 FORK=dict(open=(200,650),arm=160,share=.5,mouth=.3)                                        # the same where three or more channels meet: distance of the middle from land, narrowest channel; share of the forks, share of the large river mouths (STP-127)
 PORT=dict(medium=1,large=2,town=3)                                                        # villager ships off a village that touches the coast, by its size (STP-108)
 SKY=dict(villages=7)                                               # villager groups beside sky villages over the sea; none at sky islands any more (STP-219)
@@ -43,7 +44,8 @@ LONE=dict(partial=450,full=150); HUNG=(3,6); SHALLOW=2/3                        
 COAST=22.; OPEN=3.5; BORDER=14.; DEEP=3.5; EDGE=(600,1400)                               # debris per km²: at the shore, in shallow water away from it, at the border up to 600 blocks (normal again at 1,400), on the deep floor
 BEACHED=dict(debris=450,partial=30,full=5)
 GRAVE=dict(sigma=230,reach=550,n=(16,29),mix=(.40,.45,.15),some=.6,others=5)               # one graveyard: spread and largest distance in blocks, pieces, debris / partial / full; share of the unique islands that have any; graveyards elsewhere
-WOOD=dict(thin=2.5,high=10.,flotillas=6)                                                  # against the first trial; rate off mangrove swamps and jungle in warm seas (others 1, deserts 0); flotillas per world
+WOOD=dict(thin=2.5,high=10.,more=3.,flotillas=6,clear=30)                                 # against the first trial; rate off mangrove swamps and jungle in warm seas (others 1, deserts 0), and three times as much there without taking any from the other coasts (STP-243); flotillas per world; blocks it keeps from everything else at the surface: it comes last and gives way (STP-244)
+PULL=dict(partial=14.,full=14.,reach=170)                                                 # large lone wrecks beside cliffs, against the best place elsewhere (1); how far from the cliffs (STP-242)
 def wood_of(n,f,u):                                                                       # wood of a land biome (agent default)
 	if n=='mangrove_swamp': return 'mangrove'
 	if f=='Jungle' or n=='basalt_cliffs': return 'jungle'
@@ -180,8 +182,18 @@ def job(no,K):
 	for i in np.unique(rv[:,2]):
 		v=rv[rv[:,2]==i][:,:2]; l=float(np.hypot(*np.diff(v,axis=0).T).sum()); e=[q_ for q_ in (v[0],v[-1]) if at(inland,q_[1],q_[0])<=100]; e=min(e,key=lambda q_:np.hypot(*q_)) if e else None; RV.append((int(i),v,l,e))      # sea level rivers flow toward spawn (RIV-25): of two sea ends the nearer one is the mouth
 		if l>=RIVER['large'] and rng.random()<RIVER['raft']: c=v[rng.integers(len(v)//5,len(v)*4//5)]; I.append(('raft on a river, '+('underground' if at(h,c[1],c[0])>=95 else 'open'),[('raft',float(c[1]),float(c[0]))],False))
+	thin=R(18); keep_=[]; iced=Counter()                                                   # every group that lies in iced over water stays with this chance
+	for g in I:
+		p_=[a for a in g[1] if a[0] in ('pillager','off village','villager','raft')]
+		if p_ and at(s,*p_[0][1:]) and at(icy,*p_[0][1:]):
+			if thin.random()>=ICE: iced['dropped']+=1; WR=[a for a in WR if a[0]!='wreckage of a fleet' or not a[1] or min(np.hypot(b_[1]-p_[0][1],b_[2]-p_[0][2]) for b_ in a[1])>130]; continue
+			iced['kept']+=1
+		keep_.append(g)
+	I=keep_
 	# ── straits: shallow water between two opposite shores that joins two wide waters, where the way around is long
-	rng=R(12); soft_=ndi.gaussian_filter(shore,4); G=~s[::2,::2]|~s[1::2,::2]|~s[::2,1::2]|~s[1::2,1::2]; gy,gx=G.shape; ids=np.arange(G.size).reshape(G.shape); E=[]
+	# the added small islands (STP-225) count as water here: they turned every gap beside them into a channel of its own (STP-241)
+	rng=R(12); LL,_=ndi.label(~s,np.ones((3,3))); nl=ndi.distance_transform_edt(s,return_distances=False,return_indices=True); own=LL[nl[0],nl[1]]; added=np.isin(LL,[own[cell(a,c)] for a,c in z['islets'][:,:2]]) if 'islets' in z else np.zeros(s.shape,bool); real,rshore,rshal=s,shore,shal; s=s|added; shore=ndi.distance_transform_edt(s)*F; shal=shal|added
+	soft_=ndi.gaussian_filter(shore,4); G=~s[::2,::2]|~s[1::2,::2]|~s[::2,1::2]|~s[1::2,1::2]; gy,gx=G.shape; ids=np.arange(G.size).reshape(G.shape); E=[]
 	for dy,dx,c in ((0,1,1.),(1,0,1.),(1,1,1.414),(1,-1,1.414)):
 		a=ids[:gy-dy,max(0,-dx):gx-max(dx,0)]; b_=ids[dy:,max(dx,0):gx+min(dx,0)]; m=~G.ravel()[a]&~G.ravel()[b_]; E.append((a[m],b_[m],np.full(m.sum(),c*2*F)))
 	ea,eb,ec=(np.concatenate(q_) for q_ in zip(*E)); from scipy.sparse import coo_matrix; from scipy.sparse.csgraph import dijkstra
@@ -205,7 +217,15 @@ def job(no,K):
 	for y,x_ in ridge[np.argsort(-shore[ridge[:,0],ridge[:,1]])]:
 		X,Z=x_*F+10-HX,y*F+10-HZ; r_=shore[y,x_]*1.8; t=np.linspace(0,2*np.pi,180,False); wet=np.array([at(s,X+np.cos(a)*r_,Z+np.sin(a)*r_) for a in t]); k=np.flatnonzero(wet&~np.roll(wet,1)); arms=[]
 		for q_ in k: m=int(np.argmin(np.roll(wet,-q_))); m*r_*2*np.pi/180>=FORK['arm'] and arms.append(float(t[q_]+m*np.pi/180))
-		if len(arms)>=3 and np.hypot(X,Z)>=SAFE+150 and all(np.hypot(X-a[1],Z-a[2])>=1500 for a in forks+good): forks.append((len(arms),X,Z,arms[0]))
+		if len(arms)>=3 and np.hypot(X,Z)>=SAFE+150 and all(np.hypot(X-a[1],Z-a[2])>=1500 for a in forks+good): forks.append((len(arms),X,Z,arms[0],r_,[float(a) for a in arms]))
+	def joins(X,Z,r_,arms):                                                                # a fork joins waters: with it closed, two of its arms have a long way around to each other; else it lies in a bay or beside an island
+		gz,gx_=np.mgrid[:gy,:gx]; e=np.hypot(gx_*2*F+F-HX-X,gz*2*F+F-HZ-Z); wet=~G&(e>r_*.8); J_,_=ndi.label(wet,np.ones((3,3))); keep_=wet.ravel()[ea]&wet.ravel()[eb]; M_=coo_matrix((ec[keep_],(ea[keep_],eb[keep_])),shape=(G.size,)*2).tocsr(); ends_=[]
+		for a in arms:
+			i=int((np.hypot(gx_*2*F+F-HX-X-np.cos(a)*r_*1.1,gz*2*F+F-HZ-Z-np.sin(a)*r_*1.1)+(~wet)*1e6).argmin())
+			if (J_==J_.ravel()[i]).sum()*KM*4>=STRAIT['sea']: ends_.append(i)
+		return len(ends_)>=3 and max(dijkstra(M_,directed=False,indices=ends_[k],limit=6000)[j] for k in range(len(ends_)) for j in ends_[:k])>=STRAIT['detour']
+	forks=[a[:4] for a in forks if joins(a[1],a[2],a[4],a[5])]
+	s,shore,shal=real,rshore,rshal
 	some=lambda a,share:[a[i] for i in rng.permutation(len(a))[:max(1,round(len(a)*share))]]      # a fixed share per world, at least one
 	picked=[]
 	for q_ in sorted(good,key=lambda a:(-a[3],a[0])):
@@ -219,7 +239,7 @@ def job(no,K):
 	head={}
 	for what,X,Z,turn in shut_:
 		if turn is None:                                                                      # along the channel: across the shortest line from shore to shore
-			turn=min((sum(next((k for k in range(1,200) if not at(s,X+np.cos(t)*k*10*g_,Z+np.sin(t)*k*10*g_)),900) for g_ in (1,-1)),t) for t in np.linspace(0,np.pi,24,False))[1]+np.pi/2
+			turn=min((sum(next((k for k in range(1,200) if not at(s|added,X+np.cos(t)*k*10*g_,Z+np.sin(t)*k*10*g_)),900) for g_ in (1,-1)),t) for t in np.linspace(0,np.pi,24,False))[1]+np.pi/2
 		v_=np.array([np.cos(turn),np.sin(turn)]); d_=np.array([-v_[1],v_[0]]); n=int(FLEET[0]+rng.binomial(FLEET[1]-FLEET[0],.6)); g=[]; side=rng.choice((1,-1)); q_=[]
 		for k in range(n):                                                                    # staggered, all parallel, some the other way round
 			for _ in range(40):
@@ -231,7 +251,7 @@ def job(no,K):
 				if at(s,*P_): q_.append(piece(rng,'partial' if rng.random()<.35 else 'debris',*P_))
 		I.append(('blockade, '+what,g,True)); WR.append(('wrecks at a blockade, '+what,q_,True))
 	# ── raiding parties: villagers caught by pillagers in deep sea, whole wrecks below
-	rng=R(15); tk=Near(); [tk.add(*a) for a in inner]; [tk.add(a[1],a[2]) for g in I for a in g[1] if a[0] in ('pillager','off village','fort')]; gone=Counter(); want=int(rng.integers(RAID['n'][0],RAID['n'][1]+1)); open_=np.argwhere(deep&(rim>=500)&(shore>=400)); got=[]
+	rng=R(15); tk=Near(); [tk.add(*a) for a in inner]; [tk.add(a[1],a[2]) for g in I for a in g[1] if a[0] in ('pillager','off village','fort')]; gone=Counter(); want=int(rng.integers(RAID['n'][0],RAID['n'][1]+1)); open_=np.argwhere(deep&(rim>=500)&(shore>=400)&(~icy|(rng.random(s.shape)<ICE))); got=[]
 	for c in open_[rng.permutation(len(open_))[:4000]]:
 		if len(got)>=want: break
 		X,Z=c[1]*F+10-HX,c[0]*F+10-HZ
@@ -296,7 +316,7 @@ def job(no,K):
 		d=ndi.distance_transform_edt(J!=k)*F; m=1 if a<.35 else 2 if a<.8 else 3; yy,xx_=np.nonzero(J==k); c=(yy.mean(),xx_.mean()); C0=np.argwhere(s&(d>=150)&(d<=450)&(rim>=300)); an=np.arctan2(C0[:,0]-c[0],C0[:,1]-c[1]); t0=rng.uniform(0,6.283)
 		for q in range(m):
 			e=np.abs((an-t0-q*6.283/m+np.pi)%(2*np.pi)-np.pi); S=C0[e<.45]; S=S if len(S) else C0[[e.argmin()]]; p=S[rng.integers(len(S))]; centers.append((p[1]*F-HX,p[0]*F-HZ,t,k)); taken.add(*centers[-1][:2])
-	zones=[('Coral reef',reef&(shore>=200)),('Cliffs',shal&(C<=450)&(shore>=120))]; zones=[q for q in zones if q[1].any()]
+	zones=[('Coral reef',reef&(shore>=200)),('Cliffs',shal&(C<=300)&(shore>=120))]; zones=[q for q in zones if q[1].any()]
 	for q in range(GRAVE['others']):
 		t,m=zones[q%len(zones)]; p=spots(rng,(m&(rim>=300)).astype(float),1,1800,taken,t); centers+=[(*a,t,-len(centers)-1) for a in p]
 	graves=[]
@@ -315,14 +335,14 @@ def job(no,K):
 		else: why=None
 		if why: lost[why]+=1
 		else: keep_.append(g)
-	I=keep_; n=Counter('pillager' if a[0]=='off village' else a[0] for g in I for a in g[1]); most['ships']={k:n[k] for k in SHIPS}; most['cleared']=dict(lost)
+	I=keep_; n=Counter('pillager' if a[0]=='off village' else a[0] for g in I for a in g[1]); most['ships']={k:n[k] for k in SHIPS}; most['cleared']=dict(lost); most['iced']=dict(iced)
 	# ── lone wrecks: larger ones farther out, two thirds in shallow water
 	rng=R(6); wk=Near(); [wk.add(a[1],a[2]) for g in WR for a in g[1]]; most_=[a for g in WR for a in g[1] if a[0][0]!='debris' and a[0][1]!='beached' and at(s,a[1],a[2])]; gs=sum(bool(at(shal,a[1],a[2])) for a in most_); tot=sum(LONE.values()); ns=min(tot,max(0,round(SHALLOW*(tot+len(most_))-gs)))
 	hump=lambda mid,width,floor:np.exp(-(np.log((shore+20)/mid)/width)**2/2)+floor; wt=dict(partial=hump(280,.65,.08),full=hump(560,.45,.04)); inner=rim>=40; share=dict(partial=.79,full=.21)      # of the shallow ones
 	for k in ('full','partial'):
 		a=round(ns*share[k]);
 		for m,n_ in ((shal,a),(deep,max(0,LONE[k]-a))):
-			for X,Z in spots(rng,np.where(m&inner,wt[k] if m is shal else 1.,0),n_,90,wk,k):
+			for X,Z in spots(rng,np.where(m&inner,np.maximum(wt[k],PULL[k]*np.exp(-(C/PULL['reach'])**2)*(shore>=40)) if m is shal else 1.,0),n_,90,wk,k):
 				g=[piece(rng,k,X,Z)]; meta=rng.random()<.3
 				if meta: g+=[piece(rng,'debris',a_,c_) for _,a_,c_ in around(rng,(X,Z),int(rng.integers(1,5)),12,48,14,'x',[('x',X,Z)])[1:]]
 				WR.append(('wreck with debris' if len(g)>1 else 'wreck',g,len(g)>1))
@@ -338,8 +358,9 @@ def job(no,K):
 	beach=(~s&(inland<=40)&(h<=70)&(C>60)).astype(float); [WR.extend(('beached',[((k,'beached'),X,Z)],False) for X,Z in spots(rng,beach,n_,45,db,'beached '+k)) for k,n_ in BEACHED.items()]
 	# ── driftwood: shallow water only, by the land behind the coast
 	rng=R(7); lf=fm[lb]; ln=short[lb]; warm=np.isin(base,('warm_ocean','lukewarm_ocean')); hi=warm&((lf=='Jungle')|(ln=='mangrove_swamp')); dry=np.isin(lf,('Sand','Red sand'))|(ln=='gravel_desert')
-	today=.5*len([r for r in SM.place(w,K,False,only=('flotsam',))])*shal.sum()/s.sum(); n_=round(today/WOOD['thin']); rt=np.where(shal&inner,np.where(dry,0,np.where(hi,WOOD['high'],1.)),0); far=shore>=np.percentile(shore[rt>0],90); wd=Near()
-	fl=spots(rng,rt*far,WOOD['flotillas'],1500,wd,'flotillas'); lone=spots(rng,rt*(.25+np.exp(-shore/350)),n_-len(fl),60,wd,'driftwood'); DW=[('flotilla',around(rng,c,int(rng.integers(8,17)),0,26,4,'log',[('raft',*c)] if rng.random()<.5 else []),True) for c in fl]+[('driftwood',[('wood',*c)],False) for c in lone]
+	top_=np.array([a[1:] for g in I for a in g[1]]+[a[1:] for g in WR for a in g[1] if a[0][0]!='debris' or a[0][1]!='sunk']); TT=cKDTree(top_); m=np.ones(s.shape,bool); m[((top_[:,1]+HZ)//F).astype(int).clip(0,H-1),((top_[:,0]+HX)//F).astype(int).clip(0,W-1)]=False; open_=ndi.distance_transform_edt(m)*F>=WOOD['clear']+F
+	today=.5*len([r for r in SM.place(w,K,False,only=('flotsam',))])*shal.sum()/s.sum(); n_=round(today/WOOD['thin']); rt=np.where(shal&inner&open_,np.where(dry,0,np.where(hi,WOOD['high'],1.)),0); far=shore>=np.percentile(shore[rt>0],90); wd=Near()
+	fl=spots(rng,rt*far,WOOD['flotillas'],1500,wd,'flotillas'); rt=rt*(.25+np.exp(-shore/350)); share_=rt[hi].sum()/rt.sum(); more=round((n_-len(fl))*share_*(WOOD['more']-1)); lone=spots(rng,rt*np.where(hi,WOOD['more'],1.),n_-len(fl)+more,45,wd,'driftwood'); DW=[('flotilla',around(rng,c,int(rng.integers(8,17)),0,26,4,'log',[('raft',*c)] if rng.random()<.5 else []),True) for c in fl]+[('driftwood',[('wood',*c)],False) for c in lone]
 	rng=R(14); fans=Counter()
 	for i,X,Z,l,a0 in mouths:                                                              # fans at river mouths
 		k='boost' if hi[cell(X,Z)] else 'small' if z['zone'][cell(X,Z)]==2 and l>=600 and not at(dry,X,Z) else None
@@ -353,7 +374,9 @@ def job(no,K):
 	for k in skies:
 		m=np.argwhere(s&(ndi.distance_transform_edt(~(sky&(SJ==k)))*F<=UNDER['skirt'])); g=[('wood',c[1]*F+rng.uniform(0,F)-HX,c[0]*F+rng.uniform(0,F)-HZ) for c in m[rng.permutation(len(m))[:int(len(m)*KM*UNDER['km2'])]]] if len(m) else []
 		if g: DW.append(('under a sky island',g,False)); fans['sky']+=len(g)
-	zone=lambda c:'mangrove and jungle' if at(hi,*c) else 'other'; wood=dict(n=n_,first=round(today),high=sum(zone(c)[0]=='m' for c in lone),high_area=round(float((hi&shal).sum()/shal.sum()),3),dry_area=round(float((dry&shal).sum()/shal.sum()),3),flot_dist=[int(at(shore,*c)) for c in fl],limit=int(np.percentile(shore[rt>0],90)))
+	DW=[(g[0],q_,g[2]) for g in DW if (q_:=[a for a in g[1] if TT.query(a[1:])[0]>=WOOD['clear']])]
+	zone=lambda c:'mangrove and jungle' if at(hi,*c) else 'other'; wood=dict(n=len(lone),before=n_-len(fl),first=round(today),high=sum(zone(c)[0]=='m' for c in lone),high_area=round(float((hi&shal).sum()/shal.sum()),3),dry_area=round(float((dry&shal).sum()/shal.sum()),3),flot_dist=[int(at(shore,*c)) for c in fl],limit=int(np.percentile(shore[rt>0],90)))
+	c0=s&(shore<=250)&inner; cl=c0&(C<=250); big_=[a for g in WR if g[0]!='graveyard' for a in g[1] if a[0][0]!='debris' and a[0][1]!='beached']; most['large wrecks per km2']={t:round(sum(bool(at(m,a[1],a[2])) for a in big_)/max(m.sum()*KM,1e-9),2) for t,m in (('within 250 blocks of cliffs',cl),('of other coasts',c0&~cl))}; most['large wrecks at cliffs']=sum(bool(at(cl,a[1],a[2])) for a in big_),len(big_)
 	allp=[a for g in WR for a in g[1]]; sea=[a for a in allp if a[0][1]!='beached']; fr={k:round(float(np.mean([at(shal,a[1],a[2]) for a in sea if a[0][0]==k])),2) for k in SIZES}; fr['partial and full']=round(float(np.mean([at(shal,a[1],a[2]) for a in sea if a[0][0]!='debris'])),3)
 	med={k:np.percentile([at(shore,a[1],a[2]) for a in sea if a[0][0]==k and at(shal,a[1],a[2])],(10,50,90)).astype(int).tolist() for k in SIZES}
 	return dict(most=most,no=no,wn=wn,sky=sky,fleets=big,ports=ports,straits=[q_[:4] for q_ in good],shut=shut_,forks=len(forks),head=head,mouths=mouths,stranded=stranded,fans=fans,z=z,x=x,base=base,reef=reef,cliff=cliff,hi=hi,dry=dry,shore=shore,inland=inland,I=I,WR=WR,DW=DW,graves=graves,grave_at=np.array([a[1:] for g in WR if g[0]=='graveyard' for a in g[1]]),BED=BED,unique=U,shallow=fr,shallow_dist=med,pieces=Counter(a[0] for a in allp),count=(Counter(g[0] for g in I),Counter(g[0] for g in WR),Counter(g[0] for g in DW)),dist={k:(len(v),int(np.median(v))) for k,v in dist.items()},names=names,moved=moved,third={'pillager, outer third north and south':np.mean([abs(a[1])>HZ*2/3 for a in pos['pillager']]).round(2),'same share of the sea':round(float((s&(np.abs(zz*F-HZ)>HZ*2/3)).sum()/s.sum()),2),'villager, middle third east to west':np.mean([abs(a[0])<HX/3 for a in pos['villager']]).round(2),'same share of the sea ':round(float((s&(np.abs(xx*F-HX)<HX/3)).sum()/s.sum()),2),'pillager deep':np.mean([at(deep,*a) for a in pos['pillager']]).round(2),'villager shallow':np.mean([at(shal,*a) for a in pos['villager']]).round(2)},wood=wood,share=round(float(deep.sum()/s.sum()),3),reef_km=round(float(reef.sum()*KM),1))

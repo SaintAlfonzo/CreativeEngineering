@@ -312,7 +312,8 @@ Tests: SQ-DNR-O-01 to -05 (scratch queue). Old-world check: a 1.1.03+ world with
 
 | DA-16 | JEI, all five kelps (vanilla, ochre, polar, thorny, tongue) | Look up the uses of Ochre Kelp; craft or cook two of them: Kelp Encrusted Cod, Cantaloupe Gummy, Nautilus Juice, Shark Tooth Arrow, Algal Blend, Stuffed Cod; put any kelp in the Biomancy Decomposer | Every recipe with kelp takes all five; storage blocks and kelpy stone still take their own kelp |
 | DA-17 | A water Botany Pot | Plant ochre, polar, thorny and tongue kelp | Each grows its own kelp like vanilla's |
-| DA-18 | A fishing net; kelp in a cold, a normal, a lukewarm and a warm ocean (place it where none grows) | Search each about 30 times | Cold: kelp and polar; normal: kelp and ochre; lukewarm: kelp, ochre, tongue; warm: only tongue; in a frozen ocean only polar, in a river only kelp |
+| DA-18 | A fishing net; kelp in a cold, a deep cold, a normal, a lukewarm and a deep lukewarm ocean (place it where none grows) | Search each about 30 times | Cold and normal: only kelp; deep cold: kelp and polar; lukewarm: ochre and tongue; deep lukewarm: kelp and ochre; in a frozen ocean only polar, in a warm ocean none, in a river only kelp |
+| DA-19 | Survival; a sea grape planted in water and grown with bone meal to three blocks, then left until it has its fruit; a wild sea grape | Look at it beside kelp; break the lowest stem block; break the wild plant | Stem and leaves in the colors of kelp, fruit blue; 3 kelp and the fruit drop; the wild plant gives 1 sea grape and 1 kelp |
 
 ## 7. Built 2026-11-02 (food and cooking batch, [plan_food_cooking_batch.md](old_plans_need_execute/plan_food_cooking_batch.md))
 
@@ -403,7 +404,11 @@ item lists (Create Crafts & Additions' plants, Quark's seed pouch, flower and pl
 of the five, at the weight vanilla kelp had. Where the kelps grow: [plan_structure_placement.md](plan_structure_placement.md) 5.15, not in the game
 yet; until then the net is the only source of the other four. Tests DA-16, DA-17, offline `tools/test_nch_blueprint.sh`.
 Since 2027-01-02 the net gives only the kelps of the biome the searched plant stands in (STP-230; biome tags
-`fishing_net/*_kelp` in `fishing_net_tags.js`): test DA-18, offline `tools/test_net_kelp.py`.
+`fishing_net/*_kelp` in `fishing_net_tags.js`): test DA-18, offline `tools/test_net_kelp.py`. The places follow STP-236 since the same day.
+
+**Sea grape stems are kelp** (2027-01-02, STP-237, DA-19): every stem block broken drops one kelp, also those that fall because the one below
+is gone; the wild plant gives one kelp with its grape (`oceanic_delight/loot.js`, `L.drop`). The stem and leaf colors of the plant, the wild plant and
+the fruit's leaves are those of vanilla kelp ([textures](renders/structures/sea_grapes.png), `kubejs/assets/oceanic_delight/textures/`).
 
 ## History
 

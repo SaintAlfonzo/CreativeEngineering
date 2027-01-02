@@ -380,6 +380,7 @@
 - **Fixed:** A lone grape stem takes seeds, and planted grapes grow leaves. The last grape juice returns its bottle.
 - **Fixed:** Kegs read heat and cold blocks with body temperature on. Outdoors a heat block next to a keg or wine rack makes it warm [no effect]: one in mild weather, two in chilly weather.
 - **Changed:** Recipes with kelp take ochre, polar, thorny and tongue kelp too, and Botany Pots grow them [vanilla kelp only]. Fishing nets give the kelps of the biome.
+- **Changed:** Each sea grape stem block drops a kelp [nothing], and the stems have the colors of kelp.
 - **Changed:** Bats drop Bat Wings only to a knife [half the time without one].
 - **Fixed:** Dyed camera bags wash in a water cauldron.
 - **Fixed:** The manasteel hoe tills 3x3 [4x4].
@@ -576,7 +577,8 @@
 - **New:** The dragon egg returns after every Ender Dragon [only the first]. The craftable egg is the Artificial Dragon Egg; the vanilla egg is cut with a Nether Star too.
 - **Changed:** Placed Sharestones do not take dye; they are dyed by crafting.
 - **Changed:** Treasure, shipwreck, mineshaft and ocean ruin maps from chests search when you use them, up to 2,500 blocks around you [around the chest, when it was opened]. Treasure maps prefer chests nobody has opened and never lead to one you opened. Maps remember where they found nothing.
-- **Changed:** Maps, also those villagers sell, lead at most 5,000 blocks away [monument maps: up to 51,200].
+- **Changed:** Maps, also those villagers sell, eyes of ender and dolphins lead at most 5,000 blocks away [monument maps: up to 51,200]. An eye of ender with no stronghold in reach drops back.
+- **Changed:** Buried treasure holds three times as much.
 - **Removed:** Lightman's Currency blocks in Quark's woods and driftwood; placed ones become oak and keep their contents.
 
 ## Thin Air and the Void <!-- icon: create:copper_backtank -->

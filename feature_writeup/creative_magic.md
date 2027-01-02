@@ -54,6 +54,11 @@ and nothing from a content jar; nothing reads a Magic class. Requires `creativee
 `creativecompat [1.0.0,)`, mandatory AFTER. `tools/trinket_case_probe.js` loads `creativemagic.compat.TrinketCaseRules`
 and `CMGConfig`.
 
+- **Open: is the limit of eyes of ender a problem?** (STP-246, `magic-recipes #4`) Since 2027-01-02 an eye finds strongholds up to 5,000 blocks
+  away only and drops back when there is none (Creative Loot, [creative_loot.md](creative_loot.md) 2e). Today's strongholds stand about
+  1,360 blocks apart in rings (Better Strongholds), so one should always be in reach; to be checked with their places in the clustered
+  worlds, whose far ends lie 20,000 blocks from spawn.
+
 ## 4. Tests
 
 Scratch SQ-CMG-01 to -05 ([scratch_queue.md (in the removed `scratch_queue.md`)); the older rows still apply: NP-01 to NP-12

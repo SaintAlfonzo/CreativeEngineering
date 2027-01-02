@@ -22,6 +22,7 @@
 //                          per roll is exactly f x the old one (f > 1 boosts, f = 0 drops the entry);
 //                          the difference goes to the pool's other entries or an empty entry
 //                          (settings.slack). Pools are never dropped.
+//   7. times()             everything the table gives, so many times over
 // POST-ROLL (LootJS, every chest roll) — only what the JSON pass can't reach: items a global loot
 //   modifier adds, and entries mods add in code to existing pools (the catalog marks those items
 //   "post_roll_only"). Removed stacks are stripped (the slot stays empty), reduced ones thinned,
@@ -75,6 +76,7 @@
 		adds: [],        // add(): { tables[], item, share, weight, count, pool, nbt, conditions }
 		poolAdds: [],    // addPool() / restoreInjection(): { tables[], pool, restore, label }
 		vanillaReverts: [], // useVanilla(): { tables[], winner matcher | null }
+		multiples: [],   // times(): { tables[], factor }
 		aliases: {},     // alias(): missing table -> { source } | { pools }
 		ops: {},         // table -> planned work, built at pre-roll
 		additions: {},   // table -> { pools, items[] } this reload added (for the generator)
@@ -90,7 +92,7 @@
 			boostCapped: 0, boostSkipped: 0, missingTables: [], postRemoved: 0, postThinned: 0, warnings: [],
 			banRemovedPre: 0, banRemovedPost: 0, alarms: [], alarmRepeats: 0,
 			packSplit: 0, packEntries: 0, packPresent: 0, packFallback: 0,
-			companions: 0, aliased: 0, reverted: 0, poolsAdded: 0, restored: 0, itemsAdded: 0,
+			companions: 0, aliased: 0, reverted: 0, poolsAdded: 0, restored: 0, itemsAdded: 0, multiplied: 0,
 			postOnly: [],
 		}
 	}
@@ -553,6 +555,14 @@
 		})
 	}
 
+	// L.times(tables, factor)  the table's own yield, factor times over, after every other rule. Entries with a count give
+	//   larger stacks and keep the number of slots they fill; a pool without counts (armor, potions, a single relic) rolls
+	//   factor times as often. Items a loot modifier or mod code adds after the roll stay as they are.
+	T.times = function (tables, factor) {
+		if (!(Number(factor) > 0)) return warn('times: factor ' + factor + ' is not above 0')
+		T.multiples.push({ tables: matchers(tables, 'times tables'), factor: Number(factor) })
+	}
+
 	// L.alias(missingTable, sourceTable | [poolJson...])
 	//   Creates a table that structure containers name but no mod ships (they'd always be empty), as
 	//   one roll of a sibling table, or from the given pools. Never touches a table that exists.
@@ -606,7 +616,7 @@
 	function opFor(table) {
 		var op = T.ops[table]
 		if (!op) {
-			op = T.ops[table] = { alias: null, vanilla: null, pools: [], adds: [], pack: false, companions: false }
+			op = T.ops[table] = { alias: null, vanilla: null, pools: [], adds: [], pack: false, companions: false, times: 1 }
 		}
 		return op
 	}
@@ -679,6 +689,10 @@
 				opFor(tables[j]).pools.push(pa)
 				linkPools(tables[j], [pa.pool])
 			}
+		}
+		for (i = 0; i < T.multiples.length; i++) {
+			tables = resolveTables(T.multiples[i].tables, 'times')
+			for (j = 0; j < tables.length; j++) opFor(tables[j]).times *= T.multiples[i].factor
 		}
 		for (i = 0; i < T.adds.length; i++) {
 			var ad = T.adds[i]
@@ -1152,6 +1166,48 @@
 		return true
 	}
 
+	// a number provider times f; null for a kind it doesn't know
+	function timesNumber(v, f) {
+		if (v == null) return f
+		if (typeof v === 'number') return v * f
+		if (v.type === 'minecraft:binomial') {
+			if (typeof v.n !== 'number') return null
+			v.n = v.n * f
+			return v
+		}
+		if (v.type === 'minecraft:constant') {
+			v.value = v.value * f
+			return v
+		}
+		if (typeof v.min !== 'number' || typeof v.max !== 'number') return null
+		v.min = v.min * f
+		v.max = v.max * f
+		return v
+	}
+
+	function timesPool(pool, f, table) {
+		var entries = pool.entries || []
+		var counts = []
+		var bare = 0
+		for (var i = 0; i < entries.length; i++) {
+			var own = (entries[i].functions || []).filter(function (fn) { return normId(fn.function) === 'minecraft:set_count' && !fn.add })
+			if (own.length) counts.push(own[own.length - 1])
+			else if (entryType(entries[i]) !== 'minecraft:empty') bare++
+		}
+		if (!counts.length) {
+			var rolls = timesNumber(pool.rolls, f)
+			if (rolls === null) return warn(table + ': times can\'t read the rolls ' + JSON.stringify(pool.rolls))
+			pool.rolls = rolls
+			return
+		}
+		if (bare) warn(table + ': times leaves ' + bare + ' entries without a count as they are, others in their pool have one')
+		for (var j = 0; j < counts.length; j++) {
+			var n = timesNumber(counts[j].count, f)
+			if (n === null) warn(table + ': times can\'t read the count ' + JSON.stringify(counts[j].count))
+			else counts[j].count = n
+		}
+	}
+
 	function rewriteTable(b, table) {
 		var pools = JSON.parse(String(b.pools.toString()))
 		var op = T.ops[table] || null
@@ -1179,6 +1235,11 @@
 			if (op && op.pack && packPool(pools[i], table)) changed = true
 			if (op && op.companions && companionPool(pools[i], table)) changed = true
 			if (rewritePool(pools[i], T.settings.slack)) changed = true
+		}
+		if (op && op.times !== 1) {
+			for (var n = 0; n < pools.length; n++) timesPool(pools[n], op.times, table)
+			T.stats.multiplied++
+			changed = true
 		}
 		if (!changed) throw new Error(UNCHANGED)
 		b.pools = JsonIO.parseRaw(JSON.stringify(pools))
@@ -1251,7 +1312,7 @@
 			st.fallbackPools + ' via conditions, ' + st.boosted + ' boosted entries; packed ' + st.packSplit +
 			' loose entries into ' + st.packEntries + ' crate entries; ' + st.companions + ' companions, ' +
 			st.itemsAdded + ' items + ' + st.poolsAdded + ' pools added, ' + st.restored + ' injections restored, ' +
-			st.reverted + ' reverted to vanilla, ' + st.aliased + ' aliases)' +
+			st.reverted + ' reverted to vanilla, ' + st.aliased + ' aliases, ' + st.multiplied + ' multiplied)' +
 			(st.missingTables.length ? ', ' + st.missingTables.length +
 				' indexed tables no longer exist - re-run tools/gen_loot_config.py' : ''))
 		reportPostRollOnly()

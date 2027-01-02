@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: GPL-3.0-only
-"""The fishing net's kelp by biome (ocean_delight.md, STP-230): reads the biome tags from fishing_net_tags.js and the
+"""The fishing net's kelp by biome (ocean_delight.md, STP-230, STP-236): reads the biome tags from fishing_net_tags.js and the
 table any_kelp.json and compares what each biome gives with the rule. No game needed."""
 import json, re, sys
 from pathlib import Path
@@ -9,9 +9,9 @@ ROOT = Path(__file__).resolve().parents[1]
 CD = ROOT / 'kubejs/data/creativedelight'
 NET = 'creativedelight:fishing_net/'
 WANT = {
-	'frozen_ocean': 'polar', 'deep_frozen_ocean': 'polar', 'cold_ocean': 'kelp polar', 'deep_cold_ocean': 'kelp polar',
-	'ocean': 'kelp ochre', 'deep_ocean': 'kelp polar', 'lukewarm_ocean': 'kelp ochre tongue',
-	'deep_lukewarm_ocean': 'kelp ochre tongue', 'warm_ocean': 'tongue', 'deep_warm_ocean': 'tongue',
+	'frozen_ocean': 'polar', 'deep_frozen_ocean': 'polar', 'cold_ocean': 'kelp', 'deep_cold_ocean': 'kelp polar',
+	'ocean': 'kelp', 'deep_ocean': 'kelp', 'lukewarm_ocean': 'ochre tongue', 'deep_lukewarm_ocean': 'kelp ochre',
+	'warm_ocean': '', 'deep_warm_ocean': 'ochre',
 	'mangrove_swamp': 'thorny', 'terralith:volcanic_peaks': 'thorny', 'terralith:volcanic_crater': 'thorny',
 	'terralith:scarlet_mountains': 'thorny', 'terralith:emerald_peaks': 'thorny', 'river': 'kelp', 'plains': 'kelp', 'beach': 'kelp',
 }
