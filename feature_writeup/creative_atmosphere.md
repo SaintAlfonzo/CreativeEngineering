@@ -191,6 +191,10 @@ Rows of scratch run r1229 ([README](../tools/scratch_query/batches/r1229/README.
 - [x] **ATM-84:** ([c_book_cans.qb](../tools/scratch_query/batches/r1229/c_book_cans.qb)) Nine kinds of falling things take half the pull in the End, all of it in the Overworld, without Create: Gravity. Expected: `end = 0.5`; 9 entities each; every type 0.45 to 0.55 of its Overworld drop. *2026-12-29 scratch server PASSED (r1229).*
 - [x] **ATM-85:** ([c_book_cans.qb](../tools/scratch_query/batches/r1229/c_book_cans.qb)) Falls in the End count half for husks and a horse; diving boots keep Overworld falls, without Create: Gravity. Expected: attribute 0.04 on husk and horse, 0.08 with the boots; damage: husks 0, 1 and 4 (half the height counts: ceil(distance / 2 - 3)), the horse 1 (its own rule, ceil(6.75 / 2 - 3)), the husk with boots 4 (an Overworld fall: vanilla leaves out the landing tick, so 6.57 of the 7.5 blocks count); no mixin error naming EndFallMixin or CreateGravityFallMixin (CA-35, 2026-12-18: Create: Gravity's own End cut is off, so only the 50% rule counts). *2026-12-30 scratch server PASSED (r1229).*
 
+### 1.4.0 follow-up tests (open)
+
+- [ ] **ATM-86:** ([fu_client.qb](../tools/scratch_query/batches/r0102/fu_client.qb)) Fleet-Footed widens the view by an eighth of its own speed bonus on fast ground too. Expected: view factor 1.125 on smooth stone (block speed 1.25) with the bonus on, the same as on ground of speed 1.0. Before the fix it was 1.176 on smooth stone. (TODO `food-tuning #94`)
+
 ## 5. History
 
 - 2026-12-19: the client JEI scripts (`kubejs/assets/creativeatmosphere/kubejs/clothing_tooltips.js`, `jei_hidden_technical.js`) wrap their `JEIEvents` call in `Platform.isLoaded('jei')` (JEI is optional; `creative-split #23`, CQ-CCB-03, r1219); the generator `tools/item_physics_audit.py` writes the guard too.

@@ -12,13 +12,16 @@ import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.inventory.Slot;
 
 /**
- * Drawn like Spice of Life's lunch box screen, with its textures: a blank 176x166 panel with the
- * player inventory, plus one 18x18 slot frame per bag slot wherever the menu put it.
+ * Drawn from Minecraft's own chest picture: its top edge, its blank strip repeated over the bag's area and its player
+ * inventory make a 176x166 panel; one of its slot frames is drawn per bag slot wherever the menu put it.
  */
 public class CameraBagScreen extends AbstractContainerScreen<CameraBagMenu> {
 
-    private static final ResourceLocation PANEL = new ResourceLocation("solapplepie", "textures/gui/inventory.png");
-    private static final ResourceLocation SLOT = new ResourceLocation("solapplepie", "textures/gui/slot.png");
+    private static final ResourceLocation CHEST = new ResourceLocation("textures/gui/container/generic_54.png");
+    /** Rows of the chest picture: the top up to its first slots, the strip above the player's slots, those slots. */
+    private static final int TOP_H = 17, BLANK_V = 125, BLANK_H = 14, INVENTORY_V = 139, INVENTORY_H = 83;
+    /** A slot frame of the chest picture. */
+    private static final int SLOT_U = 7, SLOT_V = 17, SLOT_SIZE = 18;
 
     public CameraBagScreen(CameraBagMenu menu, Inventory playerInventory, Component title) {
         super(menu, playerInventory, title);
@@ -35,13 +38,17 @@ public class CameraBagScreen extends AbstractContainerScreen<CameraBagMenu> {
     protected void renderBg(PoseStack pose, float partialTick, int mouseX, int mouseY) {
         RenderSystem.setShader(GameRenderer::getPositionTexShader);
         RenderSystem.setShaderColor(1.0F, 1.0F, 1.0F, 1.0F);
-        RenderSystem.setShaderTexture(0, PANEL);
-        blit(pose, leftPos, topPos, 0, 0, imageWidth, imageHeight);
+        RenderSystem.setShaderTexture(0, CHEST);
+        blit(pose, leftPos, topPos, 0, 0, imageWidth, TOP_H);
+        int inventoryY = imageHeight - INVENTORY_H;
+        for (int y = TOP_H; y < inventoryY; y += BLANK_H) {
+            blit(pose, leftPos, topPos + y, 0, BLANK_V, imageWidth, Math.min(BLANK_H, inventoryY - y));
+        }
+        blit(pose, leftPos, topPos + inventoryY, 0, INVENTORY_V, imageWidth, INVENTORY_H);
 
-        RenderSystem.setShaderTexture(0, SLOT);
         for (int index = 0; index < menu.bagSize(); index++) {
             Slot slot = menu.slots.get(index);
-            blit(pose, leftPos + slot.x - 1, topPos + slot.y - 1, 0.0F, 0.0F, 18, 18, 18, 18);
+            blit(pose, leftPos + slot.x - 1, topPos + slot.y - 1, SLOT_U, SLOT_V, SLOT_SIZE, SLOT_SIZE);
         }
     }
 }

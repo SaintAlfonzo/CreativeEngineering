@@ -132,6 +132,13 @@ if (global.has(global.item.lionfish)) {
 	TOXIN_POTION_MIXES.push([global.item.lionfish, 'minecraft:awkward', 'creativecommon:antidote'])
 }
 
+// Dioxide (potions #13): awkward + fugu slice gives Hostile Delight's potion. Its own brew from the
+// Guardian Fillet stays off (Creative Delight's DioxideBrewingMixin). [reagent, fromPotion, toPotion]
+const DIOXIDE_POTION_MIXES = []
+if (global.has('hostiledelight') && global.has(global.item.fugu_slice)) {
+	DIOXIDE_POTION_MIXES.push([global.item.fugu_slice, 'minecraft:awkward', 'hostiledelight:dioxiding'])
+}
+
 // Haste (potions/effects #17): golden coffee beans, Rustic Delight's reagent, so only with it loaded
 if (global.has(global.item.golden_coffee_beans)) {
 	CUSTOM_POTIONS.haste = { base: 'awkward', reagent: global.item.golden_coffee_beans }
@@ -311,6 +318,9 @@ MoreJSEvents.registerPotionBrewing(event => {
 
 	// Toxin and the Antidote — Creative Common's potions
 	TOXIN_POTION_MIXES.forEach(row => mix(row[0], row[1], row[2]))
+
+	// Dioxide: Hostile Delight's potion
+	DIOXIDE_POTION_MIXES.forEach(row => mix(row[0], row[1], row[2]))
 
 	console.log(`[CE potions] added ${added} item-agnostic potion mixes`)
 })

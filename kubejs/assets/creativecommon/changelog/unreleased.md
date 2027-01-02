@@ -476,7 +476,7 @@
 - **Changed:** Kimchi also gives 1 pickled form of what goes into it.
 - **Changed:** Sandwiches and burgers take any cheese and any patty but tofu, and dough recipes any dough; steak is no longer treated as a patty.
 - **Changed:** Loaded Hamburger is the Loaded Burger.
-- **Changed:** Fish Oil no longer gives Oiled, and Guardian Fillet no longer brews Dioxide.
+- **Changed:** Fish Oil no longer gives Oiled, and Dioxide is brewed from Awkward Potion and Fugu Slice [Guardian Fillet].
 - **New:** A heated full Blubber cauldron shows the oil boiling.
 - **Changed:** The Courier Spawn Point has its own model and takes planks, a cartography table and a chest [a chest in 8 trapdoors].
 - **Removed:** Chunkwich, Kebab Wrap, Kebab Sandwich and Bibimbap; stacks vanish.
@@ -625,6 +625,8 @@
 - **New:** The title screen shows a random panorama of the pack at each start [one picture]; Nether and End ones after the first visit.
 - **Changed:** The Food Dictionary lists no removed foods, and has a Custom sort in JEI's order.
 - **Changed:** The Creative Energy block is back in the creative menu and in JEI.
+- **Changed:** JEI lists every level of the Stockpile and Recovery books [the highest].
+- **Changed:** Xaero's maps no longer blend biome colors, which costs less time per frame.
 
 ## Bleed Out and Revive <!-- icon: minecraft:totem_of_undying -->
 

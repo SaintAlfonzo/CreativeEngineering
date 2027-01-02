@@ -8,8 +8,7 @@ display name is **Exposure (Backport & Extras)** (`mod_name`).
 ## Requirements
 
 Required: Forge 43 on Minecraft 1.19.2. No other mod is required. Optional: Create 0.5.1 or newer. The camera bag
-screen (Extras) draws its panel and slots with textures from Spice of Life: Apple Pie Edition, which is not declared as
-a dependency.
+screen (Extras) is drawn with Minecraft's own container pictures.
 
 ## AI disclosure
 
@@ -20,27 +19,23 @@ No texture is recorded as AI-generated: they are the upstream authors' art or hu
 
 ## Status
 
-Status (written 2026-10-01; the pack has used the jar since 1.0.3, now at `-04`, see [exposure.md](../../feature_writeup/exposure.md) for the current state and tests):
-- **Base mod (`exposure`) ported:** all of Exposure 1.9.19 compiles for 1.19.2. The dev client reaches the main menu.
-  The reobfuscated jar boots a dedicated server both alone and with the pack's server mods, and the camera stand and
-  photograph frame summon and save. Gameplay (capture, lightroom, albums, frames, projector, GUIs) is **not yet tested
-  in game**.
-- **Polaroid (`exposure_polaroid`) ported:** instant camera and the four instant slides. Recipes and advancements load
-  on a dedicated server (which also fixes the base camera stand advancement, which names the instant camera), and the
-  dev client loads its models and mixin. Not yet tested in game.
-- **Expanded (`exposure_expanded`) ported (2026-10-01):** 2 lenses, 16 filters, the Game Boy/NES/C64/CGA palette
-  films, hicap (32-frame) and hires (640px) films, and 6 instant slides (4 palette + 2 hires 480px). On a scratch
-  server its palettes load into the registry (`/exposure palette export`) and its dungeon loot rolls through the
-  merged global loot modifiers; the dev client loads its models, textures and lang. Not yet tested in game.
-- Catalog (`exposure_catalog`) is still empty, and on hold (user, 2026-10-01: not wanted for now).
-- **Extras (`exposureextras`, 2026-10-02):** the leather/iron/netherite camera bags, moved here from Creative Common
-  (they were `creativeengineering:*_camera_bag`; a MissingMappingsEvent remap carries old bags over). Slot counts
-  are `config/exposureextras-common.toml` `[camera_bag]`. What a bag accepts is the item tag
-  `#exposureextras:camera_equipment`: defaults in `src/extras/resources/data/exposureextras/tags/items/`, pack
-  adjustments in kubejs `server_scripts/tags/equipmenttags.js`. No recipes in the jar (kubejs
-  `equipment/camera_bag.js`). The bag item models and GUI use Spice of Life (`solapplepie`) textures.
-- **Installed in `mods/` (2026-10-01)**, replacing stock Exposure 1.6.0 (moved to `jar_archive/displaced/`, along
-  with its 1.6.0 `config/exposure-*.toml` files, which were replaced with the 1.9.19 defaults). Shipped in pack 1.0.3.
+Current state and tests: [exposure.md](../../feature_writeup/exposure.md) (sections 0 and 7); the camera bags have
+their own writeup, [camera_bags.md](../../feature_writeup/camera_bags.md).
+
+| Part | State |
+|---|---|
+| Base mod (`exposure`) | Ported, in the pack since 1.0.3. Played: attachments, shooting, lens range, spout developing, photo stacks, camera stand film count. The other in-game tests are open |
+| Polaroid (`exposure_polaroid`) | Ported, in the pack since 1.0.3; in-game tests EX-30 to EX-34 open |
+| Expanded (`exposure_expanded`) | Ported, in the pack since 1.0.3; spout developing tested, EX-40 to EX-45, EX-47 and EX-48 open. Known fault: the flip filter does not turn the sky over (EX-41) |
+| Catalog (`exposure_catalog`) | Not ported, on hold (owner, 2026-10-01): its source set is empty |
+| Extras (`exposureextras`) | Leather, iron and netherite camera bags, in the pack since 1.0.4. Old `creativeengineering:*_camera_bag` ids are carried over by a swap list (`data/exposureextras/swaps/owner_namespace.json`, read by Creative Common) |
+
+- **Camera bags:** slot counts are `[camera_bag]` in `config/exposureextras-common.toml`. What a bag accepts is the item
+  tag `#exposureextras:camera_equipment` (defaults in `src/extras/resources/data/exposureextras/tags/items/`). The jar
+  has no recipes for them; the pack adds its own with KubeJS.
+- **Fixed since the port:** photo stacks stuck on the top photo and the camera stand's film count (2026-10-01), album
+  text boxes that took no keys (`-03`), a viewfinder that ate clicks inside screens (`-04`).
+- It replaces Exposure 1.6.0, whose cameras, films and photographs are not converted.
 
 ## Goals
 

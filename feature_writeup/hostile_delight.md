@@ -53,7 +53,7 @@ A food mod built around hostile and odd mobs: ghast tentacles, guardian fillets 
 blaze powder, magma cream, glow ink, rotten flesh and turtle eggs become dishes, cookies, sauces and drinks. Almost
 every item gives effects on eating, all through MCreator procedures (code), not food properties. Two own effects:
 Dioxide (you cannot hold your breath: air is capped at 2 every tick) and Collapsing (unused: nothing applies it). One
-potion, Dioxiding (awkward potion + raw guardian fillet), with splash, lingering and arrow forms. One block, the
+potion, Dioxiding (in the pack: awkward potion + fugu slice, 2.3), with splash, lingering and arrow forms. One block, the
 Candied Slime Block (9 candied slime). Raw meat comes from three replaced vanilla mob loot tables.
 
 ## 2. Part 1: everything in the mod
@@ -66,7 +66,7 @@ Candied Slime Block (9 candied slime). Raw meat comes from three replaced vanill
 | Items | 68 own items + 1 block item = 69 in the creative tab "Hostile Delight" (`tabhostile_delight`) |
 | Blocks | 1 (`candiedslimeblock`) |
 | Effects | 2 (`dioxide`, `collapsing`) |
-| Potions | 1 (`dioxiding`, 3:00 Dioxide), brewed through Forge `BrewingRecipeRegistry` (not `PotionBrewing`) |
+| Potions | 1 (`dioxiding`, 3:00 Dioxide); upstream brews it through Forge `BrewingRecipeRegistry`, the pack through `PotionBrewing` (2.3) |
 | Recipes | 74: 30 shapeless, 12 shaped, 13 FD cooking pot, 4 FD cutting board, 6 smoking, 5 smelting, 2 campfire, 2 blasting |
 | Loot | 3 vanilla tables replaced: `minecraft:entities/ghast`, `guardian`, `endermite` |
 | Tags | none |
@@ -200,9 +200,12 @@ Hostile's tear 1-2 and gunpowder 1-2 per ghast stay. The table records upstream.
 | Dioxide (`hostiledelight:dioxide`) | harmful | Caps air at 2 every tick (`DioxideDrownMixin`; the original set it to 2, which stopped drowning). On land: the air bar shows nearly empty, no damage. In water: drowning damage within about a second. Water Breathing stops the damage (air stays at 2) | raw fillet 30 s, patty 3 s, Dioxiding potion 3:00 (splash, lingering, arrow) |
 | Collapsing (`hostiledelight:collapsing`) | harmful, `#333333` | A global `LivingHurtEvent` handler: while it lasts, every hit also sets health to health - 3 (B4) | none: nothing applies it; only `/effect` |
 
-Dioxiding: awkward potion (bottle, splash or lingering) + raw Guardian Fillet, through a Forge `IBrewingRecipe`.
-Create's mixer, IE and the pack's potion fluid only read `PotionBrewing` mixes ([potions.md](potions.md) 2.3), so it
-brews only in a stand today. Lang has the arrow name, so tipped arrows exist through vanilla's potion list.
+Dioxiding (owner, 2027-01-01, `potions #13`): **Awkward Potion + Fugu Slice**, a `PotionBrewing` mix of Creative Brewing
+([potions.js](../development/creativeBrewing/src/main/resources/kubejs_startup/creativebrewing/potions.js), only with Hostile
+Delight and Ocean's Delight loaded). Splash, lingering and arrow, Create's and IE's mixers and the JEI brewing page follow
+from it, because they all read `PotionBrewing` ([potions.md](potions.md) 2.3). Poison II + Fugu Slice stays Toxin. Upstream's
+own brew (Awkward Potion + raw Guardian Fillet, a Forge `IBrewingRecipe`) is not registered (Creative Delight
+`DioxideBrewingMixin`).
 
 ### 2.4 Recipes (74 files)
 
@@ -595,7 +598,7 @@ All three raw items are cabbage roll ingredients. The pack's End barbecue stick 
 - [x] **HTD-05:** Kill 10 guardians -> vanilla drops (shards, cod / crystals) + Ocean's guardian + Upgrade Aquatic spine; no Hostile fillet *2026-12-04 scratch server PASSED (r1204, SQ-W2FP-10).*
 - [x] **HTD-06:** Cut Ocean's Guardian Shell (the guardian item, renamed; ocean_delight.md `dishes/ocean #11`) on a cutting board -> 1 to 3 raw Guardian Fillets (Hostile's `guardianfillet`) and a 30 % Prismarine Shard *2026-12-04 scratch server PASSED (r1204, SQ-W2FR-06).*
 - [ ] **HTD-07:** Kill endermites with and without a knife -> per D2: survivor meat only with a knife; mite crust with a knife
-- [x] **HTD-08:** Brew awkward + fillet in a stand -> Potion of Dioxiding; splash and lingering by gunpowder / dragon's breath *2026-12-04 scratch server PASSED (r1204, SQ-W2FR-06).*
+- [ ] **HTD-08:** ([fu_server.qb](../tools/scratch_query/batches/r0102/fu_server.qb)) Brew awkward + Fugu Slice in a stand -> Potion of Dioxiding; splash by gunpowder, lingering by dragon's breath. Awkward + Guardian Fillet gives nothing; Poison II + Fugu Slice still gives Toxin. (Until 2027-01-01 the brew was awkward + fillet.)
 - [ ] **HTD-09:** Dioxiding in Create mixer and IE mixer -> potion fluid of Dioxiding *2026-12-04 scratch server (r1204, SQ-W3D-08): the recipe, tag, data or server half only passed; the rest needs the game.*
 - [ ] **HTD-10:** Arrow of Dioxiding -> craftable with lingering Dioxiding, applies Dioxide *2026-12-04 scratch server (r1204, SQ-W3D-08): the recipe, tag, data or server half only passed; the rest needs the game.*
 - [ ] **HTD-11:** Drink Dioxiding, stand on land, then swim -> land: no damage; water: drowning; with Water Breathing: no damage *2026-12-04 scratch server FAILED (r1204, SQ-W2FP-06): Dioxide sets air to 2 every tick, so a player under water never drowns; the doc promises drowning damage within a second.*

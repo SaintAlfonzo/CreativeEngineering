@@ -9,8 +9,9 @@ import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 /**
- * Dioxide is not a brew: Hostile Delight's awkward potion + guardian fillet recipe is not registered, so the brewing
- * stand, JEI, Immersive Engineering and Create, which all read Forge's brewing registry, know none (jei-coverage #32).
+ * Hostile Delight's own Dioxide brew, awkward potion + guardian fillet, is not registered, so the brewing stand, JEI,
+ * Immersive Engineering and Create, which all read Forge's brewing registry, do not know it. Creative Brewing brews the
+ * potion from a fugu slice instead (creativebrewing/potions.js; potions #13).
  */
 @Pseudo
 @Mixin(targets = "net.mcreator.hostiledelight.recipes.brewing.DioxidingpotrecpBrewingRecipe", remap = false)

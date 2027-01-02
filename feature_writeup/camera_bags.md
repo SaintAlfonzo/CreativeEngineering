@@ -133,6 +133,7 @@ Also R4-04 (remap), R4-05 (basics), R4-06 (slot count), R4-11 (dye) in [plan_1.0
 - [ ] **CB-09 Destroyed:** throw a full leather bag into lava -> its contents drop out (and burn, by item physics).
 - [ ] **CB-11 Flashes (F4):** a redstone lamp and an IE light bulb go into a bag. The accept rule
   (`CameraBag.canHold`) scratch server PASSED 2026-10-22 (SQ-GM-03: lamp and bulb accepted, stick refused); clicking them into the bag screen: in game.
+- [ ] **CB-12 Screen:** ([fu_client.qb](../tools/scratch_query/batches/r0102/fu_client.qb)) open each bag -> the panel, its slots and the player's slots line up with the items; no texture of Spice of Life is loaded for it. (TODO `camera-bags #7`)
 - [ ] **CB-10 Multiplayer:** on the dedicated server with `netheriteSlots = 20`, open a netherite bag -> 20 slots
   shown, as the server says.
 

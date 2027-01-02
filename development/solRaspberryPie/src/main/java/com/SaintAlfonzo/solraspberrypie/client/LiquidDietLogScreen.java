@@ -13,6 +13,7 @@ import net.minecraft.client.sounds.SoundManager;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.sounds.SoundEvents;
+import net.minecraft.util.Mth;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
@@ -39,6 +40,8 @@ public class LiquidDietLogScreen extends Screen {
 	private static final Rectangle BOOK_PART = new Rectangle(0, 0, DietLogPages.BOOK_W, DietLogPages.BOOK_H);
 	/** The paper's free width in the unstretched book, and the grid. */
 	private static final int PAPER_W = 114, MAX_COLS = 8, ROWS = 6, STEP = 18, GRID_Y = 37;
+	/** Size of the counts behind the drink types: smaller than the names, which get the room. */
+	private static final float COUNT_SCALE = 0.75F;
 	private static final int BLACK = 0x000000, SOFT = 0x555555, GREEN = 0x1E6B2A, LINE = 0x40000000;
 
 	private record TypeCount(String name, int had, int all) {}
@@ -185,9 +188,9 @@ public class LiquidDietLogScreen extends Screen {
 			TypeCount t = types.get(i);
 			int x = x0 + (i / rows) * colW, ty = y + (i % rows) * rowH, tw = colW - (typeCols > 1 ? 6 : 0);
 			String count = t.had + "/" + t.all;
-			int countW = font.width(count), color = t.had >= t.all ? GREEN : SOFT;
+			int countW = Mth.ceil(font.width(count) * COUNT_SCALE), color = t.had >= t.all ? GREEN : SOFT;
 			DietLogPages.drawFitted(pose, font, Component.literal(t.name), x, ty, tw - countW - 3, color);
-			font.draw(pose, count, x + tw - countW, ty, color);
+			DietLogPages.drawFitted(pose, font, Component.literal(count), x + tw - countW, ty, countW, color);
 		}
 		return hovered;
 	}

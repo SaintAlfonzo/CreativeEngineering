@@ -41,6 +41,18 @@ public final class PassFov {
 	public static float adjust(Player player, float f) {
 		AttributeInstance speed = player.getAttribute(Attributes.MOVEMENT_SPEED);
 		if (speed == null) return f;
+		double value = viewSpeed(player, speed);
+		if (Double.isNaN(value)) return f;
+		float walking = player.getAbilities().getWalkingSpeed();
+		float out = PassMath.fovSpeedPart(player.getAbilities().flying, value, walking);
+		return walking == 0.0F || Float.isNaN(out) || Float.isInfinite(out) ? f : out;
+	}
+
+	/**
+	 * The speed {@link #adjust} widens the view with: the value of {@code speed} (the player's attribute, or a copy of it)
+	 * without block speeds. NaN when there is nothing to take out, so the view follows the whole attribute.
+	 */
+	public static double viewSpeed(Player player, AttributeInstance speed) {
 		boolean own = speed.getModifier(PassThrough.MODIFIER_UUID) != null
 				&& !(Minecraft.getInstance().options.getCameraType().isFirstPerson() && player.isScoping());
 		boolean runner = false;
@@ -52,12 +64,9 @@ public final class PassFov {
 				querying = false;
 			}
 		}
-		if (!own && !runner) return f;
-		double value = valueSkipping(speed, own ? PassThrough.MODIFIER_UUID : null,
+		if (!own && !runner) return Double.NaN;
+		return valueSkipping(speed, own ? PassThrough.MODIFIER_UUID : null,
 				runner ? BlockRunnerFov.uuid() : null, SteadyRules.isSteady(player));
-		float walking = player.getAbilities().getWalkingSpeed();
-		float out = PassMath.fovSpeedPart(player.getAbilities().flying, value, walking);
-		return walking == 0.0F || Float.isNaN(out) || Float.isInfinite(out) ? f : out;
 	}
 
 	/**
