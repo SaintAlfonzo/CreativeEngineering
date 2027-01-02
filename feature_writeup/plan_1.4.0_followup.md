@@ -52,15 +52,11 @@ Answers of 2027-01-01 to the questions of run r0101 (source: AskUserQuestion). T
 
 ### 1 Records
 
-- [sources.csv](texture_sources/sources.csv): one row each for `camera_bag_dyable.png` and `camera_bag_outline_leather.png`
-  (`development/exposureBackport/src/extras/resources/assets/exposureextras/textures/item/`), made by the owner, source
-  `jar_archive/displaced/solapplepie-1.19.2-2.2.0.jar!assets/solapplepie/textures/items/lunchbox.png`. Checked
-  2027-01-01: the bag's shape equals that file in 256 of 256 pixels; no outline color is shared. Then
-  `tools/texture_provenance.py --write`.
-- [Exposure README](../development/exposureBackport/README.md): drop the "source not recorded" note, credit Spice of Life:
-  Apple Pie Edition (LGPL-2.1) for the bag textures, and rewrite the "Status" section of 2026-10-01 from
-  [exposure.md](exposure.md). The license notice of the jar needs the same credit; if LGPL-2.1 art does not fit the
-  jar's license, that is a question for the decisions doc.
+- Done 2027-01-02: the two bag textures are recorded ([sources.csv](texture_sources/sources.csv)), the LGPL-2.1 question is
+  settled by [NOTICE-thirdparty-LGPL.txt](../development/exposureBackport/NOTICE-thirdparty-LGPL.txt) (LGPL 2.1 section 3
+  lets the copy go out under GPL-3.0; the jar packs it at the next build of step 4) and the README credits the art.
+- [Exposure README](../development/exposureBackport/README.md): rewrite the "Status" section of 2026-10-01 from
+  [exposure.md](exposure.md).
 - `configs_edited/root_config/config/solraspberrypie-client.toml`: an old copy in the wrong folder (the right one is
   `configs_edited/root_config/solraspberrypie-client.toml`). Compare the two, then remove the old one in its own commit.
 
@@ -148,3 +144,4 @@ that testing needs, without asking. Never run on my saves.
 ## Running changes
 
 - 2027-01-01: plan written from the owner's answers on r0101. Nothing built or run.
+- 2027-01-02: license question settled, texture rows and notice written (step 1). RN-D2 and RN-D4 found already answered.

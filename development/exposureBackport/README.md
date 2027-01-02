@@ -15,8 +15,7 @@ a dependency.
 
 This mod is built with AI. Claude (Anthropic), run through Claude Code, writes most of the code, data and
 documentation under the author's direction; the author sets the design, makes the decisions and tests in game.
-No texture is recorded as AI-generated: they are the upstream authors' art or human-made art. The source of two camera
-bag textures of Extras (`camera_bag_dyable`, `camera_bag_outline_leather`) is not recorded yet
+No texture is recorded as AI-generated: they are the upstream authors' art or human-made art
 ([texture sources](../../feature_writeup/texture_sources.md)).
 
 ## Status
@@ -210,3 +209,7 @@ exposureBackport is GPLv3 (`LICENSE`). It ports Exposure, Exposure Polaroid and 
 mortuusars and Exposure: Expanded by Sparkwave and JohnRamRu, all MIT licensed (per their CurseForge pages).
 MIT code may be included in a GPLv3 work as long as its notice stays with it:
 `NOTICE-upstream-MIT.txt`. The jar ships both files.
+
+The two camera bag item textures of Extras are modified from the lunch box texture of Spice of Life: Apple Pie
+Edition by tarinoita (LGPL-2.1), conveyed here under the GPL-3.0 as its section 3 allows:
+`NOTICE-thirdparty-LGPL.txt`, also in the jar.

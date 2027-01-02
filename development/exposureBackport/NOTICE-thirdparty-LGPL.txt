@@ -1,0 +1,10 @@
+Camera bag item textures
+
+assets/exposureextras/textures/item/camera_bag_dyable.png and camera_bag_outline_leather.png are modified versions of
+the lunch box texture (assets/solapplepie/textures/items/lunchbox.png) of Spice of Life: Apple Pie Edition 2.2.0 for
+1.19.2 by tarinoita, licensed under the GNU Lesser General Public License, version 2.1.
+
+Modified by SaintAlfonzo, 2026-11-10: split into a dyeable layer and an outline layer and redrawn in new colors.
+
+As section 3 of the LGPL 2.1 allows, this modified copy is distributed under the ordinary GNU General Public License,
+version 3 (GPL-3.0-only, the license text in exposureBackport-LICENSE in this jar).
