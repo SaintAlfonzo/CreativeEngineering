@@ -6,7 +6,7 @@
 Answer by id in chat or after `Answer:`; "rec" takes the recommended option. An answered item becomes a ruling in the
 plan and leaves this file. When it is empty it stays, with a note saying so, for reuse by testing and fixes.
 
-**For the next rivers session** (notes of 2027-01-02, [plan section 12](plan_rivers.md))
+**For the next rivers session: review these first** (notes of 2027-01-02, [plan section 12](plan_rivers.md))
 
 - **RIV-D16** (`biomes #35`): lush tunnels only under ground at y 100 or higher and at very high mouths (RIV-171), but forks are first choice for lush (RIV-210). What about a fork under lower ground? Rec: no lush there, only the deeper water and the
   higher roof. Alt: forks are lush at any height. Answer:
@@ -18,6 +18,13 @@ plan and leaves this file. When it is empty it stays, with a note saying so, for
   [palettes.csv](../development/creativePreview/src/main/resources/creativepreview/palettes.csv) yourself. Answer:
 - **RIV-D21** (`biomes #35`): "freeflows should have some variation in shore width/shape along their length, especially in straight portions, but not with a lot of ..." stops there. A lot of what? Rec: read as "not a lot of change in width", about 15 % on each
   side, half of what continental rivers get. Answer:
+- **RIV-D22** (`biomes #34`, RIV-176): what is "~1/2 the size of the largest"? Rec: no plateau keeps more than half the flat area of today's largest one; the rest of each becomes higher mountain. Alt: every large plateau is halved. Answer:
+- **RIV-D23** (`biomes #35`, RIV-199): "can be very different/forced in some biomes": which biomes? Rec: you name them at the palette review (RIV-D20); until then each biome keeps its family's blocks. Alt: I propose a list. Answer:
+- **RIV-D24** (`biomes #35`, RIV-201): "under the river support" ([B4 to B6](seed_preview/notes_s35_n1_banks.png)): read as the underside of the stone shell where it hangs in caves, shape kept, flat walls and pits removed. Rec: that. Alt: you meant the ground under rivers at
+  the surface. Answer:
+- **RIV-D25** (`biomes #35`, RIV-211): what is strange at the clipped lake ([J9](seed_preview/notes_s35_n1_joins.png), -4,793, 2,169)? Rec: the river cuts a piece off the lake, and it should enter the lake and end there. Alt: say what looks wrong. Answer:
+- **RIV-D26** (`biomes #35`, RIV-213): what is strange at the mountain lake ([L7, L8](seed_preview/notes_s35_n1_lakes.png), -4,411, 1,132)? Rec: the sheer wall and spikes between slope and water, to become a slope down to the shore. Alt: say what looks wrong. Answer:
+- **RIV-D27** (`biomes #34`, RIV-214): "choppy coasts are still there, but better" ([C4, C5](seed_preview/notes_s35_n1_coast.png)): more work? Rec: yes, smooth the small islets and jagged edges further. Alt: good enough as it is. Answer:
 
 **Later: can wait for the first trial picture**
 
