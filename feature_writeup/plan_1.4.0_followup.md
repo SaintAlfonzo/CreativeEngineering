@@ -46,7 +46,7 @@ Answers of 2027-01-01 to the questions of run r0101 (source: AskUserQuestion). T
 | 2 Data and config | `pack/release #5`, `pack/server #38`, `jei-coverage #48` | agent | 2027-01-02 | not run | none |
 | 3 Java | `potions #13`, `food-tuning #94`, `camera-bags #7`, `raspberry-pie-publish #50` | agent, one code writer | 2027-01-02 | not run | none |
 | 4 Versions, build, install | `publish-readiness #14` | agent | 2027-01-02, 15 jars installed | not run | none |
-| 5 Server tests | rows of 2 to 4 | runner | - | not run | owner's prompt |
+| 5 Server tests | rows of 2 to 4 | runner | - | 2027-01-02: 4 of 4 PASS ([r0102](testing/scratch_run_2027-01-02.md)) | none |
 | 6 Client tests | rows of 2 to 4, `jei-coverage #34` | runner | - | not run | owner's prompt |
 | 7 Close | all | agent | - | - | steps 1 to 6 |
 

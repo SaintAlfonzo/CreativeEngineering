@@ -7,12 +7,12 @@
 	const $ZReg = Java.loadClass('net.minecraftforge.registries.ForgeRegistries')
 	function run(line) {
 		try {
-			const a = line.split(' ')
+			var a = line.split(' ')
 			if (a[0] == 'mixin') {
-				const all = Java.loadClass('java.util.Arrays').toString(Java.loadClass('org.apache.commons.lang3.ClassUtils').getClass(a[1]).getDeclaredMethods())
+				var all = Java.loadClass('java.util.Arrays').toString(Java.loadClass('org.apache.commons.lang3.ClassUtils').getClass(a[1]).getDeclaredMethods())
 				console.info('[zsv] mixin ' + a[1] + ' ' + a[2] + '=' + (String(all).indexOf(a[2]) >= 0)); return
 			}
-			const item = $ZReg.ITEMS.getValue(new ResourceLocation(a[1]))
+			var item = $ZReg.ITEMS.getValue(new ResourceLocation(a[1]))
 			if (String($ZReg.ITEMS.getKey(item)) != a[1]) throw 'no item ' + a[1]
 			console.info('[zsv] food ' + a[1] + ' diversity=' + Java.loadClass('com.SaintAlfonzo.solraspberrypie.logic.Diversity').value(item)
 				+ ' drink=' + Java.loadClass('com.SaintAlfonzo.solraspberrypie.logic.Drinks').isDrink(item)

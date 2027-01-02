@@ -705,7 +705,7 @@ Drafted rows, linted and dry-run only; none has run. Boot groups, setup and rigs
 - [ ] **CQ-RPS-17** ([g_rp_server.qb](todo/build_1_4_0/tests_draft/g_rp_server.qb)): Standalone client: two by two icons at 5; creative inventory with the widget, other tabs with every effect. Action: Diet Ladder page at diversity 4; then diversity 9 (permanent Speed) with Jump Boost in slot 1, creative mode, inventory tab and Combat tab. Expected: the click on the widget opens the Diet Bonuses screen on the inventory tab and does nothing on the Combat tab; LOOK: as the look line says.
 - [ ] **CQ-RPI-134:** ([k_food.qb](../tools/scratch_query/batches/r0101/k_food.qb)) Look: Liquid Diet Log beside the Diet Log. Expected: the two names; LOOK: the same book in two color sets. (TODO `food/types-and-tuning #35`)
 - [ ] **CQ-RPI-135:** ([fu_client.qb](../tools/scratch_query/batches/r0102/fu_client.qb)) Liquid Diet Log, overview at `[dietLog] extraWidth` 48 and 0: counts at three quarters of the text size, types Milk, Mixed and Warm without "drinks". Expected: the three names as written; LOOK: no name over its count, more room for the names than before. (TODO `raspberry-pie-publish #50`)
-- [ ] **SQ-RPI-113:** ([fu_server.qb](../tools/scratch_query/batches/r0102/fu_server.qb)) Fermented Spider Eye: diversity 1.0909 in the diet, stacks to 64. Dragon Brew is a drink for Raspberry Pie and on Apple Pie's blacklist. (TODO `pack/release #5`)
+- [x] **SQ-RPI-113:** ([fu_server.qb](../tools/scratch_query/batches/r0102/fu_server.qb)) Fermented Spider Eye: diversity 1.0909 in the diet, stacks to 64. Dragon Brew is a drink for Raspberry Pie and on Apple Pie's blacklist. (TODO `pack/release #5`) *2027-01-02 scratch server PASSED (r0102).*
 
 ## 15. Build notes (2026-11-12)
 

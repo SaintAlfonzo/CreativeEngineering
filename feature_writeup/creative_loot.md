@@ -289,6 +289,7 @@ stronghold corridor, crossing and common). Not in `dustrial_decor:chests/dungeon
   and stacks of 3 to 12 iron and gold, 12 to 24 emeralds or 3 to 6 diamonds; `/loottuning` counts 1 multiplied table.
 - [ ] **LOOT-26 Eye of ender:** survival, overworld near spawn: throw an eye -> it flies toward a stronghold at most 5,000 blocks
   away. Throw one in a world without structures -> it rises, hovers and drops as an item, never lost.
+  *2027-01-02 scratch server (r0102): 12 eyes thrown in a superflat world, 12 dropped back; the throw toward a stronghold is open.*
 - [ ] **LOOT-27 Dolphin:** feed a dolphin raw cod by the sea -> it swims toward a wreck or an ocean ruin at most 5,000 blocks away;
   the server does not stutter.
 - [ ] **LOOT-09 Remains:** remains in the Visceral Heap -> a hit breaks them and drops bones; they never despawn. Queue

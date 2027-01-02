@@ -782,6 +782,7 @@ Rows of scratch run r1229 ([README](../tools/scratch_query/batches/r1229/README.
 - [ ] **JC-39:** ([k_ui.qb](../tools/scratch_query/batches/r0101/k_ui.qb)) Kettle: a click on the fluid bar, or the recipe key over it, opens the recipe of that drink. Expected: both ways open the same recipe tabs as the item; beside the bar nothing opens. (TODO `jei/jei-coverage #31`)
 - [ ] **JC-40:** ([fu_client.qb](../tools/scratch_query/batches/r0102/fu_client.qb)) The Dioxide potion has its brewing page in JEI. Expected: Awkward Potion + Fugu Slice gives it, splash and lingering have their steps; no recipe takes a Guardian Fillet. (TODO `potions #13`; until 2027-01-01 the test expected no brew)
 - [ ] **JC-42:** ([fu_client.qb](../tools/scratch_query/batches/r0102/fu_client.qb)) JEI lists the Stockpile books I to IV and the Recovery books I to III, each in order of level. Expected: no gap in any enchantment of the list. (TODO `jei-coverage #48`)
+- [ ] **JC-43:** ([fu_client.qb](../tools/scratch_query/batches/r0102/fu_client.qb) section 2) With the creative menu switched on, the tab of Create Crafts & Additions lists the Creative Generator. (TODO `jei-coverage #34`, the rest of JC-36)
 
 ## 8. History
 
