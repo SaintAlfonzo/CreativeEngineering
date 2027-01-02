@@ -15,7 +15,7 @@ physics tags. "Differs" = the family's behavior is not what the item does now.
 
 | Items | In a physics tag now | Differs from family | Mod default only | Unclassified |
 |---|---|---|---|---|
-| 19867 | 18418 | 707 | 0 | 0 |
+| 19867 | 18419 | 706 | 0 | 0 |
 
 | Rung | Items |
 |---|---|
@@ -130,7 +130,6 @@ Sorted by items needing attention (unclassified + mod default + differs).
 | powergrid | 119 | 117 | 0 | 0 | 3 | metal 53, machine 39, stone 12 |
 | cold_sweat | 29 | 28 | 0 | 0 | 2 | organic 15, stone 4, container 3 |
 | create_confectionery | 74 | 72 | 0 | 0 | 2 | food 42, masonry 18, container 6 |
-| creativecompat | 20 | 18 | 0 | 0 | 2 | fiber 18, stone 1, packed 1 |
 | dramaticdoors | 133 | 131 | 0 | 0 | 2 | wood 67, metal 44, lavaproof 18 |
 | frostbittenbackport | 15 | 11 | 0 | 0 | 2 | ice 13, technical 2 |
 | kubejs | 266 | 261 | 0 | 0 | 2 | food 156, metal 51, lavaproof_float 31 |
@@ -142,6 +141,7 @@ Sorted by items needing attention (unclassified + mod default + differs).
 | corn_delight | 24 | 24 | 0 | 0 | 1 | food 17, produce 2, foliage 2 |
 | create_enchantment_industry | 6 | 6 | 0 | 0 | 1 | metal 2, container 2, fiber 1 |
 | create_factory | 21 | 20 | 0 | 0 | 1 | food 21 |
+| creativecompat | 20 | 19 | 0 | 0 | 1 | fiber 18, stone 1, packed 1 |
 | decorative_blocks | 46 | 44 | 0 | 0 | 1 | wood 31, nether_wood 8, metal 4 |
 | exposure | 19 | 18 | 0 | 0 | 1 | fiber 12, machine 4, wood 2 |
 | immersive_weathering | 275 | 271 | 0 | 0 | 1 | metal 90, stone 59, foliage 42 |
@@ -1272,13 +1272,6 @@ the family is wrong for the item or the tag is. At most 25 per mod.
 | `hot_chocolate_bottle` | container (tag) | sink/burn | sink/fireproof |
 | `soothing_hot_chocolate` | container (tag) | sink/burn | sink/fireproof |
 
-### creativecompat (2)
-
-| Item | Family (rung) | Now | Family says |
-|---|---|---|---|
-| `floral_planter` | stone (override) | sink/burn | sink/fireproof |
-| `weathered_cardboard_box` | fiber (override) | sink/burn | skim/burn |
-
 ### dramaticdoors (2)
 
 | Item | Family (rung) | Now | Family says |
@@ -1351,6 +1344,12 @@ the family is wrong for the item or the tag is. At most 25 per mod.
 | Item | Family (rung) | Now | Family says |
 |---|---|---|---|
 | `cake_paste` | food (name) | sink/burn | float/burn |
+
+### creativecompat (1)
+
+| Item | Family (rung) | Now | Family says |
+|---|---|---|---|
+| `weathered_cardboard_box` | fiber (override) | sink/burn | skim/burn |
 
 ### decorative_blocks (1)
 

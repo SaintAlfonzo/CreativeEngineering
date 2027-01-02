@@ -27,6 +27,16 @@ JEIEvents.hideItems(e => {
 // ============================================================
 // JEI add
 // ============================================================
+// Enchanted books: JEI lists Stockpile and Recovery at their highest level only (Nock Enough Arrows leaves the lower ones
+// out of the creative search). Level below the highest, per enchantment (jei-coverage #48).
+const BOOK_LEVELS_BELOW = { 'nock_enough_arrows:stockpile': 3, 'nock_enough_arrows:recovery': 2 };
+function addBookLevels(e) {
+	if (!Platform.isLoaded('nock_enough_arrows')) return;
+	Object.keys(BOOK_LEVELS_BELOW).forEach(id => {
+		for (let lvl = 1; lvl <= BOOK_LEVELS_BELOW[id]; lvl++) e.add(Item.of(global.item.enchanted_book).enchant(id, lvl));
+	});
+}
+
 // Book of Tips (tooltips #29): its book.json makes no book item of its own, so Creative Compat without the pack's pages
 // lists no empty book
 // Dragon egg: no creative tab in 1.19.2, so JEI leaves it out (jei-coverage #34)
@@ -34,6 +44,7 @@ JEIEvents.hideItems(e => {
 JEIEvents.addItems(e => {
 	e.add(global.item.dragon_egg);
 	if (Item.exists(global.item.blueberry_pie_slice)) e.add(global.item.blueberry_pie_slice);
+	addBookLevels(e);
 	if (Platform.isLoaded('patchouli')) e.add(Item.of(global.item.guide_book, 1, { 'patchouli:book': 'creativecompat:book_of_tips' }));
 });
 

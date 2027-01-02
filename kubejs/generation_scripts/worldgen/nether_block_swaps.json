@@ -6774,6 +6774,19 @@
     }
    }
   ],
+  "kaisyn:outpost/forts/exclusives/rustic/base_plate": [
+   {
+    "pos": [
+     11,
+     0,
+     16
+    ],
+    "from": "minecraft:netherrack",
+    "to": {
+     "Name": "minecraft:magma_block"
+    }
+   }
+  ],
   "kaisyn:outpost/forts/jungle/base_plate": [
    {
     "pos": [

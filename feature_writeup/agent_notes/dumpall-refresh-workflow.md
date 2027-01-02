@@ -24,6 +24,12 @@ Used 2026-10-02 for the 1.0.4 mods (record of the run: feature_writeup/plans_arc
 - `tools/dump_client.sh RUN --install` boots the flat capture world unless told otherwise. For dumps that stay installed copy a normal test world:
   `--world dump_normal --world-src "$PWD/perf/runs/r1218c/world_b"`. On a flat world `dumpclimatecaves` fails, and the spawn, structure and rabbit
   trap reports lose their dimensions. `--world NAME` without `--world-src` deletes the capture game's world of that name and makes a flat one.
+- Generators that differ from the tracked file on every run, not taken over (owner, 2027-01-01; reasons in
+  `feature_writeup/audits/2027-01-01/generator_lists.csv`): `loot_config`, `rabbit_trap_catches` (waits for the food additions plan),
+  `display_delight_names`, `soil_compat`, `soup_soft_fluids`, `jei_world`, `effect_descriptions`, `mortar_catalog`,
+  `texture_audit`. After a run of all generators, restore their outputs (`git checkout -- <output>`, only when nobody else has edits in them).
+- The Fermented Spider Eye stays at 64 through `FOOD_OVERRIDES` in `tools/gen_stack_sizes.py` (edible since 1.4.0).
+- `gen_nether_swaps.py` takes about 3 minutes: run it in the background.
 - Gotcha: `pgrep -f <pattern>` in a wait loop matches its own bash command line; use `pgrep -x java`.
 
 **Why:** the user asked to keep every tuning function and writeup current with the latest mods after dumps.

@@ -149,11 +149,12 @@ Written by `python3 tools/gen_nether_swaps.py` from `kubejs/generation_scripts/w
 | `illagerwarship:illager-warship` | `illagerwarship:warship` | `nether_bricks` | `minecraft:deepslate_bricks` | 69 |
 | `underground_bunkers:underground_bunker/underground_bunkers_large_room_2` | `underground_bunkers:underground_bunker` | `nether_brick_wall` | `minecraft:deepslate_brick_wall` | 14 |
 
-## 16. Any netherrack left to magma (the ruined portals, all off, keep theirs) (3 blocks)
+## 16. Any netherrack left to magma (the ruined portals, all off, keep theirs) (4 blocks)
 
 | Template | Structures | From | To | Blocks |
 |---|---|---|---|---:|
 | `eugene:red_roof` | `eugene:red_roof_castle` | `netherrack` | `minecraft:magma_block` | 3 |
+| `kaisyn:outpost/forts/exclusives/rustic/base_plate` | `towns_and_towers:exclusives/pillager_outpost_rustic` | `netherrack` | `minecraft:magma_block` | 1 |
 
 ## 17. Any soul sand or soil left to basalt (the ancient city and Philip's sculk dungeon keep theirs) (39 blocks)
 
@@ -211,7 +212,7 @@ Written by `python3 tools/gen_nether_swaps.py` from `kubejs/generation_scripts/w
 
 ## 23. Soul lanterns to lanterns, hanging kept (K25); ancient cities and sculk structures keep theirs (311 blocks)
 
-Skipped, holding `@sculk`: `minecraft:ancient_city`, `philipsruins:bone_dungeon`, `philipsruins:sculk_dungeon`.
+Skipped, holding `@sculk`: `minecraft:ancient_city`, `philipsruins:bone_dungeon`, `philipsruins:sculk_dungeon`, `towns_and_towers:exclusives/pillager_outpost_iberian`.
 
 | Template | Structures | From | To | Blocks |
 |---|---|---|---|---:|
@@ -252,7 +253,7 @@ Skipped, holding `@sculk`: `minecraft:ancient_city`, `philipsruins:bone_dungeon`
 
 ## 24. Soul wall torches to wall torches, facing kept (K32); ancient cities and sculk structures keep theirs (12 blocks)
 
-Skipped, holding `@sculk`: `minecraft:ancient_city`, `philipsruins:bone_dungeon`, `philipsruins:sculk_dungeon`.
+Skipped, holding `@sculk`: `minecraft:ancient_city`, `philipsruins:bone_dungeon`, `philipsruins:sculk_dungeon`, `towns_and_towers:exclusives/pillager_outpost_iberian`.
 
 | Template | Structures | From | To | Blocks |
 |---|---|---|---|---:|
@@ -267,7 +268,7 @@ Skipped, holding `@sculk`: `minecraft:ancient_city`, `philipsruins:bone_dungeon`
 
 ## 25. Standing soul torches to torches (K32); ancient cities and sculk structures keep theirs (0 blocks)
 
-Skipped, holding `@sculk`: `minecraft:ancient_city`, `philipsruins:bone_dungeon`, `philipsruins:sculk_dungeon`.
+Skipped, holding `@sculk`: `minecraft:ancient_city`, `philipsruins:bone_dungeon`, `philipsruins:sculk_dungeon`, `towns_and_towers:exclusives/pillager_outpost_iberian`.
 
 Nothing matched.
 
